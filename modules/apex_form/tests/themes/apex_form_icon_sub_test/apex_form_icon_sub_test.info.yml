@@ -1,0 +1,7 @@
+name: 'APEX Form icon sub-theme test'
+type: theme
+description: 'Test support: a sub-theme of apex_form_icon_base_test that replaces one icon and adds another.'
+package: Testing
+base theme: apex_form_icon_base_test
+core_version_requirement: ^11.3 || ^12
+hidden: true

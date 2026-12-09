@@ -1,0 +1,273 @@
+# =============================================================================
+# APEX Menu Libraries
+# =============================================================================
+
+# =============================================================================
+# Admin Library (block configuration form)
+# =============================================================================
+
+# Admin JS + CSS for block config form.
+admin:
+  css:
+    theme:
+      css/admin/admin-menu.css: {}
+  js:
+    js/admin/apex-menu-block-form.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    # Required: the behavior hides tab links built by core's verticalTabs
+    # behavior, and behaviors run in load order.
+    - core/drupal.vertical-tabs
+
+# =============================================================================
+# Pre-Base Library (CSS variables only - no JS)
+# =============================================================================
+
+pre-base:
+  css:
+    base:
+      css/base/apex-menu-variables.css: { weight: -200 }
+      # The dropdown's single ground, shared because all four types mark the
+      # panel with `.apex-menu__submenu`. Every type reaches this library:
+      # `type-basic` directly, the others via menu-core -> base.
+      css/base/apex-menu-submenu.css: { weight: -190 }
+      # A menu link with the class `button` (plan G10): the button look.
+      css/base/apex-menu-button.css: { weight: -180 }
+
+# =============================================================================
+# First Link as Image (loaded only when feature is enabled)
+# =============================================================================
+
+first-image:
+  css:
+    component:
+      css/components/apex-menu-first-image.css: { weight: 10 }
+  dependencies:
+    - apex_menu/pre-base
+
+# =============================================================================
+# Base Library utils JS
+# =============================================================================
+
+base:
+  js:
+    js/components/apex-menu-utils.js: {}
+  dependencies:
+    - apex_menu/pre-base
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+# =============================================================================
+# Menu Core Library (shared JS for all interactive menus)
+# =============================================================================
+
+menu-core:
+  js:
+    js/menu/apex-menu-state-manager.js: {}
+    js/menu/apex-menu.js: {}
+    js/menu/apex-menu-mobile.js: {}
+    js/menu/apex-menu-repositions-submenus.js: {}
+  dependencies:
+    - apex_menu/base
+
+# =============================================================================
+# Menu Type: Basic (CSS hover, plus a small disclosure script)
+# =============================================================================
+
+type-basic:
+  css:
+    theme:
+      css/theme/apex-menu-basic.css: { weight: 300 }
+  js:
+    js/menu/apex-menu-basic.js: {}
+  dependencies:
+    - apex_menu/pre-base
+    - core/drupal
+    - core/once
+
+# =============================================================================
+# Menu Type: Sidebar
+# =============================================================================
+
+type-sidebar:
+  css:
+    theme:
+      css/theme/apex-menu-side-base.css: { weight: 300 }
+  js:
+    js/menu/apex-menu-side.js: {}
+  dependencies:
+    - apex_menu/menu-core
+
+# The "Fold on small screens" button of the sidebar type. Its show/hide
+# rules live in each sidebar breakpoint file, so the fold follows the
+# block's own breakpoint.
+sidebar-fold:
+  js:
+    js/menu/apex-menu-side-fold.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# Sidebar Breakpoints
+type-sidebar-bp-576:
+  css:
+    theme:
+      css/breakpoints/sidebar/apex-menu-side-576.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-sidebar
+
+type-sidebar-bp-768:
+  css:
+    theme:
+      css/breakpoints/sidebar/apex-menu-side-768.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-sidebar
+
+type-sidebar-bp-992:
+  css:
+    theme:
+      css/breakpoints/sidebar/apex-menu-side-992.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-sidebar
+
+type-sidebar-bp-1200:
+  css:
+    theme:
+      css/breakpoints/sidebar/apex-menu-side-1200.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-sidebar
+
+type-sidebar-bp-1400:
+  css:
+    theme:
+      css/breakpoints/sidebar/apex-menu-side-1400.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-sidebar
+
+# =============================================================================
+# Menu Type: Standard
+# =============================================================================
+
+type-standard:
+  css:
+    theme:
+      css/theme/apex-menu-standard.css: { weight: 300 }
+  dependencies:
+    - apex_menu/menu-core
+
+# Standard Breakpoints
+type-standard-bp-576:
+  css:
+    theme:
+      css/breakpoints/standard/apex-menu-standard-576.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-standard
+
+type-standard-bp-768:
+  css:
+    theme:
+      css/breakpoints/standard/apex-menu-standard-768.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-standard
+
+type-standard-bp-992:
+  css:
+    theme:
+      css/breakpoints/standard/apex-menu-standard-992.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-standard
+
+type-standard-bp-1200:
+  css:
+    theme:
+      css/breakpoints/standard/apex-menu-standard-1200.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-standard
+
+type-standard-bp-1400:
+  css:
+    theme:
+      css/breakpoints/standard/apex-menu-standard-1400.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-standard
+
+# =============================================================================
+# Menu Type: Mega
+# =============================================================================
+
+type-mega:
+  css:
+    theme:
+      css/theme/apex-menu-mega.css: { weight: 300 }
+  dependencies:
+    - apex_menu/menu-core
+
+# Mega Breakpoints
+type-mega-bp-576:
+  css:
+    theme:
+      css/breakpoints/mega/apex-menu-mega-576.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-mega
+
+type-mega-bp-768:
+  css:
+    theme:
+      css/breakpoints/mega/apex-menu-mega-768.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-mega
+
+type-mega-bp-992:
+  css:
+    theme:
+      css/breakpoints/mega/apex-menu-mega-992.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-mega
+
+type-mega-bp-1200:
+  css:
+    theme:
+      css/breakpoints/mega/apex-menu-mega-1200.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-mega
+
+type-mega-bp-1400:
+  css:
+    theme:
+      css/breakpoints/mega/apex-menu-mega-1400.css: { weight: 310 }
+  dependencies:
+    - apex_menu/type-mega
+
+# =============================================================================
+# Keyboard: the optional keys of the W3C APG disclosure navigation, on every menu
+# =============================================================================
+
+keyboard:
+  css:
+    component:
+      css/components/apex-menu-keyboard.css: { weight: 10 }
+  js:
+    js/keyboard/apex-menu-keyboard.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# =============================================================================
+# Debug Libraries (development only - enabled via block config)
+# =============================================================================
+
+debug:
+  css:
+    theme:
+      css/debug/apex-debug.css: { weight: 10 }
+  js:
+    js/debug/apex-menu-debugger.js: { minified: false, preprocess: false }
+    js/debug/apex-keyboard-debug.js: { minified: false, preprocess: false }
+    js/debug/apex-menu-diagnostic.js: { minified: false, preprocess: false }
+  dependencies:
+    # The suite's one copy routine (Drupal.apex.clipboard.write).
+    - apex/clipboard
+    - apex_menu/menu-core
+    - apex_menu/keyboard

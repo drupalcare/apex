@@ -1,0 +1,20 @@
+/**
+ * @file
+ * slackey - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Slackey';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.slackey {
+  font-family: Slackey, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

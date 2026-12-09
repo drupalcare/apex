@@ -1,0 +1,66 @@
+# Schema for the APEX Login Overlay block plugin settings.
+# Keys mirror OverlayLoginBlock::defaultConfiguration().
+#
+# The bounds are the same numbers blockForm() puts in #min/#max and
+# blockValidate() re-checks. Constraints are enforced only by code that calls
+# validate(), not by a plain `config:import`; the clamp in
+# OverlayLoginBlock::hexToRgba() is the guard that always holds.
+
+block.settings.apex_overlay_login:
+  type: block_settings
+  label: 'Login Overlay block'
+  mapping:
+    use_menu_login_link:
+      type: boolean
+      label: 'Use the account-menu login link as a trigger'
+    trigger_text:
+      type: label
+      label: 'Trigger text'
+    custom_triggers:
+      type: string
+      label: 'Custom trigger selectors'
+      constraints:
+        Length:
+          max: 512
+    animation_duration:
+      type: integer
+      label: 'Animation duration (ms)'
+      constraints:
+        Range:
+          min: 0
+          max: 2000
+    close_on_escape:
+      type: boolean
+      label: 'Close on Escape key'
+    close_on_outside_click:
+      type: boolean
+      label: 'Close on outside click'
+    focus_trap:
+      type: boolean
+      label: 'Trap focus within the overlay'
+    announce_to_screen_readers:
+      type: boolean
+      label: 'Announce open/close to screen readers'
+    return_focus_on_close:
+      type: boolean
+      label: 'Return focus to the trigger on close'
+    # Core's `color_hex` is looser than this block's contract (it accepts
+    # 3-digit and unhashed forms), but the render path degrades those to the
+    # black fallback.
+    overlay_color:
+      type: color_hex
+      label: 'Backdrop color'
+    overlay_opacity:
+      type: integer
+      label: 'Backdrop opacity (percent)'
+      constraints:
+        Range:
+          min: 0
+          max: 100
+    panel_max_width:
+      type: integer
+      label: 'Panel maximum width (px)'
+      constraints:
+        Range:
+          min: 200
+          max: 1200

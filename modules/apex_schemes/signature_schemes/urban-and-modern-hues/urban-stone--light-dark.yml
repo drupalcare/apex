@@ -1,0 +1,18 @@
+# Urban Stone -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in urban-stone--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: urban-stone--light-dark
+name: 'Urban Stone'
+category: urban-and-modern-hues
+mode: mixed
+description: 'Urban stone greys over a light page, shadowed at the top and bottom.'
+palette:
+  primary: '#6f6c64'
+  secondary: '#495355'
+  accent: '#3a3833'
+  ink_light: '#f2f2f1'
+  ink_dark: '#1f1e1b'

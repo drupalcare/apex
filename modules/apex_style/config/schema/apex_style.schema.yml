@@ -1,0 +1,829 @@
+# Schema for apex_style theme settings.
+
+apex_apex_style.theme_settings:
+  type: mapping
+  mapping:
+    # Feature: Centered login page
+    style__login_centered_on:
+      type: boolean
+      label: 'Enable centered login page layout'
+      default_value: true
+
+    # Feature: Flip header/menu order
+    style__flip_header_menu_on:
+      type: boolean
+      label: 'Display primary menu before header'
+      default_value: false
+
+    # Feature: Breadcrumb/title order
+    style__breadcrumb_before_title_on:
+      type: boolean
+      label: 'Display breadcrumb before title'
+      default_value: false
+
+    # Feature: Duo style (two background layers per region).
+    style__duo_mode:
+      type: boolean
+      label: 'Duo style — two background layers'
+      default_value: false
+
+    # Feature: Header layout preset selection
+    style__header_layout:
+      type: string
+      label: 'Header layout preset'
+      default_value: 'default'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'nav-center'
+            - 'flipped'
+            - 'center'
+            - 'stacked'
+            - 'default-center'
+            - 'default-stacked'
+
+    # Feature: Page title alignment (left/center/right)
+    style__title_align:
+      type: string
+      label: 'Page title alignment'
+      default_value: 'left'
+      constraints:
+        Choice:
+          choices:
+            - 'left'
+            - 'center'
+            - 'right'
+
+    # Feature: Sticky primary navigation
+    style__nav_sticky_on:
+      type: boolean
+      label: 'Enable sticky primary navigation'
+      default_value: true
+
+    # Feature: Sticky header (only while the Primary Navigation region is empty)
+    style__header_sticky_on:
+      type: boolean
+      label: 'Enable sticky header'
+      default_value: false
+
+    # Feature: Reading mode for content types
+    style__reading_mode_list:
+      type: sequence
+      label: 'Reading mode content types'
+      nullable: true
+      # The empty list: no content type. ApexStyleDefaults::READING_MODE_LIST.
+      default_value: []
+      sequence:
+        type: string
+        label: 'Content type machine name'
+
+    # Reading mode width in characters (ch units)
+    style__reading_mode_width:
+      type: integer
+      label: 'Reading mode width (characters)'
+      default_value: 65
+      constraints:
+        Range:
+          min: 45
+          max: 100
+
+    # Top container border settings
+    style__top_border_on:
+      type: boolean
+      label: 'Enable border for top container'
+      default_value: false
+
+    style__top_border_width:
+      type: integer
+      label: 'Top container border width'
+      default_value: 1
+      constraints:
+        Range:
+          min: 0
+          max: 20
+
+    style__top_border_style:
+      type: string
+      label: 'Top container border style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'none'
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+
+    style__top_border_color:
+      type: string
+      label: 'Top container border color'
+      nullable: true
+      default_value: ~
+      # NULL and '' both mean "use var(--r-border)", so the pattern allows empty.
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    style__top_border_radius:
+      type: integer
+      label: 'Top container border radius'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 50
+
+    # Main container border settings
+    style__main_border_on:
+      type: boolean
+      label: 'Enable border for main container'
+      default_value: false
+
+    style__main_border_width:
+      type: integer
+      label: 'Main container border width'
+      default_value: 1
+      constraints:
+        Range:
+          min: 0
+          max: 20
+
+    style__main_border_style:
+      type: string
+      label: 'Main container border style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'none'
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+
+    style__main_border_color:
+      type: string
+      label: 'Main container border color'
+      nullable: true
+      default_value: ~
+      # NULL and '' both mean "use var(--r-border)", so the pattern allows empty.
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    style__main_border_radius:
+      type: integer
+      label: 'Main container border radius'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 50
+
+    # Bottom container border settings
+    style__bottom_border_on:
+      type: boolean
+      label: 'Enable border for bottom container'
+      default_value: false
+
+    style__bottom_border_width:
+      type: integer
+      label: 'Bottom container border width'
+      default_value: 1
+      constraints:
+        Range:
+          min: 0
+          max: 20
+
+    style__bottom_border_style:
+      type: string
+      label: 'Bottom container border style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'none'
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+
+    style__bottom_border_color:
+      type: string
+      label: 'Bottom container border color'
+      nullable: true
+      default_value: ~
+      # NULL and '' both mean "use var(--r-border)", so the pattern allows empty.
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    style__bottom_border_radius:
+      type: integer
+      label: 'Bottom container border radius'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 50
+
+    # Footer container border settings
+    style__footer_border_on:
+      type: boolean
+      label: 'Enable border for footer container'
+      default_value: false
+
+    style__footer_border_width:
+      type: integer
+      label: 'Footer container border width'
+      default_value: 1
+      constraints:
+        Range:
+          min: 0
+          max: 20
+
+    style__footer_border_style:
+      type: string
+      label: 'Footer container border style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'none'
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+
+    style__footer_border_color:
+      type: string
+      label: 'Footer container border color'
+      nullable: true
+      default_value: ~
+      # NULL and '' both mean "use var(--r-border)", so the pattern allows empty.
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    style__footer_border_radius:
+      type: integer
+      label: 'Footer container border radius'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 50
+
+    # CSS classes for regions (style__{region}_classes).
+
+    # Page wrapper CSS classes
+    style__apex_page_classes:
+      type: string
+      label: 'Page wrapper CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Overlay regions CSS classes
+    style__overlay_login_classes:
+      type: string
+      label: 'Overlay login CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__overlay_search_classes:
+      type: string
+      label: 'Overlay search CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Pre-content regions CSS classes
+    style__highlight_classes:
+      type: string
+      label: 'Highlight region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__header_classes:
+      type: string
+      label: 'Header region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__nav_primary_classes:
+      type: string
+      label: 'Primary navigation CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__nav_offcanvas_classes:
+      type: string
+      label: 'Off-canvas navigation CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__hero_classes:
+      type: string
+      label: 'Hero region CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Container CSS classes
+    style__top_container_classes:
+      type: string
+      label: 'Top container CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__main_container_classes:
+      type: string
+      label: 'Main container CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__bottom_container_classes:
+      type: string
+      label: 'Bottom container CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__footer_container_classes:
+      type: string
+      label: 'Footer container CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Top region CSS classes
+    style__top_first_classes:
+      type: string
+      label: 'Top first region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__top_second_classes:
+      type: string
+      label: 'Top second region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__top_third_classes:
+      type: string
+      label: 'Top third region CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Post-top container regions CSS classes
+    style__messages_classes:
+      type: string
+      label: 'Messages region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__title_classes:
+      type: string
+      label: 'Title region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__breadcrumb_classes:
+      type: string
+      label: 'Breadcrumb region CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Main region CSS classes
+    style__content_above_classes:
+      type: string
+      label: 'Content above region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__sidebar_first_classes:
+      type: string
+      label: 'Sidebar first region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__content_classes:
+      type: string
+      label: 'Content region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__sidebar_second_classes:
+      type: string
+      label: 'Sidebar second region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__content_below_classes:
+      type: string
+      label: 'Content below region CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Bottom region CSS classes
+    style__bottom_first_classes:
+      type: string
+      label: 'Bottom first region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__bottom_second_classes:
+      type: string
+      label: 'Bottom second region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__bottom_third_classes:
+      type: string
+      label: 'Bottom third region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__bottom_fourth_classes:
+      type: string
+      label: 'Bottom fourth region CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Footer region CSS classes
+    style__footer_first_classes:
+      type: string
+      label: 'Footer first region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__footer_second_classes:
+      type: string
+      label: 'Footer second region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__footer_third_classes:
+      type: string
+      label: 'Footer third region CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__nav_footer_classes:
+      type: string
+      label: 'Footer navigation CSS classes'
+      nullable: true
+      default_value: ~
+
+    style__copyright_classes:
+      type: string
+      label: 'Copyright region CSS classes'
+      nullable: true
+      default_value: ~
+
+    # Region alignment settings (style__{region}_align).
+
+    # Top region alignment
+    style__top_first_align:
+      type: string
+      label: 'Top first region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__top_second_align:
+      type: string
+      label: 'Top second region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__top_third_align:
+      type: string
+      label: 'Top third region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    # Main region alignment
+    style__sidebar_first_align:
+      type: string
+      label: 'Sidebar first region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__content_align:
+      type: string
+      label: 'Content region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__sidebar_second_align:
+      type: string
+      label: 'Sidebar second region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    # Bottom region alignment
+    style__bottom_first_align:
+      type: string
+      label: 'Bottom first region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__bottom_second_align:
+      type: string
+      label: 'Bottom second region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__bottom_third_align:
+      type: string
+      label: 'Bottom third region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__bottom_fourth_align:
+      type: string
+      label: 'Bottom fourth region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    # Footer region alignment
+    style__footer_first_align:
+      type: string
+      label: 'Footer first region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__footer_second_align:
+      type: string
+      label: 'Footer second region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    style__footer_third_align:
+      type: string
+      label: 'Footer third region alignment'
+      default_value: 'region-left'
+      constraints:
+        Choice:
+          choices:
+            - 'region-left'
+            - 'region-center'
+            - 'region-right'
+
+    # Region vertical alignment settings (style__{region}_valign).
+
+    # Top region vertical alignment
+    style__top_first_valign:
+      type: string
+      label: 'Top first region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__top_second_valign:
+      type: string
+      label: 'Top second region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__top_third_valign:
+      type: string
+      label: 'Top third region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    # Main region vertical alignment
+    style__sidebar_first_valign:
+      type: string
+      label: 'Sidebar first region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__content_valign:
+      type: string
+      label: 'Content region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__sidebar_second_valign:
+      type: string
+      label: 'Sidebar second region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    # Bottom region vertical alignment
+    style__bottom_first_valign:
+      type: string
+      label: 'Bottom first region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__bottom_second_valign:
+      type: string
+      label: 'Bottom second region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__bottom_third_valign:
+      type: string
+      label: 'Bottom third region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__bottom_fourth_valign:
+      type: string
+      label: 'Bottom fourth region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    # Footer region vertical alignment
+    style__footer_first_valign:
+      type: string
+      label: 'Footer first region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__footer_second_valign:
+      type: string
+      label: 'Footer second region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    style__footer_third_valign:
+      type: string
+      label: 'Footer third region vertical alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+
+    # Feature: Body classes — contextual classes on the <body> element.
+    style__body_class_node_id_on:
+      type: boolean
+      label: 'Add content ID body class'
+      default_value: true
+
+    style__body_class_node_type_on:
+      type: boolean
+      label: 'Add content type body class'
+      default_value: true
+
+    style__body_class_taxonomy_on:
+      type: boolean
+      label: 'Add taxonomy term body class'
+      default_value: true
+
+    style__body_class_user_id_on:
+      type: boolean
+      label: 'Add user ID body class'
+      default_value: false
+
+    style__body_class_view_id_on:
+      type: boolean
+      label: 'Add view ID body class'
+      default_value: true
+
+    style__body_class_vocabulary_on:
+      type: boolean
+      label: 'Add vocabulary body class'
+      default_value: true

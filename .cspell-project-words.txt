@@ -1,0 +1,382 @@
+# APEX project dictionary for the drupal.org cspell job.
+#
+# WHY THIS FILE EXISTS (Order 4.3). cspell runs by default in the drupalci
+# GitLab template and this project shipped no dictionary, so the gate was red
+# and nobody had ever seen it run. include.drupalci.main.yml's cspell job runs
+# core/node_modules/.bin/cspell -c .cspell.json, falling back to the template's
+# assets/.cspell.json because this project ships none;
+# scripts/prepare-cspell.php rewrites it and registers this file, whose name is
+# the _CSPELL_DICTIONARY default (include.drupalci.variables.yml).
+#
+# TO REGENERATE after adding code: run `bash scripts/cspell-local.sh`, which
+# reproduces the d.o. job exactly and prints the new word list in this file's
+# own format. Do not hand-add a word without checking it is not a real
+# misspelling -- a dictionary that hides a typo is worse than none.
+# Lowercased and LC_ALL=C sorted, matching the job's own artifact format.
+#
+# AMERICAN ENGLISH, by the maintainer's ruling of 2026-09-23: "we must follow
+# anything american we are in Austin tx". THIS REVERSES the 2026-08-26 decision
+# that his British spellings were deliberate, and the 133 British entries that
+# lived in the 15 project dictionaries were removed the same day -- they had
+# been MASKING the sweep, telling cspell to accept the very words the ruling
+# retires. Strip them and cspell names the remaining occurrences itself, which
+# is why the word list is the instrument and a hand-written map is not:
+# a hand-written map missed neighbour, favourite, summarise and centred.
+#
+# TWO EXCEPTIONS, both deliberate and both load-bearing:
+#   `licence`     -- the maintainer's ruling, same day: "Leave all 'licence'
+#                    alone." The Ubuntu Font Licence is spelled that way
+#                    upstream, BundledFontLicenceDriftTest asserts the literal
+#                    string 'UBUNTU FONT LICENCE Version 1', and
+#                    assets/font-files/LICENCE-CHECKSUMS.txt encodes it in a
+#                    filename. Those are proper nouns, not house style.
+#   `categorised` -- in apex_builder only: the stored config machine name
+#                    `apex_vl_categorised`, referenced by block placements.
+#                    Renaming stored config is not a spelling change.
+#
+# A DICTIONARY CANNOT SUPPRESS A flagWord. The default config forbids a short
+# list outright, so those must be corrected in code -- grey -> gray,
+# whitelist -> allowlist. Do not add a flagWord here; it will not work.
+# Proved by mutation: planting `grey` went red even with `grey` in this file.
+#
+# THIRD-PARTY VENDORED FILES ARE NOT SPELL-CHECKED, via _CSPELL_IGNORE_PATHS in
+# .gitlab-ci.yml -- the Font Awesome 4.7 stylesheet and assets/font-files/**,
+# whose upstream licence texts are byte-pinned by BundledFontLicenceDriftTest.
+# Checking a file we are forbidden to change produces a failure nobody can act
+# on. That is a property of how the job is INVOKED, not a guarantee -- if the
+# invocation ever changes, this header is the first thing to re-check.
+#
+# THIS FILE IS NOT ITSELF SPELL-CHECKED, which is why the header may quote a
+# flagWord: cspell excludes any file registered under dictionaryDefinitions.
+aabbcc
+aabbccddeeff
+aakerlund
+aarticle
+abbink
+accademia
+affordances
+aggregatable
+alaa
+andersson
+ania
+apexpkg
+apexscheme
+apexsearchable
+arcy
+ardi
+argas
+argt
+arqt
+arti
+attributename
+auditprobe
+autofilling
+autoloads
+automators
+autoplays
+autowirer
+autowires
+azeez
+backticked
+barnbrook
+barriecito
+basenames
+behavioural
+bfcache
+bjorn
+blackletter
+bleu
+blinkmacsystemfont
+bootstrapcdn
+bottosson
+brandao
+cadson
+callsite
+celej
+clickjacking
+codesniffer
+colour's
+colourful
+comparables
+consumerless
+contravariance
+coreaccountmenu
+corelint
+createinstance
+cset
+customapex
+cutover
+cyreal
+darkmode
+dedup
+defaultless
+demak
+destructures
+disconfirm
+disjointness
+dnsprefetch
+docblocks
+dont
+driftable
+drupalcode
+dziedzic
+echoai
+ecommerce
+empt
+empting
+enableable
+exfiltration
+fally
+famil
+fataled
+fataling
+fatalled
+fatalling
+fatals
+fcore
+flashwebcenter
+fontworks
+franceschi
+fraunces
+fuenzalida
+fullwidth
+fwatch
+gaber
+galdino
+geswein
+gfex
+gfin
+gfonts
+ghostcategory
+giovagnoli
+girassol
+gradienttransform
+gradientunits
+greppable
+grieshaber
+griesshammer
+gstatic
+haddad
+halvings
+iconned
+ifies
+impallari
+inerney
+inlines
+inspectable
+interactable
+interpolable
+johan
+jonny
+jovanny
+jsonlint
+julieta
+karolina
+keyspace
+koovit
+kruk
+lach
+lastpass
+lemonad
+leuschke
+levien
+licence
+licences
+lightnesses
+loginoverlay
+lohit
+loopless
+lukasz
+maag
+magalhaes
+mainnavigation
+masharov
+matas
+matteson
+maxcdn
+maxresdefault
+mdpx
+megamenu
+mglaman
+milena
+misordered
+mqdefault
+msgbox
+muhafara
+mymodule
+natanael
+navigations
+neighbourhood
+noblanks
+nodelint
+noform
+nosuch
+nosuchcontext
+notahex
+oleg
+ollama
+onlydir
+otten
+ottosson's
+overclaimed
+overclaiming
+pagetitle
+paglinawan
+paintable
+parsehuge
+patric
+peral
+pinhorn
+pospelov
+preconnecting
+preconnects
+preprompt
+prewalk
+pyeof
+qrcode
+quer
+raph
+rasmus
+razzle
+readback
+recalc
+reclass
+recognisably
+redfr
+redisplays
+refetches
+regexed
+reinjected
+rescan
+rescanning
+rescope
+rescoped
+retargeted
+retuned
+riccardo
+rootval
+rossa
+rsplit
+rulebook
+ryoichi
+searchform
+searchoverlay
+selectify
+selectify's
+selectifys
+sergey
+shivammathur
+slideshare
+socialicons
+sorensen
+sorkin
+spacebar
+speculationrules
+spradlin
+srcs
+srem
+staatliches
+standalones
+steblina
+styleipt
+stylele
+stylelele
+stylelelele
+stylelintignore
+subdirs
+subresource
+szymon
+tharique
+throughs
+tickable
+tipografica
+togglable
+travelled
+travelling
+tribby
+tsunekawa
+tunni
+twigcs
+typomondo
+ulanovsky
+unappliable
+uncancelable
+unclassed
+uncollapsed
+unconfigurable
+unconfigured
+uncreatable
+undercase
+unemitted
+unenabled
+unescaper
+unfocusably
+ungated
+ungrade
+unhashed
+unhideable
+unifrakturmaguntia
+unkeyed
+unlayered
+unlim
+unloadable
+unmarks
+unmigrated
+unparked
+unparseable
+unreviewed
+unrot
+unrun
+unsaveable
+unschema'd
+unschemad
+unshifted
+unshifts
+unstored
+unstubbed
+unsubmittable
+untick
+unticked
+unticking
+unticks
+untreed
+unvalidated
+unwired
+updb
+upserts
+urbino
+useraccountmenu
+utilikit
+varghese
+vergara
+vhidden
+vishid
+vvjl
+vvjp
+wagesreiter
+webfonts
+webform
+webforms
+webshare
+workset
+workstream
+wsod
+wsod'd
+wust
+xdeg
+xrem
+xyzxyz
+youtu
+zindex
+بالعالم
+تجريبي
+للاتجاه
+مرحبا
+unpromoted
+UNPROMOTED
+Editoria
+sanitiz
+hostable
+xheavy
+minmax
+wireframes

@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_search_select_options
+    - paragraphs.paragraphs_type.wg_search_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_search_bundle.wg_content_search_select_options
+field_name: wg_content_search_select_options
+entity_type: paragraph
+bundle: wg_search_bundle
+label: 'Choice options'
+description: 'Optional. Each row is one option: the term is the value sent to the results page, the description is the text the visitor sees (the term is shown when it is empty). An "Any" option is always added first.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_definition

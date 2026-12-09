@@ -1,0 +1,24 @@
+# Open Learning — higher-education
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: open-learning
+name: 'Open Learning'
+category: higher-education
+description: |
+  Blue headings, amber links and a green button.
+
+curator:
+  palette:
+    primary:       '#00739c'   # blue — headings, ground tint
+    secondary:     '#e28e3a'   # amber — links
+    accent:        '#2e7c35'   # green — buttons
+    ink_light:     '#e6f0f6'   # ink on dark grounds
+    ink_dark:      '#121c22'   # ink on light grounds
+
+  tags:
+    mood: ['approachable', 'bright']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['online-learning', 'extension']

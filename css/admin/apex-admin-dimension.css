@@ -1,0 +1,408 @@
+/**
+ * @file
+ * APEX Admin - Dimension field component.
+ *
+ * Unified styling for value+unit fields (e.g. "120 px", "1.5 rem").
+ * Color-coded borders indicate unit type: blue=px, green=rem, gray=neutral.
+ * These accent colors are intentional UX indicators, not theme-dependent.
+ *
+ * Usage: Add class="apex-admin-dim" to the container element.
+ * The JS behavior (apex-admin-dimension.js) toggles --unit-px/--unit-rem.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Dimension Field Container
+   ========================================================================== */
+
+.apex-admin-dim {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-block-end: 1rem;
+  padding: 0.75rem;
+  border-radius: var(--apex-admin-radius-md);
+  border-inline-start: var(--apex-admin-border-thick) solid var(--apex-admin-border);
+  transition: border-color var(--apex-admin-duration-base) ease;
+}
+
+/* Unit color indicators - intentional accent colors for UX */
+.apex-admin-dim.apex-admin-dim--unit-px {
+  border-inline-start-color: var(--apex-admin-unit-px);
+}
+
+.apex-admin-dim.apex-admin-dim--unit-rem {
+  border-inline-start-color: var(--apex-admin-unit-rem);
+}
+
+.apex-admin-dim.apex-admin-dim--unit-gray {
+  border-inline-start-color: var(--apex-admin-unit-default);
+}
+
+/* ==========================================================================
+   Label
+   ========================================================================== */
+
+.apex-admin-dim__label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--apex-admin-unit-default-hover);
+  margin-block-end: 0.25rem;
+}
+
+.gin--dark-mode .apex-admin-dim__label {
+  color: var(--apex-admin-text-muted-light);
+}
+
+/* ==========================================================================
+   Inputs Container - value + unit inline
+   ========================================================================== */
+
+.apex-admin-dim__inputs {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+/* Reset Drupal's default form-item wrapper margins */
+.apex-admin-dim__inputs .form-item {
+  margin: 0;
+  padding: 0;
+}
+
+.apex-admin-dim__inputs .form-type--number {
+  display: flex;
+  align-items: start;
+}
+
+/* A validation message (core's, rendered after the spinner inside the
+   number's wrapper) became a one-word-per-line column beside the input.
+   While one shows, the wrapper joins the row and the message takes a line
+   of its own; the input, spinner and unit keep their places. Only then, so
+   a field without an error lays out exactly as before. */
+.apex-admin-dim__inputs:has(.form-item__error-message) {
+  flex-wrap: wrap;
+  column-gap: 0;
+}
+
+.apex-admin-dim__inputs:has(.form-item__error-message) .form-type--number {
+  display: contents;
+}
+
+/* The row gap is dropped above so the spinner stays against its input; every
+   field after the first gets it back as a margin. */
+.apex-admin-dim__inputs:has(.form-item__error-message) .form-type--select:not(:first-child),
+.apex-admin-dim__inputs:has(.form-item__error-message) .form-type--number:not(:first-child) .apex-admin-dim__value {
+  margin-inline-start: 0.5rem;
+}
+
+.apex-admin-dim__inputs .form-item__error-message {
+  flex-basis: 100%;
+  order: 1;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Value Input (number field)
+   ========================================================================== */
+
+.apex-admin-dim__value {
+  /* Native spinner suppressed; see Spin Buttons below. */
+  appearance: textfield;
+  inline-size: 100px;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  border: var(--apex-admin-border-medium) solid var(--apex-admin-border);
+  border-radius: var(--apex-admin-radius-md);
+  transition: border-color var(--apex-admin-duration-base) ease, box-shadow var(--apex-admin-duration-base) ease;
+}
+
+/* Color-coded value borders - px (blue) */
+.apex-admin-dim--unit-px .apex-admin-dim__value {
+  border-color: var(--apex-admin-unit-px);
+}
+
+.apex-admin-dim--unit-px .apex-admin-dim__value:focus {
+  border-color: var(--apex-admin-unit-px-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-px) 25%, transparent);
+  outline: none;
+}
+
+/* Color-coded value borders - rem (green) */
+.apex-admin-dim--unit-rem .apex-admin-dim__value {
+  border-color: var(--apex-admin-unit-rem);
+}
+
+.apex-admin-dim--unit-rem .apex-admin-dim__value:focus {
+  border-color: var(--apex-admin-unit-rem-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-rem) 25%, transparent);
+  outline: none;
+}
+
+/* Gray variant - no unit context (e.g. line-height, style dropdown) */
+.apex-admin-dim--unit-gray .apex-admin-dim__value {
+  border-color: var(--apex-admin-unit-default);
+}
+
+.apex-admin-dim--unit-gray .apex-admin-dim__value:focus {
+  border-color: var(--apex-admin-unit-default-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-default) 25%, transparent);
+  outline: none;
+}
+
+/* ==========================================================================
+   Spin Buttons - built by apex-admin-dimension.js
+
+   The native spinner is replaced because the browser drives it from "step",
+   which must stay "any": step governs both the increment and which typed
+   values are valid, so a real step would reject or round a typed value. Our
+   buttons call the same stepper the arrow keys use (1px or 0.1rem per press).
+   See the STEP CONTRACT in the JS.
+   ========================================================================== */
+
+.apex-admin-dim__value::-webkit-outer-spin-button,
+.apex-admin-dim__value::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.apex-admin-dim__spin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-admin-space-3xs);
+}
+
+.apex-admin-dim__spin-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1rem;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-border);
+  border-radius: var(--apex-admin-radius-sm);
+}
+
+/* The arrow is drawn, not typed: a glyph would be a non-ASCII character in a
+   source file, and an SVG would be a second asset for two triangles. */
+.apex-admin-dim__spin-button::before {
+  content: "";
+  border-inline-start: var(--apex-admin-border-heavy) solid transparent;
+  border-inline-end: var(--apex-admin-border-heavy) solid transparent;
+}
+
+.apex-admin-dim__spin-button--up::before {
+  border-block-end: var(--apex-admin-border-xheavy) solid currentcolor;
+}
+
+.apex-admin-dim__spin-button--down::before {
+  border-block-start: var(--apex-admin-border-xheavy) solid currentcolor;
+}
+
+.apex-admin-dim__spin-button:hover {
+  border-color: var(--apex-admin-unit-default-hover);
+}
+
+/* ==========================================================================
+   Unit Dropdown
+   ========================================================================== */
+
+.apex-admin-dim__unit {
+  inline-size: 70px;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: var(--apex-admin-border-medium) solid var(--apex-admin-border);
+  border-radius: var(--apex-admin-radius-md);
+  background-color: var(--apex-admin-bg);
+  cursor: pointer;
+  transition: border-color var(--apex-admin-duration-base) ease, background-color var(--apex-admin-duration-base) ease;
+}
+
+/* Color-coded unit dropdown - px (blue) */
+.apex-admin-dim--unit-px .apex-admin-dim__unit {
+  border-color: var(--apex-admin-unit-px);
+  color: var(--apex-admin-unit-px);
+  background-color: color-mix(in srgb, var(--apex-admin-unit-px) 5%, transparent);
+}
+
+.apex-admin-dim--unit-px .apex-admin-dim__unit:focus {
+  border-color: var(--apex-admin-unit-px-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-px) 25%, transparent);
+  outline: none;
+}
+
+/* Color-coded unit dropdown - rem (green) */
+.apex-admin-dim--unit-rem .apex-admin-dim__unit {
+  border-color: var(--apex-admin-unit-rem);
+  color: var(--apex-admin-unit-rem);
+  background-color: color-mix(in srgb, var(--apex-admin-unit-rem) 5%, transparent);
+}
+
+.apex-admin-dim--unit-rem .apex-admin-dim__unit:focus {
+  border-color: var(--apex-admin-unit-rem-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-rem) 25%, transparent);
+  outline: none;
+}
+
+/* ==========================================================================
+   Style Dropdown (wider, for border-style etc.)
+   ========================================================================== */
+
+.apex-admin-dim__style-select {
+  inline-size: 140px;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  border: var(--apex-admin-border-medium) solid var(--apex-admin-unit-default);
+  border-radius: var(--apex-admin-radius-md);
+  background-color: var(--apex-admin-bg);
+  cursor: pointer;
+  transition: border-color var(--apex-admin-duration-base) ease;
+}
+
+.apex-admin-dim__style-select:focus {
+  border-color: var(--apex-admin-unit-default-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-default) 25%, transparent);
+  outline: none;
+}
+
+/* ==========================================================================
+   Description / Help Text
+   ========================================================================== */
+
+.apex-admin-dim__description {
+  margin-block-start: 0.25rem;
+}
+
+.apex-admin-dim__description small {
+  font-size: 0.75rem;
+  color: var(--apex-admin-text-muted);
+}
+
+.gin--dark-mode .apex-admin-dim__description small {
+  color: var(--apex-admin-text-muted-light);
+}
+
+/* ==========================================================================
+   Dark Mode - background adjustments
+   ========================================================================== */
+
+.gin--dark-mode .apex-admin-dim__unit {
+  background-color: transparent;
+}
+
+.gin--dark-mode .apex-admin-dim--unit-px .apex-admin-dim__unit {
+  background-color: color-mix(in srgb, var(--apex-admin-unit-px) 10%, transparent);
+}
+
+.gin--dark-mode .apex-admin-dim--unit-rem .apex-admin-dim__unit {
+  background-color: color-mix(in srgb, var(--apex-admin-unit-rem) 10%, transparent);
+}
+
+.gin--dark-mode .apex-admin-dim__style-select {
+  background-color: transparent;
+}
+
+/* ==========================================================================
+   Responsive - stack on small screens
+   ========================================================================== */
+
+@media (max-width: 37.5rem) {
+  .apex-admin-dim__inputs {
+    flex-wrap: wrap;
+  }
+
+  .apex-admin-dim__value {
+    inline-size: 80px;
+  }
+
+  .apex-admin-dim__unit {
+    inline-size: 60px;
+  }
+
+  .apex-admin-dim__style-select {
+    inline-size: 120px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-admin-dim,
+  .apex-admin-dim__value,
+  .apex-admin-dim__unit,
+  .apex-admin-dim__style-select {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-admin-dim {
+    border-inline-start-width: var(--apex-admin-border-heavy);
+  }
+
+  .apex-admin-dim__value,
+  .apex-admin-dim__unit,
+  .apex-admin-dim__style-select {
+    border-width: var(--apex-admin-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-admin-dim {
+    border-inline-start-color: CanvasText;
+  }
+
+  .apex-admin-dim--unit-px {
+    border-inline-start-color: Highlight;
+  }
+
+  .apex-admin-dim--unit-rem {
+    border-inline-start-color: LinkText;
+  }
+
+  .apex-admin-dim__value,
+  .apex-admin-dim__unit,
+  .apex-admin-dim__style-select {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-admin-dim__value:focus,
+  .apex-admin-dim__unit:focus,
+  .apex-admin-dim__style-select:focus {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-admin-dim {
+    border-inline-start-color: #000;
+  }
+
+  .apex-admin-dim__value,
+  .apex-admin-dim__unit,
+  .apex-admin-dim__style-select {
+    border-color: #000;
+    box-shadow: none;
+  }
+}

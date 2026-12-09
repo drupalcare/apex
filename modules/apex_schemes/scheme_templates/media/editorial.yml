@@ -1,0 +1,24 @@
+# Editorial — media
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: editorial
+name: 'Editorial'
+category: media
+description: |
+  Bronze headings, teal links and a red button.
+
+curator:
+  palette:
+    primary:       '#5d3917'   # bronze — headings, ground tint
+    secondary:     '#118186'   # teal — links
+    accent:        '#ab4a7d'   # red — buttons
+    ink_light:     '#f6ede5'   # ink on dark grounds
+    ink_dark:      '#211912'   # ink on light grounds
+
+  tags:
+    mood: ['considered', 'warm']
+    style: ['editorial', 'classic']
+    saturation: ['muted']
+    use_case: ['long-form', 'opinion']

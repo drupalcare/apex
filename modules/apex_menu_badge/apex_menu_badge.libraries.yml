@@ -1,0 +1,9 @@
+badge-admin:
+  css:
+    theme:
+      css/badge-admin.css: {}
+
+badge-front:
+  css:
+    component:
+      css/menu-badge.css: {}

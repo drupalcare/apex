@@ -1,0 +1,9 @@
+name: 'APEX Table'
+type: module
+description: 'Configurable table styles for APEX theme. Separate settings for Views tables, content tables, and system tables with striped, bordered, hover, and compact options.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

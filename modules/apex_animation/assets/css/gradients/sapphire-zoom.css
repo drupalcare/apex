@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Sapphire Zoom gradient animation.
+ *
+ * Gray with red and sapphire.
+ */
+
+.animate-apex-sapphire-zoom,
+body.animate-site-sapphire-zoom a.site-name-link,
+body.animate-title-sapphire-zoom #apex-page .title-text,
+body.animate-title-sapphire-zoom #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #aebcbf, #6e7774, #f7001c, #0f52ba, #444, #3b4d57, #0f52ba, #f7001c, #6e7774, #aebcbf);
+}

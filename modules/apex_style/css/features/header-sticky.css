@@ -1,0 +1,82 @@
+/**
+ * @file
+ * Feature: Sticky header.
+ *
+ * Loaded when style__header_sticky_on is set. The class it styles is printed
+ * by apex_theme's _header.html.twig only while the Primary Navigation region
+ * is empty, so a site with a menu block in that region gets no sticky header
+ * and the two bars never stack.
+ *   .apex-header--sticky - sticky positioning
+ *   .header-shadow - shadow toggled by JS via IntersectionObserver
+ *
+ * @see ApexStyleHooks::pageAttachmentsAlter()
+ * @see js/features/header-sticky.js
+ */
+
+/* ==========================================================================
+   APEX Style: Sticky Header
+   Pattern: .apex-style__[feature]
+   ========================================================================== */
+
+/* Sticky positioning: stays in normal flow (no layout shift). */
+
+.apex-header.apex-header--sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--apex-z-header);
+}
+
+/**
+ * With the header/menu flipped, flip-header-menu.css sets
+ * `position: relative` on `.apex-header` at (0,2,1) so its z-index works.
+ * This file loads only when the sticky header is ON, so it re-asserts sticky
+ * here at (0,3,1). Specificity decides, not attach order: both libraries are
+ * `css.component` and are ordered only by attach sequence.
+ */
+body.apex-style__flip-header-menu .apex-header.apex-header--sticky {
+  position: sticky;
+}
+
+/* Shadow depth cue, added by JS when the header is stuck; uses --apex-shadow-color. */
+
+.apex-header.header-shadow {
+  box-shadow:
+    0 var(--apex-px2) var(--apex-px4) color-mix(in srgb, var(--apex-shadow-color) 10%, transparent);
+  transition: box-shadow var(--apex-transition);
+}
+
+/* Reduced motion - disable shadow transition */
+@media (prefers-reduced-motion: reduce) {
+  .apex-header.header-shadow {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  .apex-header.header-shadow {
+    box-shadow: none;
+    border-block-end: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* Print - disable sticky and shadow */
+@media print {
+  .apex-header.apex-header--sticky,
+  body.apex-style__flip-header-menu .apex-header.apex-header--sticky {
+    position: static;
+  }
+
+  .apex-header.header-shadow {
+    box-shadow: none;
+  }
+}

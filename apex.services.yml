@@ -1,0 +1,289 @@
+services:
+  # Note: OOP hooks in src/Hook/ are auto-discovered in Drupal 11.1+.
+  # No manual registration needed for ApexHooks.
+
+  # Interface aliases for autowiring.
+  Drupal\Core\StringTranslation\TranslationInterface: '@string_translation'
+  Drupal\apex\Service\Feature\ApexFeatureRegistryInterface: '@apex.feature_registry'
+  Drupal\apex\Service\Feature\FeatureFormOrderResolverInterface: '@apex.feature_form_order_resolver'
+  Drupal\apex\Service\ThemeDetectionServiceInterface: '@apex.theme_detection'
+  Drupal\apex\Service\RegionsProviderInterface: '@apex.regions_provider'
+  Drupal\apex\Service\RegionValidatorServiceInterface: '@apex.region_validator'
+  Drupal\apex\Service\RegionBlockStatusServiceInterface: '@apex.region_block_status'
+  Drupal\apex\Service\Cache\CacheManagerInterface: '@apex.cache_manager'
+  Drupal\apex\Service\Security\SvgSanitizerInterface: '@apex.security.svg_sanitizer'
+  Drupal\apex\Service\Security\CssClassValidatorInterface: '@apex.security.css_class_validator'
+  Drupal\apex\Service\Security\CssDimensionSanitizerInterface: '@apex.security.css_dimension_sanitizer'
+  Drupal\apex\Service\Security\CssColorSanitizerInterface: '@apex.security.css_color_sanitizer'
+  Drupal\apex\Service\Security\CssUrlEscaperInterface: '@apex.security.css_url_escaper'
+  Drupal\apex\Service\Security\CssKeywordSanitizerInterface: '@apex.security.css_keyword_sanitizer'
+  Drupal\apex\Service\Breakpoint\SiteBreakpointServiceInterface: '@apex.site_breakpoint'
+  Drupal\apex\Service\FluidScale\FluidScaleCalculatorInterface: '@apex.fluid_scale_calculator'
+  Drupal\apex\Service\Css\ApexInlineCssInjectorInterface: '@apex.css.inline_injector'
+  Drupal\apex\Service\Css\ApexCssFileManagerInterface: '@apex.css.file_manager'
+  Drupal\apex\Service\Css\RegionVariableCssRendererInterface: '@apex.css.region_variable_renderer'
+  Drupal\apex\Service\Color\HexColorInterface: '@apex.color.hex'
+  Drupal\apex\Service\Form\Color\ColorFieldBuilderInterface: '@apex.form.color_field_builder'
+  Drupal\apex\Service\Form\Dimension\DimensionFieldBuilderInterface: '@apex.form.dimension_field_builder'
+  Drupal\apex\Service\Form\Schema\SchemaBoundResolverInterface: '@apex.form.schema_bound_resolver'
+  Drupal\apex\Service\Form\Settings\SettingsDefaultDropperInterface: '@apex.form.settings_default_dropper'
+  Drupal\apex\Service\Width\ResolvedWidthProviderInterface: '@apex.width.resolved_width_provider'
+
+  # Feature Registry — collects all apex.feature_provider tagged services.
+  # Sub-modules self-register by tagging their provider service.
+  # Disabled modules are automatically absent (container excludes their services).
+  apex.feature_registry:
+    class: Drupal\apex\Service\Feature\ApexFeatureRegistry
+    arguments:
+      - !tagged_iterator apex.feature_provider
+
+  # Form order resolver — depends on registry; keeps form-ordering (presentation)
+  # out of the registry (single responsibility).
+  apex.feature_form_order_resolver:
+    class: Drupal\apex\Service\Feature\FeatureFormOrderResolver
+    arguments:
+      - '@apex.feature_registry'
+
+  # Fluid scale calculator - Utopia-style clamp() generation for type and space.
+  apex.fluid_scale_calculator:
+    class: Drupal\apex\Service\FluidScale\FluidScaleCalculator
+
+  # The one owner of the APEX stored hex color form. Deliberately not
+  # CssColorSanitizer, which answers the broader "is this a safe CSS color"
+  # and accepts rgb(), hsl(), keywords and 3- and 8-digit hex, none of which
+  # a schema declaring six digits can store.
+  apex.color.hex:
+    class: Drupal\apex\Service\Color\HexColor
+
+  # Shared color form field builder — the color counterpart of the px/rem
+  # builder below. Owns the textfield, the browser pattern attribute, the
+  # apex-color-input class the shared picker binds to, the #element_validate
+  # server guard, and a #maxlength derived from config schema.
+  apex.form.color_field_builder:
+    class: Drupal\apex\Service\Form\Color\ColorFieldBuilder
+    arguments:
+      - '@apex.form.schema_bound_resolver'
+
+  # Shared px/rem dimension form field builder — one source of truth for the
+  # .apex-admin-dim markup + data-apex-dim-* range attributes consumed by
+  # apex/js/admin/apex-admin-dimension.js.
+  apex.form.dimension_field_builder:
+    class: Drupal\apex\Service\Form\Dimension\DimensionFieldBuilder
+    arguments:
+      - '@string_translation'
+      - '@apex.security.css_dimension_sanitizer'
+
+  # Schema-declared bounds for string fields — the counterpart of the px/rem
+  # builder above, which does this for numbers. A form declaring #maxlength
+  # with no schema Length is stricter than the schema, so a legal import
+  # returns as #default_value and blocks every later save of that form.
+  # See docs/planning/FORM-SCHEMA-BOUND-DRIFT-PLAN.md.
+  apex.form.schema_bound_resolver:
+    class: Drupal\apex\Service\Form\Schema\SchemaBoundResolver
+    arguments:
+      - '@config.typed'
+
+  # Keeps a module's own constants out of THEME.settings. An APEX settings
+  # field renders `stored ?? CONSTANT`, and core's
+  # ThemeSettingsForm::submitForm() saves every value it rendered, so saving a
+  # tab nobody typed in would persist that module's defaults forever.
+  apex.form.settings_default_dropper:
+    class: Drupal\apex\Service\Form\Settings\SettingsDefaultDropper
+    arguments:
+      - '@config.factory'
+
+  # Resolved site width — the one width in force for the page being rendered.
+  # This default implementation answers with the global theme setting only;
+  # apex_width decorates it with the node > type > global cascade. Consumers
+  # inject the interface above and never depend on the sub-module.
+  apex.width.resolved_width_provider:
+    class: Drupal\apex\Service\Width\ResolvedWidthProvider
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Site breakpoint service - provides user-selected breakpoint for responsive CSS.
+  apex.site_breakpoint:
+    class: Drupal\apex\Service\Breakpoint\SiteBreakpointService
+    arguments:
+      - '@config.factory'
+
+  apex.region_mapper:
+    class: Drupal\apex\Service\Block\RegionMapper
+  Drupal\apex\Service\Block\RegionMapperInterface: '@apex.region_mapper'
+
+  apex.block_importer:
+    class: Drupal\apex\Service\Block\BlockImporter
+    arguments:
+      - '@entity_type.manager'
+      - '@module_handler'
+      - '@theme_handler'
+      - '@apex.region_mapper'
+      - '@language_manager'
+      - '@state'
+      - '@apex.theme_detection'
+      - '@logger.channel.apex'
+  Drupal\apex\Service\Block\BlockImporterInterface: '@apex.block_importer'
+
+  apex.integration_library_provider:
+    class: Drupal\apex\Service\Integration\IntegrationLibraryProvider
+    arguments:
+      - '@extension.list.module'
+      - '@module_handler'
+      - '@apex.theme_detection'
+  Drupal\apex\Service\Integration\IntegrationLibraryProviderInterface: '@apex.integration_library_provider'
+
+  apex.theme_detection:
+    class: Drupal\apex\Service\ThemeDetectionService
+    arguments:
+      - '@theme.manager'
+      - '@theme_handler'
+      - '@cache.default'
+
+  apex.regions_provider:
+    class: Drupal\apex\Service\RegionsProvider
+    arguments:
+      - '@config.factory'
+
+  apex.region_validator:
+    class: Drupal\apex\Service\RegionValidatorService
+    arguments:
+      - '@apex.theme_detection'
+
+  apex.region_block_status:
+    class: Drupal\apex\Service\RegionBlockStatusService
+    arguments:
+      - '@entity_type.manager'
+      - '@apex.theme_detection'
+      - '@apex.regions_provider'
+      - '@theme_handler'
+
+  # Cache management service.
+  apex.cache_manager:
+    class: Drupal\apex\Service\Cache\CacheManager
+    arguments:
+      - '@asset.css.collection_optimizer'
+      - '@asset.js.collection_optimizer'
+      - '@asset.query_string'
+      - '@twig'
+      - '@theme.registry'
+      - '@cache.render'
+      - '@cache_tags.invalidator'
+      - '@logger.channel.apex'
+
+  # Security services.
+  apex.security.svg_sanitizer:
+    class: Drupal\apex\Service\Security\SvgSanitizer
+    arguments:
+      - '@logger.channel.apex'
+
+  apex.security.css_class_validator:
+    class: Drupal\apex\Service\Security\CssClassValidator
+    arguments:
+      - '@logger.channel.apex'
+
+  # Sanitizes numeric CSS values (lengths, numbers, times) from config before
+  # modules emit them into dynamic <style> blocks or inline custom properties.
+  apex.security.css_dimension_sanitizer:
+    class: Drupal\apex\Service\Security\CssDimensionSanitizer
+    arguments:
+      - '@logger.channel.apex'
+
+  # The one canonical CSS color-value guard for the whole suite. Any module
+  # emitting a config/user color into CSS sanitizes it through this service.
+  apex.security.css_color_sanitizer:
+    class: Drupal\apex\Service\Security\CssColorSanitizer
+
+  # The one canonical CSS `url()` escaper. Any module concatenating a config
+  # or user URL into a style sheet escapes it here — see the interface for why
+  # a newline in a CSS string is a rule-escape, not a cosmetic issue.
+  apex.security.css_url_escaper:
+    class: Drupal\apex\Service\Security\CssUrlEscaper
+
+  # The one canonical allowlist check for a CSS keyword from config. A select
+  # is not the only writer of its own setting, and schema `Choice` constraints
+  # are never enforced on save in this tree — see the interface.
+  apex.security.css_keyword_sanitizer:
+    class: Drupal\apex\Service\Security\CssKeywordSanitizer
+
+  # CSS utility services.
+  apex.css.inline_injector:
+    class: Drupal\apex\Service\Css\ApexInlineCssInjector
+
+  apex.css.file_manager:
+    class: Drupal\apex\Service\Css\ApexCssFileManager
+    arguments:
+      - '@file_system'
+      - '@asset.query_string'
+      - '@logger.channel.apex'
+      - '%app.root%'
+
+  # Region-scoped CSS variable renderer. Shared by apex_schemes and
+  # apex_color to emit identical selectors + format + layer wrap.
+  apex.css.region_variable_renderer:
+    class: Drupal\apex\Service\Css\RegionVariableCssRenderer
+    arguments:
+      - '@apex.regions_provider'
+
+  logger.channel.apex:
+    parent: logger.channel_base
+    arguments: ['apex']
+
+  apex.twig_extension:
+    class: Drupal\apex\Twig\ApexExtension
+    arguments:
+      - '@apex.region_validator'
+    tags:
+      - { name: 'twig.extension' }
+
+  # Reads default_value out of the assembled apex_theme.settings schema.
+  #
+  # Lives in the parent because the parent assembles that type
+  # (ApexConfigSchemaInfo merges each apex_<module>.theme_settings fragment),
+  # and because the fourteen modules that read settings via
+  # ThemeSettingsAccessTrait depend on `apex` rather than on any sub-module.
+  apex.config.schema_defaults:
+    class: Drupal\apex\Service\Config\SchemaDefaultsResolver
+    arguments:
+      - '@config.typed'
+
+  Drupal\apex\Service\Config\SchemaDefaultsResolverInterface: '@apex.config.schema_defaults'
+
+  # Every APEX module, installed or not, with the features its
+  # <module>.features.yml declares. Read from files, so uninstalled modules
+  # are listed too (the feature registry only sees installed ones).
+  apex.feature_index:
+    class: Drupal\apex\Service\Feature\FeatureIndex
+    arguments:
+      - '@extension.path.resolver'
+      - '@info_parser'
+      - '@module_handler'
+      - '%app.root%'
+  Drupal\apex\Service\Feature\FeatureIndexInterface: '@apex.feature_index'
+
+  # The shared plumbing of the standalone pages (/apex/blueprint,
+  # /apex/patterns, /apex/features): the APEX-theme guard, the document head
+  # and the isolated rendering. Moved here from apex_blueprint so the parent's
+  # own page can use it; apex_blueprint keeps its old service ids as
+  # deprecated wrappers.
+  apex.standalone_document:
+    class: Drupal\apex\Service\Document\StandaloneDocument
+    arguments:
+      - '@apex.theme_detection'
+      - '@renderer'
+      - '@config.factory'
+      - '@language_manager'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@file_url_generator'
+  Drupal\apex\Service\Document\StandaloneDocumentInterface: '@apex.standalone_document'
+
+  # The style sheets a standalone page links: apex_theme's tokens, every
+  # apex.standalone_stylesheet_contributor (a sub-module's palette), the shared
+  # page look, then the calling page's own.
+  apex.standalone_stylesheets:
+    class: Drupal\apex\Service\Document\StandaloneStylesheets
+    arguments:
+      - '@file_url_generator'
+      - '@extension.path.resolver'
+      - '@asset.query_string'
+      - !tagged_iterator apex.standalone_stylesheet_contributor
+  Drupal\apex\Service\Document\StandaloneStylesheetsInterface: '@apex.standalone_stylesheets'

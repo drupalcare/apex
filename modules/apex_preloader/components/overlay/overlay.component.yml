@@ -1,0 +1,130 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Preloader overlay
+description: |
+  Full-page preloader overlay. Single-instance per page (renders an element
+  with id="apex-preloader"). Enum values mirror apex_preloader.schema.yml
+  exactly so the admin's theme settings map 1:1 to props.
+status: experimental
+
+props:
+  type: object
+  required:
+    - style
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Wrapper attributes.
+
+    style:
+      type: string
+      title: Loader style
+      enum: [spinner, text, logo, logo_text]
+      meta:enum:
+        spinner: Dot spinner
+        text: Text
+        logo: Logo
+        logo_text: Logo + text
+      default: spinner
+
+    animation:
+      type: string
+      title: Animation variant
+      description: BEM modifier suffix appended as apex-preloader--animation-<value>.
+      enum: [spinner, pulse, bar, fade_scale]
+      meta:enum:
+        spinner: Spinner
+        pulse: Pulse
+        bar: Bar
+        fade_scale: Fade + scale
+      default: spinner
+
+    transition:
+      type: string
+      title: Exit transition
+      enum: [fade, slide_up, slide_down, slide_left, slide_right, zoom_out, blur]
+      meta:enum:
+        fade: Fade
+        slide_up: Slide up
+        slide_down: Slide down
+        slide_left: Slide left
+        slide_right: Slide right
+        zoom_out: Zoom out
+        blur: Blur
+      default: fade
+
+    progress:
+      type: string
+      title: Progress indicator
+      enum: [none, bar, percentage, both]
+      meta:enum:
+        none: None
+        bar: Progress bar
+        percentage: Percentage text
+        both: Bar + percentage
+      default: none
+
+    progress_position:
+      type: string
+      title: Progress position
+      enum: [above, below]
+      default: below
+
+    hide_on:
+      type: string
+      title: Hide trigger
+      enum: [load, dom_ready]
+      meta:enum:
+        load: Window load
+        dom_ready: DOM ready
+      default: load
+
+    text_text:
+      type: [string, 'null']
+      title: Text content
+      description: |
+        Used when style is text or logo_text. Named text_text to mirror the
+        config schema key preloader__text_text for 1:1 call-site mapping.
+        Nullable so callers can pass preloader_config.text_text directly
+        even when the admin hasn't configured text.
+
+    logo_url:
+      type: [string, 'null']
+      title: Logo URL
+      description: |
+        Used when style is logo or logo_text. Nullable for the same reason
+        as text_text — callers pass the config value directly.
+
+    logo_width:
+      type: integer
+      title: Logo width (px)
+      default: 160
+
+    logo_height:
+      type: integer
+      title: Logo height (px)
+      default: 80
+
+    modifiers:
+      type: array
+      title: Extra modifier classes
+      description: |
+        Applied as apex-preloader--<value>. No enum for wave 1 — free-form
+        string array until concrete modifiers emerge. Add enum on
+        graduation to status: stable.
+      items:
+        type: string
+
+slots:
+  message:
+    title: Welcome message
+    description: |
+      Optional welcome message markup. Component wraps it in
+      .apex-preloader__message with above/below modifier from
+      progress_position.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+    - core/once

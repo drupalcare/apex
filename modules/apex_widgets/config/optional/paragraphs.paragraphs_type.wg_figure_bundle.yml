@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_figure_bundle
+label: 'Figure'
+icon_uuid: null
+icon_default: null
+description: 'One number with its unit, a label saying what it counts, and an optional source. Place several in a grid for a row of figures.'
+behavior_plugins: {  }

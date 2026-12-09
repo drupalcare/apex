@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  THE APEX RULESET. This file is the single source of truth for what "PHPCS
+  clean" means in this project, and it is deliberately SELF-CONTAINED: every
+  path it references resolves from inside modules/apex, so it works identically
+  in this harness and in a drupal.org release tarball.
+
+  It used to be the other way round. modules/apex/phpcs.xml.dist delegated to
+  the harness root with <rule ref="../../phpcs.xml.dist"/> — correct inside the
+  monorepo, and unloadable the moment the module is packaged, because that path
+  is two directories above anything the tarball contains. Meanwhile THIS file
+  had <rule ref="Drupal"/> and <rule ref="DrupalPractice"/> commented out, so
+  the one ruleset that did resolve standalone ran 5 sniffs where the real gate
+  runs 169. A contributor who cloned the packaged project got a green result
+  from a check that was not the project's check. Measured 2026-08-24 as S4-I
+  result 5; fixed here as S4-D.
+
+  Shape decided by measurement, not preference (STAGE-4-CHECKLIST.md § 0a
+  requires a d.o. source AND a contrib project measured from its repository):
+
+  - drupal.org, PHP coding standards + "Using GitLab CI to contribute":
+    https://www.drupal.org/docs/develop/standards/php/php-coding-standards
+    https://www.drupal.org/docs/develop/git/using-gitlab-to-contribute-to-drupal/gitlab-ci
+  - commerce 3.0.x, webform 6.3.x, search_api 8.x-1.x, fetched from the
+    drupalcode GitLab API 2026-08-25: **3 of 3 ship a tracked `phpcs.xml` at
+    the project root**, self-contained, referencing `Drupal` directly and
+    opting out with <exclude name="…">. **0 of 3 ship a `phpcs.xml.dist`.**
+    That is why the standard lives in `phpcs.xml` here and the `.dist`
+    delegator was deleted rather than repaired — there was nothing left for it
+    to do once this file stopped needing the harness.
+
+  The repo-root phpcs.xml.dist now INCLUDES this file and adds only the two
+  exclusions that are about the harness rather than the module. One copy of the
+  rules, one owner (Decision Principle 1).
+-->
+<ruleset name="APEX Design System">
+  <description>APEX coding standards — Drupal + DrupalPractice + APEX sniffs.</description>
+
+  <!-- Scanned when this ruleset is invoked directly from the module root. -->
+  <file>.</file>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <!-- APEX retains @author in file headers; core/contrib standard discourages it. -->
+  <rule ref="Drupal.Commenting.DocComment.AuthorTag">
+    <severity>0</severity>
+  </rule>
+  <!-- DrupalPractice reports @author separately (AuthorFound). -->
+  <rule ref="DrupalPractice.Commenting.AuthorTag">
+    <severity>0</severity>
+  </rule>
+
+  <!-- Markdown and long-form docs: 80 cols is noise for this project. -->
+  <rule ref="Drupal.Files.LineLength.TooLong">
+    <exclude-pattern>*.md</exclude-pattern>
+  </rule>
+
+  <!-- String-backed enum cases align with config paths; renaming would churn the codebase. -->
+  <rule ref="Drupal.NamingConventions.ValidEnumCase">
+    <exclude-pattern>*/src/Form/ApexFormLocation.php</exclude-pattern>
+  </rule>
+
+  <!--
+    Method names may carry two consecutive capitals. Decided 2026-08-28 after
+    measuring, and the measurement is what chose the mechanism.
+
+    The sniff's ScopeNotCamelCaps check is Common::isCamelCaps($name, false,
+    true, $this->strict) — ValidFunctionNameSniff.php:77 — and $strict defaults
+    to TRUE in the parent (CamelCapsFunctionNameSniff.php:79). Strict mode
+    rejects ANY two adjacent capitals, which has nothing to do with camelCase
+    and everything to do with acronyms.
+
+    Measured over modules/apex with tests/ scanned: 379 errors, 373 distinct
+    method names, in 130 files. ZERO of them contain an underscore, and ZERO of
+    them lack a two-capital run — every single one is the English article in a
+    sentence-shaped test name: AS x76, AC x46, AN x39, AR x32
+    (testEveryReadmeStatesACoreVersion). src/ contributes none, before or after.
+
+    So the objection was never "these are not camelCase". Renaming would have
+    meant deleting the word "a" from 373 test names that read as sentences on
+    purpose, and a blanket <exclude> would have thrown away the half of the
+    sniff that still earns its place. Probed both directions on one file
+    carrying both shapes: strict=true flags BOTH; strict=false flags ONLY
+    test_a_snake_case_method. That second line is the reason this is a property
+    and not an exclusion.
+
+    Still stricter than Drupal core, which does not run this sniff at all —
+    core/phpcs.xml.dist is an allowlist ("Only include specific sniffs that
+    pass") and ValidFunctionName appears in it only inside a comment at :110,
+    while its siblings ValidClassName (:113) and ValidVariableName (:116) are
+    listed. Pinned by ValidFunctionNameStrictnessDriftTest.
+  -->
+  <rule ref="Drupal.NamingConventions.ValidFunctionName">
+    <properties>
+      <property name="strict" value="false"/>
+    </properties>
+  </rule>
+
+  <!--
+    Translatable-string semantics are ERRORS here, not warnings.
+
+    Drupal ships these as warnings, and the pre-commit hook runs `phpcs -n`,
+    which discards warnings outright — so as warnings they could never block
+    anything and quietly accumulated. They are not cosmetic:
+
+    - BackslashSingleQuote: `t('the region\'s color')` puts a backslash in
+      the string translators see. Use "double quotes" instead.
+    - ConcatString: a sentence split across `.` concatenation reaches the
+      translation UI as fragments that cannot be reordered, and any markup
+      between them is invisible there. Use one t() with placeholders.
+    - WhiteSpace: leading/trailing spaces inside t() become part of the
+      translatable string and every translator has to reproduce them.
+
+    All three corrupt the string catalogue rather than the code, so nothing
+    fails at runtime and no test catches them. Promoting to error is what
+    makes the rule enforceable.
+  -->
+  <rule ref="Drupal.Semantics.FunctionT">
+    <type>error</type>
+  </rule>
+
+  <!--
+    Rule 22: user-facing strings go through t(). Coder checks the two form
+    keys where a bare literal is most often a user string, #description and
+    #options, but only as WARNINGS, which the commit hook's phpcs -n discards.
+    Promoted to error on 2026-09-26 after a census of 747 shipped files found
+    none of either, with both sniffs proved to fire on a planted literal.
+    Coder's OptionsT only fires when #type precedes #options and the value is
+    followed by a comma, so it is a partial check, not a proof.
+  -->
+  <rule ref="DrupalPractice.General.DescriptionT">
+    <type>error</type>
+  </rule>
+  <rule ref="DrupalPractice.General.OptionsT">
+    <type>error</type>
+  </rule>
+
+  <!-- APEX custom sniffs. Relative to THIS file, so it ships intact. -->
+  <rule ref="./phpcs/Apex/ruleset.xml"/>
+
+  <!--
+    WHICH FILES ARE PHP. Without this, PHPCS falls back to its own defaults,
+    which include .js, .css and .inc, and lints JavaScript and CSS with PHP
+    sniffs. Measured 2026-08-25 when this line was missing: 2,093 errors in 59
+    files, of which 1,508 were "operator spacing" and 461 "upper case constant
+    found" — entirely CSS and JS being read as PHP — while the harness-root
+    ruleset over the same tree was clean at 557 files.
+
+    It is duplicated in the repo-root phpcs.xml.dist ON PURPOSE and cannot be
+    derived away: PHPCS honors the arg element only from the ruleset it was
+    invoked with, never from an included one. So the root file needs its own
+    copy for harness runs and this file needs its own for packaged runs.
+    Pinned by PhpcsExtensionParityDriftTest so the two cannot drift apart.
+  -->
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme"/>
+
+  <!--
+    THE RECURSIVE DOMAIN GUARD DOES NOT APPLY TO TEST FIXTURES.
+
+    This is the ONE sniff carved out for test code, and it is carved out
+    because its premise is absent there rather than because test code is held
+    to a lower standard. The guard exists to protect RUNTIME traversal of
+    arrays whose keys APEX did not write ; Form API, Render API, YAML, config
+    ; where a non-string key silently takes the wrong branch
+    (docs/guides/recursive-domain-guard.md). A test's `foreach` runs over a
+    literal fixture declared three lines above it, so there is no untrusted
+    key to gate and the guard is pure noise.
+
+    Measured 2026-09-01, when the blanket tests/ exclusion below was removed:
+    16 of the 270 hidden errors were this sniff, every one of them a loop over
+    a hardcoded array in the test's own body.
+
+    Modeled on Drupal core, which likewise lints its tests and carves out
+    per-sniff rather than per-path: core/phpcs.xml.dist:93-95 excludes
+    */tests/* from Drupal.Files.LineLength alone, and :274 goes the other way
+    and INCLUDES */tests/* for DeclareStrictTypes.
+  -->
+  <rule ref="Apex.Arrays.RecursiveDomainGuard">
+    <exclude-pattern>*/tests/*</exclude-pattern>
+  </rule>
+
+  <!--
+    TEST CODE IS LINTED. There is no */tests/* exclusion here, and its absence
+    is deliberate ; it was removed 2026-09-01 after being measured.
+
+    It hid 270 errors in 472 test files (260 under modules/apex, 10 under
+    modules/apex_builder), across 31 sniffs, of which phpcbf fixed 213
+    mechanically. Worse than the count: the pre-commit hook resolves this file
+    through the harness root, so a commit staging a source file and a new test
+    reported `1 / 1` ; the test was never read, and nothing said so.
+
+    The decisive argument is that the gate we are aiming at does not have this
+    exclusion. Drupal core lints its own test files (core/phpcs.xml.dist has no
+    blanket tests/ exclusion ; see the per-sniff carve-outs cited above), and
+    the one drupal.org module on this machine with a pipeline that has actually
+    RUN GREEN, cloudflare_purge, ships no phpcs.xml at all, so its green job
+    linted its ten test files under the stock Drupal standard. Keeping the
+    exclusion here would mean the first real d.o. pipeline discovers 270 errors
+    that nothing local could see.
+
+    Pinned by TestsAreLintedDriftTest so it cannot come back unnoticed.
+  -->
+
+  <!-- Exclude common directories -->
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/.git/*</exclude-pattern>
+  <exclude-pattern>*.min.js</exclude-pattern>
+  <exclude-pattern>*.min.css</exclude-pattern>
+</ruleset>

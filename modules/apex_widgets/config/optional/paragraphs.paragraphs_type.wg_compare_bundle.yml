@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_compare_bundle
+label: 'Before and after'
+icon_uuid: null
+icon_default: null
+description: 'One measure before and after a change, with an optional third value such as a target. Each value is a figure with its own label and source.'
+behavior_plugins: {  }

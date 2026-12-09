@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_frame_bundle
+label: 'Product frame'
+icon_uuid: null
+icon_default: null
+description: 'A picture of a software screen made from text: a title bar, a search bar with chips and buttons, and a record of name and value rows. An illustration, not a screenshot; nothing in it is clickable.'
+behavior_plugins: {  }

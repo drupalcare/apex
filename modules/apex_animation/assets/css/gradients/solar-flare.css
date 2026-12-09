@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Solar Flare gradient animation.
+ *
+ * Yellow to red warm tones.
+ */
+
+.animate-apex-solar-flare,
+body.animate-site-solar-flare a.site-name-link,
+body.animate-title-solar-flare #apex-page .title-text,
+body.animate-title-solar-flare #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #fad717, #fa8901, #f43545, #fa8901, #fad717);
+}

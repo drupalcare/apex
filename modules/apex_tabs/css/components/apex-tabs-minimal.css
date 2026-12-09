@@ -1,0 +1,63 @@
+/**
+ * @file
+ * APEX Tab Style: Minimal - Text only with subtle hover.
+ *
+ * Removes all borders and backgrounds. Inactive tabs are dimmed;
+ * hover and active states bring tabs to full opacity.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page .tabs.apex-tabs--minimal > li > a {
+  border: none;
+  background: transparent;
+  color: var(--apex-tab-color);
+  opacity: var(--apex-opacity-secondary);
+  transition: opacity var(--apex-duration-fast) var(--apex-ease-out);
+}
+
+.apex-page .tabs.apex-tabs--minimal > li > a:where(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.apex-page .tabs.apex-tabs--minimal > li.is-active > a {
+  opacity: 1;
+  font-weight: var(--apex-font-semibold);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs.apex-tabs--minimal > li > a {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs.apex-tabs--minimal > li > a {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .tabs.apex-tabs--minimal > li > a {
+    color: LinkText;
+    opacity: 1;
+  }
+
+  .apex-page .tabs.apex-tabs--minimal > li.is-active > a {
+    color: HighlightText;
+    background: Highlight;
+  }
+}
+
+@media print {
+  .apex-page .tabs.apex-tabs--minimal > li > a {
+    opacity: 1;
+    transition: none;
+  }
+}

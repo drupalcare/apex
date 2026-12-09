@@ -1,0 +1,66 @@
+/**
+ * @file
+ * APEX Widgets - Date status.
+ *
+ * Attached from date-status.twig only under an APEX theme (rule 12b). The
+ * closing state is emphasised by weight as well as by its words; nothing
+ * relies on colour. No font-size and no line-height
+ * (plan D6).
+ *
+ * BEM: .apex-wg-date-status
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-date-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-wg-date-status.apex-wg-date-status--closing {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-bold);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-date-status {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-date-status.apex-wg-date-status--closing {
+    color: var(--r-text);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-date-status.apex-wg-date-status--closing {
+    color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-date-status {
+    color: inherit;
+  }
+}
+} /* end @layer apex.components */

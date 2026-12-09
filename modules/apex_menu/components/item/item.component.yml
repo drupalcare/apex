@@ -1,0 +1,213 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Menu item
+description: |
+  Single menu-item <li>. Branches on 6 render cases
+  (expandable_link, expandable_button, nolink, button, link, external)
+  and emits the right inner element (<a> / <button> / <span>), then
+  renders title + optional icon (apex_menu_icon:icon SDC) + optional
+  badge (apex_menu_badge:badge SDC) via embedded include() calls.
+
+  Recursion is EXTERNAL. The SDC emits exactly one <li> with a
+  `{% block below %}` slot at the end for the caller to inject the
+  submenu <ul> via {% embed %}. Menu-type templates
+  (apex-menu--{basic|standard|sidebar|mega}.html.twig) stay classic
+  Twig and own the submenu <ul> class/attribute set — they differ
+  enough between types (mega grid layouts, sidebar orientation) that
+  folding recursion into this SDC would force hardcoded submenu
+  shapes.
+
+  All props come from MenuItemPropsBuilder::fromLink() which converts
+  Drupal menu-tree items + render context into this flat shape.
+  Business rules (link_type derivation, is_linkable, is_external,
+  render_case, BEM flavor selection, aria-current) live in the
+  builder, NOT in this Twig.
+
+  DOM contract preservation is CRITICAL. apex-menu.js + keyboard-nav
+  + mega-menu + mobile-toggler (14 JS files) + 24 CSS files target
+  specific classes / data attributes / ARIA state emitted by this
+  SDC. Do not alter rendered markup without coordinated JS + CSS
+  review.
+status: experimental
+
+props:
+  type: object
+  required:
+    - render_case
+    - title
+    - li_classes
+    - menu_name
+    - menu_level
+    - data_link_type
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Extra wrapper attributes on the <li>.
+
+    render_case:
+      type: string
+      enum: [expandable_link, expandable_button, nolink, button, link, external]
+      description: |
+        Which of the 6 cases to render. Set by
+        MenuItemPropsBuilder::deriveRenderCase().
+
+    title:
+      type: string
+      description: |
+        Title text. MenuItemPropsBuilder coerces Markup / render arrays
+        to string before passing.
+
+    url:
+      type: [string, 'null']
+      description: |
+        URL string for <a href>. Null for nolink / button /
+        expandable_button cases.
+
+    li_classes:
+      type: array
+      description: <li> class list (array of strings).
+
+    link_classes:
+      type: [array, 'null']
+      description: |
+        Inner <a> class list for 'link' / 'external' / 'expandable_link'
+        cases. Null for other cases.
+
+    link_extra_attrs:
+      type: object
+      description: |
+        Extra attributes to emit verbatim on the <a> element, keyed by
+        attribute name. Sourced from `hook_link_alter()` which
+        MenuItemPropsBuilder invokes as part of building these props.
+        Typed props (class/title/target/rel) are NOT included here —
+        those stay on the dedicated props. Typical callers include
+        apex_overlay_login, which adds `data-apex-overlay-login-trigger`
+        + `aria-haspopup` / `aria-controls` so the overlay JS can bind.
+      default: {}
+
+    nolink_classes:
+      type: [array, 'null']
+      description: |
+        <span class="apex-menu__nolink"> class list for 'nolink' case.
+
+    button_classes:
+      type: [array, 'null']
+      description: |
+        <button class="apex-menu__button"> class list for leaf 'button'
+        case.
+
+    expandable_button_classes:
+      type: [array, 'null']
+      description: |
+        <button> class list for 'expandable_button' case.
+
+    system_path:
+      type: string
+      description: data-drupal-link-system-path attribute value.
+
+    in_active_trail:
+      type: boolean
+      default: false
+
+    is_current:
+      type: boolean
+      default: false
+      description: |
+        True when in_active_trail AND this URL matches the current
+        page path. Drives aria-current="page" on the <a>. Set by
+        the builder via current_path_string context.
+
+    target_blank:
+      type: boolean
+      default: false
+      description: |
+        True when the link opens in a new tab (url_target is _blank).
+        Adds the visually hidden "(opens in new tab)" text.
+
+    url_title:
+      type: [string, 'null']
+      description: Pass-through of the URL option 'title' attribute.
+
+    url_target:
+      type: [string, 'null']
+      description: The Target saved on the link; _blank for an external link with none saved.
+
+    url_rel:
+      type: [string, 'null']
+      description: The Rel saved on the link; noopener for a new tab with none saved.
+
+    toggler_selector_value:
+      type: [string, 'null']
+      description: data-drupal-selector value for the toggler button.
+
+    aria_controls:
+      type: [string, 'null']
+      description: Submenu id referenced by aria-controls on the toggler.
+
+    data_menu_item_id:
+      type: [integer, 'null']
+      description: data-menu-item-id on toggler (usually the loop index).
+
+    has_data_parent:
+      type: boolean
+      default: false
+      description: |
+        Emits data-menu-parent="true" on the <li>. Used by basic and
+        sidebar menu types.
+
+    data_link_type:
+      type: string
+      enum: [nolink, button, link]
+      description: data-link-type attribute on the <li>.
+
+    menu_name:
+      type: string
+      title: Menu machine name
+
+    menu_level:
+      type: integer
+      default: 1
+
+    toggler_level_class:
+      type: string
+      enum: [apex-menu__toggler--parent, apex-menu__toggler--child]
+      default: apex-menu__toggler--parent
+
+    svg_icon_markup:
+      type: [string, 'null']
+      description: |
+        Pre-rendered SVG markup for the dropdown arrow icon (used in
+        expandable cases). Null for leaf cases.
+
+    icon:
+      type: [object, 'null']
+      description: |
+        apex_menu_icon:icon props — {svg, position, width, height,
+        color}. Null when the item has no icon.
+
+    badge:
+      type: [object, 'null']
+      description: |
+        apex_menu_badge:badge props — {type, style, text, css_class,
+        text_size, bg_color, text_color}. Null when no badge.
+
+    below_html:
+      type: [string, 'null']
+      description: |
+        Pre-rendered submenu <ul>…</ul> markup for expandable cases.
+        The caller renders its recursive menu_links() call into a Twig
+        `{% set below_html %}…{% endset %}` block and passes the
+        captured Markup here; the SDC outputs it via |raw at the end
+        of the <li> (before </li>) so the submenu ends up as a direct
+        child of the parent <li>, matching the legacy DOM.
+
+        Using a string prop rather than an SDC slot avoids a Twig
+        scope trap where `{% block %}` overrides inside `{% embed %}`
+        lose access to template-level imports like `{% import _self
+        as menus %}` — which broke recursion silently and crashed
+        apex-menu.js when `button.nextElementSibling` came back null.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

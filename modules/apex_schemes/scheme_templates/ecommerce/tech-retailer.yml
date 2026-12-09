@@ -1,0 +1,24 @@
+# Tech Retailer — ecommerce
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: tech-retailer
+name: 'Tech Retailer'
+category: ecommerce
+description: |
+  Slate blue headings, sea green links and a orange button.
+
+curator:
+  palette:
+    primary:       '#005565'   # slate blue — headings, ground tint
+    secondary:     '#359b75'   # sea green — links
+    accent:        '#f4741e'   # orange — buttons
+    ink_light:     '#e5f1f4'   # ink on dark grounds
+    ink_dark:      '#111d20'   # ink on light grounds
+
+  tags:
+    mood: ['practical', 'bright']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['electronics', 'retail']

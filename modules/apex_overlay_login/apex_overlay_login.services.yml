@@ -1,0 +1,13 @@
+services:
+  # Note: OOP hooks in src/Hook/ are auto-discovered in Drupal 11.1+.
+  # Core services (AccountProxyInterface, EntityTypeManagerInterface) have
+  # default autowiring in Drupal core, so no manual aliases needed.
+  _defaults:
+    autowire: true
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_overlay_login.feature_provider:
+    class: Drupal\apex_overlay_login\Feature\ApexOverlayLoginFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

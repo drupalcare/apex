@@ -1,0 +1,20 @@
+/**
+ * @file
+ * dm-sans - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'DM Sans';
+  --apex-font-global-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.dm-sans {
+  font-family: 'DM Sans', var(--apex-font-global-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

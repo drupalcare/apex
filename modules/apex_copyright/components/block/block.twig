@@ -1,0 +1,146 @@
+{#
+  @file
+  APEX copyright block SDC.
+
+  Composite block: logo + copyright text + branding bag + legal links
+  + optional Schema.org LD+JSON.
+
+  Renders apex_copyright:link per legal link, passing is_first + separator so
+  the link SDC emits its separator inside the <li>.
+
+  Block class is `apex-copyright-block`, not bare `apex-copyright`, which the
+  theme's copyright region wrapper already carries. Layout class is
+  `apex-copyright-block--{layout}`. site_logo is Markup, rendered via |raw.
+
+  @see block.component.yml for prop schema.
+#}
+
+{% set _classes = [
+  'apex-copyright-block',
+  'apex-copyright-block--' ~ layout|clean_class,
+  'apex-copyright-block--align-' ~ alignment|clean_class,
+] %}
+{% if branding.formatted_markup %}
+  {% set _classes = _classes|merge(['apex-copyright-block--branding-formatted']) %}
+{% endif %}
+{% if extra_classes %}
+  {% set _classes = _classes|merge([extra_classes]) %}
+{% endif %}
+
+<div{{ attributes.addClass(_classes) }}>
+  {% if schema_org.enabled %}
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "{{ schema_org.type }}",
+    "name": "{{ schema_org.name|e('js') }}",
+    "url": "{{ schema_org.url|e('js') }}"
+    {% if schema_org.registration %},
+    "taxID": "{{ schema_org.registration|e('js') }}"
+    {% endif %}
+  }
+    </script>
+  {% endif %}
+
+  {# The organization name links to organization.url when one is set; every
+     part is auto-escaped. Without a URL, or when the text does not contain
+     the name, the line prints as plain text. #}
+  {% set org_name = organization.name ?? '' %}
+  {% set org_url = organization.url ?? '' %}
+  {% set copyright_line %}
+    {%- if copyright_text and org_url and org_name and org_name in copyright_text -%}
+      {%- set parts = copyright_text|split(org_name, 2) -%}
+      {{- parts[0] -}}<a class="apex-copyright-block__org-link" href="{{ org_url }}">{{ org_name }}</a>{{- parts[1] -}}
+    {%- else -%}
+      {{- copyright_text -}}
+    {%- endif -%}
+  {% endset %}
+
+  <div class="apex-copyright-block__content">
+    {% if layout == 'two-column' %}
+      {# Two-column: primary splits into left (logo+text) and right (branding). #}
+      <div class="apex-copyright-block__primary">
+        <div class="apex-copyright-block__primary-left">
+          {% if branding.show_logo and site_logo %}
+            {# site_logo is Markup from CopyrightBlock::build(); not user input. #}
+            <span class="apex-copyright-block__logo">{{ site_logo|raw }}</span>
+          {% endif %}
+          {% if copyright_text %}
+            <span class="apex-copyright-block__text">{{ copyright_line }}</span>
+          {% endif %}
+        </div>
+        <div class="apex-copyright-block__primary-right">
+          {% if branding.formatted_markup %}
+            {# Already filtered: processed_text output, renderFormattedText(). #}
+            <div class="apex-copyright-block__branding-formatted">{{ branding.formatted_markup|raw }}</div>
+          {% else %}
+            {% if branding.powered_by %}
+              <span class="apex-copyright-block__powered-by">{{ branding.powered_by }}</span>
+            {% endif %}
+            {% if branding.developer %}
+              <span class="apex-copyright-block__developer">
+                {% if branding.developer.url %}
+                  <a href="{{ branding.developer.url }}" target="_blank" rel="noopener noreferrer">{{ branding.developer.name }}<span class="visually-hidden"> {{ '(opens in new tab)'|t }}</span></a>
+                {% else %}
+                  {{ branding.developer.name }}
+                {% endif %}
+              </span>
+            {% endif %}
+          {% endif %}
+          {% if schema_org.registration %}
+            <span class="apex-copyright-block__registration">{{ schema_org.registration }}</span>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      {# Inline / stacked: all primary items in one flow. #}
+      <div class="apex-copyright-block__primary">
+        {% if branding.show_logo and site_logo %}
+          {# site_logo is Markup from CopyrightBlock::build(); not user input. #}
+          <span class="apex-copyright-block__logo">{{ site_logo|raw }}</span>
+        {% endif %}
+        {% if copyright_text %}
+          <span class="apex-copyright-block__text">{{ copyright_line }}</span>
+        {% endif %}
+        {% if branding.formatted_markup %}
+          {# Already filtered: processed_text output, renderFormattedText(). #}
+          <div class="apex-copyright-block__branding-formatted">{{ branding.formatted_markup|raw }}</div>
+        {% else %}
+          {% if branding.powered_by %}
+            <span class="apex-copyright-block__powered-by">{{ branding.powered_by }}</span>
+          {% endif %}
+          {% if branding.developer %}
+            <span class="apex-copyright-block__developer">
+              {% if branding.developer.url %}
+                <a href="{{ branding.developer.url }}" target="_blank" rel="noopener noreferrer">{{ branding.developer.name }}<span class="visually-hidden"> {{ '(opens in new tab)'|t }}</span></a>
+              {% else %}
+                {{ branding.developer.name }}
+              {% endif %}
+            </span>
+          {% endif %}
+        {% endif %}
+        {% if schema_org.registration %}
+          <span class="apex-copyright-block__registration">{{ schema_org.registration }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if legal_links is not empty %}
+      <nav class="apex-copyright-block__links" aria-label="{{ 'Legal links'|t }}">
+        <ul class="apex-copyright-block__links-list">
+          {% for link in legal_links %}
+            {{ include('apex_copyright:link', {
+              link_type: link.type,
+              url: link.url,
+              label: link.label,
+              icon: show_icons ? link.icon : null,
+              new_tab: link.new_tab ?? false,
+              is_first: loop.first,
+              separator: separator,
+            }, false) }}
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_typography
+id: apex_date_l
+label: 'APEX Long'
+locked: false
+pattern: 'g:i A T, D F j, Y'

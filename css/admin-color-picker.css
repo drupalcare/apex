@@ -1,0 +1,346 @@
+/**
+ * @file
+ * Admin Color Picker - APEX Theme Settings.
+ *
+ * This file targets the Drupal admin interface and uses
+ * Gin admin theme CSS variables with fallbacks for non-Gin
+ * environments.
+ *
+ * Styles for the region color picker fields in theme settings form.
+ */
+
+/* Individual color picker card */
+[data-drupal-selector="apex-color-picker"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 224px;
+  width: 100%;
+  flex: 0 0 calc(33.333% - 12px);
+  box-sizing: border-box;
+  padding: 0;
+  position: relative;
+}
+
+/*
+ * Undo the form-item margin, on specificity alone.
+ *
+ * Claro sets `.form-item { margin-block: var(--space-l); }`
+ * (core/themes/claro/css/components/form.css:22) at (0,1,0) and loads after
+ * this file, so the equal-specificity rule above loses on order. The cards
+ * are spaced by the grid's `gap`; scoping to `.form-item` is (0,2,0) and wins.
+ */
+.form-item[data-drupal-selector="apex-color-picker"] {
+  margin: 0;
+}
+
+/* Color picker label - on top */
+[data-drupal-selector="apex-color-picker"] label {
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+  color: var(--gin-color-text, inherit);
+}
+
+/* Color picker wrapper - row of 3 elements */
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: var(--apex-admin-space-xs);
+  width: 100%;
+  max-width: 220px;
+  box-sizing: border-box;
+  padding: var(--apex-admin-space-2xs) var(--apex-admin-space-xs);
+  border-radius: var(--apex-admin-radius-xl);
+  border: var(--apex-admin-border-thin) solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+}
+
+/* Native color input - square picker */
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn,
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"],
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"] {
+  width: 34px;
+  max-width: 34px;
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  line-height: 1;
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"] {
+  padding: var(--apex-admin-space-3xs);
+  border: var(--apex-admin-border-medium) solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+  border-radius: var(--gin-border-s, var(--apex-admin-radius-lg));
+  box-sizing: border-box;
+  cursor: pointer;
+  background: transparent;
+  flex-shrink: 0;
+  transition: border-color var(--apex-admin-duration-base) ease, box-shadow var(--apex-admin-duration-base) ease;
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"]:hover {
+  border-color: var(--gin-color-primary, var(--gin-border-color-focus, currentcolor));
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"]:focus {
+  outline: none;
+  border-color: var(--gin-color-primary, var(--gin-border-color-focus, currentcolor));
+  box-shadow: 0 0 0 2px var(--gin-color-primary-light, rgb(0 0 0 / 0.1));
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border: none;
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: var(--apex-admin-radius-md);
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: var(--apex-admin-radius-md);
+}
+
+/* Text input for hex value */
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"] {
+  min-width: 90px;
+  margin: 0;
+  flex: 1;
+  padding: var(--apex-admin-space-xs) 10px;
+  border: var(--apex-admin-border-thin) solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+  border-radius: var(--gin-border-s, var(--apex-admin-radius-lg));
+  box-sizing: border-box;
+  font-family: var(--gin-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--gin-font-size-s, 13px);
+  font-weight: 400;
+  background-color: var(--gin-bg-layer, var(--gin-bg-item, transparent));
+  color: var(--gin-color-text, inherit);
+  transition: border-color var(--apex-admin-duration-base) ease, box-shadow var(--apex-admin-duration-base) ease;
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"]:hover {
+  border-color: var(--gin-border-color-dark, currentcolor);
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"]:focus {
+  outline: none;
+  border-color: var(--gin-color-primary, var(--gin-border-color-focus, currentcolor));
+  box-shadow: 0 0 0 2px var(--gin-color-primary-light, rgb(0 0 0 / 0.1));
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"]::placeholder {
+  color: var(--gin-color-text-light, var(--gin-color-disabled, inherit));
+  font-style: italic;
+}
+
+/* Clear button - X to reset */
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn {
+  padding: 0 0 3px;
+  border: var(--apex-admin-border-thin) solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+  border-radius: var(--gin-border-s, var(--apex-admin-radius-lg));
+  background: var(--gin-bg-layer, var(--gin-bg-item, transparent));
+  color: var(--gin-color-text-light, var(--gin-color-disabled, inherit));
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--apex-admin-duration-base) ease, color var(--apex-admin-duration-base) ease, border-color var(--apex-admin-duration-base) ease;
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn:hover {
+  background: var(--gin-color-danger, #dc3545);
+  border-color: var(--gin-color-danger, #dc3545);
+  color: #fff;
+}
+
+[data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--gin-color-primary-light, rgb(0 0 0 / 0.1));
+}
+
+/* Empty state - no color set */
+[data-drupal-selector="apex-color-picker"].apex-color-empty .apex-color-picker__wrapper input[type="color"] {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+[data-drupal-selector="apex-color-picker"].apex-color-empty .apex-color-picker__wrapper input[type="text"] {
+  color: var(--gin-color-text-light, var(--gin-color-disabled, inherit));
+  font-style: italic;
+}
+
+[data-drupal-selector="apex-color-picker"].apex-color-empty .apex-color-picker__wrapper .apex-color__clear-btn {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Error message styling */
+[data-drupal-selector="apex-color-picker"] .form-item__error-message {
+  margin-top: var(--apex-admin-space-2xs);
+  font-size: var(--gin-font-size-xs, 12px);
+  color: var(--gin-color-danger, #dc3545);
+}
+
+/* Responsive: Medium screens - 2 columns */
+@media (max-width: 1200px) {
+  [data-drupal-selector="apex-color-picker"] {
+    flex: 0 0 calc(50% - var(--apex-admin-space-xs));
+  }
+}
+
+/* Responsive: Small screens - 1 column */
+@media (max-width: 768px) {
+  [data-drupal-selector="apex-color-picker"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"],
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"],
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn {
+    transition: none;
+  }
+}
+
+/* ============================================================================
+ * Category Legend Header
+ * Displays 4 colored category indicators at the top of color fields.
+ * ============================================================================ */
+
+.apex-color-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--apex-admin-space-s);
+  padding: 12px var(--apex-admin-space-s);
+  margin-block-end: var(--apex-admin-space-s);
+  background-color: var(--gin-bg-layer2, #f6f7f7);
+  border-radius: var(--gin-border-s, var(--apex-admin-radius-lg));
+}
+
+.apex-color-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--apex-admin-space-xs);
+  font-size: var(--gin-font-size-s, 13px);
+  font-weight: 500;
+  color: var(--gin-color-text, #1d2327);
+}
+
+.apex-color-legend__color {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--apex-admin-radius-sm);
+  flex-shrink: 0;
+}
+
+.apex-color-legend__label {
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ * Flat Fields Grid Layout
+ * 3-column grid for all color fields, responsive to 1 column at 992px.
+ * ============================================================================ */
+
+.apex-color__fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--apex-admin-space-s);
+}
+
+.apex-color__fields-grid > * {
+  min-width: 0;
+  align-items: center;
+}
+
+@media (min-width: 38rem) {
+  .apex-color__fields-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 75rem) {
+  .apex-color__fields-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ============================================================================
+ * Field Wrapper with Category Border
+ * 3px left border on .apex-color-picker__wrapper colored by category.
+ * ============================================================================ */
+
+/*
+ * Category-specific border colors.
+ *
+ * These beat the base `[data-drupal-selector="apex-color-picker"]
+ * .apex-color-picker__wrapper` border above on source order (both (0,2,0)).
+ * The literal colors are deliberate: apex_theme's design tokens are not
+ * available on an admin route (docs/requirements/css.md, Admin CSS rule 3).
+ * Category ids are pinned by CategoryStylingContractDriftTest.
+ */
+.apex-color-field__wrapper--background .apex-color-picker__wrapper {
+  border-inline-start: var(--apex-admin-border-xheavy) solid #2271b1;
+}
+
+.apex-color-field__wrapper--links .apex-color-picker__wrapper {
+  border-inline-start: var(--apex-admin-border-xheavy) solid #00a32a;
+}
+
+.apex-color-field__wrapper--menu .apex-color-picker__wrapper {
+  border-inline-start: var(--apex-admin-border-xheavy) solid #dba617;
+}
+
+.apex-color-field__wrapper--buttons .apex-color-picker__wrapper {
+  border-inline-start: var(--apex-admin-border-xheavy) solid #d63638;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper {
+    border-width: var(--apex-admin-border-medium);
+  }
+
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"] {
+    border-width: var(--apex-admin-border-thick);
+    border-style: solid;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper {
+    border-color: CanvasText;
+  }
+
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .apex-color-legend {
+    border: var(--apex-admin-border-thin) solid CanvasText;
+  }
+}
+
+@media print {
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"],
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"],
+  [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,232 @@
+/**
+ * @file
+ * APEX Menu - Standard Responsive Navigation Styles.
+ *
+ * Sidebar layout with accordions and a hamburger toggle below 62rem; a
+ * horizontal menubar with dropdown/flyout submenus (4 tiers) from 62rem.
+ * Hover mode is CSS-only on desktop; click mode uses JS. Depends on
+ * apex-menu-variables.css.
+ *
+ * @see apex-menu--standard.html.twig
+ * @see apex-menu.js
+ * @see apex-menu-mobile.js
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES - STANDARD MENU
+   Extends apex-menu-variables.css
+   ========================================================================== */
+
+/* No type-specific variable overrides needed.
+   All shared tokens inherited from .apex-menu in apex-menu-variables.css.
+   Per-instance overrides via inline style on <nav>. */
+
+/* ==========================================================================
+   BASE LAYOUT - SHARED STYLES
+   Applied to both mobile and desktop
+   ========================================================================== */
+
+.apex-menu--type-standard,
+.apex-menu--type-standard .apex-menu__inner {
+  position: relative;
+}
+
+/* ==========================================================================
+   HAMBURGER - DEFAULT STATE (hidden by default, shown via media query)
+   ========================================================================== */
+
+.apex-menu--type-standard .apex-menu__mobile {
+  display: none;
+}
+
+/* ==========================================================================
+   INTERACTIVE ELEMENTS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > :is(a, span, button) {
+  display: flex;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: var(--apex-menu-transition-interactive);
+}
+
+/* Color/background at (0,0,0) so hover and site overrides win without !important. */
+:where(.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > :is(a, span, button)) {
+  color: var(--r-menu-text, inherit);
+  background-color: var(--r-menu-background, transparent);
+}
+
+:where(.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > :is(a, button) > span) {
+  color: var(--r-menu-text, inherit);
+}
+
+/* Hover / focus / open - normal specificity beats the :where() base. */
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > :is(a, button):is(:hover, :focus-visible),
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > button[aria-expanded="true"] {
+  color: var(--r-menu-text-hover, inherit);
+  background-color: var(--r-menu-background-hover);
+}
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > :is(a, button):is(:hover, :focus-visible) span,
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > button[aria-expanded="true"] span {
+  color: var(--r-menu-text-hover, inherit);
+}
+
+/* ==========================================================================
+   LINK-ONLY ITEMS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item--link > :is(a, span) {
+  display: inline-flex;
+  flex-basis: 100%;
+  inline-size: 100%;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   BUTTON-ONLY ITEMS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item--expandable-button > button {
+  flex-basis: 100%;
+  inline-size: 100%;
+  flex-grow: 1;
+}
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item--expandable-button > button > span.apex-menu__url-title--disabled {
+  position: relative;
+  flex-grow: 1;
+  text-align: start;
+}
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item--expandable-button > button > span.apex-menu__toggler-icon {
+  flex-shrink: 0;
+  /* The same box as a link item's toggle button (toggler size, less this
+     button's own inline padding), so both kinds of parent center their arrow
+     on one line. */
+  inline-size: calc(var(--apex-menu-toggler-size) - 2 * var(--apex-menu-padding-inline));
+  margin-inline-start: var(--apex-menu-gap);
+}
+
+/* ==========================================================================
+   LINK-AND-BUTTON ITEMS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item--expandable-link > a {
+  position: relative;
+  flex-grow: 1;
+  min-inline-size: 0;
+}
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item--expandable-link > button {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--apex-menu-toggler-size);
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: auto;
+}
+
+/* ==========================================================================
+   TOGGLER ICONS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-standard .apex-menu__responsive li:is(.apex-menu__item--expandable-button, .apex-menu__item--expandable-link) > button > span.apex-menu__toggler-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > button.apex-menu__link--disabled > span.apex-menu__url-title--disabled {
+  flex-grow: 1;
+  margin-inline-end: var(--apex-menu-gap);
+  text-align: start;
+}
+
+.apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > .apex-menu__toggler .apex-menu__toggler-icon svg {
+  transition: var(--apex-menu-transition-transform);
+}
+
+/* ==========================================================================
+   FOCUS STATES - SHARED
+   ========================================================================== */
+
+.apex-menu--type-standard .apex-menu__responsive :is(a, button):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-menu-focus-offset);
+}
+
+/* ==========================================================================
+   PRINT STYLES - SHARED
+   ========================================================================== */
+
+@media print {
+  .apex-menu--type-standard .apex-menu__responsive ul.apex-menu__submenu {
+    display: flex !important;
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+  }
+
+  .apex-menu--type-standard .apex-menu__toggler,
+  .apex-menu--type-standard .apex-menu__mobile {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION - SHARED
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu--type-standard .apex-menu__responsive :is(a, button, svg, ul) {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-menu--type-standard .apex-menu__responsive ul.apex-menu__submenu {
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+
+  .apex-menu--type-standard .apex-menu__responsive :is(a, button):focus-visible {
+    outline-width: var(--apex-border-thick);
+    outline-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > :is(a, span, button) {
+    color: LinkText;
+  }
+
+  .apex-menu--type-standard .apex-menu__responsive ul.apex-menu__submenu {
+    border: var(--apex-border-thin) solid CanvasText;
+    background-color: Canvas;
+    box-shadow: none;
+  }
+
+  .apex-menu--type-standard .apex-menu__responsive :is(a, button):focus-visible {
+    outline-color: Highlight;
+  }
+
+  .apex-menu--type-standard .apex-menu__responsive li.apex-menu__item > :is(a, button):hover {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+
+} /* end @layer apex.components */

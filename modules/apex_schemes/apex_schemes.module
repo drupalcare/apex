@@ -1,0 +1,198 @@
+<?php
+
+/**
+ * @file
+ * APEX Schemes module.
+ *
+ * Hooks are in src/Hook/ApexSchemesHooks.php.
+ *
+ * There is deliberately no `scheme_picker` theme hook or procedural preprocess:
+ * the picker is the apex_schemes:picker SDC, composed as a render child inside
+ * SchemePicker::processElement(), where ID generation (HTML::getUniqueId) and
+ * prop coercion live.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_schemes\ColorSchemeInterface;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_cache_flush().
+ *
+ * Procedural wrapper for OOP hook - required during cache rebuild bootstrap.
+ */
+function apex_schemes_cache_flush(): void {
+  if (\Drupal::hasService('cache_tags.invalidator')) {
+    \Drupal::service('cache_tags.invalidator')->invalidateTags(['apex_color_schemes']);
+  }
+
+  // Scheme style sheets are generated files: a rebuild rewrites the ones in
+  // use, which picks up engine code changes the file names cannot see. Only
+  // the selections in use, never all 150 (SchemeStylesheetsInterface).
+  if (\Drupal::hasService('apex_schemes.stylesheets')) {
+    try {
+      \Drupal::service('apex_schemes.stylesheets')->usedUris(TRUE);
+    }
+    catch (\Throwable $e) {
+      \Drupal::logger('apex_schemes')->warning(
+        'Regenerating scheme stylesheets on cache rebuild failed: @message',
+        ['@message' => $e->getMessage()],
+      );
+    }
+  }
+}
+
+/**
+ * Submit handler that generates CSS for a newly selected custom scheme.
+ *
+ * Added by CustomSchemeThemeSettingsSubscriber at priority 20 so it runs after
+ * every other theme-settings alteration, including
+ * apex_schemes_theme_settings_submit(): the generated filename carries a
+ * content hash, so library discovery must be cleared after the file is
+ * written.
+ *
+ * Custom schemes are stored in schemes__active as "custom:{scheme_id}".
+ * Procedural because it is referenced in $form['#submit'].
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_schemes_custom_scheme_submit(array &$form, FormStateInterface $form_state): void {
+  $schemeId = $form_state->getValue('schemes__active');
+
+  if (empty($schemeId) || !is_string($schemeId)) {
+    return;
+  }
+
+  if (!str_starts_with($schemeId, 'custom:')) {
+    return;
+  }
+
+  $customSchemeId = substr($schemeId, strlen('custom:'));
+
+  if ($customSchemeId === '') {
+    return;
+  }
+
+  if (!\Drupal::hasService('apex_schemes.custom_scheme_css_generator')) {
+    return;
+  }
+
+  try {
+    $storage = \Drupal::entityTypeManager()->getStorage('color_scheme');
+    $scheme = $storage->load($customSchemeId);
+
+    if ($scheme instanceof ColorSchemeInterface) {
+      \Drupal::service('apex_schemes.custom_scheme_css_generator')
+        ->generate($scheme);
+    }
+
+    _apex_schemes_clear_scheme_caches();
+  }
+  catch (\Exception $e) {
+    \Drupal::logger('apex_schemes')->error(
+      'Failed to generate CSS for custom scheme: @message',
+      ['@message' => $e->getMessage()],
+    );
+  }
+}
+
+/**
+ * Clears the caches that decide which scheme style sheet is served.
+ *
+ * Used by the procedural submit handler.
+ */
+function _apex_schemes_clear_scheme_caches(): void {
+  if (\Drupal::hasService('apex_schemes.registry')) {
+    try {
+      \Drupal::service('apex_schemes.registry')->clearCache();
+    }
+    catch (\Exception $e) {
+      // Silently fail if the registry isn't available.
+    }
+  }
+
+  if (\Drupal::hasService('library.discovery')) {
+    try {
+      \Drupal::service('library.discovery')->clear();
+    }
+    catch (\Exception $e) {
+      // Silently fail if library discovery isn't available.
+    }
+  }
+
+  if (\Drupal::hasService('cache_tags.invalidator')) {
+    try {
+      \Drupal::service('cache_tags.invalidator')
+        ->invalidateTags(['rendered']);
+    }
+    catch (\Exception $e) {
+      // Silently fail.
+    }
+  }
+}
+
+/**
+ * Submit handler for theme settings form.
+ *
+ * Clears caches so library changes take effect and removes temporary form
+ * values that must not be saved. Procedural because it is referenced in form
+ * #submit.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_schemes_theme_settings_submit(array &$form, FormStateInterface $form_state): void {
+  // Get theme name from form state.
+  $build_info = $form_state->getBuildInfo();
+  $theme = $build_info['args'][0] ?? NULL;
+
+  if ($theme) {
+    // Clean up temporary form values: the per-category scheme selects save
+    // their values directly to config, but only schemes__active should be
+    // persisted (only `{module_suffix}__` keys are saved).
+    $config = \Drupal::configFactory()->getEditable($theme . '.settings');
+    $registry = \Drupal::hasService('apex_schemes.registry')
+      ? \Drupal::service('apex_schemes.registry')
+      : NULL;
+
+    if ($registry) {
+      // Remove all category-specific keys that were saved incorrectly.
+      $categories = $registry->getCategories();
+      foreach ($categories as $category) {
+        $config->clear($category);
+      }
+      // Also remove the 'custom' key if it was saved.
+      $config->clear('custom');
+    }
+
+    // Remove temporary nested values from per-category selects.
+    // These use #parents => ['schemes_temp', $category] to avoid polluting
+    // the top-level config, but we should clean them up anyway.
+    $config->clear('schemes_temp');
+
+    $config->save();
+  }
+
+  // Clear only what decides which scheme style sheet is served. The scheme
+  // libraries are built in hook_library_info_build() and cached, so discovery
+  // is rebuilt, and the registry caches the data that build reads.
+  //
+  // Do not also flush cache.render or the asset collection optimizers: that
+  // discards every rendered page and CSS/JS aggregate site-wide. Core does the
+  // rest: a changed asset list is a changed aggregate cache key
+  // (AssetGroupSetHashTrait::generateHash() folds in each item's `data`), and
+  // the config save invalidates `config:{theme}.settings`, a tag the rendered
+  // page carries.
+  \Drupal::service('library.discovery')->clear();
+
+  // Clear registry cache.
+  if (\Drupal::hasService('apex_schemes.registry')) {
+    \Drupal::service('apex_schemes.registry')->clearCache();
+  }
+}

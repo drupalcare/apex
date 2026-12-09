@@ -1,0 +1,126 @@
+# Schema for apex_performance theme settings.
+
+apex_apex_performance.theme_settings:
+  type: mapping
+  mapping:
+    # Content visibility: apply content-visibility: auto to offscreen regions.
+    performance__content_visibility_on:
+      type: boolean
+      label: 'Enable content visibility optimization'
+      default_value: false
+
+    # Sizes auto: add sizes="auto" to lazy-loaded images.
+    performance__sizes_auto_on:
+      type: boolean
+      label: 'Enable sizes auto for lazy-loaded images'
+      default_value: false
+
+    # Speculation rules: prefetch/prerender navigations.
+    performance__speculation_rules_on:
+      type: boolean
+      label: 'Enable speculation rules'
+      default_value: false
+
+    # Speculation rules mode: prefetch or prerender.
+    performance__speculation_rules_mode:
+      type: string
+      label: 'Speculation rules mode'
+      default_value: 'prefetch'
+      constraints:
+        Choice:
+          choices:
+            - 'prefetch'
+            - 'prerender'
+
+    # Speculation rules eagerness level.
+    performance__speculation_rules_eagerness:
+      type: string
+      label: 'Speculation rules eagerness'
+      default_value: 'moderate'
+      constraints:
+        Choice:
+          choices:
+            - 'conservative'
+            - 'moderate'
+            - 'eager'
+
+    # Speculation rules URL exclude patterns (comma-separated).
+    performance__speculation_rules_exclude:
+      type: string
+      label: 'Speculation rules exclude patterns'
+      default_value: ''
+
+    # Resource hints: preconnect/dns-prefetch for external origins.
+    performance__resource_hints_on:
+      type: boolean
+      label: 'Enable resource hints'
+      default_value: false
+
+    # Resource hints origins (comma-separated URLs).
+    performance__resource_hints_origins:
+      type: string
+      label: 'Resource hints origins'
+      default_value: ''
+
+    # Font metric overrides: reduce CLS from web fonts.
+    performance__font_metric_overrides_on:
+      type: boolean
+      label: 'Enable font metric overrides'
+      default_value: false
+
+    # Embed facades: lightweight placeholders for third-party embeds.
+    performance__embed_facades_on:
+      type: boolean
+      label: 'Enable embed facades'
+      default_value: false
+
+    # Embed facades: YouTube facade.
+    performance__embed_facades_youtube_on:
+      type: boolean
+      label: 'Enable YouTube embed facade'
+      default_value: false
+
+    # Embed facades: Vimeo facade.
+    performance__embed_facades_vimeo_on:
+      type: boolean
+      label: 'Enable Vimeo embed facade'
+      default_value: false
+
+    # Embed facades: custom selector for additional embeds.
+    performance__embed_facades_custom_selector:
+      type: string
+      label: 'Custom embed facade selector'
+      default_value: ''
+
+    # Embed facades: display mode.
+    performance__embed_facades_display:
+      type: string
+      label: 'Embed facade display mode'
+      default_value: 'thumbnail'
+      constraints:
+        Choice:
+          choices:
+            - 'thumbnail'
+            - 'thumbnail_logo'
+            - 'logo'
+            - 'play'
+
+    # Embed facades: play button style (provider-branded or minimal).
+    performance__embed_facades_play_style:
+      type: string
+      label: 'Embed facade play button style'
+      default_value: 'provider'
+      constraints:
+        Choice:
+          choices:
+            - 'provider'
+            - 'minimal'
+
+# Third-party settings on image style config entities.
+image.style.*.third_party.apex_performance:
+  type: mapping
+  label: 'APEX Performance settings'
+  mapping:
+    lcp_preload:
+      type: boolean
+      label: 'Enable LCP preload for this image style'

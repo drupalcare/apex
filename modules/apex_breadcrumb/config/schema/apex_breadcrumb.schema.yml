@@ -1,0 +1,26 @@
+# Schema for apex_breadcrumb theme settings.
+#
+# The default_value entries below mirror the canonical constants in
+# \Drupal\apex_breadcrumb\ApexBreadcrumbDefaults. YAML cannot reference
+# PHP, so ApexBreadcrumbDefaultsDriftTest asserts each stays in sync.
+
+apex_apex_breadcrumb.theme_settings:
+  type: mapping
+  mapping:
+    # Show current page title in breadcrumb trail.
+    breadcrumb__current_page_on:
+      type: boolean
+      label: 'Show current page title in breadcrumb'
+      default_value: false
+
+    # Show the parent pages from the URL path.
+    breadcrumb__parents_on:
+      type: boolean
+      label: 'Show parent pages in breadcrumb'
+      default_value: false
+
+    # Enable horizontal scrolling for long breadcrumbs.
+    breadcrumb__scroll_on:
+      type: boolean
+      label: 'Enable horizontal scrolling for long breadcrumbs'
+      default_value: false

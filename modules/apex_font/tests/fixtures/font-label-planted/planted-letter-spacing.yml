@@ -1,0 +1,5 @@
+# Planted: a letter-spacing value that ends the declaration.
+label: Planted Spacing
+letter_spacing:
+  body: normal
+  heading: '0.01em;}body{color:red'

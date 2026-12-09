@@ -1,0 +1,27 @@
+{#
+  APEX Layout Builder: Card Horizontal.
+
+  Uses region_attributes so Layout Builder can inject editing classes,
+  data-region attributes, and ARIA labels for the editing interface.
+
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{{ attach_library('apex_layout_builder/layouts') }}
+{% if content %}
+  <div{{ attributes.addClass('apex-layout-builder', 'apex-layout-builder--card-horizontal') }}>
+
+    {% if content.media %}
+      <div{{ region_attributes.media.addClass('layout__region', 'apex-layout-builder__region', 'apex-layout-builder__card-media') }}>
+        {{ content.media }}
+      </div>
+    {% endif %}
+
+    {% if content.content %}
+      <div{{ region_attributes.content.addClass('layout__region', 'apex-layout-builder__region', 'apex-layout-builder__card-content') }}>
+        {{ content.content }}
+      </div>
+    {% endif %}
+
+  </div>
+{% endif %}

@@ -1,0 +1,62 @@
+services:
+  # Logger channel for injector module.
+  logger.channel.apex_injector:
+    parent: logger.channel_base
+    arguments: ['apex_injector']
+
+  # Theme Settings EventSubscriber.
+  # Creates Code Injection accordion with CSS/JS injection fields.
+  # Reads content from files, writes on form submit.
+  apex_injector.theme_settings_subscriber:
+    class: Drupal\apex_injector\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_injector.file_manager'
+      - '@apex_injector.sanitizer'
+      - '@config.factory'
+      - '@current_user'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Injector Options Provider Service.
+  apex_injector.options_provider:
+    class: Drupal\apex_injector\Service\Injector\InjectorOptionsProvider
+
+  # Injector Sanitizer Service.
+  apex_injector.sanitizer:
+    class: Drupal\apex_injector\Service\Injector\InjectorSanitizer
+
+  # Injector File Manager Service.
+  # Handles reading, writing, deleting files in public://apex_injector/.
+  apex_injector.file_manager:
+    class: Drupal\apex_injector\Service\Injector\InjectorFileManager
+    arguments:
+      - '@file_system'
+      - '@logger.channel.apex_injector'
+      - '@apex.css.file_manager'
+      - '@library.discovery'
+      - '@apex_injector.options_provider'
+
+  # Injector Attacher Service.
+  # Attaches libraries based on enable flags and file existence.
+  apex_injector.attacher:
+    class: Drupal\apex_injector\Service\Injector\InjectorAttacher
+    arguments:
+      - '@apex_injector.file_manager'
+      - '@apex_injector.sanitizer'
+      - '@Drupal\apex\Service\Css\ApexInlineCssInjectorInterface'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_injector\Service\Injector\InjectorAttacherInterface: '@apex_injector.attacher'
+  Drupal\apex_injector\Service\Injector\InjectorFileManagerInterface: '@apex_injector.file_manager'
+  Drupal\apex_injector\Service\Injector\InjectorSanitizerInterface: '@apex_injector.sanitizer'
+  Drupal\apex_injector\Service\Injector\InjectorOptionsProviderInterface: '@apex_injector.options_provider'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_injector.feature_provider:
+    class: Drupal\apex_injector\Feature\ApexInjectorFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

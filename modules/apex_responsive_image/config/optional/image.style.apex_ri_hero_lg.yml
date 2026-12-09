@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_hero_lg
+label: 'APEX Hero LG 1440x810'
+effects:
+  cbe39218-bc8b-4f25-9069-f5ad56509adb:
+    uuid: cbe39218-bc8b-4f25-9069-f5ad56509adb
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  06bd1261-38d0-46eb-ba84-bb0704445308:
+    uuid: 06bd1261-38d0-46eb-ba84-bb0704445308
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1440
+      height: 810
+      anchor: center-center

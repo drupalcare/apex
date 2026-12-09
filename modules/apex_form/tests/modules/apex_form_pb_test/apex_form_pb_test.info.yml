@@ -1,0 +1,8 @@
+name: 'APEX Form PB revert test'
+type: module
+description: 'Test fixture: a page with the paragraphs_bundles library, a button, a webform-style submit and a resizable textarea.'
+package: Testing
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - paragraphs_bundles:paragraphs_bundles
+hidden: true

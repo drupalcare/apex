@@ -1,0 +1,18 @@
+# Galactic Stone -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in galactic-stone--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: galactic-stone--light-dark
+name: 'Galactic Stone'
+category: galactic-and-celestial-themes
+mode: mixed
+description: 'Blue-gray stone over a light page, cool as weathered granite.'
+palette:
+  primary: '#606e71'
+  secondary: '#4c4943'
+  accent: '#31383a'
+  ink_light: '#eff1f2'
+  ink_dark: '#121415'

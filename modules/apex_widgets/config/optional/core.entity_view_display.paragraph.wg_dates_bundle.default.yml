@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_dates_bundle.wg_content_dates_place
+    - field.field.paragraph.wg_dates_bundle.wg_content_dates_range
+    - paragraphs.paragraphs_type.wg_dates_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_dates_bundle.default
+targetEntityType: paragraph
+bundle: wg_dates_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_dates_place: true
+  wg_content_dates_range: true

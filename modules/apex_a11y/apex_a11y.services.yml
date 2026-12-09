@@ -1,0 +1,22 @@
+services:
+  # Event subscriber for theme settings form (priority 40: after display settings).
+  apex_a11y.theme_settings_subscriber:
+    class: Drupal\apex_a11y\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex.theme_detection'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
+    tags:
+      - { name: event_subscriber }
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # Interface alias for autowiring (required for OOP hooks).
+  Drupal\apex\Service\ThemeDetectionServiceInterface: '@apex.theme_detection'
+
+  # Feature Registry provider, collected via the apex.feature_provider tag.
+  apex_a11y.feature_provider:
+    class: Drupal\apex_a11y\Feature\ApexA11yFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

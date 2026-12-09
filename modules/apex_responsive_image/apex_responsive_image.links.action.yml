@@ -1,0 +1,5 @@
+entity.apex_responsive_image_mode.add_form:
+  route_name: entity.apex_responsive_image_mode.add_form
+  title: 'Add APEX Responsive Image Mode'
+  appears_on:
+    - entity.apex_responsive_image_mode.collection

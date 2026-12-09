@@ -1,0 +1,39 @@
+# The explicit, per-format "Add / Remove APEX styles" action (owner,
+# 2026-10-07): APEX never writes a text format by itself. Only Basic HTML and
+# Full HTML match; access is core's own "update" access on the format
+# (administer filters), AND the format's editor must be CKEditor 5
+# (ApexStylesConfirmForm::access()). The confirm POST carries the Form API
+# token.
+apex_form.styles_add:
+  path: '/admin/config/content/formats/manage/{filter_format}/apex-styles/add'
+  defaults:
+    _form: '\Drupal\apex_form\Form\ApexStylesConfirmForm'
+    _title: 'Add APEX styles'
+    op: add
+  requirements:
+    filter_format: 'basic_html|full_html'
+    _entity_access: 'filter_format.update'
+    _custom_access: '\Drupal\apex_form\Form\ApexStylesConfirmForm::access'
+    _module_dependencies: 'ckeditor5'
+  options:
+    _admin_route: TRUE
+    parameters:
+      filter_format:
+        type: entity:filter_format
+
+apex_form.styles_remove:
+  path: '/admin/config/content/formats/manage/{filter_format}/apex-styles/remove'
+  defaults:
+    _form: '\Drupal\apex_form\Form\ApexStylesConfirmForm'
+    _title: 'Remove APEX styles'
+    op: remove
+  requirements:
+    filter_format: 'basic_html|full_html'
+    _entity_access: 'filter_format.update'
+    _custom_access: '\Drupal\apex_form\Form\ApexStylesConfirmForm::access'
+    _module_dependencies: 'ckeditor5'
+  options:
+    _admin_route: TRUE
+    parameters:
+      filter_format:
+        type: entity:filter_format

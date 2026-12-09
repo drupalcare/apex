@@ -1,0 +1,20 @@
+/**
+ * @file
+ * comfortaa - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Comfortaa';
+  --apex-font-global-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.comfortaa {
+  font-family: Comfortaa, var(--apex-font-global-fallback, cursive);
+}
+
+} /* end @layer apex.base */

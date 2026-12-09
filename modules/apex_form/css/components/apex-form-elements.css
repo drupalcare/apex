@@ -1,0 +1,1216 @@
+/**
+ * @file
+ * APEX Form: Form Element Styles.
+ *
+ * Styling for Drupal form elements. Colors come from the --r-* region
+ * variables; layout tokens are --apex-form-* variables, overridable through
+ * <style data-apex-form> on .apex-page when auto mode is off.
+ *
+ * @package apex_form
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   FORM ITEM WRAPPER
+   ========================================================================== */
+
+.form-item {
+  margin-block-end: var(--apex-space-s);
+}
+
+/* Remove margin from last form item in a group */
+.form-wrapper > .form-item:last-child,
+.fieldset-wrapper > .form-item:last-child,
+.details-wrapper > .form-item:last-child {
+  margin-block-end: 0;
+}
+
+/* An entity-form field widget wraps its single form item in its own
+   .form-wrapper, so the rule above zeroed every field's margin and fields
+   touched (visible once float labels move the label inside the input). The
+   widget's wrapper carries the spacing instead, except at a group's end. */
+.form-wrapper[class*="field--widget-"] {
+  margin-block-end: var(--apex-space-s);
+}
+
+.fieldset-wrapper > .form-wrapper[class*="field--widget-"]:last-child,
+.details-wrapper > .form-wrapper[class*="field--widget-"]:last-child {
+  margin-block-end: 0;
+}
+
+/* ==========================================================================
+   LABELS
+   ========================================================================== */
+
+.form-item > label {
+  margin-block-end: var(--apex-space-3xs);
+  font-weight: var(--apex-font-medium);
+  color: var(--r-text);
+}
+
+/* Required indicator */
+.form-required::after {
+  content: " *";
+  color: var(--r-link);
+  font-weight: var(--apex-font-bold);
+}
+
+/* ==========================================================================
+   DESCRIPTION / HELP TEXT
+   ========================================================================== */
+
+.form-item .description {
+  margin-block-start: var(--apex-space-3xs);
+  font-size: var(--apex-text-xs);
+  line-height: var(--apex-leading-relaxed);
+  color: var(--r-text);
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* ==========================================================================
+   PREFIX / SUFFIX
+   ========================================================================== */
+
+.field-prefix,
+.field-suffix {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--apex-space-3xs);
+  font-size: var(--apex-text-xs);
+  color: var(--r-text);
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* Keep prefix/suffix on one row with the input; label and description break
+   to their own lines via flex-basis: 100%. */
+.form-item:has(.field-prefix),
+.form-item:has(.field-suffix) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--apex-space-3xs);
+}
+
+.form-item:has(.field-prefix) > label,
+.form-item:has(.field-suffix) > label,
+.form-item:has(.field-prefix) .description,
+.form-item:has(.field-suffix) .description {
+  flex-basis: 100%;
+}
+
+/* Override the base theme's display:block + inline-size:100% so the input
+   joins the flex row; flex-basis:0% lets flex-grow control width. */
+.form-item:has(.field-prefix) .apex-input,
+.form-item:has(.field-suffix) .apex-input {
+  display: inline-flex;
+  flex: 1 1 0%;
+  min-inline-size: 4ch;
+  inline-size: auto;
+}
+
+/* ==========================================================================
+   ERROR STATES
+   ========================================================================== */
+
+.form-item--error .apex-input,
+.form-item--error .apex-textarea,
+.form-item--error .apex-select {
+  border-color: var(--apex-form-error-color, var(--apex-msg-error));
+  box-shadow: 0 0 0 var(--apex-border-thin) var(--apex-form-error-color, var(--apex-msg-error));
+}
+
+.form-item--error .apex-input:focus,
+.form-item--error .apex-textarea:focus,
+.form-item--error .apex-select:focus {
+  border-color: var(--apex-form-error-color, var(--apex-msg-error));
+  box-shadow: 0 0 0 var(--apex-focus-ring-width) color-mix(in srgb, var(--apex-form-error-color, var(--apex-msg-error)) 25%, transparent);
+}
+
+.form-item--error-message {
+  margin-block-start: var(--apex-space-3xs);
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-2xs);
+  font-size: var(--apex-text-xs);
+  color: var(--apex-form-error-color, var(--apex-msg-error));
+  background-color: color-mix(in srgb, var(--apex-form-error-color, var(--apex-msg-error)) 5%, transparent);
+  border-radius: var(--apex-form-radius);
+}
+
+/* ==========================================================================
+   CLIENT-SIDE VALIDATION FEEDBACK (:user-invalid)
+   ==========================================================================
+   :user-invalid matches after the user interacts and the HTML5 validation
+   attributes Drupal already emits fail. It uses the same --apex-msg-error as
+   .form-item--error. :user-valid is deliberately not styled.
+   ========================================================================== */
+
+.apex-input:user-invalid,
+.apex-textarea:user-invalid,
+.apex-select:user-invalid {
+  border-color: var(--apex-form-error-color, var(--apex-msg-error));
+  box-shadow: 0 0 0 var(--apex-border-thin) var(--apex-form-error-color, var(--apex-msg-error));
+}
+
+.apex-input:user-invalid:focus,
+.apex-textarea:user-invalid:focus,
+.apex-select:user-invalid:focus {
+  border-color: var(--apex-form-error-color, var(--apex-msg-error));
+  box-shadow: 0 0 0 var(--apex-focus-ring-width) color-mix(in srgb, var(--apex-form-error-color, var(--apex-msg-error)) 25%, transparent);
+}
+
+/* ==========================================================================
+   DISABLED STATES
+   ========================================================================== */
+
+.form-disabled .apex-input,
+.form-disabled .apex-textarea,
+.form-disabled .apex-select,
+.form-disabled .apex-check,
+.form-disabled .apex-radio {
+  opacity: var(--apex-opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-disabled > label {
+  opacity: var(--apex-opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   CHECKBOX & RADIO - WRAPPER ALIGNMENT
+   ==========================================================================
+   The input precedes its label inside .form-type-checkbox / -radio; flex
+   aligns them, and em sizes track the theme's font-size and line-height.
+   ========================================================================== */
+
+.form-type-checkbox,
+.form-type-radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 0.5em;
+}
+
+/* Center the box on the first line of text: (1.5em - 1.125em) / 2. */
+.form-type-checkbox > .apex-check,
+.form-type-radio > .apex-radio {
+  flex-shrink: 0;
+  margin-block-start: 0.1875em;
+}
+
+@supports (margin-block-start: 1lh) {
+  .form-type-checkbox > .apex-check,
+  .form-type-radio > .apex-radio {
+    margin-block-start: calc((1lh - 1.125em) / 2);
+  }
+}
+
+/* Label sits next to the checkbox/radio */
+.form-type-checkbox > label.option,
+.form-type-radio > label.option {
+  flex: 1;
+  min-inline-size: 0;
+  margin-block-end: 0;
+  gap: 0;
+}
+
+/* Description takes full row below */
+.form-type-checkbox > .description,
+.form-type-radio > .description {
+  flex-basis: 100%;
+}
+
+/* ==========================================================================
+   CHECKBOX & RADIO - CUSTOM APPEARANCE
+   ==========================================================================
+   Custom appearance for .apex-check and .apex-radio elements.
+   Sizes use em so they scale with the current font-size context.
+   ========================================================================== */
+
+.apex-check,
+.apex-radio {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  margin: 0;
+  color: var(--r-link);
+  background-color: var(--r-form-background, var(--r-background));
+  border: var(--apex-form-border-width) var(--apex-form-border-style, solid) var(--apex-form-border-color);
+  cursor: pointer;
+  transition: border-color var(--apex-transition),
+              background-color var(--apex-transition),
+              box-shadow var(--apex-transition);
+}
+
+.apex-check {
+  border-radius: calc(var(--apex-form-radius) * 0.5);
+}
+
+.apex-radio {
+  border-radius: 50%;
+}
+
+/* Checked checkbox - checkmark via ::before */
+.apex-check:checked {
+  background-color: var(--r-link);
+  border-color: var(--r-link);
+}
+
+.apex-check:checked::before {
+  content: "";
+  display: block;
+  inline-size: 0.55em;
+  block-size: 0.3em;
+  border-inline-start: var(--apex-border-medium) solid var(--r-background);
+  border-block-end: var(--apex-border-medium) solid var(--r-background);
+  transform: rotate(-45deg) translate(0.05em, -0.05em);
+}
+
+/* Checked radio - dot via ::before */
+.apex-radio:checked {
+  border-color: var(--r-link);
+}
+
+.apex-radio:checked::before {
+  content: "";
+  display: block;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  background-color: var(--r-link);
+  border-radius: 50%;
+}
+
+/* Focus states */
+.apex-check:focus-visible,
+.apex-radio:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Hover states */
+.apex-check:hover:not(:disabled),
+.apex-radio:hover:not(:disabled) {
+  border-color: var(--r-link);
+}
+
+/* Disabled */
+.apex-check:disabled,
+.apex-radio:disabled {
+  opacity: var(--apex-opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   CHECKBOX GROUP / RADIO GROUP
+   ========================================================================== */
+
+.form-checkboxes,
+.form-radios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+}
+
+.form-checkboxes .form-item,
+.form-radios .form-item {
+  margin-block-end: 0;
+}
+
+/* Fieldset wrapping checkbox/radio groups (form-composite) */
+.form-composite > legend {
+  margin-block-end: var(--apex-space-2xs);
+}
+
+/* ==========================================================================
+   SELECT - CUSTOM ARROW
+   ==========================================================================
+   The base theme draws the arrow on .apex-select-wrapper::after; this only
+   reserves inline-end padding for it.
+   ========================================================================== */
+
+.apex-select {
+  appearance: none;
+  padding-inline-end: calc(var(--apex-form-padding-x) + 2rem);
+}
+
+/* ==========================================================================
+   SELECT (MULTIPLE)
+   ========================================================================== */
+
+select[multiple].apex-select {
+  padding-inline-end: var(--apex-form-padding-x);
+  min-block-size: 6em;
+}
+
+select[multiple].apex-select option {
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-2xs);
+}
+
+/* ==========================================================================
+   COLOR INPUT
+   ========================================================================== */
+
+input[type="color"].apex-input {
+  inline-size: 3rem;
+  block-size: 2.5rem;
+  padding: var(--apex-space-3xs);
+  cursor: pointer;
+}
+
+input[type="color"].apex-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"].apex-input::-webkit-color-swatch {
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: calc(var(--apex-form-radius) * 0.5);
+}
+
+input[type="color"].apex-input::-moz-color-swatch {
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: calc(var(--apex-form-radius) * 0.5);
+}
+
+/* ==========================================================================
+   RANGE INPUT
+   ========================================================================== */
+
+input[type="range"].apex-input {
+  inline-size: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--r-link);
+}
+
+input[type="range"].apex-input:focus {
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   FILE UPLOAD (Custom)
+   ==========================================================================
+   Custom file upload widget from input--file.html.twig.
+   The native input is visually hidden, replaced by a styled label.
+   ========================================================================== */
+
+.apex-file-upload {
+  position: relative;
+}
+
+.apex-file-upload__native {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.apex-file-upload__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--apex-space-xs);
+  cursor: pointer;
+  font-weight: var(--apex-font-normal);
+  margin-block-end: 0;
+}
+
+.apex-file-upload__button {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--apex-form-padding-y);
+  padding-inline: var(--apex-form-padding-x);
+  font-size: inherit;
+  font-weight: var(--apex-font-medium);
+  color: var(--r-button-text, var(--r-text));
+  background-color: var(--r-button-background, var(--r-background));
+  border: var(--apex-form-border-width) var(--apex-form-border-style, solid) var(--r-border);
+  border-radius: var(--apex-form-radius);
+  transition: background-color var(--apex-transition),
+              border-color var(--apex-transition);
+}
+
+.apex-file-upload__button:hover {
+  background-color: var(--r-button-background-hover, var(--r-background));
+  color: var(--r-button-text-hover, var(--r-text));
+}
+
+.apex-file-upload__filename {
+  font-size: var(--apex-text-xs);
+  color: var(--r-text);
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* Focus ring on native input propagates to button */
+.apex-file-upload__native:focus-visible + .apex-file-upload__label .apex-file-upload__button {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   PASSWORD STRENGTH INDICATOR
+   ========================================================================== */
+
+.password-parent,
+.confirm-parent {
+  margin-block-end: var(--apex-space-2xs);
+}
+
+.password-strength {
+  margin-block-start: var(--apex-space-3xs);
+}
+
+.password-strength__meter {
+  block-size: var(--apex-px4);
+  background-color: var(--r-border);
+  border-radius: var(--apex-radius-full, 9999px);
+  overflow: hidden;
+}
+
+.password-strength__indicator {
+  block-size: 100%;
+  background-color: var(--r-link);
+  border-radius: var(--apex-radius-full, 9999px);
+  transition: inline-size var(--apex-transition);
+}
+
+/* From core's user.module.css, which apex_theme's `libraries-override` no
+   longer loads. `user.theme.js:41` emits this span. Core's
+   `.password-confirm-match` rule is not carried: nothing in core produces
+   that class. */
+.password-strength__text {
+  display: inline;
+}
+
+.password-strength__title {
+  margin-block-start: var(--apex-space-3xs);
+  font-size: var(--apex-text-xs);
+  color: var(--r-text);
+  opacity: var(--apex-opacity-secondary);
+}
+
+.password-confirm-message {
+  margin-block-start: var(--apex-space-3xs);
+  font-size: var(--apex-text-xs);
+  color: var(--r-text);
+  opacity: var(--apex-opacity-secondary);
+}
+
+.password-suggestions {
+  margin-block-start: var(--apex-space-2xs);
+  padding: var(--apex-space-xs);
+  font-size: var(--apex-text-xs);
+  background-color: var(--r-form-background, var(--r-background));
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-form-radius);
+}
+
+/* ==========================================================================
+   INLINE CONTAINERS (DATE + TIME)
+   ========================================================================== */
+
+.container-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--apex-space-xs);
+}
+
+.container-inline > .form-item {
+  margin-block-end: 0;
+}
+
+/* Date range container */
+.apex-form-preview__date-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-xs);
+}
+
+.apex-form-preview__date-range > .form-item {
+  flex: 1;
+  min-inline-size: 10rem;
+  margin-block-end: 0;
+}
+
+/* ==========================================================================
+   FIELDSET
+   ========================================================================== */
+
+fieldset.form-wrapper {
+  margin-block-end: var(--apex-space-s);
+  padding: var(--apex-space-s);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-form-radius);
+  background-color: transparent;
+}
+
+.fieldset-legend {
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-text);
+}
+
+/* ==========================================================================
+   VERTICAL TABS
+   ==========================================================================
+   Drupal core adds class "clearfix" to .vertical-tabs. We must neutralize
+   its ::after pseudo-element and use flex layout instead.
+   No overflow:hidden - that clips child content.
+   ========================================================================== */
+
+.vertical-tabs {
+  display: flex;
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-form-radius);
+}
+
+/* Neutralize Drupal core clearfix on vertical-tabs - flex handles layout */
+.vertical-tabs.clearfix::after {
+  display: none;
+}
+
+/* Menu (left sidebar) */
+.vertical-tabs__menu {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  inline-size: 12rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--r-form-background, var(--r-background));
+  border-inline-end: var(--apex-border-thin) solid var(--r-border);
+}
+
+.vertical-tabs__menu-item {
+  margin: 0;
+  padding: 0;
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+}
+
+.vertical-tabs__menu-item:last-child {
+  border-block-end: none;
+}
+
+.vertical-tabs__menu-item a {
+  /* The link's inline padding, one fact: the narrow layout changes it, and
+     the selected bar below gives back its own width from it. */
+  --apex-form-vtab-padding-inline: var(--apex-space-s);
+
+  display: block;
+  padding-block: var(--apex-space-xs);
+  padding-inline: var(--apex-form-vtab-padding-inline);
+  color: var(--r-text);
+  text-decoration: none;
+  transition: background-color var(--apex-transition);
+}
+
+.vertical-tabs__menu-item a:hover {
+  background-color: var(--r-menu-background-hover);
+}
+
+/* Core's own cue that the title is a link (misc/vertical-tabs.css, dropped
+   by apex_theme's libraries-override). */
+.vertical-tabs__menu-item a:focus .vertical-tabs__menu-item-title,
+.vertical-tabs__menu-item a:active .vertical-tabs__menu-item-title,
+.vertical-tabs__menu-item a:hover .vertical-tabs__menu-item-title {
+  text-decoration: underline;
+}
+
+.vertical-tabs__menu-item.is-selected a {
+  background-color: var(--r-background);
+  font-weight: var(--apex-font-medium);
+}
+
+/* Selected-tab cue that is not color (WCAG 1.4.1): a thick inline-start bar
+   in the region text. Weight alone is not enough: without a medium face the
+   browser renders 500 as 400, which leaves color as the only cue. */
+.vertical-tabs__menu-item.is-selected a {
+  border-inline-start: var(--apex-border-thick) solid var(--r-text);
+  padding-inline-start: calc(var(--apex-form-vtab-padding-inline) - var(--apex-border-thick));
+}
+
+.vertical-tabs__menu-item-title {
+  display: block;
+  font-weight: inherit;
+}
+
+.vertical-tabs__menu-item-summary {
+  display: block;
+  font-size: var(--apex-text-xs);
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* Panes (right content area). min-inline-size: 0 stops flex overflow;
+   overflow: hidden clips anything that still escapes. */
+.vertical-tabs__panes {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  padding: var(--apex-space-s);
+}
+
+/* Inputs inside panes must use border-box and respect container */
+.vertical-tabs__panes .apex-input,
+.vertical-tabs__panes .apex-textarea,
+.vertical-tabs__panes .apex-select {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}
+
+/* Hide details chrome inside vertical tabs panes */
+.vertical-tabs__panes > details {
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.vertical-tabs__panes > details > summary {
+  display: none;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 47.9988rem) {
+  .vertical-tabs {
+    flex-direction: column;
+  }
+
+  .vertical-tabs__menu {
+    inline-size: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    border-inline-end: none;
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
+
+  .vertical-tabs__menu-item {
+    border-block-end: none;
+    border-inline-end: var(--apex-border-thin) solid var(--r-border);
+  }
+
+  .vertical-tabs__menu-item:last-child {
+    border-inline-end: none;
+  }
+
+  .vertical-tabs__menu-item a {
+    --apex-form-vtab-padding-inline: var(--apex-space-xs);
+
+    white-space: nowrap;
+    padding-block: var(--apex-space-2xs);
+  }
+
+  /* The menu scrolls sideways here, and `overflow-x: auto` makes
+     `overflow-y` auto too, so a ring drawn outside the link is clipped on
+     every side the menu edge meets. Draw it inside the link's own box
+     instead: nothing to clip at any scroll position, and no change to the
+     menu's size (block padding on the menu would still clip the first and
+     last tab at the scroll ends). */
+  .vertical-tabs__menu-item a:focus-visible {
+    outline-offset: calc(var(--apex-focus-ring-width) * -1);
+  }
+}
+
+/* ==========================================================================
+   TEXT FORMAT WIDGET
+   ========================================================================== */
+
+.text-format-wrapper {
+  border: var(--apex-border-thin) solid var(--apex-form-border-color);
+  border-radius: var(--apex-form-radius);
+  overflow: hidden;
+}
+
+/* The clipping above rounds the square corners of what fills the wrapper
+   (editor toolbar, textarea, format bar) to its border-radius. It also cut
+   every CKEditor toolbar dropdown that opens upward out of the wrapper down
+   to its last row, so it stops while one is open. */
+.text-format-wrapper:has(.ck-dropdown__panel-visible) {
+  overflow: visible;
+}
+
+.text-format-wrapper > .form-item {
+  margin-block-end: 0;
+}
+
+/* Remove border from textarea inside text format wrapper */
+.text-format-wrapper .apex-textarea,
+.text-format-wrapper .form-textarea-wrapper .apex-textarea {
+  border: none;
+  border-radius: 0;
+}
+
+.text-format-wrapper .form-textarea-wrapper .apex-textarea:focus {
+  box-shadow: none;
+}
+
+/* Filter wrapper (format select + help link) */
+.js-filter-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-xs);
+  padding-block: var(--apex-space-2xs);
+  padding-inline: var(--apex-space-xs);
+  background-color: var(--r-form-background, var(--r-background));
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+}
+
+.js-filter-wrapper .form-item {
+  margin-block-end: 0;
+}
+
+.js-filter-wrapper .apex-select {
+  inline-size: auto;
+  font-size: var(--apex-text-xs);
+  padding-block: var(--apex-space-3xs);
+}
+
+/* Text format help link */
+.js-filter-wrapper a {
+  font-size: var(--apex-text-xs);
+  color: var(--r-link);
+}
+
+/* Filter guidelines */
+.filter-guidelines-item {
+  padding-block: var(--apex-space-2xs);
+  font-size: var(--apex-text-xs);
+  color: var(--r-text);
+  opacity: var(--apex-opacity-secondary);
+}
+
+.filter-guidelines-item label {
+  font-weight: var(--apex-font-semibold);
+  font-size: var(--apex-text-xs);
+  margin-block-end: var(--apex-space-3xs);
+}
+
+.filter-guidelines-item .tips {
+  margin: 0;
+  padding-inline-start: var(--apex-space-s);
+}
+
+.filter-guidelines-item .tips li {
+  margin-block-end: var(--apex-space-3xs);
+}
+
+/* ==========================================================================
+   TABLE SELECT
+   ========================================================================== */
+
+.apex-table-all .select-all,
+.apex-table .select-all {
+  padding-inline: var(--apex-space-xs);
+}
+
+.apex-table-all .form-item,
+.apex-table .form-item {
+  margin-block-end: 0;
+}
+
+.apex-table-all .form-no-label,
+.apex-table .form-no-label {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   FORM ACTIONS (Submit buttons)
+   ========================================================================== */
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-xs);
+  padding-block-start: var(--apex-space-s);
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+}
+
+/* Primary button: fill with a color-mix() shadow; hover lifts, active
+   presses. Falls back to --r-text/--r-background. */
+.button--primary.apex-button {
+  color: var(--r-button-text, var(--r-background));
+  background-color: var(--r-button-background, var(--r-text));
+  border-color: color-mix(in srgb, var(--apex-button-kind) 70%, var(--r-button-background, var(--r-text)));
+  font-weight: var(--apex-font-semibold);
+  box-shadow: 0 var(--apex-space-3xs) var(--apex-space-s) color-mix(in srgb, var(--apex-button-kind), transparent 50%);
+  transition: color var(--apex-transition),
+              background-color var(--apex-transition),
+              border-color var(--apex-transition),
+              box-shadow var(--apex-transition),
+              transform var(--apex-transition);
+}
+
+.button--primary.apex-button:hover {
+  color: var(--r-button-text-hover, var(--r-background));
+  background-color: var(--r-button-background-hover, var(--r-text));
+  border-color: color-mix(in srgb, var(--apex-button-kind) 70%, var(--r-button-background-hover, var(--r-text)));
+  box-shadow: var(--apex-button-ring), 0 var(--apex-space-2xs) var(--apex-space-m) color-mix(in srgb, var(--apex-button-kind), transparent 55%);
+  transform: translateY(-2px);
+}
+
+.button--primary.apex-button:active {
+  transform: translateY(0);
+  box-shadow: 0 var(--apex-space-3xs) var(--apex-space-2xs) color-mix(in srgb, var(--apex-button-kind), transparent 70%);
+}
+
+/* Secondary/tertiary buttons: outlined, inverted from primary; hover fills
+   with the button hover colors. */
+.form-actions .apex-button:not(.button--primary) {
+  color: var(--r-button-background, var(--r-text));
+  background-color: var(--r-background);
+  border-color: color-mix(in srgb, var(--apex-button-kind) 70%, var(--r-button-background, var(--r-border)));
+}
+
+.form-actions .apex-button:not(.button--primary):hover {
+  color: var(--r-button-text-hover, var(--r-background));
+  background-color: var(--r-button-background-hover, var(--r-text));
+  border-color: color-mix(in srgb, var(--apex-button-kind) 70%, var(--r-button-background-hover, var(--r-text)));
+}
+
+/* ==========================================================================
+   BUTTON KINDS - a color hint per kind of action
+   ==========================================================================
+   Owner, 2026-10-02: the importance of a button shows in a hint, never in
+   its fill or text. Each kind sets --apex-button-kind from the message
+   palette (apex-variables.css; the owner's colors when set). Every form
+   button tints its border 70% toward that color at rest (enough to read on
+   a dark fill) and grows a halo ring
+   in it on hover and focus; Save (.button--primary) also casts a soft
+   shadow in it, which lifts on hover (owner's choice: ring for all,
+   shadow for save):
+
+   - neutral (any other submit, Preview, Add another item): info, blue
+   - save (.button--primary): status, green
+   - cancel / reset: warning, yellow
+   - danger (delete, remove, a confirmation's primary): error, red
+
+   Kind is read from what Drupal marks: #button_type gives .button--primary
+   and .button--danger, core's entity-form delete link carries
+   .button--danger, a confirmation form (ConfirmFormBase) is
+   form.confirmation and its primary is the destructive action, and the
+   file and multi-value widgets name their remove buttons *remove_button.
+   The neutral list is :where() (0,0,0) so every named kind outranks it.
+   Only real form actions: a bare <button> is left alone, because the
+   editor toolbar (CKEditor) and tabledrag's "Show row weights" are
+   type="button" controls, not actions; and a `.button` link inside the
+   editor's text (.ck-content) is content, styled as on the page, not a
+   form action (measured 2026-10-08: it took this blue border in the editor
+   and the region border on the page). The exclusion is :where() too.
+   ========================================================================== */
+
+:where(.apex-page form) :where(
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  button[type="submit"],
+  .button,
+  .form-actions a
+):where(:not(.ck-content *)) {
+  --apex-button-kind: var(--apex-msg-info);
+  --apex-button-ring: 0 0 0 var(--apex-border-thick) color-mix(in srgb, var(--apex-button-kind), transparent 70%);
+
+  border-color: color-mix(in srgb, var(--apex-button-kind) 70%, var(--r-border));
+}
+
+:where(.apex-page form) :where(
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  button[type="submit"],
+  .button,
+  .form-actions a
+):where(:not(.ck-content *)):where(:hover, :focus-visible) {
+  box-shadow: var(--apex-button-ring);
+}
+
+:where(.apex-page form) .button--primary {
+  --apex-button-kind: var(--apex-msg-status);
+}
+
+/* The three named kinds below are each (0,1,0), so source order decides
+   between them: a confirmation's primary, then cancel, then danger. A cancel
+   button that is also a confirmation's primary stays cancel, and a cancel
+   that is also danger stays danger. The core IDs and the reset input sit in
+   :where() so no ID lifts a kind above this order. */
+:where(.apex-page form.confirmation) .button--primary {
+  --apex-button-kind: var(--apex-msg-error);
+}
+
+:where(.apex-page form) :is(:where(input[type="reset"], #edit-cancel), .dialog-cancel) {
+  --apex-button-kind: var(--apex-msg-warning);
+}
+
+:where(.apex-page form) :is(.button--danger, [name$="remove_button"], :where(#edit-delete)) {
+  --apex-button-kind: var(--apex-msg-error);
+}
+
+/* ==========================================================================
+   MANAGED FILE WIDGET
+   ========================================================================== */
+
+.form-managed-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-xs);
+}
+
+/* Hide the upload button (AJAX) unless file is present */
+.form-managed-file .js-hide {
+  display: none;
+}
+
+/* ==========================================================================
+   AUTOCOMPLETE
+   ========================================================================== */
+
+.ui-autocomplete {
+  max-block-size: 20rem;
+  overflow-y: auto;
+  padding: var(--apex-space-3xs) 0;
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-form-radius);
+  box-shadow: var(--apex-shadow-md);
+  z-index: var(--apex-z-dropdown, 100);
+}
+
+.ui-autocomplete .ui-menu-item {
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-xs);
+  cursor: pointer;
+  transition: background-color var(--apex-transition);
+}
+
+.ui-autocomplete .ui-menu-item:hover,
+.ui-autocomplete .ui-state-active {
+  background-color: var(--r-menu-background-hover);
+  color: var(--r-text);
+}
+
+/* ==========================================================================
+   FORM TYPE: ITEM (Static display)
+   ========================================================================== */
+
+.form-type-item {
+  padding-block: var(--apex-space-2xs);
+}
+
+/* ==========================================================================
+   PLACEHOLDER STYLING
+   ========================================================================== */
+
+.apex-input::placeholder,
+.apex-textarea::placeholder {
+  color: var(--r-text);
+  opacity: var(--apex-opacity-disabled);
+}
+
+/* ==========================================================================
+   NUMBER INPUT - narrower width
+   ========================================================================== */
+
+input[type="number"].apex-input {
+  max-inline-size: 12rem;
+}
+
+/* ==========================================================================
+   DATE / TIME INPUTS
+   ========================================================================== */
+
+input[type="date"].apex-input,
+input[type="time"].apex-input {
+  max-inline-size: 14rem;
+}
+
+/* ==========================================================================
+   SEARCH INPUT - clear button
+   ========================================================================== */
+
+input[type="search"].apex-input::-webkit-search-cancel-button {
+  appearance: none;
+  inline-size: 1em;
+  block-size: 1em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23666'%3E%3Cpath d='M10 8.586L5.707 4.293a1 1 0 10-1.414 1.414L8.586 10l-4.293 4.293a1 1 0 101.414 1.414L10 11.414l4.293 4.293a1 1 0 001.414-1.414L11.414 10l4.293-4.293a1 1 0 00-1.414-1.414L10 8.586z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HIDDEN INPUT - ensure no visual space
+   ========================================================================== */
+
+input[type="hidden"].apex-input {
+  display: none;
+}
+
+/* ==========================================================================
+   MACHINE NAME FIELD
+   ========================================================================== */
+
+.form-type-machine-name .apex-input {
+  font-family: var(--apex-font-mono, monospace);
+  font-size: var(--apex-text-xs);
+}
+
+/* ==========================================================================
+   CLEARFIX UTILITY
+   ========================================================================== */
+
+.apex-clear::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-check,
+  .apex-radio {
+    border-width: var(--apex-border-medium);
+  }
+
+  .apex-check:checked {
+    outline: var(--apex-border-medium) solid var(--r-text);
+    outline-offset: var(--apex-border-thin);
+  }
+
+  .form-item--error .apex-input,
+  .form-item--error .apex-textarea,
+  .form-item--error .apex-select {
+    border-width: var(--apex-border-medium);
+  }
+
+  .form-item--error-message {
+    border-inline-start: var(--apex-border-thick) solid var(--apex-form-error-color, var(--apex-msg-error));
+  }
+
+  .password-strength__meter {
+    block-size: var(--apex-px6);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-check,
+  .apex-radio,
+  .apex-file-upload__button,
+  .password-strength__indicator,
+  .button--primary.apex-button {
+    transition: none;
+  }
+
+  .button--primary.apex-button:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-input,
+  .apex-textarea,
+  .apex-select {
+    border-color: CanvasText;
+    background-color: Field;
+    color: FieldText;
+  }
+
+  .apex-check,
+  .apex-radio {
+    border-color: CanvasText;
+  }
+
+  .apex-check:checked,
+  .apex-radio:checked {
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+
+  .button--primary.apex-button {
+    background-color: ButtonFace;
+    color: ButtonText;
+    border: var(--apex-border-thin) solid ButtonText;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+@media print {
+  .form-actions,
+  .apex-file-upload,
+  .form-managed-file,
+  .js-filter-wrapper,
+  .password-strength,
+  .password-confirm-message {
+    display: none;
+  }
+
+  .apex-input,
+  .apex-textarea,
+  .apex-select {
+    border: var(--apex-border-thin) solid var(--apex-print-border);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 35.9988rem) {
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions .apex-button {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .container-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .container-inline > .form-item {
+    inline-size: 100%;
+  }
+}
+
+/* WCAG 2.5.5 AAA target size (44x44) for inputs, selects, textareas and
+   buttons on touch devices only (`apex-has-touch`, set on <body> by
+   apex/capabilities). A min-size floor only; checkbox and radio sizes are
+   untouched. Other devices opt in via the `apex_a11y/aaa` library. */
+.apex-has-touch .apex-input,
+.apex-has-touch select.apex-input,
+.apex-has-touch textarea.apex-input,
+.apex-has-touch .apex-button,
+.apex-has-touch .apex-file-upload__button {
+  min-block-size: var(--apex-interactive-min-size);
+}
+} /* end @layer apex.components */

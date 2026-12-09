@@ -1,0 +1,88 @@
+/**
+ * @file
+ * APEX Share - Bottom bar position.
+ *
+ * Positions the share navigation as a fixed bar along the bottom
+ * of the viewport. Uses logical properties for RTL support.
+ *
+ * BEM: .apex-share--position-bottom-bar
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Bottom Bar Position
+   ========================================================================== */
+
+.apex-share--position-bottom-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--apex-z-sticky);
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-xs);
+  background: var(--r-background, Canvas);
+  box-shadow: var(--apex-shadow-sm);
+  transition: transform var(--apex-share-transition);
+}
+
+.apex-share--position-bottom-bar .apex-share__list {
+  justify-content: center;
+}
+
+.apex-share--position-bottom-bar.apex-share--scroll-hidden {
+  transform: translateY(100%);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--position-bottom-bar {
+    transition: none;
+  }
+
+  .apex-share--position-bottom-bar.apex-share--scroll-hidden {
+    transform: none;
+    visibility: hidden;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--position-bottom-bar {
+    border-block-start: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--position-bottom-bar {
+    border-block-start: var(--apex-border-thin) solid CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--position-bottom-bar {
+    display: none;
+  }
+
+  .apex-page {
+    padding-block-end: 0;
+  }
+}
+} /* end @layer apex.components */

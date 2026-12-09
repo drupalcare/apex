@@ -1,0 +1,46 @@
+/**
+ * @file
+ * pb-sl-icon-grid -- the icon-grid family.
+ */
+
+.paragraphs-bundles.pb-sl-icon-grid .pb-grid__wrapper {
+  gap: var(--pb-sl-gap);
+}
+
+:where(.paragraphs-bundles.pb-sl-icon-grid .pb-icon__inner) {
+  padding: var(--pb-sl-card-pad);
+  border: var(--pb-sl-card-border);
+  border-radius: var(--pb-sl-card-radius);
+  background: var(--pb-sl-card-bg);
+}
+
+.paragraphs-bundles.pb-sl-icon-grid {
+  .pb-icon__inner {
+    height: 100%;
+  }
+
+  .pb-icon__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--apex-space-2xs);
+  }
+
+  .pb-icon__header .icon-wrapper {
+    order: -1;
+    line-height: var(--apex-leading-none);
+  }
+
+  .pb-icon__header .pb-content__title {
+    margin-block: 0;
+  }
+
+  .field--name-pb-content-body {
+    font-size: var(--apex-text-xs);
+    color: var(--r-text);
+  }
+
+  .field--name-pb-content-body p:last-child {
+    margin-bottom: 0;
+  }
+}

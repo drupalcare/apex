@@ -1,0 +1,186 @@
+# Form element styles (inputs, selects, checkboxes, radios, buttons, etc.).
+# Attached via hook_page_attachments() when APEX theme is active.
+#
+# The second file is un-layered on purpose: it hands the theme's textarea
+# minimum height back from core's un-layered resize.module.css with
+# revert-layer.
+form-elements:
+  css:
+    component:
+      css/components/apex-form-elements.css: {}
+      css/components/apex-form-resize-revert.css: {}
+
+# Field display layout styles (label/items positioning).
+field-display:
+  css:
+    component:
+      css/components/apex-form-field-display.css: {}
+
+# Views exposed form styles.
+views-exposed:
+  css:
+    component:
+      css/components/apex-form-views-exposed.css: {}
+
+# Float label styles and behavior.
+# Lazy-loaded when float labels are enabled.
+float-label:
+  css:
+    component:
+      css/components/apex-float-label.css: {}
+  js:
+    js/apex-float-label.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# "Filter links" box for the off-canvas navigation and the sidebars.
+# Never attached globally: RegionFilterBuilder::build() carries it, so it
+# loads only on a page where a region shows the box.
+region-filter:
+  css:
+    component:
+      css/components/apex-form-region-filter.css: {}
+  js:
+    js/apex-form-region-filter.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupal.announce
+    - core/drupal.debounce
+
+# Buttons inside a paragraphs_bundles paragraph take the theme's colors back
+# from PB's un-layered CSS (revert-layer). Never attached directly:
+# ApexFormHooks::libraryInfoAlter() makes paragraphs_bundles/paragraphs-bundles
+# depend on it under an APEX theme.
+pb-button-revert:
+  css:
+    component:
+      css/components/apex-form-pb-button-revert.css: {}
+
+# CKEditor 5 region palette: the editor and its floating UI take the colors
+# of the region the editor sits in. Never attached directly:
+# ApexFormHooks::libraryInfoAlter() makes core/ckeditor5 depend on it under an
+# APEX theme, so it loads only where an editor renders. The second file is
+# un-layered on purpose: it hands CKEditor's own content styles (quote,
+# table, hr, code, pre) back to the theme with revert-layer.
+ckeditor5:
+  css:
+    component:
+      css/components/apex-form-ckeditor5.css: {}
+      css/components/apex-form-ckeditor5-content.css: {}
+  js:
+    js/apex-form-ckeditor5.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - apex_form/content-styles
+
+# APEX content styles (lead, callouts, button links, accent and small text), the
+# classes in ApexContentStyles. Never attached by a page: the processed_text
+# #pre_render in ApexFormContentHooks attaches it to formatted text that uses
+# an apex-form-* class under an APEX theme, and apex_form/ckeditor5 depends on
+# it so the front-end editor shows the styles while authoring.
+content-styles:
+  css:
+    component:
+      css/components/apex-form-content.css: {}
+
+# CKEditor 5 accessibility helper: suggestions after the editor, never a
+# block on saving. Never attached directly: the always-on CKEditor 5 plugin
+# apex_form_a11y_helper (apex_form.ckeditor5.yml) loads it with the editor,
+# and ApexFormHooks::editorJsSettingsAlter() takes the plugin out of every
+# editor that is not on an APEX page.
+ckeditor5-a11y-helper:
+  js:
+    js/apex-form-ckeditor5-a11y.js: {}
+  dependencies:
+    - core/ckeditor5
+    - core/drupal
+    - core/drupal.announce
+    - core/drupal.debounce
+
+# CKEditor 5 icon picker and inline icon widget, with the widget's sizing:
+# the front-end half of the apex_form_icon CKEditor 5 plugin
+# (apex_form.ckeditor5.yml). Never attached directly: CKEditor 5 loads it when
+# a format's toolbar has the Icon button, under any theme.
+ckeditor5-icons:
+  css:
+    component:
+      css/components/apex-form-ckeditor5-icons.css: {}
+  js:
+    js/apex-form-ckeditor5-icons.js: {}
+  dependencies:
+    - core/ckeditor5
+    - core/drupal
+
+# The Icon button's picture in the CKEditor 5 toolbar configuration on the
+# text format form (the apex_form_icon plugin's `drupal.admin_library`).
+ckeditor5-icons.admin:
+  css:
+    theme:
+      css/components/apex-form-ckeditor5-icons.admin.css: {}
+
+# Copy button on every inline status message (always on). The copy routine,
+# its http fallback and the glyph are the parent's apex/clipboard; this only
+# places the button before the theme's close button (apex_theme/messages).
+# Every message design depends on it, so it loads whenever a message renders.
+message-copy:
+  js:
+    js/apex-form-message-copy.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - apex/clipboard
+    - apex_theme/messages
+
+# Message designs: exactly one is attached by
+# ApexFormHooks::preprocessStatusMessages() from form__msg_design_value. The
+# keys follow ApexFormDefaults::MSG_DESIGN_LIBRARIES (drift test
+# MessageDesignDriftTest). Each sits on the shared base apex_theme/messages
+# (structure + a11y), so it loads after it, in @layer apex.components.
+messages-editorial:
+  css:
+    component:
+      css/messages/design-editorial.css: {}
+  dependencies:
+    - apex_theme/messages
+    - apex_form/message-copy
+
+messages-product:
+  css:
+    component:
+      css/messages/design-product.css: {}
+  dependencies:
+    - apex_theme/messages
+    - apex_form/message-copy
+
+messages-structured:
+  css:
+    component:
+      css/messages/design-structured.css: {}
+  dependencies:
+    - apex_theme/messages
+    - apex_form/message-copy
+
+messages-classic:
+  css:
+    component:
+      css/messages/design-classic.css: {}
+  dependencies:
+    - apex_theme/messages
+    - apex_form/message-copy
+
+# The Dark add-on (form__msg_dark_on): attached after the design library.
+messages-dark:
+  css:
+    component:
+      css/messages/dark.css: {}
+  dependencies:
+    - apex_theme/messages
+
+# The design picker's cards on the theme settings form.
+messages-design-admin:
+  css:
+    theme:
+      css/messages/design-picker.admin.css: {}

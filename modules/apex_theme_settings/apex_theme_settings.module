@@ -1,0 +1,111 @@
+<?php
+
+/**
+ * @file
+ * APEX Theme Settings module.
+ *
+ * Provides theme settings management for APEX Theme and sub-themes.
+ *
+ * Hook implementations are in src/Hook/ using Drupal 11.1+ OOP hooks:
+ * - ApexThemeSettingsFormAlterHooks.php: hook_form_system_theme_settings_alter
+ * - ApexThemeSettingsHooks.php: hook_cache_rebuild, hook_modules_uninstalled
+ *
+ * Submit handlers remain here as they are referenced by string name in
+ * the form's #submit array and cannot use OOP hooks.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_theme_settings\Service\Config\ThemeSettingsResetServiceInterface;
+use Drupal\apex_theme_settings\Service\Settings\SettingsOwnershipValidatorInterface;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Submit handler that normalizes config values before saving.
+ *
+ * Converts checkbox values (0/1) to booleans and numeric strings to int/float
+ * so exported config is typed: keys ending in `_on` are boolean, keys ending
+ * in `_value` are numeric. Fields submit at the top level of form_state by
+ * machine name (no #tree on apex_settings), so only type casting is needed.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_theme_settings_normalize_values_submit(array &$form, FormStateInterface $form_state): void {
+  $values = &$form_state->getValues();
+
+  foreach ($values as $key => &$value) {
+    if (!is_string($key)) {
+      continue;
+    }
+    // Skip non-scalar values (arrays, objects).
+    if (!is_scalar($value)) {
+      continue;
+    }
+
+    // Convert _on suffix keys to boolean.
+    if (str_ends_with($key, '_on') && is_numeric($value)) {
+      $value = (bool) $value;
+      continue;
+    }
+
+    // Convert _value suffix keys to int when whole, else float.
+    // @phpstan-ignore notIdentical.alwaysTrue
+    if (str_ends_with($key, '_value') && is_numeric($value) && $value !== '') {
+      $float = (float) $value;
+      $value = ($float === (float) (int) $float) ? (int) $float : $float;
+    }
+  }
+}
+
+/**
+ * Submit handler that removes orphaned theme settings for disabled modules.
+ *
+ * Delegates to SettingsOwnershipValidatorInterface::cleanOrphanedKeys(),
+ * which removes every {module}__* key with no owning enabled provider so
+ * re-enabling the module starts with shipped defaults.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_theme_settings_remove_disabled_module_settings_submit(array &$form, FormStateInterface $form_state): void {
+  $build_info = $form_state->getBuildInfo();
+  $theme_name = $build_info['args'][0] ?? '';
+
+  if ($theme_name === '') {
+    return;
+  }
+
+  /** @var \Drupal\apex_theme_settings\Service\Settings\SettingsOwnershipValidatorInterface $validator */
+  $validator = \Drupal::service(SettingsOwnershipValidatorInterface::class);
+  $validator->cleanOrphanedKeys($theme_name);
+}
+
+/**
+ * Submit handler that resets disabled feature settings to schema defaults.
+ *
+ * When a module's master toggle ({prefix}__on) is saved as FALSE, resets all
+ * other settings of that prefix to the schema default_value so stale values
+ * do not persist. Runs after the orphan-removal handler above.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_theme_settings_reset_disabled_features_submit(array &$form, FormStateInterface $form_state): void {
+  $build_info = $form_state->getBuildInfo();
+  $theme_name = $build_info['args'][0] ?? '';
+
+  if ($theme_name === '') {
+    return;
+  }
+
+  /** @var \Drupal\apex_theme_settings\Service\Config\ThemeSettingsResetServiceInterface $resetService */
+  $resetService = \Drupal::service(ThemeSettingsResetServiceInterface::class);
+  $resetService->resetDisabledFeatureSettings($theme_name);
+}

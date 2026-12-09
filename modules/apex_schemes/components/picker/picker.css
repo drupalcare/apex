@@ -1,0 +1,576 @@
+/**
+ * @file
+ * APEX scheme picker - theme settings UI (container / list / swatches).
+ *
+ * Search is the only filter; page mode is a select below the list.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-scheme-mode-radios .form-radios {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-s, 0.75rem);
+  margin-block-start: var(--space-xs, 0.35rem);
+}
+
+.apex-scheme-mode-radios .form-item {
+  margin: 0;
+}
+
+.apex-scheme-picker {
+  margin-block-start: var(--space-xs, 0.5rem);
+  max-width: 100%;
+  display: grid;
+  gap: var(--space-s, 0.75rem);
+}
+
+/* Toolbar: search + reset share one row, wrap on narrow viewports. */
+.apex-scheme-picker__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s, 0.75rem);
+  align-items: start;
+}
+
+.apex-scheme-picker__toolbar button {
+  margin-block-start: 0!important;
+}
+
+.apex-scheme-picker__search {
+  margin: 0;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.apex-scheme-picker__search-input {
+  width: 100%;
+  padding-block: var(--space-xs, 0.35rem);
+  padding-inline: var(--space-s, 0.65rem);
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-border, #ccc);
+  border-radius: var(--apex-admin-radius-md);
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__search-input {
+  border-color: var(--apex-admin-border-dark, #555);
+}
+
+.apex-scheme-picker__search-input:focus-visible {
+  outline: 2px solid var(--color-focus, #26a);
+  outline-offset: 1px;
+  border-color: var(--color-primary, #26a);
+}
+
+/* Reset button layout only - visual chrome comes from Drupal's native
+   `.button .button--small` classes (applied in picker.twig) so Gin
+   light/dark and other admin themes style it automatically. */
+.apex-scheme-picker__reset {
+  flex: 0 0 auto;
+}
+
+/* Search description: advertises the searchable vocabulary. */
+.apex-scheme-picker__search-description {
+  margin-block-start: var(--space-xs, 0.35rem);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Page mode sits below the list: it decides how the selected scheme is
+   generated, not which schemes are shown. */
+.apex-scheme-mode-select {
+  margin-block-start: var(--space-s, 0.75rem);
+}
+
+.apex-scheme-picker__list-wrapper {
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-border, #ccc);
+  border-radius: var(--apex-admin-radius-lg);
+  overflow: hidden;
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__list-wrapper {
+  border-color: var(--apex-admin-border-dark, #555);
+}
+
+/*
+ * Card: name on top, palette beneath. `position: relative` is the containing
+ * block for the out-of-flow description note, so a long sentence cannot
+ * stretch one card taller than its neighbors.
+ */
+.apex-scheme-picker__row {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 0.25rem;
+  align-content: start;
+  justify-items: center;
+  cursor: pointer;
+  padding: var(--space-xs, 0.35rem) var(--space-s, 0.65rem);
+  text-align: center;
+  transition: box-shadow var(--apex-admin-duration-fast) ease, background-color var(--apex-admin-duration-fast) ease;
+}
+
+.apex-scheme-picker__group {
+  display: block;
+  border-block-end: var(--apex-admin-border-thin) solid var(--apex-admin-border, #ccc);
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__group {
+  border-block-end-color: var(--apex-admin-border-dark, #555);
+}
+
+.apex-scheme-picker__group:last-child {
+  border-block-end: 0;
+}
+
+.apex-scheme-picker__group-summary {
+  cursor: pointer;
+  padding: var(--space-xs, 0.35rem) var(--space-s, 0.65rem);
+  font-weight: 600;
+  background: var(--apex-admin-surface-muted);
+}
+
+.apex-scheme-picker__group-summary::-webkit-details-marker {
+  display: none;
+}
+
+.apex-scheme-picker__group-count {
+  color: var(--apex-admin-text-muted, #777);
+  font-weight: 400;
+  font-size: 0.875em;
+}
+
+/*
+ * The dark half of the muted pair (apex-admin-tokens.css:23-24); the light
+ * value alone reads 2.10:1 on Gin's dark summary surface.
+ */
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__group-count {
+  color: var(--apex-admin-text-muted-light, #adb5bd);
+}
+
+/*
+ * The cards: an `auto-fill` grid with a capped track, so columns follow the
+ * space given (admin theme, sidebar, viewport) without breakpoints. The
+ * `min()` stops the 200px cap overflowing a narrower container.
+ * `justify-content: start` keeps a part-full last row aligned.
+ *
+ * picker.js filters by setting `row.style.display = '' | 'none'`
+ * (picker.js:41), restoring the stylesheet value, so the layout survives search.
+ */
+.apex-scheme-picker__group-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 200px));
+  gap: var(--space-s, 0.65rem);
+  justify-content: start;
+  padding: var(--space-s, 0.65rem);
+}
+
+/*
+ * The signature group holds finished, hand-made stylesheets that Page mode
+ * and Region backgrounds do not touch, so it carries its own mark (the admin
+ * accent pair, light and dark). The separator is this group's own
+ * `border-block-start`, heavier than the hairline between peers because it
+ * separates two kinds.
+ */
+.apex-scheme-picker__group--signature {
+  border-inline-start: var(--apex-admin-border-thick) solid var(--apex-admin-accent);
+  border-block-start: var(--apex-admin-border-thick) solid var(--apex-admin-border, #ccc);
+  margin-block-start: var(--space-s, 0.65rem);
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__group--signature {
+  border-inline-start-color: var(--apex-admin-accent-light);
+  border-block-start-color: var(--apex-admin-border-dark, #555);
+}
+
+.apex-scheme-picker__group--signature .apex-scheme-picker__group-summary {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* One line under the summary saying what these are (and why page mode is
+   grayed out). */
+.apex-scheme-picker__group-note {
+  display: block;
+  padding: 0 var(--space-s, 0.65rem) var(--space-xs, 0.35rem);
+  color: var(--apex-admin-text-muted, #777);
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__group-note {
+  color: var(--apex-admin-text-muted-light, #adb5bd);
+}
+
+/*
+ * A collapsed group hides its rows, possibly the selected one, so a mark
+ * shows the choice. picker.js writes the name.
+ */
+.apex-scheme-picker__group-selected {
+  display: none;
+}
+
+/*
+ * The dot means "your pick is in this category", open or closed. picker.js
+ * sets `--on` on the group holding the checked radio.
+ */
+.apex-scheme-picker__group-selected--on {
+  display: inline;
+  margin-inline-start: var(--space-xs, 0.35rem);
+  color: var(--apex-admin-text-muted, #777);
+  font-weight: 400;
+  font-size: 0.875em;
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__group-selected--on {
+  color: var(--apex-admin-text-muted-light, #adb5bd);
+}
+
+/* The name only matters while the rows are hidden. */
+.apex-scheme-picker__group-selected-name {
+  display: none;
+}
+
+.apex-scheme-picker__group:not([open]) .apex-scheme-picker__group-selected-name {
+  display: inline;
+}
+
+/*
+ * <details> has no native transition, so this animates its content box as
+ * progressive enhancement behind `@supports selector(::details-content)`;
+ * other browsers keep the instant open. `interpolate-size` lets `block-size`
+ * animate to and from `auto`, set on the picker, not `:root`.
+ */
+@supports selector(details::details-content) {
+  .apex-scheme-picker {
+    interpolate-size: allow-keywords;
+  }
+
+  .apex-scheme-picker__group::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 220ms ease,
+      content-visibility 220ms allow-discrete;
+  }
+
+  .apex-scheme-picker__group[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* The actions row: the list's two whole-list verbs (clear, open/shut all). */
+.apex-scheme-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs, 0.35rem);
+
+  /* Padding on the container, so neither button sits against an edge. */
+  padding: var(--space-s, 0.65rem);
+  border-block-end: var(--apex-admin-border-thin) solid var(--apex-admin-border, #ccc);
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__actions {
+  border-block-end-color: var(--apex-admin-border-dark, #555);
+}
+
+/*
+ * A button, not a label: a label with no control is announced with no target
+ * and is not keyboard-reachable. The button carries aria-expanded, which
+ * picker.js keeps in step with the groups.
+ */
+.apex-scheme-picker__toggle-all {
+  flex: 0 0 auto;
+  padding: var(--space-xs, 0.35rem) var(--space-s, 0.65rem);
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-border, #ccc);
+  border-radius: var(--apex-admin-radius-sm);
+  background: none;
+  color: inherit;
+  font-size: 0.875em;
+  cursor: pointer;
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__toggle-all {
+  border-color: var(--apex-admin-border-dark, #555);
+}
+
+.apex-scheme-picker__toggle-all:hover {
+  background-color: color-mix(in srgb, currentcolor 8%, transparent);
+}
+
+/*
+ * A control that does not apply to the current scheme: dims its label and
+ * description as well as the disabled select. picker.js toggles the class
+ * when a signature scheme is chosen; ColorSchemeFormBuilder sets '#disabled'
+ * server-side. Opacity works on Gin's light and dark surfaces alike.
+ */
+.apex-scheme-picker__control--inert {
+  opacity: 0.55;
+}
+
+/*
+ * The dot carries the selected scheme's accent, set by picker.js from the
+ * row's first swatch. Gated on `--on`, not `:not([open])`, so it indexes open
+ * groups too.
+ */
+.apex-scheme-picker__group-selected--on::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  margin-inline-end: 0.4em;
+  border-radius: 50%;
+  background: var(--apex-scheme-picker-selected-dot, currentcolor);
+  vertical-align: baseline;
+}
+
+/* Hover tint: transient, so color-mix with currentcolor is safe on dark. */
+.apex-scheme-picker__row:hover {
+  background-color: color-mix(in srgb, currentcolor 5%, transparent);
+}
+
+/* Selected row: accent bar, inset outline and bold name; no background
+   change, which would clash with dark admin surfaces. */
+.apex-scheme-picker__row:has(.apex-scheme-picker__radio-input:checked) {
+  box-shadow:
+    inset 4px 0 0 0 var(--color-primary, #26a),
+    inset 0 0 0 1px var(--color-primary, #26a);
+}
+
+.apex-scheme-picker__row:has(.apex-scheme-picker__radio-input:checked) .apex-scheme-picker__name {
+  font-weight: 700;
+}
+
+/*
+ * Clear Scheme selection: a radio dressed as a button, because it is an
+ * action. It does not take `.apex-scheme-picker__row`, whose grid would make
+ * it look like a list entry. Red (`--apex-admin-danger`) because it takes
+ * something away; the dark-mode value is mixed from it here, and should
+ * defer to a `--apex-admin-danger-dark` token if one is added.
+ */
+.apex-scheme-picker__clear {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: var(--space-xs, 0.35rem) var(--space-s, 0.65rem);
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-danger, #c00);
+  border-radius: var(--apex-admin-radius-sm);
+  color: var(--apex-admin-danger, #c00);
+  font-size: 0.875em;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__clear {
+  border-color: color-mix(in srgb, var(--apex-admin-danger, #c00) 55%, #fff);
+  color: color-mix(in srgb, var(--apex-admin-danger, #c00) 55%, #fff);
+}
+
+.apex-scheme-picker__clear:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--apex-admin-danger, #c00) 10%,
+    transparent
+  );
+}
+
+/* Filled when chosen: "no scheme" is a state the site is in, so the radio
+   must look selected. */
+.apex-scheme-picker__clear:has(.apex-scheme-picker__radio-input:checked) {
+  border-width: var(--apex-admin-border-medium);
+  /* Offsets the extra border pixel so the button does not jump. */
+  padding: calc(var(--space-xs, 0.35rem) - 1px)
+    calc(var(--space-s, 0.65rem) - 1px);
+  background-color: var(--apex-admin-danger, #c00);
+  color: #fff;
+}
+
+:is(.gin--dark-mode, .dark-mode)
+  .apex-scheme-picker__clear:has(.apex-scheme-picker__radio-input:checked) {
+  border-color: var(--apex-admin-danger, #c00);
+  background-color: var(--apex-admin-danger, #c00);
+  color: #fff;
+}
+
+/* Caption for the row; `flex-basis: 100%` puts it on its own line. */
+.apex-scheme-picker__actions-note {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--apex-admin-text-muted, #777);
+  font-size: 0.875em;
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__actions-note {
+  color: var(--apex-admin-text-muted-light, #adb5bd);
+}
+
+/* Full-row hit target: avoids focus scrolling the page to a 1px clip box. */
+.apex-scheme-picker__radio-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.apex-scheme-picker__radio-input:focus {
+  outline: 0;
+}
+
+.apex-scheme-picker__row:focus-within {
+  outline: 2px solid var(--color-focus, #26a);
+  outline-offset: -2px;
+}
+
+/*
+ * The card's second row: the palette as a full-width band. Equal grid tracks
+ * (every scheme ships the same five roles) read as one palette.
+ */
+.apex-scheme-picker__swatches {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--apex-admin-space-3xs);
+  overflow: hidden;
+  width: 100%;
+  height: 1.5rem;
+  border-radius: var(--apex-admin-radius-xs);
+}
+
+.apex-scheme-picker__swatch {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: var(--apex-admin-border-thin) solid color-mix(in srgb, currentcolor 20%, transparent);
+}
+
+/* The card's first row: the name and, out of flow, the note. */
+.apex-scheme-picker__meta {
+  display: block;
+  min-width: 0;
+}
+
+/* Names wrap rather than truncate. */
+.apex-scheme-picker__name {
+  display: block;
+  overflow-wrap: break-word;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+/*
+ * The description, revealed on hover and out of flow so it cannot change the
+ * card's height.
+ */
+.apex-scheme-picker__desc {
+  /*
+   * Inside the card, anchored to its top edge: `details::details-content`
+   * uses `content-visibility`, which contains paint (own stacking context
+   * and a clip), and `__list-wrapper` adds `overflow: hidden`, so a note
+   * hanging outside the card would be clipped.
+   */
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline: 0;
+  visibility: hidden;
+  padding: var(--space-xs, 0.35rem) var(--space-s, 0.65rem);
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-border, #ccc);
+  border-radius: var(--apex-admin-radius-sm);
+  background: var(--apex-admin-bg, #fff);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  color: var(--apex-admin-text-muted, #777);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.12s ease, visibility 0.12s ease;
+}
+
+/* Surface only; the dark-mode `color` is owned by the rule further down. */
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__desc {
+  border-color: var(--apex-admin-border-dark, #555);
+  background: var(--apex-admin-bg-dark, #2a2a2c);
+}
+
+/*
+ * Hover only: the note is pointer-only, deliberately not shown on
+ * `:focus-within` or for the selected card, so it needs no dismiss control.
+ * No z-index is needed on the card: the note sits inside it.
+ */
+.apex-scheme-picker__row:hover .apex-scheme-picker__desc {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Same pair as __group-count above; reads 3.67:1 without it. */
+:is(.gin--dark-mode, .dark-mode) .apex-scheme-picker__desc {
+  color: var(--apex-admin-text-muted-light, #adb5bd);
+}
+
+/* ==========================================================================
+   Required media queries
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-scheme-picker__row {
+    transition: none;
+  }
+
+  /* The disclosure animation stands down; groups open instantly. */
+  .apex-scheme-picker__group::details-content {
+    transition: none;
+  }
+
+  /* The note appears instantly instead of fading. */
+  .apex-scheme-picker__desc {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-scheme-picker__swatch {
+    border-width: var(--apex-admin-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-scheme-picker__swatch {
+    border: var(--apex-admin-border-thin) solid CanvasText;
+  }
+
+  .apex-scheme-picker__row:has(.apex-scheme-picker__radio-input:checked) {
+    outline: 2px solid SelectedItem;
+  }
+
+  /* A forced palette drops box-shadow; system keywords restore the edge. */
+  .apex-scheme-picker__desc {
+    border: var(--apex-admin-border-thin) solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
+@media print {
+  .apex-scheme-picker__search {
+    display: none;
+  }
+
+  .apex-scheme-picker__list-wrapper {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+} /* end @layer apex.components */

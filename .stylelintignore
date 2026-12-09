@@ -1,0 +1,25 @@
+# The single owner of what stylelint does not check in this project.
+#
+# This list used to live in .stylelintrc.json as "ignoreFiles", and it could
+# not stay there. stylelint resolves ignoreFiles relative to configBasedir, and
+# drupal.org's stylelint job has to set configBasedir to CORE (see
+# _STYLELINT_EXTRA in .gitlab-ci.yml, and the reason stated there) so that
+# "extends": "stylelint-config-standard" resolves at all. Pointing configBasedir
+# at core points the ignore list at core too, which silently un-ignores every
+# pattern below -- measured 2026-08-27: 22 errors reappeared, every one of them
+# in the vendored Font Awesome stylesheet. --ignore-path resolves against the
+# working directory instead, so this file survives that.
+#
+# Both ends read it: the npm scripts pass --ignore-path .stylelintignore, and
+# drupal.org's job already passes ./.stylelintignore of its own accord.
+#
+# The Font Awesome entry is the same exclusion, and for the same reason, that
+# _CSPELL_IGNORE_PATHS makes in .gitlab-ci.yml: it is an upstream file this
+# project may not edit, so a finding in it is one nobody is allowed to act on.
+vendor/**
+node_modules/**
+**/vendor/**
+**/node_modules/**
+**/*.min.css
+**/font-awesome*.css
+**/material-symbols*.css

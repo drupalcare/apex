@@ -1,0 +1,51 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Layout module.
+ *
+ * Hooks are in src/Hook/ApexLayoutHooks.php. This file carries the
+ * theme-settings submit handler, which the Form API references by function
+ * name.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_layout\ApexLayoutDefaults;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Keeps this module's own defaults out of THEME.settings.
+ *
+ * Every layout field renders `stored ?? <default>`, and core's
+ * ThemeSettingsForm::submitForm() saves every value it renders
+ * (ThemeSettingsForm.php:482-484, :533). The form must show a default, not
+ * persist one.
+ *
+ * Registered ahead of core's save and behind
+ * ThemeSettingsSubscriber::resetGatedSettingsSubmit(), which writes the gated
+ * fields' no-information values before this drops them.
+ *
+ * The map is built per submission because a per-type override's default is
+ * the global key on the same submission; see
+ * ApexLayoutDefaults::submissionDefaults().
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_layout_drop_default_settings_submit(array &$form, FormStateInterface $form_state): void {
+  // The settings as they were when the form was rendered: core sets
+  // `config_key` in buildForm() (ThemeSettingsForm.php:180-182) and unsets it
+  // in its own submit handler (:489), which runs after this one.
+  $configName = $form_state->getValue('config_key');
+  $stored = is_string($configName) && $configName !== ''
+    ? \Drupal::config($configName)->getRawData()
+    : [];
+
+  \Drupal::service('apex.form.settings_default_dropper')->drop(
+    $form_state,
+    ApexLayoutDefaults::submissionDefaults($form_state->getValues(), $stored),
+  );
+}

@@ -1,0 +1,9 @@
+# Region colors: the file path is swapped in via hook_library_info_alter();
+# weight 999 loads it last.
+region-colors:
+  css:
+    theme:
+      # Placeholder - actual file added via hook_library_info_alter()
+      css/region-colors-placeholder.css: { weight: 999 }
+  dependencies:
+    - apex_theme/global

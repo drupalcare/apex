@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_steps_layout
+    - paragraphs.paragraphs_type.wg_steps_bundle
+  module:
+    - options
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_steps_bundle.wg_content_steps_layout
+field_name: wg_content_steps_layout
+entity_type: paragraph
+bundle: wg_steps_bundle
+label: Layout
+description: 'Stacked, or connected with an arrow between steps.'
+required: true
+translatable: true
+default_value:
+  -
+    value: stacked
+default_value_callback: ''
+settings: {  }
+field_type: list_string

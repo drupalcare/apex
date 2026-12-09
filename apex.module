@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * @file
+ * Core services for APEX theme.
+ *
+ * This module provides foundational services for the APEX theme and all
+ * its sub-themes, including theme detection, region management, and
+ * layout services. Hook implementations are in src/Hook/ApexHooks.php
+ * using Drupal 11's OOP hook system with #[Hook] attributes.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+declare(strict_types=1);
+
+/**
+ * Example: Check if APEX theme is active before applying features.
+ *
+ * This demonstrates the recommended pattern for all apex features.
+ *
+ * @code
+ * function my_module_page_attachments_alter(array &$attachments): void {
+ *   // Get the theme detection service
+ *   $theme_detection = \Drupal::service('apex.theme_detection');
+ *
+ *   // Only apply APEX features if APEX or sub-theme is active
+ *   if (!$theme_detection->isApexTheme()) {
+ *     return;
+ *   }
+ *
+ *   // Safe to apply APEX-specific features here
+ *   $attachments['#attached']['library'][] = 'my_module/apex-enhancement';
+ * }
+ * @endcode
+ */
+
+/**
+ * Example: Get theme hierarchy information.
+ *
+ * @code
+ * $theme_detection = \Drupal::service('apex.theme_detection');
+ *
+ * if ($theme_detection->isApexTheme()) {
+ *   $hierarchy = $theme_detection->getThemeHierarchy();
+ *   // Returns: ['my_subtheme', 'my_theme', 'apex_theme']
+ *
+ *   $depth = $theme_detection->getApexThemeDepth();
+ *   // Returns: 0 if active theme IS apex_theme
+ *   //          1 if active theme is direct child of apex_theme
+ *   //          2 if grandchild, etc.
+ * }
+ * @endcode
+ */
+
+/**
+ * Example: Check a specific theme (not the active one).
+ *
+ * @code
+ * $theme_detection = \Drupal::service('apex.theme_detection');
+ *
+ * if ($theme_detection->isApexBasedTheme('my_custom_theme')) {
+ *   // my_custom_theme is based on APEX
+ * }
+ * @endcode
+ */

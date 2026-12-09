@@ -1,0 +1,19 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/search-presentation-and-table-styling'
+features:
+  - id: system_table_style
+    label: 'System table style'
+    description: 'Gives admin and system tables their own style, padding and colors.'
+    settings: [table__system_override_on, table__system_style_value, table__system_padding_value, table__system_bg_odd, table__system_bg_even, table__system_bg_hover, table__system_header_bg, table__system_responsive_on]
+  - id: content_table_style
+    label: 'Content table style'
+    description: 'Gives tables inside content their own style, padding and colors.'
+    settings: [table__content_override_on, table__content_style_value, table__content_padding_value, table__content_bg_odd, table__content_bg_even, table__content_bg_hover]
+  - id: table_style
+    label: 'Table style, padding and row colors'
+    description: 'Sets a style, padding and the odd, even, hover and header colors for tables.'
+    settings: [table__style_value, table__padding_value, table__bg_odd, table__bg_even, table__bg_hover, table__header_bg]
+  - id: table_responsive
+    label: 'Responsive table scroll'
+    description: 'Wraps wide tables so they scroll sideways on small screens.'
+    settings: [table__responsive_on]

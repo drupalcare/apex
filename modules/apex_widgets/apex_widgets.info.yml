@@ -1,0 +1,21 @@
+name: 'APEX Widgets'
+type: module
+description: 'Provides reusable content widgets for APEX pages: a figure with its source, a before-and-after comparison, a definition list, a link list, a numbered steps list, a price tier, a bar chart, a search form, a quote, event date tiles and an on-this-page navigation block.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+# paragraphs is a hard dependency: the module ships paragraph types, which
+# cannot exist without it (plan D2, docs/mockups/APEX-WIDGETS-PLAN.md 6a).
+dependencies:
+  - apex:apex
+  - paragraphs:paragraphs
+  # The link list stores a link field and option lists (batch 1, 2026-11-04).
+  - drupal:link
+  - drupal:options
+  # The bar chart's source is formatted text (batch 3a, 2026-11-04).
+  - drupal:text
+  # The quote's picture is an image field and the event dates a date range
+  # field (batch 4c, 2026-11-04). Both core.
+  - drupal:image
+  - drupal:datetime_range

@@ -1,0 +1,15 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/copyright-and-legal-links-block'
+features:
+  - id: copyright_text
+    label: 'Copyright text and year'
+    description: 'A copyright line with %year% and %site_name% tokens, an optional start year and an organization name.'
+  - id: copyright_legal_links
+    label: 'Legal links'
+    description: 'A labelled list of privacy, terms and similar links with a separator and optional icons.'
+  - id: copyright_branding
+    label: 'Branding and credit'
+    description: 'Optional formatted text, powered-by line, developer credit and logo in the copyright block.'
+  - id: copyright_schema
+    label: 'Schema.org organization data'
+    description: 'Adds structured data for the organization, with an optional registration number shown as text.'

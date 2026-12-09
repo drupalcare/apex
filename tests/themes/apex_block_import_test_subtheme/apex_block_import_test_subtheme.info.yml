@@ -1,0 +1,12 @@
+name: 'APEX block import test sub-theme'
+type: theme
+description: 'Test fixture: an APEX sub-theme that ships no blocks of its own.'
+core_version_requirement: ^11.3 || ^12
+base theme: apex_theme
+hidden: true
+regions:
+  header: 'Header'
+  nav_primary: 'Primary Navigation'
+  messages: 'Messages'
+  content: 'Content'
+  footer_first: 'Footer First'

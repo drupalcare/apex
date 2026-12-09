@@ -1,0 +1,126 @@
+/**
+ * @file
+ * APEX region variable typed registrations.
+ *
+ * Registers all 15 `--r-*` region variables with `@property` as typed
+ * `<color>`: invalid values (typos, malformed hex, CSS-wide keywords like
+ * `unset`) are rejected at assign-time and fall back to the declared
+ * `initial-value`, and unset variables resolve to it, a predictable degraded
+ * state. Not about animation (APEX does not transition `--r-*` directly).
+ *
+ * Initial values: backgrounds default to `transparent`; foreground colors
+ * (text, border, menu/button text) default to `currentcolor`.
+ *
+ * Load order: depends on `apex/layers` so the ladder is declared first;
+ * `apex_theme/variables-regions` depends on this file so the registrations
+ * exist before any region selector sets a `--r-*` value.
+ *
+ * The `@layer apex.tokens` wrap is organizational only: `@property`
+ * registrations are global regardless of layer.
+ *
+ * @package Drupal\apex
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.tokens {
+
+/* ==========================================================================
+   Region variables - backgrounds (default: transparent)
+   ========================================================================== */
+
+@property --r-background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --r-form-background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --r-menu-background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --r-menu-background-hover {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --r-button-background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --r-button-background-hover {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* ==========================================================================
+   Region variables - foregrounds (default: currentcolor)
+   ========================================================================== */
+
+@property --r-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-heading {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-link {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-link-hover {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-border {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-menu-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-menu-text-hover {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-button-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+@property --r-button-text-hover {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: currentcolor;
+}
+
+} /* end @layer apex.tokens */

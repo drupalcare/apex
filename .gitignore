@@ -1,1 +1,75 @@
+# .gitignore for the drupal.org project `apex`.
+#
+# WHY THIS FILE EXISTS, AND WHY IT IS NOT THE SAME AS .gitattributes.
+# This folder is COPIED wholesale into the drupal.org repository at
+# ~/Sites/Contrib Module Development/apex and pushed from there. A copy does
+# not run `git archive`, so `export-ignore` protects nothing on that path --
+# only a .gitignore traveling inside the folder does.
+#
+# The two files answer different questions and both are needed:
+#   .gitattributes  what is in the REPO but not in the release TARBALL
+#   .gitignore      what is on DISK but must never enter the d.o. repo at all
+#
+# It behaves correctly in both places for one reason: .gitignore never untracks
+# a file that is already tracked. In apex_git the development files below stay
+# tracked and keep their history; in a fresh d.o. repo they are untracked, so
+# `git add .` skips them. Same file, right answer twice.
+#
+# Every project-specific entry below is DERIVED from this package's own
+# .gitattributes export-ignore list. If you add one there, add it here.
+
+# --- OS and editor noise -----------------------------------------------------
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Dependencies, installed rather than committed ---------------------------
+/vendor/
+/node_modules/
+composer.lock
+package-lock.json
+
+# --- Tooling caches ----------------------------------------------------------
+.phpunit.result.cache
+.phpcs.cache
+.stylelintcache
+.eslintcache
+.twig-cs-fixer.cache
+
+# --- Build output ------------------------------------------------------------
+/dist/
+/build/
+
+# --- Local AI / assistant working files --------------------------------------
+# Kept on this machine deliberately: they are what lets an assistant pick this
+# work up later. They are development aids, not part of the published project.
+.claude/
+
+# --- Development-only, and NOT for drupal.org ---------------------------------
+# Mirrors this package's .gitattributes export-ignore list.
+# per-module briefing, this repo's own working notes
+AGENTS.md
+# assistant rules
+.ai-rules.md
+# internal planning and decision records -- 0 of its 17 tracked files reach the tarball
+/docs/
+# local census and lint-runner scripts
+/scripts/
+# a one-off BEM rename script
+/modules/apex_menu/scripts/
+
+# --- Python caches left by local scripts (added 2026-12-09) -----------------
+__pycache__/
+*.pyc
+
+# --- Sub-module development files, not for drupal.org (added 2026-12-09) ---
+# picture and token check scripts for apex_patterns, run on this machine only
+/modules/apex_patterns/scripts/
+# an internal feature trace (already export-ignored in .gitattributes)
+/modules/apex_preloader/docs/
+# test-kit findings notes (already export-ignored in .gitattributes)
+/modules/apex_theme_test_kit/docs/FINDINGS/

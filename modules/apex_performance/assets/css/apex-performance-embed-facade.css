@@ -1,0 +1,297 @@
+/**
+ * @file
+ * APEX Performance - Embed Facade Styles.
+ *
+ * Styles for lightweight embed placeholders that replace heavy third-party
+ * iframes; clicking loads the real iframe. Four display modes:
+ *   - Thumbnail + Play Button:              video thumbnail with play button.
+ *   - Thumbnail + Site Logo + Play Button:  thumbnail, logo badge, play button.
+ *   - Site Logo + Play Button:              logo on dark background.
+ *   - Play Button:                          play button only (zero requests).
+ *
+ * Play button icons are inline SVGs injected by JS:
+ *   - YouTube: red rounded-rectangle (YouTube brand).
+ *   - Vimeo:   blue circle (Vimeo brand).
+ *   - Minimal: neutral semi-transparent circle (configurable default).
+ *
+ * @package Drupal\apex_performance
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Embed Facade - Placeholder Container
+   ========================================================================== */
+
+/**
+ * The aspect-ratio defaults to 16/9 but is overridden by JS when the
+ * original iframe has width/height attributes (e.g., 4:3, 21:9).
+ * The inline style takes precedence, so the CSS value is only a fallback.
+ */
+.apex-performance-facade {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--r-background, Canvas) 35%, var(--r-text, CanvasText) 65%),
+      color-mix(in srgb, var(--r-background, Canvas) 10%, var(--r-text, CanvasText) 90%)
+    );
+  border-radius: var(--apex-radius-md, 0.375rem);
+}
+
+/* ==========================================================================
+   Thumbnail
+   ========================================================================== */
+
+/**
+ * When a thumbnail is present, the gradient background is fully covered
+ * by the image. Set transparent to prevent subpixel bleed at the edges
+ * caused by border-radius rounding.
+ */
+.apex-performance-facade:has(.apex-performance-facade__thumbnail) {
+  background: transparent;
+}
+
+/**
+ * Thumbnail image - fills the container.
+ *
+ * YouTube maxresdefault.jpg (1280x720) and mqdefault.jpg (320x180) are
+ * both 16:9 and fill perfectly. The object-fit: cover handles any
+ * ratio differences from other providers or aspect ratios.
+ */
+.apex-performance-facade__thumbnail {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Site Logo (logo display mode)
+   ========================================================================== */
+
+/**
+ * Site logo image - top-left corner brand identifier.
+ *
+ * Positioned in the inline-start corner (RTL-safe) so it does not
+ * compete with the centered play button. Uses spacing tokens for the
+ * inset and constrains the logo to a comfortable badge size.
+ */
+.apex-performance-facade__logo {
+  position: absolute;
+  inset-block-start: var(--apex-space-s, 0.75rem);
+  inset-inline-start: var(--apex-space-s, 0.75rem);
+  max-inline-size: var(--apex-space-3xl, 4rem);
+  max-block-size: var(--apex-space-3xl, 4rem);
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   Play Button (SVG icon container)
+   ========================================================================== */
+
+/**
+ * The play button is a positioned container for the inline SVG icon.
+ * The SVG itself carries the brand styling (colors, shape). CSS only
+ * handles positioning, sizing, and interaction states.
+ */
+.apex-performance-facade__play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  opacity: var(--apex-opacity-tertiary, 0.8);
+  transition: opacity var(--apex-duration-fast, 150ms) var(--apex-ease-out, ease-out);
+}
+
+/**
+ * SVG icon sizing.
+ *
+ * YouTube icon is wider (68:48 viewBox), Vimeo and minimal are square
+ * (64:64 viewBox). A single width rule works because the SVG preserves
+ * its intrinsic aspect ratio via the viewBox.
+ */
+.apex-performance-facade__play svg {
+  display: block;
+  inline-size: var(--apex-space-3xl, 4rem);
+  block-size: auto;
+}
+
+.apex-performance-facade:hover .apex-performance-facade__play,
+.apex-performance-facade:focus-visible .apex-performance-facade__play {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Provider Backgrounds (no-thumbnail fallback)
+   ========================================================================== */
+
+/**
+ * Provider-specific radial gradients.
+ *
+ * Each gradient creates a vignette effect - lighter center (where the
+ * play button sits) fading to darker edges. Colors derive from the
+ * region's --r-background and --r-text so the facade adapts to any
+ * color scheme: warm tones on warm pages, cool on cool, etc.
+ *
+ * YouTube: deeper vignette (cinematic feel).
+ * Vimeo:   slightly softer center.
+ * Custom:  lighter, closer to region background with a subtle border.
+ */
+.apex-performance-facade--youtube {
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--r-background, Canvas) 30%, var(--r-text, CanvasText) 70%),
+      color-mix(in srgb, var(--r-background, Canvas) 8%, var(--r-text, CanvasText) 92%)
+    );
+}
+
+.apex-performance-facade--vimeo {
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--r-background, Canvas) 40%, var(--r-text, CanvasText) 60%),
+      color-mix(in srgb, var(--r-background, Canvas) 12%, var(--r-text, CanvasText) 88%)
+    );
+}
+
+.apex-performance-facade--custom {
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--r-background, Canvas) 85%, var(--r-text, CanvasText) 15%),
+      color-mix(in srgb, var(--r-background, Canvas) 65%, var(--r-text, CanvasText) 35%)
+    );
+  border: var(--apex-border-thin, 1px) solid var(--r-border, CanvasText);
+}
+
+/* ==========================================================================
+   State Classes
+   ========================================================================== */
+
+/**
+ * Hidden state - original iframe hidden while facade is active.
+ */
+.apex-performance-facade--active {
+  display: none;
+}
+
+/**
+ * Expanded state - iframe fills container after facade is removed.
+ * Overrides Drupal's default width/height attributes (often 200x113).
+ * The aspect-ratio defaults to 16/9 but JS sets an inline style to
+ * match the original iframe dimensions when width/height are available.
+ */
+.apex-performance-facade--expanded {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  block-size: auto;
+  border: 0;
+}
+
+/**
+ * Leaving state - facade overlays the loading iframe during transition.
+ * Applied on click, before the iframe load event fires.
+ */
+.apex-performance-facade--leaving {
+  position: absolute;
+  inset: 0;
+  z-index: var(--apex-z-dropdown, 1);
+  pointer-events: none;
+}
+
+/**
+ * Fade-out state - applied after iframe load to smoothly reveal video.
+ * The facade fades to transparent, then JS removes it from the DOM.
+ */
+.apex-performance-facade--fade-out {
+  opacity: 0;
+  transition: opacity var(--apex-duration-normal, 300ms) var(--apex-ease-out, ease-out);
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-performance-facade__play,
+  .apex-performance-facade--fade-out {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-performance-facade {
+    border: var(--apex-border-thick, 3px) solid CanvasText;
+  }
+
+  /**
+   * In high contrast, override the SVG brand colors with system colors
+   * so the play button remains visible against any background.
+   */
+  .apex-performance-facade__play svg path {
+    fill: CanvasText;
+  }
+
+  .apex-performance-facade__play svg circle {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-performance-facade {
+    border-color: CanvasText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .apex-performance-facade--youtube,
+  .apex-performance-facade--vimeo,
+  .apex-performance-facade--custom {
+    background: Canvas;
+  }
+
+  .apex-performance-facade__play svg path {
+    fill: CanvasText;
+  }
+
+  .apex-performance-facade__play svg circle {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  /**
+   * YouTube SVG has two paths (background + triangle). In forced colors
+   * the background path uses Canvas and the triangle uses CanvasText.
+   */
+  .apex-performance-facade--youtube .apex-performance-facade__play svg path:first-child {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .apex-performance-facade--youtube .apex-performance-facade__play svg path:last-child {
+    fill: CanvasText;
+  }
+
+  .apex-performance-facade:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media print {
+  .apex-performance-facade__play {
+    display: none;
+  }
+}

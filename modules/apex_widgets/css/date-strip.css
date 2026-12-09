@@ -1,0 +1,110 @@
+/**
+ * @file
+ * APEX Widgets - Date strip.
+ *
+ * Attached from date-strip.twig only under an APEX theme (rule 12b). A
+ * wrapping row of day links; the current day is shown by a filled ground
+ * and a heavier border, and also carries aria-current, so meaning never
+ * rests on colour alone. Colours are region roles only. No font-size and no
+ * line-height (plan D6). Every side a rule depends on is set.
+ *
+ * BEM: .apex-wg-date-strip
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-date-strip__list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--apex-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-wg-date-strip__item {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-date-strip__link {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  color: var(--r-link);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+  text-decoration: none;
+}
+
+.apex-wg-date-strip__link:is(:hover, :focus-visible) {
+  color: var(--r-link-hover);
+  border-color: var(--r-link);
+}
+
+.apex-wg-date-strip__link--current {
+  color: var(--r-background);
+  background-color: var(--r-heading);
+  border: var(--apex-border-medium) solid var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-date-strip__link--current:is(:hover, :focus-visible) {
+  color: var(--r-background);
+  border-color: var(--r-heading);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-date-strip__link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-date-strip__link {
+    border-width: var(--apex-border-medium);
+    text-decoration: underline;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-date-strip__link {
+    color: LinkText;
+    border-color: LinkText;
+  }
+
+  .apex-wg-date-strip__link--current {
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-date-strip {
+    display: none;
+  }
+}
+} /* end @layer apex.components */

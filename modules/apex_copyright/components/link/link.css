@@ -1,0 +1,112 @@
+/**
+ * @file
+ * APEX copyright link SDC styles - per-link rules only.
+ *
+ * Covers the <li>, separator base styles, the <a> and its icon. Container
+ * rules, and container-modifier descendants that depend on ancestor state,
+ * stay in block.css.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   List item wrapper
+   ========================================================================== */
+
+.apex-copyright-block__links-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Separator - base rendering (inside the <li>, before the <a>)
+   Stacked-mode margin override lives in block.css (container concern).
+   ========================================================================== */
+
+.apex-copyright-block__separator {
+  margin-inline: var(--apex-space-2xs);
+  opacity: var(--apex-opacity-disabled);
+}
+
+/* ==========================================================================
+   Link anchor
+   ========================================================================== */
+
+.apex-copyright-block__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--apex-space-3xs);
+  color: var(--r-text, CanvasText);
+  background-color: transparent;
+  text-decoration: none;
+}
+
+.apex-copyright-block__link:hover,
+.apex-copyright-block__link:focus {
+  /* Underline only: an opacity fade drops hovered text below AA contrast. */
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Link icon
+   ========================================================================== */
+
+.apex-copyright-block__link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.apex-copyright-block__link-icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentcolor;
+}
+
+/* ==========================================================================
+   Required media queries
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing animates here: the link hover is an underline, not a fade. */
+}
+
+@media (prefers-contrast: more) {
+  .apex-copyright-block__link {
+    text-decoration: underline;
+  }
+
+  .apex-copyright-block__separator {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-copyright-block__link {
+    forced-color-adjust: none;
+  }
+
+  .apex-copyright-block__link-icon svg {
+    fill: LinkText;
+  }
+}
+
+@media print {
+  .apex-copyright-block__link {
+    text-decoration: underline;
+  }
+
+  .apex-copyright-block__link-icon {
+    display: none;
+  }
+
+  .apex-copyright-block__separator {
+    opacity: 1;
+  }
+}
+
+} /* end @layer apex.components */

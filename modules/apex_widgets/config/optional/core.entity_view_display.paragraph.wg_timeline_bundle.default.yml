@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_timeline_bundle.wg_content_timeline_items
+    - paragraphs.paragraphs_type.wg_timeline_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_timeline_bundle.default
+targetEntityType: paragraph
+bundle: wg_timeline_bundle
+mode: default
+content:
+  wg_content_timeline_items:
+    type: wg_timeline
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  pb_display_css_classes: true

@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_quote_bundle.wg_content_quote_image
+    - field.field.paragraph.wg_quote_bundle.wg_content_quote_link
+    - field.field.paragraph.wg_quote_bundle.wg_content_quote_name
+    - field.field.paragraph.wg_quote_bundle.wg_content_quote_role
+    - field.field.paragraph.wg_quote_bundle.wg_content_quote_text
+    - paragraphs.paragraphs_type.wg_quote_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_quote_bundle.default
+targetEntityType: paragraph
+bundle: wg_quote_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_quote_image: true
+  wg_content_quote_link: true
+  wg_content_quote_name: true
+  wg_content_quote_role: true
+  wg_content_quote_text: true

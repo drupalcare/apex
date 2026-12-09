@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Holographic Spin gradient animation.
+ *
+ * Pink to cyan holographic.
+ */
+
+.animate-apex-holographic-spin,
+body.animate-site-holographic-spin a.site-name-link,
+body.animate-title-holographic-spin #apex-page .title-text,
+body.animate-title-holographic-spin #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #ffb5ba, #ff796c, #ce4676, #87ceeb, #00bcd4, #2196f3, #00bcd4, #87ceeb, #ce4676, #ff796c, #ffb5ba);
+}

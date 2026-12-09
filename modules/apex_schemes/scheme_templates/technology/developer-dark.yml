@@ -1,0 +1,24 @@
+# Developer Dark — technology
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: developer-dark
+name: 'Developer Dark'
+category: technology
+description: |
+  Slate blue headings, sea green links and a amber button.
+
+curator:
+  palette:
+    primary:       '#004e63'   # slate blue — headings, ground tint
+    secondary:     '#44be8d'   # sea green — links
+    accent:        '#ed9e2f'   # amber — buttons
+    ink_light:     '#e5f1f5'   # ink on dark grounds
+    ink_dark:      '#111d21'   # ink on light grounds
+
+  tags:
+    mood: ['technical', 'focused']
+    style: ['modern']
+    saturation: ['vibrant']
+    use_case: ['developer', 'docs']

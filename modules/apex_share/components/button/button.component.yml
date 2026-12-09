@@ -1,0 +1,131 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Share button
+description: |
+  Single platform share button. Rendered inside the apex_share container
+  (apex-share.html.twig today; apex_share:bar SDC in wave 4). Emits
+  `<li class="apex-share__item apex-share__item--{platform}
+  [apex-share__item--overflow]" style="--apex-share-platform-color:…;
+  --apex-share-overflow-i:…"> <a class="apex-share__link" href="{url}"
+  aria-label="{aria_label}" [target="_blank" rel="noopener noreferrer"]>
+  [<span class="apex-share__icon" aria-hidden="true">{svg|raw}</span>]
+  [<span class="apex-share__label">{label}</span>] </a> </li>`.
+
+  The container owns `<nav>`-level modifier classes
+  (.apex-share--size-*, --shape-*, --fill-*, --hover-*, --entrance-*,
+  --position-*) which style these per-button elements via descendant
+  selectors. The SDC stays presentational: it renders classes/inline
+  styles passed by the container and does not know about ancestor
+  state.
+
+  Accessibility: aria_label is assembled by the caller
+  (apex-share.html.twig's in-loop branch on is_email / new_tab). The
+  SDC renders it verbatim on the `<a>`. SVG is pre-sanitized by
+  SvgSanitizerInterface upstream.
+status: experimental
+
+props:
+  type: object
+  required:
+    - platform
+    - url
+    - label
+    - aria_label
+    - style
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Extra wrapper attributes on the `<li>`.
+
+    platform:
+      type: string
+      title: Platform machine name
+      description: |
+        Platform identifier (facebook, twitter, linkedin, email, custom,
+        etc.). Drives the BEM modifier `.apex-share__item--{platform}`
+        which also participates in the brand-color variable system
+        reused from apex_social (`--apex-social-{platform}`). Not
+        enum-constrained because new platforms may be registered.
+
+    url:
+      type: string
+      title: Share URL
+      description: |
+        Already-built share target URL (e.g.
+        https://twitter.com/intent/tweet?…, or `mailto:…` for email).
+        Caller resolves platform-specific URL schemes; the SDC emits
+        it verbatim on the `<a href>`.
+
+    label:
+      type: string
+      title: Platform display label
+      description: |
+        Short human-readable platform name (e.g. "Twitter"). Rendered
+        inside `<span class="apex-share__label">` when style allows
+        the label to show.
+
+    aria_label:
+      type: string
+      title: Full accessible label
+      description: |
+        Pre-translated aria-label string, composed by the caller from
+        platform + is_email + new_tab context (e.g. "Share on Twitter
+        (opens in new tab)"). Rendered verbatim on `<a aria-label>`.
+
+    svg:
+      type: [string, 'null']
+      title: Pre-sanitized SVG markup
+      description: |
+        Platform icon SVG. Rendered via |raw — assumed already
+        sanitized by SvgSanitizerInterface. May be null when style
+        hides the icon.
+
+    style:
+      type: string
+      enum: [icon_only, icon_label, label_only]
+      meta:enum:
+        icon_only: Icon only
+        icon_label: Icon and label
+        label_only: Label only
+      default: icon_only
+      description: |
+        Controls which child spans render. Source of truth:
+        apex_share.schema.yml share__style.
+
+    new_tab:
+      type: boolean
+      default: false
+      description: |
+        When true, emits `target="_blank" rel="noopener noreferrer"`.
+        Caller passes `link.new_tab` as-is: ShareLinkBuilder sets FALSE
+        for email (correct — stays in mail client) and the admin-
+        configured default (usually true) for other platforms. Do NOT
+        coalesce with `?? true` at the call site.
+
+    color:
+      type: [string, 'null']
+      title: Per-item brand color override
+      description: |
+        Optional. Sets `--apex-share-platform-color` inline on the
+        `<li>` for per-item brand-color customization. Null inherits
+        from the platform's shared apex_social variable.
+
+    is_overflow:
+      type: boolean
+      default: false
+      description: |
+        When true, adds `.apex-share__item--overflow` on the `<li>`
+        for more-toggle visibility control.
+
+    overflow_index:
+      type: [integer, 'null']
+      title: Overflow stagger index
+      description: |
+        Zero-based position within the overflow group. When set
+        alongside is_overflow, emits `--apex-share-overflow-i` inline
+        for entrance-stagger animation. Null outside the overflow set.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

@@ -1,0 +1,48 @@
+/**
+ * @file
+ * pb-sl-widget -- the widget family (pbp.widget.links, .steps, .spec, .frame,
+ */
+
+:where(.paragraph.pb-sl-widget) {
+  padding-block: var(--apex-space-m);
+  margin-block-end: var(--apex-space-s);
+}
+
+:where(.paragraph.pb-sl-widget--frame, .paragraph.pb-sl-widget--steps) {
+  padding-block: var(--apex-space-l);
+}
+
+:where(.paragraph.pb-sl-widget--search, .paragraph.pb-sl-widget--quote) {
+  padding-block: var(--apex-space-s);
+}
+
+:where(.paragraph.pb-sl-widget[class*="pb-sl-ground--"]) {
+  padding: var(--apex-space-l);
+  margin-block-end: var(--apex-space-l);
+}
+
+.paragraph.pb-sl-widget--figure .apex-wg-figure__value,
+.paragraph.pb-sl-widget--compare .apex-wg-compare__value {
+  font-size: var(--apex-text-4xl);
+  line-height: var(--apex-leading-4xl);
+}
+
+.paragraph.pb-sl-widget--figure .apex-wg-figure__unit,
+.paragraph.pb-sl-widget--compare .apex-wg-figure__unit {
+  font-size: var(--apex-text-xl);
+}
+
+.paragraph.pb-sl-widget--compare .apex-wg-compare__arrow {
+  inline-size: var(--apex-text-xl);
+  block-size: var(--apex-text-xl);
+}
+
+.paragraph.pb-sl-widget--dates .apex-wg-date-tiles__number {
+  font-size: var(--apex-text-2xl);
+  line-height: var(--apex-leading-2xl);
+}
+
+.paragraph.pb-sl-widget--figure .apex-wg-figure {
+  align-items: center;
+  text-align: center;
+}

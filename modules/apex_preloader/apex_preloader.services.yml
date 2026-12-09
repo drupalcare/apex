@@ -1,0 +1,47 @@
+services:
+  # Logger channel for preloader module.
+  logger.channel.apex_preloader:
+    parent: logger.channel_base
+    arguments: ['apex_preloader']
+
+  apex_preloader.theme_settings_subscriber:
+    class: Drupal\apex_preloader\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@string_translation'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      # Needed by purgeDeactivatedPreloaderConfigSubmit(), which DELETES this
+      # module's keys from <theme>.settings when the Activate switch is saved
+      # off -- a write, so it needs an editable config object rather than the
+      # read-only ThemeSettingsProvider above.
+      - '@config.factory'
+      - '@apex.form.color_field_builder'
+      # Loads the welcome message's text format so the form preselects it
+      # only when it exists on this site.
+      - '@entity_type.manager'
+    tags:
+      - { name: event_subscriber }
+
+  apex_preloader.decision:
+    class: Drupal\apex_preloader\Service\Preloader\PreloaderDecisionService
+    arguments:
+      - '@apex.theme_detection'
+      - '@config.factory'
+      - '@current_user'
+      - '@path.matcher'
+      - '@path.current'
+      - '@file_url_generator'
+      - '@request_stack'
+      - '@theme_handler'
+      - '@current_route_match'
+      - '@logger.channel.apex_preloader'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Interface alias for autowiring (e.g. in Hook class).
+  Drupal\apex_preloader\Service\Preloader\PreloaderDecisionServiceInterface: '@apex_preloader.decision'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_preloader.feature_provider:
+    class: Drupal\apex_preloader\Feature\ApexPreloaderFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

@@ -1,0 +1,23 @@
+category: layout_and_space
+docs: 'https://docs.flashwebcenter.com/apex-theme/layout-and-regions'
+features:
+  - id: collapse_breakpoints
+    label: 'Collapse breakpoints'
+    description: 'Sets the width at which each container stacks its columns; the main one is the site breakpoint.'
+    settings: [layout__header_collapse_breakpoint, layout__top_collapse_breakpoint, layout__main_collapse_breakpoint, layout__bottom_collapse_breakpoint, layout__footer_collapse_breakpoint, layout__collapse_on]
+  - id: column_layouts
+    label: 'Column layouts per container'
+    description: 'Chooses two-, three- or four-column grids for the top, main, bottom and footer containers.'
+    settings: [layout__top_2col, layout__top_3col, layout__main_2col, layout__main_3col, layout__bottom_2col, layout__bottom_3col, layout__bottom_4col, layout__footer_2col, layout__footer_3col]
+  - id: mobile_order
+    label: 'Mobile column order'
+    description: 'Sets the order columns take when they stack.'
+    settings: [layout__mobile_order]
+  - id: per_type_layouts
+    label: 'Layouts per content type'
+    description: 'Lets each content type override the container layouts.'
+    settings: [layout__per_type_top_on, layout__per_type_main_on, layout__per_type_bottom_on, layout__per_type_footer_on]
+  - id: sidebar_behavior
+    label: 'Sidebar collapse and scroll toggle'
+    description: 'Collapses sidebars on small screens and can toggle them on scroll.'
+    settings: [layout__sidebar_collapse_on, layout__sidebar_scroll_toggle_on]

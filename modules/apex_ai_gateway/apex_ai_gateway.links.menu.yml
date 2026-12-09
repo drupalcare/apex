@@ -1,0 +1,6 @@
+apex_ai_gateway.settings:
+  title: 'AI Settings'
+  description: 'Configure the AI provider and API keys used by APEX features.'
+  route_name: apex_ai_gateway.settings
+  parent: apex.admin
+  weight: 30

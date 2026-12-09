@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * APEX Display module.
+ *
+ * Provides region visibility controls for all regions.
+ *
+ * Hook implementations are in src/Hook/ApexDisplayHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * Theme settings form integration uses event subscribers.
+ * See src/EventSubscriber/ThemeSettingsSubscriber.php for form alter logic.
+ */
+
+declare(strict_types=1);

@@ -1,0 +1,149 @@
+{#
+/**
+ * @file
+ * apex_menu:item SDC.
+ *
+ * Presentational: props come from MenuItemPropsBuilder::fromLink().
+ *
+ * Recursion is external: this SDC emits a single <li> with a
+ * `{% block below %}` slot, and menu-type templates pass the
+ * recursively-rendered <ul>…children…</ul> in via {% embed %}.
+ *
+ * Props: see item.component.yml.
+ */
+#}
+<li{{ attributes.addClass(li_classes) }}
+  {%- if has_data_parent %} data-menu-parent="true"{% endif -%}
+  {%- if data_link_type %} data-link-type="{{ data_link_type }}"{% endif -%}>
+
+  {% if render_case == 'expandable_link' %}
+    <a href="{{ url }}" class="{{ link_classes|join(' ') }}"
+      {%- if url_title %} title="{{ url_title }}"{% endif -%}
+      {%- if url_target %} target="{{ url_target }}"{% endif -%}
+      {%- if url_rel %} rel="{{ url_rel }}"{% endif %}
+      data-drupal-link-system-path="{{ system_path }}"
+      {%- if is_current %} aria-current="page"{% endif -%}
+      {%- for name, value in link_extra_attrs|default({}) %} {{ name }}="{{ value }}"{% endfor %}>
+      {{- _self.link_content(title, icon, badge, 'apex-menu__url-title--enabled') -}}
+      {%- if target_blank %}<span class="visually-hidden">{{ '(opens in new tab)'|t }}</span>{% endif %}
+    </a>
+    <button class="apex-menu__link apex-menu__link--enabled apex-menu__toggler {{ toggler_level_class }} apex-menu__control"
+      data-drupal-selector="{{ toggler_selector_value }}"
+      aria-controls="{{ aria_controls }}"
+      aria-expanded="false"
+      type="button"
+      data-menu-item-id="{{ data_menu_item_id }}">
+      <span class="visually-hidden">{{ '@title sub-navigation'|t({'@title': title}) }}</span>
+      {# svg_icon_markup is a macro over a hardcoded path literal; no input. #}
+      <span class="apex-menu__toggler-icon apex-menu__arrow">{{ svg_icon_markup|raw }}</span>
+    </button>
+
+  {% elseif render_case == 'expandable_button' %}
+    <button class="{{ expandable_button_classes|join(' ') }}"
+      data-drupal-selector="{{ toggler_selector_value }}"
+      aria-controls="{{ aria_controls }}"
+      aria-expanded="false"
+      type="button"
+      data-menu-item-id="{{ data_menu_item_id }}"
+      {%- if url_title %} title="{{ url_title }}"{% endif %}
+      data-link-type="{{ data_link_type }}">
+      {{- _self.link_content(title, icon, badge, 'apex-menu__url-title--disabled') -}}
+      {# svg_icon_markup is a macro over a hardcoded path literal; no input. #}
+      <span class="apex-menu__toggler-icon apex-menu__arrow">{{ svg_icon_markup|raw }}</span>
+    </button>
+
+  {% elseif render_case == 'nolink' %}
+    <span class="{{ nolink_classes|join(' ') }}"
+      {%- if url_title %} title="{{ url_title }}"{% endif %}>
+      {{- _self.link_content(title, icon, badge, 'apex-menu__url-title') -}}
+    </span>
+
+  {% elseif render_case == 'button' %}
+    <button class="{{ button_classes|join(' ') }}"
+      type="button"
+      {%- if url_title %} title="{{ url_title }}"{% endif %}>
+      {{- _self.link_content(title, icon, badge, 'apex-menu__url-title') -}}
+    </button>
+
+  {% elseif render_case == 'external' %}
+    <a href="{{ url }}" class="{{ link_classes|join(' ') }}"
+      {%- if url_target %} target="{{ url_target }}"{% endif -%}
+      {%- if url_rel %} rel="{{ url_rel }}"{% endif %}
+      data-drupal-link-system-path="{{ system_path }}"
+      {%- if url_title %} title="{{ url_title }}"{% endif -%}
+      {%- for name, value in link_extra_attrs|default({}) %} {{ name }}="{{ value }}"{% endfor %}>
+      {{- _self.link_content(title, icon, badge, 'apex-menu__url-title') -}}
+      {%- if target_blank %}<span class="visually-hidden">{{ '(opens in new tab)'|t }}</span>{% endif %}
+    </a>
+
+  {% else %}
+    {# render_case == 'link': internal link #}
+    <a href="{{ url }}" class="{{ link_classes|join(' ') }}"
+      data-drupal-link-system-path="{{ system_path }}"
+      {%- if is_current %} aria-current="page"{% else %} data-inactive="true"{% endif -%}
+      {%- if url_title %} title="{{ url_title }}"{% endif -%}
+      {%- if url_target %} target="{{ url_target }}"{% endif -%}
+      {%- if url_rel %} rel="{{ url_rel }}"{% endif -%}
+      {%- for name, value in link_extra_attrs|default({}) %} {{ name }}="{{ value }}"{% endfor %}>
+      {{- _self.link_content(title, icon, badge, 'apex-menu__url-title') -}}
+      {%- if target_blank %}<span class="visually-hidden">{{ '(opens in new tab)'|t }}</span>{% endif %}
+    </a>
+  {% endif %}
+
+  {# Caller pre-renders menu_links(item.below) into a string and passes
+     it as `below_html`. Output via |raw to inject the submenu <ul>
+     inside the <li>, preserving the production DOM where <ul> is a
+     direct child of the parent <li>. #}
+  {% if below_html %}{{ below_html|raw }}{% endif %}
+</li>
+
+{% macro link_content(title, icon, badge, title_class) %}
+  {# Icon before title #}
+  {% if icon and icon.position == 'before' %}
+    {{ include('apex_menu_icon:icon', {
+      svg: icon.svg,
+      position: 'before',
+      width: icon.width,
+      height: icon.height,
+      color: icon.color,
+    }, false) }}
+  {% endif %}
+
+  {# Title (visually hidden if icon replaces it) #}
+  {% if icon and icon.position == 'replace' %}
+    <span class="{{ title_class|default('apex-menu__url-title') }} visually-hidden">{{ title }}</span>
+    {{ include('apex_menu_icon:icon', {
+      svg: icon.svg,
+      position: 'replace',
+      width: icon.width,
+      height: icon.height,
+      color: icon.color,
+    }, false) }}
+  {% else %}
+    <span class="{{ title_class|default('apex-menu__url-title') }}">{{ title }}</span>
+  {% endif %}
+
+  {# Icon after title #}
+  {% if icon and icon.position == 'after' %}
+    {{ include('apex_menu_icon:icon', {
+      svg: icon.svg,
+      position: 'after',
+      width: icon.width,
+      height: icon.height,
+      color: icon.color,
+    }, false) }}
+  {% endif %}
+
+  {# Badge always last #}
+  {% if badge and badge.text %}
+    {{ include('apex_menu_badge:badge', {
+      type: badge.type,
+      style: badge.style ?? 'default',
+      text: badge.text,
+      css_class: badge.css_class,
+      text_size: badge.text_size,
+      bg_color: badge.bg_color,
+      text_color: badge.text_color,
+    }, false) }}
+  {% endif %}
+{% endmacro %}

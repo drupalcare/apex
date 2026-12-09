@@ -1,0 +1,13 @@
+services:
+  apex_color_editor.theme_settings_subscriber:
+    class: Drupal\apex_color_editor\EventSubscriber\ThemeSettingsSubscriber
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+      - [setThemeSettingsProvider, ['@Drupal\Core\Extension\ThemeSettingsProvider']]
+    tags:
+      - { name: event_subscriber }
+
+  apex_color_editor.feature_provider:
+    class: Drupal\apex_color_editor\Feature\ApexColorEditorFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

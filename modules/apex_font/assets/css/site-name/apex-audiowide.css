@@ -1,0 +1,20 @@
+/**
+ * @file
+ * audiowide - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Audiowide';
+  --apex-font-site-name-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.audiowide {
+  font-family: Audiowide, var(--apex-font-site-name-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

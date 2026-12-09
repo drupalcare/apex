@@ -1,0 +1,20 @@
+/**
+ * @file
+ * nosifer - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Nosifer';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.nosifer {
+  font-family: Nosifer, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

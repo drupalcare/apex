@@ -1,0 +1,20 @@
+# Schema for the fixture theme's own settings object.
+#
+# Only the keys the tests write (SchemeRulePageModeTest); not a second owner
+# of the `schemes__*` keys, whose definitions and constraints live in
+# apex_schemes' `apex_apex_schemes.theme_settings` fragment. That fragment
+# cannot be reused here because a theme's settings object is named after the
+# theme.
+apex_block_import_test_subtheme.settings:
+  type: theme_settings
+  label: 'APEX block-import fixture sub-theme settings'
+  mapping:
+    schemes__active:
+      type: string
+      label: 'Active color scheme'
+    schemes__mode:
+      type: string
+      label: 'Color scheme rendering mode'
+    schemes__ground_set:
+      type: string
+      label: 'Region background treatment'

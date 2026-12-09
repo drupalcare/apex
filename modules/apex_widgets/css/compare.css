@@ -1,0 +1,124 @@
+/**
+ * @file
+ * APEX Widgets - Compare.
+ *
+ * Attached from compare.twig only under an APEX theme (rule 12b). The
+ * figures sit side by side from the region's own width (named container
+ * query) and stack below it. The arrow mirrors for right-to-left. No
+ * font-size and no line-height (plan D6): values are emphasised by weight
+ * and tabular numerals.
+ *
+ * BEM: .apex-wg-compare
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  min-inline-size: 0;
+}
+
+.apex-wg-compare__heading,
+.apex-wg-compare__list {
+  margin: 0;
+}
+
+.apex-wg-compare__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-s);
+}
+
+.apex-wg-compare__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  min-inline-size: 0;
+}
+
+.apex-wg-compare__value,
+.apex-wg-compare__source {
+  margin: 0;
+}
+
+.apex-wg-compare__value {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-space-2xs);
+  color: var(--r-heading);
+  font-weight: var(--apex-font-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A later value takes the region's link role, so before and after differ by
+   more than position; the arrow and the labels still say which is which. */
+.apex-wg-compare__item + .apex-wg-compare__item .apex-wg-compare__value {
+  color: var(--r-link);
+}
+
+.apex-wg-compare__arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* Stacked, the arrow points sideways at nothing and pushes the later value
+   out of line with the first, so it shows only when the figures sit in a
+   row. */
+@container apex-region (max-width: 35.99875rem) {
+  .apex-wg-compare__arrow {
+    display: none;
+  }
+}
+
+@container apex-region (min-width: 36rem) {
+  .apex-wg-compare__list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-compare__arrow {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-compare__value {
+    color: var(--r-text);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-compare__value {
+    color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-compare {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

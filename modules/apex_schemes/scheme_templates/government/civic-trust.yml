@@ -1,0 +1,24 @@
+# Civic Trust — government
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: civic-trust
+name: 'Civic Trust'
+category: government
+description: |
+  Deep teal headings, green links and a amber button.
+
+curator:
+  palette:
+    primary:       '#005658'   # deep teal — headings, ground tint
+    secondary:     '#4c844f'   # green — links
+    accent:        '#d8953d'   # amber — buttons
+    ink_light:     '#e4f2f2'   # ink on dark grounds
+    ink_dark:      '#101d1d'   # ink on light grounds
+
+  tags:
+    mood: ['calm', 'trustworthy']
+    style: ['institutional']
+    saturation: ['muted']
+    use_case: ['government', 'civic']

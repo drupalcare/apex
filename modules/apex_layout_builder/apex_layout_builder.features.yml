@@ -1,0 +1,10 @@
+category: layout_and_space
+docs: 'https://docs.flashwebcenter.com/apex-theme/layout-builder-layouts'
+features:
+  - id: layout_builder_grids
+    label: 'Layout Builder grid layouts'
+    description: 'Adds ready-made CSS Grid sections to Layout Builder that use APEX design tokens.'
+  - id: layout_builder_collapse
+    label: 'Layout Builder column collapse'
+    description: 'Sets the width at which two-, three- and four-column Layout Builder sections stack.'
+    settings: [layout_builder__2col_collapse_breakpoint, layout_builder__3col_collapse_breakpoint, layout_builder__4col_collapse_breakpoint]

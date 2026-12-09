@@ -1,0 +1,64 @@
+/**
+ * @file
+ * APEX Share - Rounded square shape.
+ *
+ * Applies a rounded square border-radius to share button icons.
+ *
+ * BEM: .apex-share--shape-rounded
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Rounded Square Shape
+   ========================================================================== */
+
+/* Two classes: outranks the default on .apex-share whatever the load order. */
+.apex-share.apex-share--shape-rounded {
+  --apex-share-radius: 25%;
+}
+
+.apex-share--shape-rounded .apex-share__icon {
+  border-radius: var(--apex-share-radius);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--shape-rounded .apex-share__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--shape-rounded .apex-share__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--shape-rounded .apex-share__icon {
+    border-radius: var(--apex-share-radius);
+  }
+}
+} /* end @layer apex.components */

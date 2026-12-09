@@ -1,0 +1,11 @@
+name: 'APEX Performance'
+type: module
+description: 'Optimizes performance centrally: content visibility, speculation rules, resource hints, font metrics, embed facades, and more.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_font
+  - apex:apex_theme_settings

@@ -1,0 +1,702 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\apex_font\EventSubscriber;
+
+use Drupal\apex_font\Service\Font\FontAttacherInterface;
+use Drupal\apex_font\Service\Font\FontDataProviderInterface;
+use Drupal\apex_font\Service\Font\FontOptionsProviderInterface;
+use Drupal\apex\Event\ApexThemeSettingsEvents;
+use Drupal\apex\Event\ThemeSettingsFormEvent;
+use Drupal\apex\Form\ApexFormLocation;
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Extension\ThemeSettingsProvider;
+use Drupal\apex_theme_settings\Service\Settings\AccordionIconRegistry;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+
+/**
+ * Event subscriber for apex_font theme settings form integration.
+ *
+ * Adds Libraries & Fonts Settings accordion with font selection options.
+ * Priority 65 ensures font settings are added after layout but before styling.
+ *
+ * Also adds Site Name font to Header accordion (priority 64) and
+ * Title font to Title accordion (priority 63).
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+  */
+final class ThemeSettingsSubscriber implements EventSubscriberInterface {
+
+  /**
+   * Font select => [its off value, the "load locally" checkbox it gates].
+   *
+   * The off value is what the select's `#states` condition hides the
+   * checkbox on: 'none' for the two icon fonts, '' (theme default) for the
+   * text fonts.
+   *
+   * @var array<string, array{string, string}>
+   */
+  public const LOCAL_TOGGLE_GATES = [
+    'font__awesome' => ['none', 'font__awesome_local_on'],
+    'font__material_symbols' => ['none', 'font__material_symbols_local_on'],
+    'font__global' => ['', 'font__global_local_on'],
+    'font__heading' => ['', 'font__heading_local_on'],
+    'font__special' => ['', 'font__special_local_on'],
+    'font__site_name' => ['', 'font__site_name_local_on'],
+    'font__title' => ['', 'font__title_local_on'],
+  ];
+
+  use StringTranslationTrait;
+
+  /**
+   * Constructs a ThemeSettingsSubscriber.
+   *
+   * @param \Drupal\apex_font\Service\Font\FontOptionsProviderInterface $optionsProvider
+   *   The font options provider service.
+   * @param \Drupal\apex_font\Service\Font\FontDataProviderInterface $dataProvider
+   *   The font data provider service.
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $configFactory
+   *   The config factory for reading site name.
+   * @param \Drupal\Core\Extension\ThemeSettingsProvider $themeSettingsProvider
+   *   The theme settings provider.
+   */
+  public function __construct(
+    private readonly FontOptionsProviderInterface $optionsProvider,
+    private readonly FontDataProviderInterface $dataProvider,
+    private readonly ConfigFactoryInterface $configFactory,
+    private readonly ThemeSettingsProvider $themeSettingsProvider,
+  ) {}
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function getSubscribedEvents(): array {
+    return [
+      ApexThemeSettingsEvents::FORM_ALTER => ['onThemeSettingsFormAlter', 65],
+    ];
+  }
+
+  /**
+   * Adds font settings to theme settings form.
+   *
+   * @param \Drupal\apex\Event\ThemeSettingsFormEvent $event
+   *   The theme settings form event.
+   */
+  public function onThemeSettingsFormAlter(ThemeSettingsFormEvent $event): void {
+    if (!$event->hasApexSettings()) {
+      return;
+    }
+
+    $form = $event->getForm();
+    $themeName = $event->getThemeName();
+
+    // Create the Libraries & Fonts Settings accordion.
+    $this->buildLibrariesFontsSection($form, $themeName);
+    $event->registerSection('libraries_fonts', 'apex_font', 0);
+
+    // Add Site Name font to Header accordion.
+    $this->addSiteNameFontToHeader($form, $themeName);
+
+    // Add Title font to Title accordion.
+    $this->addPageTitleFontToTitle($form, $themeName);
+
+    // Attach admin font preview library and font metadata for JS.
+    $form['#attached']['library'][] = 'apex_font/admin-font-preview';
+    $form['#attached']['drupalSettings']['apexFontInfo'] = $this->buildFontMetadataForJs();
+    $siteName = $this->configFactory->get('system.site')->get('name');
+    $form['#attached']['drupalSettings']['apexFontSiteName'] = is_string($siteName) ? $siteName : '';
+
+    // Runs before core's theme-settings save writes the values into
+    // THEME.settings (rule 27a).
+    array_unshift($form['#submit'], [static::class, 'resetLocalToggleSubmit']);
+
+    $event->setForm($form);
+  }
+
+  /**
+   * Switches off every "load locally" checkbox whose font select is off.
+   *
+   * Rule 27a. Each checkbox is `#states`-hidden while its select is at the
+   * off value, but the browser still posts it, so a ticked box would stay
+   * stored and apply again as soon as a font is chosen. A select absent from
+   * the submitted values (the form did not render it) is skipped. The reset
+   * value, 0, is the schema default (`font__*_local_on: false`), pinned by
+   * LocalToggleResetTest.
+   *
+   * @param array<string, mixed> $form
+   *   The form array.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state, before core's save.
+   */
+  public static function resetLocalToggleSubmit(array &$form, FormStateInterface $form_state): void {
+    foreach (self::LOCAL_TOGGLE_GATES as $select => [$off, $toggle]) {
+      // Scalar gate on a keyed traversal; the keys come from a constant map.
+      // @phpstan-ignore function.alreadyNarrowedType
+      if (!is_string($select)) {
+        continue;
+      }
+      if ($form_state->hasValue($select) && $form_state->getValue($select) === $off) {
+        $form_state->setValue($toggle, 0);
+      }
+    }
+  }
+
+  /**
+   * Builds the Libraries & Fonts Settings section.
+   *
+   * @param array<string, mixed> $form
+   *   The form array.
+   * @param string $themeName
+   *   The theme machine name.
+   */
+  private function buildLibrariesFontsSection(array &$form, string $themeName): void {
+    // Reads a theme setting for the active theme (short local alias).
+    $get = fn (string $key): mixed =>
+      $this->themeSettingsProvider->getSetting($key, $themeName);
+
+    // Create the main accordion.
+    $form['apex_settings']['libraries_fonts'] = [
+      '#type' => 'details',
+      '#title' => AccordionIconRegistry::buildTitle($this->t('Libraries & Fonts'), 'libraries_fonts'),
+      '#collapsible' => TRUE,
+      '#collapsed' => TRUE,
+      '#weight' => -85,
+    ];
+
+    // Create vertical tabs container.
+    $form['apex_settings']['libraries_fonts']['libraries_fonts_tabs'] = [
+      '#type' => 'vertical_tabs',
+      // Without '#tree' each pane's '#parents' is its own key, so the id is
+      // 'edit-font-awesome' (FormBuilder.php:1117, :1043). An unmatched
+      // '#default_tab' is silently ignored (vertical-tabs.js:104, 111-119).
+      '#default_tab' => 'edit-font-awesome',
+    ];
+
+    // Font Awesome Tab.
+    $form['apex_settings']['libraries_fonts']['font_awesome'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Font Awesome'),
+      '#group' => 'libraries_fonts_tabs',
+      '#weight' => -10,
+      '#id' => 'edit-font-awesome',
+    ];
+
+    $form['apex_settings']['libraries_fonts']['font_awesome']['font__awesome'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Font Awesome'),
+      '#description' => $this->t("Font Awesome's icon set. Use it by adding its classes to your markup, for example @example.", [
+        '@example' => '<i class="fa-solid fa-house"></i>',
+      ]),
+      '#default_value' => $get('font__awesome') ?? 'none',
+      '#options' => $this->optionsProvider->getFontAwesomeOptions(),
+      '#attributes' => ['data-module' => 'apex_font'],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['font_awesome']['font__awesome_local_on'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load Font Awesome locally'),
+      '#description' => $this->t('When enabled, Font Awesome is served from this module instead of the cdnjs CDN, so the visitor contacts no third-party host. Both options ship the same icons.'),
+      '#default_value' => $get('font__awesome_local_on') ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          ApexFormLocation::getElementSelector(
+            ApexFormLocation::LIBRARIES_FONTS_FONT_AWESOME->getFormElementName('font__awesome'),
+            'font__awesome'
+          ) => ['!value' => 'none'],
+        ],
+      ],
+    ];
+
+    // Material Symbols Tab.
+    $form['apex_settings']['libraries_fonts']['material_symbols'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Material Symbols'),
+      '#group' => 'libraries_fonts_tabs',
+      '#weight' => -9,
+      '#id' => 'edit-material-symbols',
+    ];
+
+    $form['apex_settings']['libraries_fonts']['material_symbols']['font__material_symbols'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Material Symbols'),
+      '#description' => $this->t("Google's icon set, in one of three styles. Use it by putting the icon name inside an element carrying the style's class, for example @example. Pick one style: each is a separate font file, and only the selected one is downloaded.", [
+        '@example' => '<span class="material-symbols-outlined">home</span>',
+      ]),
+      '#default_value' => $get('font__material_symbols') ?? 'none',
+      '#options' => $this->optionsProvider->getMaterialSymbolsOptions(),
+      '#attributes' => ['data-module' => 'apex_font'],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['material_symbols']['font__material_symbols_local_on'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load Material Symbols locally'),
+      '#description' => $this->t('When enabled, the icon font is served from this module instead of Google Fonts, which is what a GDPR-conscious site wants. Both options render identically.'),
+      '#default_value' => $get('font__material_symbols_local_on') ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          ApexFormLocation::getElementSelector(
+            ApexFormLocation::LIBRARIES_FONTS_MATERIAL_SYMBOLS->getFormElementName('font__material_symbols'),
+            'font__material_symbols'
+          ) => ['!value' => 'none'],
+        ],
+      ],
+    ];
+
+    // Global Site Fonts Tab.
+    $form['apex_settings']['libraries_fonts']['global_fonts'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Global Site Fonts'),
+      '#group' => 'libraries_fonts_tabs',
+      '#weight' => -6,
+    ];
+
+    $form['apex_settings']['libraries_fonts']['global_fonts']['font_guide'] = [
+      'legend' => $this->buildReadabilityLegend(),
+      '#weight' => -10,
+    ];
+
+    $form['apex_settings']['libraries_fonts']['global_fonts']['font__global'] = [
+      '#type' => 'select',
+      '#title' => Markup::create("<span class='status'>Global Site Font:</span> The font will be applied to the whole website (" . count($this->dataProvider->getGlobalFonts()) . " fonts)"),
+      '#description' => $this->t("Select a font for the entire site. Each font has a CSS class you can apply to any HTML tag (e.g., 'open-sans')."),
+      '#options' => $this->optionsProvider->getGlobalFontOptions(),
+      '#default_value' => $get('font__global') ?? '',
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'data-apex-font-select' => 'global',
+      ],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['global_fonts']['font__global_info'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="apex-font-info" data-apex-font-info="global"></div><div class="apex-font-preview" data-apex-font-preview="global"></div>',
+    ];
+
+    // Load global fonts locally checkbox.
+    $form['apex_settings']['libraries_fonts']['global_fonts']['font__global_local_on'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load Global font locally'),
+      '#description' => Markup::create("<p>When enabled, the selected global font will be served from your server instead of Google's CDN for GDPR compliance.</p>"),
+      '#default_value' => $get('font__global_local_on') ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          ApexFormLocation::getElementSelector(
+            ApexFormLocation::LIBRARIES_FONTS_GLOBAL->getFormElementName('font__global'),
+            'font__global'
+          ) => ['!value' => ''],
+        ],
+      ],
+    ];
+
+    // Heading Fonts Tab.
+    $form['apex_settings']['libraries_fonts']['heading_fonts'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Heading Fonts'),
+      '#group' => 'libraries_fonts_tabs',
+      '#weight' => -4,
+    ];
+
+    $form['apex_settings']['libraries_fonts']['heading_fonts']['font_guide'] = [
+      'legend' => $this->buildReadabilityLegend(),
+      '#weight' => -10,
+    ];
+
+    $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading'] = [
+      '#type' => 'select',
+      '#title' => Markup::create("<span class='status'>Heading Font:</span> The font will be applied to h1, h2 and h3 only (" . count($this->dataProvider->getHeadingFonts()) . " fonts)"),
+      '#description' => $this->t('Select a font for headings. Each font has a CSS class you can apply to any heading tag.'),
+      '#options' => $this->optionsProvider->getHeadingFontOptions(),
+      '#default_value' => $get('font__heading') ?? '',
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'data-apex-font-select' => 'heading',
+      ],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading_info'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="apex-font-info" data-apex-font-info="heading"></div><div class="apex-font-preview" data-apex-font-preview="heading"></div>',
+    ];
+
+    // Load heading fonts locally checkbox.
+    $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading_local_on'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load Heading font locally'),
+      '#description' => Markup::create("<p>When enabled, the selected heading font will be served from your server instead of Google's CDN for GDPR compliance.</p>"),
+      '#default_value' => $get('font__heading_local_on') ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          ApexFormLocation::getElementSelector(
+            ApexFormLocation::LIBRARIES_FONTS_HEADING->getFormElementName('font__heading'),
+            'font__heading'
+          ) => ['!value' => ''],
+        ],
+      ],
+    ];
+
+    // Special Fonts Tab.
+    $form['apex_settings']['libraries_fonts']['special_fonts'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Special Fonts'),
+      '#group' => 'libraries_fonts_tabs',
+      '#weight' => -2,
+    ];
+
+    $form['apex_settings']['libraries_fonts']['special_fonts']['font_guide'] = [
+      'legend' => $this->buildReadabilityLegend(),
+      '#weight' => -10,
+    ];
+
+    $form['apex_settings']['libraries_fonts']['special_fonts']['font__special'] = [
+      '#type' => 'select',
+      '#title' => Markup::create("<span class='status'>Special Font:</span> Not applied to any HTML tags by default - only imported (" . count($this->dataProvider->getSpecialFonts()) . " fonts)"),
+      '#description' => Markup::create("<p>Select a special font to import. Each font has a CSS class you can manually apply to any HTML tag (e.g., 'dancing-script').</p>"),
+      '#options' => $this->optionsProvider->getSpecialFontOptions(),
+      '#default_value' => $get('font__special') ?? '',
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'data-apex-font-select' => 'special',
+      ],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['special_fonts']['font__special_info'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="apex-font-info" data-apex-font-info="special"></div><div class="apex-font-preview" data-apex-font-preview="special"></div>',
+    ];
+
+    // Load special fonts locally checkbox.
+    $form['apex_settings']['libraries_fonts']['special_fonts']['font__special_local_on'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load Special font locally'),
+      '#description' => Markup::create("<p>When enabled, the selected special font will be served from your server instead of Google's CDN for GDPR compliance.</p>"),
+      '#default_value' => $get('font__special_local_on') ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          ApexFormLocation::getElementSelector(
+            ApexFormLocation::LIBRARIES_FONTS_SPECIAL->getFormElementName('font__special'),
+            'font__special'
+          ) => ['!value' => ''],
+        ],
+      ],
+    ];
+
+    // Custom Import Tab.
+    $form['apex_settings']['libraries_fonts']['custom_import'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Custom Import'),
+      '#group' => 'libraries_fonts_tabs',
+      '#weight' => 0,
+    ];
+
+    $form['apex_settings']['libraries_fonts']['custom_import']['import_description'] = [
+      '#type' => 'markup',
+      '#markup' => Markup::create("<p>Enter custom Google Fonts URLs to import fonts not listed above. You can import up to 3 fonts.</p>
+        <p><strong>How to get the URL:</strong></p>
+        <ol>
+          <li>Visit <a href='https://fonts.google.com' target='_blank'>fonts.google.com</a></li>
+          <li>Select your font and desired weights</li>
+          <li>Click 'Get embed code' and copy the CSS URL (starts with https://fonts.googleapis.com/css2...)</li>
+        </ol>
+        <p><em>After adding fonts, use Custom CSS to apply them (e.g., <code>.my-element { font-family: 'Font Name', sans-serif; }</code>)</em></p>
+        <p><em>Note: a custom import URL always loads from Google's CDN -- it is a URL to Google's stylesheet, so there is no local copy to serve instead.</em></p>"),
+    ];
+
+    $form['apex_settings']['libraries_fonts']['custom_import']['font__import_url_1'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Import URL 1'),
+      '#default_value' => $get('font__import_url_1') ?? '',
+      '#maxlength' => 512,
+      '#element_validate' => [[self::class, 'validateFontImportUrl']],
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'placeholder' => 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap',
+      ],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['custom_import']['font__import_url_2'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Import URL 2'),
+      '#default_value' => $get('font__import_url_2') ?? '',
+      '#maxlength' => 512,
+      '#element_validate' => [[self::class, 'validateFontImportUrl']],
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'placeholder' => 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap',
+      ],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['custom_import']['font__import_url_3'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Import URL 3'),
+      '#default_value' => $get('font__import_url_3') ?? '',
+      '#maxlength' => 512,
+      '#element_validate' => [[self::class, 'validateFontImportUrl']],
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'placeholder' => 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap',
+      ],
+    ];
+  }
+
+  /**
+   * Rejects a custom font import URL FontAttacher would silently drop.
+   *
+   * Calls the same rule as FontAttacher::isAllowedFontImportUrl(), so the form
+   * rejects exactly the URLs the render path would drop.
+   *
+   * A static Form API callback cannot be injected into, so the service is
+   * resolved statically.
+   *
+   * @param array<string, mixed> $element
+   *   The form element being validated.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
+   */
+  public static function validateFontImportUrl(array &$element, FormStateInterface $form_state): void {
+    $value = $element['#value'] ?? '';
+    if (!is_string($value) || trim($value) === '') {
+      return;
+    }
+    $value = trim($value);
+
+    // phpcs:ignore Apex.Objects.NoStaticServiceCall.StaticServiceCall
+    $attacher = \Drupal::service(FontAttacherInterface::class);
+    if ($attacher->isAllowedFontImportUrl($value)) {
+      return;
+    }
+
+    $errorElement = $element;
+    $form_state->setError(
+      $errorElement,
+      new TranslatableMarkup(
+        '%name must be an https:// stylesheet URL from fonts.googleapis.com or fonts.gstatic.com. %value was not saved.',
+        [
+          '%name' => $element['#title'] ?? '',
+          '%value' => $value,
+        ],
+      ),
+    );
+  }
+
+  /**
+   * Builds font metadata array for JavaScript consumption.
+   *
+   * Collects font info from all categories into a flat array keyed
+   * by the option value ('apex-{fontId}') for instant lookup when
+   * the user changes a font select.
+   *
+   * @return array<string, array<string, mixed>>
+   *   Font metadata keyed by option value.
+   */
+  private function buildFontMetadataForJs(): array {
+    $metadata = [];
+    $categories = [
+      FontDataProviderInterface::CATEGORY_GLOBAL,
+      FontDataProviderInterface::CATEGORY_HEADING,
+      FontDataProviderInterface::CATEGORY_SITE_NAME,
+      FontDataProviderInterface::CATEGORY_SPECIAL,
+    ];
+
+    foreach ($categories as $category) {
+      $info = $this->optionsProvider->getFontInfoByCategory($category);
+      foreach ($info as $key => $data) {
+        $metadata[$key] = $data;
+        $metadata[$key]['category'] = $category;
+      }
+    }
+
+    return $metadata;
+  }
+
+  /**
+   * Builds HTML for the font readability guide legend.
+   *
+   * Explains the optical classification and readability grading system
+   * so users understand the information shown in font select labels.
+   *
+   * @return array<string, mixed>
+   *   An inline_template render array for the readability legend.
+   */
+  private function buildReadabilityLegend(): array {
+    return [
+      '#type' => 'inline_template',
+      '#template' => '<div class="apex-font-guide">
+  <p class="apex-font-guide__title"><strong>{{ title }}</strong></p>
+  <p>{{ intro }}</p>
+  <ul>
+{% for grade in grades %}    <li><strong>{{ grade.letter }}</strong> - {{ grade.text }}</li>
+{% endfor %}  </ul>
+  <p class="apex-font-guide__classes"><em>{{ classes }}</em></p>
+</div>',
+      '#context' => [
+        'title' => $this->t('Font Classification Guide'),
+        'intro' => $this->t('Each font in the dropdown shows its %family, %optical, and %grade:', [
+          '%family' => 'generic family',
+          '%optical' => 'optical class',
+          '%grade' => 'readability grade',
+        ]),
+        'grades' => [
+          [
+            'letter' => 'A',
+            'text' => $this->t('Excellent for body text (long paragraphs, articles)'),
+          ],
+          [
+            'letter' => 'B',
+            'text' => $this->t('Good for body text (shorter paragraphs, UI text)'),
+          ],
+          [
+            'letter' => 'C',
+            'text' => $this->t('Best for headings and short text only'),
+          ],
+          [
+            'letter' => 'D',
+            'text' => $this->t('Decorative - accent use only (logos, badges)'),
+          ],
+        ],
+        'classes' => $this->t('Optical classes: %text (body-optimized), %display (headline-optimized), %ui (interface), %script (handwritten), %mono (monospace), %decorative (artistic).', [
+          '%text' => 'text',
+          '%display' => 'display',
+          '%ui' => 'ui',
+          '%script' => 'script',
+          '%mono' => 'mono',
+          '%decorative' => 'decorative',
+        ]),
+      ],
+    ];
+  }
+
+  /**
+   * Adds Site Name font selection to Header accordion.
+   *
+   * @param array<string, mixed> $form
+   *   The form array.
+   * @param string $themeName
+   *   The theme machine name.
+   */
+  private function addSiteNameFontToHeader(array &$form, string $themeName): void {
+    // Ensure Header accordion exists with typography settings tab.
+    if (!isset($form['apex_settings']['header']['typography_settings'])) {
+      return;
+    }
+
+    // Font classification guide.
+    $form['apex_settings']['header']['typography_settings']['font_guide'] = [
+      'legend' => $this->buildReadabilityLegend(),
+      '#weight' => -21,
+    ];
+
+    // Add Site Name font selection above any animation settings.
+    $siteNameFont = $this->themeSettingsProvider
+      ->getSetting('font__site_name', $themeName) ?? '';
+    $form['apex_settings']['header']['typography_settings']['font__site_name'] = [
+      '#type' => 'select',
+      '#title' => Markup::create("<span class='status'>Site Name Font:</span> Applied to the site branding/logo text (" . count($this->dataProvider->getSiteNameFonts()) . " fonts)"),
+      '#description' => Markup::create("<p>Select a decorative font for the site name.</p>"),
+      '#options' => $this->optionsProvider->getSiteNameFontOptions(),
+      '#default_value' => $siteNameFont,
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'data-apex-font-select' => 'site-name',
+      ],
+      '#weight' => -20,
+    ];
+
+    $form['apex_settings']['header']['typography_settings']['font__site_name_info'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="apex-font-info" data-apex-font-info="site-name"></div><div class="apex-font-preview" data-apex-font-preview="site-name"></div>',
+      '#weight' => -19,
+    ];
+
+    // Load site name font locally checkbox.
+    $form['apex_settings']['header']['typography_settings']['font__site_name_local_on'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load Site Name font locally'),
+      '#description' => Markup::create("<p>When enabled, the selected site name font will be served from your server instead of Google's CDN for GDPR compliance.</p>"),
+      '#default_value' => $this->themeSettingsProvider
+        ->getSetting('font__site_name_local_on', $themeName) ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          ApexFormLocation::getElementSelector(
+            ApexFormLocation::HEADER_TYPOGRAPHY->getFormElementName('font__site_name'),
+            'font__site_name'
+          ) => ['!value' => ''],
+        ],
+      ],
+      '#weight' => -18,
+    ];
+  }
+
+  /**
+   * Adds Title font selection to Title accordion.
+   *
+   * @param array<string, mixed> $form
+   *   The form array.
+   * @param string $themeName
+   *   The theme machine name.
+   */
+  private function addPageTitleFontToTitle(array &$form, string $themeName): void {
+    // Ensure Title accordion exists with typography settings tab.
+    if (!isset($form['apex_settings']['title']['typography_settings'])) {
+      return;
+    }
+
+    // Font classification guide.
+    $form['apex_settings']['title']['typography_settings']['font_guide'] = [
+      'legend' => $this->buildReadabilityLegend(),
+      '#weight' => -21,
+    ];
+
+    // Add Title font selection at top of typography settings.
+    $titleFont = $this->themeSettingsProvider
+      ->getSetting('font__title', $themeName) ?? '';
+    $form['apex_settings']['title']['typography_settings']['font__title'] = [
+      '#type' => 'select',
+      '#title' => Markup::create("<span class='status'>Title Font:</span> Applied to the main page title (h1) (" . count($this->dataProvider->getSiteNameFonts()) . " fonts)"),
+      '#description' => Markup::create("<p>Select a decorative font for page titles.</p>"),
+      '#options' => $this->optionsProvider->getPageTitleFontOptions(),
+      '#default_value' => $titleFont,
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'data-apex-font-select' => 'title',
+      ],
+      '#weight' => -20,
+    ];
+
+    $form['apex_settings']['title']['typography_settings']['font__title_info'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="apex-font-info" data-apex-font-info="title"></div><div class="apex-font-preview" data-apex-font-preview="title"></div>',
+      '#weight' => -19,
+    ];
+
+    // Load page title font locally checkbox.
+    $form['apex_settings']['title']['typography_settings']['font__title_local_on'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load Title font locally'),
+      '#description' => Markup::create("<p>When enabled, the selected page title font will be served from your server instead of Google's CDN for GDPR compliance.</p>"),
+      '#default_value' => $this->themeSettingsProvider
+        ->getSetting('font__title_local_on', $themeName) ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          ApexFormLocation::getElementSelector(
+            ApexFormLocation::TITLE_TYPOGRAPHY->getFormElementName('font__title'),
+            'font__title'
+          ) => ['!value' => ''],
+        ],
+      ],
+      '#weight' => -18,
+    ];
+  }
+
+}

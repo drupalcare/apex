@@ -1,0 +1,137 @@
+{#
+/**
+ * @file
+ * The APEX features page: a complete, standalone HTML document.
+ *
+ * Rendered in isolation by FeatureIndexPageController, so none of the site's
+ * theme, regions, blocks, menus, toolbar or scripts are in it. It links only
+ * the design tokens, the active color scheme, the shared standalone
+ * style sheet and css/standalone/features-page.css.
+ *
+ * Available variables:
+ * - site_name: The site's name.
+ * - langcode, direction: The document's language and direction.
+ * - description: The one-line summary, also the meta description.
+ * - head: description, canonical, logo, favicon and json_ld (pre-escaped
+ *   JSON) for search engines and social cards.
+ * - style sheets: URLs to link, in order.
+ * - apex_url: The APEX project page, credited in the footer.
+ * - totals: modules, enabled, features, available (summed from the rows).
+ * - groups: One per category, in category order. Each has `id`, `label` and
+ *   `rows`. A row has `machine_name`, `name`, `category`, `count`,
+ *   `features` (each `id`, `label`, `description`), `installed`,
+ *   `has_manifest`, `has_problems`, `settings_url` (empty when the viewer may
+ *   not open it or the module is not enabled) and `docs_url`.
+ *
+ * @see \Drupal\apex\Controller\FeatureIndexPageController
+ */
+#}
+<!DOCTYPE html>
+<html lang="{{ langcode }}" dir="{{ direction }}">
+<head>
+{{ include('@apex/apex-standalone-head.html.twig', {title: 'APEX features'|t ~ ' · ' ~ site_name, site_name: site_name, langcode: langcode, head: head, stylesheets: stylesheets}, false) }}
+</head>
+<body class="bp apex-features">
+  <header class="bp-hero">
+    <p class="bp-hero__eyebrow">{{ 'APEX features'|t }}</p>
+    <h1 class="bp-hero__title">{{ site_name }}</h1>
+    <p class="bp-hero__lead">{{ description }}</p>
+  </header>
+
+  <main class="apex-features__main">
+    <dl class="apex-features__totals">
+      <div class="apex-features__total">
+        <dt class="apex-features__total-label">{{ 'Modules enabled'|t }}</dt>
+        <dd class="apex-features__total-value">{{ '@enabled of @modules'|t({'@enabled': totals.enabled, '@modules': totals.modules}) }}</dd>
+      </div>
+      <div class="apex-features__total">
+        <dt class="apex-features__total-label">{{ 'Features available'|t }}</dt>
+        <dd class="apex-features__total-value">{{ '@available of @features'|t({'@available': totals.available, '@features': totals.features}) }}</dd>
+      </div>
+    </dl>
+
+    {% if groups %}
+      <nav class="apex-features__jump" aria-label="{{ 'Categories'|t }}">
+        <ul class="apex-features__jump-list">
+          {% for group in groups %}
+            <li><a class="apex-features__jump-link" href="#apex-features-{{ group.id|clean_class }}">{{ group.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    {% for group in groups %}
+      <section class="apex-features__group" aria-labelledby="apex-features-{{ group.id|clean_class }}">
+        <h2 class="apex-features__group-title" id="apex-features-{{ group.id|clean_class }}">{{ group.label }}</h2>
+        {# Focusable so a keyboard can scroll a table wider than the screen. #}
+        <div class="apex-features__scroll" role="region" tabindex="0" aria-labelledby="apex-features-{{ group.id|clean_class }}">
+          <table class="apex-features__table">
+            <caption class="apex-features__caption">{{ '@category: @count modules'|t({'@category': group.label, '@count': group.rows|length}) }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'Module'|t }}</th>
+                <th scope="col">{{ 'Machine name'|t }}</th>
+                <th scope="col">{{ 'Category'|t }}</th>
+                <th scope="col">{{ 'Features'|t }}</th>
+                <th scope="col">{{ 'Status'|t }}</th>
+                <th scope="col">{{ 'Links'|t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in group.rows %}
+                {% set row_attributes = create_attribute({'data-module': row.machine_name}).addClass('apex-features__row', row.installed ? 'apex-features__row--enabled' : 'apex-features__row--disabled') %}
+                <tr{{ row_attributes }}>
+                  <th scope="row" class="apex-features__name">{{ row.name }}</th>
+                  <td><code class="apex-features__machine">{{ row.machine_name }}</code></td>
+                  <td>{{ row.category }}</td>
+                  <td class="apex-features__features">
+                    {% if row.features %}
+                      <details class="apex-features__details">
+                        <summary class="apex-features__summary">{{ '@count features'|t({'@count': row.count}) }}</summary>
+                        <ul class="apex-features__list">
+                          {% for feature in row.features %}
+                            <li class="apex-features__item" data-feature="{{ feature.id }}">
+                              <span class="apex-features__item-label">{{ feature.label }}</span>
+                              {% if feature.description %}
+                                <span class="apex-features__item-description">{{ feature.description }}</span>
+                              {% endif %}
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </details>
+                    {% else %}
+                      <span class="apex-features__count">{{ row.count }}</span>
+                    {% endif %}
+                    {% if not row.has_manifest %}
+                      <span class="apex-features__note">{{ 'No manifest'|t }}</span>
+                    {% elseif row.has_problems %}
+                      <span class="apex-features__note">{{ 'Manifest needs fixing'|t }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="apex-features__status">
+                    {% if row.installed %}
+                      <span class="apex-features__state apex-features__state--enabled">{{ 'Enabled'|t }}</span>
+                    {% else %}
+                      <span class="apex-features__state apex-features__state--disabled">{{ 'Not enabled'|t }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="apex-features__links">
+                    {% if row.settings_url %}
+                      <a class="apex-features__link" href="{{ row.settings_url }}">{{ 'Settings'|t }}<span class="apex-features__visually-hidden">: {{ row.name }}</span></a>
+                    {% endif %}
+                    <a class="apex-features__link" href="{{ row.docs_url }}" rel="noopener" target="_blank">{{ 'Docs'|t }}<span class="apex-features__visually-hidden">: {{ row.name }} {{ '(opens in a new tab)'|t }}</span></a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    {% endfor %}
+  </main>
+
+  <footer class="bp-foot">
+    <p class="bp-foot__credit">{{ 'Built with the'|t }} <a href="{{ apex_url }}" rel="nofollow noopener" target="_blank">{{ 'APEX design system'|t }}</a></p>
+  </footer>
+</body>
+</html>

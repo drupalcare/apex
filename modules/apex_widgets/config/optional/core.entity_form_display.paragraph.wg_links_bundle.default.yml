@@ -1,0 +1,79 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_links_bundle.wg_content_links_caption
+    - field.field.paragraph.wg_links_bundle.wg_content_links_items
+    - field.field.paragraph.wg_links_bundle.wg_content_links_layout
+    - field.field.paragraph.wg_links_bundle.wg_content_links_lede
+    - field.field.paragraph.wg_links_bundle.wg_content_links_title
+    - field.field.paragraph.wg_links_bundle.wg_content_links_title_link
+    - paragraphs.paragraphs_type.wg_links_bundle
+  module:
+    - apex_widgets
+    - link
+    - options
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_links_bundle.default
+targetEntityType: paragraph
+bundle: wg_links_bundle
+mode: default
+content:
+  wg_content_links_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_links_title_link:
+    type: link_default
+    weight: 1
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  wg_content_links_lede:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_links_items:
+    type: wg_entry_default
+    weight: 3
+    region: content
+    settings:
+      show_tone: true
+    third_party_settings: {  }
+  wg_content_links_layout:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_links_caption:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

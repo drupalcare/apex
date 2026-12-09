@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * One library group's items inside a region's own wrapper classes.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Available variables:
+ * - region: the region wrapper's class names (from RegionsProvider).
+ * - inner: the inner wrapper's class name, or empty for the cascade root.
+ * - content: the rendered items.
+ */
+#}
+<div{{ create_attribute({class: region}) }}>
+  {% if inner %}
+    <div{{ create_attribute({class: [inner]}) }}>
+      {{ content }}
+    </div>
+  {% else %}
+    {{ content }}
+  {% endif %}
+</div>

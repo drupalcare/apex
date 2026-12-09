@@ -1,0 +1,7 @@
+name: 'APEX ground-set fixture'
+type: theme
+description: 'Test fixture. Stands in for apex_theme as the DEFAULT theme so the predefined scheme path has somewhere to read schemes__ground_set from.'
+package: Testing
+core_version_requirement: ^11.3 || ^12
+base theme: false
+hidden: true

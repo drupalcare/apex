@@ -1,0 +1,54 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Definition list
+description: |
+  Term and description pairs as ONE <dl>, with an optional title and note.
+  Rows are the shape ApexDefinitionItem::toProps() produces. Renders
+  nothing when there are no rows. Its CSS is NOT co-located; the template
+  attaches apex_widgets/definition-list only when `styled` is TRUE
+  (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - items
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    title:
+      type: string
+      title: Title
+      description: Optional heading, at heading_level.
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Level of the heading, 2 to 6. Default 3.
+      enum: [2, 3, 4, 5, 6]
+    items:
+      type: array
+      title: Rows
+      items:
+        type: object
+        required: [term, description]
+        properties:
+          term:
+            type: string
+          description:
+            type: string
+    note:
+      type: string
+      title: Note
+      description: Optional plain-text note after the list.
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

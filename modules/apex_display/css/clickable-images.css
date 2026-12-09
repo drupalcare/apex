@@ -1,0 +1,109 @@
+/**
+ * @file
+ * Clickable image styles for APEX display.
+ *
+ * Provides visual feedback for images wrapped in links: full-width
+ * display, zoom-in on hover, pointer cursor, and focus ring. Fully
+ * token-driven - uses APEX design tokens for transitions and focus.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.layout {
+
+/* ==========================================================================
+   CLICKABLE IMAGE
+   ========================================================================== */
+
+/**
+ * Base state - block display, overflow hidden for zoom clipping,
+ * pointer cursor, and full-width layout.
+ */
+.apex-display-img--clickable {
+  display: block;
+  /* `clip` - image wrapper that crops during zoom transition;
+     no scroll behavior. */
+  overflow: clip;
+  cursor: pointer;
+  block-size: 100%;
+  min-inline-size: 100%;
+}
+
+/**
+ * Image inside clickable link - full width with zoom transition.
+ */
+.apex-display-img--clickable img {
+  display: block;
+  inline-size: 100%;
+  transition: transform var(--apex-duration-slow) var(--apex-ease-in-out);
+}
+
+/**
+ * Hover state - zoom in on the image.
+ */
+.apex-display-img--clickable:hover img {
+  transform: scale(1.05);
+}
+
+/**
+ * Focus state - visible focus ring for keyboard navigation.
+ */
+.apex-display-img--clickable:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - no zoom at all.
+ *
+ * The hover transform is reset too; dropping only the transition would still
+ * jump the image to 1.05 instantly.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-display-img--clickable img {
+    transition: none;
+  }
+
+  .apex-display-img--clickable:hover img {
+    transform: none;
+  }
+}
+
+/**
+ * High contrast mode - stronger focus indicator.
+ */
+@media (prefers-contrast: more) {
+  .apex-display-img--clickable:focus-visible {
+    outline-width: var(--apex-border-heavy);
+    outline-color: CanvasText;
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast) - system focus ring.
+ */
+@media (forced-colors: active) {
+  .apex-display-img--clickable:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+/**
+ * Print - no interactive styles needed.
+ */
+@media print {
+  .apex-display-img--clickable {
+    cursor: auto;
+  }
+}
+
+} /* end @layer apex.layout */

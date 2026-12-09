@@ -1,0 +1,1349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.drupal.org/project/apex/patterns.schema.json",
+  "title": "APEX ready-made section registry",
+  "description": "One file describes every ready-made section (pattern) built from Paragraphs Bundles: a stable id, the exact bundle tree with field settings, its family and the classes it wears. apex_patterns reads it; the schema is checked by the module tests.",
+  "type": "object",
+  "required": [
+    "registry",
+    "conventions",
+    "families",
+    "patterns",
+    "shapes",
+    "foundations",
+    "library",
+    "components",
+    "labels"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "registry": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "status",
+        "updated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "enum": [
+            "brainstorm",
+            "agreed",
+            "building",
+            "shipped"
+          ]
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "conventions": {
+      "type": "object"
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/family"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pattern"
+      }
+    },
+    "shapes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shape"
+      }
+    },
+    "foundations": {
+      "description": "The design tokens the library's Foundations group shows. A family with source css lists its token names here; every other source derives them from their owner (regions, palette, scale).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/foundation"
+      }
+    },
+    "library": {
+      "$ref": "#/$defs/library"
+    },
+    "labels": {
+      "description": "A readable name for every variant and state word a component uses (slug to label). The library page shows these instead of the raw slug.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "family": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "global_class",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "global_class": {
+          "description": "The family's root class: `pb-sl-<family>` for an ordinary family; the module's own real class for an `external` one.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "external": {
+          "description": "True for a family whose root class belongs to another module or theme (chrome). The class is that module's real one, never an invented `pb-sl-` class, and no pattern CSS is advertised for it.",
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "min_items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fixed_settings": {
+          "type": "object"
+        },
+        "sliding": {
+          "type": "boolean"
+        },
+        "required_on_home": {
+          "type": "boolean"
+        },
+        "parts": {
+          "description": "BEM elements of the family block, each `<global_class>__<element>`.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(__[a-z0-9-]+)+$"
+          }
+        },
+        "states": {
+          "description": "State modifiers of the family block, lowercase words such as hover or disabled.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "external"
+          ],
+          "properties": {
+            "external": {
+              "const": true
+            }
+          }
+        },
+        {
+          "properties": {
+            "global_class": {
+              "pattern": "^pb-sl-[a-z0-9-]+$"
+            }
+          }
+        }
+      ]
+    },
+    "pattern": {
+      "type": "object",
+      "required": [
+        "id",
+        "family",
+        "name",
+        "tier",
+        "status",
+        "readiness",
+        "columns",
+        "summary",
+        "use_when",
+        "classes",
+        "tree",
+        "wireframe"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^pbp\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+        },
+        "family": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "basic",
+            "showcase"
+          ]
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "agreed",
+            "built",
+            "retired"
+          ]
+        },
+        "readiness": {
+          "enum": [
+            "ready",
+            "css",
+            "authoring",
+            "pb-change",
+            "check"
+          ]
+        },
+        "columns": {
+          "enum": [
+            1,
+            2,
+            3,
+            "grid"
+          ]
+        },
+        "provides": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hero",
+              "alert",
+              "image-overlay"
+            ]
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "use_when": {
+          "type": "string"
+        },
+        "avoid_when": {
+          "type": "string"
+        },
+        "a11y": {
+          "type": "string"
+        },
+        "classes": {
+          "type": "object",
+          "required": [
+            "global"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "global": {
+              "type": "string",
+              "pattern": "^pb-sl-[a-z0-9-]+$"
+            },
+            "variant": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^pb-sl-[a-z0-9-]+--[a-z0-9-]+$"
+              }
+            }
+          }
+        },
+        "tree": {
+          "$ref": "#/$defs/node"
+        },
+        "wireframe": {
+          "type": "object",
+          "required": [
+            "kind"
+          ]
+        },
+        "stage": {
+          "$ref": "#/$defs/stage"
+        },
+        "controls": {
+          "description": "Owner rule 11: every clickable control, each with a style and a place no other pattern uses for that kind, clear of text at every width. An empty list means the pattern has none. Checked by scripts/check-controls.py.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        },
+        "serves": {
+          "description": "Owner rule 12: the 2 to 5 APEX site types this pattern serves best, best first. Checked by scripts/check-controls.py.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["corporate", "nonprofit", "government", "healthcare", "university", "events", "publication", "saas", "studio", "creative", "cultural", "associations"]
+          }
+        },
+        "authoring": {
+          "$ref": "#/$defs/authoring"
+        },
+        "pictures": {
+          "description": "The image style each picture slot is drawn with, keyed `<paragraph type>.<field>` (the field anywhere in the tree). A media slot names the media view mode that draws it with that style; the paragraphs_bundles picture binder applies it to this pattern's sections only. A slot no formatter draws has style null and a note saying why. Same shape as Paragraphs Bundles patterns. Checked by scripts/check-pattern-pictures.py.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/picture"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "built"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "stage"
+            ]
+          }
+        }
+      ]
+    },
+    "control": {
+      "description": "One clickable control of a pattern (owner rule 11). `style` and `place` name the designer's choice; `place_phone` is the place at phone width when it differs; `clear_of_text` says why it never touches text.",
+      "type": "object",
+      "required": ["kind", "style", "place", "clear_of_text"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["pager", "play-pause", "prev-next", "zoom", "flip", "close", "tab", "accordion", "toggle-all", "countdown", "link-cue", "open"]
+        },
+        "style": {"type": "string", "minLength": 1},
+        "style_note": {"type": "string"},
+        "place": {"type": "string", "minLength": 1},
+        "place_phone": {"type": "string"},
+        "clear_of_text": {"type": "string", "minLength": 1}
+      }
+    },
+    "stage": {
+      "description": "The pattern's preferred stage (rule 9): how the section sits on the page. `width` open = the section's ground reaches both screen edges while the words and pictures keep the column; boxed = the ground is a panel inside the column. `ground` is read from the region's own colour roles, never a literal colour: light = the region's own ground; dark = inverted (the heading colour as the ground, so it turns light on an all-dark scheme); accent = the button colour; tint = the background tinted 6% toward the link colour. The classes come from STAGE_CLASSES in PatternTreeBuilderInterface, never listed by hand. A pattern with no stage is boxed + light, which adds no class. `placement` (owner rule 15) says how the section meets the page: band = a section in the page flow, spaced by padding only (its ground's block padding, or --pb-sl-band without a ground), never by an outer margin, so no empty strip opens between two sections; page-top = the alert bundle placed as a block above the page; overlay = a modal, which takes no place in the flow (its trigger sits in its section). Checked by scripts/check-stage.py.",
+      "type": "object",
+      "required": [
+        "width",
+        "ground",
+        "placement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "enum": [
+            "open",
+            "boxed"
+          ]
+        },
+        "ground": {
+          "enum": [
+            "light",
+            "dark",
+            "accent",
+            "tint"
+          ]
+        },
+        "placement": {
+          "enum": [
+            "band",
+            "page-top",
+            "overlay"
+          ]
+        }
+      }
+    },
+    "authoring": {
+      "description": "What the STYLESHEET assumes and guarantees -- knowable only once the CSS exists, which is why it is written when the CSS is, not when the pattern is drafted. It must NOT restate the tree: `set` already carries the display config, `content` what the AI writes, and `slots` the min/max. This is the half none of those can express, and it is what an AI needs in order to brief a picture or judge a sentence length.",
+      "type": "object",
+      "required": [
+        "assumes",
+        "guarantees"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "assumes": {
+          "description": "What the CSS needs FROM the content to look right. A prompt that ignores these produces a technically valid page that looks wrong.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guarantees": {
+          "description": "What the CSS fixes regardless of the author, so the AI must not try to set it and a preview can promise it.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stylesheet": {
+          "description": "The file that makes these true, so a reader can check the claim against the rules.",
+          "type": "string"
+        }
+      }
+    },
+    "picture": {
+      "description": "One picture slot. A media slot: style (an APEX responsive image mode when responsive, else an image style), responsive, view_mode. An image field no formatter draws (a template prints its URL, or a builder draws the file): an image style, responsive false, no view_mode. Which slot kind needs view_mode is decided from the field storage by scripts/check-pattern-pictures.py. Style null (responsive false, note) is kept for a slot nothing can size yet.",
+      "type": "object",
+      "required": [
+        "style",
+        "responsive"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "responsive": {
+          "type": "boolean"
+        },
+        "view_mode": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "style": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "responsive": {
+            "const": false
+          }
+        },
+        "not": {
+          "required": [
+            "view_mode"
+          ]
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "bundle"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bundle": {
+          "type": "string"
+        },
+        "set": {
+          "type": "object"
+        },
+        "content": {
+          "type": "object",
+          "description": "Field name => content hint. A hint is free text (\"4:3 photo\", \"Under 60 words\"), or \"sample:<key>\" (a data/samples.json rich passage), or \"icon:<name>\" (an image field gets images/icons/material/<name>.svg). A date range field takes \"days:+30..+32\": its first and last day, counted from today. A picture hint may end in \" caption:<key>\": the rich passage fills the media caption (library preview). A list of hints is for a slot item that repeats: repeat N takes entry N, wrapping round.",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(pb-sl(-[a-z0-9-]+)?(--[a-z0-9-]+)?|pb-i-[a-z0-9-]+)$"
+          }
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/slot"
+          }
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "item": {
+          "$ref": "#/$defs/node"
+        },
+        "sequence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "class",
+        "why"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^pbs\\.[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string",
+          "pattern": "^pb-sl-shape--[a-z0-9-]+$"
+        },
+        "why": {
+          "type": "string"
+        },
+        "preset": {
+          "type": "object"
+        }
+      }
+    },
+    "library": {
+      "description": "How the library page groups what it shows. Group ids are fixed; items name patterns or components by id.",
+      "type": "object",
+      "required": [
+        "groups"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "order",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "foundations",
+            "chrome",
+            "text",
+            "actions",
+            "media",
+            "cards",
+            "sections",
+            "data-forms",
+            "page-layout"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^pbp\\.[a-z0-9-]+(\\.[a-z0-9-]+)?$"
+          }
+        }
+      }
+    },
+    "component": {
+      "description": "A piece of a page that is not a ready-made section: a button, a field, the breadcrumb. `source` says what renders it, and the key of the same name names that thing: `element`, `block`, `bundle`, `tag`, `region`, `layout`, `view`, `field` or `component`.",
+      "type": "object",
+      "required": [
+        "id",
+        "family",
+        "name",
+        "status",
+        "source",
+        "variants",
+        "states",
+        "parts",
+        "summary"
+      ],
+      "dependencies": {
+        "classes": [
+          "module"
+        ]
+      },
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^pbp\\.[a-z0-9-]+(\\.[a-z0-9-]+)?$"
+        },
+        "family": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "agreed",
+            "built",
+            "retired"
+          ]
+        },
+        "source": {
+          "enum": [
+            "bundle",
+            "element",
+            "block",
+            "tag",
+            "region",
+            "layout",
+            "view",
+            "field",
+            "component"
+          ]
+        },
+        "element": {
+          "description": "A Drupal render element `#type`, such as `button` or `textfield`. Only a real render element type; an HTML tag is `tag`.",
+          "type": "string"
+        },
+        "block": {
+          "description": "The block plugin id, such as `system_breadcrumb_block`.",
+          "type": "string"
+        },
+        "bundle": {
+          "description": "The Paragraphs Bundles bundle id.",
+          "type": "string"
+        },
+        "tag": {
+          "description": "The HTML tag the component is, such as `h2` or `blockquote`.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*$"
+        },
+        "region": {
+          "description": "The theme region machine name that holds it, such as `header`.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "layout": {
+          "description": "The Layout plugin id, such as `apex_2col`.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "view": {
+          "description": "The view and display, `<view>.<display>`, or `view` for any view.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)?$"
+        },
+        "field": {
+          "description": "The field formatter plugin id, such as `oembed` or `image`.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "component": {
+          "description": "The Single Directory Component id, `<module>:<component>`.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_-]*$"
+        },
+        "module": {
+          "description": "The Drupal module or theme that renders it, when the root class is not a `pb-sl-` class (chrome keeps its own module's classes). Required whenever `classes` is set.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "classes": {
+          "description": "The real root class or classes that module's template prints.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          }
+        },
+        "requires": {
+          "description": "Modules the item needs; the library greys the item out when one is not enabled.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(__[a-z0-9-]+)+$"
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "source": {
+              "const": "bundle"
+            }
+          },
+          "required": [
+            "bundle"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "element"
+            }
+          },
+          "required": [
+            "element"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "block"
+            }
+          },
+          "required": [
+            "block"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "tag"
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "region"
+            }
+          },
+          "required": [
+            "region"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "layout"
+            }
+          },
+          "required": [
+            "layout"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "view"
+            }
+          },
+          "required": [
+            "view"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "field"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "component"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "source": {
+              "const": "component"
+            }
+          },
+          "required": [
+            "component"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "bundle"
+                ]
+              },
+              {
+                "required": [
+                  "element"
+                ]
+              },
+              {
+                "required": [
+                  "block"
+                ]
+              },
+              {
+                "required": [
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "region"
+                ]
+              },
+              {
+                "required": [
+                  "layout"
+                ]
+              },
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "field"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "foundation": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^pbp\\.foundation\\.[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "colour",
+            "palette",
+            "type",
+            "leading",
+            "space",
+            "radius",
+            "shadow",
+            "border",
+            "focus",
+            "z",
+            "width",
+            "weight",
+            "contrast"
+          ]
+        },
+        "source": {
+          "description": "css: the names are listed in tokens. regions, palette and scale: the names come from their PHP owner. contrast: no tokens; the text-on-ground pairs come from the scheme generator.",
+          "enum": [
+            "css",
+            "scale",
+            "regions",
+            "palette",
+            "contrast"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "type",
+            "leading",
+            "space"
+          ]
+        },
+        "prefixes": {
+          "description": "Every custom property the theme CSS declares that starts with one of these belongs to the family, unless ignore matches it. The drift test checks this both ways.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^--(apex|r)-[a-z0-9-]+$"
+          }
+        },
+        "ignore": {
+          "description": "Regular expressions for declared names under a prefix that are engine parts, not tokens a designer picks.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^--(apex|r)-[a-z0-9-]+$"
+          }
+        },
+        "extra": {
+          "description": "Names the theme CSS declares for a derived family that its PHP owner does not list (a drift to resolve at the owner). Shown after the derived names.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^--(apex|r)-[a-z0-9-]+$"
+          }
+        }
+      }
+    }
+  }
+}

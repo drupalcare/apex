@@ -1,0 +1,17 @@
+blueprint:
+  css:
+    theme:
+      css/blueprint.css: {}
+  js:
+    js/blueprint.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
+    # The suite's one copy routine (Drupal.apex.clipboard.write).
+    - apex/clipboard
+    # Reads --apex-admin-border-*/-radius-*/-focus tokens.
+    - apex/admin-tokens
+    # Declares the shared --apex-status-* palette on .apex-blueprint
+    # (css/admin/apex-admin-status-message.css).
+    - apex/admin-settings

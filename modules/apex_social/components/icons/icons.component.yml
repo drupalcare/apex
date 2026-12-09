@@ -1,0 +1,103 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Social icons container
+description: |
+  Container for a list of apex_social:icon per-platform SDCs. Renders
+  <ul class="apex-social apex-social__list apex-social--{size}
+  [apex-social--hover-{hover}] [apex-social--shape-{shape}]
+  [apex-social--fill-{fill}] [apex-social--entrance-{entrance}]
+  [apex-social--tooltip] apex-social--{brand-colors|custom-color}"
+  role="list" aria-label="Social media links"
+  style="--apex-social-icon-size:…;--apex-social-gap:…;
+  [--apex-social-override:…]" [data-apex-social-entrance]>
+  [<li class="apex-social__item apex-social__item--{platform}"
+  role="listitem" style="[--apex-social-platform-color:…]
+  [--apex-social-custom:…]">{apex_social:icon}</li>]*.
+
+  Feature libraries (shape/fill/hover/entrance/tooltip variants) are
+  attached via #attached['library'] on the render element by
+  SocialIconsBlock::build() — NOT via a component prop. The base
+  apex_social/icons library is retired; all container CSS lives in
+  icons.css within this SDC.
+
+  Per-platform button rendering is delegated to apex_social:icon SDC
+  (wave 2). Accessibility: <ul role="list"> (not <nav>) because
+  social links are supplementary content, not primary navigation.
+  role="list" restores list semantics that WebKit strips when
+  list-style: none is applied.
+status: experimental
+
+props:
+  type: object
+  required:
+    - links
+    - size
+    - color_mode
+    - shape
+    - fill
+    - hover
+    - entrance
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Extra wrapper attributes on the <ul>.
+
+    links:
+      type: array
+      title: Link data
+      description: |
+        Array of objects with shape {platform, url, label, svg,
+        brand_color, is_email, new_tab}. Assembled by
+        SocialIconsBlock::build() from block config and
+        PlatformRegistry lookups. svg is pre-sanitized by
+        SvgSanitizerInterface upstream.
+
+    size:
+      type: string
+      enum: [small, medium, large]
+      default: medium
+
+    color_mode:
+      type: string
+      enum: [brand, custom]
+      default: brand
+
+    custom_color:
+      type: [string, 'null']
+      description: |
+        Hex color; overrides all platform vars when color_mode=custom
+        via --apex-social-override. Null in brand mode.
+
+    shape:
+      type: string
+      enum: [circle, rounded, square, pill]
+      default: circle
+
+    fill:
+      type: string
+      enum: [none, solid, outline]
+      default: none
+
+    hover:
+      type: string
+      enum: [scale, bounce, lift, glow]
+      default: scale
+
+    entrance:
+      type: string
+      enum: [none, fade, slide]
+      default: none
+
+    style:
+      type: string
+      enum: [icon_only, icon_label, label_only]
+      default: icon_only
+
+    tooltip:
+      type: boolean
+      default: false
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

@@ -1,0 +1,18 @@
+# Metallic Nebula -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in metallic-nebula--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: metallic-nebula--light-dark
+name: 'Metallic Nebula'
+category: galactic-and-celestial-themes
+mode: mixed
+description: 'A dark metallic masthead above a bright page, with nebula greys between.'
+palette:
+  primary: '#262726'
+  secondary: '#767676'
+  accent: '#0f0e10'
+  ink_light: '#f7f6f7'
+  ink_dark: '#1a191a'

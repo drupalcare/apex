@@ -1,0 +1,63 @@
+/**
+ * @file
+ * pb-sl-split -- the split family (older widgets: two_columns_bundle and
+ */
+
+:where(.pb-sl-split .pb-two-columns, .pb-sl-split .pb-three-columns) {
+  gap: var(--apex-space-m);
+}
+
+:where(.pb-sl-split .pb-simple__inner, .pb-sl-split .pb-icon__inner) {
+  padding: var(--apex-space-l);
+  border: var(--pb-sl-card-border);
+  border-radius: var(--pb-sl-card-radius);
+  background-color: var(--pb-sl-card-bg);
+  box-shadow: none;
+  block-size: 100%;
+}
+
+.paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) {
+  text-align: start;
+}
+
+.paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) .pb-content__title {
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-bold, 700);
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) :is(p, .field--name-pb-content-body) {
+  font-size: max(0.9375rem, var(--apex-text-base));
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) .pb-content__title {
+  line-height: var(--pb-sl-leading-snug);
+  letter-spacing: var(--pb-sl-tracking-snug);
+}
+
+.paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) :is(p, .field--name-pb-content-body) {
+  line-height: var(--apex-leading-xs);
+}
+
+:where(.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) a) {
+  color: var(--r-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--pb-sl-fast) var(--pb-sl-ease);
+}
+
+:where(.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) a:is(:hover, :focus-visible)) {
+  color: var(--r-link-hover);
+}
+
+:where(.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) a:focus-visible) {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) a) {
+    transition: none;
+  }
+}

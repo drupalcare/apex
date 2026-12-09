@@ -1,0 +1,527 @@
+/**
+ * @file
+ * The pattern library page: the frame around the items only.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Styles the group list, each item's label and notes. It never styles an
+ * item itself: samples are styled by the theme and their own libraries.
+ *
+ * @package Drupal\apex_patterns
+ */
+
+@layer apex.components {
+.apex-patterns-library__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--apex-space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-patterns-library__group-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-xs);
+  padding: var(--apex-space-m);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-m);
+  color: inherit;
+  text-decoration: none;
+}
+
+.apex-patterns-library__group-link:hover {
+  border-color: var(--r-link, currentcolor);
+}
+
+.apex-patterns-library__group-link:focus-visible {
+  outline: var(--apex-border-medium) solid currentcolor;
+  outline-offset: var(--apex-border-medium);
+}
+
+.apex-patterns-library__group-name {
+  font-weight: var(--apex-font-bold);
+}
+
+.apex-patterns-library__regions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-xs) var(--apex-space-s);
+  margin: 0 0 var(--apex-space-m);
+  padding: 0;
+  list-style: none;
+}
+
+.apex-patterns-library__regions-link {
+  display: inline-block;
+  padding: var(--apex-space-xs) var(--apex-space-s);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-m);
+  color: inherit;
+  text-decoration: none;
+}
+
+.apex-patterns-library__regions-link[aria-current="page"] {
+  font-weight: var(--apex-font-bold);
+  border-width: var(--apex-border-medium);
+}
+
+.apex-patterns-library__regions-link:focus-visible {
+  outline: var(--apex-border-medium) solid currentcolor;
+  outline-offset: var(--apex-border-medium);
+}
+
+/* One page per item: the item picker and the previous / next links. */
+.apex-patterns-library__picker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-2xs, 0.25rem) var(--apex-space-xs);
+  margin: 0 0 var(--apex-space-m);
+  padding: 0;
+  list-style: none;
+  font-size: var(--apex-text-xs);
+}
+
+.apex-patterns-library__picker-link {
+  display: inline-block;
+  padding: var(--apex-space-2xs, 0.25rem) var(--apex-space-xs);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-m);
+  color: inherit;
+  text-decoration: none;
+}
+
+.apex-patterns-library__picker-link[aria-current="page"] {
+  font-weight: var(--apex-font-bold);
+  border-width: var(--apex-border-medium);
+}
+
+.apex-patterns-library__pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--apex-space-s);
+  margin: 0 0 var(--apex-space-m);
+}
+
+.apex-patterns-library__pager-link--next {
+  margin-inline-start: auto;
+}
+
+.apex-patterns-library__picker-link:focus-visible,
+.apex-patterns-library__pager-link:focus-visible {
+  outline: var(--apex-border-medium) solid currentcolor;
+  outline-offset: var(--apex-border-medium);
+}
+
+.apex-patterns-library__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-xl);
+}
+
+/* A stage heading (rule 9) groups the items under it. */
+.apex-patterns-library__stage-title {
+  margin: var(--apex-space-m) 0 0;
+}
+
+.apex-patterns-library__items > .apex-patterns-library__stage-title:first-child {
+  margin-block-start: 0;
+}
+
+.apex-patterns-library-item__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--apex-space-xs) var(--apex-space-m);
+  margin-block-end: var(--apex-space-s);
+}
+
+.apex-patterns-library-item__name,
+.apex-patterns-library-item__id,
+.apex-patterns-library-item__classes,
+.apex-patterns-library-item__stage,
+.apex-patterns-library-item__serves,
+.apex-patterns-library-item__as-is {
+  margin: 0;
+}
+
+/* Owner 2026-11-08: the section is used as checked; the note takes its own line under the header facts. */
+.apex-patterns-library-item__as-is {
+  flex: 1 0 100%;
+  max-inline-size: 72ch;
+}
+
+/* Owner rule 12: the site types a section serves best, as quiet tags. */
+.apex-patterns-library-item__serves-tag {
+  display: inline-block;
+  padding: 0 var(--apex-space-xs);
+  border-radius: var(--apex-radius-m);
+  background: color-mix(in srgb, var(--r-link) 10%, var(--r-background));
+}
+
+.apex-patterns-library-item__stage-badge {
+  display: inline-block;
+  padding: 0 var(--apex-space-xs);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-m);
+}
+
+.apex-patterns-library-item__classes code + code {
+  margin-inline-start: var(--apex-space-xs);
+}
+
+.apex-patterns-library-item__note {
+  padding: var(--apex-space-m);
+  border: var(--apex-border-thin) dashed currentcolor;
+  border-radius: var(--apex-radius-m);
+}
+
+.apex-patterns-library-item--unavailable {
+  /* Solid text in the region's own colour (no opacity, which would cut the
+     contrast); the note says why, and the dashed edge marks the item. */
+  padding-inline-start: var(--apex-space-m);
+  border-inline-start: var(--apex-border-medium) dashed currentcolor;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-patterns-library *,
+  .apex-patterns-library-item * {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-patterns-library__group-link,
+  .apex-patterns-library-item__note {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-patterns-library__group-link,
+  .apex-patterns-library-item__note,
+  .apex-patterns-library-item--unavailable {
+    border-color: CanvasText;
+  }
+}
+
+.apex-patterns-library-item__variant {
+  margin-block-end: var(--apex-space-m);
+}
+
+.apex-patterns-library-item__variant--contained {
+  /* A transform makes this the containing block of fixed-position children,
+     so a component that pins itself to the viewport stays inside its frame. */
+  position: relative;
+  min-height: 8rem;
+  transform: translateZ(0);
+}
+
+/* A region sample (the footer) carries its region's colour roles but not
+   the region's ground, which the page container paints on a real site: the
+   preview paints it, so the white words are not shown on white. */
+.apex-patterns-library-item__variant > .apex-footer {
+  padding: var(--apex-space-m);
+  background-color: var(--r-background);
+  color: var(--r-text);
+}
+
+.apex-patterns-library-item__caption {
+  margin-block: 0 var(--apex-space-xs);
+  font-size: 0.875em;
+  color: inherit;
+}
+
+/* A divider between patterns, so it is clear where one section ends and the
+   next begins: a rule and space above every item after the first. */
+.apex-patterns-library-item + .apex-patterns-library-item {
+  margin-block-start: var(--apex-space-xl);
+  padding-block-start: var(--apex-space-xl);
+  border-block-start: var(--apex-border-medium, 2px) dashed color-mix(in srgb, var(--r-text) 30%, transparent);
+}
+
+@media print {
+  .apex-patterns-library-item {
+    break-inside: avoid;
+  }
+}
+
+/* Foundations: one row per design token. The PHP hands the token to a
+   specimen as --apex-patterns-token (var(<name>)), so this file holds one
+   rule per KIND of token, never one per name. */
+
+.apex-patterns-tokens,
+.apex-patterns-pairs {
+  display: grid;
+  gap: var(--apex-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-patterns-tokens__subtitle {
+  margin-block: var(--apex-space-m) var(--apex-space-xs);
+}
+
+.apex-patterns-token {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr) minmax(4rem, auto);
+  align-items: center;
+  gap: var(--apex-space-s);
+  padding-block: var(--apex-space-2xs);
+  border-block-end: var(--apex-border-thin) solid color-mix(in srgb, currentcolor 20%, transparent);
+}
+
+.apex-patterns-token__specimen {
+  display: block;
+  min-inline-size: 0;
+}
+
+.apex-patterns-token--colour .apex-patterns-token__specimen,
+.apex-patterns-token--palette .apex-patterns-token__specimen {
+  block-size: 2.5rem;
+  background-color: var(--apex-patterns-token);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-patterns-token--type .apex-patterns-token__specimen {
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-patterns-token);
+}
+
+.apex-patterns-token--leading .apex-patterns-token__specimen {
+  max-inline-size: 28ch;
+  line-height: var(--apex-patterns-token);
+}
+
+.apex-patterns-token--space .apex-patterns-token__specimen,
+.apex-patterns-token--width .apex-patterns-token__specimen {
+  block-size: 0.75rem;
+  inline-size: var(--apex-patterns-token);
+  max-inline-size: 100%;
+  background-color: currentcolor;
+}
+
+.apex-patterns-token--radius .apex-patterns-token__specimen,
+.apex-patterns-token--shadow .apex-patterns-token__specimen,
+.apex-patterns-token--border .apex-patterns-token__specimen {
+  block-size: 3.5rem;
+  inline-size: 7rem;
+  border: var(--apex-border-thin) solid currentcolor;
+}
+
+.apex-patterns-token--radius .apex-patterns-token__specimen {
+  border-radius: var(--apex-patterns-token);
+}
+
+.apex-patterns-token--shadow .apex-patterns-token__specimen {
+  border-color: transparent;
+  box-shadow: var(--apex-patterns-token);
+}
+
+.apex-patterns-token--border .apex-patterns-token__specimen {
+  border-width: var(--apex-patterns-token);
+}
+
+.apex-patterns-token--weight .apex-patterns-token__specimen {
+  font-weight: var(--apex-patterns-token);
+  font-size: var(--apex-text-xl, 1.25rem);
+}
+
+/* The focus sample is a real button showing the ring this token sets. */
+.apex-patterns-token--focus .apex-patterns-token__specimen {
+  justify-self: start;
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.apex-patterns-token--focus-width .apex-patterns-token__specimen {
+  outline-width: var(--apex-patterns-token);
+}
+
+.apex-patterns-token--focus-offset .apex-patterns-token__specimen {
+  outline-offset: var(--apex-patterns-token);
+}
+
+.apex-patterns-token--focus-color .apex-patterns-token__specimen {
+  outline-color: var(--apex-patterns-token);
+}
+
+.apex-patterns-token__value {
+  font-family: var(--apex-font-mono, monospace);
+  font-size: var(--apex-text-xs);
+  overflow-wrap: anywhere;
+}
+
+.apex-patterns-token__value:empty {
+  display: none;
+}
+
+.apex-patterns-pair {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-space-s);
+}
+
+.apex-patterns-pair__specimen {
+  display: inline-block;
+  min-inline-size: 5rem;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-md);
+  background-color: var(--apex-patterns-bg);
+  color: var(--apex-patterns-fg);
+  text-align: center;
+}
+
+.apex-patterns-tokens__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.apex-patterns-tokens__table th,
+.apex-patterns-tokens__table td {
+  padding: var(--apex-space-2xs) var(--apex-space-xs);
+  border-block-end: var(--apex-border-thin) solid color-mix(in srgb, currentcolor 20%, transparent);
+  text-align: start;
+}
+
+@media (max-width: 40rem) {
+  .apex-patterns-token {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-patterns-token--colour .apex-patterns-token__specimen,
+  .apex-patterns-token--palette .apex-patterns-token__specimen {
+    forced-color-adjust: none;
+  }
+}
+
+/* The width bar and its frame (js/patterns-preview.js). Only the chrome
+   around the frame: what is inside it is the preview page, in the theme. */
+
+.apex-patterns-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-xs) var(--apex-space-s);
+  margin-block-end: var(--apex-space-m);
+}
+
+/* The preview PAGE's main element carries the same class as the width bar
+   (page--apex-patterns-preview.html.twig); it is a plain block, so the item
+   takes the page's full width instead of shrinking to its content as a flex
+   item would. */
+main.apex-patterns-preview {
+  display: block;
+  margin-block-end: 0;
+}
+
+.apex-patterns-preview__button {
+  padding: var(--apex-space-xs) var(--apex-space-s);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-m);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.apex-patterns-preview__button[aria-pressed="true"] {
+  font-weight: var(--apex-font-bold);
+  border-width: var(--apex-border-medium);
+}
+
+.apex-patterns-preview__button:focus-visible {
+  outline: var(--apex-border-medium) solid currentcolor;
+  outline-offset: var(--apex-border-medium);
+}
+
+.apex-patterns-library__stage[hidden],
+.apex-patterns-preview__note {
+  margin-block: 0 var(--apex-space-s);
+}
+
+.apex-patterns-preview__note[hidden],
+.apex-patterns-preview__viewport[hidden] {
+  display: none;
+}
+
+/* The box takes the frame's SCALED size (set by the script); the frame keeps
+   its real width so the framed page's media queries see that viewport. */
+.apex-patterns-preview__viewport {
+  max-inline-size: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+  /* An outline, not a border: it adds nothing to the measured box. */
+  outline: var(--apex-border-thin) solid currentcolor;
+}
+
+/* No border or padding on the frame: its inline size IS its viewport width. */
+.apex-patterns-preview__frame {
+  display: block;
+  box-sizing: content-box;
+  max-inline-size: none;
+  block-size: 40rem;
+  padding: 0;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+@media (forced-colors: active) {
+  .apex-patterns-preview__button {
+    border-color: CanvasText;
+  }
+
+  .apex-patterns-preview__viewport {
+    outline-color: CanvasText;
+  }
+}
+
+  /* Site build rule 10 (2026-10-29): a sample never widens the library page. Carousels are clipped at the frame; a wide
+     table scrolls inside it (measured: the contrast table 735px and 3D carousel slides overflowed at 320-992). The frame
+     is the library's own page, not a pattern, so this is not pattern CSS. */
+  .apex-patterns-library-item__sample {
+    overflow-x: clip;
+  }
+
+  .apex-patterns-library-item__sample:has(> table) {
+    overflow-x: auto;
+  }
+} /* end @layer apex.components */
+
+/* The sample frame clips at its own edge (rule 10 above), so an open ground
+   band shows as a panel here and its words touched the panel's sides
+   (owner 2026-11-08, image.wide on navy; 11 patterns measured). The frame
+   tells the ground there is no gap to the colour's edge, so pb-sl-base
+   gives it --apex-space-l at the sides; a pattern's own side padding still
+   wins. Unlayered, like the pattern CSS it feeds. */
+.apex-patterns-library-item__sample {
+  --pb-sl-ground-gap: 0px;
+}
+
+/* Contrast pairs: the specimen shows the scheme's text colour on its ground. */
+.apex-patterns-contrast__specimen {
+  display: inline-block;
+  min-inline-size: 4rem;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-md);
+  text-align: center;
+}
+
+/* A long custom-property name wraps inside its column. Unlayered on purpose:
+   the theme keeps code on one line from its later apex.subtheme layer
+   (chips-code.css), which beats any rule in apex.components (measured
+   2026-11-12: names ran 8-29px out of a 190px column at 768). */
+.apex-patterns-library .apex-patterns-token__name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

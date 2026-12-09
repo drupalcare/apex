@@ -1,0 +1,24 @@
+# Warm Atelier — creative
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: warm-atelier
+name: 'Warm Atelier'
+category: creative
+description: |
+  Bronze headings, coral links and a olive button.
+
+curator:
+  palette:
+    primary:       '#5e3818'   # bronze — headings, ground tint
+    secondary:     '#bb565a'   # coral — links
+    accent:        '#6a7d3f'   # olive — buttons
+    ink_light:     '#f6ece5'   # ink on dark grounds
+    ink_dark:      '#211912'   # ink on light grounds
+
+  tags:
+    mood: ['handmade', 'warm']
+    style: ['classic']
+    saturation: ['balanced']
+    use_case: ['craft', 'atelier']

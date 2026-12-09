@@ -1,0 +1,20 @@
+/**
+ * @file
+ * nunito - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Nunito';
+  --apex-font-global-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.nunito {
+  font-family: Nunito, var(--apex-font-global-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

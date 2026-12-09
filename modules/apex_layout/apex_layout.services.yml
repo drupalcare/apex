@@ -1,0 +1,56 @@
+services:
+  # Theme settings form subscriber (priority 70, after core structure).
+  apex_layout.theme_settings_subscriber:
+    class: Drupal\apex_layout\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_layout.form_builder'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Layout Options Provider Service.
+  apex_layout.options_provider:
+    class: Drupal\apex_layout\Service\Layout\LayoutOptionsProvider
+    arguments:
+      - '@string_translation'
+
+  # Layout Calculator Service.
+  apex_layout.calculator:
+    class: Drupal\apex_layout\Service\Layout\LayoutCalculator
+    arguments:
+      - '@apex_layout.options_provider'
+      - '@apex.theme_detection'
+      - '@cache_tags.invalidator'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Layout Form Builder Service.
+  apex_layout.form_builder:
+    class: Drupal\apex_layout\Service\Layout\LayoutFormBuilder
+    arguments:
+      - '@apex_layout.options_provider'
+      - '@entity_type.manager'
+      - '@string_translation'
+
+  # Layout CSS Generator Service.
+  # The resolved width (parent contract, so apex_width stays optional) makes
+  # the collapse thresholds width-aware.
+  apex_layout.css_generator:
+    class: Drupal\apex_layout\Service\Layout\LayoutCssGenerator
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.width.resolved_width_provider'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_layout\Service\Layout\LayoutFormBuilderInterface: '@apex_layout.form_builder'
+  Drupal\apex_layout\Service\Layout\LayoutOptionsProviderInterface: '@apex_layout.options_provider'
+  Drupal\apex_layout\Service\Layout\LayoutCalculatorInterface: '@apex_layout.calculator'
+  Drupal\apex_layout\Service\Layout\LayoutCssGeneratorInterface: '@apex_layout.css_generator'
+  Drupal\Core\Routing\RouteMatchInterface: '@current_route_match'
+
+  # Feature Registry provider.
+  apex_layout.feature_provider:
+    class: Drupal\apex_layout\Feature\ApexLayoutFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

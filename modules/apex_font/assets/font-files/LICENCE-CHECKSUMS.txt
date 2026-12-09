@@ -1,0 +1,170 @@
+# SHA-256 of every bundled licence file, over LF-normalised bytes.
+#
+# WHAT THIS PINS, AND WHY THE OBVIOUS TEST DOES NOT PIN IT. The invariant is
+# "family X ships the licence UPSTREAM publishes for family X". Asserting that
+# a file merely opens with the word "Copyright" does not reach it: copying
+# lora/OFL.txt over roboto/OFL.txt leaves the whole suite green while shipping
+# Roboto under Lora's notice and Lora's Reserved Font Name. That is exactly
+# the case OFL 1.1 s2 is about, and it was UNPINNED until an audit probed it
+# on 2026-08-24 - the test was NAMED for the assertion and never made it.
+#
+# Nor can it be pinned by matching the family name: dm-serif-display's own
+# upstream notice names Adobe and "Source", glegoo's names Lohit, and roboto
+# and roboto-condensed share one notice verbatim. The names legitimately
+# disagree with the directories, so the file's IDENTITY is what has to be
+# pinned, and a checksum is the only thing that pins it.
+#
+# LF-NORMALISED ON PURPOSE. 16 of these files arrived from upstream with CRLF
+# and git stores them as LF, so a hash of the raw working-tree bytes is green
+# here and red on a fresh clone - a pin that fails only for other people.
+#
+# TO REGENERATE after deliberately re-fetching a licence: re-run the fetch
+# from the upstream URL in ../../LICENSES.md, then rebuild this file. Never
+# regenerate it to make a red test go green: a red here means a licence file
+# changed, and the question is WHICH and WHY.
+#
+# Verified 2026-08-24: all 77 Google files byte-identical to their own
+# upstream directory in google/fonts.
+# Added 2026-10-19: inter, dm-sans, source-serif-4, noto-serif, fraunces,
+# sora - each fetched from raw.githubusercontent.com/google/fonts/main/ofl/<dir>/OFL.txt.
+
+4f4bc3806a1e55789c6ef75ca5fc628297b05292f74966474dc0d40324abc609  abel/OFL.txt
+aba8997e16b1e3888c6e855ba883c70d96bd4375bff8cb9c7ce0f097200f74b8  abril-fatface/OFL.txt
+aac8f0cda6159b7251d1034651bcb42e07611495bc8cd764c89d22f3123032f8  aladin/OFL.txt
+0677891e6a143f297350d260ad766ad33bfc18ed5fa4f213acf648d6b597ec1a  alegreya-sans-sc/OFL.txt
+0677891e6a143f297350d260ad766ad33bfc18ed5fa4f213acf648d6b597ec1a  alegreya-sans/OFL.txt
+0dd8e32457e18621737b593ab0fac49905cd948a078ed0e64f4890df714a1dfb  amita/OFL.txt
+eee1d24ff8f553eb732237c7dd9b945a78313ed49ad6de02872a47277741b44a  anton/OFL.txt
+4eb085b4f06e3c1625d8b577902bf639d480633635837bf2ed94d1a7b1b842f5  archivo-black/OFL.txt
+70e2db7bcf8717ee741782f908c9537167a660143453907c841ba364008d91cc  archivo-narrow/OFL.txt
+11cce536cd2f3864d767003af5dcd739e2e15818cf2279b6175edeadd3960992  arimo/OFL.txt
+359671bf16c00cae69cb66d041296b2adc7a4becd73a463cb8c5e101d97c7986  arvo/OFL.txt
+186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f  barlow-semi-condensed/OFL.txt
+186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f  barlow/OFL.txt
+6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85  be-vietnam-pro/OFL.txt
+72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341  bebas-neue/OFL.txt
+338f9c050f19daeda1d597243faf79f3a3d437c338af58cb7047617d0ce08771  big-shoulders-stencil-display/OFL.txt
+338f9c050f19daeda1d597243faf79f3a3d437c338af58cb7047617d0ce08771  big-shoulders-stencil-text/OFL.txt
+152a1e283e23b42c4940da4c72f2f5bebaa17969cb77c76d7af05903846006f1  bitter/OFL.txt
+f67ca4a200424868ee8fcd5464d7b35ac1cbf7723f6bfdbd19a8524689fab9a8  black-ops-one/OFL.txt
+fbe0442a6b1ce162c95e241df76cab5ef2daf6a5ac84ae1a7a6749f32c051098  bree-serif/OFL.txt
+ce39edb04b690f144cd40dc59a1be26dcb089e539c8118289d1081cde4449d6f  cairo/OFL.txt
+f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83  cinzel/OFL.txt
+c1276722229ed1866c84a0ec9eb9db174f091c77ea3a605724ada55c476c0296  comfortaa/OFL.txt
+0836fd874230b17f840efcf7d3bb529f5a7b5befbfeef94478519cfe2d8551c2  courgette/OFL.txt
+6f090277c00af96651ce6dbcc38ff1591047a3bffef486e80b6a32e8276a8201  dancing-script/OFL.txt
+aa49c876a28d8c0b0a3027d6c25b9c607eee8c0fb96165011d42a6ace1408fe1  dm-serif-display/OFL.txt
+4931b601cf50f9e6ee749ae76778a067fb2e0df4296f08d095ef38afc526a5e4  domine/OFL.txt
+4342add6f0f2261f8579f31c10a55938930559703eed18be4a33b74eb749d298  doppio-one/OFL.txt
+6dfa3951f0c829518b284608fcc1acb196cba1536b1ae1713a49deccde1ccc53  dosis/OFL.txt
+7f95a8eeecc6904ffc81cd10cc8ebc7fcee72a67922924bf45f02dff03b88127  exo-2/OFL.txt
+8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd  fira-sans/OFL.txt
+047c204476dacfeddbf93d33ab3d43ba82fb7e66e398fdacfce8e815e9a5c270  fjalla-one/OFL.txt
+878e5d629eb963117d8eadcd5dbba427bde659653530c54794430213dcfc2ffe  fontawesome-7/LICENSE.txt
+09685e225ba9b697b2ccd2d4098cac5ecbed0679960605258a271af60749887b  francois-one/OFL.txt
+f8e2b58dd7a8c8e21e5d744b45876bce7e010a647c071c1ed42ff0e618d4ea59  fredericka-the-great/OFL.txt
+5c9e7eee5c6b25f4b05b8d53b2e470ea4962f9ced742d044a98f7d95d1375bab  fredoka/OFL.txt
+638774cdf8233b5ddaf9ebee1821e9de1d5d59c335d8ee3ba0b47fb17833b502  glegoo/OFL.txt
+b43e2530c7af69fe1800f180d210b6d2745915ed4e0e404495038c861bb6dbf7  hammersmith-one/OFL.txt
+4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19  hind-siliguri/OFL.txt
+37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d  ibm-plex-sans/OFL.txt
+29bd0cfd0fb2a45f9b057c834a057724bae1f63b525a8ac83d3e7525706d9f80  inconsolata/OFL.txt
+d9cdb075679d15a99bab2a8541b9c4fdc71347502111fbe9affd1d462219d96b  indie-flower/OFL.txt
+aee5a4081e8a52f80428b30f178b719d115f18dad3e1fa15a986163e1078a85b  josefin-sans/OFL.txt
+f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f  kalam/OFL.txt
+eb998cc5a685b240cdb46a0b5747e70334c8c57bbd7b1f6b044d75719358df67  kanit/OFL.txt
+49fee3fa117e6ccf0d50787e337309df400376d6ba27ffbf08f1f79cf4cb26a1  kavivanar/OFL.txt
+74ba064d03f1f1c4a952da936c3eb71866c34404916734de3cae73b34357e59e  lato/OFL.txt
+55959eef5b0c3b2e3c1c7631b8ff0f9447d75de20f29cfa7db5bcfb026763343  libre-baskerville/OFL.txt
+f46c3ea04f38ea73c0731d73dfba3d7361d4b38970feb31a3558bd1b75e0656a  lobster-two/OFL.txt
+1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716  lora/OFL.txt
+9f4533b2a1188220b39ac0618ec74b3cdc121829c5b821605d8a5ef4beefa433  material-symbols/LICENSE-APACHE.txt
+d8d8454f411e1237fbb214805f719ced347b225d8b4461022fb1e981667ba289  merienda/OFL.txt
+715bd349bfa6116f99e351e1548321dcfa25b91df65502d22ca8d624557697d2  merriweather/OFL.txt
+8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e  montserrat/OFL.txt
+2ee5e8e47cd7d08f60bb9555f72b25912c9e81b13f5bc9a0551ddf943da6ca98  mukta/OFL.txt
+580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65  nunito/OFL.txt
+fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602  open-sans/OFL.txt
+d941c5b788d47aa469ee54e30f4c12d6a43c45a295f10c568bdf9772f2893b7b  oranienbaum/OFL.txt
+0687c51a3126ae6963389181135a2eaea02f2e88f31230d27409952f28e84da5  oswald/OFL.txt
+1e20933206ca06421c7c378184da5476d195314cf4bcda2bf122cd45d69a956e  oxygen/OFL.txt
+377f4f9c19e935228552478eb68cc2ed82910988a60ba60e2ac73b09f32d02d1  patrick-hand/OFL.txt
+566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e  playfair-display/OFL.txt
+6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573  poppins/OFL.txt
+74584d937293a9cacdcd2eb05851b71aa1527901c18b87961d2f877c77a1b486  prompt/OFL.txt
+7039124ec9c84f9d637637da9f80158f0d3681c82d4e6a811053467f7c33d587  prosto-one/OFL.txt
+ddf311c28ddf5a5ad9747649837346b67bed9d356789c3072bb27dbce49e514d  pt-serif/OFL.txt
+14d28541780d90f6577bb7abcc6f005bf6969614294e75c82abb8758a696ad46  quicksand/OFL.txt
+b177e8d2c9bb144b95d6618330fdb574dd86df1984f2930026ec2e64593f3357  raleway/OFL.txt
+1c5bc055869d5e9151ec7774082727db720ec4293c65be67f91a4bdcaeb02998  righteous/OFL.txt
+0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6  roboto-condensed/OFL.txt
+50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215  roboto-mono/OFL.txt
+061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41  roboto/OFL.txt
+ed86f375d70bd39238d13b2ba5bd3bed20b3fe4847fa1356a63f380d2b26a8a5  source-sans-3/OFL.txt
+45b2aa0796f435bd620d864b6b44ff08855dc575524f23ffb43161e69cb5dbfc  spline-sans/OFL.txt
+72afba97d1ac9409a9fd3bb91a02a639427ca1988977909dad273e293a508d7e  staatliches/OFL.txt
+72a06c86e19bea241f4d6cdafe616518830f8625a5c25b5a9b125d03cf309313  titillium-web/OFL.txt
+2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002  ubuntu/UFL.txt
+749aca05078664ce682dce1b1b10096ac397cb088c1a6df4e1bb56f0092a9272  work-sans/OFL.txt
+2090c62dbdfdef66ba734d024eb72a2730d5f62c6b70c2773e8ef487ba12f9ba  yanone-kaffeesatz/OFL.txt
+
+# Added 2026-09-27: font__special_local_on, font__site_name_local_on and
+# font__title_local_on (B9-F). Same fetch-and-verify method as above: woff2
+# and licence text via google-webfonts-helper / raw.githubusercontent.com
+# google/fonts, byte-verified against upstream at fetch time.
+48f7bdf873033e141893f72d36f06ef8aa320c822d884d59ea7847899a291025  acme/OFL.txt
+19e9043259376ffa7b01250882fe6f1eec20f69ed9c6887fdc7ab1c9708157cf  akronim/OFL.txt
+4fe01b13ffb41faa8f030d84843a95dab32792dfeeca7c072abbfd3f4d6896ad  audiowide/OFL.txt
+d90fb3bcba8c59ffd661fe1973eb4d39d9b70da666343bdd584d4b09e12e5204  barriecito/OFL.txt
+d941aa56e280b4f204272c4b1add01a8ebc7af3e8e69ba8ba9118aa2a5306dde  berkshire-swash/OFL.txt
+ff43f39d2143afa2ef0a7009629d25f62de23f0614ecdaea6dd07f6c58c5d2b1  bungee-shade/OFL.txt
+9a33b452a3107542c35fc5fcee80e4d8798c82aca071c2f6f58a0f8dc5ad61fe  ceviche-one/OFL.txt
+90bd333a5cf0ed09264fc3e559d44979373f6c3d983b0f65cc46e952b4eb61f0  contrail-one/OFL.txt
+c832a4230a713d080aa2f2544d9a298ed911f689b2c48f7f276a0196b16d2b8a  cookie/OFL.txt
+c09e3b81d9cfeec46bc29a3374000e8ad013d694bdf24a288088491dd4cd5c69  creepster/OFL.txt
+eba176d3ae86af6b41e9b744e4d18fb56e2a6ad671381bddb61fabb86b1d39c1  croissant-one/OFL.txt
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  crushed/LICENSE-APACHE.txt
+3184f6a99f589c78740fbff6ddaaabb43b8cc2f3852da36e60aeb024ea8d6f00  eagle-lake/OFL.txt
+d2531d4b5f4959ad215423377d117a908999e6572a280f1837f75f3292d4b20d  faster-one/OFL.txt
+29e4918d1b3035296d41c6271228de0e739e7fa6d24076979590c02bc6abbd34  finger-paint/OFL.txt
+c2368518f12463a93cfed44e1460f36085dc60df06f415ee9b0319809987ccce  frijole/OFL.txt
+5951473ab31533bfe1452bbcece47f237a5546c7e7d45ff1aec0289619623294  fugaz-one/OFL.txt
+e8d94225bdcfecfb5a6e14bc0e2bb26fe48670f28ac46a7d676d9a90d8bfbe24  gilda-display/OFL.txt
+0c227c5a1af773f3cfb43041f6e7d4a81056e7c4277bcabffebc73b815ac5816  girassol/OFL.txt
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  irish-grover/LICENSE-APACHE.txt
+486c4d5b9baf0d0ba5546ef3c43fcfe22c062299ab6948045a43efffe4b0f74b  italiana/OFL.txt
+aad80973f1c698c7e7763891dea46f1d68b77aa3f3d86eea57238a22173d58ac  joan/OFL.txt
+955655cafa13f187f45a79dcf451942fd1118a8426abc5a25ffc5dbb00709da6  julius-sans-one/OFL.txt
+a122951b21e2b5b395a34ca6efaaf1745f55d5598b1f1de6eac3242e10ff7159  katibeh/OFL.txt
+3336bf5d4e7eedba48ecb831f37bf676e901c39f2e6a422cceadd9d2ffa55be8  kaushan-script/OFL.txt
+4b255eb44f613a8e426e195f0d0b7e10fcba1af7eb6047d9a7f4f3c449940e19  kumar-one/OFL.txt
+9551ade371e7bcb1f6d9959273bbf1fed3bdf398efb5c57cc1fd85d6a13e9e5e  londrina-outline/OFL.txt
+36e2f1debc9778bac79fac1a0cb5a5ef51c102f00b58ef7d8a05324144b68166  megrim/OFL.txt
+a70c6dc736f058a4af40cc9d9640b85546b2d6c3dc596acff44a4bb749462fdd  metal-mania/OFL.txt
+585c6d2da8bcd8ffa651e0016f2e992a6891b625143a46a1dacf00699a817d9a  monoton/OFL.txt
+3cd47b38fdc04ceae502892dfa59788e57a27b73a4cd2d521d660c76298b5853  moo-lah-lah/OFL.txt
+3b9f1bbe33dc7c6f93cf5e010b3de066efb635c0c7f34281790e7c9f61207b43  new-rocker/OFL.txt
+b41b99f35b507564e54f6b2f5162ad1c21f94a16837c632da6632b376a341f42  nosifer/OFL.txt
+62fab0ba1d5593782cbf048da193f4b1edc16b817577a99d707827513ad80e9a  overlock-sc/OFL.txt
+e8ad3f3de5baeff6bac6e711d8c406e0a6b8a61d2944741532d8965d893a2681  pirata-one/OFL.txt
+708e33bed791c40638926a7577bcef8ff8748f84045f3825277540cbb8d483ba  poiret-one/OFL.txt
+32764329c9543658d478cc1c045a15f050084592551ea02d96293cc7f09daff3  prata/OFL.txt
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  redressed/LICENSE-APACHE.txt
+0dd28b488490429f3037082a331fca8a07d19f2218272f6c4260b196fbffdee1  ruslan-display/OFL.txt
+399b33eb38cdfc76b8665defa5f81d52e8193d630ad5858c893db6bc20031bc9  rye/OFL.txt
+69f01b79c1be37a734736a94a12c55cb28d09ee93e4febc9db109cec608f9ae7  sancreek/OFL.txt
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  slackey/LICENSE-APACHE.txt
+ade4b61436a9ec043fcb4b2ee823e05d9f6ae38b4aa0e130f62d785805b486fd  tapestry/OFL.txt
+018d17b5e04c0a217a21979fa6b6d77bd5a143a5f06ea2ea102e427abd1ebfa2  trade-winds/OFL.txt
+c43f8ebfd17890ca54b49100970b95b8a43151bb076c2c15f16aa70f0cadac41  train-one/OFL.txt
+244ca4ef7b106d8c660e9a00cecf5d581b6a222f447d7d59a8f61711b2ad3400  uncial-antiqua/OFL.txt
+05f4462985eece49ebd278c13ac1011b546e0a9a4675c542b7239edc90df55d4  unica-one/OFL.txt
+9b501fa090e2ffc57ca536b0c20b02d75d765ac46105b3e8158512895689d567  unifrakturmaguntia/OFL.txt
+6d27c8b6204d21e76ccca378f8cab04bdcda30a2d83ebead76ad629f5204d1de  yatra-one/OFL.txt
+ab592d1abca19428b89d851706fa7815ec25139c6affb45d366577ca63fb91b7  yeseva-one/OFL.txt
+5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57  inter/OFL.txt
+2af94f4fb533be8fa23282eb33e08ca311ddf47c2f32777e2040b282deeec65c  dm-sans/OFL.txt
+5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9  source-serif-4/OFL.txt
+cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a  noto-serif/OFL.txt
+bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b  fraunces/OFL.txt
+ba0b9729c9428ba79a0459ab8ec575791b51509dbec213e383d0316d37fec299  sora/OFL.txt

@@ -1,0 +1,23 @@
+/**
+ * @file
+ * pb-sl-quote -- the quote family.
+ */
+
+.paragraphs-bundles.pb-sl-quote {
+  .pb-icon__inner {
+    display: grid;
+    gap: var(--apex-space-2xs);
+    padding: var(--pb-sl-pad);
+    border-inline-start: var(--pb-px3) solid currentcolor;
+    background: color-mix(in srgb, var(--r-text) 4%, transparent);
+    border-radius: 0 var(--pb-sl-radius) var(--pb-sl-radius) 0;
+  }
+
+  .field--name-pb-content-title {
+    font-size: var(--apex-text-xl);
+    font-weight: var(--apex-font-semibold);
+    letter-spacing: var(--pb-sl-tracking-snug);
+    line-height: var(--apex-leading-2xl);
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,68 @@
+/**
+ * @file
+ * APEX Share - Scroll toggle visibility.
+ *
+ * Provides the hidden state class for floating/bottom-bar positions.
+ * The .apex-share--scroll-hidden class is toggled by JS based on scroll
+ * direction. Position-specific transform rules live in each position file.
+ *
+ * BEM: .apex-share--scroll-hidden
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Scroll Toggle
+   ========================================================================== */
+
+.apex-share[data-apex-share-scroll-toggle] {
+  transition: transform var(--apex-share-transition),
+              visibility var(--apex-share-transition);
+}
+
+.apex-share--scroll-hidden {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share[data-apex-share-scroll-toggle] {
+    transition: none;
+  }
+
+  .apex-share--scroll-hidden {
+    visibility: hidden;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--scroll-hidden {
+    display: none;
+  }
+}
+} /* end @layer apex.components */

@@ -1,0 +1,15 @@
+category: sharing_and_social
+docs: 'https://docs.flashwebcenter.com/apex-theme/social-media-icons'
+features:
+  - id: social_links
+    label: 'Social icon links'
+    description: 'A block of icons linking to your own profiles, in the order you set.'
+  - id: social_custom_platform
+    label: 'Custom platforms'
+    description: 'Add a platform of your own with an SVG icon that is checked on save and on output.'
+  - id: social_display
+    label: 'Icon shape, fill and size'
+    description: 'Sets shape, fill, size and color mode of the icons.'
+  - id: social_effects
+    label: 'Icon entrance and hover effects'
+    description: 'Sets an entrance animation, hover effect and tooltips.'

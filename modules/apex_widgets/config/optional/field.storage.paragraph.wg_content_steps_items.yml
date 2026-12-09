@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - apex_widgets
+    - paragraphs
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_content_steps_items
+field_name: wg_content_steps_items
+entity_type: paragraph
+type: wg_entry
+settings: {  }
+module: apex_widgets
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

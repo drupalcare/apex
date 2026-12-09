@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall functions for the APEX Menu Badge module.
+ *
+ * Badge data lives in each menu link's `link` field options
+ * (`options['apex_badge']`). Badges are opt-in per menu via the menu edit
+ * form toggle (apex_menu_badge.settings:enabled_menus); a fresh install
+ * enables none.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ */
+function apex_menu_badge_uninstall(): void {
+  // Remove badge data stored in menu-link `link` field options.
+  _apex_menu_badge_cleanup_link_options();
+}
+
+/**
+ * Cleans up apex_badge data from all menu link content entities.
+ */
+function _apex_menu_badge_cleanup_link_options(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  $ids = $storage->getQuery()
+    ->accessCheck(FALSE)
+    ->execute();
+
+  if (empty($ids)) {
+    return;
+  }
+
+  // Process in batches to avoid memory issues.
+  $batches = array_chunk($ids, 50);
+  foreach ($batches as $batch_ids) {
+    $entities = $storage->loadMultiple($batch_ids);
+    foreach ($entities as $entity) {
+      $link_item = $entity->get('link')->first();
+      if (!$link_item) {
+        continue;
+      }
+
+      $link_value = $link_item->getValue();
+      $options = $link_value['options'] ?? [];
+
+      // Remove apex_badge if present.
+      if (isset($options['apex_badge'])) {
+        unset($options['apex_badge']);
+        $link_value['options'] = $options;
+        $entity->get('link')->first()->setValue($link_value);
+        $entity->save();
+      }
+    }
+  }
+}

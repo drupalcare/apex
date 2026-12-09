@@ -1,0 +1,24 @@
+name: 'APEX Search'
+type: module
+description: 'Presents a Search API search page in the design system: facets, result highlighting, an empty state and a result summary.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+# Search API is detected, never required: there is deliberately no hard
+# dependency on it below. Search API declares `^10.3 || ^11` and no `^12`, so
+# requiring it would drag this module's range below the suite's, and a module
+# narrower than the suite is excluded from the `apex-full` recipe (Drupal
+# validates the entire install list first, so `drush recipe apex-full` aborts).
+#
+# The Search API server, index and view therefore live in `config/optional/`,
+# which core skips when dependencies are unmet
+# (ConfigInstaller::installOptionalConfig() via validateDependencies(),
+# core/lib/Drupal/Core/Config/ConfigInstaller.php:281). Without Search API you
+# get the styling and a runtime requirement naming what to enable; with it the
+# search page appears configured.
+#
+# Pinned by CoreSearchDecouplingDriftTest::testApexSearchDoesNotHardDependOnSearchApi().
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

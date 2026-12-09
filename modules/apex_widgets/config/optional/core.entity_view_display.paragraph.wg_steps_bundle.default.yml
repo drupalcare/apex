@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_caption
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_items
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_layout
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_title
+    - paragraphs.paragraphs_type.wg_steps_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_steps_bundle.default
+targetEntityType: paragraph
+bundle: wg_steps_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_steps_caption: true
+  wg_content_steps_items: true
+  wg_content_steps_layout: true
+  wg_content_steps_title: true

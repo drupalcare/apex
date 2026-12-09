@@ -1,0 +1,639 @@
+@layer apex.components {
+
+/* ##########################################################################
+   ##########################################################################
+
+   MOBILE / SMALL SCREEN STYLES (< 87.5rem)
+   Sidebar-like vertical behavior with accordion submenus
+
+   ##########################################################################
+   ########################################################################## */
+
+@media (max-width: 87.4988rem) {
+
+  /* ==========================================================================
+     MOBILE - BASE LAYOUT
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* ==========================================================================
+     MOBILE - HAMBURGER ICON
+     Visible only on mobile; sized in apex-menu-variables.css
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__mobile {
+    display: flex;
+  }
+
+  /* ==========================================================================
+     MOBILE - NAVIGATION MENUBAR
+     Hidden by default, shown when hamburger is is-toggled
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* JS sets display inline during slideUp/slideDown; .is-toggled must not,
+     since JS removes it before the close animation completes. */
+
+  /* ==========================================================================
+     MOBILE - SUBMENUS
+     Hidden by default, accordion-style expand
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive ul.apex-menu__submenu {
+    display: none;
+    flex-direction: column;
+    inline-size: 100%;
+    overflow: hidden;
+  }
+
+  /* Display is set by JS, not .is-toggled. */
+
+  /* ==========================================================================
+     MOBILE - MENU ITEMS
+     Full width, vertical stacking
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive li.apex-menu__item {
+    display: flex;
+    flex-basis: 100%;
+    flex-grow: 1;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive li.apex-menu__item--has-children {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive li.apex-menu__item--link {
+    flex-direction: column;
+  }
+
+  /* ==========================================================================
+     MOBILE - PADDING FIRST LEVEL
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li.apex-menu__item > :is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block);
+    padding-inline: var(--apex-menu-padding-inline);
+    white-space: normal;
+  }
+
+  /* ==========================================================================
+     MOBILE - PADDING NESTED LEVELS
+     Indentation for visual hierarchy
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive li li.apex-menu__item > :is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block-nested);
+    padding-inline: var(--apex-menu-padding-inline);
+    white-space: normal;
+  }
+
+  /* Level 2 */
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-2);
+  }
+
+  /* Level 3 */
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li > ul > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-3);
+  }
+
+  /* Level 4 */
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li > ul > li > ul > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-4);
+  }
+
+  /* ==========================================================================
+     MOBILE - LINK-AND-BUTTON
+     Link takes remaining space, button fixed width
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive li.apex-menu__item--expandable-link > a {
+    flex-basis: calc(100% - var(--apex-menu-toggler-size));
+  }
+
+  /* ==========================================================================
+     MOBILE - CLICK MODE
+     Dropdown toggler is clickable
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400:is(.apex-menu--mode-click, .apex-menu--mode-hover) .apex-menu__toggler {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  #header .apex-header__inner nav.apex-menu--type-standard {
+    inline-size: 100%;
+    order: 99;
+  }
+
+}
+
+/* ##########################################################################
+   ##########################################################################
+
+   DESKTOP / LARGE SCREEN STYLES (>= 87.5rem)
+   Horizontal menubar with dropdown/flyout submenus
+
+   ##########################################################################
+   ########################################################################## */
+
+@media (min-width: 87.5rem) {
+
+  /* ==========================================================================
+     DESKTOP - HAMBURGER ICON
+     Hidden on desktop
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__mobile {
+    display: none;
+  }
+
+  /* ==========================================================================
+     DESKTOP - NAVIGATION MENUBAR
+     Horizontal layout, always visible
+     !important overrides inline style="display:none" left by JS on mobile
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  /* ==========================================================================
+     DESKTOP - MENU ITEMS LEVEL 1
+     Horizontal row
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li.apex-menu__item {
+    position: relative;
+    display: flex;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li.apex-menu__item--has-children {
+    flex-wrap: nowrap;
+  }
+
+  /* ==========================================================================
+     DESKTOP - MENU ITEMS SUBMENUS
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item {
+    position: relative;
+    display: flex;
+    /* nowrap: a wrapping row is sized to its widest child, so the panel
+       came out one toggler short and long labels ran under the arrow. */
+    flex-wrap: nowrap;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children {
+    justify-content: space-between;
+  }
+
+  /* ==========================================================================
+     DESKTOP - PADDING LEVEL 1
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li.apex-menu__item > :is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block);
+    padding-inline: var(--apex-menu-padding-inline);
+    white-space: nowrap;
+  }
+
+  /* ==========================================================================
+     DESKTOP - PADDING SUBMENUS
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item > :is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block-nested);
+    padding-inline: var(--apex-menu-padding-inline);
+    white-space: nowrap;
+    flex-grow: 1;
+  }
+
+  /* ==========================================================================
+     DESKTOP - LINK-AND-BUTTON IN SUBMENUS
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--expandable-link > a {
+    flex-basis: calc(100% - var(--apex-menu-toggler-size));
+  }
+
+  /* ==========================================================================
+     DESKTOP - DROPDOWN ARROW DEFAULT STATE
+     All arrows point DOWN by default
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive li > :is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-down);
+  }
+
+  /* ==========================================================================
+     DESKTOP - SUBMENUS HIDDEN BY DEFAULT
+     Hidden with display: none - JS controls visibility via inline styles
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive ul.apex-menu__submenu {
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    min-inline-size: var(--apex-menu-submenu-min-width);
+    background-color: var(--r-background);
+    box-shadow: var(--apex-menu-shadow);
+  }
+
+  /* ==========================================================================
+     DESKTOP - LEVEL 2 DROPDOWN POSITIONING
+     Appears below parent
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+  }
+
+  /* ==========================================================================
+     DESKTOP - LEVEL 3 & 4 FLYOUT POSITIONING
+
+     Default: Opens to INLINE-END direction
+     - LTR: Opens to the RIGHT
+     - RTL: Opens to the LEFT (automatic via logical properties)
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400 .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu {
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+    box-shadow: var(--apex-menu-shadow-no-top);
+  }
+
+  /* ==========================================================================
+     DESKTOP - CLICK MODE
+     Submenus shown via JS toggle (.is-toggled class)
+     ========================================================================== */
+
+  /* JS controls display via inline styles during animation */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu.is-toggled {
+    display: flex;
+    pointer-events: auto;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__toggler {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  /* --------------------------------------------------------------------------
+     CLICK MODE - Level 2+ arrow rotation (flyout menus)
+     -------------------------------------------------------------------------- */
+
+  /* Level 2+ arrow: DOWN -> RIGHT (LTR) when expanded */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > :is(a, button)[aria-expanded="true"] .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-end);
+  }
+
+  /* Level 2+ arrow: DOWN -> LEFT (RTL) when expanded */
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > :is(a, button)[aria-expanded="true"] .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-start);
+  }
+
+  /* ==========================================================================
+     DESKTOP - HOVER MODE
+     Pure CSS hover interactions
+     ========================================================================== */
+
+  /* Disable click on toggler in hover mode */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive .apex-menu__toggler {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  /* Keep link clickable in hover mode */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive li.apex-menu__item--expandable-link > a {
+    pointer-events: auto;
+  }
+
+  /* --------------------------------------------------------------------------
+     HOVER MODE - Show submenus on hover
+     Uses display: flex !important to override inline style="display:none" left by JS after resize.
+     height: initial !important clears any height constraints from JS animation.
+     -------------------------------------------------------------------------- */
+
+  /* Level 2 */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu,
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > ul.apex-menu__submenu {
+    display: flex !important;
+    height: initial !important;
+  }
+
+  /* Level 3 */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu,
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > ul.apex-menu__submenu {
+    display: flex !important;
+    height: initial !important;
+  }
+
+  /* Level 4 */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu,
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > ul.apex-menu__submenu {
+    display: flex !important;
+    height: initial !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     HOVER MODE - Arrow rotation on hover
+     -------------------------------------------------------------------------- */
+
+  /* Level 1 arrow: DOWN -> UP */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > :is(a, button) .apex-menu__arrow svg,
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > :is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-up);
+  }
+
+  /* Level 2+ arrow: DOWN -> RIGHT (LTR) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > :is(a, button) .apex-menu__arrow svg,
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > :is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-end);
+  }
+
+  /* Level 2+ arrow: DOWN -> LEFT (RTL) */
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > :is(a, button) .apex-menu__arrow svg,
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > :is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-start);
+  }
+
+  /* ==========================================================================
+     DESKTOP - EXPAND LEFT VARIANT
+
+     When .apex-menu--expand-left class is added:
+     - Submenus open to INLINE-START direction
+     - LTR + apex-menu--expand-left: Opens to LEFT
+     - RTL + apex-menu--expand-left: Opens to RIGHT
+     ========================================================================== */
+
+  /* Level 2 dropdown - align to inline-end edge of parent */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left .apex-menu__responsive > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  /* Level 3 & 4 flyout - open to inline-start */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu {
+    inset-inline-start: auto;
+    inset-inline-end: 100%;
+  }
+
+  /* --------------------------------------------------------------------------
+     EXPAND LEFT - Flip arrow and text in submenus
+     -------------------------------------------------------------------------- */
+
+  /* Flip content order for submenu items with children */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > :is(a, button) {
+    flex-direction: row-reverse;
+  }
+
+  /* Adjust toggler icon margin when flipped */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > button > span.apex-menu__toggler-icon {
+    margin-inline-start: 0;
+    margin-inline-end: var(--apex-menu-gap);
+  }
+
+  /* Adjust text margin in apex-menu__item--expandable-button items when flipped */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--expandable-button.apex-menu__item--has-children > button > span.apex-menu__url-title--disabled {
+    margin-inline-end: 0;
+    margin-inline-start: var(--apex-menu-gap);
+  }
+
+  /* --------------------------------------------------------------------------
+     EXPAND LEFT - Arrow rotation on hover (Hover mode)
+     -------------------------------------------------------------------------- */
+
+  /* Level 2+ arrow: DOWN -> LEFT (LTR with apex-menu--expand-left) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > :is(a, button) .apex-menu__arrow svg,
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > :is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-start);
+  }
+
+  /* Level 2+ arrow: DOWN -> RIGHT (RTL with apex-menu--expand-left) */
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > :is(a, button) .apex-menu__arrow svg,
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > :is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-end);
+  }
+
+  /* --------------------------------------------------------------------------
+     EXPAND LEFT - Arrow rotation on click (Click mode)
+     -------------------------------------------------------------------------- */
+
+  /* Level 2+ arrow: DOWN -> LEFT (LTR with apex-menu--expand-left) when expanded */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > :is(a, button)[aria-expanded="true"] .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-start);
+  }
+
+  /* Level 2+ arrow: DOWN -> RIGHT (RTL with apex-menu--expand-left) when expanded */
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > :is(a, button)[aria-expanded="true"] .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-end);
+  }
+
+  /* ==========================================================================
+     DESKTOP - DIRECTIONAL SHADOW FOR CONNECTING SIDES
+     When a child submenu is expanded, both parent and child use directional
+     shadows that remove shadow on the connecting edge only.
+     ========================================================================== */
+
+  /* --------------------------------------------------------------------------
+     HOVER MODE - Directional shadow when child is hovered (LTR)
+     Parent loses inline-end shadow, child loses inline-start shadow
+     -------------------------------------------------------------------------- */
+
+  /* Parent (Level 2) loses inline-end shadow when Level 3 is visible */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover) {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  /* Parent (Level 3) loses inline-end shadow when Level 4 is visible */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover) {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  /* Child submenus lose inline-start shadow (where they connect to parent) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  /* --------------------------------------------------------------------------
+     CLICK MODE - Directional shadow when child is is-toggled (LTR)
+     -------------------------------------------------------------------------- */
+
+  /* Parent (Level 2) loses inline-end shadow when Level 3 is is-toggled */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled) {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  /* Parent (Level 3) loses inline-end shadow when Level 4 is is-toggled */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled) {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  /* Child submenus lose inline-start shadow (where they connect to parent) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  /* --------------------------------------------------------------------------
+     EXPAND LEFT - Reverse shadow directions
+     Child opens to inline-start, so shadows are reversed
+     -------------------------------------------------------------------------- */
+
+  /* Parent loses inline-start shadow (child opens left) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover),
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover) {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  /* Child loses inline-end shadow (where it connects to parent on its right) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  /* Click mode apex-menu--expand-left */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled),
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled) {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  /* --------------------------------------------------------------------------
+     RTL - Reverse shadow directions for right-to-left languages
+     -------------------------------------------------------------------------- */
+
+  /* RTL default: Parent loses inline-start (left), child loses inline-end (right) */
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover),
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover) {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled),
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled) {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  /* RTL + apex-menu--expand-left: Reverse again (same as LTR default) */
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover),
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover) {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-hover .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive > li > ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled),
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu ul.apex-menu__submenu:has(> li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled) {
+    box-shadow: var(--apex-menu-shadow-no-end);
+  }
+
+  [dir="rtl"] .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--expand-left.apex-menu--mode-click .apex-menu__responsive ul.apex-menu__submenu li.apex-menu__item--has-children > ul.apex-menu__submenu.is-toggled {
+    box-shadow: var(--apex-menu-shadow-no-start);
+  }
+
+  /* ==========================================================================
+     DESKTOP - ALIGNMENT VARIANTS
+     ========================================================================== */
+
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--align-center .apex-menu__responsive {
+    justify-content: center;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--align-end .apex-menu__responsive {
+    justify-content: flex-end;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--align-justify .apex-menu__responsive {
+    justify-content: space-between;
+  }
+
+  /* ==========================================================================
+     DESKTOP - HIDE ARROWS VARIANT (Level 1 only)
+     Hides arrows on level 1 items only. Level 2+ arrows remain visible
+     for flyout direction indication.
+     ========================================================================== */
+
+  /* Hide toggler button for expandable-link items (link + separate button) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--hide-arrows .apex-menu__responsive > li.apex-menu__item--expandable-link > button.apex-menu__toggler {
+    display: none;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  /* Hide toggler icon span for expandable-button items (button with icon inside) */
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--hide-arrows .apex-menu__responsive > li.apex-menu__item--expandable-button > button > .apex-menu__toggler-icon {
+    display: none;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  .apex-menu--type-standard.apex-menu--bp-1400.apex-menu--hide-arrows .apex-menu__responsive > li.apex-menu__item--expandable-button > button > .apex-menu__url-title--disabled {
+    margin: 0;
+  }
+
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print-specific styles in this file. */
+}
+
+
+} /* end @layer apex.components */

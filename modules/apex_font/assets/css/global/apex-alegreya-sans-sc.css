@@ -1,0 +1,20 @@
+/**
+ * @file
+ * alegreya-sans-sc - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Alegreya Sans SC';
+  --apex-font-global-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.alegreya-sans-sc {
+  font-family: 'Alegreya Sans SC', var(--apex-font-global-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

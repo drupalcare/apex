@@ -1,0 +1,28 @@
+# Global table styles: base layout, spacing, and configurable modifiers.
+# Applied to all three contexts (.apex-table-views, .apex-table-system,
+# .apex-table-content) via the shared .apex-table class.
+# Lazy-loaded in Twig when tables are present.
+global:
+  css:
+    component:
+      css/components/apex-table-global.css: {}
+  dependencies:
+    - apex_theme/variables-regions
+
+# System table override: loaded when system table override is enabled.
+# Higher weight overrides global variables for .apex-table-system.
+system:
+  css:
+    component:
+      css/components/apex-table-system.css: { weight: 1 }
+  dependencies:
+    - apex_table/global
+
+# Content table override: loaded when content table override is enabled.
+# Higher weight overrides global variables for .apex-table-content.
+content:
+  css:
+    component:
+      css/components/apex-table-content.css: { weight: 1 }
+  dependencies:
+    - apex_table/global

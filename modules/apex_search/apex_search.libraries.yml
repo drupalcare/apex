@@ -1,0 +1,22 @@
+# One library, attached where its markup is, never globally (the CSS is
+# results-page and facet markup only). Two hooks attach it, one per piece of
+# markup, because the two appear independently:
+#   - ApexSearchHooks::viewsPreRender()  — the `apex_search` view's results
+#   - ApexSearchHooks::blockViewAlter()  — any `facet_block:*` block, on any
+#     route, which is why a plain route gate is the wrong fix
+search-presentation:
+  css:
+    component:
+      css/search-presentation.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+    # The result listing is the theme's: apex_theme/search-result styles
+    # `.apex-search-result` and its BEM elements. It was lazy-attached from
+    # core's search-result template, which no longer renders, so without this
+    # line the design would stop applying and the two engines would differ.
+    #
+    # A module depending on a theme library is unusual but deliberate: the
+    # theme owns the defaults so the site owner can override them, and
+    # duplicating them here would create a second owner. The dependency is
+    # one-way, and the module attaches nothing unless an APEX theme is active.
+    - apex_theme/search-result

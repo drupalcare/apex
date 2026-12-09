@@ -1,0 +1,13 @@
+name: 'APEX Layout'
+type: module
+description: 'Provides layout calculation and configuration services for APEX theme. Handles region column layouts, responsive breakpoints, and mobile layout ordering.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  # LayoutFormBuilder loads node_type storage for the per-type accordion on
+  # every container tab; without node the settings form throws.
+  - drupal:node

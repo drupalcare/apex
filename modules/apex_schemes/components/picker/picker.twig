@@ -1,0 +1,112 @@
+{#
+/**
+ * @file
+ * apex_schemes:picker SDC.
+ *
+ * DOM contract: data attributes on rows, class selectors on the search input,
+ * <input type="radio" name="...">, role="radiogroup", swatch inline styles.
+ * picker.js reads every attribute this template emits; change both together.
+ *
+ * Props - see picker.component.yml. The sibling `schemes__mode` control is not
+ * rendered here: it is a plain select built by SchemeModeOptions and passed
+ * to the picker element as a `#controls` child.
+ */
+#}
+<div{{ attributes.addClass('apex-scheme-picker') }} id="{{ picker_id }}">
+  {# Toolbar: search + reset, side-by-side on the same row. #}
+  <div class="apex-scheme-picker__toolbar">
+    <div class="apex-scheme-picker__search">
+      <label for="{{ search_input_id }}" class="visually-hidden">{{ 'Search schemes'|t }}</label>
+      <input type="search" id="{{ search_input_id }}" class="apex-scheme-picker__search-input" placeholder="{{ 'Search schemes'|t }}" autocomplete="off" aria-controls="{{ list_id }}" aria-describedby="{{ search_input_id }}--description" />
+      <div id="{{ search_input_id }}--description" class="apex-scheme-picker__search-description description claro-details__description">
+        {{ 'Search by name, color, category, style, mood, use case, saturation or contrast level - for example "warm", "blue", "healthcare", "minimal" or "AAA".'|t }}
+      </div>
+    </div>
+    <button type="button" class="apex-scheme-picker__reset button button--small" data-apex-scheme-reset>
+      {{ 'Reset'|t }}
+    </button>
+  </div>
+
+  <div class="apex-scheme-picker__list-wrapper">
+    <div id="{{ list_id }}" class="apex-scheme-picker__list" role="radiogroup" aria-label="{{ 'Color schemes'|t }}">
+      {# The list's two whole-list verbs: clear the selection, and open or shut
+         every category. The toggle is a <button>, not a <label>, which would
+         name nothing and not be keyboard reachable; picker.js keeps its text
+         and aria-expanded in step with the groups. #}
+      <div class="apex-scheme-picker__actions">
+        {% if allow_clear %}
+          {# The way back to "no scheme", a radio styled as a button: a radio
+             cannot be unchecked by clicking, so this is the only way to clear a
+             chosen scheme, and it submits the empty value
+             (ApexSchemesDefaults::ACTIVE). It omits `data-apex-scheme-row`, the
+             attribute picker.js filters on, so no search can hide it. Once
+             chosen it stays visibly on: "no scheme" is a state the site is in. #}
+          <label class="apex-scheme-picker__clear">
+            <input type="radio" name="{{ picker_name }}" value="" class="apex-scheme-picker__radio-input"{% if not selected %} checked="checked"{% endif %} />
+            {{ 'Clear Scheme selection'|t }}
+          </label>
+        {% endif %}
+        {# Ships matching the groups, which load closed; picker.js recomputes
+           both once it attaches, but a "Collapse all" over collapsed groups
+           would do nothing on its first press. #}
+        <button type="button" class="apex-scheme-picker__toggle-all" data-apex-toggle-all aria-expanded="false" aria-controls="{{ list_id }}">
+          <span data-apex-toggle-all-label>{{ 'Expand all'|t }}</span>
+        </button>
+        {% if allow_clear %}
+          <p class="apex-scheme-picker__actions-note">{{ 'Skip the default color scheme and use the live editor instead.'|t }}</p>
+        {% endif %}
+      </div>
+      {% for group in grouped_schemes %}
+        {# `--signature` marks the hand-made group: a different kind of scheme,
+           a finished stylesheet that Page mode and Region backgrounds do not
+           touch, not another category. #}
+        {% set group_classes = ['apex-scheme-picker__group'] %}
+        {% if group.is_signature %}
+          {% set group_classes = group_classes|merge(['apex-scheme-picker__group--signature']) %}
+        {% endif %}
+        {# Ships closed: thirteen open categories would bury the controls below
+           and open the page mid-scroll. The toggle-all button opens them in one
+           press and picker.js dots the group holding the selection. The
+           button's shipped `aria-expanded`/label must agree with this. #}
+        <details{{ create_attribute({class: group_classes}) }}>
+          <summary class="apex-scheme-picker__group-summary">
+            {{ group.label }} <span class="apex-scheme-picker__group-count">({{ group.schemes|length }})</span>
+            {# Two marks, gated differently: the dot says "your pick is in this
+               category" whether open or closed; the name shows only while the
+               group is closed. Both are filled by picker.js, as the server
+               cannot know which groups will be collapsed. #}
+            <span class="apex-scheme-picker__group-selected" data-apex-group-selected><span class="apex-scheme-picker__group-selected-name" data-apex-group-selected-name></span></span>
+          </summary>
+          {% if group.is_signature %}
+            <span class="apex-scheme-picker__group-note">
+              {{ 'Hand-made designs, shipped complete. Page mode and Region backgrounds do not apply to these - each one carries its own.'|t }}
+            </span>
+          {% endif %}
+          <div class="apex-scheme-picker__group-body">
+            {% for scheme in group.schemes %}
+              <label class="apex-scheme-picker__row" data-apex-scheme-row data-apex-scheme-kind="{{ scheme.kind|default('predefined') }}" data-search-text="{{ scheme.search_text|e('html_attr') }}">
+                <input type="radio" name="{{ picker_name }}" value="{{ scheme.id }}" class="apex-scheme-picker__radio-input"{% if scheme.id == selected %} checked="checked"{% endif %} />
+                <span class="apex-scheme-picker__swatches">
+                  {% for sw in scheme.swatches %}
+                    <span class="apex-scheme-picker__swatch" style="background-color: {{ sw.hex }};" aria-label="{{ sw.label|e('html_attr') }}"></span>
+                  {% endfor %}
+                </span>
+                <span class="apex-scheme-picker__meta">
+                  <span class="apex-scheme-picker__name">{{ scheme.name }}</span>
+                  {# `description claro-details__description` is Drupal and
+                     Claro's helper-text pair, so the note inherits the admin
+                     theme's description styling. It shows on hover alone, so
+                     it needs no dismiss control. #}
+                  {% if scheme.description_line %}
+                    <span class="apex-scheme-picker__desc description claro-details__description">{{ scheme.description_line }}</span>
+                  {% endif %}
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>

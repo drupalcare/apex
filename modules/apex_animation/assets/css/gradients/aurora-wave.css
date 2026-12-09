@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Aurora Wave gradient animation.
+ *
+ * Purple to cyan flowing colors.
+ */
+
+.animate-apex-aurora-wave,
+body.animate-site-aurora-wave a.site-name-link,
+body.animate-title-aurora-wave #apex-page .title-text,
+body.animate-title-aurora-wave #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #5f2879, #5f2879, #4c3c83, #00418d, #00418d, #0075a5, #00c2de, #00c2de, #16d1c8, #fad717, #fad717, #95e569, #00ba71, #00ba71, #4daa36, #fa8901, #fa8901, #fc614a, #f43545, #f43545, #d93658, #ccc, #ccc, #d93658, #f43545, #f43545, #fc614a, #fa8901, #fa8901, #4daa36, #00ba71, #00ba71, #95e569, #fad717, #fad717, #16d1c8, #00c2de, #00c2de, #0075a5, #00418d, #00418d, #4c3c83, #5f2879, #5f2879);
+}

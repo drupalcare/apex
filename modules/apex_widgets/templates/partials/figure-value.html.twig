@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * The value line of a figure: prefix, value and unit, without a wrapper.
+ *
+ * The ONE place the value is composed, included by the figure and compare
+ * components so the "a word unit takes a space" rule has one home.
+ *
+ * Variables (the ApexFigureItem::toProps() shape):
+ * - prefix, value, unit: strings, printed escaped.
+ * - unit_is_word: TRUE puts a space between the value and the unit.
+ */
+#}
+{%- if prefix -%}
+  <span class="apex-wg-figure__prefix">{{ prefix }}</span>
+{%- endif -%}
+<span class="apex-wg-figure__number">{{ value }}</span>
+{%- if unit -%}
+  {{ unit_is_word ? ' ' }}<span class="apex-wg-figure__unit">{{ unit }}</span>
+{%- endif -%}

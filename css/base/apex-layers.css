@@ -1,0 +1,48 @@
+/**
+ * @file
+ * APEX Cascade Layer declaration - single source of truth.
+ *
+ * Declared in the parent apex module so any APEX-aware theme or module
+ * inherits the cascade order. Loaded at css.base weight -1000 so it is
+ * parsed before any file that opens an `@layer apex.X { ... }` block.
+ *
+ * Priority grows top-to-bottom. Later layers win over earlier ones
+ * regardless of selector specificity.
+ *
+ *   1. apex.reset              CSS normalize/reset.
+ *   2. apex.tokens             Design tokens and CSS variables.
+ *   3. apex.base               Base element styles, region paint rules.
+ *   4. apex.layout             Grid, regions, containers, breakpoints.
+ *   5. apex.theme              apex_theme component styles.
+ *   6. apex.components         APEX sub-module components (menus, forms...).
+ *   7. apex.settings           CSS built from the site owner's settings.
+ *   8. apex.schemes            Generated scheme CSS.
+ *   9. apex.region-colors      Per-region color overrides.
+ *  10. apex.region-backgrounds Per-region background images / gradients.
+ *  11. apex.utilities          Utility modules (apex_animation, apex_performance).
+ *  12. apex.subtheme           Sub-theme styles.
+ *
+ * apex_theme is the base and the APEX sub-modules are part of it (region
+ * colors, color schemes and utility modules included); a sub-theme overrides
+ * all of them, so whoever builds a sub-theme owns what it changes. A
+ * sub-theme sets colors through the --r-* roles, so the site owner's scheme
+ * and region colors still flow through it.
+ *
+ * See docs/architecture/css-cascade-layers.md for the full contract.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer
+  apex.reset,
+  apex.tokens,
+  apex.base,
+  apex.layout,
+  apex.theme,
+  apex.components,
+  apex.settings,
+  apex.schemes,
+  apex.region-colors,
+  apex.region-backgrounds,
+  apex.utilities,
+  apex.subtheme;

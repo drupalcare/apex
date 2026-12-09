@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * apex_menu_badge:badge SDC.
+ *
+ * Renders <span class="{...}" aria-label="Badge: {text}" [style="--apex-menu-badge-*"]>
+ *   [<span class="apex-menu__badge__text">{text}</span> when style != dot]
+ * </span>
+ *
+ * Props: see badge.component.yml. When `css_class` is passed (inline
+ * menu-item path from MenuBadgeManager / AutoBadgeService), it is used
+ * verbatim as the full class set. Otherwise the SDC derives the base
+ * three classes from `type` + `style`.
+ */
+#}
+{% set _styles = [] %}
+{% if text_size %}
+  {% set _styles = _styles|merge(['--apex-menu-badge-font-size: ' ~ text_size ~ 'px']) %}
+{% endif %}
+{% if bg_color %}
+  {% set _styles = _styles|merge(['--apex-menu-badge-bg: ' ~ bg_color]) %}
+{% endif %}
+{% if text_color %}
+  {% set _styles = _styles|merge(['--apex-menu-badge-color: ' ~ text_color]) %}
+{% endif %}
+
+{% if css_class %}
+  {# Caller (MenuBadgeManager / AutoBadgeService) provided full class set
+     including any server-side modifiers (e.g. apex-menu__badge--auto).
+     addClass() accepts a space-separated string and splits internally. #}
+  {% set attributes = attributes.addClass(css_class) %}
+{% else %}
+  {% set attributes = attributes
+    .addClass('apex-menu__badge')
+    .addClass('apex-menu__badge--' ~ type|clean_class)
+    .addClass('apex-menu__badge--style-' ~ style|clean_class) %}
+{% endif %}
+
+<span{{ attributes
+  .setAttribute('aria-label', 'Badge: @text'|t({'@text': text}))
+  .setAttribute('style', _styles ? _styles|join('; ') : false) }}>
+  {%- if style != 'dot' -%}
+    <span class="apex-menu__badge__text">{{ text }}</span>
+  {%- endif -%}
+</span>

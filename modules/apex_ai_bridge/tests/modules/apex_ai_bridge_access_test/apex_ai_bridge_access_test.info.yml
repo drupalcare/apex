@@ -1,0 +1,6 @@
+name: 'APEX AI Bridge access test'
+type: module
+description: 'Test support: forbids color scheme and rule access from a hook, on request.'
+package: Testing
+core_version_requirement: ^11.3 || ^12
+hidden: true

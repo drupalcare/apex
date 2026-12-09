@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_hero_xl
+label: 'APEX Hero XL 1920x1080'
+effects:
+  0ad6a519-2ceb-491e-a984-07e7f69eae8b:
+    uuid: 0ad6a519-2ceb-491e-a984-07e7f69eae8b
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  8d082717-f478-4fad-9ee1-8caee6fe2789:
+    uuid: 8d082717-f478-4fad-9ee1-8caee6fe2789
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1920
+      height: 1080
+      anchor: center-center

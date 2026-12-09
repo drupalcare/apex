@@ -1,0 +1,20 @@
+/**
+ * @file
+ * oswald - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Oswald';
+  --apex-font-heading-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.oswald {
+  font-family: Oswald, var(--apex-font-heading-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

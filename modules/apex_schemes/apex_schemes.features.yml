@@ -1,0 +1,19 @@
+category: color_and_schemes
+docs: 'https://docs.flashwebcenter.com/apex-theme/predefined-color-schemes'
+features:
+  - id: predefined_schemes
+    label: 'Predefined color schemes'
+    description: 'Pick a ready-made scheme, a light or dark page mode and a ground set.'
+    settings: [schemes__active, schemes__ground_set, schemes__mode]
+  - id: signature_schemes
+    label: 'Signature color schemes'
+    description: 'Hand-authored schemes shipped with the module.'
+  - id: custom_schemes
+    label: 'Custom color schemes'
+    description: 'Build your own scheme from a five-color palette.'
+  - id: scheme_rules
+    label: 'Conditional scheme rules'
+    description: 'Apply a scheme only when conditions match, such as a path or a role.'
+  - id: ai_scheme_generation
+    label: 'AI color scheme generation'
+    description: 'Fill a palette from a text description or an image when an AI provider is set up.'

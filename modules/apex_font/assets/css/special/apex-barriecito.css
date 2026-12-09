@@ -1,0 +1,20 @@
+/**
+ * @file
+ * barriecito - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Barriecito';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.barriecito {
+  font-family: Barriecito, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

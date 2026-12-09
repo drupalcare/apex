@@ -1,0 +1,18 @@
+# Obsidian Cascade -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in obsidian-cascade--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: obsidian-cascade--light-dark
+name: 'Obsidian Cascade'
+category: earthy-and-smokey-tones
+mode: mixed
+description: 'Obsidian chrome above a light body, the dark cascading back in at the footer.'
+palette:
+  primary: '#010127'
+  secondary: '#717171'
+  accent: '#0b0b0b'
+  ink_light: '#fdfdfd'
+  ink_dark: '#202331'

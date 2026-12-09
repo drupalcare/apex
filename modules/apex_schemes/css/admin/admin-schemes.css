@@ -1,0 +1,75 @@
+/**
+ * @file
+ * APEX Schemes - Admin selection form styles.
+ *
+ * Styles for the color scheme selection form in theme settings.
+ *
+ * Two classes only: .apex-scheme-admin-links and .apex-scheme-info. The
+ * category/scheme <select> rules and the .apex-color-schemes-section rules
+ * belong to the old picker: ColorSchemeFormBuilder puts that class on its
+ * details element, but its only production caller drops every '#'-prefixed
+ * key, so the wrapper never renders.
+ * SchemePickerMigrationLeftoverDriftTest fails if any of them returns.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Schemes - Selection form
+   ========================================================================== */
+
+.apex-scheme-admin-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 16px;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--apex-admin-border);
+}
+
+.gin--dark-mode .apex-scheme-admin-links {
+  border-color: var(--apex-admin-border-dark);
+}
+
+.apex-scheme-admin-links .button--small {
+  font-size: 13px;
+  padding: 4px 12px;
+}
+
+.apex-scheme-info {
+  margin-block-start: 16px;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions in schemes admin styles. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast overrides needed for schemes admin. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed for schemes admin. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print overrides needed for schemes admin. */
+}

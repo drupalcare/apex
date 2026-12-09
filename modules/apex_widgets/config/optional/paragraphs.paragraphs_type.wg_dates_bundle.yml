@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_dates_bundle
+label: 'Event dates'
+icon_uuid: null
+icon_default: null
+description: 'The dates of an event as day tiles (number and weekday) with the month and year, and an optional place.'
+behavior_plugins: {  }

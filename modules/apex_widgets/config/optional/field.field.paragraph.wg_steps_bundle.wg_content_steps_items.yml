@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_steps_items
+    - paragraphs.paragraphs_type.wg_steps_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_steps_bundle.wg_content_steps_items
+field_name: wg_content_steps_items
+entity_type: paragraph
+bundle: wg_steps_bundle
+label: Steps
+description: 'Each step is a title (label), an optional text (note) and an optional link.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_entry

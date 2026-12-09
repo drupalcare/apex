@@ -1,0 +1,22 @@
+# APEX admin configuration routes.
+apex.admin:
+  path: '/admin/config/apex'
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: 'APEX'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE
+
+# The APEX features page: every APEX module, installed or not, with its
+# category, feature count and state. A standalone document like
+# /apex/blueprint. Nobody is granted the permission in code; the site owner
+# grants it.
+apex.features:
+  path: '/apex/features'
+  defaults:
+    _controller: '\Drupal\apex\Controller\FeatureIndexPageController::view'
+    _title: 'APEX features'
+  requirements:
+    _permission: 'view apex features'

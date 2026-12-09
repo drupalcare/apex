@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_bars_items
+    - paragraphs.paragraphs_type.wg_bars_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_bars_bundle.wg_content_bars_items
+field_name: wg_content_bars_items
+entity_type: paragraph
+bundle: wg_bars_bundle
+label: 'Bars'
+description: 'One row each. The label names the bar; the value must be a plain number to draw a bar (21,400 or 3.2); anything else is shown as text with no bar.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_figure

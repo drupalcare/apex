@@ -1,0 +1,18 @@
+# Ocean Shadows -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in ocean-shadows--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: ocean-shadows--light-dark
+name: 'Ocean Shadows'
+category: ocean-and-deep-sea-themes
+mode: mixed
+description: 'A light surface page with deep ocean blues gathering at the edges.'
+palette:
+  primary: '#3b444b'
+  secondary: '#3b444b'
+  accent: '#fbfcf8'
+  ink_light: '#f4f6f7'
+  ink_dark: '#3b444b'

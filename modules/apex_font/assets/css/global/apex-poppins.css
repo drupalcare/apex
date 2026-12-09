@@ -1,0 +1,20 @@
+/**
+ * @file
+ * poppins - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Poppins';
+  --apex-font-global-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.poppins {
+  font-family: Poppins, var(--apex-font-global-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

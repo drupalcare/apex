@@ -1,0 +1,18 @@
+# Nightfall Paris -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in nightfall-paris--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: nightfall-paris--dark
+name: 'Nightfall Paris'
+category: urban-and-modern-hues
+mode: dark
+description: 'Nightfall blues on near-black, city-lit and even throughout.'
+palette:
+  primary: '#0b0b10'
+  secondary: '#6c6c9d'
+  accent: '#3a3a58'
+  ink_light: '#bebed3'
+  ink_dark: '#040406'

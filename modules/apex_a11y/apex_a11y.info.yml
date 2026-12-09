@@ -1,0 +1,10 @@
+name: 'APEX Accessibility'
+type: module
+description: 'Provides accessibility features for APEX theme including ARIA landmarks and skip links configuration.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - drupal:system
+  - apex:apex
+  - apex:apex_theme_settings

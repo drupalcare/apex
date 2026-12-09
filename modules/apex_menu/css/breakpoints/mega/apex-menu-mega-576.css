@@ -1,0 +1,602 @@
+@layer apex.components {
+
+/* ##########################################################################
+   ##########################################################################
+
+   MOBILE / SMALL SCREEN STYLES (< 36rem)
+   Sidebar-like vertical behavior with accordion submenus
+
+   ##########################################################################
+   ########################################################################## */
+@media (max-width:35.9988rem) {
+
+  /* ==========================================================================
+     MOBILE - BASE LAYOUT
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* ==========================================================================
+     MOBILE - HAMBURGER ICON
+     Visible only on mobile; sized in apex-menu-variables.css
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__mobile {
+    display: flex;
+  }
+
+  /* ==========================================================================
+     MOBILE - NAVIGATION MENUBAR
+     Hidden by default, shown when hamburger is is-toggled
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* JS sets display inline during slideUp/slideDown; .is-toggled must not,
+     since JS removes it before the close animation completes. */
+
+  /* ==========================================================================
+     MOBILE - SUBMENUS
+     Hidden by default, accordion-style expand (no grid on mobile)
+     ========================================================================== */
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu {
+    display: none;
+    flex-direction: column;
+    inline-size: 100%;
+    overflow: hidden;
+  }
+
+  /* Display is set by JS, not .is-toggled. */
+
+  /* ==========================================================================
+     MOBILE - MENU ITEMS
+     Full width, vertical stacking
+     ========================================================================== */
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li.apex-menu__item {
+    display: flex;
+    flex-basis: 100%;
+    flex-grow: 1;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li.apex-menu__item--has-children {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li.apex-menu__item--link {
+    flex-direction: column;
+  }
+
+  /* ==========================================================================
+     MOBILE - PADDING FIRST LEVEL
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li.apex-menu__item >:is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block);
+    padding-inline: var(--apex-menu-padding-inline);
+  }
+
+  /* ==========================================================================
+     MOBILE - PADDING NESTED LEVELS
+     Indentation for visual hierarchy
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li li.apex-menu__item >:is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block-nested);
+    padding-inline: var(--apex-menu-padding-inline);
+  }
+
+  /* Level 2 */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu > li >:is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-2);
+  }
+
+  /* Level 3 */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul > li > ul.apex-menu__submenu > li >:is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-3);
+  }
+
+  /* Level 4 */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul > li > ul > li > ul.apex-menu__submenu > li >:is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-4);
+  }
+
+  /* ==========================================================================
+     MOBILE - LINK-AND-BUTTON
+     Link takes remaining space, button fixed width
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li.apex-menu__item--expandable-link > a {
+    flex-basis: calc(100% - var(--apex-menu-toggler-size));
+  }
+
+  /* ==========================================================================
+     MOBILE - CLICK MODE
+     Dropdown toggler is clickable
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576:is(.apex-menu--mode-click, .apex-menu--mode-hover) .apex-menu__toggler {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+}
+
+/* ##########################################################################
+ ##########################################################################
+
+ DESKTOP / LARGE SCREEN STYLES (>= 36rem)
+ Horizontal menubar with full-width mega dropdown panels
+
+ ##########################################################################
+ ########################################################################## */
+@media (min-width:36rem) {
+
+  /* ==========================================================================
+     DESKTOP - HAMBURGER ICON
+     Hidden on desktop
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__mobile {
+    display: none;
+  }
+
+  /* ==========================================================================
+     DESKTOP - NAVIGATION MENUBAR
+     Horizontal layout, always visible
+     !important overrides inline style="display:none" left by JS on mobile
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    position: relative;
+  }
+
+  /* ==========================================================================
+     DESKTOP - MENU ITEMS LEVEL 1
+     Horizontal row
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li.apex-menu__item {
+    position: static;
+    display: flex;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li.apex-menu__item--has-children {
+    flex-wrap: nowrap;
+  }
+
+  /* ==========================================================================
+     DESKTOP - PADDING LEVEL 1
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li.apex-menu__item >:is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block);
+    padding-inline: var(--apex-menu-padding-inline);
+  }
+
+  /* ==========================================================================
+     DESKTOP - DROPDOWN ARROW DEFAULT STATE
+     All arrows point DOWN by default
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li >:is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-down);
+  }
+
+  /* ==========================================================================
+     DESKTOP - MEGA PANEL (Level 2 submenu)
+     Full-width dropdown with grid layout
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inset-block-start: 100%;
+    min-inline-size: 100%;
+    padding: var(--apex-menu-mega-panel-padding);
+    background-color: var(--r-background);
+    box-shadow: var(--apex-menu-shadow-no-top);
+    display: none;
+  }
+
+  /* ==========================================================================
+     DESKTOP - MEGA PANEL GRID LAYOUT
+     Grid display for .apex-menu__submenu--mega class
+     ========================================================================== */
+
+  /* When is-toggled open via JS (Click mode) - JS controls display via inline styles */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu.apex-menu__submenu--mega.is-toggled {
+    display: grid;
+    align-items: start;
+  }
+
+  /* --------------------------------------------------------------------------
+     MEGA COLUMN LAYOUT VARIANTS
+     Columns defined via --apex-mega-grid CSS custom property, set as an inline
+     style on the .apex-menu__megamenu element by the Twig macro.
+     Computed by MenuTypeManager::classToMegaGridColumns() from the stored
+     mega layout config (e.g. mega-2-1 -> minmax(0,2fr) minmax(0,1fr)).
+     -------------------------------------------------------------------------- */
+
+  /* Single-column row flow. */
+  .apex-menu__megamenu.mega-1 > li > ul.apex-menu__submenu {
+    grid-auto-flow: row;
+    grid-template-rows: 1fr;
+  }
+
+  /* Multi-column - columns defined via --apex-mega-grid inline variable. */
+  .apex-menu__megamenu > li > ul.apex-menu__submenu {
+    grid-template-columns: var(--apex-mega-grid, 1fr);
+  }
+
+  /* ==========================================================================
+     DESKTOP - LEVEL 2 ITEMS (Column Headers)
+     Each level 2 item becomes a column with its children below
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu.apex-menu__submenu--mega > li.apex-menu__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Level 2 links/buttons as headers */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu.apex-menu__submenu--mega > li.apex-menu__item >:is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block);
+    padding-inline: var(--apex-menu-padding-inline);
+    font-weight: var(--apex-font-bold);
+  }
+
+  /* Header styling class */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu.apex-menu__submenu--mega.apex-menu__submenu--header > li.apex-menu__item >:is(a, span, button) {
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+    margin-block-end: var(--apex-menu-padding-block);
+  }
+
+  /* ==========================================================================
+     DESKTOP - LEVEL 3+ COMPACT STYLING
+     Smaller padding and line-height for nested items (not column headers)
+     ========================================================================== */
+
+  /* Level 3+ items inside mega panel columns - compact styling */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu.apex-menu__submenu--mega ul.apex-menu__submenu li.apex-menu__item >:is(a, span, button) {
+    padding-block: var(--apex-menu-mega-padding-block-compact);
+    padding-inline: var(--apex-menu-mega-padding-inline-compact);
+    line-height: var(--apex-menu-mega-line-height-compact);
+    font-weight: var(--apex-font-normal);
+  }
+
+  /* ==========================================================================
+     DESKTOP - LEVEL 3+ SUBMENUS (Within columns)
+     Nested lists within mega panel columns - uses !important to override inline styles
+     ========================================================================== */
+
+  /* Force nested li and ul to display properly - overrides inline display:none */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li>ul li,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li>ul ul {
+    display: flex !important;
+    height: initial !important;
+    margin: initial !important;
+    padding: initial !important;
+    flex-direction: column;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu.apex-menu__submenu--mega ul.apex-menu__submenu {
+    position: static;
+    background-color: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Nested links/buttons - inline-flex with !important */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li li span {
+    display: inline-flex !important;
+    inline-size: auto;
+    max-inline-size: 100%;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li li > a,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li li > span,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li li > button {
+    display: inline-flex !important;
+    inline-size: 100%;
+  }
+
+  /* No background on hover inside mega panel */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li li:hover,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li li a:hover,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li li span:hover,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu>li li button:hover,
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu li li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover>a,
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu li li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover>span,
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu li li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover>button {
+    background-color: unset !important;
+  }
+
+  /* Level 3+ items */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu.apex-menu__submenu--mega ul.apex-menu__submenu li.apex-menu__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ==========================================================================
+     DESKTOP - MEGA PANEL ITEM TYPE SCENARIOS
+     All scenarios for items inside the mega panel (Level 2+)
+
+     Template classes (from apex-menu--mega.html.twig lines 117-130):
+     - apex-menu__item--has-children + apex-menu__item--expandable-link: has children + URL -> <a> + <button>
+     - apex-menu__item--has-children + apex-menu__item--expandable-button: has children + no URL -> <button> only
+     - apex-menu__item--link: no children + URL (internal)
+     - apex-menu__item--nolink: no children + nolink route -> <span>
+     - apex-menu__item--keyboard: no children + button route -> <button>
+     - apex-menu__item--external: no children + external URL (can overlap with apex-menu__item--link)
+     ========================================================================== */
+
+  /* --------------------------------------------------------------------------
+     HIDE TOGGLER ICONS/ARROWS INSIDE MEGA PANEL
+     Arrow icons are not needed when submenus are always visible
+     -------------------------------------------------------------------------- */
+
+  /* Hide all apex-menu__toggler-icon spans inside mega panel (all levels) */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu .apex-menu__toggler-icon {
+    display: none !important;
+    block-size: 0 !important;
+    inline-size: 0 !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     SCENARIO 1: LINK-AND-BUTTON (apex-menu__item--has-children + apex-menu__item--expandable-link)
+     Has children + URL: Link visible, separate toggler button HIDDEN
+     -------------------------------------------------------------------------- */
+
+  /* Hide the separate toggler button - link remains visible */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu li.apex-menu__item--expandable-link > button.apex-menu__toggler {
+    display: none !important;
+    block-size: 0 !important;
+    inline-size: 0 !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     SCENARIO 2: BUTTON-ONLY (apex-menu__item--has-children + apex-menu__item--expandable-button)
+     Has children + no URL: Button with title visible, arrow icon hidden
+     -------------------------------------------------------------------------- */
+
+  /* Button must be visible (it IS the main element, has apex-menu__link--disabled apex-menu__toggler classes) */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu li.apex-menu__item--expandable-button > button.apex-menu__link--disabled {
+    display: inline-flex !important;
+    block-size: auto !important;
+    inline-size: auto !important;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Title span inside apex-menu__item--expandable-button takes available space */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu li.apex-menu__item--expandable-button > button > .apex-menu__url-title--disabled {
+    margin-inline-end: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     SCENARIO 3: LINK-ONLY (apex-menu__item--link)
+     No children + internal URL: Link visible
+     No special CSS needed - base styles handle it
+     -------------------------------------------------------------------------- */
+
+  /* --------------------------------------------------------------------------
+     SCENARIO 4: NO-LINK (apex-menu__item--nolink)
+     No children + nolink route: Span visible
+     No special CSS needed - base styles handle it
+     -------------------------------------------------------------------------- */
+
+  /* --------------------------------------------------------------------------
+     SCENARIO 5: KEYBOARD-BUTTON (apex-menu__item--keyboard)
+     No children + button route: Button visible and interactive
+     -------------------------------------------------------------------------- */
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu li.apex-menu__item--keyboard > button {
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  /* --------------------------------------------------------------------------
+     SCENARIO 6: EXTERNAL-LINK (apex-menu__item--external)
+     No children + external URL: Link visible with external indicator
+     No special CSS needed - base styles handle it, may overlap with apex-menu__item--link
+     -------------------------------------------------------------------------- */
+
+  /* --------------------------------------------------------------------------
+     MEGA PANEL - BACKGROUND TRANSPARENCY FOR ALL NESTED ITEMS
+     -------------------------------------------------------------------------- */
+
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu li.apex-menu__item > a,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu li.apex-menu__item > span,
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu ul.apex-menu__submenu li.apex-menu__item > button {
+    --r-menu-background: transparent;
+    --r-menu-background-hover: transparent;
+  }
+
+  /* ==========================================================================
+     DESKTOP - CLICK MODE
+     Mega panels shown via JS toggle (.is-toggled class)
+     ========================================================================== */
+
+  /* For grid display in click mode - JS controls display via inline styles */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-click .apex-menu__megamenu > li > ul.apex-menu__submenu.apex-menu__submenu--mega.is-toggled {
+    display: grid;
+    align-items: start;
+    pointer-events: auto;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-click .apex-menu__megamenu > li > .apex-menu__toggler {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  /* ==========================================================================
+     DESKTOP - HOVER MODE
+     Pure CSS hover interactions for mega panels
+     ========================================================================== */
+
+  /* Disable click on toggler in hover mode */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu .apex-menu__toggler {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  /* Keep link clickable in hover mode */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu li.apex-menu__item--expandable-link > a {
+    pointer-events: auto;
+  }
+
+  /* --------------------------------------------------------------------------
+     HOVER MODE - Show mega panel on hover
+     Uses display: grid !important to override inline style="display:none" left by JS after resize.
+     height: initial !important clears any height constraints from JS animation.
+     -------------------------------------------------------------------------- */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover > ul.apex-menu__submenu,
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open > ul.apex-menu__submenu {
+    display: grid !important;
+    height: initial !important;
+    align-items: start;
+    pointer-events: auto;
+  }
+
+  /* --------------------------------------------------------------------------
+     HOVER MODE - Arrow rotation on hover
+     -------------------------------------------------------------------------- */
+
+  /* Level 1 arrow: DOWN -> UP */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed):hover >:is(a, button) .apex-menu__arrow svg,
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--mode-hover .apex-menu__megamenu > li.apex-menu__item--has-children:not(.apex-menu__item--dismissed).apex-menu__item--open >:is(a, button) .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-up);
+  }
+
+  /* ==========================================================================
+   MEGA MENU - DESKTOP SAFETY & NORMALIZATION
+   ========================================================================== */
+
+  /* Ensure mega panel never overflows viewport */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu {
+    max-inline-size: 100vw;
+    overflow-x: auto;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  /* Allow grid children to shrink properly */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu > li > ul.apex-menu__submenu > * {
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  /* Responsive images inside mega panels */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu img {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Allow text wrapping at all nested levels */
+  .apex-menu--type-mega.apex-menu--bp-576 .apex-menu__megamenu li li:is(a, span, button) {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    min-inline-size: 0;
+    flex-shrink: 1;
+  }
+
+  /* ==========================================================================
+     DESKTOP - ALIGNMENT VARIANTS
+     ========================================================================== */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--align-center .apex-menu__megamenu {
+    justify-content: center;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--align-end .apex-menu__megamenu {
+    justify-content: flex-end;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--align-justify .apex-menu__megamenu {
+    justify-content: space-between;
+  }
+
+  /* ==========================================================================
+     DESKTOP - HIDE ARROWS VARIANT (Level 1 only)
+     Hides arrows on level 1 items only. Level 2+ arrows remain visible
+     for flyout direction indication.
+     ========================================================================== */
+
+  /* Hide toggler button for expandable-link items (link + separate button) */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--hide-arrows .apex-menu__megamenu > li.apex-menu__item--expandable-link > button.apex-menu__toggler {
+    display: none;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  /* Hide toggler icon span for expandable-button items (button with icon inside) */
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--hide-arrows .apex-menu__megamenu > li.apex-menu__item--expandable-button > button > .apex-menu__toggler-icon {
+    display: none;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  .apex-menu--type-mega.apex-menu--bp-576.apex-menu--hide-arrows .apex-menu__megamenu > li.apex-menu__item--expandable-button > button > .apex-menu__url-title--disabled {
+    margin: 0;
+  }
+
+  /* ==========================================================================
+     DESKTOP - MEGA PANEL FULL WIDTH
+     Ensure mega panel spans full width of parent container
+     ========================================================================== */
+
+  /* For contained mega panels within nav */
+  .apex-menu--type-mega.apex-menu--bp-576.mega-contained .apex-menu__megamenu > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+  }
+
+  /* For full-viewport mega panels */
+  .apex-menu--type-mega.apex-menu--bp-576.mega-full-width .apex-menu__megamenu > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+    position: fixed;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inline-size: 100vw;
+  }
+
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print-specific styles in this file. */
+}
+
+
+} /* end @layer apex.components */

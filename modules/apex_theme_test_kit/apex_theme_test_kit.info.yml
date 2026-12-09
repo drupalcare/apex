@@ -1,0 +1,43 @@
+name: 'APEX Theme Test Kit'
+type: module
+
+# Development only: the description leads with it because the Extend page is
+# where most people read about this module, and it builds content, fields,
+# views and blocks on install.
+description: 'DEVELOPMENT ONLY — do not enable in production. Builds a site that deliberately contains every rendering situation a theme has to handle, so a release can be swept before it ships. It creates content, fields, views and blocks.'
+
+# A separate package on purpose: `package: 'APEX'` would put it in the same
+# Extend-page group as the runtime modules, so its own group makes selecting
+# it a deliberate act. It is not `hidden: true` (that would leave drush as the
+# only way in) and it is never a dependency of anything, since a dependency
+# is an automatic install; `TestKitIsNeverAutoInstalledDriftTest` fails the
+# moment anything references it in a way that would enable it.
+package: 'APEX Development'
+
+# Read by `tools/ApexReadmeDerive.php`. The module has no configuration
+# (`TkDemoForm` extends `FormBase`, and Drush commands drive it), and "no
+# schema" is indistinguishable from "schema I failed to read", so it says so
+# explicitly. If it ever gains a setting, delete this key and add
+# `config/schema/*.yml`.
+apex_settings: none
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+# The kit is config-and-content only, so nothing blocks Drupal 12; the builder
+# asks the field type manager what exists (`text_with_summary` is absent on
+# Drupal 12), rather than naming types.
+dependencies:
+  - drupal:node
+  - drupal:field
+  - drupal:text
+  - drupal:options
+  - drupal:link
+  - drupal:datetime
+  - drupal:image
+  - drupal:file
+  - drupal:taxonomy
+  - drupal:views
+
+# better_exposed_filters and styleguide are not dependencies, so the kit still
+# installs without them; ViewsBuilder skips the tk_bef view with a stated
+# reason when BEF is absent. See docs/SCENARIO-MAP.md.

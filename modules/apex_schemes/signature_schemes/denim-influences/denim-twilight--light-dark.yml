@@ -1,0 +1,18 @@
+# Denim Twilight -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in denim-twilight--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: denim-twilight--light-dark
+name: 'Denim Twilight'
+category: denim-influences
+mode: mixed
+description: 'A pale denim page framed by a dark slate masthead and a matching footer.'
+palette:
+  primary: '#0c1224'
+  secondary: '#141a1d'
+  accent: '#1e2a56'
+  ink_light: '#eaeef0'
+  ink_dark: '#0d1113'

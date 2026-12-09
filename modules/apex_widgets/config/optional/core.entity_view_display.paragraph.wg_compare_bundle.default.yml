@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_after
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_before
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_label
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_third
+    - paragraphs.paragraphs_type.wg_compare_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_compare_bundle.default
+targetEntityType: paragraph
+bundle: wg_compare_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_compare_after: true
+  wg_content_compare_before: true
+  wg_content_compare_label: true
+  wg_content_compare_third: true

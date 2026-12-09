@@ -1,0 +1,19 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/search-presentation-and-table-styling'
+features:
+  - id: facet_styling
+    label: 'Facet styling'
+    description: 'Styles the Facets module output on a Search API results page, with a style choice and optional counts.'
+    settings: [search__facets_on, search__facet_style, search__facet_counts]
+  - id: result_highlighting
+    label: 'Result highlighting'
+    description: 'Highlights the matched words in each result.'
+    settings: [search__highlight_on]
+  - id: result_summary
+    label: 'Result summary line'
+    description: 'Shows how many results were found.'
+    settings: [search__summary_on]
+  - id: empty_state
+    label: 'Empty-state suggestions'
+    description: 'Shows suggestions under a no-results message.'
+    settings: [search__empty_suggestions]

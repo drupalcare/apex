@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_tier_bundle.wg_content_tier_facts
+    - field.field.paragraph.wg_tier_bundle.wg_content_tier_featured
+    - field.field.paragraph.wg_tier_bundle.wg_content_tier_link
+    - field.field.paragraph.wg_tier_bundle.wg_content_tier_name
+    - field.field.paragraph.wg_tier_bundle.wg_content_tier_note
+    - field.field.paragraph.wg_tier_bundle.wg_content_tier_price
+    - field.field.paragraph.wg_tier_bundle.wg_content_tier_unit
+    - paragraphs.paragraphs_type.wg_tier_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_tier_bundle.default
+targetEntityType: paragraph
+bundle: wg_tier_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_tier_facts: true
+  wg_content_tier_featured: true
+  wg_content_tier_link: true
+  wg_content_tier_name: true
+  wg_content_tier_note: true
+  wg_content_tier_price: true
+  wg_content_tier_unit: true

@@ -1,0 +1,58 @@
+{#
+  @file
+  APEX back-to-top button SDC.
+
+  Single-instance component (id="apex-back-to-top" + sentinel wrapper +
+  sentinel). Keeps the JS DOM contracts: #apex-back-to-top,
+  #apex-back-to-top-sentinel, .apex-back-to-top-sentinel-wrapper,
+  .apex-back-to-top__progress, .apex-back-to-top__icon(-svg),
+  data-progress.
+
+  Props use |default() because SDC schema defaults don't always populate.
+
+  @see button.component.yml for prop schema.
+#}
+
+{% set classes = [
+  'apex-back-to-top',
+  'apex-back-to-top--' ~ (position|default('bottom-right'))|clean_class,
+  'apex-back-to-top--' ~ (shape|default('circle'))|clean_class,
+  'apex-back-to-top--' ~ (style|default('solid'))|clean_class,
+  progress_on ? 'apex-back-to-top--progress',
+] %}
+
+{% if modifiers is iterable %}
+  {% set classes = classes|merge(modifiers|map(m => "apex-back-to-top--#{m}")) %}
+{% endif %}
+
+<div class="apex-back-to-top-sentinel-wrapper">
+  <div id="apex-back-to-top-sentinel"
+       class="apex-back-to-top-sentinel"
+       aria-hidden="true"></div>
+</div>
+
+<button type="button"
+  {{ attributes
+    .setAttribute('id', 'apex-back-to-top')
+    .setAttribute('aria-label', 'Back to top'|t)
+    .setAttribute('aria-hidden', 'true')
+    .addClass(classes) }}>
+
+  {% if progress_on %}
+    <span class="apex-back-to-top__progress" aria-hidden="true"></span>
+  {% endif %}
+
+  <span class="apex-back-to-top__icon" aria-hidden="true">
+    {% if (icon|default('arrow-up')) == 'chevron-up' %}
+      {% set icon_path = 'M5 15.5l7-7 7 7' %}
+    {% elseif (icon|default('arrow-up')) == 'arrow-minimal' %}
+      {% set icon_path = 'M12 8l5.5 7.5h-11z' %}
+    {% else %}
+      {% set icon_path = 'M12 19V5.5M6 11.5l6-6 6 6' %}
+    {% endif %}
+    <svg class="apex-back-to-top__icon-svg apex-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="{{ icon_path }}" fill="{{ icon|default('arrow-up') == 'arrow-minimal' ? 'currentColor' : 'none' }}"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+</button>

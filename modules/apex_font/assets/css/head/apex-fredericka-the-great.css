@@ -1,0 +1,20 @@
+/**
+ * @file
+ * fredericka-the-great - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Fredericka the Great';
+  --apex-font-heading-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.fredericka-the-great {
+  font-family: 'Fredericka the Great', var(--apex-font-heading-fallback, cursive);
+}
+
+} /* end @layer apex.base */

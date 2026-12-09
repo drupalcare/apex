@@ -1,0 +1,24 @@
+# Magazine Luxe — media
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: magazine-luxe
+name: 'Magazine Luxe'
+category: media
+description: |
+  Plum headings, amber links and a coral button.
+
+curator:
+  palette:
+    primary:       '#612b57'   # plum — headings, ground tint
+    secondary:     '#c69262'   # amber — links
+    accent:        '#bc484f'   # coral — buttons
+    ink_light:     '#f5ebf2'   # ink on dark grounds
+    ink_dark:      '#20171e'   # ink on light grounds
+
+  tags:
+    mood: ['luxurious', 'warm']
+    style: ['editorial', 'classic']
+    saturation: ['balanced']
+    use_case: ['magazine', 'lifestyle']

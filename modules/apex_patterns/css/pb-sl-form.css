@@ -1,0 +1,75 @@
+/**
+ * @file
+ * pb-sl-form -- the form family (pbp.form.panel).
+ */
+
+/* cspell:ignore webform */
+
+:where(.paragraphs-bundles.pb-sl-form .pb-default__inner:has(form)) {
+  padding: var(--apex-space-l);
+  border: var(--pb-sl-card-border);
+  border-radius: var(--pb-sl-card-radius);
+  background-color: var(--pb-sl-card-bg);
+}
+
+:where(.paragraphs-bundles.pb-sl-form .pb-content__title) {
+  margin-block: 0 var(--apex-space-s);
+}
+
+.paragraphs-bundles.pb-sl-form .pb-content__title {
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: var(--pb-sl-leading-snug);
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-form .pb-default__inner :is(label, legend) {
+  font-weight: var(--apex-font-semibold, 600);
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-form .pb-default__inner :is(.description, .form-item__description, .webform-element-description) {
+  font-size: var(--apex-text-xs);
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl-form .pb-default__inner a {
+  color: var(--r-link);
+  text-decoration: underline;
+  transition:
+    color var(--pb-sl-fast) var(--pb-sl-ease),
+    text-decoration-thickness var(--pb-sl-fast) var(--pb-sl-ease);
+}
+
+.paragraphs-bundles.pb-sl-form .pb-default__inner a:is(:hover, :focus-visible) {
+  color: var(--r-link-hover);
+  text-decoration-thickness: 0.125em;
+}
+
+.paragraphs-bundles.pb-sl-form .pb-default__inner :is(a, input, select, textarea, button):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-form .pb-default__inner :is(a, input, select, textarea, button):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-form .pb-default__inner a {
+    transition: none;
+  }
+}
+
+:where(.paragraphs-bundles.pb-sl-form .pb-default__inner :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, button, .button)) {
+  min-block-size: 44px;
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-form .pb-default__inner :is(.description, .form-item__description, .webform-element-description) {
+    font-size: var(--apex-text-2xs);
+  }
+}

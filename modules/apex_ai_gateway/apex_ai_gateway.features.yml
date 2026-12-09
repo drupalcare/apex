@@ -1,0 +1,15 @@
+category: foundation_and_platform
+docs: 'https://docs.flashwebcenter.com/apex-theme/ai-features'
+features:
+  - id: byo_key_gateway
+    label: 'Bring-your-own-key AI gateway'
+    description: 'Sends AI requests to Claude or OpenAI with a key you supply and keep in the Key module.'
+  - id: model_catalog
+    label: 'Model catalog with cost tiers'
+    description: 'Lists the available models by tier and defaults to the cheapest tier each vendor offers.'
+  - id: call_limit
+    label: 'Hourly call limit'
+    description: 'Caps the number of AI calls per account per hour using flood control.'
+  - id: ai_detection
+    label: 'AI options appear when keyed'
+    description: 'Other APEX modules show their AI options only when a provider is configured here.'

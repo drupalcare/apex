@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Install and update functions for the APEX Block module.
+ *
+ * There is no hook_uninstall(): the per-block values are third-party settings,
+ * and core removes them when this module is uninstalled
+ * (ConfigEntityBase::onDependencyRemoval(), via the module dependency that
+ * ConfigEntityBase::calculateDependencies() adds for each provider).
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function apex_block_install(): void {
+  // Migrate legacy block title visibility settings.
+  $migrator = \Drupal::service('apex_block.title_visibility_migrator');
+  $count = $migrator->migrateLegacySettings();
+
+  if ($count > 0) {
+    \Drupal::messenger()->addStatus(t('Migrated block title visibility settings for @count blocks.', [
+      '@count' => $count,
+    ]));
+  }
+}

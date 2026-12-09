@@ -1,0 +1,263 @@
+# Schema for APEX Layout module theme settings.
+# These settings are stored in the theme's configuration.
+
+apex_apex_layout.theme_settings:
+  type: mapping
+  mapping:
+    # Per-region collapse breakpoints (px integer).
+    #
+    # Owner: LayoutCssGeneratorInterface::DEFAULT_BREAKPOINT (992) and
+    # MIN_BREAKPOINT (320) / MAX_BREAKPOINT (1400). YAML cannot read a PHP
+    # constant, so SchemaDefaultsDriftTest pins the literals to them.
+    layout__header_collapse_breakpoint:
+      type: integer
+      label: 'Header collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+    layout__top_collapse_breakpoint:
+      type: integer
+      label: 'Top region collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+    layout__main_collapse_breakpoint:
+      type: integer
+      label: 'Main region collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+    layout__bottom_collapse_breakpoint:
+      type: integer
+      label: 'Bottom region collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+    layout__footer_collapse_breakpoint:
+      type: integer
+      label: 'Footer region collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+    # Collapse enable flag (checkbox in form)
+    layout__collapse_on:
+      type: boolean
+      label: 'Smart collapse on tablets'
+      default_value: false
+
+    # Mobile layout order.
+    # Owner: LayoutOptionsProviderInterface::DEFAULT_MOBILE_ORDER.
+    layout__mobile_order:
+      type: string
+      label: 'Mobile layout order'
+      default_value: 'left_main_right'
+      constraints:
+        Choice:
+          choices:
+            - 'left_main_right'
+            - 'main_left_right'
+            - 'main_right_left'
+            - 'left_right_main'
+            - 'right_left_main'
+
+    # Top region layouts (2 and 3 columns only; top has max 3 regions)
+    layout__top_2col:
+      type: string
+      label: 'Top region 2-column layout'
+      default_value: 'apex-grid-1-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1'
+            - 'apex-grid-2-1'
+            - 'apex-grid-3-1'
+            - 'apex-grid-4-1'
+            - 'apex-grid-1-2'
+            - 'apex-grid-1-3'
+            - 'apex-grid-1-4'
+
+    layout__top_3col:
+      type: string
+      label: 'Top region 3-column layout'
+      default_value: 'apex-grid-1-1-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1-1'
+            - 'apex-grid-1-2-1'
+            - 'apex-grid-1-3-1'
+            - 'apex-grid-1-4-1'
+            - 'apex-grid-2-1-1'
+            - 'apex-grid-1-1-2'
+            - 'apex-grid-3-1-1'
+            - 'apex-grid-1-1-3'
+            - 'apex-grid-4-1-1'
+            - 'apex-grid-1-1-4'
+
+    # Main region layouts
+    # Owner: LayoutOptionsProviderInterface::DEFAULT_TWO_COLUMNS.
+    layout__main_2col:
+      type: string
+      label: 'Main region 2-column layout'
+      # '' is "automatic": a lone sidebar gets the narrower column
+      # (LayoutOptionsProviderInterface::MAIN_TWO_COLUMNS_AUTO).
+      default_value: ''
+      constraints:
+        Choice:
+          choices:
+            - ''
+            - 'apex-grid-1-1'
+            - 'apex-grid-2-1'
+            - 'apex-grid-3-1'
+            - 'apex-grid-4-1'
+            - 'apex-grid-1-2'
+            - 'apex-grid-1-3'
+            - 'apex-grid-1-4'
+
+    # Owner: LayoutOptionsProviderInterface::DEFAULT_THREE_COLUMNS_MAIN.
+    layout__main_3col:
+      type: string
+      label: 'Main region 3-column layout'
+      default_value: 'apex-grid-1-2-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1-1'
+            - 'apex-grid-1-2-1'
+            - 'apex-grid-1-3-1'
+            - 'apex-grid-1-4-1'
+            - 'apex-grid-2-1-1'
+            - 'apex-grid-1-1-2'
+            - 'apex-grid-3-1-1'
+            - 'apex-grid-1-1-3'
+            - 'apex-grid-4-1-1'
+            - 'apex-grid-1-1-4'
+
+    # Bottom region layouts
+    layout__bottom_2col:
+      type: string
+      label: 'Bottom region 2-column layout'
+      default_value: 'apex-grid-1-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1'
+            - 'apex-grid-2-1'
+            - 'apex-grid-3-1'
+            - 'apex-grid-4-1'
+            - 'apex-grid-1-2'
+            - 'apex-grid-1-3'
+            - 'apex-grid-1-4'
+
+    layout__bottom_3col:
+      type: string
+      label: 'Bottom region 3-column layout'
+      default_value: 'apex-grid-1-1-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1-1'
+            - 'apex-grid-1-2-1'
+            - 'apex-grid-1-3-1'
+            - 'apex-grid-1-4-1'
+            - 'apex-grid-2-1-1'
+            - 'apex-grid-1-1-2'
+            - 'apex-grid-3-1-1'
+            - 'apex-grid-1-1-3'
+            - 'apex-grid-4-1-1'
+            - 'apex-grid-1-1-4'
+
+    layout__bottom_4col:
+      type: string
+      label: 'Bottom region 4-column layout'
+      default_value: 'apex-grid-1-1-1-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1-1-1'
+            - 'apex-grid-1-2-2-1'
+            - 'apex-grid-2-1-1-2'
+            - 'apex-grid-1-2-1-2'
+            - 'apex-grid-2-1-1-1'
+            - 'apex-grid-1-1-1-2'
+
+    # Footer region layouts (2 and 3 columns only; footer has max 3 regions)
+    layout__footer_2col:
+      type: string
+      label: 'Footer region 2-column layout'
+      default_value: 'apex-grid-1-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1'
+            - 'apex-grid-2-1'
+            - 'apex-grid-3-1'
+            - 'apex-grid-4-1'
+            - 'apex-grid-1-2'
+            - 'apex-grid-1-3'
+            - 'apex-grid-1-4'
+
+    layout__footer_3col:
+      type: string
+      label: 'Footer region 3-column layout'
+      default_value: 'apex-grid-1-1-1'
+      constraints:
+        Choice:
+          choices:
+            - 'apex-grid-1-1-1'
+            - 'apex-grid-1-2-1'
+            - 'apex-grid-1-3-1'
+            - 'apex-grid-1-4-1'
+            - 'apex-grid-2-1-1'
+            - 'apex-grid-1-1-2'
+            - 'apex-grid-3-1-1'
+            - 'apex-grid-1-1-3'
+            - 'apex-grid-4-1-1'
+            - 'apex-grid-1-1-4'
+
+    # Sidebar collapse toggle
+    layout__sidebar_collapse_on:
+      type: boolean
+      label: 'Enable sidebar collapse toggle'
+      default_value: false
+
+    layout__sidebar_scroll_toggle_on:
+      type: boolean
+      label: 'Hide sidebar toggle bar on scroll down'
+      default_value: false
+
+    # Per-content-type enable flags
+    layout__per_type_top_on:
+      type: boolean
+      label: 'Enable per-type layout for top region'
+      default_value: false
+
+    layout__per_type_main_on:
+      type: boolean
+      label: 'Enable per-type layout for main region'
+      default_value: false
+
+    layout__per_type_bottom_on:
+      type: boolean
+      label: 'Enable per-type layout for bottom region'
+      default_value: false
+
+    layout__per_type_footer_on:
+      type: boolean
+      label: 'Enable per-type layout for footer region'
+      default_value: false

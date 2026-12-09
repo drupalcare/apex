@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_tier_featured
+    - paragraphs.paragraphs_type.wg_tier_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_tier_bundle.wg_content_tier_featured
+field_name: wg_content_tier_featured
+entity_type: paragraph
+bundle: wg_tier_bundle
+label: Featured
+description: 'Marks the recommended tier; the word Recommended is printed, not only a colour.'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Featured'
+  off_label: 'Not featured'
+field_type: boolean

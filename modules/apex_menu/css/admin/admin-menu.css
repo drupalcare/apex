@@ -1,0 +1,75 @@
+/**
+ * @file
+ * APEX Menu - Admin first image dimensions styles.
+ *
+ * Styles for the first image dimensions fields in the menu block
+ * configuration form.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/*
+ * Deliberately un-layered. This file renders under Gin or Claro, whose CSS is
+ * un-layered, and un-layered CSS outranks every cascade layer at any
+ * specificity. The apex ladder (apex/layers) is a front-end asset no admin
+ * route loads, so a layered rule here would silently lose to the admin theme.
+ * See docs/requirements/css.md "Admin CSS".
+ */
+
+/* ==========================================================================
+   Menu - First image dimensions (block config)
+   ========================================================================== */
+
+.apex-menu__first-image-dimensions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.apex-menu__first-image-dimensions > .form-item:first-child {
+  flex: 1 1 100%;
+}
+
+.apex-menu__first-image-dimensions > .form-item:nth-child(2),
+.apex-menu__first-image-dimensions > .form-item:nth-child(3) {
+  flex: 0 0 auto;
+  min-width: 100px;
+  max-width: 140px;
+}
+
+.apex-menu__first-image-dimensions input[type="number"] {
+  width: 80px;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions in menu admin styles. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast overrides needed for menu admin. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed for menu admin. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print overrides needed for menu admin. */
+}

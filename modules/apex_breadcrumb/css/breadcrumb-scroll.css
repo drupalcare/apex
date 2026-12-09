@@ -1,0 +1,92 @@
+/**
+ * @file
+ * Breadcrumb scroll feature.
+ *
+ * Enables horizontal scrolling for long breadcrumb trails,
+ * preventing wrapping to multiple lines.
+ *
+ * The attachment is the gate: this file loads only when
+ * `breadcrumb__scroll_on` is TRUE (`ApexBreadcrumbHooks::preprocessBreadcrumb()`
+ * publishes `breadcrumb_scroll_enabled` and `apex_theme`'s
+ * `breadcrumb.html.twig:18-20` attaches the library). The rules need no
+ * modifier class, and cannot have one: no breadcrumb template can emit it
+ * (core's `breadcrumb` theme hook declares only `links`; the theme's `<nav>`
+ * classes are hard-coded).
+ *
+ * Specificity: `ul.apex-breadcrumb__menu` (0,1,1) beats the theme's
+ * `.apex-breadcrumb__menu` (0,1,0) in the same `@layer apex.components`, so
+ * keep the element qualifier.
+ *
+ * @package Drupal\apex_breadcrumb
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   APEX Breadcrumb: Scroll
+   Pattern: ul.apex-breadcrumb__menu, loaded only when the feature is on
+   ========================================================================== */
+
+/**
+ * Breadcrumb horizontal scrolling.
+ */
+ul.apex-breadcrumb__menu {
+  overflow-x: auto;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+/**
+ * Scrollbar styling for better UX.
+ */
+ul.apex-breadcrumb__menu::-webkit-scrollbar {
+  block-size: var(--apex-px4);
+}
+
+ul.apex-breadcrumb__menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
+  background-color: var(--r-border);
+  border-radius: var(--apex-px2);
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion - no relevant animations in this file.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* Scroll behavior has no animations - placeholder for compliance. */
+}
+
+/* --------------------------------------------------------------------------
+   High contrast - ensure scrollbar is visible.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
+    background-color: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Forced colors - system colors for scrollbar.
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
+    background-color: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print: Disable scrolling - breadcrumbs wrap naturally.
+   -------------------------------------------------------------------------- */
+@media print {
+  ul.apex-breadcrumb__menu {
+    overflow-x: visible;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+}
+
+
+} /* end @layer apex.components */

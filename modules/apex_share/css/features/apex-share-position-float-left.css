@@ -1,0 +1,114 @@
+/**
+ * @file
+ * APEX Share - Float left position.
+ *
+ * Positions the share navigation as a fixed sidebar on the left edge
+ * of the viewport. Uses logical properties for RTL support.
+ *
+ * BEM: .apex-share--position-float-left
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Float Left Position
+   ========================================================================== */
+
+.apex-share--position-float-left {
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  /* Just above the primary navigation: on a short window the bar starts
+     inside the header, which (z 300/310) covered it. Still below off-canvas,
+     overlays, notifications and back-to-top. */
+  z-index: calc(var(--apex-z-nav-primary) + 1);
+  margin: 0;
+  /* No padding of its own: the list's hover reach is the room around the
+     links, so the hover effect is never cut by the screen edge and the
+     two never add up. */
+  padding: 0;
+  background: color-mix(in srgb, var(--r-background, Canvas), var(--r-text, CanvasText) 10%);
+  border-start-end-radius: var(--apex-radius-md);
+  border-end-end-radius: var(--apex-radius-md);
+  transform: translateY(-50%);
+  transition: transform var(--apex-share-transition);
+  justify-content: flex-start;
+}
+
+.apex-share--position-float-left .apex-share__list {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.apex-share--position-float-left .apex-share__list li {
+  inline-size: 100%;
+}
+
+/* Each link fills its row, so every hover effect is the same width, and its
+   icon starts the row, so the icons form one column. The "more" toggle has
+   no label: its plus sign stays centered. */
+.apex-share--position-float-left .apex-share__list li > :is(a, button) {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.apex-share--position-float-left .apex-share__list li.apex-share__item--more > button {
+  justify-content: center;
+}
+
+.apex-share--position-float-left .apex-share__list li.apex-share__item--more {
+  justify-content: center;
+}
+
+.apex-share--position-float-left.apex-share--scroll-hidden {
+  transform: translate(-100%, -50%);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--position-float-left {
+    transition: none;
+  }
+
+  .apex-share--position-float-left.apex-share--scroll-hidden {
+    transform: translateY(-50%);
+    visibility: hidden;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--position-float-left {
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--position-float-left {
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--position-float-left {
+    display: none;
+  }
+}
+} /* end @layer apex.components */

@@ -1,0 +1,24 @@
+# Enterprise Charcoal — enterprise
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: enterprise-charcoal
+name: 'Enterprise Charcoal'
+category: enterprise
+description: |
+  Indigo headings, gold links and a coral button.
+
+curator:
+  palette:
+    primary:       '#33285d'   # indigo — headings, ground tint
+    secondary:     '#dcb149'   # gold — links
+    accent:        '#d55753'   # coral — buttons
+    ink_light:     '#eeedf8'   # ink on dark grounds
+    ink_dark:      '#1a1923'   # ink on light grounds
+
+  tags:
+    mood: ['serious', 'premium']
+    style: ['corporate']
+    saturation: ['muted']
+    use_case: ['enterprise', 'holding']

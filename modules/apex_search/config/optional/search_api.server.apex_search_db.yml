@@ -1,0 +1,20 @@
+id: apex_search_db
+name: 'APEX search server'
+description: 'Database-backed search server shipped by APEX Search. Replace it with a Solr or Elastic server whenever the site outgrows the database backend — nothing in APEX Search depends on which backend answers.'
+status: true
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 3
+  matching: words
+  phrase: bigram
+  autocomplete:
+    suggest_suffix: true
+    suggest_words: true
+langcode: en
+dependencies:
+  enforced:
+    module:
+      - apex_search
+  module:
+    - search_api_db

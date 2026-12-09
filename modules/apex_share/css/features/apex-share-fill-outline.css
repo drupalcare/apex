@@ -1,0 +1,69 @@
+/**
+ * @file
+ * APEX Share - Outline fill style.
+ *
+ * Adds a border and transparent background to share button icons,
+ * creating an outlined appearance. Uses --r-border for the border
+ * color, driven by the region's border variable.
+ *
+ * BEM: .apex-share--fill-outline
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Outline Fill
+   ========================================================================== */
+
+.apex-share--fill-outline .apex-share__icon {
+  border: var(--apex-border-medium) solid var(--r-border, CanvasText);
+  background: transparent;
+}
+
+/* The ring is the shape, so the icon is the logo alone
+   (ApexSocialDefaults::FILL_ARTWORK), with room around it. */
+.apex-share--fill-outline .apex-share__icon svg {
+  inline-size: 55%;
+  block-size: 55%;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--fill-outline .apex-share__icon {
+    border-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--fill-outline .apex-share__icon {
+    border-color: LinkText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--fill-outline .apex-share__icon {
+    border-color: CanvasText;
+  }
+}
+} /* end @layer apex.components */

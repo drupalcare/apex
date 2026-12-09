@@ -1,0 +1,71 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Product frame
+description: |
+  A picture of a software screen made of text: a title bar, a search bar with
+  chips and buttons, and a record of name and value rows, as ONE <figure>.
+  An illustration, not a screenshot: chips and buttons are plain text and
+  nothing in it is a link or a control. Renders nothing when there are no
+  record rows. Its CSS is NOT co-located; the template attaches
+  apex_widgets/frame only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - record
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    label:
+      type: string
+      title: Window title
+      description: Optional name shown in the title bar.
+    query:
+      type: string
+      title: Search bar text
+      description: Optional text shown in the search bar.
+    chips:
+      type: array
+      title: Chips
+      description: Up to 6 short texts shown as chips.
+      items:
+        type: string
+    actions:
+      type: array
+      title: Buttons
+      description: Up to 3 short texts shown as buttons.
+      items:
+        type: string
+    record:
+      type: array
+      title: Record
+      description: Name and value rows, the shape ApexDefinitionItem::toProps() produces.
+      items:
+        type: object
+        required: [term, description]
+        properties:
+          term:
+            type: string
+          description:
+            type: string
+    status:
+      type: string
+      title: Status
+      description: Optional short state shown beside the record.
+    caption:
+      type: string
+      title: Caption
+      description: Optional plain-text caption under the frame.
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

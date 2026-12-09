@@ -1,0 +1,20 @@
+/**
+ * @file
+ * pt-serif - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'PT Serif';
+  --apex-font-global-fallback: serif;
+}
+
+/* Utility class for manual application */
+.pt-serif {
+  font-family: 'PT Serif', var(--apex-font-global-fallback, serif);
+}
+
+} /* end @layer apex.base */

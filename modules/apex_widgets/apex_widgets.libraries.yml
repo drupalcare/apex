@@ -1,0 +1,102 @@
+# Attached from Twig only, and only when the `styled` prop is TRUE, i.e.
+# under apex_theme or a theme based on it (rule 12b). Never from preprocess.
+figure:
+  css:
+    component:
+      css/figure.css: {}
+
+definition-list:
+  css:
+    component:
+      css/definition-list.css: {}
+
+compare:
+  css:
+    component:
+      css/compare.css: {}
+
+on-this-page:
+  css:
+    component:
+      css/on-this-page.css: {}
+
+on-this-page-spy:
+  js:
+    js/on-this-page.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+timeline:
+  css:
+    component:
+      css/timeline.css: {}
+
+date-status:
+  css:
+    component:
+      css/date-status.css: {}
+
+menu-pager:
+  css:
+    component:
+      css/menu-pager.css: {}
+
+tones:
+  css:
+    component:
+      css/tones.css: {}
+
+links:
+  css:
+    component:
+      css/links.css: {}
+  dependencies:
+    - apex_widgets/tones
+
+steps:
+  css:
+    component:
+      css/steps.css: {}
+  dependencies:
+    - apex_widgets/tones
+
+tier:
+  css:
+    component:
+      css/tier.css: {}
+
+bars:
+  css:
+    component:
+      css/bars.css: {}
+
+search:
+  css:
+    component:
+      css/search.css: {}
+
+frame:
+  css:
+    component:
+      css/frame.css: {}
+
+date-strip:
+  css:
+    component:
+      css/date-strip.css: {}
+
+quote:
+  css:
+    component:
+      css/quote.css: {}
+
+date-tiles:
+  css:
+    component:
+      css/date-tiles.css: {}
+
+opening-hours:
+  css:
+    component:
+      css/opening-hours.css: {}

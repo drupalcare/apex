@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_quote_bundle
+label: Quote
+icon_uuid: null
+icon_default: null
+description: 'One quotation with who said it, their role, an optional picture and an optional link.'
+behavior_plugins: {  }

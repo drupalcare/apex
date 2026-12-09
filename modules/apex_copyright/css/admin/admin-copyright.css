@@ -1,0 +1,106 @@
+/**
+ * @file
+ * APEX Copyright - Admin block configuration styles.
+ *
+ * Styles for the copyright block configuration form, including the
+ * legal links table and schema settings tab.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/*
+ * Deliberately un-layered: Gin and Claro are un-layered, and layer rank beats
+ * specificity, so a layered rule here would silently lose to the admin theme
+ * (the apex ladder is a front-end asset no admin route loads).
+ * See docs/requirements/css.md "Admin CSS".
+ */
+
+/* ==========================================================================
+   Copyright - Block configuration
+   ========================================================================== */
+
+#legal-links-table {
+  margin-block-end: 1rem;
+}
+
+#legal-links-table th {
+  padding: 0.5rem;
+  text-align: start;
+  font-weight: 600;
+}
+
+#legal-links-table td {
+  padding: 0.5rem;
+  vertical-align: middle;
+}
+
+#legal-links-table .form-item {
+  margin: 0;
+}
+
+#legal-links-table .form-text {
+  inline-size: 100%;
+}
+
+#legal-links-table .button--danger {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.form-item-settings-legal-links-tab-add-link-new-type,
+.form-item-settings-legal-links-tab-add-link-new-label,
+.form-item-settings-legal-links-tab-add-link-new-url {
+  margin-block-end: 1rem;
+}
+
+/* Live preview appended by apex-copyright-admin.js. Layout only: the admin
+   theme owns color, so the inline-start rule uses the inherited text color. */
+.apex-copyright-preview {
+  margin-block-start: 0.5rem;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 3px solid currentcolor;
+}
+
+.apex-copyright-admin .vertical-tabs {
+  margin-block-start: 1rem;
+}
+
+.apex-copyright-admin .description {
+  font-size: 0.875rem;
+}
+
+[data-drupal-selector="edit-settings-schema-tab"] .form-item {
+  margin-block-end: 1rem;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions in copyright admin styles. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast overrides needed for copyright admin. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed for copyright admin. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print overrides needed for copyright admin. */
+}

@@ -1,0 +1,15 @@
+category: motion_and_overlays
+docs: 'https://docs.flashwebcenter.com/apex-theme/search-and-login-overlays'
+features:
+  - id: login_overlay
+    label: 'Login overlay'
+    description: 'Opens the login form in a panel over the page instead of loading the login page.'
+  - id: login_overlay_triggers
+    label: 'Login overlay triggers'
+    description: 'Takes over login links in menus and any custom selectors you name; the link still works without JavaScript.'
+  - id: login_overlay_a11y
+    label: 'Login overlay accessibility'
+    description: 'Traps focus in the panel, announces it and returns focus when it closes.'
+  - id: login_overlay_look
+    label: 'Login overlay appearance'
+    description: 'Sets the stacking order, backdrop color and opacity, and panel width.'

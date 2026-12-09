@@ -1,0 +1,474 @@
+/**
+ * @file
+ * APEX Menu - Basic Horizontal Navigation Styles.
+ *
+ * Horizontal version of the sidebar menu (same HTML structure) with pure CSS
+ * hover and 4-tier dropdowns. Depends on apex-menu-variables.css.
+ *
+ * Level 1: horizontal menubar. Level 2: dropdown below parent. Level 3-4:
+ * flyout to inline-end.
+ *
+ * @see apex-menu--basic.html.twig
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES - BASIC MENU SPECIFIC
+   Extends apex-menu-variables.css
+   Same sizing as sidebar for consistency
+   ========================================================================== */
+
+/* No type-specific variable overrides needed.
+   All shared tokens inherited from .apex-menu in apex-menu-variables.css.
+   Per-instance overrides via inline style on <nav>. */
+
+/* ==========================================================================
+   BASE LAYOUT
+   ========================================================================== */
+
+.apex-menu--type-basic,
+.apex-menu--type-basic .apex-menu__inner {
+  position: relative;
+}
+
+/* ==========================================================================
+   LEVEL 1 - HORIZONTAL MENUBAR
+   Key difference from sidebar: flex-direction row, items don't take full width
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   MENU ITEMS - LEVEL 1
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default > li.apex-menu__item {
+  position: relative;
+  display: flex;
+}
+
+.apex-menu--type-basic .apex-menu__default > li.apex-menu__item--has-children {
+  flex-wrap: nowrap;
+}
+
+/* ==========================================================================
+   MENU ITEMS - SUBMENUS (Levels 2, 3, 4)
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu li.apex-menu__item {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children {
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   INTERACTIVE ELEMENTS (links, buttons, spans)
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, span, button) {
+  display: flex;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: var(--apex-menu-transition-interactive);
+}
+
+/* Color/background at (0,0,0) so hover and site overrides win without !important. */
+:where(.apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, span, button)) {
+  color: var(--r-menu-text, inherit);
+  background-color: var(--r-menu-background, transparent);
+}
+
+:where(.apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, button) > span) {
+  color: var(--r-menu-text, inherit);
+}
+
+/* Hover / focus / open - normal specificity beats the :where() base. */
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, button):is(:hover, :focus-visible),
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item > button[aria-expanded="true"] {
+  color: var(--r-menu-text-hover, inherit);
+  background-color: var(--r-menu-background-hover);
+}
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, button):is(:hover, :focus-visible) span,
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item > button[aria-expanded="true"] span {
+  color: var(--r-menu-text-hover, inherit);
+}
+
+/* ==========================================================================
+   PADDING - LEVEL 1
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default > li.apex-menu__item > :is(a, span, button) {
+  padding-block: var(--apex-menu-padding-block);
+  padding-inline: var(--apex-menu-padding-inline);
+}
+
+/* ==========================================================================
+   PADDING - SUBMENUS (Levels 2, 3, 4)
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu li.apex-menu__item > :is(a, span, button) {
+  padding-block: var(--apex-menu-padding-block-nested);
+  padding-inline: var(--apex-menu-padding-inline);
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   LINK-ONLY ITEMS
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item--link > :is(a, span) {
+  display: inline-flex;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   BUTTON-ONLY ITEMS
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item--expandable-button > button {
+  flex-grow: 1;
+}
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item--expandable-button > button > span.apex-menu__url-title--disabled {
+  flex-grow: 1;
+  text-align: start;
+}
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item--expandable-button > button > span.apex-menu__toggler-icon {
+  flex-shrink: 0;
+  /* The same box as a link item's toggle button (toggler size, less this
+     button's own inline padding), so both kinds of parent center their arrow
+     on one line. */
+  inline-size: calc(var(--apex-menu-toggler-size) - 2 * var(--apex-menu-padding-inline));
+  margin-inline-start: var(--apex-menu-gap);
+}
+
+/* ==========================================================================
+   LINK-AND-BUTTON ITEMS
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item--expandable-link > a {
+  flex-grow: 1;
+  pointer-events: auto;
+}
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item--expandable-link > button {
+  flex-shrink: 0;
+  inline-size: var(--apex-menu-toggler-size);
+  align-items: center;
+  justify-content: center;
+}
+
+/* In submenus, link takes remaining space */
+.apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--expandable-link > a {
+  flex-basis: calc(100% - var(--apex-menu-toggler-size));
+}
+
+/* ==========================================================================
+   TOGGLER ICONS
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default li:is(.apex-menu__item--expandable-button, .apex-menu__item--expandable-link) > button > span.apex-menu__toggler-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item > button.apex-menu__link--disabled > span.apex-menu__url-title--disabled {
+  flex-grow: 1;
+  margin-inline-end: var(--apex-menu-gap);
+  text-align: start;
+}
+
+.apex-menu--type-basic .apex-menu__default li.apex-menu__item > .apex-menu__toggler .apex-menu__toggler-icon svg {
+  transition: var(--apex-menu-transition-transform);
+}
+
+/* ==========================================================================
+   DROPDOWN ARROW - DEFAULT STATE
+   All arrows point DOWN by default (0deg rotation)
+   This applies to Level 1 AND all submenu levels
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default li > :is(a, button) .apex-menu__arrow svg {
+  transform: var(--apex-menu-arrow-down);
+}
+
+/* ==========================================================================
+   SUBMENUS - HIDDEN BY DEFAULT
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: var(--apex-menu-submenu-min-width);
+  background-color: var(--r-background);
+  box-shadow: var(--apex-menu-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--apex-menu-transition-visibility);
+}
+
+
+/* ==========================================================================
+   LEVEL 2 - DROPDOWN POSITIONING
+   Appears below parent (same for LTR and RTL)
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+}
+
+/* ==========================================================================
+   LEVEL 3 & 4 - FLYOUT POSITIONING (DEFAULT)
+
+   Default behavior: Submenus open to INLINE-END direction
+   - LTR: Opens to the RIGHT
+   - RTL: Opens to the LEFT (automatic via logical properties)
+
+   This uses CSS logical property `inset-inline-start: 100%` which
+   automatically handles RTL languages without additional code.
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu ul.apex-menu__submenu {
+  inset-block-start: 0;
+  inset-inline-start: 100%;
+}
+
+/* ==========================================================================
+   OPEN STATES - SHOW SUBMENUS
+
+   With apex-menu-basic.js (.apex-menu--disclosure, W3C APG disclosure
+   navigation): a submenu opens on pointer hover, unless Escape dismissed it,
+   or when its button set .is-open; keyboard focus alone does not open it, so
+   the button's aria-expanded always tells the truth. Without the script,
+   hover and :focus-within open it, so the links stay reachable.
+   ========================================================================== */
+
+.apex-menu--type-basic:not(.apex-menu--disclosure) .apex-menu__default li.apex-menu__item--has-children:is(:hover, :focus-within) > ul.apex-menu__submenu,
+.apex-menu--type-basic.apex-menu--disclosure .apex-menu__default li.apex-menu__item--has-children:is(:hover:not(.apex-menu__item--dismissed), .is-open) > ul.apex-menu__submenu {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   HOVER STATES - ARROW ROTATION
+
+   On hover/open:
+   - Level 1: Arrow rotates from DOWN (0deg) to UP (180deg)
+   - Level 2+: Arrow rotates from DOWN (0deg) to INLINE-END direction
+     - LTR: Rotates to point RIGHT (-90deg)
+     - RTL: Rotates to point LEFT (90deg)
+   ========================================================================== */
+
+/* Level 1 arrow: DOWN -> UP */
+.apex-menu--type-basic:not(.apex-menu--disclosure) .apex-menu__default > li.apex-menu__item--has-children:is(:hover, :focus-within) > :is(a, button) .apex-menu__arrow svg,
+.apex-menu--type-basic.apex-menu--disclosure .apex-menu__default > li.apex-menu__item--has-children:is(:hover:not(.apex-menu__item--dismissed), .is-open) > :is(a, button) .apex-menu__arrow svg {
+  transform: var(--apex-menu-arrow-up);
+}
+
+/* Level 2+ arrow: DOWN -> RIGHT (LTR) */
+.apex-menu--type-basic:not(.apex-menu--disclosure) .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:is(:hover, :focus-within) > :is(a, button) .apex-menu__arrow svg,
+.apex-menu--type-basic.apex-menu--disclosure .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:is(:hover:not(.apex-menu__item--dismissed), .is-open) > :is(a, button) .apex-menu__arrow svg {
+  transform: var(--apex-menu-arrow-end);
+}
+
+/* Level 2+ arrow: DOWN -> LEFT (RTL) */
+[dir="rtl"] .apex-menu--type-basic:not(.apex-menu--disclosure) .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:is(:hover, :focus-within) > :is(a, button) .apex-menu__arrow svg,
+[dir="rtl"] .apex-menu--type-basic.apex-menu--disclosure .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:is(:hover:not(.apex-menu__item--dismissed), .is-open) > :is(a, button) .apex-menu__arrow svg {
+  transform: var(--apex-menu-arrow-start);
+}
+
+/* ==========================================================================
+   DROPDOWN TOGGLER - PURE CSS HOVER
+   No click needed, pointer-events disabled on toggler
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default .apex-menu__toggler {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* ==========================================================================
+   FOCUS STATES - ACCESSIBILITY
+   ========================================================================== */
+
+.apex-menu--type-basic .apex-menu__default :is(a, button):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-menu-focus-offset);
+}
+
+/* ==========================================================================
+   EXPAND LEFT VARIANT (.apex-menu--expand-left)
+
+   Submenus open to inline-start (LTR: left, RTL: right, via the logical
+   property `inset-inline-end: 100%`), for a menu on the right of the page
+   whose submenus would overflow the viewport.
+   ========================================================================== */
+
+/* Level 2 dropdown - align to inline-end edge of parent */
+.apex-menu--type-basic.apex-menu--expand-left .apex-menu__default > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+/* Level 3 & 4 flyout - open to inline-start */
+.apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu ul.apex-menu__submenu {
+  inset-inline-start: auto;
+  inset-inline-end: 100%;
+}
+
+/* ==========================================================================
+   EXPAND LEFT - FLIP ARROW AND TEXT IN SUBMENUS
+
+   Level 2+ items with submenus show the arrow on the inline-start side to
+   indicate the flyout direction; flex-direction: row-reverse flips the order.
+   ========================================================================== */
+
+/* Flip content order for submenu items with children */
+.apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children > :is(a, button) {
+  flex-direction: row-reverse;
+}
+
+/* Adjust toggler icon margin when flipped */
+.apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children > button > span.apex-menu__toggler-icon {
+  margin-inline-start: 0;
+  margin-inline-end: var(--apex-menu-gap);
+}
+
+/* Adjust text margin in apex-menu__item--expandable-button items when flipped */
+.apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--expandable-button.apex-menu__item--has-children > button > span.apex-menu__url-title--disabled {
+  margin-inline-end: 0;
+  margin-inline-start: var(--apex-menu-gap);
+}
+
+/* ==========================================================================
+   EXPAND LEFT - ARROW ROTATION ON HOVER
+
+   Arrow points to inline-start direction when apex-menu--expand-left is active:
+   - LTR + apex-menu--expand-left: Arrow points LEFT (90deg)
+   - RTL + apex-menu--expand-left: Arrow points RIGHT (-90deg)
+   ========================================================================== */
+
+/* Level 2+ arrow: DOWN -> LEFT (LTR with apex-menu--expand-left) */
+.apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:hover > :is(a, button) .apex-menu__arrow svg,
+.apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:focus-within > :is(a, button) .apex-menu__arrow svg {
+  transform: var(--apex-menu-arrow-start);
+}
+
+/* Level 2+ arrow: DOWN -> RIGHT (RTL with apex-menu--expand-left) */
+[dir="rtl"] .apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:hover > :is(a, button) .apex-menu__arrow svg,
+[dir="rtl"] .apex-menu--type-basic.apex-menu--expand-left .apex-menu__default ul.apex-menu__submenu li.apex-menu__item--has-children:focus-within > :is(a, button) .apex-menu__arrow svg {
+  transform: var(--apex-menu-arrow-end);
+}
+
+/* ==========================================================================
+   ALIGNMENT VARIANTS
+   ========================================================================== */
+
+.apex-menu--type-basic.apex-menu--align-center .apex-menu__default {
+  justify-content: center;
+}
+
+.apex-menu--type-basic.apex-menu--align-end .apex-menu__default {
+  justify-content: flex-end;
+}
+
+.apex-menu--type-basic.apex-menu--align-justify .apex-menu__default {
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   HIDE ARROWS VARIANT
+   ========================================================================== */
+
+.apex-menu--type-basic.apex-menu--hide-arrows .apex-menu__default .apex-menu__toggler-icon {
+  display: none;
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+@media print {
+  .apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu {
+    position: static;
+    display: flex !important;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: none;
+  }
+
+  .apex-menu--type-basic .apex-menu__default .apex-menu__toggler {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu,
+  .apex-menu--type-basic .apex-menu__default .apex-menu__toggler-icon svg,
+  .apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, span, button) {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu {
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+
+  .apex-menu--type-basic .apex-menu__default :is(a, button):focus-visible {
+    outline-width: var(--apex-border-thick);
+    outline-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, span, button) {
+    color: LinkText;
+  }
+
+  .apex-menu--type-basic .apex-menu__default ul.apex-menu__submenu {
+    border: var(--apex-border-thin) solid CanvasText;
+    background-color: Canvas;
+    box-shadow: none;
+  }
+
+  .apex-menu--type-basic .apex-menu__default :is(a, button):focus-visible {
+    outline-color: Highlight;
+  }
+
+  .apex-menu--type-basic .apex-menu__default li.apex-menu__item > :is(a, button):hover {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+
+} /* end @layer apex.components */

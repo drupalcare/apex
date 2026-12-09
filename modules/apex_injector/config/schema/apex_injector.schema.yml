@@ -1,0 +1,30 @@
+# Schema for apex_injector theme settings.
+#
+# File-based storage architecture:
+# - Code content is stored in files (public://apex_injector/)
+# - Only the enable flags are stored in config
+# - Files: inline.css, dynamic.css, dynamic.js
+#
+# This keeps large code blocks out of the database and config exports.
+
+apex_apex_injector.theme_settings:
+  type: mapping
+  mapping:
+    # Enable/disable flags for each injector type.
+    injector__css_inline_on:
+      type: boolean
+      label: 'Enable inline CSS injector'
+      default_value: false
+
+    injector__css_dynamic_on:
+      type: boolean
+      label: 'Enable dynamic CSS file injector'
+      default_value: false
+
+    injector__js_dynamic_on:
+      type: boolean
+      label: 'Enable dynamic JS file injector'
+      default_value: false
+
+    # No content-hash or timestamp keys: cache busting is core's asset query
+    # string, which apex.css.file_manager resets on every write.

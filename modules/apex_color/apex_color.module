@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * APEX Color module.
+ *
+ * Hooks are in src/Hook/ApexColorHooks.php; theme settings form integration
+ * uses event subscribers.
+ *
+ * CSS regeneration is triggered by the ThemeSettingsSubscriber submit
+ * handler, not ConfigEvents::SAVE, which core does not reliably dispatch for
+ * theme settings.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_cache_flush().
+ *
+ * Procedural wrapper, required during cache rebuild bootstrap. The try/catch
+ * covers a stale compiled container (services.yml changed before a rebuild).
+ */
+function apex_color_cache_flush(): void {
+  if (\Drupal::hasService('apex_color.css_generator')) {
+    try {
+      \Drupal::service('apex_color.css_generator')->regenerate(TRUE);
+    }
+    catch (\Exception) {
+      // Skip; RegionColorCssService::attach() regenerates on the next request.
+    }
+  }
+}

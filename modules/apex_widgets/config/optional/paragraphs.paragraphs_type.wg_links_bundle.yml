@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_links_bundle
+label: 'Link list'
+icon_uuid: null
+icon_default: null
+description: 'A list of labelled links with optional notes in one of five layouts: rows, chips, inline, legend or an A to Z index.'
+behavior_plugins: {  }

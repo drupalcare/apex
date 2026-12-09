@@ -1,0 +1,6 @@
+# Feature: Breadcrumb horizontal scrolling.
+# Only loaded when breadcrumb__scroll_on is enabled.
+breadcrumb-scroll:
+  css:
+    component:
+      css/breadcrumb-scroll.css: {}

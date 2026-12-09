@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_dates_place
+    - paragraphs.paragraphs_type.wg_dates_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_dates_bundle.wg_content_dates_place
+field_name: wg_content_dates_place
+entity_type: paragraph
+bundle: wg_dates_bundle
+label: Place
+description: 'Optional. Where it takes place, shown under the dates.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

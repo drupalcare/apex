@@ -1,0 +1,74 @@
+/**
+ * @file
+ * Region block alignment feature.
+ *
+ * Provides center and right alignment options for blocks within regions.
+ * Loaded only when a non-default alignment is configured. No breakpoint:
+ * the layout module's grid collapse handles responsive behavior.
+ *
+ * BEM: .apex-style-region-align--[center|right]
+ * Applied to: .apex-region-slot__inner elements via preprocess variables.
+ *
+ * @package Drupal\apex_style
+ */
+
+/* ==========================================================================
+   APEX Style: Region Block Alignment
+   Pattern: .apex-style-region-align--[modifier]
+   ========================================================================== */
+
+/* Center alignment. */
+#apex-page .apex-region-slot__inner.apex-style-region-align--center {
+  text-align: center;
+}
+
+/* Right alignment. */
+#apex-page .apex-region-slot__inner.apex-style-region-align--right {
+  text-align: end;
+}
+
+/* Menu alignment within centered regions. */
+#apex-page .apex-region-slot__inner.apex-style-region-align--center .apex-menu__menubar {
+  justify-content: center;
+}
+
+/* Menu alignment within right-aligned regions. */
+#apex-page .apex-region-slot__inner.apex-style-region-align--right .apex-menu__menubar {
+  justify-content: end;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Reset alignment to start for readability.
+   -------------------------------------------------------------------------- */
+@media print {
+  #apex-page .apex-region-slot__inner.apex-style-region-align--center,
+  #apex-page .apex-region-slot__inner.apex-style-region-align--right {
+    text-align: start;
+  }
+
+  #apex-page .apex-region-slot__inner.apex-style-region-align--center .apex-menu__menubar,
+  #apex-page .apex-region-slot__inner.apex-style-region-align--right .apex-menu__menubar {
+    justify-content: start;
+  }
+}

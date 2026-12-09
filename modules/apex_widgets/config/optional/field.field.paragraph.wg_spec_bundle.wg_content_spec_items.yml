@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_spec_items
+    - paragraphs.paragraphs_type.wg_spec_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_spec_bundle.wg_content_spec_items
+field_name: wg_content_spec_items
+entity_type: paragraph
+bundle: wg_spec_bundle
+label: Rows
+description: 'Each row is a term and its description.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_definition

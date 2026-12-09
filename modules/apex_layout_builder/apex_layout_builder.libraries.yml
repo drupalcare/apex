@@ -1,0 +1,15 @@
+# Layout Builder layout styles.
+# Lazy-loaded in Twig templates per layout.
+layouts:
+  css:
+    component:
+      css/components/apex-layout-builder.css: {}
+
+# Admin styles for Layout Builder editing page.
+admin:
+  css:
+    theme:
+      css/admin/admin-layout-builder.css: {}
+  dependencies:
+    # Reads --apex-admin-border-*/-radius-*/-duration-*.
+    - apex/admin-tokens

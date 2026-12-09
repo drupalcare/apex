@@ -1,0 +1,9 @@
+icon-admin:
+  css:
+    theme:
+      css/icon-admin.css: {}
+
+icon-front:
+  css:
+    component:
+      css/menu-icon.css: {}

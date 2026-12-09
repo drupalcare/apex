@@ -1,0 +1,10 @@
+name: 'APEX'
+type: module
+description: 'Core services and functionality for APEX theme and its sub-themes. Provides theme detection, region management, color schemes, and layout services.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+# Dependencies
+dependencies:
+  - drupal:system

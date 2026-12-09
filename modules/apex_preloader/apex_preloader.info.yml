@@ -1,0 +1,11 @@
+name: 'APEX Preloader'
+type: module
+description: 'Shows a full-page preloader with configurable spinner, timing, and visibility (hide below viewport width).'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  - drupal:filter

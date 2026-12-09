@@ -1,0 +1,133 @@
+# Color Scheme entity routes.
+#
+# All four surfaces are here, including add/edit, so creating a scheme does not
+# need the optional AI module; apex_ai_gateway only alters this module's form.
+entity.color_scheme.collection:
+  path: '/admin/config/apex/color-schemes'
+  defaults:
+    _title: 'Color Schemes'
+    _entity_list: 'color_scheme'
+  requirements:
+    _permission: 'view color schemes'
+  options:
+    _admin_route: TRUE
+
+entity.color_scheme.add_form:
+  path: '/admin/config/apex/color-schemes/add'
+  defaults:
+    _entity_form: 'color_scheme.add'
+    _title: 'Create Color Scheme'
+  options:
+    _admin_route: TRUE
+  requirements:
+    _permission: 'create color schemes'
+
+entity.color_scheme.edit_form:
+  path: '/admin/config/apex/color-schemes/{color_scheme}/edit'
+  defaults:
+    _entity_form: 'color_scheme.edit'
+    _title: 'Edit Color Scheme'
+  options:
+    _admin_route: TRUE
+    parameters:
+      color_scheme:
+        type: entity:color_scheme
+  requirements:
+    _entity_access: 'color_scheme.update'
+
+# AI-backed generation. Both spend the site owner's API budget, so both need a
+# real permission. They 503 when no AI transport is installed or configured.
+#
+# There is no color-harmony endpoint: the harmony button is a Form API Ajax
+# callback reading its own form, since the base color is the scheme's Primary.
+apex_schemes.ai_generate:
+  path: '/admin/config/apex/color-schemes/ajax/generate'
+  defaults:
+    _controller: '\Drupal\apex_schemes\Controller\SchemeAiController::generateFromPrompt'
+  methods: [POST]
+  options:
+    _admin_route: TRUE
+  requirements:
+    _permission: 'use ai color generation'
+    _csrf_request_header_token: 'TRUE'
+
+apex_schemes.ai_from_image:
+  path: '/admin/config/apex/color-schemes/ajax/from-image'
+  defaults:
+    _controller: '\Drupal\apex_schemes\Controller\SchemeAiController::generateFromImage'
+  methods: [POST]
+  options:
+    _admin_route: TRUE
+  requirements:
+    _permission: 'use ai color generation'
+    _csrf_request_header_token: 'TRUE'
+
+entity.color_scheme.delete_form:
+  path: '/admin/config/apex/color-schemes/{color_scheme}/delete'
+  defaults:
+    _entity_form: 'color_scheme.delete'
+    _title: 'Delete Color Scheme'
+  options:
+    _admin_route: TRUE
+    parameters:
+      color_scheme:
+        type: entity:color_scheme
+  requirements:
+    _entity_access: 'color_scheme.delete'
+
+# Color Scheme Rule routes.
+entity.color_scheme_rule.collection:
+  path: '/admin/config/apex/color-scheme-rules'
+  defaults:
+    _title: 'Color Scheme Rules'
+    _entity_list: 'color_scheme_rule'
+  requirements:
+    _custom_access: 'apex_schemes.access_check:access'
+  options:
+    _admin_route: TRUE
+
+entity.color_scheme_rule.add_form:
+  path: '/admin/config/apex/color-scheme-rules/add'
+  defaults:
+    _entity_form: 'color_scheme_rule.add'
+    _title: 'Add Color Scheme Rule'
+  options:
+    _admin_route: TRUE
+  requirements:
+    _permission: 'create color scheme rules'
+    _custom_access: 'apex_schemes.access_check:access'
+
+entity.color_scheme_rule.edit_form:
+  path: '/admin/config/apex/color-scheme-rules/{color_scheme_rule}/edit'
+  defaults:
+    _entity_form: 'color_scheme_rule.edit'
+    _title: 'Edit Color Scheme Rule'
+  options:
+    _admin_route: TRUE
+  requirements:
+    _entity_access: 'color_scheme_rule.update'
+    _custom_access: 'apex_schemes.access_check:access'
+
+entity.color_scheme_rule.delete_form:
+  path: '/admin/config/apex/color-scheme-rules/{color_scheme_rule}/delete'
+  defaults:
+    _entity_form: 'color_scheme_rule.delete'
+    _title: 'Delete Color Scheme Rule'
+  options:
+    _admin_route: TRUE
+  requirements:
+    _entity_access: 'color_scheme_rule.delete'
+    _custom_access: 'apex_schemes.access_check:access'
+
+# Hover and focus contrast check of the active scheme (2026-10-24). A front-end
+# route on purpose: the check must run with the site theme's own CSS, which the
+# admin theme does not load.
+apex_schemes.scheme_check:
+  path: '/apex-schemes/check'
+  defaults:
+    _controller: '\Drupal\apex_schemes\Controller\SchemeCheckController::page'
+    _title: 'Check the active scheme'
+  requirements:
+    _permission: 'administer color schemes'
+  options:
+    _admin_route: FALSE

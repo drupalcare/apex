@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_search_bundle
+label: 'Search form'
+icon_uuid: null
+icon_default: null
+description: 'A search box that sends the visitor to a results page on this site, with an optional choice list and shortcut buttons. Stores nothing.'
+behavior_plugins: {  }

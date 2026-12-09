@@ -1,0 +1,60 @@
+# APEX Schemes Libraries
+#
+# Color scheme libraries are created dynamically via hook_library_info_build().
+# Predefined schemes are generated from YAML templates in scheme_templates/,
+# one style sheet per page mode and region-background set, and only for the
+# selections in use (ColorSchemeNegotiatorInterface::usedSelections()). Each
+# becomes a library named by ColorSchemeRegistry::getLibraryName():
+#   apex_schemes/{scheme-id}--{mode}--{ground-set}
+#   apex_schemes/corporate-blue--dark--saturated
+#   etc.
+#
+# Custom schemes from apex_ai_gateway become:
+#   apex_schemes/custom--{scheme_id}
+#
+# All scheme libraries have weight 998 to load before region colors (999).
+
+# Admin JS + CSS for the scheme add/edit form (32-region accordion).
+# Attached by ColorSchemeEditForm; apex_ai_gateway's AI panel needs nothing extra.
+scheme-form:
+  css:
+    theme:
+      css/admin/admin-scheme-form.css: {}
+  js:
+    js/admin-scheme-form.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings
+    - apex/admin-color-picker
+
+# Scheme picker ships as the apex_schemes:picker SDC
+# (core/components.apex_schemes--picker). Its CSS + JS live inside the
+# component folder and are auto-attached when the SDC renders via the
+# SchemePicker FormElement plugin.
+
+# Admin CSS for scheme selection. CSS only: the category select and hidden
+# active-scheme field left the form when the picker became the
+# apex_schemes:picker SDC, and SchemePickerMigrationLeftoverDriftTest fails if
+# either selector returns.
+admin:
+  css:
+    theme:
+      css/admin/admin-schemes.css: {}
+  dependencies:
+    # Reads --apex-admin-border/-bg/-text-*.
+    - apex/admin-tokens
+
+# Hover and focus contrast check of the active scheme, on /apex-schemes/check.
+# hover-check.js is the one copy of the check (the repo's tools/hover-check
+# links to it).
+scheme-check:
+  css:
+    theme:
+      css/scheme-check.css: {}
+  js:
+    js/hover-check.js: {}
+    js/scheme-check.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

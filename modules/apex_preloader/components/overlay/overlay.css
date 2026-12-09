@@ -1,0 +1,480 @@
+/**
+ * @file
+ * APEX preloader overlay SDC styles.
+ *
+ * BEM .apex-preloader, uses --apex-preloader-* tokens injected from PHP
+ * (ApexPreloaderHooks::preprocessHtml via ApexInlineCssInjector). Scoped
+ * under html.apex-preloader-enabled. Navigation-aware (scroll lock,
+ * instant-show, removed). RTL-safe, reduced-motion + high-contrast +
+ * forced-colors + print media queries present. Tokens only, no
+ * hardcoded values.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* Scroll lock when active (JS adds .apex-preloader-active to html). */
+html.apex-preloader-enabled.apex-preloader-active body {
+  overflow: hidden;
+}
+
+/* Base overlay (all styles): fixed full viewport, flex center, fade transition. */
+html.apex-preloader-enabled .apex-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--apex-z-preloader);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  visibility: visible;
+  background-color: var(--apex-preloader-bg);
+  color: var(--apex-preloader-spinner);
+  pointer-events: auto;
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out);
+  will-change: opacity;
+  backface-visibility: hidden;
+}
+
+/* No transition when showing (e.g. on link click) so overlay appears instantly. */
+html.apex-preloader-enabled .apex-preloader.apex-preloader--instant-show {
+  transition: none;
+}
+
+/* Fade out when hiding; override instant-show so transition runs. */
+html.apex-preloader-enabled .apex-preloader.apex-preloader--is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+html.apex-preloader-enabled .apex-preloader.apex-preloader--removed {
+  display: none !important;
+}
+
+html.apex-preloader-enabled .apex-preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apex-space-m);
+  padding: var(--apex-space-l);
+}
+
+html.apex-preloader-enabled .apex-preloader__loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modern dots spinner: six dots travel left-right (original: 3s, ease-in-out). */
+html.apex-preloader-enabled .apex-preloader__dots {
+  position: relative;
+  inline-size: 15.625rem;
+  block-size: 1.25rem;
+}
+
+html.apex-preloader-enabled .apex-preloader__dot {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--apex-preloader-spinner);
+  box-shadow: 0 0 0 var(--apex-border-thin) var(--apex-preloader-bg);
+  animation: apex-preloader-dots 3s var(--apex-ease-in-out) infinite;
+  box-sizing: border-box;
+}
+
+html.apex-preloader-enabled .apex-preloader__dot:nth-child(1) { animation-delay: 0.5s; }
+html.apex-preloader-enabled .apex-preloader__dot:nth-child(2) { animation-delay: 0.4s; }
+html.apex-preloader-enabled .apex-preloader__dot:nth-child(3) { animation-delay: 0.3s; }
+html.apex-preloader-enabled .apex-preloader__dot:nth-child(4) { animation-delay: 0.2s; }
+html.apex-preloader-enabled .apex-preloader__dot:nth-child(5) { animation-delay: 0.1s; }
+html.apex-preloader-enabled .apex-preloader__dot:nth-child(6) { animation-delay: 0s; }
+
+@keyframes apex-preloader-dots {
+  15% {
+    transform: translateX(0);
+  }
+
+  45% {
+    transform: translateX(14.375rem);
+  }
+
+  65% {
+    transform: translateX(14.375rem);
+  }
+
+  95% {
+    transform: translateX(0);
+  }
+}
+
+/*
+ * Animation variants - the "Animation" setting (preloader__animation).
+ *
+ * overlay.twig emits .apex-preloader--animation-{spinner,pulse,bar,fade-scale}.
+ * The three variants re-use the same six dots and only change the layout and
+ * the keyframes. Loop length is a component-scoped custom property, never
+ * :root; the shared --apex-duration-* tokens top out at 300ms, which is a
+ * transition, not a loader loop.
+ */
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dots {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apex-space-2xs);
+  inline-size: auto;
+  block-size: auto;
+}
+
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dot {
+  position: static;
+  animation-duration: var(--apex-preloader-loop);
+  animation-timing-function: var(--apex-ease-in-out);
+  animation-iteration-count: infinite;
+}
+
+/* Pulse: dots hold position and breathe in opacity, staggered. */
+html.apex-preloader-enabled .apex-preloader--animation-pulse .apex-preloader__dots {
+  --apex-preloader-loop: 1.4s;
+}
+
+html.apex-preloader-enabled .apex-preloader--animation-pulse .apex-preloader__dot {
+  animation-name: apex-preloader-pulse;
+}
+
+@keyframes apex-preloader-pulse {
+  0%,
+  100% {
+    opacity: var(--apex-opacity-disabled);
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Bar: the dots become a row of pills that rise in sequence. */
+html.apex-preloader-enabled .apex-preloader--animation-bar .apex-preloader__dots {
+  --apex-preloader-loop: 1.2s;
+}
+
+html.apex-preloader-enabled .apex-preloader--animation-bar .apex-preloader__dot {
+  inline-size: var(--apex-space-2xs);
+  block-size: var(--apex-space-l);
+  border-radius: var(--apex-radius-full);
+  animation-name: apex-preloader-bar;
+}
+
+@keyframes apex-preloader-bar {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: var(--apex-opacity-secondary);
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Fade & scale: dots swell and fade together, staggered. */
+html.apex-preloader-enabled .apex-preloader--animation-fade-scale .apex-preloader__dots {
+  --apex-preloader-loop: 1.6s;
+}
+
+html.apex-preloader-enabled .apex-preloader--animation-fade-scale .apex-preloader__dot {
+  animation-name: apex-preloader-fade-scale;
+}
+
+@keyframes apex-preloader-fade-scale {
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: var(--apex-opacity-disabled);
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/*
+ * Stagger for all three variants. Specificity (0,4,1) deliberately beats the
+ * base six-dot delays at (0,3,1) - the travel animation's delays run 0.5s
+ * down to 0s for a 3s loop and read backwards on a short loop.
+ */
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dot:nth-child(1) { animation-delay: 0s; }
+
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dot:nth-child(2) { animation-delay: 0.1s; }
+
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dot:nth-child(3) { animation-delay: 0.2s; }
+
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dot:nth-child(4) { animation-delay: 0.3s; }
+
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dot:nth-child(5) { animation-delay: 0.4s; }
+
+html.apex-preloader-enabled :is(
+  .apex-preloader--animation-pulse,
+  .apex-preloader--animation-bar,
+  .apex-preloader--animation-fade-scale
+) .apex-preloader__dot:nth-child(6) { animation-delay: 0.5s; }
+
+html.apex-preloader-enabled .apex-preloader__text {
+  font-size: var(--apex-preloader-text-size);
+  font-weight: var(--apex-font-semibold);
+  color: var(--apex-preloader-spinner);
+}
+
+html.apex-preloader-enabled .apex-preloader__logo {
+  max-inline-size: var(--apex-preloader-logo-width, var(--apex-space-3xl));
+  max-block-size: var(--apex-preloader-logo-height, var(--apex-space-3xl));
+  object-fit: contain;
+  opacity: var(--apex-preloader-logo-opacity, 1);
+}
+
+/* Logo + text: hero block (logo above text). */
+html.apex-preloader-enabled .apex-preloader__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--apex-space-s);
+}
+
+html.apex-preloader-enabled .apex-preloader__hero-logo {
+  max-inline-size: var(--apex-preloader-logo-width, var(--apex-space-3xl));
+  max-block-size: var(--apex-preloader-logo-height, var(--apex-space-3xl));
+  object-fit: contain;
+  opacity: var(--apex-preloader-logo-opacity, 1);
+}
+
+html.apex-preloader-enabled .apex-preloader__hero-text {
+  font-size: var(--apex-preloader-text-size);
+  font-weight: var(--apex-font-semibold);
+  color: var(--apex-preloader-spinner);
+}
+
+html.apex-preloader-enabled .apex-preloader__message {
+  max-inline-size: 45ch;
+  text-align: center;
+  font-size: var(--apex-text-xs);
+  color: var(--apex-preloader-spinner);
+}
+
+html.apex-preloader-enabled .apex-preloader__message--above {
+  order: -1;
+}
+
+/* Dynamic progress: bar + percentage below, centered. */
+html.apex-preloader-enabled .apex-preloader__progress {
+  inline-size: 100%;
+  max-inline-size: 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2xs);
+}
+
+/* Bar and percentage: bar on top, percentage centered below. */
+html.apex-preloader-enabled .apex-preloader__progress-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--apex-space-2xs);
+  inline-size: 100%;
+}
+
+/* Fancy pill-style track: full-width bar, rounded, subtle inset depth. */
+html.apex-preloader-enabled .apex-preloader__progress-bar {
+  display: block;
+  block-size: var(--apex-space-s);
+  min-block-size: var(--apex-space-2xs);
+  inline-size: 100%;
+  background-color: color-mix(in srgb, var(--apex-preloader-spinner) 18%, var(--apex-preloader-bg));
+  border-radius: var(--apex-radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--apex-preloader-spinner) 10%, transparent);
+}
+
+/* Fill: pill shape, text color, smooth transition. */
+html.apex-preloader-enabled .apex-preloader__progress-fill {
+  display: block;
+  block-size: 100%;
+  inline-size: 0;
+  max-inline-size: 100%;
+  background-color: var(--apex-preloader-spinner);
+  border-radius: var(--apex-radius-full);
+  transition: inline-size var(--apex-duration-fast) var(--apex-ease-out);
+}
+
+html.apex-preloader-enabled .apex-preloader__percentage {
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  color: var(--apex-preloader-spinner);
+  text-align: center;
+  letter-spacing: var(--apex-tracking-wider);
+}
+
+/* Exit transitions (JS adds .apex-preloader--is-hidden). Slide variants need transform in transition. */
+html.apex-preloader-enabled .apex-preloader--transition-slide-up.apex-preloader--is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+html.apex-preloader-enabled .apex-preloader--transition-slide-down.apex-preloader--is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+/* Exit transition: slide left. */
+html.apex-preloader-enabled .apex-preloader--transition-slide-left {
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+  will-change: opacity, transform;
+}
+
+html.apex-preloader-enabled .apex-preloader--transition-slide-left.apex-preloader--is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-100%);
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+/* Exit transition: slide right. */
+html.apex-preloader-enabled .apex-preloader--transition-slide-right {
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+  will-change: opacity, transform;
+}
+
+html.apex-preloader-enabled .apex-preloader--transition-slide-right.apex-preloader--is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+/* Exit transition: zoom out. */
+html.apex-preloader-enabled .apex-preloader--transition-zoom-out {
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+  will-change: opacity, transform;
+}
+
+html.apex-preloader-enabled .apex-preloader--transition-zoom-out.apex-preloader--is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.8);
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), transform var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+/* Exit transition: blur. */
+html.apex-preloader-enabled .apex-preloader--transition-blur {
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), filter var(--apex-duration-slow) var(--apex-ease-out);
+  will-change: opacity, filter;
+}
+
+html.apex-preloader-enabled .apex-preloader--transition-blur.apex-preloader--is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  filter: blur(var(--apex-px12));
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out), visibility var(--apex-duration-slow) var(--apex-ease-out), filter var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+/* Reduced motion: no overlay transition, no dot animation. */
+@media (prefers-reduced-motion: reduce) {
+  html.apex-preloader-enabled .apex-preloader {
+    transition: none;
+  }
+
+  /*
+   * Specificity (0,4,1) outranks the animation-variant rules above; a media
+   * query adds none, so a plain .apex-preloader__dot rule would lose and the
+   * variants would keep animating.
+   */
+  html.apex-preloader-enabled .apex-preloader .apex-preloader__dot:nth-child(n) {
+    animation: none;
+    opacity: var(--apex-opacity-secondary);
+  }
+
+  html.apex-preloader-enabled .apex-preloader__progress-fill {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  html.apex-preloader-enabled .apex-preloader {
+    border: var(--apex-border-medium) solid currentcolor;
+  }
+}
+
+@media (forced-colors: active) {
+  html.apex-preloader-enabled .apex-preloader {
+    background-color: Canvas;
+    color: CanvasText;
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+
+  html.apex-preloader-enabled .apex-preloader__dot {
+    background-color: CanvasText;
+  }
+
+  html.apex-preloader-enabled .apex-preloader__progress-bar {
+    background-color: Canvas;
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+
+  html.apex-preloader-enabled .apex-preloader__progress-fill {
+    background-color: Highlight;
+  }
+}
+
+@media print {
+  html.apex-preloader-enabled .apex-preloader {
+    display: none !important;
+  }
+}
+
+} /* end @layer apex.components */

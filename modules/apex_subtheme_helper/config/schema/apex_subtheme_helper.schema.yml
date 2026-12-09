@@ -1,0 +1,16 @@
+apex_subtheme_helper.recipe_pages:
+  type: config_object
+  label: 'Pages a demo recipe sets as the front, access denied and not found pages'
+  mapping:
+    front:
+      type: uuid
+      label: 'UUID of the node used as the front page'
+      nullable: true
+    '403':
+      type: uuid
+      label: 'UUID of the node used as the access denied (403) page'
+      nullable: true
+    '404':
+      type: uuid
+      label: 'UUID of the node used as the not found (404) page'
+      nullable: true

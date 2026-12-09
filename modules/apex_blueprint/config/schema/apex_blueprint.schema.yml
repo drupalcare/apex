@@ -1,0 +1,5 @@
+# Schema for apex_blueprint theme settings (stored in apex_theme.settings).
+# The blueprint module adds a visualization to the theme settings form
+# but does not store any theme settings of its own.
+# This file is a placeholder for future settings.
+# @see docs/requirements/naming.md

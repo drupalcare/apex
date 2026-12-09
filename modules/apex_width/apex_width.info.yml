@@ -1,0 +1,11 @@
+name: 'APEX Width'
+type: module
+description: 'Provides custom width controls for APEX theme. Configure site-wide, per-content-type, and per-content-item width settings with flexible px/rem units.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  - drupal:node

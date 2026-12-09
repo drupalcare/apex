@@ -1,0 +1,41 @@
+# APEX color field definitions (config/install/apex_color.fields.yml).
+# Source of truth for the per-region color attributes, read by
+# ColorFieldDefinitionProvider and ColorAttributeProvider.
+apex_color.fields:
+  type: config_object
+  label: 'APEX Color field definitions'
+  mapping:
+    # All color attribute keys with their UI labels, in display order.
+    fields:
+      type: sequence
+      label: 'Color attribute labels'
+      sequence:
+        type: label
+        label: 'Attribute label'
+    # There is deliberately no `defaults` key (unset means omit); see
+    # config/install/apex_color.fields.yml.
+    # Attributes grouped by UI category. The inner sequence carries ids only;
+    # labels are declared once, in `fields:` above.
+    fields_by_category:
+      type: sequence
+      label: 'Fields grouped by category'
+      sequence:
+        type: sequence
+        label: 'Category attributes'
+        sequence:
+          type: string
+          label: 'Attribute ID'
+    # Legend row: human label + swatch color per category.
+    category_legend:
+      type: sequence
+      label: 'Category legend'
+      sequence:
+        type: mapping
+        label: 'Legend entry'
+        mapping:
+          label:
+            type: label
+            label: 'Category label'
+          color:
+            type: string
+            label: 'Swatch color'

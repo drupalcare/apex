@@ -1,0 +1,370 @@
+/**
+ * @file
+ * apex_menu_badge:badge SDC styles.
+ *
+ * Self-contained rules for the <span class="apex-menu__badge"> wrapper:
+ *   - tokens (sizing, colors, border, transition, gap), declared on the
+ *     badge's own elements rather than :root: the menu item that
+ *     carries a badge, whose link reads the gap, and the badge itself for
+ *     callers that render the SDC outside a menu item
+ *   - dark-mode token overrides
+ *   - base .apex-menu__badge + .apex-menu__badge__text
+ * - type variants (.apex-menu__badge--{new|updated|sale|...|custom})
+ *   - style variants (.apex-menu__badge--style-{pill|square|outline|dot})
+ *   - outline-type combos for border/color pairing
+ *   - per-badge inline CSS variable hooks
+ *   - pulse animation keyframes + opt-in class
+ *
+ * Item-layout integration (`.apex-menu__item--has-badge`, menu-type
+ * adjustments, icon+badge combos, hover scale) lives in
+ * `apex_menu_badge/badge-front` (`css/menu-badge.css`).
+ */
+
+@layer apex.components {
+.apex-menu__item--has-badge,
+.apex-menu__badge {
+  /* Badge sizing */
+  --apex-menu-badge-font-size: 0.6875rem; /* 11px */
+  --apex-menu-badge-font-weight: 600;
+  --apex-menu-badge-line-height: 1;
+  --apex-menu-badge-padding-block: 0.1875rem; /* 3px */
+  --apex-menu-badge-padding-inline: var(--apex-px6); /* 6px */
+  --apex-menu-badge-border-radius: var(--apex-radius-md); /* 4px */
+  --apex-menu-badge-gap: var(--apex-px6); /* Gap between text and badge */
+
+  /* Animation */
+  --apex-menu-badge-transition: all var(--apex-duration-normal) var(--apex-ease-out);
+
+  /* Badge type colors - Background. Every pair below clears WCAG AA 4.5:1
+     against its text color: badge text is small, so 3:1 does not apply. */
+  --apex-menu-badge-new-bg: #047857;
+  --apex-menu-badge-updated-bg: #2563eb;
+  --apex-menu-badge-sale-bg: #dc2626;
+  --apex-menu-badge-hot-bg: #c2410c;
+  --apex-menu-badge-popular-bg: #7c3aed;
+  --apex-menu-badge-beta-bg: #4f46e5;
+  --apex-menu-badge-coming-soon-bg: #64748b;
+  --apex-menu-badge-limited-bg: #be185d;
+  --apex-menu-badge-featured-bg: #eab308;
+  /* The custom badge follows the active SCHEME (2026-10-24): its ground is the
+     region's menu text colour and its text the region's background, a pair
+     every scheme (built-in or created) already holds at AA. The greys are the
+     fallback outside an APEX region. */
+  --apex-menu-badge-custom-bg: var(--r-menu-text, #6b7280);
+
+  /* Badge type colors - Text (ensure WCAG contrast) */
+  --apex-menu-badge-new-color: #fff;
+  --apex-menu-badge-updated-color: #fff;
+  --apex-menu-badge-sale-color: #fff;
+  --apex-menu-badge-hot-color: #fff;
+  --apex-menu-badge-popular-color: #fff;
+  --apex-menu-badge-beta-color: #fff;
+  --apex-menu-badge-coming-soon-color: #fff;
+  --apex-menu-badge-limited-color: #fff;
+  --apex-menu-badge-featured-color: #1a1a1a;
+  --apex-menu-badge-custom-color: var(--r-background, #fff);
+
+  /* Outline style border colors */
+  --apex-menu-badge-outline-border-width: var(--apex-border-thin);
+}
+
+@media (prefers-color-scheme: dark) {
+  .apex-menu__item--has-badge,
+  .apex-menu__badge {
+    --apex-menu-badge-new-bg: #047857;
+    --apex-menu-badge-updated-bg: #2563eb;
+    --apex-menu-badge-sale-bg: #dc2626;
+    --apex-menu-badge-hot-bg: #c2410c;
+    --apex-menu-badge-popular-bg: #7c3aed;
+    --apex-menu-badge-beta-bg: #4f46e5;
+    --apex-menu-badge-coming-soon-bg: #475569;
+    --apex-menu-badge-limited-bg: #db2777;
+    --apex-menu-badge-featured-bg: #ca8a04;
+    --apex-menu-badge-custom-bg: var(--r-menu-text, #4b5563);
+  }
+}
+
+.apex-menu__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-block: var(--apex-menu-badge-padding-block);
+  padding-inline: var(--apex-menu-badge-padding-inline);
+  font-size: var(--apex-menu-badge-font-size);
+  font-weight: var(--apex-menu-badge-font-weight);
+  line-height: var(--apex-menu-badge-line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border-radius: var(--apex-menu-badge-border-radius);
+  transition: var(--apex-menu-badge-transition);
+  vertical-align: middle;
+
+  /* Prevent badge from affecting link underline */
+  text-decoration: none !important;
+}
+
+.apex-menu__badge__text {
+  display: block;
+}
+
+/* ==========================================================================
+   Badge Type Variants
+   ========================================================================== */
+
+.apex-menu__badge--new {
+  background-color: var(--apex-menu-badge-new-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-new-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--updated {
+  background-color: var(--apex-menu-badge-updated-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-updated-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--sale {
+  background-color: var(--apex-menu-badge-sale-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-sale-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--hot {
+  background-color: var(--apex-menu-badge-hot-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-hot-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--popular {
+  background-color: var(--apex-menu-badge-popular-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-popular-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--beta {
+  background-color: var(--apex-menu-badge-beta-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-beta-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--coming_soon {
+  background-color: var(--apex-menu-badge-coming-soon-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-coming-soon-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--limited {
+  background-color: var(--apex-menu-badge-limited-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-limited-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--featured {
+  background-color: var(--apex-menu-badge-featured-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-featured-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--custom {
+  background-color: var(--apex-menu-badge-custom-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-custom-color);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+/* ==========================================================================
+   Badge Style Variants
+   ========================================================================== */
+
+.apex-menu__badge--style-pill {
+  border-radius: var(--apex-radius-full);
+  padding-inline: var(--apex-px8);
+}
+
+.apex-menu__badge--style-square {
+  border-radius: 0;
+}
+
+.apex-menu__badge--style-outline {
+  background-color: transparent;
+  border-width: var(--apex-menu-badge-outline-border-width);
+  border-style: solid;
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--new {
+  border-color: var(--apex-menu-badge-new-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-new-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--updated {
+  border-color: var(--apex-menu-badge-updated-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-updated-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--sale {
+  border-color: var(--apex-menu-badge-sale-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-sale-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--hot {
+  border-color: var(--apex-menu-badge-hot-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-hot-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--popular {
+  border-color: var(--apex-menu-badge-popular-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-popular-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--beta {
+  border-color: var(--apex-menu-badge-beta-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-beta-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--coming_soon {
+  border-color: var(--apex-menu-badge-coming-soon-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-coming-soon-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--limited {
+  border-color: var(--apex-menu-badge-limited-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-limited-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--featured {
+  border-color: var(--apex-menu-badge-featured-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-featured-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-outline.apex-menu__badge--custom {
+  border-color: var(--apex-menu-badge-custom-bg);
+
+  --apex-menu-badge-fg: var(--apex-menu-badge-custom-bg);
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge--style-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  min-width: 0.5rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   Custom Inline Styles Support
+   Callers set --apex-menu-badge-font-size / --bg / --color via the
+   inline `style` attribute; the SDC reads them through these hooks.
+   ========================================================================== */
+
+.apex-menu__badge[style*="--apex-menu-badge-font-size"] {
+  font-size: var(--apex-menu-badge-font-size);
+}
+
+.apex-menu__badge[style*="--apex-menu-badge-bg"] {
+  background-color: var(--apex-menu-badge-bg);
+}
+
+/* An editor background without an editor text colour keeps white text, as
+   before 2026-10-24: the region background colour used for the custom type
+   would be dark text on a dark editor background in a dark region. */
+.apex-menu__badge[style*="--apex-menu-badge-bg"]:not([style*="--apex-menu-badge-color"]) {
+  --apex-menu-badge-fg: #fff;
+
+  color: var(--apex-menu-badge-fg);
+}
+
+.apex-menu__badge[style*="--apex-menu-badge-color"] {
+  /* The editor's own text colour feeds the variable menu-badge.css keeps the
+     badge on in every state, so it wins over the type colour and survives
+     hover (2026-10-24). */
+  --apex-menu-badge-fg: var(--apex-menu-badge-color);
+
+  color: var(--apex-menu-badge-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu__badge {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-menu__badge {
+    border: var(--apex-border-medium) solid currentcolor;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-menu__badge {
+    border: var(--apex-border-thin) solid currentcolor;
+    forced-color-adjust: none;
+  }
+
+  .apex-menu__badge--style-outline {
+    border-width: var(--apex-border-medium);
+  }
+
+  .apex-menu__badge--style-dot {
+    background-color: currentcolor;
+  }
+}
+
+@media print {
+  .apex-menu__badge {
+    border: var(--apex-border-thin) solid var(--apex-print-text);
+    background-color: transparent !important;
+    color: var(--apex-print-text) !important;
+  }
+}
+
+} /* end @layer apex.components */

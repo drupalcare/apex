@@ -1,0 +1,106 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Compare
+description: |
+  Before and after (and an optional third) value of one measure, as one
+  <dl>: each term is a figure's label, each description its value. Each
+  figure is the shape FigurePropsBuilder::props() produces (pinned by
+  ApexWidgetsDefaultsDriftTest). Its CSS is NOT
+  co-located; the template attaches apex_widgets/compare only when `styled`
+  is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - before
+    - after
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    heading:
+      type: string
+      title: Heading
+      description: What is being compared; rendered as a heading when present.
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Level of the heading, 2 to 6. Default 3.
+      enum: [2, 3, 4, 5, 6]
+    before:
+      title: Before
+      type: object
+      required: [value, label]
+      properties:
+        value:
+          type: string
+        prefix:
+          type: string
+        unit:
+          type: string
+        unit_is_word:
+          type: boolean
+        label:
+          type: string
+        source_url:
+          type: string
+        source_date:
+          type: string
+        source_date_label:
+          type: string
+    after:
+      title: After
+      type: object
+      required: [value, label]
+      properties:
+        value:
+          type: string
+        prefix:
+          type: string
+        unit:
+          type: string
+        unit_is_word:
+          type: boolean
+        label:
+          type: string
+        source_url:
+          type: string
+        source_date:
+          type: string
+        source_date_label:
+          type: string
+    third:
+      title: Third value
+      description: Optional, for example a target.
+      type: object
+      required: [value, label]
+      properties:
+        value:
+          type: string
+        prefix:
+          type: string
+        unit:
+          type: string
+        unit_is_word:
+          type: boolean
+        label:
+          type: string
+        source_url:
+          type: string
+        source_date:
+          type: string
+        source_date_label:
+          type: string
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.
+

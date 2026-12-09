@@ -1,0 +1,25 @@
+services:
+  # Event subscriber for theme settings form.
+  apex_overlay_search.theme_settings_subscriber:
+    class: Drupal\apex_overlay_search\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex.form.dimension_field_builder'
+      - '@apex.security.svg_sanitizer'
+      - '@config.factory'
+      - '@apex.form.schema_bound_resolver'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Interface aliases for autowiring.
+  Drupal\apex\Service\ThemeDetectionServiceInterface: '@apex.theme_detection'
+  Drupal\apex\Service\Security\SvgSanitizerInterface: '@apex.security.svg_sanitizer'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_overlay_search.feature_provider:
+    class: Drupal\apex_overlay_search\Feature\ApexOverlaySearchFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

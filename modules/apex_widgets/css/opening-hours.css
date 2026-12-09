@@ -1,0 +1,163 @@
+/**
+ * @file
+ * APEX Widgets - Opening hours.
+ *
+ * Attached from opening-hours.twig only under an APEX theme (rule 12b).
+ * "today": a sentence with a small status mark before it, the notes and a
+ * button. "week": rows of days and hours with a rule between them (the
+ * cultural mockup's hours list). The status mark is decorative; the
+ * sentence says the state in words, so meaning never rests on colour.
+ * Colours are region roles only. No font-size and no line-height (plan
+ * D6). Every side a rule depends on is set.
+ *
+ * BEM: .apex-wg-opening-hours
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-opening-hours {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--apex-space-xs) var(--apex-space-m);
+  margin: 0;
+  padding: 0;
+  color: var(--r-text);
+}
+
+/* ---------- today ---------- */
+
+.apex-wg-opening-hours__today {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-opening-hours__sentence {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-opening-hours--today .apex-wg-opening-hours__sentence::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  margin-inline-end: var(--apex-space-3xs);
+  vertical-align: middle;
+  background-color: var(--r-border);
+  border-radius: 50%;
+}
+
+.apex-wg-opening-hours--open .apex-wg-opening-hours__sentence::before {
+  background-color: var(--r-link);
+}
+
+.apex-wg-opening-hours--closing .apex-wg-opening-hours__sentence::before {
+  background-color: color-mix(in srgb, var(--r-link) 50%, var(--r-background));
+}
+
+.apex-wg-opening-hours--closed .apex-wg-opening-hours__sentence::before {
+  background-color: var(--r-text);
+}
+
+.apex-wg-opening-hours__today .apex-wg-opening-hours__notes {
+  color: var(--r-text);
+}
+
+.apex-wg-opening-hours__action {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  color: var(--r-button-text);
+  background-color: var(--r-button-background);
+  border: var(--apex-border-thin) solid var(--r-button-background);
+  border-radius: var(--apex-radius-md);
+  text-decoration: none;
+}
+
+.apex-wg-opening-hours__action:is(:hover, :focus-visible) {
+  color: var(--r-button-text-hover);
+  background-color: var(--r-button-background-hover);
+  border-color: var(--r-button-background-hover);
+}
+
+/* ---------- week ---------- */
+
+.apex-wg-opening-hours--week {
+  display: block;
+}
+
+.apex-wg-opening-hours__list {
+  margin: 0;
+  padding: 0;
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+}
+
+.apex-wg-opening-hours__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--apex-space-s);
+  margin: 0;
+  padding: var(--apex-space-2xs) 0;
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+}
+
+.apex-wg-opening-hours__days {
+  margin: 0;
+  padding: 0;
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-opening-hours__hours {
+  margin: 0;
+  padding: 0;
+  text-align: end;
+}
+
+.apex-wg-opening-hours--week .apex-wg-opening-hours__notes {
+  margin: var(--apex-space-xs) 0 0 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-opening-hours__action {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-opening-hours__action {
+    border-width: var(--apex-border-medium);
+    text-decoration: underline;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-opening-hours--today .apex-wg-opening-hours__sentence::before {
+    background-color: CanvasText;
+  }
+
+  .apex-wg-opening-hours__action {
+    color: LinkText;
+    border-color: LinkText;
+  }
+}
+} /* end @layer apex.components */

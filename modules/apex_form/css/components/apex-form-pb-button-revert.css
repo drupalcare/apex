@@ -1,0 +1,82 @@
+/**
+ * @file
+ * APEX Form: a button inside a paragraphs_bundles paragraph keeps the theme's colors.
+ *
+ * DELIBERATELY UN-LAYERED, and every value is `revert-layer`.
+ *
+ * paragraphs_bundles ships un-layered CSS on purpose
+ * (css/paragraphs-bundles-base.css, library `paragraphs-bundles`), and an
+ * un-layered declaration beats every `@layer apex.*` rule at any specificity
+ * (CSS Cascade 5, "Cascade Layers"). Its `.paragraphs-bundles .button {
+ * color: inherit; background-color: inherit }` and `.paragraphs-bundles a,
+ * .paragraphs-bundles button { all: unset }` therefore replaced the theme's
+ * button colors inside every PB paragraph; a webform submit computed
+ * transparent. A layered rule here could never win; only an un-layered one can.
+ *
+ * `revert-layer` in an un-layered rule rolls the property back as if every
+ * un-layered declaration for it were removed, to the value the layered rules
+ * give (CSS Cascade 5, 7.4 "Rolling Back Cascade Layers",
+ * https://www.w3.org/TR/css-cascade-5/#revert-layer), so the button takes
+ * exactly what apex_theme gives it (`--r-button-background`). Nothing is
+ * restated (rules 31 and 34): this file holds no value of its own, which
+ * PbButtonRevertDriftTest pins.
+ *
+ * Specificity: both sides are un-layered and either may load first, so this
+ * must win on specificity. Each selector carries `.apex-page`,
+ * `.paragraphs-bundles`, `.button` and the `:not(.pb-ui-btn)` argument, four
+ * classes against PB's two, yet stays below an ID selector.
+ *
+ * What that costs, said plainly (owner's option 1): a button's SURFACE
+ * (`background-color`, including the hover surface PB's editor sets with
+ * `--pb-bg-h`) and its text color now come from the theme, in every state.
+ * An editor's ID-scoped color still wins, but only where it is an ID rule on
+ * the element itself, such as link TEXT color from `--pb-lk`. `.pb-ui-btn` is
+ * PB's own control and is left alone; only `color` and `background-color` are
+ * reverted, on buttons only.
+ *
+ * Loaded as a dependency of the paragraphs_bundles library, added by
+ * ApexFormHooks::libraryInfoAlter() only under an APEX theme and only when
+ * that library exists. Not here, and the owner's to decide in the contrib:
+ * headings, plain links, the bridge's `:where(p, span, div)` color and PB's
+ * layout flex rules.
+ *
+ * @package apex_form
+ */
+
+.apex-page .paragraphs-bundles .button:not(.pb-ui-btn),
+.apex-page .paragraphs-bundles .webform-submission-form :is(input, button)[type="submit"] {
+  background-color: revert-layer;
+  color: revert-layer;
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Nothing to add: the reverted properties take apex_theme's own rules. */
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* The browser forces every color the reverted rules paint. */
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+@media print {
+  /* Nothing here is printed differently. */
+}

@@ -1,0 +1,86 @@
+{#
+/**
+ * @file
+ * apex_social:icons SDC.
+ *
+ * Renders the <ul> container for a social-links list. Skips rendering
+ * entirely when `links` is empty. Includes apex_social:icon once per link.
+ *
+ * Props: see icons.component.yml. The hover modifier is emitted only when
+ * hover != 'scale'; apex-social--brand-colors when color_mode != 'custom';
+ * `data-apex-social-entrance` is presence-only.
+ */
+#}
+{% if links is not empty %}
+
+  {% set _size_values = {small: '1.875rem', medium: '2.5rem', large: '4rem'} %}
+  {% set _gap_values = {small: '0.5rem', medium: '0.75rem', large: '1rem'} %}
+  {% set _icon_size = _size_values[size] ?? _size_values['medium'] %}
+  {% set _icon_gap = _gap_values[size] ?? _gap_values['medium'] %}
+
+  {% set _inline_styles = [
+    '--apex-social-icon-size: ' ~ _icon_size,
+    '--apex-social-gap: ' ~ _icon_gap,
+  ] %}
+  {% if color_mode == 'custom' and custom_color %}
+    {% set _inline_styles = _inline_styles|merge(['--apex-social-override: ' ~ custom_color]) %}
+  {% endif %}
+
+  {% set _classes = [
+    'apex-social',
+    'apex-social__list',
+    'apex-social--' ~ size|clean_class,
+    'apex-social--' ~ style|default('icon_only')|clean_class,
+    hover != 'scale' ? 'apex-social--hover-' ~ hover|clean_class,
+    shape != 'circle' ? 'apex-social--shape-' ~ shape|clean_class,
+    fill != 'none' ? 'apex-social--fill-' ~ fill|clean_class,
+    entrance != 'none' ? 'apex-social--entrance-' ~ entrance|clean_class,
+    tooltip ? 'apex-social--tooltip',
+    color_mode == 'custom' ? 'apex-social--custom-color' : 'apex-social--brand-colors',
+  ]|filter(v => v) %}
+
+  <ul{{ attributes
+    .addClass(_classes)
+    .setAttribute('role', 'list')
+    .setAttribute('aria-label', 'Social media links'|t)
+    .setAttribute('style', _inline_styles|join('; ') ~ ';') }}
+    {%- if entrance != 'none' %} data-apex-social-entrance{% endif -%}
+  >
+    {% for link in links %}
+      {% set _li_classes = [
+        'apex-social__item',
+        'apex-social__item--' ~ link.platform|clean_class,
+      ] %}
+
+      {% set _li_styles = [] %}
+      {% if fill == 'solid' and link.platform != 'custom' %}
+        {% set _li_styles = _li_styles|merge(['--apex-social-platform-color: var(--apex-social-' ~ link.platform|clean_class ~ ')']) %}
+        {# Knock-out color for this platform, see icons.css. #}
+        {% set _li_styles = _li_styles|merge(['--apex-social-glyph: var(--apex-social-' ~ link.platform|clean_class ~ '-glyph)']) %}
+      {% endif %}
+      {% if link.platform == 'custom' and link.brand_color and color_mode != 'custom' %}
+        {% set _li_styles = _li_styles|merge(['--apex-social-custom: ' ~ link.brand_color]) %}
+        {% if fill == 'solid' %}
+          {% set _li_styles = _li_styles|merge(['--apex-social-platform-color: ' ~ link.brand_color]) %}
+          {% set _li_styles = _li_styles|merge(['--apex-social-glyph: var(--apex-social-custom-glyph)']) %}
+        {% endif %}
+      {% endif %}
+
+      <li{{ create_attribute()
+        .addClass(_li_classes)
+        .setAttribute('role', 'listitem')
+        .setAttribute('style', _li_styles ? _li_styles|join('; ') ~ ';' : false) }}>
+        {{- include('apex_social:icon', {
+          platform: link.platform,
+          url: link.url,
+          label: link.label,
+          svg: link.svg,
+          is_email: link.is_email,
+          new_tab: link.new_tab,
+          style: style|default('icon_only'),
+          show_tooltip: tooltip,
+        }, false) -}}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

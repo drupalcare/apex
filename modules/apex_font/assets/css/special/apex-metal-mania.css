@@ -1,0 +1,20 @@
+/**
+ * @file
+ * metal-mania - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Metal Mania';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.metal-mania {
+  font-family: 'Metal Mania', var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

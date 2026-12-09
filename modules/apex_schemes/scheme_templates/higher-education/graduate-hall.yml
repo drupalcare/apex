@@ -1,0 +1,24 @@
+# Graduate Hall — higher-education
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: graduate-hall
+name: 'Graduate Hall'
+category: higher-education
+description: |
+  Indigo headings, teal links and a gold button.
+
+curator:
+  palette:
+    primary:       '#352777'   # indigo — headings, ground tint
+    secondary:     '#42a2ac'   # teal — links
+    accent:        '#c18e36'   # gold — buttons
+    ink_light:     '#ededf8'   # ink on dark grounds
+    ink_dark:      '#1a1923'   # ink on light grounds
+
+  tags:
+    mood: ['formal', 'deep']
+    style: ['classic']
+    saturation: ['muted']
+    use_case: ['graduate', 'faculty']

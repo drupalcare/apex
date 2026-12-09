@@ -1,0 +1,21 @@
+{#
+  APEX Layout Builder: One Column.
+
+  Uses region_attributes so Layout Builder can inject editing classes,
+  data-region attributes, and ARIA labels for the editing interface.
+
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{{ attach_library('apex_layout_builder/layouts') }}
+{% if content %}
+  <div{{ attributes.addClass('apex-layout-builder', 'apex-layout-builder--1col') }}>
+
+    {% if content.content %}
+      <div{{ region_attributes.content.addClass('layout__region', 'apex-layout-builder__region') }}>
+        {{ content.content }}
+      </div>
+    {% endif %}
+
+  </div>
+{% endif %}

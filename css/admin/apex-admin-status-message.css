@@ -1,0 +1,330 @@
+/**
+ * @file
+ * APEX Admin - Region status dashboard.
+ *
+ * The region overview card at the top of the theme settings form. Each
+ * container card is a small map of its regions in page order, drawn by
+ * state in the APEX brand colors (Enabled teal and filled, Disabled blue and
+ * striped, Empty a dashed outline), with an "x of y enabled" chip; a
+ * one-line legend defines them. The shape differs per state as well as the
+ * color, so no state depends on color alone. Cards wrap to the width they
+ * are given and never leave the form.
+ *
+ * Light and dark: every color comes from the --apex-status-* properties
+ * declared on .apex-admin-status, and a dark admin theme overrides those once,
+ * so no rule below needs a dark twin.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Palette - light by default, dark under Gin's dark mode
+   ========================================================================== */
+
+/* Shared with apex_blueprint's page map (one palette, two readers). */
+.apex-admin-status,
+.apex-blueprint {
+  --apex-status-bg: var(--apex-admin-bg);
+  --apex-status-text: var(--apex-admin-text);
+  --apex-status-muted: var(--apex-admin-text-muted);
+  --apex-status-border: var(--apex-admin-border);
+  --apex-status-line: var(--apex-admin-border-row);
+  --apex-status-hover: var(--apex-admin-bg-hover);
+  --apex-status-ok: var(--apex-admin-brand-teal);
+  --apex-status-ok-text: var(--apex-admin-brand-navy);
+  --apex-status-disabled: var(--apex-admin-brand-blue);
+  --apex-status-empty: var(--apex-admin-shell-control);
+  --apex-status-box: 2.25rem;
+  --apex-status-box-height: 0.875rem;
+  --apex-status-box-gap: 0.25rem;
+}
+
+:is(.gin--dark-mode, .dark-mode) .apex-admin-status,
+:is(.gin--dark-mode, .dark-mode) .apex-blueprint {
+  --apex-status-bg: var(--apex-admin-bg-deep-dark);
+  --apex-status-text: var(--apex-admin-text-dark);
+  --apex-status-muted: var(--apex-admin-text-muted-light);
+  --apex-status-border: var(--apex-admin-border-dark);
+  --apex-status-line: var(--apex-admin-border-dark);
+  --apex-status-hover: var(--apex-admin-bg-dark);
+  --apex-status-ok: var(--apex-admin-brand-teal);
+  --apex-status-ok-text: var(--apex-admin-brand-teal);
+  --apex-status-disabled: var(--apex-admin-brand-blue-light);
+  --apex-status-empty: var(--apex-admin-shell-control-dark);
+}
+
+/* ==========================================================================
+   Status Container
+   ========================================================================== */
+
+.apex-admin-status {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: 1.25rem;
+  padding-inline: 1.5rem;
+  border: var(--apex-admin-border-thin) solid var(--apex-status-border);
+  border-block-start: 3px solid var(--apex-admin-brand-blue);
+  border-radius: var(--apex-admin-radius-xl);
+  background-color: var(--apex-status-bg);
+  color: var(--apex-status-text);
+}
+
+/* ==========================================================================
+   Header - title and link
+   ========================================================================== */
+
+.apex-admin-status__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-end: 1rem;
+}
+
+.apex-admin-status__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--apex-status-text);
+}
+
+.apex-admin-status__link {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Container cards
+   ========================================================================== */
+
+.apex-admin-status__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-admin-status__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.875rem;
+  border: var(--apex-admin-border-thin) solid var(--apex-status-line);
+  border-radius: var(--apex-admin-radius-lg);
+  background-color: color-mix(in srgb, var(--apex-status-text) 3%, transparent);
+}
+
+.apex-admin-status__card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+
+.apex-admin-status__label {
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--apex-status-muted);
+}
+
+/* The "x of y active" chip. */
+.apex-admin-status__count {
+  flex: none;
+  padding-block: 0.125rem;
+  padding-inline: 0.5rem;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--apex-status-ok) 16%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--apex-status-ok-text);
+}
+
+.apex-admin-status__count--zero {
+  background-color: color-mix(in srgb, var(--apex-status-muted) 14%, transparent);
+  color: var(--apex-status-muted);
+}
+
+/* ==========================================================================
+   Region map - one fixed-size box per region, in page order
+   ========================================================================== */
+
+.apex-admin-status__map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-status-box-gap);
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-admin-status__region {
+  flex: none;
+  inline-size: var(--apex-status-box);
+  block-size: var(--apex-status-box-height);
+  margin: 0;
+  border: var(--apex-admin-border-thin) solid transparent;
+  border-radius: var(--apex-admin-radius-sm);
+}
+
+/* The main content column is drawn wider, as it is on the page. */
+.apex-admin-status__region--wide {
+  inline-size: calc(var(--apex-status-box) * 2 + var(--apex-status-box-gap));
+}
+
+.apex-admin-status__region--enabled {
+  border-color: var(--apex-status-ok);
+  background-color: color-mix(in srgb, var(--apex-status-ok) 28%, transparent);
+}
+
+.apex-admin-status__region--disabled {
+  border-color: var(--apex-status-disabled);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--apex-status-disabled) 30%, transparent) 0 0.25rem,
+    transparent 0.25rem 0.5rem
+  );
+}
+
+.apex-admin-status__region--empty {
+  border-style: dashed;
+  border-color: var(--apex-status-empty);
+}
+
+/* ==========================================================================
+   Legend - the three states in one line
+   ========================================================================== */
+
+.apex-admin-status__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-block: 1rem 0.5rem;
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--apex-status-text);
+}
+
+.apex-admin-status__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.apex-admin-status__key::before {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 0.75rem;
+  border: var(--apex-admin-border-thin) solid transparent;
+  border-radius: var(--apex-admin-radius-sm);
+}
+
+.apex-admin-status__key--enabled::before {
+  border-color: var(--apex-status-ok);
+  background-color: color-mix(in srgb, var(--apex-status-ok) 28%, transparent);
+}
+
+.apex-admin-status__key--disabled::before {
+  border-color: var(--apex-status-disabled);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--apex-status-disabled) 30%, transparent) 0 0.1875rem,
+    transparent 0.1875rem 0.375rem
+  );
+}
+
+.apex-admin-status__key--empty::before {
+  border-style: dashed;
+  border-color: var(--apex-status-empty);
+}
+
+/* ==========================================================================
+   Help Text
+   ========================================================================== */
+
+.apex-admin-status__help {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--apex-status-muted);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 37.5rem) {
+  .apex-admin-status__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-admin-status {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-admin-status,
+  .apex-admin-status__card,
+  .apex-admin-status__region {
+    border-width: var(--apex-admin-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Forced Colors - states keep their shape (solid, striped, dashed)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-admin-status {
+    --apex-status-ok: Highlight;
+    --apex-status-disabled: CanvasText;
+    --apex-status-empty: GrayText;
+
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .apex-admin-status__card {
+    border-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-admin-status {
+    --apex-status-ok: #000;
+    --apex-status-disabled: #000;
+    --apex-status-empty: #000;
+
+    border-color: #000;
+  }
+}

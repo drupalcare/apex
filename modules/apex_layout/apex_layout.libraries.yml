@@ -1,0 +1,32 @@
+# @file
+# Library definitions for APEX Layout module.
+#
+# Per-region collapse CSS, including the collapse-order grid, is generated
+# by LayoutCssGenerator and injected inline via hook_page_attachments_alter().
+
+# Sidebar collapse toggle for main container sidebars.
+# Lazy-loaded when sidebar collapse feature is enabled.
+sidebar-collapse:
+  css:
+    component:
+      css/components/apex-sidebar-collapse.css: {}
+  js:
+    js/apex-sidebar-collapse.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    # The CSS and icons paint from --r-* region variables the theme defines.
+    - apex_theme/variables-regions
+
+# Sidebar toggle bar scroll-hide behavior.
+# Repositions bar to viewport bottom, hides on scroll down, shows on scroll up.
+# Lazy-loaded when both sidebar collapse and scroll toggle are enabled.
+sidebar-scroll-toggle:
+  css:
+    component:
+      css/components/apex-sidebar-scroll-toggle.css: {}
+  js:
+    js/apex-sidebar-scroll-toggle.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

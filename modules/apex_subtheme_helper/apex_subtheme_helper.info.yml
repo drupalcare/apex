@@ -1,0 +1,7 @@
+name: 'APEX sub-theme helper'
+type: module
+description: 'Holds the theme code that APEX sub-themes may not hold themselves (no .theme files). Acts only for a sub-theme that is the active theme or a base of it, on an APEX-based site.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - apex:apex

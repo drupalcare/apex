@@ -1,0 +1,242 @@
+# Schema for apex_form theme settings.
+
+apex_apex_form.theme_settings:
+  type: mapping
+  mapping:
+    # Feature: Inline field types for multi-value fields.
+    # Sequence of field type machine names that should display inline.
+    form__inline_field_types_list:
+      type: sequence
+      label: 'Inline field types for multi-value fields'
+      nullable: true
+      sequence:
+        type: string
+        label: 'Field type machine name'
+
+    # Feature: Form element styling.
+    # Auto mode applies sensible defaults for all form element properties.
+    form__elements_auto_on:
+      type: boolean
+      label: 'Auto mode for form element styling'
+      nullable: true
+      default_value: true
+
+    # Float labels. Off by default: it changes how every labeled field renders.
+    form__float_label_on:
+      type: boolean
+      label: 'Float labels on form fields'
+      nullable: true
+      default_value: false
+
+    # Filter links box, one switch per region (ApexFormDefaults::FILTER_REGIONS).
+    # Off by default: the box adds a control to the region.
+    form__filter_nav_offcanvas_on:
+      type: boolean
+      label: 'Filter links box in the off-canvas navigation'
+      nullable: true
+      default_value: false
+    form__filter_sidebar_first_on:
+      type: boolean
+      label: 'Filter links box in the first sidebar'
+      nullable: true
+      default_value: false
+    form__filter_sidebar_second_on:
+      type: boolean
+      label: 'Filter links box in the second sidebar'
+      nullable: true
+      default_value: false
+
+    # Border width (value + unit).
+    # Stored as float: rem values are fractional.
+    form__border_width_value:
+      type: float
+      label: 'Form element border width value'
+      nullable: true
+      default_value: 1.0
+      constraints:
+        Range:
+          min: 0
+          max: 10
+
+    form__border_width_unit:
+      type: string
+      label: 'Form element border width unit'
+      nullable: true
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Border style.
+    form__border_style:
+      type: string
+      label: 'Form element border style'
+      nullable: true
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+            - 'groove'
+            - 'ridge'
+            - 'inset'
+            - 'outset'
+            - 'none'
+
+    # Border radius (value + unit).
+    form__border_radius_value:
+      type: float
+      label: 'Form element border radius value'
+      nullable: true
+      default_value: 4.0
+      constraints:
+        Range:
+          min: 0
+          max: 50
+
+    form__border_radius_unit:
+      type: string
+      label: 'Form element border radius unit'
+      nullable: true
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Padding inline (value + unit).
+    form__padding_inline_value:
+      type: float
+      label: 'Form element padding inline value'
+      nullable: true
+      default_value: 12.0
+      constraints:
+        Range:
+          min: 0
+          max: 60
+
+    form__padding_inline_unit:
+      type: string
+      label: 'Form element padding inline unit'
+      nullable: true
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Padding block (value + unit).
+    form__padding_block_value:
+      type: float
+      label: 'Form element padding block value'
+      nullable: true
+      default_value: 8.0
+      constraints:
+        Range:
+          min: 0
+          max: 60
+
+    form__padding_block_unit:
+      type: string
+      label: 'Form element padding block unit'
+      nullable: true
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Message colors: base hex color per message type.
+    # Derived CSS variables (text, bg, border, shadow) are computed at runtime.
+    #
+    # `Length: 7` sits beside `AtLeastOneOf`, not inside it: siblings are
+    # ANDed, whereas a member would be an alternative and any 7-character
+    # string would satisfy it. NULL still passes because LengthValidator
+    # returns early on NULL (vendor/symfony/validator/Constraints/
+    # LengthValidator.php:30). It lets the color field builder derive
+    # `#maxlength` (7: '#' plus six digits); see SchemaBoundResolverInterface.
+    form__msg_error:
+      type: string
+      label: 'Error message base color'
+      nullable: true
+      default_value: ~
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+
+    form__msg_warning:
+      type: string
+      label: 'Warning message base color'
+      nullable: true
+      default_value: ~
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+
+    form__msg_status:
+      type: string
+      label: 'Status message base color'
+      nullable: true
+      default_value: ~
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+
+    form__msg_info:
+      type: string
+      label: 'Info message base color'
+      nullable: true
+      default_value: ~
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+
+    # Message design (A-D) and the Dark add-on, owner 2026-10-26. The
+    # choices and defaults mirror ApexFormDefaults::MSG_DESIGN_LIBRARIES,
+    # MSG_DESIGN and MSG_DARK_ON (drift test MessageDesignDriftTest).
+    form__msg_design_value:
+      type: string
+      label: 'Message design'
+      nullable: true
+      default_value: 'product'
+      constraints:
+        Choice:
+          choices:
+            - 'editorial'
+            - 'product'
+            - 'structured'
+            - 'classic'
+
+    form__msg_dark_on:
+      type: boolean
+      label: 'Always dark messages'
+      nullable: true
+      default_value: false

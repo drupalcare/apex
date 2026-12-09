@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * apex_widgets:date-strip: a row of day links.
+ *
+ * A <nav> with a list. The label is plain text, escaped by Twig. The day for
+ * the current request carries aria-current="true". The wrapper renders only
+ * when there are items (Emptiness Guards). No font-size or line-height
+ * (plan D6).
+ *
+ * @see date-strip.component.yml
+ */
+#}
+{% if items is not empty %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/date-strip') }}
+  {% endif %}
+  <nav{{ attributes.addClass('apex-wg-date-strip').setAttribute('aria-label', label ? label : 'Choose a day'|t) }}>
+    <ul class="apex-wg-date-strip__list">
+      {% for item in items %}
+        <li class="apex-wg-date-strip__item">
+          <a{{ create_attribute({class: ['apex-wg-date-strip__link', item.current ? 'apex-wg-date-strip__link--current'], href: item.url}) }}{% if item.current %} aria-current="true"{% endif %}>
+            <time class="apex-wg-date-strip__time" datetime="{{ item.date }}">{{ item.label }}</time>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

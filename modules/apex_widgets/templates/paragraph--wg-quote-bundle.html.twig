@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * The wg_quote_bundle paragraph: one quotation.
+ *
+ * Several fields but ONE widget, so they are rendered together as the
+ * apex_widgets:quote component, built in
+ * ApexWidgetsHooks::preprocessQuoteParagraph() after each
+ * field's own view access check. That is why the fields are hidden in this
+ * type's view display: they are not rendered one by one. Nothing is printed
+ * when no quote text is set.
+ *
+ * Available variables: those of paragraph.html.twig in the paragraphs
+ * module, plus:
+ * - wg_widget: the component render element (or an empty element).
+ *
+ * Layout: the widget sits inside PB's `.pb-content__full` wrapper, the one
+ * paragraph--simple-bundle.html.twig prints, so the width and centring PB's
+ * layout CSS gives `.pb-content__full` line this widget up with the PB
+ * sections around it. Without it the widget ran the full width of the
+ * column while its neighbours were inset. PB's `.pb-ui-inner` is NOT
+ * printed: it brings PB's text and link colour contract
+ * (`.paragraphs-bundles .pb-ui-inner :where(h2, a)`), which would repaint
+ * the widget's own headings and links.
+ */
+#}
+{% set classes = [
+  'paragraph',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+] %}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% block content %}
+      <div class="pb-content__full">
+        {{ wg_widget }}
+      </div>
+    {% endblock %}
+  </div>
+{% endblock paragraph %}

@@ -1,0 +1,85 @@
+/**
+ * @file
+ * APEX Style -- Admin border fieldset child sizing.
+ *
+ * Nth-child rules specific to the border settings form layout.
+ * Base .apex-admin-fieldset--inline layout is in apex-admin-fieldset.css.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Style -- Border fieldset child sizing
+   ========================================================================== */
+
+/* Width field (narrow) */
+.apex-admin-fieldset--inline > .fieldset__wrapper > .form-item:nth-child(1),
+.apex-admin-fieldset--inline > .fieldset-wrapper > .form-item:nth-child(1) {
+  inline-size: 5rem;
+}
+
+/* Style dropdown (fixed for "Double" word) */
+.apex-admin-fieldset--inline > .fieldset__wrapper > .form-item:nth-child(2),
+.apex-admin-fieldset--inline > .fieldset-wrapper > .form-item:nth-child(2) {
+  inline-size: 7rem;
+}
+
+/* Color picker (compact) */
+.apex-admin-fieldset--inline > .fieldset__wrapper > .form-item:nth-child(3),
+.apex-admin-fieldset--inline > .fieldset-wrapper > .form-item:nth-child(3) {
+  inline-size: 13rem;
+}
+
+/* Radius field (narrow) */
+.apex-admin-fieldset--inline > .fieldset__wrapper > .form-item:nth-child(4),
+.apex-admin-fieldset--inline > .fieldset-wrapper > .form-item:nth-child(4) {
+  inline-size: 5rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 37.5rem) {
+  .apex-admin-fieldset--inline .fieldset__wrapper,
+  .apex-admin-fieldset--inline .fieldset-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .apex-admin-fieldset--inline .form-item {
+    flex: 1 1 100%;
+    inline-size: 100%;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions in style admin styles. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast overrides needed for style admin. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed for style admin. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print overrides needed for style admin. */
+}

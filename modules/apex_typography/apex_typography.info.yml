@@ -1,0 +1,9 @@
+name: 'APEX Typography'
+type: module
+description: 'Provides font size controls (global, site name, page title) with px input and rem output. Integer fields with automatic px to rem conversion via CSS variables.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

@@ -1,0 +1,60 @@
+services:
+
+  # Dedicated channel, to tell a bridge failure from an apex_ai_gateway one.
+  logger.channel.apex_ai_bridge:
+    parent: logger.channel_base
+    arguments: ['apex_ai_bridge']
+
+  # `decorates:` renames apex_ai_gateway's service to `@.inner` without
+  # unregistering it, so its providers and key are untouched.
+  # apex_ai_gateway.services.yml:81 aliases the interface to the gateway and
+  # Symfony repoints that alias at the decorator, so
+  # `apex_schemes.services.yml:126` needs no edit.
+  #
+  # `@apex_ai_gateway.call_limiter` is hard, not `@?`: this is the one gateway
+  # path that bypasses the providers enforcing the cap.
+  apex_ai_bridge.gateway:
+    class: Drupal\apex_ai_bridge\Service\Gateway\DrupalAiGateway
+    decorates: apex_ai_gateway.gateway
+    arguments:
+      - '@.inner'
+      - '@ai.provider'
+      - '@logger.channel.apex_ai_bridge'
+      - '@apex_ai_gateway.call_limiter'
+
+  # Declares this module to the APEX Feature Registry.
+  apex_ai_bridge.feature_provider:
+    class: Drupal\apex_ai_bridge\Feature\ApexAiBridgeFeatureProvider
+    tags:
+      - { name: apex.feature_provider }
+
+  # Puts drupal/ai's chatbot on every APEX-based theme (see the class
+  # docblock). Tool plugins, FunctionGroups and the src/Hook/ class are
+  # auto-discovered and need no entry here.
+  apex_ai_bridge.chat_surface:
+    class: Drupal\apex_ai_bridge\Service\Chat\ChatSurface
+    arguments:
+      - '@Drupal\apex\Service\ThemeDetectionServiceInterface'
+      - '@module_handler'
+      - '@entity_type.manager'
+      - '@plugin.manager.block'
+      - '@current_user'
+
+  Drupal\apex_ai_bridge\Service\Chat\ChatSurfaceInterface: '@apex_ai_bridge.chat_surface'
+
+  # One undo history for colors and theme settings; restores go back through
+  # the service that owns each kind of key.
+  #
+  # `@?` on the writers: apex_color and apex_theme_settings are not
+  # dependencies of this module. The tools that need them declare
+  # `module_dependencies` and disappear from the registry without them.
+  apex_ai_bridge.change_snapshot:
+    class: Drupal\apex_ai_bridge\Service\Snapshot\ChangeSnapshot
+    arguments:
+      - '@state'
+      - '@config.factory'
+      - '@?Drupal\apex_color\Service\Color\RegionColorStateWriterInterface'
+      - '@?Drupal\apex_theme_settings\Service\Config\ThemeSettingsWriterInterface'
+      - '@?Drupal\apex_theme_settings\Service\Config\SchemaDefaultsResolverInterface'
+
+  Drupal\apex_ai_bridge\Service\Snapshot\ChangeSnapshotInterface: '@apex_ai_bridge.change_snapshot'

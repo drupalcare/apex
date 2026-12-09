@@ -1,0 +1,434 @@
+# Theme-settings keys owned by apex_schemes (schemes__ prefix), merged into
+# apex_theme.settings. They persist the active scheme and render mode.
+apex_apex_schemes.theme_settings:
+  type: mapping
+  mapping:
+    # Retired and unused; kept because 13 themes still ship the key and a key
+    # without a schema fails validation. See ApexSchemesDefaults::CATEGORY and
+    # SchemesCategoryRetirementDriftTest.
+    schemes__category:
+      type: string
+      label: 'Color Scheme Category'
+      default_value: 'none'
+    schemes__active:
+      type: string
+      label: 'Active Color Scheme'
+      nullable: true
+      default_value: ''
+    schemes__mode:
+      type: string
+      label: 'Color scheme rendering mode'
+      # The mode is an explicit select, so every stored value names a real mode.
+      default_value: 'light'
+    schemes__ground_set:
+      type: string
+      label: 'Region background treatment'
+      # The same answers the scheme create form asks for, applied to the
+      # active predefined scheme. `gradient` keeps each region's resolved
+      # ground and paints it as a two-stop fade (see GroundSet::Gradient).
+      default_value: 'neutral'
+      constraints:
+        Choice:
+          choices:
+            - neutral
+            - tinted
+            - saturated
+            - random
+            - gradient
+
+apex_schemes.scheme.*:
+  type: config_entity
+  label: 'Color Scheme'
+  mapping:
+    id:
+      type: string
+      label: 'ID'
+    uuid:
+      type: string
+      label: 'UUID'
+    label:
+      type: label
+      label: 'Label'
+      constraints:
+        Length:
+          max: 255
+    description:
+      type: text
+      label: 'Description'
+    status:
+      type: boolean
+      label: 'Status'
+    weight:
+      type: integer
+      label: 'Weight'
+    created:
+      type: integer
+      label: 'Created timestamp'
+    changed:
+      type: integer
+      label: 'Changed timestamp'
+    regions:
+      type: mapping
+      label: 'Region Colors'
+      mapping:
+        apex_page:
+          type: apex_schemes.region_colors
+          label: 'Apex Page'
+        overlay_login:
+          type: apex_schemes.region_colors
+          label: 'Login Overlay'
+        overlay_search:
+          type: apex_schemes.region_colors
+          label: 'Search Overlay'
+        header:
+          type: apex_schemes.region_colors
+          label: 'Header'
+        nav_offcanvas:
+          type: apex_schemes.region_colors
+          label: 'Off-Canvas Navigation'
+        nav_primary:
+          type: apex_schemes.region_colors
+          label: 'Primary Navigation'
+        hero:
+          type: apex_schemes.region_colors
+          label: 'Hero'
+        top_container:
+          type: apex_schemes.region_colors
+          label: 'Top Container'
+        top_first:
+          type: apex_schemes.region_colors
+          label: 'Top First'
+        top_second:
+          type: apex_schemes.region_colors
+          label: 'Top Second'
+        top_third:
+          type: apex_schemes.region_colors
+          label: 'Top Third'
+        highlight:
+          type: apex_schemes.region_colors
+          label: 'Highlight'
+        messages:
+          type: apex_schemes.region_colors
+          label: 'Messages'
+        title:
+          type: apex_schemes.region_colors
+          label: 'Title'
+        breadcrumb:
+          type: apex_schemes.region_colors
+          label: 'Breadcrumb'
+        content_above:
+          type: apex_schemes.region_colors
+          label: 'Content Above'
+        main_container:
+          type: apex_schemes.region_colors
+          label: 'Main Container'
+        sidebar_first:
+          type: apex_schemes.region_colors
+          label: 'Sidebar First'
+        content:
+          type: apex_schemes.region_colors
+          label: 'Content'
+        sidebar_second:
+          type: apex_schemes.region_colors
+          label: 'Sidebar Second'
+        content_below:
+          type: apex_schemes.region_colors
+          label: 'Content Below'
+        bottom_container:
+          type: apex_schemes.region_colors
+          label: 'Bottom Container'
+        bottom_first:
+          type: apex_schemes.region_colors
+          label: 'Bottom First'
+        bottom_second:
+          type: apex_schemes.region_colors
+          label: 'Bottom Second'
+        bottom_third:
+          type: apex_schemes.region_colors
+          label: 'Bottom Third'
+        bottom_fourth:
+          type: apex_schemes.region_colors
+          label: 'Bottom Fourth'
+        footer_container:
+          type: apex_schemes.region_colors
+          label: 'Footer Container'
+        footer_first:
+          type: apex_schemes.region_colors
+          label: 'Footer First'
+        footer_second:
+          type: apex_schemes.region_colors
+          label: 'Footer Second'
+        footer_third:
+          type: apex_schemes.region_colors
+          label: 'Footer Third'
+        nav_footer:
+          type: apex_schemes.region_colors
+          label: 'Footer Navigation'
+        copyright:
+          type: apex_schemes.region_colors
+          label: 'Copyright'
+    generation_method:
+      type: string
+      label: 'Generation Method'
+      # The harmony helper belongs to scheme_engine.
+      constraints:
+        Choice:
+          choices:
+            - scheme_engine
+            - ai
+    ai_provider:
+      type: string
+      label: 'AI Provider'
+      nullable: true
+    harmony_type:
+      type: string
+      label: 'Color Harmony Type'
+      nullable: true
+    engine_palette:
+      type: apex_schemes.engine_palette
+      label: 'Scheme engine v3 palette (5 hex)'
+    scheme_mode:
+      type: string
+      label: 'Page mode (light, dark, mixed)'
+      constraints:
+        Choice:
+          choices:
+            - light
+            - dark
+            - mixed
+    ground_set:
+      type: string
+      label: 'Ground set (neutral, tinted, saturated, random, gradient)'
+      constraints:
+        Choice:
+          choices:
+            - neutral
+            - tinted
+            - saturated
+            - random
+            - gradient
+
+apex_schemes.region_colors:
+  type: mapping
+  label: 'Region color values'
+  mapping:
+    background:
+      type: string
+      label: 'Background'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    text:
+      type: string
+      label: 'Text'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    heading:
+      type: string
+      label: 'Headings and site name'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    link:
+      type: string
+      label: 'Link'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    link_hover:
+      type: string
+      label: 'Link Text (Hover)'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    border:
+      type: string
+      label: 'Border'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    form_background:
+      type: string
+      label: 'Form Input Background'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    menu_link_text:
+      type: string
+      label: 'Menu Link Text'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    menu_link_text_hover:
+      type: string
+      label: 'Menu Link Text (Hover)'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    menu_link_bg:
+      type: string
+      label: 'Menu Link Background'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    menu_link_bg_hover:
+      type: string
+      label: 'Menu Link Background (Hover)'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    button_text:
+      type: string
+      label: 'Button Text'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    button_text_hover:
+      type: string
+      label: 'Button Text (Hover)'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    button_bg:
+      type: string
+      label: 'Button Background'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    button_bg_hover:
+      type: string
+      label: 'Button Background (Hover)'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+apex_schemes.rule.*:
+  type: config_entity
+  label: 'Color Scheme Rule'
+  mapping:
+    id:
+      type: string
+      label: 'ID'
+    uuid:
+      type: string
+      label: 'UUID'
+    label:
+      type: label
+      label: 'Label'
+      constraints:
+        Length:
+          max: 255
+    status:
+      type: boolean
+      label: 'Status'
+    weight:
+      type: integer
+      label: 'Weight'
+    scheme_category:
+      type: string
+      label: 'Scheme Category'
+    scheme_id:
+      type: string
+      label: 'Scheme ID'
+    # NULL means the scheme owns the answer: a custom scheme carries its own,
+    # a signature scheme is a finished style sheet. The Choice lists come from
+    # the enums, as core's langcode does, so the vocabulary is not restated.
+    scheme_mode:
+      type: string
+      label: 'Page mode'
+      nullable: true
+      constraints:
+        Choice:
+          callback: 'Drupal\apex_schemes\SchemeMode::values'
+    ground_set:
+      type: string
+      label: 'Region backgrounds'
+      nullable: true
+      constraints:
+        Choice:
+          callback: 'Drupal\apex_schemes\GroundSet::values'
+    conjunction:
+      type: string
+      label: 'Conjunction'
+    conditions:
+      type: sequence
+      label: 'Visibility Conditions'
+      sequence:
+        type: condition.plugin.[id]
+        label: 'Condition'
+
+apex_schemes.engine_palette:
+  type: mapping
+  label: 'Scheme engine v3 palette (5 hex)'
+  mapping:
+    primary:
+      type: string
+      label: 'Primary'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    secondary:
+      type: string
+      label: 'Secondary'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    accent:
+      type: string
+      label: 'Accent'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    ink_light:
+      type: string
+      label: 'Ink (light) — body text on dark grounds'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    ink_dark:
+      type: string
+      label: 'Ink (dark) — body text on light grounds'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7

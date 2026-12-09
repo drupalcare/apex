@@ -1,0 +1,65 @@
+/**
+ * @file
+ * APEX Share - Fade entrance animation.
+ *
+ * Fades the share navigation from transparent to opaque when it enters
+ * the viewport. The .apex-share--entered class is added by JS via
+ * IntersectionObserver.
+ *
+ * BEM: .apex-share--entrance-fade
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Fade Entrance
+   ========================================================================== */
+
+.apex-share--entrance-fade {
+  opacity: 0;
+  transition: opacity var(--apex-transition-slow);
+}
+
+.apex-share--entrance-fade.apex-share--entered {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--entrance-fade {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--entrance-fade {
+    opacity: 1;
+  }
+}
+} /* end @layer apex.components */

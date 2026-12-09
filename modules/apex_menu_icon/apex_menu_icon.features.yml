@@ -1,0 +1,9 @@
+category: navigation
+docs: 'https://docs.flashwebcenter.com/apex-theme/menu-badges-and-icons'
+features:
+  - id: link_icons
+    label: 'SVG icons on menu links'
+    description: 'Adds an SVG icon to a menu link, with position and size options.'
+  - id: icon_menus
+    label: 'Choose which menus get icons'
+    description: 'Turn icons on per menu; icons you saved on links are kept if you turn a menu off.'

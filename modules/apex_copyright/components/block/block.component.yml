@@ -1,0 +1,164 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Copyright block
+description: |
+  Composite copyright block: logo + copyright text + branding bag
+  (formatted_markup OR powered_by + developer) + legal links loop
+  (renders apex_copyright:link per row) + optional Schema.org LD+JSON.
+
+  Enum values sourced from CopyrightBlock::build() form options and
+  apex_copyright.schema.yml. Layout class is apex-copyright-block--{layout}
+  (no --layout-* infix). site_logo is pre-rendered Markup, not a URL.
+status: experimental
+
+props:
+  type: object
+  required:
+    - layout
+    - separator
+    - alignment
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Wrapper attributes on the outer block element.
+
+    layout:
+      type: string
+      enum: [inline, stacked, two-column]
+      meta:enum:
+        inline: Inline
+        stacked: Stacked
+        two-column: Two column
+      default: inline
+
+    separator:
+      type: string
+      enum: ['|', '•', '-', '/', ' ', 'none']
+      default: '|'
+
+    alignment:
+      type: string
+      enum: [left, center, right]
+      default: center
+
+    copyright_text:
+      type: [string, 'null']
+      title: Processed copyright line
+      description: |
+        Output of CopyrightBlock::processCopyrightText() — year range,
+        %site_name% substitution, and formatted-branding suppression
+        already applied. Empty when formatted_markup replaces it.
+
+    organization:
+      type: object
+      title: Organization
+      description: |
+        The organization name printed by %site_name% and an optional URL.
+        With a URL, the name inside copyright_text is rendered as a link.
+      properties:
+        name:
+          type: [string, 'null']
+        url:
+          type: [string, 'null']
+
+    site_logo:
+      type: [string, 'null']
+      title: Logo markup
+      description: |
+        Pre-rendered Markup from CopyrightBlock::getSiteLogoMarkup().
+        Rendered via |raw — NOT a URL string. Null when show_logo is
+        false or no logo configured.
+
+    branding:
+      type: object
+      title: Branding bag
+      description: |
+        show_logo flag plus either formatted_markup (Markup) OR
+        powered_by text + developer {name, url}.
+      properties:
+        show_logo:
+          type: boolean
+        formatted_markup:
+          type: [string, 'null']
+          description: |
+            Filtered markup from CopyrightBlock::renderFormattedText() when
+            use_formatted_on is true. Rendered via |raw, and its truthiness
+            selects the branding branch, so it stays a string and never
+            becomes a render array.
+        powered_by:
+          type: [string, 'null']
+          description: Plain powered-by text when formatted_markup is null.
+        developer:
+          type: [object, 'null']
+          properties:
+            name:
+              type: string
+            url:
+              type: [string, 'null']
+
+    legal_links:
+      type: array
+      title: Legal link rows
+      description: |
+        Array of link objects for apex_copyright:link — each with
+        type, url, label, new_tab, and optional icon (pre-sanitized
+        SVG from LinkTypeRegistry).
+      items:
+        type: object
+        properties:
+          type:
+            type: string
+          url:
+            type: string
+          label:
+            type: string
+          new_tab:
+            type: boolean
+          icon:
+            type: [string, 'null']
+
+    show_icons:
+      type: boolean
+      default: false
+      description: |
+        Controls whether link icons render. Passed to each
+        apex_copyright:link as the icon prop (null when show_icons
+        is false).
+
+    schema_org:
+      type: object
+      title: Schema.org LD+JSON data
+      description: |
+        Nested bag for the optional LD+JSON block. When enabled,
+        renders a <script type="application/ld+json"> inside the
+        block container.
+      properties:
+        enabled:
+          type: boolean
+        type:
+          type: string
+          enum: [Organization, Corporation, LocalBusiness, NGO, EducationalOrganization, GovernmentOrganization]
+        name:
+          type: string
+        url:
+          type: string
+          description: |
+            Site URL from the request (NOT developer_url).
+        registration:
+          type: [string, 'null']
+          description: |
+            Business registration identifier from config
+            copyright__business_registration. Rendered as taxID in
+            LD+JSON AND as a visible span when non-null.
+
+    extra_classes:
+      type: [string, 'null']
+      title: Extra BEM class string
+      description: |
+        Admin-provided space-separated extra classes for the outer
+        container. Null when not configured.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

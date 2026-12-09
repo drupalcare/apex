@@ -1,0 +1,24 @@
+# Wellness Garden — healthcare
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: wellness-garden
+name: 'Wellness Garden'
+category: healthcare
+description: |
+  Forest green headings, teal links and a amber button.
+
+curator:
+  palette:
+    primary:       '#3a6b3d'   # forest green — headings, ground tint
+    secondary:     '#63b4b5'   # teal — links
+    accent:        '#c18245'   # amber — buttons
+    ink_light:     '#e9f1e9'   # ink on dark grounds
+    ink_dark:      '#151d16'   # ink on light grounds
+
+  tags:
+    mood: ['gentle', 'natural']
+    style: ['soft']
+    saturation: ['muted']
+    use_case: ['wellness', 'therapy']

@@ -1,0 +1,35 @@
+# Share URL patterns for social media platforms.
+#
+# Tokens:
+#   {url}   - URL-encoded page URL.
+#   {title} - URL-encoded page title.
+#
+# Only platforms with a standard web share URL are listed here.
+# Icons, labels, and brand colors come from apex_social's PlatformRegistry.
+
+facebook:
+  url: 'https://www.facebook.com/sharer/sharer.php?u={url}'
+
+twitter:
+  url: 'https://x.com/intent/tweet?url={url}&text={title}'
+
+bluesky:
+  url: 'https://bsky.app/intent/compose?text={title}%20{url}'
+
+linkedin:
+  url: 'https://www.linkedin.com/sharing/share-offsite/?url={url}'
+
+pinterest:
+  url: 'https://pinterest.com/pin/create/button/?url={url}&description={title}'
+
+reddit:
+  url: 'https://www.reddit.com/submit?url={url}&title={title}'
+
+whatsapp:
+  url: 'https://wa.me/?text={title}%20{url}'
+
+telegram:
+  url: 'https://t.me/share/url?url={url}&text={title}'
+
+email:
+  url: 'mailto:?subject={title}&body={url}'

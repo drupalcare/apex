@@ -1,0 +1,59 @@
+# Color Scheme entity permissions.
+administer color schemes:
+  title: 'Administer color schemes'
+  description: 'Full administration of color schemes.'
+  restrict access: true
+
+view color schemes:
+  title: 'View color schemes'
+  description: 'View the list of color schemes.'
+  restrict access: false
+
+create color schemes:
+  title: 'Create color schemes'
+  description: 'Create new color schemes.'
+  restrict access: true
+
+edit color schemes:
+  title: 'Edit color schemes'
+  description: 'Edit existing color schemes.'
+  restrict access: true
+
+# Gates the two AI generation endpoints, which spend the site owner's API
+# budget. Declared here, not in apex_ai_gateway, because the routes that name
+# it are here; an uninstallable declaring module would leave them ungated.
+use ai color generation:
+  title: 'Use AI color generation'
+  description: 'Generate color schemes from a description or an image. Requires the APEX AI module and an API key.'
+  restrict access: true
+
+delete color schemes:
+  title: 'Delete color schemes'
+  description: 'Delete color schemes.'
+  restrict access: true
+
+# Color Scheme Rule permissions.
+administer color scheme rules:
+  title: 'Administer all Color Scheme Rules'
+  description: 'Allows full administration of color scheme rules.'
+  restrict access: true
+
+view color scheme rules:
+  title: 'View Color Scheme Rules'
+  description: 'Allows viewing of color scheme rules.'
+  restrict access: false
+
+create color scheme rules:
+  title: 'Create Color Scheme Rules'
+  description: 'Allows creating color scheme rules.'
+  restrict access: true
+
+edit color scheme rules:
+  title: 'Edit Color Scheme Rules'
+  description: 'Allows editing color scheme rules.'
+  restrict access: true
+
+delete color scheme rules:
+  title: 'Delete Color Scheme Rules'
+  description: 'Allows deleting color scheme rules.'
+  restrict access: true

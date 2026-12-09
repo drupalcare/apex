@@ -1,0 +1,238 @@
+# Schema for apex_table theme settings (stored in apex_theme.settings).
+# Config keys follow naming: table__{context}_{feature}[_{type}]
+#
+# Architecture:
+#   - Global settings apply to all three table contexts (views, system, content).
+#   - System and content overrides load a separate CSS library with higher weight.
+#   - Same CSS variable names, different values per context class.
+#   - An unset override means "use global" and is absent from config, because
+#     apex.form.settings_default_dropper never persists a value carrying no
+#     information. TableStyleBuilder::resolveSetting() treats '' and absent
+#     the same way.
+
+apex_apex_table.theme_settings:
+  type: mapping
+  mapping:
+    # ----------------------------------------------------------------
+    # Global table settings for all three contexts: views and system tables
+    # via .apex-table, content tables via .apex-table-content on the wrapper.
+    # ----------------------------------------------------------------
+    table__style_value:
+      type: string
+      label: 'Table style'
+      default_value: 'default'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'bordered'
+            - 'minimal'
+            - 'separated'
+
+    table__padding_value:
+      type: string
+      label: 'Cell padding'
+      default_value: 'default'
+      constraints:
+        Choice:
+          choices:
+            - 'compact'
+            - 'default'
+            - 'comfortable'
+            - 'spacious'
+
+    # The eleven color keys below share an empty-permitting hex pattern; empty
+    # means "inherit the region color" and is the shipped default.
+    #
+    # A constraint is a declaration, not an enforcement: `Config::save()` does
+    # not validate, so the `#element_validate` on each field enforces it.
+    #
+    # `Length: 7` ('#' plus six digits) lets the shared color field builder
+    # derive `#maxlength` from schema (see `SchemaBoundResolver`).
+    table__bg_odd:
+      type: string
+      label: 'Odd row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__bg_even:
+      type: string
+      label: 'Even row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__bg_hover:
+      type: string
+      label: 'Hover row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__header_bg:
+      type: string
+      label: 'Header background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__responsive_on:
+      type: boolean
+      label: 'Responsive horizontal scroll'
+      default_value: true
+
+    # ----------------------------------------------------------------
+    # System table override (applied to .apex-table-system).
+    # ----------------------------------------------------------------
+    table__system_override_on:
+      type: boolean
+      label: 'Override global style for system tables'
+      default_value: false
+
+    table__system_style_value:
+      type: string
+      label: 'System table style'
+      default_value: ''
+      constraints:
+        Choice:
+          choices:
+            - ''
+            - 'default'
+            - 'bordered'
+            - 'minimal'
+            - 'separated'
+
+    table__system_padding_value:
+      type: string
+      label: 'System table cell padding'
+      default_value: ''
+      constraints:
+        Choice:
+          choices:
+            - ''
+            - 'compact'
+            - 'default'
+            - 'comfortable'
+            - 'spacious'
+
+    table__system_bg_odd:
+      type: string
+      label: 'System table odd row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__system_bg_even:
+      type: string
+      label: 'System table even row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__system_bg_hover:
+      type: string
+      label: 'System table hover row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__system_header_bg:
+      type: string
+      label: 'System table header background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__system_responsive_on:
+      type: boolean
+      label: 'System table responsive horizontal scroll'
+      default_value: true
+
+    # ----------------------------------------------------------------
+    # Content table override (applied to .apex-table-content).
+    # ----------------------------------------------------------------
+    table__content_override_on:
+      type: boolean
+      label: 'Override global style for content tables'
+      default_value: false
+
+    table__content_style_value:
+      type: string
+      label: 'Content table style'
+      default_value: ''
+      constraints:
+        Choice:
+          choices:
+            - ''
+            - 'default'
+            - 'bordered'
+            - 'minimal'
+            - 'separated'
+
+    table__content_padding_value:
+      type: string
+      label: 'Content table cell padding'
+      default_value: ''
+      constraints:
+        Choice:
+          choices:
+            - ''
+            - 'compact'
+            - 'default'
+            - 'comfortable'
+            - 'spacious'
+
+    table__content_bg_odd:
+      type: string
+      label: 'Content table odd row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__content_bg_even:
+      type: string
+      label: 'Content table even row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+
+    table__content_bg_hover:
+      type: string
+      label: 'Content table hover row background color'
+      default_value: ''
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7

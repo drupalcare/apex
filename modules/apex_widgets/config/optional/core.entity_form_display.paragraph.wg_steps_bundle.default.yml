@@ -1,0 +1,60 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_caption
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_items
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_layout
+    - field.field.paragraph.wg_steps_bundle.wg_content_steps_title
+    - paragraphs.paragraphs_type.wg_steps_bundle
+  module:
+    - apex_widgets
+    - options
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_steps_bundle.default
+targetEntityType: paragraph
+bundle: wg_steps_bundle
+mode: default
+content:
+  wg_content_steps_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_steps_items:
+    type: wg_entry_default
+    weight: 1
+    region: content
+    settings:
+      show_tone: false
+    third_party_settings: {  }
+  wg_content_steps_layout:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_steps_caption:
+    type: string_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

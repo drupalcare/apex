@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * The bare page for the pattern library width frames.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Keeps the theme's `.apex-page` wrapper (so the scheme's `--r-*` tokens
+ * apply) and prints only the content region. The class list is built by the
+ * same variables the theme's page.html.twig reads (apex_variant,
+ * classes_apex_page, attributes_apex_page; page.html.twig:72-87): the
+ * apex_style preprocessor fills them, nothing is computed here.
+ *
+ * Available variables:
+ * - page.content: the content region.
+ * - apex_variant, classes_apex_page, attributes_apex_page: as in the theme.
+ */
+#}
+{% set apex_page_classes = ['apex-page', 'apex-page--patterns-preview'] %}
+{% if apex_variant is defined and apex_variant %}
+  {% set apex_page_classes = apex_page_classes|merge(['apex-page--' ~ apex_variant|clean_class]) %}
+{% endif %}
+{% if classes_apex_page %}
+  {% set apex_page_classes = apex_page_classes|merge(classes_apex_page|split(' ')|filter(c => c)) %}
+{% endif %}
+{% set apex_page_attributes = attributes_apex_page|default(create_attribute()) %}
+<div id="apex-page" {{ apex_page_attributes.addClass(apex_page_classes) }}>
+  <main id="main-content" class="apex-patterns-preview">
+    {{ page.content }}
+  </main>
+</div>

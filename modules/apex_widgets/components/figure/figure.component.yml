@@ -1,0 +1,72 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Figure
+description: |
+  One figure: a value with its optional prefix and unit, a label saying what
+  it counts, and an optional source link and date. Props are the shape
+  FigurePropsBuilder::props() produces (the source URL re-checked at render). Its CSS is NOT co-located (an SDC
+  attaches co-located CSS under every theme); the template attaches
+  apex_widgets/figure only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties (the --r-* @property registrations and the layer
+# ladder). The widget's own CSS is NOT here; figure.twig attaches it under an
+# APEX theme only.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - value
+    - label
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    value:
+      type: string
+      title: Value
+      description: The value exactly as typed, for example 21,400.
+    prefix:
+      type: string
+      title: Prefix
+      description: Text before the value, for example a currency sign.
+    unit:
+      type: string
+      title: Unit
+      description: Text after the value, for example % or countries.
+    unit_is_word:
+      type: boolean
+      title: Unit is a word
+      description: Separates the unit from the value with a space.
+    label:
+      type: string
+      title: Label
+      description: What the number counts.
+    source_url:
+      type: string
+      title: Source URL
+      description: An absolute http(s) URL, validated when the item was saved.
+    source_date:
+      type: string
+      title: Source date
+      description: The source date as YYYY-MM-DD, for the datetime attribute.
+    source_date_label:
+      type: string
+      title: Source date label
+      description: The source date formatted for the reader.
+    arrangement:
+      type: string
+      title: Arrangement
+      enum: [stacked, inline]
+      meta:enum:
+        stacked: Value above the label
+        inline: Value beside the label
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

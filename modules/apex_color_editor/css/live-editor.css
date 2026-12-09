@@ -1,0 +1,787 @@
+/**
+ * @file
+ * APEX Color Live Editor Styles - panel/form/editor only.
+ *
+ * Two-column layout: page preview (apex-color-preview) left, color panel
+ * (apex-color-panel) right.
+ *
+ * The toggle button lives in the apex_color_editor:button SDC; the
+ * --apex-live-editor-* tokens are declared in that SDC's button.css.
+ *
+ * This file is layered (`@layer apex.components`) and carries no
+ * `!important`: it renders only on front-end pages in the APEX theme
+ * (ApexColorEditorHooks returns early unless isApexTheme()), where the
+ * `apex/layers` ladder is parsed, and un-layering it would beat
+ * apex_theme's own CSS. Nothing competes with its properties except
+ * apex-base.css's print reset, which is `!important` in `@layer apex.base`
+ * and wins over an important declaration here because layer order reverses
+ * for important rules. Do not add `!important` without naming what it loses
+ * to.
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Container - Two Column Layout
+   ========================================================================== */
+
+#apex-color-container {
+  display: flex;
+  /* svh = smallest viewport height; guarantees at least the URL-bar-
+     showing height on mobile (preview never shorter than visible area). */
+  min-height: 100svh;
+}
+
+/* Preview area - full width by default */
+.apex-color-preview {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Panel - hidden by default (width: 0). Everything except `width` is
+   declared here so opening changes exactly one property; a property that
+   flips as a transition starts jumps instead of animating. */
+.apex-color-panel {
+  width: 0;
+  flex-shrink: 0;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  /* Declared once: flipping overflow on open adds a scrollbar mid-animation. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--apex-live-editor-bg);
+  color: var(--apex-live-editor-text);
+  display: flex;
+  flex-direction: column;
+  transition: width var(--apex-live-editor-duration-slow) ease;
+  font-family: var(--apex-font-system);
+}
+
+/* Contents are laid out at the panel's final width and revealed by the
+   growing clip box, so they do not reflow every frame. `100vw` not `100%`:
+   a percentage would resolve against the animating width. */
+.apex-color-panel__header,
+.apex-color-panel__content {
+  min-width: min(var(--apex-live-editor-panel-width), 100vw);
+}
+
+/* Open state - show two columns. `dvh` tracks the visible viewport
+   so both preview and panel always fill the visible area as mobile
+   URL bar hides/shows - fixes the gap-at-bottom issue with `vh`. */
+.apex-color-container--open {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.apex-color-container--open .apex-color-preview {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  height: 100dvh;
+}
+
+/* The one property the toggle changes. No `min-width` here: it is not part
+   of the transition, so it would jump on frame one and force a narrow phone
+   to scroll sideways. */
+.apex-color-container--open .apex-color-panel {
+  width: min(var(--apex-live-editor-panel-width), 100%);
+}
+
+/* Toggle button rules live in components/button/button.css (SDC). */
+
+/* ==========================================================================
+ Panel Header
+ ========================================================================== */
+.apex-color-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--apex-live-editor-bg-deep);
+  border-bottom: var(--apex-border-thin) solid var(--apex-live-editor-border);
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.apex-color-panel__header .apex-color-panel__actions {
+  display: flex;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  flex: 1;
+}
+
+.apex-color-panel__header .apex-color-panel__btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.apex-color-panel__header .apex-color-panel__btn svg {
+  flex-shrink: 0;
+}
+
+.apex-color-panel__close {
+  background: none;
+  border: none;
+  color: var(--apex-live-editor-text-dimmed);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: background var(--apex-live-editor-duration), color var(--apex-live-editor-duration);
+}
+
+.apex-color-panel__close:hover {
+  background: var(--apex-live-editor-danger);
+  color: var(--apex-live-editor-text-on-dark);
+}
+
+/* ==========================================================================
+ Panel Content
+ ========================================================================== */
+.apex-color-panel__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.apex-color-panel__empty {
+  color: var(--apex-live-editor-text-placeholder);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* ==========================================================================
+ Group Accordions
+ ========================================================================== */
+.apex-color-group {
+  margin-bottom: 12px;
+}
+
+.apex-color-group__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--apex-live-editor-bg-deep);
+  border: none;
+  border-radius: 4px;
+  color: var(--apex-live-editor-text-bright);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--apex-live-editor-duration);
+}
+
+.apex-color-group__header:hover {
+  background: var(--apex-live-editor-bg-deepest);
+  color: var(--apex-live-editor-text-hover);
+}
+
+.apex-color-group__header[aria-expanded="true"] {
+  border-radius: 4px 4px 0 0;
+  background: var(--apex-live-editor-bg-deepest);
+}
+
+.apex-color-group__count {
+  color: var(--apex-live-editor-text-placeholder);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.apex-color-group__arrow {
+  margin-inline-start: auto;
+  transition: transform var(--apex-live-editor-duration);
+  flex-shrink: 0;
+}
+
+.apex-color-group__header[aria-expanded="true"] .apex-color-group__arrow {
+  transform: rotate(180deg);
+}
+
+.apex-color-group__body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 8px;
+  background: var(--apex-live-editor-bg);
+  border-radius: 0 0 4px 4px;
+  transition: max-height var(--apex-live-editor-duration-slow) ease-out, padding var(--apex-live-editor-duration-slow) ease-out;
+}
+
+.apex-color-group__body--open {
+  border: var(--apex-border-thin) solid var(--apex-live-editor-bg-deepest);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  max-height: 2000px;
+  padding: 8px;
+  transition: max-height var(--apex-live-editor-duration-slower) ease-in, padding var(--apex-live-editor-duration) ease-in;
+}
+
+.apex-color-group__label {
+  min-width: 90px;
+}
+
+/* ==========================================================================
+ Region Accordions
+ ========================================================================== */
+.apex-color-region {
+  margin-bottom: 8px;
+  background: var(--apex-live-editor-bg-region);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.apex-color-region:last-child {
+  margin-bottom: 0;
+}
+
+.apex-color-region__header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  background: none;
+  border: none;
+  color: var(--apex-live-editor-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--apex-live-editor-duration);
+  max-height: 44px;
+}
+
+.apex-color-region__header:hover {
+  background: var(--apex-live-editor-bg-region-hover);
+  color: var(--apex-live-editor-text-region-hover);
+}
+
+.apex-color-region__header[aria-expanded="true"] {
+  background: var(--apex-live-editor-bg-region-hover);
+}
+
+.apex-color-region__arrow {
+  transition: transform var(--apex-live-editor-duration);
+  flex-shrink: 0;
+}
+
+.apex-color-region__header[aria-expanded="true"] .apex-color-region__arrow {
+  transform: rotate(180deg);
+}
+
+.apex-color-region__body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  background: var(--apex-live-editor-bg);
+  border-top: var(--apex-border-thin) solid var(--apex-live-editor-border-medium);
+  transition: max-height var(--apex-live-editor-duration-slow) ease-out, padding var(--apex-live-editor-duration-slow) ease-out;
+}
+
+.apex-color-region__body--open {
+  max-height: 1500px;
+  padding: 6px 8px;
+  transition: max-height var(--apex-live-editor-duration-slower) ease-in, padding var(--apex-live-editor-duration) ease-in;
+}
+
+/* Copy from dropdown */
+.apex-color-region__copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: var(--apex-border-thin) dashed var(--apex-live-editor-border-medium);
+}
+
+.apex-color-region__copy-select {
+  flex: 1;
+  padding: 8px 10px;
+  background: var(--apex-live-editor-bg-deep);
+  border: var(--apex-border-thin) solid var(--apex-live-editor-border-medium);
+  border-radius: 6px;
+  color: var(--apex-live-editor-text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 10px) center;
+  padding-inline-end: 30px;
+}
+
+/* RTL support for dropdown arrow */
+[dir='rtl'] .apex-color-region__copy-select {
+  background-position: 10px center;
+}
+
+.apex-color-region__copy-select:hover {
+  border-color: var(--apex-live-editor-accent);
+}
+
+.apex-color-region__copy-select:focus {
+  outline: none;
+  border-color: var(--apex-live-editor-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--apex-live-editor-accent) 20%, transparent);
+}
+
+.apex-color-region__copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: var(--apex-live-editor-accent);
+  border: none;
+  border-radius: 6px;
+  color: var(--apex-live-editor-text-on-dark);
+  cursor: pointer;
+  transition: background var(--apex-live-editor-duration), transform var(--apex-live-editor-duration-fast);
+}
+
+.apex-color-region__copy-btn:hover {
+  background: var(--apex-live-editor-accent-hover);
+}
+
+.apex-color-region__copy-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+ Category Legend Header
+ ========================================================================== */
+.apex-color-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 8px;
+  margin-bottom: 6px;
+  background: var(--apex-live-editor-bg-deep);
+  border-radius: 6px;
+}
+
+.apex-color-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--apex-live-editor-text-muted);
+}
+
+#apex-color-container .apex-color-legend__color {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-live-editor-text-on-dark) 20%, transparent);
+}
+
+/* The swatch background is an inline style written by live-editor.js from
+   apex_color.fields:category_legend.<key>.color, its one owner. */
+
+.apex-color-legend__label {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+ Color Fields Grid Layout
+ ========================================================================== */
+.apex-color__fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  align-items: center;
+}
+
+.apex-color__fields-grid > * {
+  min-width: 0;
+}
+
+/* ==========================================================================
+ Color Fields
+ ========================================================================== */
+#apex-color-container .apex-color-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 0;
+  border-bottom: var(--apex-border-thin) solid var(--apex-live-editor-border);
+}
+
+#apex-color-container .apex-color-field:last-child {
+  border-bottom: none;
+}
+
+#apex-color-container .apex-color-field__label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  flex: 1;
+  font-size: 0.8125rem;
+  color: var(--apex-live-editor-text-muted);
+  gap: 6px;
+}
+
+/* Decorative circle */
+.apex-color-field__label::before {
+  content: '';
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background-color: currentcolor;
+  flex-shrink: 0;
+}
+
+#apex-color-container .apex-color-field__inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+}
+
+#apex-color-container .apex-color-field__picker {
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  border: var(--apex-border-medium) dashed var(--apex-live-editor-border-medium);
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.apex-color-field__picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.apex-color-field__picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+.apex-color-field__picker::-moz-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+#apex-color-container .apex-color-field__hex {
+  width: 80px;
+  height: 30px;
+  padding: 8px 6px;
+  background: var(--apex-live-editor-bg-deep);
+  border: var(--apex-border-thin) solid var(--apex-live-editor-border-medium);
+  border-radius: 6px;
+  color: var(--apex-live-editor-text);
+  font-size: 0.8125rem;
+  font-family: monospace;
+}
+
+#apex-color-container .apex-color-field__hex:focus {
+  outline: none;
+  border-color: var(--apex-live-editor-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-live-editor-accent) 20%, transparent);
+}
+
+#apex-color-container .apex-color-field__hex::placeholder {
+  color: var(--apex-live-editor-text-placeholder);
+  font-style: italic;
+}
+
+/* Clear button */
+#apex-color-container .apex-color-field__clear {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: var(--apex-live-editor-bg-muted);
+  border: none;
+  border-radius: 50%;
+  color: var(--apex-live-editor-text-dimmed);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--apex-live-editor-duration), color var(--apex-live-editor-duration);
+  flex-shrink: 0;
+}
+
+#apex-color-container .apex-color-field__clear:hover {
+  background: var(--apex-live-editor-danger);
+  color: var(--apex-live-editor-text-on-dark);
+}
+
+/* Empty state - no color set */
+.apex-color-field--empty .apex-color-field__picker {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+.apex-color-field--empty .apex-color-field__hex {
+  color: var(--apex-live-editor-text-placeholder);
+  font-style: italic;
+}
+
+.apex-color-field--empty .apex-color-field__clear {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+ Field Category Borders
+ ========================================================================== */
+
+/* Category-specific 3px left borders on field inputs */
+#apex-color-container .apex-color-field--background .apex-color-field__inputs {
+  border-inline-start: var(--apex-border-heavy) solid var(--apex-live-editor-cat-background, var(--apex-live-editor-cat-default));
+}
+
+#apex-color-container .apex-color-field--background .apex-color-field__label::before {
+  background-color: var(--apex-live-editor-cat-background, var(--apex-live-editor-cat-default));
+}
+
+#apex-color-container .apex-color-field--links .apex-color-field__inputs {
+  border-inline-start: var(--apex-border-heavy) solid var(--apex-live-editor-cat-links, var(--apex-live-editor-cat-default));
+}
+
+#apex-color-container .apex-color-field--links .apex-color-field__label::before {
+  background-color: var(--apex-live-editor-cat-links, var(--apex-live-editor-cat-default));
+}
+
+#apex-color-container .apex-color-field--menu .apex-color-field__inputs {
+  border-inline-start: var(--apex-border-heavy) solid var(--apex-live-editor-cat-menu, var(--apex-live-editor-cat-default));
+}
+
+#apex-color-container .apex-color-field--menu .apex-color-field__label::before {
+  background-color: var(--apex-live-editor-cat-menu, var(--apex-live-editor-cat-default));
+}
+
+#apex-color-container .apex-color-field--buttons .apex-color-field__inputs {
+  border-inline-start: var(--apex-border-heavy) solid var(--apex-live-editor-cat-buttons, var(--apex-live-editor-cat-default));
+}
+
+#apex-color-container .apex-color-field--buttons .apex-color-field__label::before {
+  background-color: var(--apex-live-editor-cat-buttons, var(--apex-live-editor-cat-default));
+}
+
+/* ==========================================================================
+ Panel Actions (Header Buttons)
+ ========================================================================== */
+#apex-color-container .apex-color-panel__btn {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--apex-live-editor-duration), transform var(--apex-live-editor-duration-fast), box-shadow var(--apex-live-editor-duration);
+}
+
+#apex-color-container .apex-color-panel__btn:active {
+  transform: scale(0.95);
+}
+
+#apex-color-container .apex-color-panel__btn--save {
+  background: var(--apex-live-editor-success);
+  color: var(--apex-live-editor-text-on-dark);
+}
+
+#apex-color-container .apex-color-panel__btn--save:hover {
+  background: var(--apex-live-editor-success-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-live-editor-success) 30%, transparent);
+}
+
+.apex-color-panel__btn--save.apex-color-panel__btn--has-changes {
+  animation: pulse-save 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-save {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--apex-live-editor-success) 40%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--apex-live-editor-success) 0%, transparent);
+  }
+
+}
+
+/* Spinner animation for saving state */
+.apex-color-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+#apex-color-container .apex-color-panel__btn--save:disabled {
+  background: var(--apex-live-editor-bg-muted);
+  cursor: not-allowed;
+}
+
+#apex-color-container .apex-color-panel__btn--reset {
+  background: var(--apex-live-editor-bg-muted);
+  color: var(--apex-live-editor-text);
+}
+
+#apex-color-container .apex-color-panel__btn--reset:hover {
+  background: var(--apex-live-editor-text-placeholder);
+}
+
+#apex-color-container .apex-color-panel__btn--wipe {
+  background: var(--apex-live-editor-danger-strong);
+  color: var(--apex-live-editor-text-on-dark);
+}
+
+#apex-color-container .apex-color-panel__btn--wipe:hover {
+  background: var(--apex-live-editor-danger-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-live-editor-danger-strong) 30%, transparent);
+}
+
+/* ==========================================================================
+ Toast Messages
+ ========================================================================== */
+.apex-color-toast {
+  position: fixed;
+  top: 20px;
+  inset-inline-end: 20px;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--apex-live-editor-text-on-dark);
+  /* Same ceiling as the toggle button: a toast fires after save/wipe, when
+     the preloader overlay (--apex-z-preloader) may be up. Derived from the
+     owning token. */
+  z-index: calc(var(--apex-z-preloader) + 2);
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity var(--apex-live-editor-duration-slow), transform var(--apex-live-editor-duration-slow);
+  box-shadow: 0 4px 12px color-mix(in srgb, black 20%, transparent);
+}
+
+.apex-color-toast--show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.apex-color-toast--success {
+  background: var(--apex-live-editor-success);
+}
+
+.apex-color-toast--error {
+  background: var(--apex-live-editor-danger);
+}
+
+.apex-color-toast--info {
+  background: var(--apex-live-editor-info);
+}
+
+/* ==========================================================================
+ Responsive
+ ========================================================================== */
+@media (max-width:768px) {
+  .apex-color-container--open {
+    flex-direction: column;
+  }
+
+  .apex-color-container--open .apex-color-preview {
+    flex: none;
+    height: 50dvh;
+    overflow-y: auto;
+  }
+
+  .apex-color-container--open .apex-color-panel {
+    width: 100%;
+    height: 50dvh;
+  }
+
+}
+
+/* ==========================================================================
+ Print
+ ========================================================================== */
+@media print {
+  .apex-color-panel,
+  .apex-color-toast {
+    display: none;
+  }
+
+  .apex-color-container {
+    display: block;
+  }
+
+  .apex-color-preview {
+    flex: none;
+    width: 100%;
+  }
+
+}
+
+/* ==========================================================================
+ High Contrast
+ ========================================================================== */
+@media (prefers-contrast: more) {
+  .apex-color-panel {
+    border-inline-start: var(--apex-border-heavy) solid CanvasText;
+  }
+
+  #apex-color-container .apex-color-field__picker {
+    border-style: solid;
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+ Forced Colors
+ ========================================================================== */
+@media (forced-colors: active) {
+  #apex-color-button,
+  .apex-color-panel,
+  .apex-color-toast {
+    forced-color-adjust: none;
+  }
+}
+
+/* ==========================================================================
+ Reduced Motion
+ ========================================================================== */
+@media (prefers-reduced-motion:reduce) {
+  #apex-color-button,
+  .apex-color-panel,
+  .apex-color-toast,
+  .apex-color-group__arrow,
+  .apex-color-group__header,
+  .apex-color-region__arrow,
+  .apex-color-field__clear {
+    transition: none;
+  }
+
+}
+} /* end @layer apex.components */

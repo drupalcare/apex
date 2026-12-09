@@ -1,0 +1,91 @@
+{#
+/**
+ * @file
+ * The design tokens of one foundation: each custom property, named, beside a
+ * specimen of it. Values are read in the browser, so the specimen always
+ * shows what the active theme and scheme resolve to.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Available variables:
+ * - kind: color, palette, type, leading, space, radius, shadow, border,
+ *   focus, z, width or weight. It picks the specimen's look in the CSS.
+ * - tokens: Rows with name, part (focus only) and attributes (hands the
+ *   token to the specimen as --apex-patterns-token).
+ * - pairs: Text-on-ground pairs (color roles only), each with foreground,
+ *   ground and attributes.
+ * - table: A table render array, used instead of rows for layers (z-index).
+ * - contrast: (contrast only) region, scheme, measured and rows: each row has
+ *   text and ground (field ids), text_hex, ground_hex, ratio, min, pass and
+ *   attributes (the specimen's colors).
+ */
+#}
+{% if contrast %}
+  {% if contrast.measured and contrast.rows %}
+    <p class="apex-patterns-contrast__intro">{{ 'Contrast of the active scheme (@scheme) in the @region region.'|t({'@scheme': contrast.scheme, '@region': contrast.region}) }}</p>
+    <table class="apex-patterns-tokens__table apex-patterns-contrast">
+      <caption class="visually-hidden">{{ 'Text-on-ground contrast pairs with measured and minimum ratios'|t }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Pair'|t }}</th>
+          <th scope="col">{{ 'Specimen'|t }}</th>
+          <th scope="col">{{ 'Colours'|t }}</th>
+          <th scope="col">{{ 'Ratio'|t }}</th>
+          <th scope="col">{{ 'Minimum'|t }}</th>
+          <th scope="col">{{ 'Result'|t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in contrast.rows %}
+          <tr>
+            <th scope="row"><code>{{ '@text on @ground'|t({'@text': row.text, '@ground': row.ground}) }}</code></th>
+            <td><span class="apex-patterns-contrast__specimen" aria-hidden="true"{{ row.attributes }}>{{ 'Aa'|t }}</span></td>
+            <td><code>{{ row.text_hex }}</code> / <code>{{ row.ground_hex }}</code></td>
+            <td>{{ row.ratio }}:1</td>
+            <td>{{ row.min }}:1</td>
+            <td>{% if row.pass %}{{ 'Pass'|t }}{% else %}{{ 'Fail'|t }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="apex-patterns-library-item__note">{{ 'No contrast figures for the @region region: the active scheme has no colours this page can read.'|t({'@region': contrast.region}) }}</p>
+  {% endif %}
+{% elseif table %}
+  {{ table }}
+{% else %}
+  <ul class="apex-patterns-tokens apex-patterns-tokens--{{ kind }}" role="list">
+    {% for token in tokens %}
+      {% set row_attributes = create_attribute().addClass([
+        'apex-patterns-token',
+        'apex-patterns-token--' ~ kind,
+        token.part ? 'apex-patterns-token--focus-' ~ token.part,
+      ]) %}
+      <li{{ row_attributes }}>
+        <code class="apex-patterns-token__name">{{ token.name }}</code>
+        {% if kind == 'focus' %}
+          <button type="button" class="apex-patterns-token__specimen"{{ token.attributes }}>{{ 'Focus ring sample'|t }}</button>
+        {% elseif kind == 'type' or kind == 'leading' %}
+          <span class="apex-patterns-token__specimen" aria-hidden="true"{{ token.attributes }}>{{ 'The quick brown fox jumps over the lazy dog, then rests in the shade.'|t }}</span>
+        {% elseif kind == 'weight' %}
+          <span class="apex-patterns-token__specimen" aria-hidden="true"{{ token.attributes }}>{{ 'Aa Bb Cc'|t }}</span>
+        {% else %}
+          <span class="apex-patterns-token__specimen" aria-hidden="true"{{ token.attributes }}></span>
+        {% endif %}
+        <output class="apex-patterns-token__value" aria-live="off"></output>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if pairs %}
+    <h3 class="apex-patterns-tokens__subtitle">{{ 'Text on ground'|t }}</h3>
+    <ul class="apex-patterns-pairs" role="list">
+      {% for pair in pairs %}
+        <li class="apex-patterns-pair">
+          <span class="apex-patterns-pair__specimen" aria-hidden="true"{{ pair.attributes }}>{{ 'Aa'|t }}</span>
+          <span class="apex-patterns-pair__names">{{ '@text on @ground'|t({'@text': pair.foreground, '@ground': pair.ground}) }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endif %}

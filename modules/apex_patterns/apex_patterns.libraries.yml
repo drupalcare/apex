@@ -1,0 +1,265 @@
+# The book page's style sheet. Wireframes and cards only: the sections
+# themselves are styled by their own libraries.
+book:
+  css:
+    component:
+      css/patterns-book.css: {}
+
+# The library page's frame: grid, labels and notes around the items, never the items.
+library:
+  css:
+    component:
+      css/patterns-library.css: {}
+
+# Foundations: writes each token's resolved value beside its specimen.
+foundations:
+  js:
+    js/patterns-foundations.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# The group page's width bar: Full page or the preview route in a frame at
+# PatternLibraryController::PREVIEW_WIDTHS (read from drupalSettings).
+preview:
+  js:
+    js/patterns-preview.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+# The node form's "Add pattern" picker (design PD3): cards, sticky Insert bar,
+# and the JS toolbar (search, family chips, selected line). The wireframes
+# themselves are drawn by the book's style sheet.
+insert:
+  css:
+    component:
+      css/patterns-insert.css: {}
+  js:
+    js/patterns-insert.js: {}
+  dependencies:
+    - apex_patterns/book
+    - core/drupal
+    - core/once
+
+# ===== The pattern look: one style sheet per pb-sl family (moved from apex_author, S4a 2026-10-23). =====
+# Rules are byte-identical to the apex_author copies. Every family depends on
+# pb-sl-base: it declares the --pb-sl-* tokens every family rule spends.
+# Attached per paragraph by a hook that names `apex_patterns/pb-sl-<family>`.
+pb-sl-base:
+  css:
+    component:
+      css/pb-sl-base.css: {}
+
+pb-sl-accordion:
+  css:
+    component:
+      css/pb-sl-accordion.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-band:
+  css:
+    component:
+      css/pb-sl-band.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-cards:
+  css:
+    component:
+      css/pb-sl-cards.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-carousel:
+  css:
+    component:
+      css/pb-sl-carousel.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-carousel-3d:
+  css:
+    component:
+      css/pb-sl-carousel-3d.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-flip:
+  css:
+    component:
+      css/pb-sl-flip.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-grid:
+  css:
+    component:
+      css/pb-sl-grid.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-hero:
+  css:
+    component:
+      css/pb-sl-hero.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-icon-grid:
+  css:
+    component:
+      css/pb-sl-icon-grid.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-links:
+  css:
+    component:
+      css/pb-sl-links.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-parallax:
+  css:
+    component:
+      css/pb-sl-parallax.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-quote:
+  css:
+    component:
+      css/pb-sl-quote.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-shape:
+  css:
+    component:
+      css/pb-sl-shape.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-slideshow:
+  css:
+    component:
+      css/pb-sl-slideshow.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-split:
+  css:
+    component:
+      css/pb-sl-split.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-stat-strip:
+  css:
+    component:
+      css/pb-sl-stat-strip.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-tabs:
+  css:
+    component:
+      css/pb-sl-tabs.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-text:
+  css:
+    component:
+      css/pb-sl-text.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-three-col:
+  css:
+    component:
+      css/pb-sl-three-col.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-two-col:
+  css:
+    component:
+      css/pb-sl-two-col.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-overlay:
+  css:
+    component:
+      css/pb-sl-overlay.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-gallery:
+  css:
+    component:
+      css/pb-sl-gallery.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-backdrop:
+  css:
+    component:
+      css/pb-sl-backdrop.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-alert:
+  css:
+    component:
+      css/pb-sl-alert.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-modal:
+  css:
+    component:
+      css/pb-sl-modal.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-listing:
+  css:
+    component:
+      css/pb-sl-listing.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+# New families, 2026-11-05 (wave 2 patterns). Same shape as the others; named in
+# PatternStyleHooks::FAMILIES_WITH_CSS.
+pb-sl-form:
+  css:
+    component:
+      css/pb-sl-form.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-image:
+  css:
+    component:
+      css/pb-sl-image.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-one-col:
+  css:
+    component:
+      css/pb-sl-one-col.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base
+
+pb-sl-widget:
+  css:
+    component:
+      css/pb-sl-widget.css: {}
+  dependencies:
+    - apex_patterns/pb-sl-base

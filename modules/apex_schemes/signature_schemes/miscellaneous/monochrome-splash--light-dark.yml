@@ -1,0 +1,18 @@
+# Monochrome Splash -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in monochrome-splash--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: monochrome-splash--light-dark
+name: 'Monochrome Splash'
+category: miscellaneous
+mode: mixed
+description: 'Black and white with a single splash of color where the links fall.'
+palette:
+  primary: '#000000'
+  secondary: '#21020a'
+  accent: '#1a1a1a'
+  ink_light: '#ffffff'
+  ink_dark: '#000000'

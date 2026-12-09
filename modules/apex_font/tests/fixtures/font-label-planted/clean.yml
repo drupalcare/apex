@@ -1,0 +1,12 @@
+# A clean definition beside the planted ones, so the scanner must
+# discriminate rather than flag every file it reads.
+label: Clean Sans 2
+generic: sans-serif
+google_url: 'https://fonts.googleapis.com/css2?family=Clean+Sans+2&display=swap'
+metric_overrides:
+  size_adjust: 101.5
+  ascent_override: 90
+  descent_override: 22.1
+letter_spacing:
+  body: normal
+  heading: -0.01em

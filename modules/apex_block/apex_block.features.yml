@@ -1,0 +1,14 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/global-settings-blocks-forms-interface-accessibility'
+features:
+  - id: block_title_visibility
+    label: 'Block title visibility'
+    description: 'Replaces the core title checkbox with a choice to show, hide visually or remove the title, per block, with a site-wide default.'
+    settings: [block__default_visibility, block__title_visibility_on]
+  - id: block_title_tag
+    label: 'Block title heading level'
+    description: 'Chooses the HTML tag of a block title, per block or as the default.'
+    settings: [block__default_tag]
+  - id: block_css_classes
+    label: 'CSS classes on any block'
+    description: 'Adds validated class names to a block wrapper from the block form.'

@@ -1,0 +1,10 @@
+name: 'APEX Theme Settings'
+type: module
+description: 'Provides theme settings management for APEX Theme and sub-themes.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - drupal:system
+  - drupal:block

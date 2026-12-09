@@ -1,0 +1,81 @@
+/**
+ * @file
+ * Feature: Sticky primary navigation.
+ *
+ * Loaded when style__nav_sticky_on is set; loading is the on/off switch.
+ *   .apex-nav-primary - sticky positioning
+ *   .nav-primary-shadow - shadow toggled by JS via IntersectionObserver
+ *
+ * @see ApexStyleHooks::pageAttachmentsAlter()
+ * @see js/features/nav-sticky.js
+ */
+
+/* ==========================================================================
+   APEX Style: Sticky Primary Navigation
+   Pattern: .apex-style__[feature]
+   ========================================================================== */
+
+/* Sticky positioning: stays in normal flow (no layout shift). */
+
+.apex-nav-primary {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--apex-z-nav-primary);
+}
+
+/**
+ * With the header/menu flipped, flip-header-menu.css sets
+ * `position: relative` on the same element at (0,2,1) so its z-index works
+ * when sticky is OFF. This file loads only when sticky is ON, so it re-asserts
+ * sticky here at (0,3,1). Specificity decides, not attach order: both
+ * libraries are `css.component` and are ordered only by attach sequence.
+ * Both classes are on the element (apex_theme _nav-primary.html.twig). The
+ * flip rule's z-index (header + 1) is kept so submenus paint over the header.
+ */
+body.apex-style__flip-header-menu .apex-nav-primary.apex-nav--main {
+  position: sticky;
+}
+
+/* Shadow depth cue, added by JS when the nav is stuck; uses --apex-shadow-color. */
+
+.apex-nav-primary.nav-primary-shadow {
+  box-shadow:
+    0 var(--apex-px2) var(--apex-px4) color-mix(in srgb, var(--apex-shadow-color) 10%, transparent);
+  transition: box-shadow var(--apex-transition);
+}
+
+/* Reduced motion - disable shadow transition */
+@media (prefers-reduced-motion: reduce) {
+  .apex-nav-primary.nav-primary-shadow {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  .apex-nav-primary.nav-primary-shadow {
+    box-shadow: none;
+    border-block-end: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* Print - disable sticky and shadow */
+@media print {
+  .apex-nav-primary,
+  body.apex-style__flip-header-menu .apex-nav-primary.apex-nav--main {
+    position: static;
+  }
+
+  .apex-nav-primary.nav-primary-shadow {
+    box-shadow: none;
+  }
+}

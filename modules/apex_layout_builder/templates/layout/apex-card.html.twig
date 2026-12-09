@@ -1,0 +1,33 @@
+{#
+  APEX Layout Builder: Card.
+
+  Uses region_attributes so Layout Builder can inject editing classes,
+  data-region attributes, and ARIA labels for the editing interface.
+
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+#}
+{{ attach_library('apex_layout_builder/layouts') }}
+{% if content %}
+  <div{{ attributes.addClass('apex-layout-builder', 'apex-layout-builder--card') }}>
+
+    {% if content.header %}
+      <div{{ region_attributes.header.addClass('layout__region', 'apex-layout-builder__region', 'apex-layout-builder__card-header') }}>
+        {{ content.header }}
+      </div>
+    {% endif %}
+
+    {% if content.content %}
+      <div{{ region_attributes.content.addClass('layout__region', 'apex-layout-builder__region', 'apex-layout-builder__card-content') }}>
+        {{ content.content }}
+      </div>
+    {% endif %}
+
+    {% if content.footer %}
+      <div{{ region_attributes.footer.addClass('layout__region', 'apex-layout-builder__region', 'apex-layout-builder__card-footer') }}>
+        {{ content.footer }}
+      </div>
+    {% endif %}
+
+  </div>
+{% endif %}

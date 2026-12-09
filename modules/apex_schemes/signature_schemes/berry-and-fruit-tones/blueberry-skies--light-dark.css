@@ -1,0 +1,884 @@
+@layer apex.schemes {
+/**
+ * Blueberry Skies -- a signature scheme, hand-authored.
+ *
+ * A bright Bayern-blue masthead over a near-white page, closing on an almost-black footer.
+ *
+ * Ported from the maintainer's Solo design; the file is the design, so no
+ * page mode or ground set applies.
+ *
+ * Selectors come from apex.regions.yml (all 32, once each). Solo gradients
+ * are carried verbatim through `--r-bg-<region>-image`; `--r-background`
+ * keeps the flat ground beneath them. A menu paints no ground of its own.
+ * Text-side roles are contrast-fitted against the worst gradient stop.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page,
+.apex-skip-link {
+  --r-background: #f6fbff;
+  --r-text: #2c261f;
+  --r-heading: #7a6957;
+  --r-border: #c5c9cc;
+  --r-link: #006ec0;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006dc5;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #f6fbff;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #eaeef2;
+}
+
+.apex-page {
+  color: var(--r-text);
+}
+
+.apex-overlay-search,
+.apex-overlay-search > .apex-container__inner,
+.apex-overlay-login,
+.apex-overlay-login > .apex-container__inner {
+  --r-background: #f8f8f7;
+  --r-text: #2c261f;
+  --r-heading: #7a6857;
+  --r-border: #c6c6c6;
+  --r-link: #006dbf;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006cc3;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: transparent;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #ececeb;
+
+  color: var(--r-text);
+}
+
+.apex-overlay-search {
+  background-color: transparent;
+
+  --r-bg-overlay-search-image: linear-gradient(135deg, #fbfdff, #f4f2ef);
+
+  background-image: var(--r-bg-overlay-search-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-overlay-login {
+  background-color: transparent;
+
+  --r-bg-overlay-login-image: linear-gradient(135deg, #fbfdff, #f4f2ef);
+
+  background-image: var(--r-bg-overlay-login-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-overlay-search > .apex-container__inner,
+.apex-overlay-login > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-highlight,
+.apex-highlight > .apex-container__inner {
+  --r-background: #e2e6e8;
+  --r-text: #2c261f;
+  --r-heading: #6b5c4d;
+  --r-border: #b4b7b9;
+  --r-link: #0061aa;
+  --r-link-hover: #0061aa;
+  --r-menu-text: #0060ae;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: transparent;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #d7dadc;
+
+  color: var(--r-text);
+}
+
+.apex-highlight {
+  background-color: transparent;
+
+  --r-bg-highlight-image: linear-gradient(135deg, #dfd8d2, #e5f4ff);
+
+  background-image: var(--r-bg-highlight-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-highlight > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-header,
+.apex-header > .apex-container__inner {
+  --r-background: #181411;
+  --r-text: #e6e1db;
+  --r-heading: #c9bfb4;
+  --r-border: #3c3937;
+  --r-link: #f6fbff;
+  --r-link-hover: #f6fbff;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: transparent;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #24201d;
+
+  color: var(--r-text);
+}
+
+.apex-header {
+  background-color: transparent;
+
+  --r-bg-header-image: linear-gradient(0deg, #0e0c0a, #221d18);
+
+  background-image: var(--r-bg-header-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-header > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-title,
+.apex-title > .apex-container__inner {
+  --r-background: #181411;
+  --r-text: #e6e1db;
+  --r-heading: #98846f;
+  --r-border: #3c3937;
+  --r-link: #008af1;
+  --r-link-hover: #008af0;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: transparent;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #24201d;
+
+  color: var(--r-text);
+}
+
+.apex-title {
+  background-color: transparent;
+
+  --r-bg-title-image: linear-gradient(0deg, #0e0c0a, #221d18);
+
+  background-image: var(--r-bg-title-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-title > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-nav-primary,
+.apex-nav-primary > .apex-container__inner,
+.apex-offcanvas,
+.apex-offcanvas > .apex-container__inner {
+  --r-background: #0066b2;
+  --r-text: #f6fbff;
+  --r-heading: #eeebe8;
+  --r-border: #3d8bc4;
+  --r-link: #d9efff;
+  --r-link-hover: #d9efff;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #0066b2;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #0d6eb6;
+
+  color: var(--r-text);
+}
+
+.apex-hero,
+.apex-hero > .apex-container__inner {
+  --r-background: #f6fbff;
+  --r-text: #2c261f;
+  --r-heading: #7a6957;
+  --r-border: #c5c9cc;
+  --r-link: #006ec0;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006dc5;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #f6fbff;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #eaeef2;
+
+  color: var(--r-text);
+}
+
+.apex-top,
+.apex-top > .apex-container__inner {
+  --r-background: #f8f8f7;
+  --r-text: #2c261f;
+  --r-heading: #7a6857;
+  --r-border: #c6c6c6;
+  --r-link: #006dbf;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006cc3;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #f8f8f7;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #ececeb;
+
+  color: var(--r-text);
+}
+
+.apex-top {
+  background-color: transparent;
+
+  --r-bg-top-container-image: linear-gradient(135deg, #fbfdff, #f4f2ef);
+
+  background-image: var(--r-bg-top-container-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-top > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-top__slot--1,
+.apex-top__slot--1 > .apex-region-slot__inner,
+.apex-top__slot--2,
+.apex-top__slot--2 > .apex-region-slot__inner,
+.apex-top__slot--3,
+.apex-top__slot--3 > .apex-region-slot__inner {
+  --r-background: #f8f8f6;
+  --r-text: #2c261f;
+  --r-heading: #796856;
+  --r-border: #c6c6c5;
+  --r-link: #006dbf;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006cc3;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #f8f8f6;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #ececea;
+
+  color: var(--r-text);
+}
+
+.apex-top__slot--1 {
+  background-color: transparent;
+
+  --r-bg-top-first-image: linear-gradient(180deg, #fcfdfe, #f4f2ef);
+
+  background-image: var(--r-bg-top-first-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-top__slot--2 {
+  background-color: transparent;
+
+  --r-bg-top-second-image: linear-gradient(180deg, #fcfdfe, #f4f2ef);
+
+  background-image: var(--r-bg-top-second-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-top__slot--3 {
+  background-color: transparent;
+
+  --r-bg-top-third-image: linear-gradient(180deg, #fcfdfe, #f4f2ef);
+
+  background-image: var(--r-bg-top-third-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-top__slot--1 > .apex-region-slot__inner,
+.apex-top__slot--2 > .apex-region-slot__inner,
+.apex-top__slot--3 > .apex-region-slot__inner {
+  background-color: transparent;
+}
+
+.apex-messages,
+.apex-messages > .apex-container__inner,
+.apex-content-above,
+.apex-content-above > .apex-container__inner,
+.apex-content-below,
+.apex-content-below > .apex-container__inner {
+  --r-background: #f6fbff;
+  --r-text: #2c261f;
+  --r-heading: #7a6957;
+  --r-border: #c5c9cc;
+  --r-link: #006ec0;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006dc5;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #f6fbff;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #eaeef2;
+
+  color: var(--r-text);
+}
+
+.apex-breadcrumb,
+.apex-breadcrumb > .apex-container__inner {
+  --r-background: #070809;
+  --r-text: #eaf4ff;
+  --r-heading: #8f7a66;
+  --r-border: #333434;
+  --r-link: #8f7a66;
+  --r-link-hover: #8f7a66;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: transparent;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #131415;
+
+  color: var(--r-text);
+}
+
+.apex-breadcrumb {
+  background-color: transparent;
+
+  --r-bg-breadcrumb-image: linear-gradient(0deg, #0e0c0a, #000508);
+
+  background-image: var(--r-bg-breadcrumb-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-breadcrumb > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-main,
+.apex-main > .apex-container__inner {
+  --r-background: #f8f8f7;
+  --r-text: #2c261f;
+  --r-heading: #7a6857;
+  --r-border: #c6c6c6;
+  --r-link: #006dbf;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006cc3;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #f8f8f7;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #ececeb;
+
+  color: var(--r-text);
+}
+
+.apex-main {
+  background-color: transparent;
+
+  --r-bg-main-container-image: linear-gradient(135deg, #fbfdff, #f4f2ef);
+
+  background-image: var(--r-bg-main-container-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-main > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-main__slot--sidebar-1,
+.apex-main__slot--sidebar-1 > .apex-region-slot__inner,
+.apex-main__slot--content,
+.apex-main__slot--content > .apex-region-slot__inner,
+.apex-main__slot--sidebar-2,
+.apex-main__slot--sidebar-2 > .apex-region-slot__inner {
+  --r-background: #f8f8f7;
+  --r-text: #2c261f;
+  --r-heading: #7a6857;
+  --r-border: #c6c6c6;
+  --r-link: #006dbf;
+  --r-link-hover: #0066b2;
+  --r-menu-text: #006cc3;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #f8f8f7;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #ececeb;
+
+  color: var(--r-text);
+}
+
+.apex-bottom,
+.apex-bottom > .apex-container__inner {
+  --r-background: #070809;
+  --r-text: #c2b6aa;
+  --r-heading: #0080df;
+  --r-border: #333434;
+  --r-link: #8f7a66;
+  --r-link-hover: #8f7a66;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #070809;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #131415;
+
+  color: var(--r-text);
+}
+
+.apex-bottom {
+  background-color: transparent;
+
+  --r-bg-bottom-container-image: linear-gradient(180deg, #0e0c0a, #000508);
+
+  background-image: var(--r-bg-bottom-container-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-bottom > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-bottom__slot--1,
+.apex-bottom__slot--1 > .apex-region-slot__inner,
+.apex-bottom__slot--2,
+.apex-bottom__slot--2 > .apex-region-slot__inner,
+.apex-bottom__slot--3,
+.apex-bottom__slot--3 > .apex-region-slot__inner,
+.apex-bottom__slot--4,
+.apex-bottom__slot--4 > .apex-region-slot__inner {
+  --r-background: #060708;
+  --r-text: #8d7a63;
+  --r-heading: #8e7a65;
+  --r-border: #333334;
+  --r-link: #0083e5;
+  --r-link-hover: #007fde;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #060708;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #121314;
+
+  color: var(--r-text);
+}
+
+.apex-bottom__slot--1 {
+  background-color: transparent;
+
+  --r-bg-bottom-first-image: linear-gradient(180deg, #000508, #0c0908);
+
+  background-image: var(--r-bg-bottom-first-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-bottom__slot--2 {
+  background-color: transparent;
+
+  --r-bg-bottom-second-image: linear-gradient(180deg, #000508, #0c0908);
+
+  background-image: var(--r-bg-bottom-second-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-bottom__slot--3 {
+  background-color: transparent;
+
+  --r-bg-bottom-third-image: linear-gradient(180deg, #000508, #0c0908);
+
+  background-image: var(--r-bg-bottom-third-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-bottom__slot--4 {
+  background-color: transparent;
+
+  --r-bg-bottom-fourth-image: linear-gradient(180deg, #000508, #0c0908);
+
+  background-image: var(--r-bg-bottom-fourth-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-bottom__slot--1 > .apex-region-slot__inner,
+.apex-bottom__slot--2 > .apex-region-slot__inner,
+.apex-bottom__slot--3 > .apex-region-slot__inner,
+.apex-bottom__slot--4 > .apex-region-slot__inner {
+  background-color: transparent;
+}
+
+.apex-footer,
+.apex-footer > .apex-container__inner {
+  --r-background: #070809;
+  --r-text: #c2b6aa;
+  --r-heading: #0080df;
+  --r-border: #333434;
+  --r-link: #8f7a66;
+  --r-link-hover: #8f7a66;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #070809;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #131415;
+
+  color: var(--r-text);
+}
+
+.apex-footer {
+  background-color: transparent;
+
+  --r-bg-footer-container-image: linear-gradient(180deg, #0e0c0a, #000508);
+
+  background-image: var(--r-bg-footer-container-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-footer > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-footer__slot--1,
+.apex-footer__slot--1 > .apex-region-slot__inner,
+.apex-footer__slot--2,
+.apex-footer__slot--2 > .apex-region-slot__inner,
+.apex-footer__slot--3,
+.apex-footer__slot--3 > .apex-region-slot__inner {
+  --r-background: #060708;
+  --r-text: #8d7a63;
+  --r-heading: #8e7a65;
+  --r-border: #333334;
+  --r-link: #0083e5;
+  --r-link-hover: #007fde;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: #060708;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #121314;
+
+  color: var(--r-text);
+}
+
+.apex-footer__slot--1 {
+  background-color: transparent;
+
+  --r-bg-footer-first-image: linear-gradient(180deg, #000508, #0c0908);
+
+  background-image: var(--r-bg-footer-first-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-footer__slot--2 {
+  background-color: transparent;
+
+  --r-bg-footer-second-image: linear-gradient(180deg, #000508, #0c0908);
+
+  background-image: var(--r-bg-footer-second-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-footer__slot--3 {
+  background-color: transparent;
+
+  --r-bg-footer-third-image: linear-gradient(180deg, #000508, #0c0908);
+
+  background-image: var(--r-bg-footer-third-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-footer__slot--1 > .apex-region-slot__inner,
+.apex-footer__slot--2 > .apex-region-slot__inner,
+.apex-footer__slot--3 > .apex-region-slot__inner {
+  background-color: transparent;
+}
+
+.apex-nav-footer,
+.apex-nav-footer > .apex-container__inner {
+  --r-background: #070809;
+  --r-text: #c2b6aa;
+  --r-heading: #0080df;
+  --r-border: #333434;
+  --r-link: #8f7a66;
+  --r-link-hover: #8f7a66;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: transparent;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #131415;
+
+  color: var(--r-text);
+}
+
+.apex-nav-footer {
+  background-color: transparent;
+
+  --r-bg-nav-footer-image: linear-gradient(180deg, #0e0c0a, #000508);
+
+  background-image: var(--r-bg-nav-footer-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-nav-footer > .apex-container__inner {
+  background-color: transparent;
+}
+
+.apex-copyright,
+.apex-copyright > .apex-container__inner {
+  --r-background: #070809;
+  --r-text: #eaf4ff;
+  --r-heading: #8f7a66;
+  --r-border: #333434;
+  --r-link: #8f7a66;
+  --r-link-hover: #8f7a66;
+  --r-menu-text: #f6fbff;
+  --r-menu-text-hover: #000508;
+  --r-menu-background: transparent;
+  --r-menu-background-hover: #008df6;
+  --r-button-text: #b2deff;
+  --r-button-text-hover: #0e0c0a;
+  --r-button-background: #4a3f35;
+  --r-button-background-hover: #f6fbff;
+  --r-form-background: #131415;
+
+  color: var(--r-text);
+}
+
+.apex-copyright {
+  background-color: transparent;
+
+  --r-bg-copyright-image: linear-gradient(0deg, #0e0c0a, #000508);
+
+  background-image: var(--r-bg-copyright-image);
+  background-size: auto;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
+.apex-copyright > .apex-container__inner {
+  background-color: transparent;
+}
+
+/* A fade is decoration: it stands down wherever a background image must not paint. */
+
+@media print {
+  .apex-overlay-search,
+  .apex-overlay-login,
+  .apex-highlight,
+  .apex-header,
+  .apex-title,
+  .apex-top,
+  .apex-top__slot--1,
+  .apex-top__slot--2,
+  .apex-top__slot--3,
+  .apex-breadcrumb,
+  .apex-main,
+  .apex-bottom,
+  .apex-bottom__slot--1,
+  .apex-bottom__slot--2,
+  .apex-bottom__slot--3,
+  .apex-bottom__slot--4,
+  .apex-footer,
+  .apex-footer__slot--1,
+  .apex-footer__slot--2,
+  .apex-footer__slot--3,
+  .apex-nav-footer,
+  .apex-copyright {
+    background-image: none;
+    background-color: var(--r-background);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-overlay-search,
+  .apex-overlay-login,
+  .apex-highlight,
+  .apex-header,
+  .apex-title,
+  .apex-top,
+  .apex-top__slot--1,
+  .apex-top__slot--2,
+  .apex-top__slot--3,
+  .apex-breadcrumb,
+  .apex-main,
+  .apex-bottom,
+  .apex-bottom__slot--1,
+  .apex-bottom__slot--2,
+  .apex-bottom__slot--3,
+  .apex-bottom__slot--4,
+  .apex-footer,
+  .apex-footer__slot--1,
+  .apex-footer__slot--2,
+  .apex-footer__slot--3,
+  .apex-nav-footer,
+  .apex-copyright {
+    background-image: none;
+    background-color: var(--r-background);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-overlay-search,
+  .apex-overlay-login,
+  .apex-highlight,
+  .apex-header,
+  .apex-title,
+  .apex-top,
+  .apex-top__slot--1,
+  .apex-top__slot--2,
+  .apex-top__slot--3,
+  .apex-breadcrumb,
+  .apex-main,
+  .apex-bottom,
+  .apex-bottom__slot--1,
+  .apex-bottom__slot--2,
+  .apex-bottom__slot--3,
+  .apex-bottom__slot--4,
+  .apex-footer,
+  .apex-footer__slot--1,
+  .apex-footer__slot--2,
+  .apex-footer__slot--3,
+  .apex-nav-footer,
+  .apex-copyright {
+    background-image: none;
+    background-color: var(--r-background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing in this scheme animates; the block is required and left empty. */
+}
+}
+
+/* Selectify, carried from the Solo source. Un-layered on purpose: Selectify
+   ships no @layer, so `body` leads the selector to match at (0,3,1) against
+   its own accent files at (0,2,1). Gradient travel is a quarter of Solo's
+   because these controls are only 50-70px tall. */
+
+body .apex-page .selectify-radio,
+body .apex-page .selectify-checkbox,
+body .apex-page .selectify-radio *,
+body .apex-page .selectify-checkbox * {
+  --selectify-checkbox-bg: linear-gradient(180deg, var(--r-border) 0%, #b8a793 100%);
+  --selectify-checkbox-check-circle: radial-gradient(circle at 35% 35%, #fff 0%, #f1ebd7 40%, #a48f6a 100%);
+  --selectify-checkbox-checked-bg: linear-gradient(180deg, var(--r-menu-background-hover) 0%, #0063a9 100%);
+  --selectify-checkbox-checked-circle: radial-gradient(circle at 40% 40%, #fff 0%, #a1906a 40%, var(--r-heading) 100%);
+  --selectify-checkbox-disabled-bg: linear-gradient(180deg, var(--r-background) 0%, #dad2c4 100%);
+  --selectify-checkbox-disabled-circle: radial-gradient(circle at 40% 40%, #f9f7f0 0%, #f1ebd7 40%, #a48f6a 100%);
+}
+
+body .apex-page .selectify-select,
+body .apex-page .selectify-select * {
+  --selectify-dropdown-shadow: 0px 4px 14px rgb(44 38 31 / 0.15);
+  --selectify-option-active-bg: linear-gradient(180deg, var(--r-border) 0%, var(--r-menu-background-hover) 100%);
+  --selectify-option-hover-bg: linear-gradient(180deg, #fff 0%, #f8fbfe 100%);
+  --selectify-select-arrow-color: var(--r-menu-background-hover);
+  --selectify-select-bg: linear-gradient(180deg, #fff 0%, var(--r-background) 100%);
+  --selectify-select-border-color: var(--r-border);
+  --selectify-select-color: var(--r-text);
+  --selectify-select-disabled-bg: linear-gradient(180deg, #fff 0%, var(--r-background) 100%);
+  --selectify-select-focus-border-color: var(--r-border);
+  --selectify-select-hover-bg: linear-gradient(0deg, var(--r-background) 0%, #e1effa 100%);
+}
+
+/* stylelint-disable color-hex-length -- six-digit hex, owner ruling 2026-09-23 */
+@layer apex.schemes {
+:root {
+  --apex-scheme-primary: #0066b2;
+  --apex-scheme-secondary: #85725f;
+  --apex-scheme-accent: #008df6;
+  --apex-scheme-ink-light: #f6fbff;
+  --apex-scheme-ink-dark: #2c261f;
+  --apex-scheme-dark: 0;
+}
+}
+/* stylelint-enable color-hex-length */

@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Gravity Defy gradient animation.
+ *
+ * Teal to purple via warm tones.
+ */
+
+.animate-apex-gravity-defy,
+body.animate-site-gravity-defy a.site-name-link,
+body.animate-title-gravity-defy #apex-page .title-text,
+body.animate-title-gravity-defy #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #009688, #2196f3, #ffeb3b, #ff9800, #f44336, #9c27b0, #9c27b0, #f44336, #ff9800, #ffeb3b, #2196f3, #009688);
+}

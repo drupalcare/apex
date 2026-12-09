@@ -1,0 +1,69 @@
+/**
+ * @file
+ * Region border styling for APEX Style module.
+ *
+ * Applies border and radius to container region slots using CSS variables
+ * injected via <style data-apex-style> in <head>. Variables are scoped
+ * per container (#top-container, #main-container, etc.) so each container
+ * has independent border settings.
+ *
+ * CSS variables (set per container by PHP):
+ * - --apex-region-border-width: Border width in px
+ * - --apex-region-border-style: Border style (solid, dashed, etc.)
+ * - --apex-region-border-color: Optional custom color (omitted = var(--r-border))
+ * - --apex-region-border-radius: Border radius in px
+ * - --apex-region-border: Composite shorthand with CSS-native color fallback
+ */
+
+/* Apply border to region slot inners via the composite variable. */
+#top-container .apex-region-slot__inner,
+#main-container .apex-region-slot__inner,
+#bottom-container .apex-region-slot__inner,
+#footer-container .apex-region-slot__inner {
+  border: var(--apex-region-border);
+  border-radius: var(--apex-region-border-radius, 0);
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  #top-container .apex-region-slot__inner,
+  #main-container .apex-region-slot__inner,
+  #bottom-container .apex-region-slot__inner,
+  #footer-container .apex-region-slot__inner {
+    border-color: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  #top-container .apex-region-slot__inner,
+  #main-container .apex-region-slot__inner,
+  #bottom-container .apex-region-slot__inner,
+  #footer-container .apex-region-slot__inner {
+    border-color: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print: Remove decorative borders to save ink.
+   -------------------------------------------------------------------------- */
+@media print {
+  #top-container .apex-region-slot__inner,
+  #main-container .apex-region-slot__inner,
+  #bottom-container .apex-region-slot__inner,
+  #footer-container .apex-region-slot__inner {
+    border: none;
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,93 @@
+/**
+ * @file
+ * APEX Form: "Filter links" box for the side navigation regions.
+ *
+ * Layout only. The input itself is a core search element, so its look comes
+ * from apex-form-elements.css like every other field. Colors are the region
+ * roles (--r-*), so the box follows the region it sits in.
+ *
+ * @package apex_form
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+  /* The box stays at the top while a long list of links scrolls under it.
+     The region ground covers what passes beneath. */
+  .apex-form-filter {
+    position: sticky;
+    inset-block: 0 auto;
+    z-index: 1;
+    margin: 0 0 0.75rem;
+    padding: 0 0 0.5rem;
+    background: var(--r-background);
+  }
+
+  /* A block the box hid while filtering: the hidden attribute must win over
+     a layered display rule on the block. */
+  [data-apex-form-filter-hid][hidden] {
+    display: none;
+  }
+
+  .apex-form-filter .form-item {
+    margin: 0;
+  }
+
+  .apex-form-filter .apex-form-filter__input {
+    box-sizing: border-box;
+    inline-size: 100%;
+  }
+
+  /* Empty until something is typed: no line box, no gap. */
+  .apex-form-filter__status {
+    margin: 0;
+    padding: 0;
+    font-size: 0.875em;
+    color: color-mix(in srgb, var(--r-text) 80%, var(--r-background));
+  }
+
+  .apex-form-filter__status:not(:empty) {
+    padding: 0.375rem 0 0;
+  }
+
+  .apex-form-filter__results {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .apex-form-filter__result {
+    margin: 0;
+    padding: 0.375rem 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--r-border, var(--r-text)) 40%, transparent);
+  }
+
+  .apex-form-filter__result:last-child {
+    border-block-end: 0;
+  }
+
+  .apex-form-filter__link {
+    display: block;
+    color: var(--r-link);
+  }
+
+  .apex-form-filter__link:hover,
+  .apex-form-filter__link:focus-visible {
+    color: var(--r-link-hover);
+  }
+
+  .apex-form-filter__path {
+    display: block;
+    margin: 0.125rem 0 0;
+    font-size: 0.8125em;
+    color: color-mix(in srgb, var(--r-text) 75%, var(--r-background));
+  }
+
+  /* The match inside a result's label. */
+  .apex-form-filter__match {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-weight: 700;
+  }
+}

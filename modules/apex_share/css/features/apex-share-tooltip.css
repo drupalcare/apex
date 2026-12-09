@@ -1,0 +1,96 @@
+/**
+ * @file
+ * APEX Share - CSS tooltips.
+ *
+ * Shows platform name tooltips on hover/focus for icon-only mode.
+ * Pure CSS implementation using aria-label as content source.
+ *
+ * BEM: .apex-share--tooltip
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Tooltip Base
+   ========================================================================== */
+
+.apex-share--tooltip .apex-share__link {
+  position: relative;
+}
+
+.apex-share--tooltip .apex-share__link::after {
+  content: attr(aria-label);
+  position: absolute;
+  inset-block-end: calc(100% + var(--apex-space-3xs));
+  inset-inline-start: 50%;
+  z-index: var(--apex-z-component);
+  padding: var(--apex-space-3xs) var(--apex-space-2xs);
+  font-size: var(--apex-text-2xs);
+  white-space: nowrap;
+  color: var(--r-text, CanvasText);
+  background: color-mix(in srgb, var(--r-background, Canvas), var(--r-text, CanvasText) 25%);
+  border-radius: var(--apex-radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity var(--apex-share-transition);
+}
+
+.apex-share--tooltip .apex-share__link:hover::after,
+.apex-share--tooltip .apex-share__link:focus-visible::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Float Positions: Disable tooltips (overflow clips positioned children)
+   ========================================================================== */
+
+.apex-share--position-float-left.apex-share--tooltip .apex-share__link::after,
+.apex-share--position-float-right.apex-share--tooltip .apex-share__link::after {
+  display: none;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--tooltip .apex-share__link::after {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--tooltip .apex-share__link::after {
+    border: var(--apex-border-thin) solid Canvas;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--tooltip .apex-share__link::after {
+    background: Highlight;
+    color: HighlightText;
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--tooltip .apex-share__link::after {
+    display: none;
+  }
+}
+} /* end @layer apex.components */

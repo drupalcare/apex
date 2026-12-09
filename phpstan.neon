@@ -1,0 +1,49 @@
+# Every suppression this config applies lives in `phpstan-ignores.neon`
+# beside it, which the harness root's phpstan.neon includes too. There is
+# exactly one copy on purpose -- the two configs used to carry their own and
+# drifted by 63 findings (see that file's header).
+includes:
+  - phpstan-ignores.neon
+
+# PHPStan for the APEX project, shipped WITH the project.
+#
+# Why this file exists: modules/apex/composer.json advertised a `phpstan`
+# script that ran `phpstan analyse` with no `-c`. Inside this monorepo that
+# silently resolved the HARNESS ROOT's phpstan.neon -- a file no release
+# tarball contains -- so the packaged gate was configured by something outside
+# the package. That is S4-D's defect in a form the checklist's `../..` grep
+# could not see, because nothing here spells a path at all.
+#
+# Comparables, fetched from the drupalcode GitLab API 2026-08-25:
+# commerce 3.0.x, webform 6.3.x and search_api 8.x-1.x all ship a project-root
+# `phpstan.neon` -- 3 of 3 -- and all three run it from `.gitlab-ci.yml`
+# rather than from a composer script, because analyzing a Drupal module needs a
+# Drupal codebase around it. See drupal.org's GitLab CI documentation:
+# https://www.drupal.org/docs/develop/git/using-gitlab-to-contribute-to-drupal/gitlab-ci
+#
+# So: this config is correct from a site root or from CI, and it is EXPECTED to
+# fail from inside a bare unpacked tarball, where there is no core/ to resolve
+# Drupal's own classes against. That is a property of analyzing Drupal code,
+# not a defect in this file.
+#
+# NO BASELINE IS INCLUDED ON PURPOSE. The harness root carries
+# phpstan-baseline.neon (794 of its 801 entries are in this tree, measured
+# 2026-08-25) and the 2026-08-16 decision is that the baseline goes to ZERO
+# before 1.0 -- Stage 4 § S4-J. Shipping a 251KB suppression file to
+# drupal.org would hand a downstream contributor a gate that hides exactly the
+# debt they would be volunteering to help with.
+parameters:
+  level: 6
+  paths:
+    - .
+  excludePaths:
+    - '*/node_modules/*'
+    - */tests/*
+    - */Tests/*
+    # PHPCS sniffs are not Drupal code and do not analyze as such.
+    - phpcs
+    # Drush is installed on host sites, not shipped here.
+    - src/Drush
+    - modules/apex_font/src/Drush
+    - modules/apex_schemes/src/Drush
+    - modules/apex_theme_test_kit/src/Drush

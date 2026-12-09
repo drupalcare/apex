@@ -1,0 +1,24 @@
+# Advocacy Bold — nonprofit
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: advocacy-bold
+name: 'Advocacy Bold'
+category: nonprofit
+description: |
+  Indigo headings, orchid links and a gold button.
+
+curator:
+  palette:
+    primary:       '#491889'   # indigo — headings, ground tint
+    secondary:     '#9a31ad'   # orchid — links
+    accent:        '#f3cd58'   # gold — buttons
+    ink_light:     '#efedf7'   # ink on dark grounds
+    ink_dark:      '#1b1922'   # ink on light grounds
+
+  tags:
+    mood: ['bold', 'determined']
+    style: ['modern']
+    saturation: ['vibrant']
+    use_case: ['advocacy', 'campaign']

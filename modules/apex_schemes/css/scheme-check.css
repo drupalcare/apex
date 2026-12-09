@@ -1,0 +1,85 @@
+/**
+ * @file
+ * The "Check the active scheme" page: results table and samples.
+ *
+ * The samples keep the site theme's own colors (that is what is checked);
+ * this file only spaces them out and draws the menu link's icon from a Google
+ * Material SVG file.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+  .apex-scheme-check {
+    display: grid;
+    gap: var(--apex-space-s);
+  }
+
+  /* The scheme sets each region's colors as --r-* on `.outer > .inner`;
+     the theme paints the ground on the real page containers, which a sample
+     is not, so the sample paints the region's own --r-background itself.
+     Without it every sample sat on white and light text read 1:1. */
+  .apex-scheme-check__region > * {
+    padding: var(--apex-space-s);
+    background-color: var(--r-background);
+    color: var(--r-text);
+  }
+
+  .apex-scheme-check__name {
+    margin: 0 0 var(--apex-space-2xs);
+    font-family: monospace;
+    font-size: 0.875em;
+  }
+
+  .apex-scheme-check__menu ul {
+    margin: var(--apex-space-2xs) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .apex-scheme-check__icon {
+    display: inline-block;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-inline-end: 0.375em;
+    vertical-align: middle;
+    background-color: currentcolor;
+    mask: url("../images/check-icon-palette.svg") center / contain no-repeat;
+  }
+
+  .apex-scheme-check__summary {
+    font-weight: 700;
+  }
+
+  .apex-scheme-check__table {
+    border-collapse: collapse;
+    inline-size: 100%;
+  }
+
+  .apex-scheme-check__table :is(th, td) {
+    padding: 0.25rem 0.5rem;
+    border: var(--apex-border-thin) solid currentcolor;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion properties in this file. */
+  }
+
+  @media (prefers-contrast: more) {
+    /* The samples keep the theme's own colors: that is what is measured. */
+  }
+
+  @media (forced-colors: active) {
+    .apex-scheme-check__table :is(th, td) {
+      border-color: CanvasText;
+    }
+  }
+
+  @media print {
+    .apex-scheme-check__table {
+      break-inside: auto;
+    }
+  }
+}

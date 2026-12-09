@@ -1,0 +1,78 @@
+# Shared foundation: RGB colors, tab type assignments, icons, responsive.
+# Loaded as a dependency of every style library.
+base:
+  css:
+    component:
+      css/components/apex-tabs-base.css: {}
+
+# Style: Default — Color-coded text on base shape.
+default:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-default.css: {}
+
+# Style: Pills — Rounded filled buttons.
+pills:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-pills.css: {}
+
+# Style: Underline — Bottom border indicator.
+underline:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-underline.css: {}
+
+# Style: Minimal — Text only with subtle hover.
+minimal:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-minimal.css: {}
+
+# Style: Boxed — Bordered box with connected active tab.
+boxed:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-boxed.css: {}
+
+# Style: Aurora — Slide-up background reveal animation.
+aurora:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-aurora.css: {}
+
+# Style: Neon — Glowing borders with pulse effect.
+neon:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-neon.css: {}
+
+# Style: Whisper — Soft color transitions with underline.
+whisper:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-whisper.css: {}
+
+# Alignment modifiers: justify, end.
+align:
+  dependencies:
+    - apex_tabs/base
+  css:
+    component:
+      css/components/apex-tabs-align.css: {}

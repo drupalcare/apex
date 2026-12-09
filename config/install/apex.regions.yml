@@ -1,0 +1,326 @@
+# Region definitions for APEX color system.
+# Contract with apex_theme.info.yml:
+#   - every  type: individual  entry (27) is declared in apex_theme.info.yml,
+#     which Drupal requires before a block can be placed in a region;
+#   - no     type: wrapper     entry (5)  is -- they are layout containers;
+#   - the theme also declares core's conventional `hidden` region, which is
+#     core's fact and not APEX's to own.
+# Pinned in both directions, derived from the `type` field, by apex_blueprint's
+# RegionRosterThemeContractDriftTest.
+# See docs/architecture/REGIONS.md for the canonical reference.
+#
+# This is the canonical source for all region metadata:
+# - css_selector: The CSS class selector used in apex_theme templates.
+# - label: Human-readable region name for admin UI.
+# - ui_group: Visual page area grouping for admin forms.
+# - type: 'wrapper' (CSS-only), 'individual' (Drupal region).
+# - group: Parent container for layout calculations (null if standalone).
+# - ai_hint: Design purpose and color guidance for AI prompt generation.
+# - role: Behavioral role for scheme engine element rule lookup.
+#
+# Sub-modules MUST use RegionsProviderInterface to access this data.
+# Do NOT duplicate region lists, selectors, or labels in sub-modules.
+#
+# `langcode` names the language the `label` values are written in. The labels
+# are `type: label` (translatable), and config translation needs a source
+# language to translate from.
+langcode: en
+regions:
+  # CSS wrapper for entire page (not a Drupal region).
+  apex_page:
+    type: wrapper
+    group: null
+    label: Apex Page
+    css_selector: '.apex-page'
+    ui_group: header_area
+    role: cascade_root
+    ai_hint: 'CSS cascade root. Defines base colors inherited by all child regions. Set the overall site tone here — every region without explicit overrides uses these values.'
+  # Overlay regions.
+  overlay_search:
+    type: individual
+    group: null
+    label: Search Overlay
+    css_selector: '.apex-overlay-search'
+    ui_group: header_area
+    role: overlay
+    ai_hint: 'Modal overlay floating above the page. Needs high contrast with page background for visibility. Dark semi-transparent backdrop with light content works well.'
+  overlay_login:
+    type: individual
+    group: null
+    label: Login Overlay
+    css_selector: '.apex-overlay-login'
+    ui_group: header_area
+    role: overlay
+    ai_hint: 'Login modal floating above the page. Same high-contrast treatment as search overlay. Form fields must be clearly visible against the overlay background.'
+  # Pre-content regions.
+  highlight:
+    type: individual
+    group: null
+    label: Highlight
+    css_selector: '.apex-highlight'
+    ui_group: header_area
+    role: announcement
+    ai_hint: 'Alert or announcement banner above the header. Often uses a bold accent color to draw attention. Should contrast with the header below it.'
+  header:
+    type: individual
+    group: null
+    label: Header
+    css_selector: '.apex-header'
+    ui_group: header_area
+    role: branding
+    ai_hint: 'Site branding and identity area. Often uses brand primary color as background. Logo, site name, and utility links live here. Sets the visual tone for the entire site.'
+  nav_primary:
+    type: individual
+    group: null
+    label: Primary Navigation
+    css_selector: '.apex-nav-primary'
+    ui_group: header_area
+    role: navigation_bar
+    ai_hint: 'Main navigation bar. Visually adjacent to header — should complement or extend its color scheme. Menu links and hover states must have strong contrast for usability.'
+  nav_offcanvas:
+    type: individual
+    group: null
+    label: Off-Canvas Navigation
+    css_selector: '.apex-offcanvas'
+    ui_group: header_area
+    role: navigation_bar
+    ai_hint: 'Mobile/tablet slide-out drawer. Usually matches nav_primary colors but can be darker for overlay effect. Must be readable when overlaying page content.'
+  hero:
+    type: individual
+    group: null
+    label: Hero
+    css_selector: '.apex-hero'
+    ui_group: header_area
+    role: showcase
+    ai_hint: 'Large visual banner for key messaging. Can use bold, dramatic colors. Often has a background image, so text colors need strong contrast against varied backgrounds.'
+  # CSS wrapper for top area (not a Drupal region).
+  top_container:
+    type: wrapper
+    group: null
+    label: Top Container
+    css_selector: '.apex-top'
+    ui_group: top_area
+    role: container_wrap
+    ai_hint: 'Wrapper for the three-column top area. Sets shared background for top_first, top_second, top_third. Children can override individually.'
+  top_first:
+    type: individual
+    group: top
+    label: Top First
+    css_selector: '.apex-top__slot--1'
+    ui_group: top_area
+    role: grid_column
+    ai_hint: 'First column in the top three-column grid. Sibling of top_second and top_third — these three should harmonize visually while remaining distinguishable.'
+  top_second:
+    type: individual
+    group: top
+    label: Top Second
+    css_selector: '.apex-top__slot--2'
+    ui_group: top_area
+    role: grid_column
+    ai_hint: 'Second column in the top three-column grid. Sibling of top_first and top_third — harmonize with siblings.'
+  top_third:
+    type: individual
+    group: top
+    label: Top Third
+    css_selector: '.apex-top__slot--3'
+    ui_group: top_area
+    role: grid_column
+    ai_hint: 'Third column in the top three-column grid. Sibling of top_first and top_second — harmonize with siblings.'
+  messages:
+    type: individual
+    group: null
+    label: Messages
+    css_selector: '.apex-messages'
+    role: utility
+    ui_group: top_area
+    ai_hint: 'System status messages area. Usually neutral background so colored message boxes (success green, warning yellow, error red) remain visible.'
+  title:
+    type: individual
+    group: null
+    label: Title
+    css_selector: '.apex-title'
+    ui_group: top_area
+    role: utility
+    ai_hint: 'Page title region. Should match or complement the content area below it for visual continuity.'
+  breadcrumb:
+    type: individual
+    group: null
+    label: Breadcrumb
+    css_selector: '.apex-breadcrumb'
+    ui_group: top_area
+    role: utility
+    ai_hint: 'Navigation breadcrumb trail. Subtle, understated colors — should not compete with the page title or content. Links need adequate contrast.'
+  # Content regions.
+  content_above:
+    type: individual
+    group: null
+    label: Content Above
+    css_selector: '.apex-content-above'
+    ui_group: content_area
+    role: reading_area
+    ai_hint: 'Area above the main content and sidebars. Transitional region — should bridge visually between the top area and the main content reading area.'
+  # CSS wrapper for main content area (not a Drupal region).
+  main_container:
+    type: wrapper
+    group: null
+    label: Main Container
+    css_selector: '.apex-main'
+    ui_group: content_area
+    role: container_wrap
+    ai_hint: 'Wrapper for the three-column main layout (sidebar + content + sidebar). Sets shared background. Content readability is the top priority.'
+  sidebar_first:
+    type: individual
+    group: main
+    label: Sidebar First
+    css_selector: '.apex-main__slot--sidebar-1'
+    ui_group: content_area
+    role: sidebar
+    ai_hint: 'Left sidebar. Sibling of content and sidebar_second. Can use a slightly different shade from the content area to create visual separation, but must not overpower the main content.'
+  content:
+    type: individual
+    group: main
+    label: Content
+    css_selector: '.apex-main__slot--content'
+    ui_group: content_area
+    role: reading_area
+    ai_hint: 'Main reading area — the most important region for readability. Always use a light background with dark text. High contrast is mandatory. This is where users spend the most time.'
+  sidebar_second:
+    type: individual
+    group: main
+    label: Sidebar Second
+    css_selector: '.apex-main__slot--sidebar-2'
+    ui_group: content_area
+    role: sidebar
+    ai_hint: 'Right sidebar. Sibling of content and sidebar_first. Same guidance as sidebar_first — complement the content area without competing.'
+  content_below:
+    type: individual
+    group: null
+    label: Content Below
+    css_selector: '.apex-content-below'
+    ui_group: content_area
+    role: reading_area
+    ai_hint: 'Area below the main content and sidebars. Transitional region bridging content to the bottom area.'
+  # CSS wrapper for bottom area (not a Drupal region).
+  bottom_container:
+    type: wrapper
+    group: null
+    label: Bottom Container
+    css_selector: '.apex-bottom'
+    ui_group: bottom_area
+    role: container_wrap
+    ai_hint: 'Wrapper for the four-column bottom area. Sets shared background for bottom_first through bottom_fourth. Often transitions toward darker footer tones.'
+  # Post-content regions.
+  bottom_first:
+    type: individual
+    group: bottom
+    label: Bottom First
+    css_selector: '.apex-bottom__slot--1'
+    ui_group: bottom_area
+    role: grid_column
+    ai_hint: 'First column in the four-column bottom grid. Sibling of bottom_second, bottom_third, bottom_fourth — all four should harmonize.'
+  bottom_second:
+    type: individual
+    group: bottom
+    label: Bottom Second
+    css_selector: '.apex-bottom__slot--2'
+    ui_group: bottom_area
+    role: grid_column
+    ai_hint: 'Second column in the four-column bottom grid. Harmonize with siblings.'
+  bottom_third:
+    type: individual
+    group: bottom
+    label: Bottom Third
+    css_selector: '.apex-bottom__slot--3'
+    ui_group: bottom_area
+    role: grid_column
+    ai_hint: 'Third column in the four-column bottom grid. Harmonize with siblings.'
+  bottom_fourth:
+    type: individual
+    group: bottom
+    label: Bottom Fourth
+    css_selector: '.apex-bottom__slot--4'
+    ui_group: bottom_area
+    role: grid_column
+    ai_hint: 'Fourth column in the four-column bottom grid. Harmonize with siblings.'
+  # CSS wrapper for footer area (not a Drupal region).
+  footer_container:
+    type: wrapper
+    group: null
+    label: Footer Container
+    css_selector: '.apex-footer'
+    ui_group: footer_area
+    role: container_wrap
+    ai_hint: 'Footer wrapper. Often darker than the main page to visually ground the site. Sets shared background for footer columns.'
+  # Footer regions.
+  footer_first:
+    type: individual
+    group: footer
+    label: Footer First
+    css_selector: '.apex-footer__slot--1'
+    ui_group: footer_area
+    role: footer_column
+    ai_hint: 'First column in the three-column footer grid. Sibling of footer_second and footer_third — harmonize within the footer.'
+  footer_second:
+    type: individual
+    group: footer
+    label: Footer Second
+    css_selector: '.apex-footer__slot--2'
+    ui_group: footer_area
+    role: footer_column
+    ai_hint: 'Second column in the three-column footer grid. Harmonize with siblings.'
+  footer_third:
+    type: individual
+    group: footer
+    label: Footer Third
+    css_selector: '.apex-footer__slot--3'
+    ui_group: footer_area
+    role: footer_column
+    ai_hint: 'Third column in the three-column footer grid. Harmonize with siblings.'
+  nav_footer:
+    type: individual
+    group: null
+    label: Footer Navigation
+    css_selector: '.apex-nav-footer'
+    ui_group: footer_area
+    role: footer_nav
+    ai_hint: 'Secondary navigation in footer. Often echoes header/nav_primary colors for visual bookending — creates a sense of closure at the bottom of the page.'
+  copyright:
+    type: individual
+    group: null
+    label: Copyright
+    css_selector: '.apex-copyright'
+    ui_group: footer_area
+    role: footer_ground
+    ai_hint: 'Copyright and legal text at the very bottom. Usually the darkest region on the page. Understated, minimal contrast — secondary information.'
+
+# Color attributes with CSS variable mappings.
+# Each entry maps a human-readable config key to its CSS variable name.
+# Sub-modules MUST use RegionsProviderInterface to access this data.
+color_attributes:
+  background: '--r-background'
+  background_outer: '--r-background-outer'
+  background_image: '--r-background-image'
+  background_outer_image: '--r-background-outer-image'
+  text: '--r-text'
+  heading: '--r-heading'
+  link: '--r-link'
+  link_hover: '--r-link-hover'
+  border: '--r-border'
+  form_background: '--r-form-background'
+  menu_link_text: '--r-menu-text'
+  menu_link_text_hover: '--r-menu-text-hover'
+  menu_link_bg: '--r-menu-background'
+  menu_link_bg_hover: '--r-menu-background-hover'
+  button_text: '--r-button-text'
+  button_text_hover: '--r-button-text-hover'
+  button_bg: '--r-button-background'
+  button_bg_hover: '--r-button-background-hover'
+
+# UI group labels for admin forms.
+# Maps ui_group machine names to human-readable labels.
+ui_groups:
+  header_area: Header Area
+  top_area: Top Area
+  content_area: Content Area
+  bottom_area: Bottom Area
+  footer_area: Footer Area

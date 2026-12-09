@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Zen Rotation gradient animation.
+ *
+ * Deep purple to pink.
+ */
+
+.animate-apex-zen-rotation,
+body.animate-site-zen-rotation a.site-name-link,
+body.animate-title-zen-rotation #apex-page .title-text,
+body.animate-title-zen-rotation #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #30267a, #0085a1, #870074, #ce4676, #ce4676, #870074, #0085a1, #30267a);
+}

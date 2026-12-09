@@ -1,0 +1,45 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/content-widgets'
+features:
+  - id: sourced_figure
+    label: 'Sourced figure'
+    description: 'A number with its label, unit, source link and date, for statistics you want to cite.'
+  - id: compare_widget
+    label: 'Before-and-after comparison'
+    description: 'Shows two or three figures side by side with an arrow.'
+  - id: spec_sheet
+    label: 'Spec sheet'
+    description: 'A titled list of terms and descriptions.'
+  - id: on_this_page
+    label: 'On this page navigation'
+    description: 'A block that links to the titled sections of the current page and marks the one in view.'
+  - id: link_list
+    label: 'Link list'
+    description: 'Labelled links with optional notes as rows, chips, an inline strip, a legend or an A to Z index.'
+  - id: steps_list
+    label: 'Steps'
+    description: 'Steps in order as one numbered list, each with a title, an optional text and an optional link.'
+  - id: price_tier
+    label: 'Price tier'
+    description: 'One price tier with a name, price, facts and an optional link; a row of tiers is a grid of these.'
+  - id: bar_chart
+    label: 'Bar chart'
+    description: 'Rows of a label and a number as a bar table or one proportion bar; every value also shows as text.'
+  - id: search_form
+    label: 'Search form'
+    description: 'A search box, an optional choice list and shortcut buttons that send the visitor to a results page on this site; stores nothing.'
+  - id: product_frame
+    label: 'Product frame'
+    description: 'A text picture of a software screen: a title bar, a search bar with chips and buttons, and a record of name and value rows; an illustration, nothing in it is clickable.'
+  - id: quote
+    label: 'Quote'
+    description: 'One quotation with the name, role, an optional link and a picture or a monogram of the initials.'
+  - id: event_dates
+    label: 'Event dates'
+    description: 'A date range as day tiles (number and weekday) with the month and year and an optional place; also a formatter for any date field.'
+  - id: date_strip
+    label: 'Date strip'
+    description: 'A block of day links (Today, Tomorrow, then the next days) that send the visitor to a listing page with the date in the address; it refreshes at midnight.'
+  - id: opening_hours
+    label: 'Opening hours'
+    description: 'A settings page for the weekly opening hours and a block that shows them as one sentence for today (open until, closing soon, when it opens next) or as the week; it refreshes when the state changes.'

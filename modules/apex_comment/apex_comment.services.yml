@@ -1,0 +1,39 @@
+services:
+  # Event subscriber for theme settings form.
+  # Priority 30 ensures comment settings are added after region settings.
+  # Uses ApexFormLocation for type-safe form paths.
+  apex_comment.theme_settings_subscriber:
+    class: Drupal\apex_comment\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex.theme_detection'
+      - '@entity_type.manager'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@module_handler'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Comment Preprocessor Service.
+  apex_comment.preprocessor:
+    class: Drupal\apex_comment\Service\Comment\CommentPreprocessor
+    arguments:
+      - '@date.formatter'
+      - '@datetime.time'
+      - '@entity_type.manager'
+      - '@theme.manager'
+      - '@string_translation'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@module_handler'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_comment\Service\Comment\CommentPreprocessorInterface: '@apex_comment.preprocessor'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_comment.feature_provider:
+    class: Drupal\apex_comment\Feature\ApexCommentFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

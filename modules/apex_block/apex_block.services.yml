@@ -1,0 +1,32 @@
+services:
+  # Theme Settings EventSubscriber.
+  # Adds block title visibility controls to Global Settings > Block & Visibility tab.
+  apex_block.theme_settings_subscriber:
+    class: Drupal\apex_block\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Block Title Visibility Migrator Service.
+  apex_block.title_visibility_migrator:
+    class: Drupal\apex_block\Service\BlockTitleVisibility\BlockTitleVisibilityMigrator
+    arguments:
+      - '@entity_type.manager'
+      - '@config.factory'
+      - '@apex.theme_detection'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_block\Service\BlockTitleVisibility\BlockTitleVisibilityMigratorInterface: '@apex_block.title_visibility_migrator'
+  Drupal\Core\StringTranslation\TranslationInterface: '@string_translation'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_block.feature_provider:
+    class: Drupal\apex_block\Feature\ApexBlockFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

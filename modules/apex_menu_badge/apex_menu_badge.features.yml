@@ -1,0 +1,12 @@
+category: navigation
+docs: 'https://docs.flashwebcenter.com/apex-theme/menu-badges-and-icons'
+features:
+  - id: link_badges
+    label: 'Badges on menu links'
+    description: 'Adds a short badge, such as New, beside a menu link, with an optional expiry date.'
+  - id: auto_badges
+    label: 'Automatic New and Updated badges'
+    description: 'Badges links to content by how recently it was created or changed.'
+  - id: badge_menus
+    label: 'Choose which menus get badges'
+    description: 'Turn badges on per menu so other menus stay untouched.'

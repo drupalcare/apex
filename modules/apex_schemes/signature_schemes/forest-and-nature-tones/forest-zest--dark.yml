@@ -1,0 +1,18 @@
+# Forest Zest -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in forest-zest--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: forest-zest--dark
+name: 'Forest Zest'
+category: forest-and-nature-tones
+mode: dark
+description: 'Near-black forest floor with lime zest on the links and headings.'
+palette:
+  primary: '#080e0a'
+  secondary: '#335a3e'
+  accent: '#396546'
+  ink_light: '#b6d6bf'
+  ink_dark: '#020302'

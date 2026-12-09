@@ -1,0 +1,115 @@
+/**
+ * @file
+ * APEX Admin - shared custom properties (tokens).
+ *
+ * One declaration of the --apex-admin-* palette every APEX admin CSS file
+ * reads. It has its own apex/admin-tokens library so any admin library can
+ * depend on it (a form needing only the dimension field, such as the
+ * apex_menu block config form, still gets the unit colors) without pulling
+ * in unrelated fieldset styling.
+ *
+ * These run inside the admin theme (Gin/Claro), not the APEX front-end
+ * theme, so APEX design tokens are not available here.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+:root {
+  --apex-admin-bg: #fff;
+  --apex-admin-bg-dark: #2a2a2c;
+  --apex-admin-text: #212529;
+  --apex-admin-text-muted: #6c757d;
+  --apex-admin-text-muted-light: #adb5bd;
+  --apex-admin-border: #dee2e6;
+  --apex-admin-border-alt: #d4d4d8;
+  --apex-admin-border-dark: #3a3a3c;
+  --apex-admin-border-row: #e9ecef;
+  --apex-admin-text-dark: #e5e5e7;
+  --apex-admin-unit-px: #0d6efd;
+  --apex-admin-unit-px-hover: #0a58ca;
+  --apex-admin-unit-rem: #198754;
+  --apex-admin-unit-rem-hover: #146c43;
+  --apex-admin-unit-default: #6c757d;
+  --apex-admin-unit-default-hover: #495057;
+  --apex-admin-danger: #c00;
+
+  /* Utility */
+  --apex-admin-bg-hover: #f8f9fa;
+  --apex-admin-bg-deep-dark: #1b1b1d;
+
+  /* Scheme picker (apex_schemes), read by picker.css. */
+  --apex-admin-surface-muted: #f3f3f3;
+  --apex-admin-accent: #6c3fb4;
+  --apex-admin-accent-light: #b794f4;
+  --apex-admin-border-dark-hover: #555;
+  --apex-admin-focus: #0074bd;
+  --apex-admin-focus-dark: #64b5f6;
+
+  /* Status accent (green) */
+  --apex-admin-status: #4caf50;
+  --apex-admin-status-dark: #81c784;
+
+  /* APEX brand colors, read from the APEX logo (icons/apex_logo.svg in
+     apex_theme_settings). The settings page uses only these three hues for
+     its rail, active, hover and border effects. Blue measures 4.49:1 under
+     white text, so a filled active state uses the deeper blue (5.38:1). */
+  --apex-admin-brand-navy: #052853;
+  --apex-admin-brand-navy-deep: #011d3e;
+  --apex-admin-brand-blue: #1a72ed;
+  --apex-admin-brand-blue-strong: #1566d6;
+  --apex-admin-brand-blue-light: #6aa8ff;
+  --apex-admin-brand-teal: #20b8cd;
+
+  /* Settings page neutrals, light admin theme (ratios on the surface). */
+  --apex-admin-shell-canvas: #f5f7fb;
+  --apex-admin-shell-surface: #fff;
+  --apex-admin-shell-sunk: #f0f3f8;
+  --apex-admin-shell-soft: #e7effc;
+  --apex-admin-shell-line: #dde3ec;
+  --apex-admin-shell-ink: #1d2433;
+  --apex-admin-shell-muted: #586174;
+  --apex-admin-shell-control: #7b8496;
+  --apex-admin-shell-rail-ink: #fff;
+  --apex-admin-shell-rail-muted: #9fb7d6;
+
+  /* Settings page neutrals, dark admin theme. */
+  --apex-admin-shell-canvas-dark: #15181e;
+  --apex-admin-shell-surface-dark: #1d2129;
+  --apex-admin-shell-sunk-dark: #191c23;
+  --apex-admin-shell-soft-dark: #1f2b40;
+  --apex-admin-shell-line-dark: #2e3442;
+  --apex-admin-shell-ink-dark: #e8ecf3;
+  --apex-admin-shell-muted-dark: #aab3c3;
+  --apex-admin-shell-control-dark: #8a95a8;
+
+  /* Border width - the exact px literals counted 3+ times across the admin
+     CSS files (B7-E). apex_theme's --apex-border-* scale is unreachable here
+     (Gin/Claro, not the APEX front-end theme), so this is its own px-only
+     scale, named the same way. */
+  --apex-admin-border-thin: 1px;
+  --apex-admin-border-medium: 2px;
+  --apex-admin-border-thick: 3px;
+  --apex-admin-border-heavy: 4px;
+  --apex-admin-border-xheavy: 5px;
+
+  /* Border radius - same rule: px literals counted 3+ times, admin-only
+     scale because apex_theme's rem-based --apex-radius-* is not loaded in
+     the admin theme. */
+  --apex-admin-radius-xs: 2px;
+  --apex-admin-radius-sm: 3px;
+  --apex-admin-radius-md: 4px;
+  --apex-admin-radius-lg: 6px;
+  --apex-admin-radius-xl: 8px;
+  --apex-admin-radius-2xl: 12px;
+
+  /* Spacing (gap/padding/margin) - same rule, px literals counted 3+ times. */
+  --apex-admin-space-3xs: 2px;
+  --apex-admin-space-2xs: 4px;
+  --apex-admin-space-xs: 8px;
+  --apex-admin-space-s: 16px;
+
+  /* Transition duration - the two values used 3+ times; 0.12s stayed a
+     one-off literal. */
+  --apex-admin-duration-fast: 0.15s;
+  --apex-admin-duration-base: 0.2s;
+}

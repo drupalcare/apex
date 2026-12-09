@@ -1,0 +1,159 @@
+block.settings.apex_social_icons:
+  type: block_settings
+  label: 'Social Icons block settings'
+  mapping:
+    social__links:
+      type: sequence
+      label: 'Social links'
+      sequence:
+        type: mapping
+        label: 'Social link'
+        mapping:
+          platform:
+            type: string
+            label: 'Platform identifier'
+            # Constrained because the SDC component `apex_social:icon` declares
+            # `platform` as an enum; an unlisted value would save but throw
+            # InvalidComponentException at render.
+            #
+            # A third copy of the list, deliberately: config schema cannot
+            # read a PHP service or a component's YAML.
+            # SocialPlatformEnumDriftTest pins schema == component enum ==
+            # PlatformRegistry + 'custom'.
+            constraints:
+              Choice:
+                choices:
+                  - facebook
+                  - twitter
+                  - bluesky
+                  - pinterest
+                  - linkedin
+                  - instagram
+                  - youtube
+                  - mastodon
+                  - reddit
+                  - whatsapp
+                  - telegram
+                  - snapchat
+                  - threads
+                  - tiktok
+                  - drupal
+                  - rss
+                  - email
+                  - custom
+          url:
+            # String, not `uri`: `uri` requires a scheme, but the module
+            # stores a bare email address (icon.component.yml owns adding
+            # `mailto:`) and relative paths. Safety is kept by formatUrl(),
+            # which blocks javascript:/data:/vbscript:/file: and runs
+            # UrlHelper::stripDangerousProtocols().
+            type: string
+            label: 'Link URL'
+          label:
+            type: label
+            label: 'Custom label (for custom platforms)'
+          icon:
+            type: string
+            label: 'Custom SVG icon (for custom platforms)'
+          color:
+            type: string
+            label: 'Custom brand color (for custom platforms)'
+            # Empty-allowing: only a custom platform carries a color, and a
+            # blank one means "use the icon's default".
+            constraints:
+              Regex:
+                pattern: '/^(#[0-9a-fA-F]{6})?$/'
+              Length:
+                max: 7
+          weight:
+            type: integer
+            label: 'Sort weight'
+          enabled:
+            type: boolean
+            label: 'Enabled status'
+    social__size:
+      type: string
+      label: 'Icon size'
+      default_value: 'medium'
+      constraints:
+        Choice:
+          choices:
+            - small
+            - medium
+            - large
+    social__color_mode:
+      type: string
+      label: 'Color mode'
+      default_value: 'brand'
+      constraints:
+        Choice:
+          choices:
+            - brand
+            - custom
+    social__custom_color:
+      type: string
+      label: 'Custom color hex value'
+      default_value: ''
+      # Empty-allowing: blank is the stored value under Brand mode, and
+      # blockValidate() refuses blank under Custom.
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    social__shape:
+      type: string
+      label: 'Icon shape'
+      default_value: 'circle'
+      constraints:
+        Choice:
+          choices:
+            - circle
+            - rounded
+            - square
+            - pill
+    social__fill:
+      type: string
+      label: 'Fill style'
+      default_value: 'none'
+      constraints:
+        Choice:
+          choices:
+            - none
+            - solid
+            - outline
+    social__hover:
+      type: string
+      label: 'Hover effect'
+      default_value: 'scale'
+      constraints:
+        Choice:
+          choices:
+            - scale
+            - bounce
+            - lift
+            - glow
+    social__entrance:
+      type: string
+      label: 'Entrance animation'
+      default_value: 'none'
+      constraints:
+        Choice:
+          choices:
+            - none
+            - fade
+            - slide
+    social__style:
+      type: string
+      label: 'Display style'
+      default_value: 'icon_only'
+      constraints:
+        Choice:
+          choices:
+            - icon_only
+            - icon_label
+            - label_only
+    social__tooltip_on:
+      type: boolean
+      label: 'Show tooltips on hover'
+      default_value: false

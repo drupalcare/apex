@@ -1,0 +1,20 @@
+/**
+ * @file
+ * bree-serif - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Bree Serif';
+  --apex-font-heading-fallback: serif;
+}
+
+/* Utility class for manual application */
+.bree-serif {
+  font-family: 'Bree Serif', var(--apex-font-heading-fallback, serif);
+}
+
+} /* end @layer apex.base */

@@ -1,0 +1,322 @@
+/**
+ * @file
+ * Sidebar collapse styles for APEX Layout.
+ *
+ * Provides collapsible sidebar functionality. Toggle classes are applied
+ * to the main grid container (.apex-main__inner) by JS, which also swaps
+ * the apex-grid-* class and --apex-grid-dynamic inline style.
+ *
+ * CSS handles: transitions, content hiding, toggle button styling,
+ * gap removal, and accessibility media queries.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC, Alaa Haddad
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.layout {
+
+/* ==========================================================================
+   COLLAPSIBLE SIDEBAR - BASE
+   ========================================================================== */
+
+/**
+ * Enable grid-template-columns transition on the main grid container.
+ * Position relative provides the containing block for the toggle bar.
+ */
+.apex-page .apex-sidebar--collapsible {
+  position: relative;
+  transition: grid-template-columns var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out);
+}
+
+/* ==========================================================================
+   COLLAPSED SIDEBAR CONTENT - HIDDEN
+   ========================================================================== */
+
+/**
+ * Hide left sidebar content when collapsed.
+ */
+.apex-page .apex-sidebar--collapsed-left > .apex-main__slot--sidebar-1 {
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out);
+}
+
+/**
+ * Hide right sidebar content when collapsed.
+ */
+.apex-page .apex-sidebar--collapsed-right > .apex-main__slot--sidebar-2 {
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out);
+}
+
+/**
+ * Hide both sidebars when both are collapsed.
+ */
+.apex-page .apex-sidebar--collapsed-both > .apex-main__slot--sidebar-1,
+.apex-page .apex-sidebar--collapsed-both > .apex-main__slot--sidebar-2 {
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out);
+}
+
+/* ==========================================================================
+   GAP REMOVAL - when only main content remains
+   ========================================================================== */
+
+.apex-page .apex-sidebar--no-gap {
+  gap: 0 !important;
+}
+
+/* ==========================================================================
+   TOGGLE BUTTON BAR
+   ========================================================================== */
+
+/**
+ * Absolutely positioned inside the grid container to inherit region colors.
+ * Spans all grid columns so it sits above the content area.
+ * JS adds padding-block-start to the grid container to make room.
+ */
+.apex-page .apex-sidebar__toggle-bar {
+  position: absolute;
+  inset-block-start: var(--apex-space-xs, 0.5rem);
+  inset-inline-end: var(--apex-region-padding-inline);
+  z-index: var(--apex-z-component, 1);
+  display: flex;
+  gap: 0;
+  padding: 0 !important;
+}
+
+/**
+ * Add top padding to the grid container so the absolute bar
+ * does not overlap content.
+ */
+.apex-page .apex-sidebar--has-controls {
+  padding-block-start: var(--apex-space-xl, 2.5rem);
+}
+
+/* ==========================================================================
+   TOGGLE BUTTON
+   ========================================================================== */
+
+/**
+ * Sidebar toggle button.
+ *
+ * Uses region variables for colors with system color keyword fallbacks.
+ */
+.apex-page .apex-sidebar__toggle {
+  line-height:1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--apex-space-3xs, 0.25rem);
+  padding-inline: var(--apex-space-s, 1rem);
+  border: var(--apex-border-thin, 1px) solid var(--r-border, CanvasText);
+  border-radius: 0;
+  background-color: var(--r-background, Canvas);
+  color: var(--r-text, CanvasText);
+  cursor: pointer;
+  position: relative;
+  z-index: var(--apex-z-component, 1);
+  margin-inline-start: calc(-1 * var(--apex-border-thin, 1px));
+  transition:
+    background-color var(--apex-duration-fast, 0.15s) var(--apex-ease-in-out, ease-in-out),
+    border-color var(--apex-duration-fast, 0.15s) var(--apex-ease-in-out, ease-in-out),
+    color var(--apex-duration-fast, 0.15s) var(--apex-ease-in-out, ease-in-out);
+}
+
+/**
+ * First button in group - rounded start corners only.
+ */
+.apex-page .apex-sidebar__toggle:first-child {
+  border-start-start-radius: var(--apex-radius-full);
+  border-end-start-radius: var(--apex-radius-full);
+  margin-inline-start: 0;
+}
+
+/**
+ * Last button in group - rounded end corners only.
+ */
+.apex-page .apex-sidebar__toggle:last-child {
+  border-start-end-radius: var(--apex-radius-full);
+  border-end-end-radius: var(--apex-radius-full);
+}
+
+.apex-page .apex-sidebar__toggle:hover {
+  background-color: color-mix(in srgb, var(--r-background, Canvas) 85%, var(--r-text, CanvasText) 15%);
+  border-color: color-mix(in srgb, var(--r-border, CanvasText) 80%, var(--r-text, CanvasText) 20%);
+  z-index: calc(var(--apex-z-component, 1) + 1);
+}
+
+.apex-page .apex-sidebar__toggle:focus-visible {
+  outline: var(--apex-focus-ring-width, 2px) solid var(--apex-focus-ring-color, Highlight);
+  outline-offset: var(--apex-focus-ring-offset, 2px);
+}
+
+/* ==========================================================================
+   TOGGLE ICON
+   ========================================================================== */
+
+.apex-page .apex-sidebar__toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-height: var(--apex-space-s, 1rem);
+  transition: transform var(--apex-duration-fast, 0.15s) var(--apex-ease-out, ease-out);
+}
+
+.apex-page .apex-sidebar__toggle-icon svg {
+  inline-size: var(--apex-space-l, 2rem);
+  block-size: var(--apex-space-m, 1.5rem);
+  pointer-events: none;
+}
+
+/**
+ * Brief scale-down animation on icon swap.
+ * JS adds this class, then removes it after the animation completes.
+ */
+.apex-page .apex-sidebar__toggle-icon--animating {
+  animation: apex-sidebar-icon-swap var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out);
+}
+
+@keyframes apex-sidebar-icon-swap {
+  0% {
+    scale: 0.5;
+    opacity: 0;
+  }
+
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+.apex-page .apex-sidebar__toggle-icon--rotate90 {
+  transform: rotate(90deg);
+}
+
+.apex-page .apex-sidebar__toggle--both span.apex-sidebar__toggle-icon {
+  padding-block-start: var(--apex-space-3xs, 0.125rem);
+}
+
+/**
+ * Transition margin in sync with the grid-template-columns transition
+ * so the gap compensation animates smoothly instead of jumping.
+ */
+.apex-page .apex-sidebar--collapsible .apex-main__slot--content {
+  transition: margin var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out);
+}
+
+/**
+ * Negative margin compensates for the orphaned grid gap next to a
+ * collapsed 0fr sidebar column. Only applies when two columns remain
+ * visible (apex-active-2) and gap is not disabled (apex-gap-off).
+ */
+.apex-page .apex-active-2 .apex-sidebar--collapsed-left:not(.apex-gap-off) .apex-main__slot--content {
+  margin-inline-start: calc(-1 * var(--apex-container-gap));
+}
+
+.apex-page .apex-active-2 .apex-sidebar--collapsed-right:not(.apex-gap-off) .apex-main__slot--content {
+  margin-inline-end: calc(-1 * var(--apex-container-gap));
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - disable transitions and animations.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .apex-sidebar--collapsible {
+    transition: none;
+  }
+
+  .apex-page .apex-sidebar--collapsed-left > .apex-main__slot--sidebar-1,
+  .apex-page .apex-sidebar--collapsed-right > .apex-main__slot--sidebar-2,
+  .apex-page .apex-sidebar--collapsed-both > .apex-main__slot--sidebar-1,
+  .apex-page .apex-sidebar--collapsed-both > .apex-main__slot--sidebar-2 {
+    transition: none;
+  }
+
+  .apex-page .apex-sidebar__toggle {
+    transition: none;
+  }
+
+  .apex-page .apex-sidebar__toggle-icon {
+    transition: none;
+  }
+
+  .apex-page .apex-sidebar__toggle-icon--animating {
+    animation: none;
+  }
+
+  .apex-page .apex-sidebar--collapsible .apex-main__slot--content {
+    transition: none;
+  }
+}
+
+/**
+ * High contrast mode - use stronger borders and system colors.
+ */
+@media (prefers-contrast: more) {
+  .apex-page .apex-sidebar__toggle {
+    border-width: var(--apex-border-thick, 2px);
+    border-color: CanvasText;
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast) - use system colors.
+ */
+@media (forced-colors: active) {
+  .apex-page .apex-sidebar__toggle {
+    border-color: ButtonText;
+    background-color: ButtonFace;
+    color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .apex-page .apex-sidebar__toggle:hover {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+
+  .apex-page .apex-sidebar__toggle:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+/**
+ * Print - show all columns, hide toggle bar.
+ */
+@media print {
+  .apex-page .apex-sidebar__toggle-bar {
+    display: none;
+  }
+
+  .apex-page .apex-sidebar--collapsed-left > .apex-main__slot--sidebar-1,
+  .apex-page .apex-sidebar--collapsed-right > .apex-main__slot--sidebar-2,
+  .apex-page .apex-sidebar--collapsed-both > .apex-main__slot--sidebar-1,
+  .apex-page .apex-sidebar--collapsed-both > .apex-main__slot--sidebar-2 {
+    overflow: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .apex-page .apex-active-2 .apex-sidebar--collapsed-left .apex-main__slot--content,
+  .apex-page .apex-active-2 .apex-sidebar--collapsed-right .apex-main__slot--content {
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+  }
+}
+
+} /* end @layer apex.layout */

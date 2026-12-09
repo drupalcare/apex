@@ -1,0 +1,56 @@
+/**
+ * @file
+ * APEX Style CSS Variables (Design Tokens).
+ *
+ * Defines all CSS custom properties used by apex_style features.
+ * These variables follow the APEX naming convention:
+ * --apex-style-[category]-[property]
+ *
+ * @package Drupal\apex_style
+ */
+
+/* ==========================================================================
+   APEX Style: Design Tokens
+   Pattern: --apex-style-[category]-[property]
+   ========================================================================== */
+
+@layer apex.tokens {
+.apex-style-reading-mode {
+  /* ==========================================================================
+     Reading Mode
+     Declared on the node that carries the class (StylePreprocessor), not on
+     :root. The theme-settings value is injected on the same selector by
+     ApexStyleHooks.
+     ========================================================================== */
+  --apex-style-reading-width: 65ch; /* Optimal: 45-75 characters per line */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print.
+   -------------------------------------------------------------------------- */
+@media print {
+  /* No print-specific overrides needed for variables. */
+}
+
+} /* end @layer apex.tokens */

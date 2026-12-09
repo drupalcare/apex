@@ -1,0 +1,421 @@
+# APEX scheme style rules -- THE SINGLE SOURCE.
+#
+# Every rule is worded here exactly once; nothing else may restate a rule's
+# meaning.
+#
+# How to use this file:
+#
+#   - `statement` is the rule. Docs link here or are generated from here;
+#     they never paraphrase.
+#   - `enforced_by` names the harness. A rule whose `enforced_by` is
+#     `none` is a documented intention, not a guarantee, and says so.
+#   - `contested` records where old copies disagree on a design question
+#     the maintainer must settle. The `statement` follows the code, which
+#     is what runs. Do not delete a `contested` block by picking a side.
+#
+# Severity: violations surface as `constraintWarnings` on
+# SchemeGenerationResult and are non-fatal, so designers iterate unblocked.
+# Fatal problems use the separate `errors` array.
+#
+# Scope: two production families share no code, so a rule is only enforced
+# everywhere when both are covered:
+#
+#   1. The engine  -- packaged templates (YamlColorSchemeProvider),
+#      custom/human schemes and AI schemes (both via ColorSchemeEditForm)
+#      all reach SchemeColorGenerator, which calls the validator.
+#   2. The 36 signature schemes -- hand-authored CSS. They are NOT
+#      generated and cannot be regenerated: the .yml sibling carries only
+#      id/name/category/mode/description/palette, no region data. Only a
+#      static test over the files can enforce a rule there.
+
+version: 1
+
+rules:
+
+  1:
+    id: shell_background_distinctness
+    title: 'Shell background distinctness'
+    statement: >
+      Every region's resolved `background` must be a hex no other region
+      uses. The only permitted duplicate is `sidebar_first` ==
+      `sidebar_second`, which rule 3 requires.
+    applies_to: [background]
+    enforced_by: 'SchemeStyleRulesValidator::checkAllBackgroundsAreDistinct()'
+    severity: warning
+    contested:
+      note: >
+        The code forbids ANY two regions sharing a background. Two of the
+        old copies say the opposite for slots, and they disagree with each
+        other as well.
+      sources:
+        - 'scheme-generation-engine.md: "Slots are not shells and may share backgrounds."'
+        - 'scheme-style-rules-review-prompt.md: "Sibling slots MAY all share one color OR each carry its own -- both are valid."'
+        - 'CODE: every region distinct, sidebar pair excepted.'
+      needs_ruling: 'May sibling slots share a background, or not?'
+
+  2:
+    id: explicit_region_backgrounds
+    title: 'Region backgrounds come from the role/tone mapping'
+    statement: >
+      A region's `background` is taken from the `region_overrides` block
+      of `data/role_tone_mappings.yml`, not from a per-template YAML
+      field. This is a source-of-value rule, not a uniqueness rule: a
+      region so mapped is still subject to rule 1.
+
+      The regions themselves are listed in that file and are deliberately
+      NOT repeated here. Naming the owner is the point; copying its list
+      is how this rule set drifted in the first place.
+    applies_to: [background]
+    enforced_by: 'data/role_tone_mappings.yml region_overrides coverage'
+    severity: convention
+    contested:
+      note: >
+        Every old copy calls this "SPECIAL shells declare an explicit
+        background" and names a short list -- header, the navs, title,
+        copyright, the footer, the overlays. Measured 2026-09-19:
+        `region_overrides` carries all 32 regions, so no "special" subset
+        exists; every region already has an explicit background. The
+        rule's premise does not match the data.
+      needs_ruling: >
+        Is rule 2 still meaningful, or has it been overtaken by every
+        region carrying an override? If it is meant to say something
+        narrower, no surviving copy states what.
+
+  3:
+    id: main_shell_slots
+    title: 'Main shell slots'
+    statement: >
+      Inside the main multi-region shell, `sidebar_first` and
+      `sidebar_second` share one background and `content` differs from
+      them. A missing main slot is reported rather than skipped.
+    applies_to: [background]
+    enforced_by: 'SchemeStyleRulesValidator::checkMainColumnBalance()'
+    severity: warning
+
+  4:
+    id: menu_background_inherits_region
+    title: 'Menu backgrounds inherit the region'
+    statement: >
+      `menu_link_bg` equals the region's `background`, or is
+      `transparent`. A menu paints no ground of its own, so a menu in an
+      ordinary region shows no block behind it.
+    applies_to: [menu_link_bg]
+    enforced_by: 'SchemeStyleRulesValidator::checkRegionInternalRules()'
+    severity: warning
+    see_also: 14
+
+  5:
+    id: menu_hovers_required
+    title: 'Menu hovers required'
+    statement: >
+      Every region declares `menu_link_bg_hover` and
+      `menu_link_text_hover`, both non-empty.
+    applies_to: [menu_link_bg_hover, menu_link_text_hover]
+    enforced_by: 'SchemeStyleRulesValidator::checkRegionInternalRules()'
+    severity: warning
+
+  6:
+    id: link_and_button_hovers_required
+    title: 'Link and button hovers required'
+    statement: >
+      Every region declares `link_hover`, `button_bg_hover` and
+      `button_text_hover`, all non-empty.
+    applies_to: [link_hover, button_bg_hover, button_text_hover]
+    enforced_by: 'SchemeStyleRulesValidator::checkRegionInternalRules()'
+    severity: warning
+
+  7:
+    id: text_and_links_differ_from_background
+    title: 'Text and links differ from background'
+    statement: >
+      `text`, `link` and `link_hover` must not equal `background`.
+    applies_to: [text, link, link_hover]
+    enforced_by: 'SchemeStyleRulesValidator::checkRegionInternalRules()'
+    severity: warning
+    note: >
+      Equality only. The wider "links follow region light/dark polarity"
+      idea in the old docs is a visual guideline the validator does not
+      compute, and saying so here stops the next reader implementing a
+      rule nobody agreed.
+
+  8:
+    id: social_icon_color_source
+    title: 'Social icons take their color from the chosen color mode'
+    statement: >
+      A social icon's paths fill from a per-platform custom property,
+      `--apex-social-<platform>`, written inline in the icon markup that
+      `apex_social/config/platforms.yml` ships. What that resolves to is
+      decided by the block's color mode, in
+      `apex_social/components/icons/icons.css`:
+
+      `.apex-social--brand-colors` (and `.apex-share--brand`) map all 18
+      platforms to brand hexes -- Facebook #1877f2, YouTube #f00, and so
+      on. Brand mode deliberately does NOT follow the region.
+
+      `.apex-social--custom-color` re-points all 18 to
+      `var(--apex-social-override, currentcolor)`: they take the single
+      color the site owner set inline on the `<ul>`, falling back to
+      `currentcolor` only when no override is stored.
+    applies_to: [text]
+    enforced_by: >
+      modules/apex/modules/apex_social/components/icons/icons.css:38,100
+    severity: convention
+    contested:
+      note: >
+        All four old copies state this as "social icons derive from text
+        -- they use `fill: currentColor` so they track `var(--r-text)`".
+        Measured 2026-09-19, none of that is how it ships:
+        `config/platforms.yml` carries 17 SVG blocks and ZERO `fill=`
+        attributes (the fill is an inline `style` referencing a platform
+        variable), no CSS sets `fill` on `.apex-social__icon`, and
+        `--r-text` is never consulted anywhere in the module. Icons track
+        text ONLY in custom mode with no override stored -- the narrowest
+        of the three paths, and the one no copy mentions.
+      needs_ruling: >
+        Brand mode ignoring the region is presumably deliberate -- brand
+        colors are the whole point. Should this rule be reworded to
+        describe the color MODE, and stop claiming social icons follow
+        text?
+
+  9:
+    id: borders_follow_region_polarity
+    title: 'Borders follow region polarity'
+    statement: >
+      A region's `border` derives from its background and reads as the
+      same family at lower contrast.
+    applies_to: [border]
+    enforced_by: none
+    severity: convention
+    note: >
+      Stated as enforced in the old docs; it is not. Recorded honestly so
+      the gap is visible rather than assumed away.
+
+  10:
+    id: form_background_inherits_region
+    title: 'Forms inherit region background'
+    statement: >
+      `form_background` equals the region's `background`, or is
+      `transparent`. Any other value means a palette color leaked into
+      the form treatment.
+    applies_to: [form_background]
+    enforced_by: 'SchemeStyleRulesValidator::checkRegionInternalRules()'
+    severity: warning
+
+  11:
+    id: slots_differ_from_parent_shell
+    title: 'Slots differ from their parent shell'
+    statement: >
+      A slot's background differs from the background of the shell that
+      contains it.
+    applies_to: [background]
+    enforced_by: 'SchemeStyleRulesValidator::checkAllBackgroundsAreDistinct()'
+    severity: warning
+    note: 'Implemented as one distinctness pass together with rule 1.'
+
+  12:
+    id: headings_differ_from_background
+    title: 'Headings follow region background'
+    statement: >
+      `heading` must not equal `background`, so h1/h2/h3 stay readable.
+    applies_to: [heading]
+    enforced_by: 'SchemeStyleRulesValidator::checkRegionInternalRules()'
+    severity: warning
+
+  13:
+    id: svg_icon_buttons_track_button_text
+    title: 'SVG-icon buttons track button text'
+    statement: >
+      An SVG inside anything that reads as a button inherits that
+      button's text color, so icon-only and icon+label buttons stay
+      legible against `--r-button-text` and `--r-button-text-hover`.
+    applies_to: [button_text, button_text_hover]
+    enforced_by: >
+      themes/apex_theme/css/base/apex-variables-regions.css:340-362 --
+      STROKE ONLY
+    severity: convention
+    contested:
+      note: >
+        Measured 2026-09-19: that rule declares `stroke: currentcolor`
+        and nothing else. Its own comment claims "The fill/stroke track
+        --r-button-text", but no CSS sets `fill` for button SVGs, so an
+        icon painted with `fill` -- which is most of them -- does NOT
+        track button text. Shipped Twig declares `fill="var(--r-text)"`
+        ten times and `fill="var(--r-link)"` once.
+      needs_ruling: >
+        Add `fill: currentcolor` to the button-SVG rule, or is stroke-only
+        deliberate because `.apex-icon` leaves fill to each icon
+        (CLAUDE.md rule 39, which states the class sets no fill on
+        purpose)? These two rules pull in opposite directions and no copy
+        acknowledges it.
+
+  14:
+    id: menu_ground_follows_region_ground
+    title: 'A menu takes the ground it sits on'
+    statement: >
+      A menu paints the ground of the region it sits in, and never a
+      color that is not visible there.
+
+      When the region's background is a SOLID color, the menu and the
+      dropdown panel take that same solid color.
+
+      When the region's background is a GRADIENT, `menu_link_bg` is
+      `transparent`. The bar and its items paint nothing, so the fade
+      runs through the menu unbroken.
+
+      A STOP IS NOT GOOD ENOUGH, and this was measured rather than
+      assumed. An earlier pass set the menu to whichever gradient stop
+      its text read best against; the maintainer rejected it on
+      2026-09-19 looking at a live page. A stop is still a flat chip laid
+      over a fade -- it matches the backdrop at exactly one point of the
+      gradient and diverges everywhere else.
+
+      A dropdown panel always paints exactly one solid color. A dropdown
+      that lets the gradient show through, or whose items each paint
+      their own color, reads as broken.
+    applies_to: [menu_link_bg, menu_link_text]
+    enforced_by: >
+      SIGNATURE family: SignatureSchemeMenuGroundDriftTest (static, over
+      the 36 hand-authored stylesheets, with a planted-violation control).
+      ENGINE family: SchemeGradientCssService::fadesRole() answers "is this
+      region painted as a fade", SchemeColorGenerator passes that answer to
+      deriveFields() at both call sites, and
+      BackgroundFirstFieldDeriver::menuGround() returns `transparent` on it.
+      fadesRole() is the MECHANISM -- menuGround()'s stop-count test cannot
+      detect a gradient, because the generator passes one stop. Pinned by
+      BackgroundFirstFieldDeriverMenuGroundTest (which drives the deriver
+      directly, so it does NOT cover the engine's one-stop path -- see the
+      warning in that file's docblock).
+    severity: warning
+    status: >
+      ENFORCED where it bites, DORMANT where it does not -- and the
+      difference is worth knowing before someone "fixes" the quiet half.
+
+      Only the signature schemes actually carry gradients, and all 214 of
+      their gradient regions were corrected on 2026-09-19 and are now held
+      by a static test.
+
+      CORRECTED 2026-09-20 — THIS BLOCK USED TO SAY "the engine cannot
+      currently produce a gradient region at all", and that was FALSE. It
+      confused two different things: `menuGround()` keys on STOP COUNT,
+      while whether a region is PAINTED as a fade is decided elsewhere, by
+      ground set plus role. `GroundSet::Gradient` is offered to site
+      builders in as many words (`GroundSetOptions.php:67` — "Gradient -
+      the tinted grounds, painted as a soft fade instead of a flat fill"),
+      and `SchemeGradientCssService` fades ELEVEN roles.
+
+      So the engine produced faded regions all along, while
+      `SchemeColorGenerator` passed the deriver ONE stop ("a region's
+      surface is one color") — meaning the stop-count test could never
+      see a gradient, and every faded region shipped
+      `--r-menu-background: <flat hex>` over its fade. That is the exact
+      flat-chip-over-a-fade defect corrected in the 36 signature schemes
+      on 2026-09-19 and left live in the engine. Reported by a cold
+      review; the wrong sentence here is what hid it.
+
+      NOW ACTIVE, not dormant: `SchemeGradientCssService::fadesRole()`
+      answers "will this region be painted as a fade", the generator asks
+      it at both call sites, and `deriveFields()` takes the answer as
+      `$regionFades` — so `menuGround()` returns `transparent` for a faded
+      region without the role list ever being copied out of the service
+      that owns it.
+
+      The VALIDATOR cannot enforce this half at all: `validate($scheme)`
+      receives resolved hexes only and carries no stop or gradient data,
+      so it can never tell a legitimate stop from a wrong color. Do not
+      "add rule 14 to the validator" without first giving it that data.
+    rationale: >
+      A flat bar spanning a region whose backdrop is fading reads as a
+      rectangular patch. Measured 2026-09-19 across the 36 signature
+      schemes: in all 214 gradient regions the menu paints the region's
+      flat base, a color that appears NOWHERE on the visible gradient --
+      e.g. `.apex-header` paints #181411 over a #0e0c0a -> #221d18 fade.
+    measured:
+      gradient_blocks_now_transparent: 181
+      gradient_blocks_still_wrong: 0
+      solid_blocks_matching_their_region: 503
+      solid_blocks_wrong: 0
+      note: >
+        181 declaration blocks cover the 214 gradient regions, because a
+        block often serves two regions at once (for example
+        `.apex-overlay-search, .apex-overlay-login`). The solid half was
+        already correct across the corpus and is now pinned too, so it
+        cannot quietly drift the way the gradient half did.
+      contrast_caveat: >
+        `menu_link_text` is solved 4.5:1 against `menu_link_bg`
+        (SchemeColorGenerator::CONTRAST_PAIRS). With the ground
+        transparent, the text's real backdrop is the gradient itself, so
+        that solve no longer describes what a reader sees on a gradient
+        region. The engine clamps a fade against `text`, `heading`,
+        `link` and `link_hover` only
+        (SchemeGradientCssService::GROUND_FOREGROUNDS), so menu text is
+        not currently measured against the fade. NEEDS CHECKING.
+    follow_on:
+      - >
+        `SchemeGradientCssService::GROUND_FOREGROUNDS` is ['text',
+        'heading', 'link', 'link_hover'] and its docblock says menu
+        colors are "solved against grounds of their own that this fade
+        never touches". Rule 14 makes that false: `menu_link_text` must
+        join the clamp, or the engine may pick a fade step that suits
+        body text and breaks the menu.
+      - >
+        No menu stylesheet paints the bar today -- all four types apply
+        `--r-menu-background` to `li.apex-menu__item > :is(a, span,
+        button)`, the child. The transparent bar therefore costs no CSS
+        change. The dropdown panel, however, paints nothing outside
+        `@media (forced-colors: active)` and needs its one color.
+
+  15:
+    id: hover_grounds_are_solid
+    title: 'Hover backgrounds are solid colors'
+    statement: >
+      Every hover ground -- `menu_link_bg_hover`, `button_bg_hover`, and
+      any other `*_bg_hover` -- is ONE solid color, never a gradient.
+
+      A hover is a momentary state on a small control. A fade there reads
+      as a rendering fault rather than as the control responding.
+    applies_to: [menu_link_bg_hover, button_bg_hover]
+    enforced_by: 'SchemeStyleRulesValidator::checkRegionInternalRules()'
+    severity: warning
+    scope: 'Every scheme: signature, custom and AI alike.'
+    note: >
+      Holds today by construction rather than by enforcement:
+      `menu_link_bg_hover` comes from `shiftLightness()` and
+      `button_bg_hover` from `deriveDeadZoneSafeHover()`, and both return
+      a single hex. The `@property` registration in
+      `apex-region-properties.css` also types these as `<color>`, so a
+      gradient assigned to one is an invalid value and falls back to the
+      initial value instead of painting. This rule pins that behavior
+      so a future change cannot quietly lose it.
+
+  16:
+    id: form_control_border_contrast
+    title: 'Form control borders reach 3:1'
+    statement: >
+      In every region, the border apex_theme draws around a form control
+      (text input, textarea, select, checkbox, radio, editor) reaches 3:1
+      against the field fill (`form_background`, or the region
+      `background` when that is transparent) and against the region
+      `background` (WCAG 2.1 1.4.11). That border is
+      `--apex-form-border-color`: FORM_BORDER_TEXT_SHARE percent of `text`
+      mixed into `border` in sRGB (78, owner 2026-10-06), never `border`
+      alone, which the engine aims at dividers.
+    applies_to: [text, border, form_background, background]
+    enforced_by: >
+      SchemeStyleRulesValidator::checkFormControlBorders() for every
+      generated, custom and AI scheme. FormControlBorderRuleTest runs it
+      over every shipped template (every mode and bound ground set) and
+      every signature stylesheet; FormBorderShareDriftTest keeps the PHP
+      share equal to the stylesheet's.
+    severity: warning
+    scope: 'Every scheme: signature, custom and AI alike.'
+
+# Enforced but not a numbered rule; recorded so a check that runs is also
+# written down.
+wcag_gate:
+  id: region_contrast_ratios
+  title: 'Region foregrounds clear WCAG AA'
+  statement: >
+    On every region with a real background, `text` clears 4.5:1,
+    `heading` clears 3.0:1, and `link` and `link_hover` each clear 4.5:1.
+  enforced_by: 'SchemeStyleRulesValidator::checkRegionContrastRatios()'
+  severity: warning

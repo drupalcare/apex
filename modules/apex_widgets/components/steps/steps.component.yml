@@ -1,0 +1,61 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Steps
+description: |
+  Steps in order as ONE <ol>: a title for each step, an optional text and an
+  optional link. Steps are the shape EntryPropsBuilder::props() produces.
+  Renders nothing when there are no steps. Its CSS is NOT co-located; the
+  template attaches apex_widgets/steps only when `styled` is TRUE
+  (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - steps
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    title:
+      type: string
+      title: Title
+      description: Optional heading, at heading_level.
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Level of the heading, 2 to 6. Default 3.
+      enum: [2, 3, 4, 5, 6]
+    layout:
+      type: string
+      title: Layout
+      description: stacked (default) or connected (arrows between steps).
+      enum: [stacked, connected]
+    steps:
+      type: array
+      title: Steps
+      items:
+        type: object
+        required: [label]
+        properties:
+          label:
+            type: string
+          url:
+            type: string
+          note:
+            type: string
+    caption:
+      type: string
+      title: Caption
+      description: Optional plain-text note after the list.
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

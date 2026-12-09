@@ -1,0 +1,12 @@
+name: 'APEX Theme Starter'
+description: 'Installs the APEX theme as the default theme with all required design system modules. Equivalent to: drush theme:install apex_theme && drush config:set system.theme default apex_theme.'
+type: 'Theme'
+
+install:
+  - apex_theme
+
+config:
+  actions:
+    system.theme:
+      simpleConfigUpdate:
+        default: apex_theme

@@ -1,0 +1,218 @@
+/**
+ * @file
+ * APEX Widgets - Product frame.
+ *
+ * Attached from frame.twig only under an APEX theme (rule 12b). A text
+ * picture of a software screen: a title bar, a search bar, and a record of
+ * name and value rows. It is an illustration, so nothing here looks like a
+ * live control (no pointer, no hover state). Colours are region roles only.
+ * No font-size and no line-height (plan D6). Every side a rule depends on is
+ * set.
+ *
+ * BEM: .apex-wg-frame
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-frame {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--r-text);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+/* The three window dots are one background, not three elements. */
+.apex-wg-frame__chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-space-s);
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  color: var(--r-text);
+  background-color: color-mix(in srgb, var(--r-border) 35%, var(--r-background));
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+}
+
+.apex-wg-frame__chrome::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 3.2em;
+  block-size: 0.8em;
+  background-image:
+    radial-gradient(circle at 0.4em 50%, var(--r-border) 0.38em, transparent 0.4em),
+    radial-gradient(circle at 1.6em 50%, var(--r-border) 0.38em, transparent 0.4em),
+    radial-gradient(circle at 2.8em 50%, var(--r-border) 0.38em, transparent 0.4em);
+  background-repeat: no-repeat;
+}
+
+.apex-wg-frame__ui {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--apex-space-s);
+}
+
+.apex-wg-frame__bar {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--apex-space-2xs) var(--apex-space-xs);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-frame__query {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  color: var(--r-text);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+  overflow-wrap: anywhere;
+}
+
+.apex-wg-frame__chips,
+.apex-wg-frame__actions {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--apex-space-3xs) var(--apex-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-wg-frame__chip,
+.apex-wg-frame__action {
+  margin: 0;
+  padding: var(--apex-space-3xs) var(--apex-space-xs);
+  color: var(--r-text);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-wg-frame__action {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-frame__run {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2xs);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--apex-space-s);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-wg-frame__status {
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--apex-space-3xs) var(--apex-space-xs);
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-wg-frame__record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-3xs) var(--apex-space-m);
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-frame__term {
+  margin: 0;
+  padding: 0;
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-frame__value {
+  margin: 0;
+  padding: 0 0 var(--apex-space-2xs) 0;
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+  overflow-wrap: anywhere;
+}
+
+.apex-wg-frame__caption {
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-s) var(--apex-space-s) var(--apex-space-s);
+  color: var(--r-text);
+}
+
+@container apex-region (min-width: 36rem) {
+  .apex-wg-frame__record {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .apex-wg-frame__term {
+    padding: 0 0 var(--apex-space-2xs) 0;
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-frame,
+  .apex-wg-frame__run,
+  .apex-wg-frame__query,
+  .apex-wg-frame__chip,
+  .apex-wg-frame__action,
+  .apex-wg-frame__status {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-frame,
+  .apex-wg-frame__chrome,
+  .apex-wg-frame__run,
+  .apex-wg-frame__query,
+  .apex-wg-frame__chip,
+  .apex-wg-frame__action,
+  .apex-wg-frame__status,
+  .apex-wg-frame__value,
+  .apex-wg-frame__term {
+    border-color: CanvasText;
+  }
+
+  .apex-wg-frame__chrome::before {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-frame {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_content_sm
+label: 'APEX Content SM 720x540'
+effects:
+  35e9d8da-2c56-4ada-a7bc-4d9c301f24a2:
+    uuid: 35e9d8da-2c56-4ada-a7bc-4d9c301f24a2
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  28273cc0-0ba5-44da-82a2-96ecdf668aa6:
+    uuid: 28273cc0-0ba5-44da-82a2-96ecdf668aa6
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 720
+      height: 540
+      anchor: center-center

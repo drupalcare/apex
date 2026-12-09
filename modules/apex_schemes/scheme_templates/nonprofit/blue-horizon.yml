@@ -1,0 +1,24 @@
+# Blue Horizon — nonprofit
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: blue-horizon
+name: 'Blue Horizon'
+category: nonprofit
+description: |
+  Deep indigo headings, sea green links and a amber button.
+
+curator:
+  palette:
+    primary:       '#005fad'   # deep indigo — headings, ground tint
+    secondary:     '#44a781'   # sea green — links
+    accent:        '#fd9320'   # amber — buttons
+    ink_light:     '#e8eff8'   # ink on dark grounds
+    ink_dark:      '#151b23'   # ink on light grounds
+
+  tags:
+    mood: ['open', 'optimistic']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['ngo', 'international']

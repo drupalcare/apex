@@ -1,0 +1,39 @@
+services:
+  # Region Context Tracker — request-scoped, tracks current rendering region.
+  apex_responsive_image.context_tracker:
+    class: Drupal\apex_responsive_image\Service\Context\RegionContextTracker
+
+  # Layout Context Resolver — reads layout/width services, returns normalized data.
+  apex_responsive_image.layout_context_resolver:
+    class: Drupal\apex_responsive_image\Service\Resolver\LayoutContextResolver
+    arguments:
+      - '@apex_layout.calculator'
+      - '@apex.width.resolved_width_provider'
+      - '@apex.theme_detection'
+      - '@current_route_match'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Slot Width Calculator — pure math, no services.
+  apex_responsive_image.slot_width_calculator:
+    class: Drupal\apex_responsive_image\Service\Calculator\SlotWidthCalculator
+
+  # Responsive Sizes Builder — orchestrates context, resolver, calculator.
+  apex_responsive_image.sizes_builder:
+    class: Drupal\apex_responsive_image\Service\Builder\ResponsiveSizesBuilder
+    arguments:
+      - '@apex_responsive_image.context_tracker'
+      - '@apex_responsive_image.layout_context_resolver'
+      - '@apex_responsive_image.slot_width_calculator'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_responsive_image\Service\Context\RegionContextTrackerInterface: '@apex_responsive_image.context_tracker'
+  Drupal\apex_responsive_image\Service\Resolver\LayoutContextResolverInterface: '@apex_responsive_image.layout_context_resolver'
+  Drupal\apex_responsive_image\Service\Calculator\SlotWidthCalculatorInterface: '@apex_responsive_image.slot_width_calculator'
+  Drupal\apex_responsive_image\Service\Builder\ResponsiveSizesBuilderInterface: '@apex_responsive_image.sizes_builder'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_responsive_image.feature_provider:
+    class: Drupal\apex_responsive_image\Feature\ApexResponsiveImageFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

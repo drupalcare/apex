@@ -1,0 +1,20 @@
+/**
+ * @file
+ * new-rocker - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'New Rocker';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.new-rocker {
+  font-family: 'New Rocker', var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

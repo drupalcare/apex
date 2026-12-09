@@ -1,0 +1,264 @@
+/**
+ * @file
+ * APEX Search: presentation for a Search API search page.
+ *
+ * Copyright (c) 2026 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * The results list, grid, pager and exposed form are styled by apex_theme's
+ * Views templates, and the result rows by apex_theme/search-result, which this
+ * library depends on; restating any of that here would be duplication. This
+ * file owns only what Views and Search API leave undesigned: facet controls,
+ * the highlight mark, the empty state and the summary line.
+ *
+ * Two layers: the component's custom properties are defaults and go in
+ * `@layer apex.tokens` (a default must be losable, or a site owner's setting
+ * can never win); everything else goes in `@layer apex.components`.
+ *
+ * No `:root`: every property is declared on the element that reads it, as
+ * these values are private to this component.
+ *
+ * @package apex_search
+ */
+
+@layer apex.tokens {
+
+  /* Declared on the components that read them, never on :root. Custom
+     properties inherit, so children receive them from here. */
+  .apex-search-summary,
+  .apex-search-empty,
+  .apex-search-facets {
+    --apex-search-gap-block: var(--apex-space-s);
+    --apex-search-gap-inline: var(--apex-space-2xs);
+    --apex-search-radius: var(--apex-radius-md);
+    --apex-search-summary-meta-size: var(--apex-text-xs);
+  }
+
+  .apex-search-result__excerpt,
+  .apex-search-result__mark {
+    /* Derived from the region palette, so it follows the site's scheme. */
+    --apex-search-mark-bg: color-mix(in srgb, var(--r-link) 18%, transparent);
+    --apex-search-mark-text: var(--r-text);
+  }
+
+}
+
+@layer apex.components {
+
+  /* ==========================================================================
+     The result summary line — "Showing 1-10 of 29 results"
+     ========================================================================== */
+
+  .apex-search-summary {
+    margin-block: 0 var(--apex-search-gap-block);
+    color: var(--r-text);
+    font-size: var(--apex-search-summary-meta-size);
+  }
+
+  /* ==========================================================================
+     The result excerpt
+
+     The row renders a teaser with no excerpt; ApexSearchHooks::preprocessNode()
+     appends Search API's marked-up snippet, which this styles.
+     ========================================================================== */
+
+  .apex-search-result__excerpt {
+    margin-block-start: var(--apex-search-gap-block, 0.5rem);
+    color: var(--r-text);
+  }
+
+  /* ==========================================================================
+     Highlighted matches inside a result excerpt
+     ========================================================================== */
+
+  .apex-search-result__mark {
+    padding-inline: 0.15em;
+    border-radius: var(--apex-search-radius, 0.25rem);
+    background-color: var(--apex-search-mark-bg);
+    color: var(--apex-search-mark-text);
+    font-weight: 600;
+  }
+
+  /* ==========================================================================
+     The zero-results state
+     ========================================================================== */
+
+  .apex-search-empty {
+    padding-block: var(--apex-space-m);
+  }
+
+  .apex-search-empty__lead {
+    margin-block: 0 var(--apex-search-gap-block);
+    color: var(--r-text);
+    font-size: var(--apex-text-lg);
+  }
+
+  .apex-search-empty__suggestions {
+    margin: 0;
+    padding-inline-start: var(--apex-space-m);
+    color: var(--r-text);
+    font-size: var(--apex-search-summary-meta-size);
+  }
+
+  /* ==========================================================================
+     Facets — styled when the optional Facets module is present.
+
+     The selectors are Facets' own block classes, so nothing here depends on
+     this module rendering the facets itself: Facets ships functional, plain
+     markup and this is the design layer over it.
+     ========================================================================== */
+
+  .apex-search-facets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--apex-search-gap-inline);
+    margin-block-end: var(--apex-search-gap-block);
+  }
+
+  .apex-search-facets .facet-item {
+    list-style: none;
+  }
+
+  .apex-search-facets .facet-item > a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--apex-search-gap-inline);
+    padding: var(--apex-space-3xs) var(--apex-space-2xs);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-search-radius, 0.25rem);
+    color: var(--r-menu-text);
+    font-size: var(--apex-search-summary-meta-size);
+    text-decoration: none;
+    transition: var(--apex-transition);
+  }
+
+  .apex-search-facets .facet-item > a:hover,
+  .apex-search-facets .facet-item > a:focus-visible {
+    border-color: var(--r-link);
+    color: var(--r-menu-text-hover);
+  }
+
+  .apex-search-facets .facet-item > a.is-active {
+    border-color: var(--r-link);
+    background-color: color-mix(in srgb, var(--r-link) 12%, transparent);
+  }
+
+  .apex-search-facets .facet-item__count {
+    color: var(--r-text);
+    font-size: var(--apex-text-2xs);
+  }
+
+  /* ==========================================================================
+     Settings — the six theme settings, expressed as classes on <body>
+
+     ApexSearchHooks::preprocessHtml() emits a class for each non-default
+     state and these rules are what those classes do; a setting with no rule
+     here does nothing.
+     ========================================================================== */
+
+  .apex-search--summary-off .apex-search-summary {
+    display: none;
+  }
+
+  .apex-search--empty-plain .apex-search-empty__suggestions {
+    display: none;
+  }
+
+  /* Highlighting off returns the mark to plain text; hiding it would change
+     the sentence a visitor reads. */
+  .apex-search--highlight-off .apex-search-result__mark {
+    padding-inline: 0;
+    background-color: transparent;
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  /* Facets off strips APEX's chrome but keeps Facets' plain markup, so a
+     visitor can still filter. */
+  .apex-search--facets-off .apex-search-facets .facet-item > a {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .apex-search--facet-counts-off .apex-search-facets .facet-item__count {
+    display: none;
+  }
+
+  .apex-search--facet-style-list .apex-search-facets {
+    flex-direction: column;
+    gap: var(--apex-search-gap-inline);
+  }
+
+  .apex-search--facet-style-dropdown .apex-search-facets {
+    display: block;
+    max-block-size: 12rem;
+    overflow-y: auto;
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-search-radius, 0.25rem);
+    padding: var(--apex-space-3xs);
+  }
+
+}
+
+/* ==========================================================================
+   Accessibility: reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .apex-search-facets .facet-item > a {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: increased contrast
+
+   ⚠ THE VALUE IS `more`, NOT `high`. There is no `high` — the feature accepts
+   no-preference | less | more | custom, and an invalid media query computes as
+   `not all` and never matches. 232 rule sites across this repo were dead CSS
+   for exactly that reason; see CLAUDE.md PATCH 002.
+   ========================================================================== */
+@media (prefers-contrast: more) {
+  .apex-search-result__mark {
+    --apex-search-mark-bg: Highlight;
+    --apex-search-mark-text: HighlightText;
+  }
+
+  .apex-search-facets .facet-item > a {
+    border-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: forced colors
+   ========================================================================== */
+@media (forced-colors: active) {
+  .apex-search-result__mark {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .apex-search-facets .facet-item > a {
+    border-color: CanvasText;
+    color: LinkText;
+  }
+
+  .apex-search-facets .facet-item > a.is-active {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+@media print {
+  .apex-search-facets {
+    display: none;
+  }
+
+  .apex-search-result__mark {
+    background-color: transparent;
+    font-weight: 700;
+  }
+}

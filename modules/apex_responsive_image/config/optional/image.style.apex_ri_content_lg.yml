@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_content_lg
+label: 'APEX Content LG 1200x900'
+effects:
+  bbc0dd90-9bfd-41bd-93af-38fa49134f8c:
+    uuid: bbc0dd90-9bfd-41bd-93af-38fa49134f8c
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  02d73b6e-c22c-4f84-95d6-a151069b508d:
+    uuid: 02d73b6e-c22c-4f84-95d6-a151069b508d
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1200
+      height: 900
+      anchor: center-center

@@ -1,0 +1,49 @@
+/**
+ * @file
+ * APEX Form: the Icon button in the CKEditor 5 toolbar configuration.
+ *
+ * Core draws each available button on the text format form from a
+ * background image named after its toolbar item, the pattern of
+ * core/modules/ckeditor5/css/alignment.admin.css. Without this rule the
+ * apexIcon button is an empty box. The image is the APEX logo
+ * (images/apex-logo.svg), the same file the editor's Icon button shows.
+ *
+ * DELIBERATELY UN-LAYERED: it styles the text format admin form, under Gin
+ * or Claro, where the apex.* layer ladder is never declared
+ * (docs/architecture/css-cascade-layers.md: admin-context CSS); core's own
+ * button rules here are un-layered too.
+ *
+ * @package apex_form
+ */
+
+.ckeditor5-toolbar-button-apexIcon {
+  background-image: url("../../images/apex-logo.svg");
+}
+
+/* ==========================================================================
+   Accessibility and print
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckeditor5-toolbar-button-apexIcon {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .ckeditor5-toolbar-button-apexIcon {
+    background-image: url("../../images/apex-logo.svg");
+  }
+}
+
+@media (forced-colors: active) {
+  .ckeditor5-toolbar-button-apexIcon {
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .ckeditor5-toolbar-button-apexIcon {
+    background-image: none;
+  }
+}

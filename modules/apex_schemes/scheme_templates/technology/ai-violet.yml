@@ -1,0 +1,24 @@
+# AI Violet — technology
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: ai-violet
+name: 'AI Violet'
+category: technology
+description: |
+  Aubergine headings, sky blue links and a sea green button.
+
+curator:
+  palette:
+    primary:       '#6c2cb4'   # aubergine — headings, ground tint
+    secondary:     '#18b1cd'   # sky blue — links
+    accent:        '#2bb985'   # sea green — buttons
+    ink_light:     '#f0edf7'   # ink on dark grounds
+    ink_dark:      '#1c1922'   # ink on light grounds
+
+  tags:
+    mood: ['futuristic', 'bold']
+    style: ['modern']
+    saturation: ['vibrant']
+    use_case: ['ai', 'ml']

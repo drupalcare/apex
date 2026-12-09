@@ -1,0 +1,119 @@
+/**
+ * @file
+ * Cookies module (cookiesjsr) banner and settings layer in the site's scheme.
+ *
+ * Registered in apex.integrations.yml: IntegrationLibraryProvider attaches it
+ * to `cookies/cookiesjsr.conf`, which both of the module's banner libraries
+ * (local and CDN) depend on, so it loads only with the Cookies module and only
+ * under an APEX theme.
+ *
+ * Every color comes from the six `--apex-scheme-*` variables each scheme
+ * prints on :root (SchemePaletteRootCss). A dark scheme gets a dark popup;
+ * a light or mixed one a light popup. The surface and ink are the scheme's
+ * own ink pair, so text keeps its contrast in both polarities; buttons and
+ * the active tab reverse the pair. The layer is treated as a page: a tinted
+ * header and footer around a plain content surface.
+ *
+ * Un-layered on purpose: cookiesjsr.min.css uses no cascade layer, and
+ * un-layered CSS beats layered CSS at any specificity, so a layered override
+ * would never apply. It wins over the module's own rules of equal
+ * specificity by order: ApexHooks::cssAlter() loads it in the theme group at
+ * weight 900, after the module's stylesheet.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+#cookiesjsr {
+  /* Polarity: 1 picks the dark ink as the surface, 0 the light ink. */
+  --apex-cookies-surface: color-mix(in srgb, var(--apex-scheme-ink-dark) calc(var(--apex-scheme-dark) * 100%), var(--apex-scheme-ink-light));
+  --apex-cookies-ink: color-mix(in srgb, var(--apex-scheme-ink-light) calc(var(--apex-scheme-dark) * 100%), var(--apex-scheme-ink-dark));
+  --apex-cookies-chrome: color-mix(in srgb, var(--apex-scheme-primary) 12%, var(--apex-cookies-surface));
+  --apex-cookies-chrome-soft: color-mix(in srgb, var(--apex-scheme-primary) 6%, var(--apex-cookies-surface));
+  --apex-cookies-line: color-mix(in srgb, var(--apex-cookies-ink) 20%, var(--apex-cookies-surface));
+
+  /* Banner. */
+  --banner-bg-color: var(--apex-cookies-surface);
+  --banner-font-color: var(--apex-cookies-ink);
+  --banner-box-shadow: var(--apex-shadow-lg);
+  --link-list-font-color: var(--apex-cookies-ink);
+  --link-list-separator-color: var(--apex-cookies-line);
+
+  /* Buttons: outlined, and the important one filled with the ink. */
+  --btn-bg-color: var(--apex-cookies-surface);
+  --btn-border-color: var(--apex-cookies-ink);
+  --btn-font-color: var(--apex-cookies-ink);
+  --btn-inv-bg-color: var(--apex-cookies-surface);
+  --btn-inv-border-color: var(--apex-cookies-ink);
+  --btn-inv-font-color: var(--apex-cookies-ink);
+  --btn-prime-bg-color: var(--apex-cookies-ink);
+  --btn-prime-border-color: var(--apex-cookies-ink);
+  --btn-prime-font-color: var(--apex-cookies-surface);
+  --btn-prime-inv-bg-color: var(--apex-cookies-ink);
+  --btn-prime-inv-border-color: var(--apex-cookies-ink);
+  --btn-prime-inv-font-color: var(--apex-cookies-surface);
+
+  /* Layer: header and footer tinted, content plain. */
+  --layer-header-bg-color: var(--apex-cookies-chrome);
+  --layer-header-font-color: var(--apex-cookies-ink);
+  --layer-body-bg-color: var(--apex-cookies-chrome-soft);
+  --layer-footer-bg-color: var(--apex-cookies-chrome);
+  --layer-footer-font-color: var(--apex-cookies-ink);
+  --layer-border-color: var(--apex-cookies-line);
+  --layer-tab-bg-color: var(--apex-cookies-chrome-soft);
+  --layer-tab-font-color: var(--apex-cookies-ink);
+  --layer-tab-active-bg-color: var(--apex-cookies-surface);
+  --layer-tab-active-font-color: var(--apex-cookies-ink);
+  --layer-font-light: var(--apex-cookies-ink);
+  --layer-font-dark: var(--apex-cookies-ink);
+  --layer-bg-dark: var(--apex-cookies-surface);
+
+  /* Switches: the accent marks "on". */
+  --switch-bg-off: var(--apex-cookies-line);
+  --switch-bg-on: var(--apex-scheme-accent);
+  --switch-handle-color: var(--apex-cookies-surface);
+  --switch-border-color: var(--apex-cookies-line);
+  --switch-always-on-bg-color: var(--apex-cookies-chrome);
+  --switch-always-on-font-color: var(--apex-cookies-ink);
+}
+
+/* Above the menu system (header, primary nav, off-canvas, overlays). The
+   settings layer already sits far above every APEX layer. */
+.cookiesjsr-banner {
+  z-index: var(--apex-z-notification);
+}
+
+/* The module renders its banner only from a placed block, but everything in
+   it is position: fixed, so a region holding nothing else lays out empty.
+   Drop the region's padding then, as for an empty region; a region with
+   any other block keeps it. */
+.apex-container__inner:has(> .apex-region > .block-cookies-ui-block:only-child),
+.apex-region-slot__inner:has(> .apex-region > .block-cookies-ui-block:only-child) {
+  padding-block: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cookiesjsr .cookiesjsr-switch,
+  #cookiesjsr .cookiesjsr-switch::after {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  #cookiesjsr {
+    --apex-cookies-line: var(--apex-cookies-ink);
+  }
+}
+
+@media (forced-colors: active) {
+  #cookiesjsr {
+    --btn-border-color: ButtonText;
+    --btn-prime-border-color: ButtonText;
+    --switch-border-color: CanvasText;
+  }
+}
+
+@media print {
+  #cookiesjsr {
+    display: none;
+  }
+}

@@ -1,0 +1,18 @@
+# Ocean Depths -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in ocean-depths--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: ocean-depths--light-dark
+name: 'Ocean Depths'
+category: ocean-and-deep-sea-themes
+mode: mixed
+description: 'Pale sea-glass above, deep water below, blue through every band.'
+palette:
+  primary: '#1f456e'
+  secondary: '#1d2125'
+  accent: '#e8f0f9'
+  ink_light: '#e8f0f9'
+  ink_dark: '#0c1b2c'

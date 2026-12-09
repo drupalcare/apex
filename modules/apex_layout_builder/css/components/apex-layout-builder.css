@@ -1,0 +1,176 @@
+/**
+ * @file
+ * APEX Layout Builder layouts - RENDERED PAGE ONLY.
+ *
+ * CSS Grid layouts for the six APEX layout plugins as a visitor sees them.
+ * Mobile-first: every layout defaults to a single column, and multi-column
+ * activates at the section's configured collapse breakpoint via a
+ * deduplicated inline style tag injected by the layout plugin's build().
+ *
+ * Per-section padding and gap are controlled by scoped CSS custom properties
+ * set on the section element:
+ *   --apex-layout-builder-padding-inline
+ *   --apex-layout-builder-padding-block
+ *   --apex-layout-builder-gap
+ *
+ * Column widths arrive as an inline --apex-layout-builder-columns custom
+ * property from the layout plugin's build(). The breakpoint CSS reads that
+ * variable to activate multi-column - no per-width CSS rules needed. This
+ * matches the apex_layout module's --apex-grid-dynamic pattern.
+ *
+ * The editing-interface chrome is not here: it lives, un-layered, in
+ * css/admin/admin-layout-builder.css, attached only on layout_builder.*
+ * routes. A rule for the editing UI in this layered file would lose to
+ * core's un-layered layout-builder.css. This file stays layered because it
+ * paints the rendered page under apex_theme. See docs/requirements/css.md
+ * "Admin CSS".
+ *
+ * All selectors scoped inside .apex-page to override theme base styles.
+ * All values use design tokens - no hardcoded colors, spacing, or sizes.
+ *
+ * @package apex_layout_builder
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.layout {
+
+/* ==========================================================================
+   Base Layout - mobile-first (single column)
+   ========================================================================== */
+
+.apex-page .apex-layout-builder {
+  display: grid;
+  gap: var(--apex-layout-builder-gap, var(--apex-container-gap));
+  grid-template-columns: 1fr;
+  padding-inline: var(--apex-layout-builder-padding-inline, var(--apex-region-padding-inline));
+  padding-block: var(--apex-layout-builder-padding-block, var(--apex-region-padding-block));
+}
+
+.apex-page .apex-layout-builder__region {
+  min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Card Layout
+   ========================================================================== */
+
+.apex-page .apex-layout-builder--card {
+  border: var(--apex-border-thin) solid var(--r-border, CanvasText);
+  border-radius: var(--apex-radius-md);
+  overflow: hidden;
+  background: var(--r-background, Canvas);
+  gap: 0;
+}
+
+.apex-page .apex-layout-builder__card-header {
+  padding-block: var(--apex-space-xs);
+  padding-inline: var(--apex-space-s);
+  background: color-mix(in srgb, var(--r-background, Canvas), var(--r-border, CanvasText) 8%);
+  border-block-end: var(--apex-border-thin) solid var(--r-border, CanvasText);
+}
+
+.apex-page .apex-layout-builder__card-content {
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-s);
+}
+
+.apex-page .apex-layout-builder__card-footer {
+  padding-block: var(--apex-space-xs);
+  padding-inline: var(--apex-space-s);
+  background: color-mix(in srgb, var(--r-background, Canvas), var(--r-border, CanvasText) 4%);
+  border-block-start: var(--apex-border-thin) solid var(--r-border, CanvasText);
+}
+
+/* ==========================================================================
+   Card Horizontal
+   ========================================================================== */
+
+.apex-page .apex-layout-builder--card-horizontal {
+  --apex-layout-builder-columns: minmax(0, 1fr) minmax(0, 2fr);
+
+  border: var(--apex-border-thin) solid var(--r-border, CanvasText);
+  border-radius: var(--apex-radius-md);
+  overflow: hidden;
+  background: var(--r-background, Canvas);
+  gap: var(--apex-layout-builder-gap, 0);
+}
+
+.apex-page .apex-layout-builder__card-media {
+  overflow: hidden;
+}
+
+.apex-page .apex-layout-builder__card-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.apex-page .apex-layout-builder--card-horizontal .apex-layout-builder__card-content {
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-s);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - no transitions needed (static grid).
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .apex-layout-builder {
+    transition: none;
+  }
+}
+
+/**
+ * High contrast - stronger card borders.
+ */
+@media (prefers-contrast: more) {
+  .apex-page .apex-layout-builder--card,
+  .apex-page .apex-layout-builder--card-horizontal {
+    border-width: var(--apex-border-medium);
+  }
+
+  .apex-page .apex-layout-builder__card-header,
+  .apex-page .apex-layout-builder__card-footer {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/**
+ * Forced colors (Windows High Contrast).
+ */
+@media (forced-colors: active) {
+  .apex-page .apex-layout-builder--card,
+  .apex-page .apex-layout-builder--card-horizontal {
+    border-color: CanvasText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .apex-page .apex-layout-builder__card-header,
+  .apex-page .apex-layout-builder__card-footer {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}
+
+/* ==========================================================================
+   PRINT - single column, no card decoration.
+   ========================================================================== */
+
+@media print {
+  .apex-page .apex-layout-builder {
+    grid-template-columns: 1fr;
+  }
+
+  .apex-page .apex-layout-builder--card,
+  .apex-page .apex-layout-builder--card-horizontal {
+    border: none;
+    border-radius: 0;
+  }
+}
+
+} /* end @layer apex.layout */

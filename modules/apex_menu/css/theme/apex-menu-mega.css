@@ -1,0 +1,264 @@
+/**
+ * @file
+ * APEX Menu - Mega Menu Navigation Styles.
+ *
+ * Responsive mega menu: sidebar layout with accordions below 62rem, a
+ * horizontal menubar with full-width grid panels (level 2 items as column
+ * headers) from 62rem. Hover mode is CSS-only on desktop; click mode uses
+ * JS. Depends on apex-menu-variables.css.
+ *
+ * Template variables: megamenu (apex-menu__megamenu), megamenu_layout (e.g.
+ * mega-col-4), sub_mega (grid submenu), sub_menu_header (level 2 header).
+ *
+ * @see apex-menu--mega.html.twig
+ * @see apex-menu.js
+ * @see apex-menu-mobile.js
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES - MEGA MENU
+   Extends apex-menu-variables.css
+   ========================================================================== */
+
+/* Mega-specific tokens only. Shared tokens inherited from .apex-menu. */
+.apex-menu--type-mega {
+  /* Mega panel dimensions (desktop only) */
+  --apex-menu-mega-panel-padding: var(--apex-space-s);
+  --apex-menu-mega-column-gap: var(--apex-space-m);
+  --apex-menu-mega-row-gap: var(--apex-space-2xs);
+
+  /* Compact styling for level 3+ items inside mega panel. The line height
+     is the snug role, derived from the typography setting (1.375 at the
+     default 1.5, close to the fixed 1.4 it replaces). */
+  --apex-menu-mega-padding-block-compact: var(--apex-px4);
+  --apex-menu-mega-padding-inline-compact: var(--apex-px8);
+  --apex-menu-mega-line-height-compact: var(--apex-leading-snug);
+}
+
+/* ==========================================================================
+   BASE LAYOUT - SHARED STYLES
+   Applied to both mobile and desktop
+   ========================================================================== */
+
+.apex-menu--type-mega,
+.apex-menu--type-mega .apex-menu__inner {
+  position: relative;
+}
+
+/* ==========================================================================
+   HAMBURGER - DEFAULT STATE (hidden by default, shown via media query)
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__mobile {
+  display: none;
+}
+
+/* ==========================================================================
+   INTERACTIVE ELEMENTS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > :is(a, span, button) {
+  display: flex;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: var(--apex-menu-transition-interactive);
+}
+
+/* Color/background at (0,0,0) so hover and site overrides win without !important. */
+:where(.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > :is(a, span, button)) {
+  color: var(--r-menu-text, inherit);
+  background-color: var(--r-menu-background, transparent);
+}
+
+:where(.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > :is(a, button) > span) {
+  color: var(--r-menu-text, inherit);
+}
+
+/* Hover / focus / open - normal specificity beats the :where() base. */
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > :is(a, button):is(:hover, :focus-visible),
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > button[aria-expanded="true"] {
+  color: var(--r-menu-text-hover, inherit);
+  background-color: var(--r-menu-background-hover);
+}
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > :is(a, button):is(:hover, :focus-visible) span,
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > button[aria-expanded="true"] span {
+  color: var(--r-menu-text-hover, inherit);
+}
+
+.apex-menu--type-mega .apex-menu__megamenu > li.apex-menu__item--has-children {
+  position: relative;
+}
+
+/* ==========================================================================
+   LINK-ONLY ITEMS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item--link > :is(a, span) {
+  display: inline-flex;
+  flex-basis: 100%;
+  inline-size: 100%;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   BUTTON-ONLY ITEMS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item--expandable-button > button {
+  flex-basis: 100%;
+  inline-size: 100%;
+  flex-grow: 1;
+}
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item--expandable-button > button > span.apex-menu__url-title--disabled {
+  position: relative;
+  flex-grow: 1;
+  text-align: start;
+}
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item--expandable-button > button > span.apex-menu__toggler-icon {
+  flex-shrink: 0;
+  /* The same box as a link item's toggle button (toggler size, less this
+     button's own inline padding), so both kinds of parent center their arrow
+     on one line. */
+  inline-size: calc(var(--apex-menu-toggler-size) - 2 * var(--apex-menu-padding-inline));
+  margin-inline-start: var(--apex-menu-gap);
+}
+
+/* ==========================================================================
+   LINK-AND-BUTTON ITEMS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item--expandable-link > a {
+  position: relative;
+  flex-grow: 1;
+  min-inline-size: 0;
+}
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item--expandable-link > button {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--apex-menu-toggler-size);
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: auto;
+}
+
+/* ==========================================================================
+   TOGGLER ICONS - SHARED
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__megamenu li:is(.apex-menu__item--expandable-button, .apex-menu__item--expandable-link) > button > span.apex-menu__toggler-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > button.apex-menu__link--disabled > span.apex-menu__url-title--disabled {
+  flex-grow: 1;
+  margin-inline-end: var(--apex-menu-gap);
+  text-align: start;
+}
+
+.apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > .apex-menu__toggler .apex-menu__toggler-icon svg {
+  transition: var(--apex-menu-transition-transform);
+}
+
+/* ==========================================================================
+   FOCUS STATES - SHARED
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__megamenu :is(a, button):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-menu-focus-offset);
+}
+
+/* ==========================================================================
+   PRINT STYLES - SHARED
+   ========================================================================== */
+
+@media print {
+  .apex-menu--type-mega .apex-menu__megamenu ul.apex-menu__submenu {
+    display: flex !important;
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+  }
+
+  .apex-menu--type-mega .apex-menu__toggler,
+  .apex-menu--type-mega .apex-menu__mobile {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION - SHARED
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu--type-mega .apex-menu__megamenu :is(a, button, svg, ul) {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-menu--type-mega .apex-menu__megamenu > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+
+  .apex-menu--type-mega .apex-menu__megamenu :is(a, button):focus-visible {
+    outline-width: var(--apex-border-thick);
+    outline-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > :is(a, span, button) {
+    color: LinkText;
+  }
+
+  .apex-menu--type-mega .apex-menu__megamenu > li.apex-menu__item--has-children > ul.apex-menu__submenu {
+    border: var(--apex-border-thin) solid CanvasText;
+    background-color: Canvas;
+    box-shadow: none;
+  }
+
+  .apex-menu--type-mega .apex-menu__megamenu :is(a, button):focus-visible {
+    outline-color: Highlight;
+  }
+
+  .apex-menu--type-mega .apex-menu__megamenu li.apex-menu__item > :is(a, button):hover {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+
+
+/* ==========================================================================
+   COLUMN ITEMS ALIGN TO THE START (2026-10-24)
+   apex_menu_icon (.apex-menu__item--has-icon) and apex_menu_badge
+   (.apex-menu__item--has-badge) set align-items: center on the item, right for
+   a row [link][arrow]. A mega column item is a vertical box (heading over its
+   children), where centre put the heading and the child list on two different
+   left edges. 0,4,1 here outranks those 0,1,0 item rules.
+   ========================================================================== */
+
+.apex-menu--type-mega .apex-menu__megamenu ul.apex-menu__submenu--mega > li.apex-menu__item {
+  align-items: stretch;
+}
+
+} /* end @layer apex.components */

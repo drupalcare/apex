@@ -1,0 +1,34 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall functions for the APEX Share module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ *
+ * The "Share Buttons" extra field (ApexShareHooks::entityExtraFieldInfo())
+ * is placed on node view displays by Manage Display. Core does not clean
+ * extra-field components when the module that defined them goes away, so the
+ * `apex_share` entry would stay in every saved display's `content` (or
+ * `hidden`) list for ever. Remove it through the entity API.
+ */
+function apex_share_uninstall(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('entity_view_display');
+  foreach ($storage->loadMultiple() as $display) {
+    $content = $display->get('content');
+    $hidden = $display->get('hidden');
+    if (!isset($content['apex_share']) && !isset($hidden['apex_share'])) {
+      continue;
+    }
+    // Do not use removeComponent(): it moves the name into `hidden`, which
+    // would leave the same leftover under another key.
+    unset($content['apex_share'], $hidden['apex_share']);
+    $display->set('content', $content);
+    $display->set('hidden', $hidden);
+    $display->save();
+  }
+}

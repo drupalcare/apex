@@ -1,0 +1,20 @@
+/**
+ * @file
+ * yatra-one - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Yatra One';
+  --apex-font-site-name-fallback: system-ui;
+}
+
+/* Utility class for manual application */
+.yatra-one {
+  font-family: 'Yatra One', var(--apex-font-site-name-fallback, system-ui);
+}
+
+} /* end @layer apex.base */

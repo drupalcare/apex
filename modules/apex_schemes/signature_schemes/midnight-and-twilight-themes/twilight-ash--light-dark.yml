@@ -1,0 +1,18 @@
+# Twilight Ash -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in twilight-ash--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: twilight-ash--light-dark
+name: 'Twilight Ash'
+category: midnight-and-twilight-themes
+mode: mixed
+description: 'Ash gray with warm twilight accents, restrained throughout.'
+palette:
+  primary: '#3b3435'
+  secondary: '#3b3435'
+  accent: '#201c1d'
+  ink_light: '#f3f2f2'
+  ink_dark: '#171414'

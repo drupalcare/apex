@@ -1,0 +1,227 @@
+/**
+ * @file
+ * APEX Social - Admin block configuration styles.
+ *
+ * Styles for the social block configuration form, including custom settings,
+ * color pickers, display settings, add-link form, and links table.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Social - Block configuration
+   ========================================================================== */
+
+.apex-social__custom-settings {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  margin-block-start: 1rem;
+  border-radius: var(--apex-admin-radius-md);
+}
+
+.apex-social__custom-settings > * {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .apex-social__custom-settings {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.apex-social__custom-settings .form-item--settings-links-section-add-link-custom-settings-new-icon {
+  grid-column: 1 / -1;
+}
+
+.apex-social__color-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.apex-social__color-picker input[type="text"] {
+  flex: 1;
+  max-inline-size: 120px;
+}
+
+.apex-social__color-picker input[type="color"] {
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-border);
+  border-radius: var(--apex-admin-radius-md);
+  cursor: pointer;
+  background: none;
+}
+
+.apex-social__color-picker input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: var(--apex-admin-space-3xs);
+}
+
+.apex-social__color-picker input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: var(--apex-admin-radius-xs);
+}
+
+.apex-social__color-picker input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: var(--apex-admin-radius-xs);
+}
+
+.apex-social__display-settings {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.apex-social__display-settings > * {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .apex-social__display-settings {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+.apex-social__add-link-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--apex-admin-bg);
+  border: var(--apex-admin-border-thin) solid var(--apex-admin-border);
+  border-radius: var(--apex-admin-radius-md);
+}
+
+.gin--dark-mode .apex-social__add-link-form {
+  background-color: var(--apex-admin-bg-dark);
+  border-color: var(--apex-admin-border-dark);
+}
+
+.apex-social__add-link-form > * {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .apex-social__add-link-form {
+    grid-template-columns: 1fr 2fr auto;
+    align-items: end;
+  }
+
+  .apex-social__add-link-form .form-item {
+    margin-block-end: 0;
+  }
+}
+
+#social-links-table {
+  margin-block-start: 1rem;
+}
+
+#social-links-table th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#social-links-table td {
+  vertical-align: middle;
+}
+
+#social-links-table .form-url {
+  min-inline-size: 200px;
+}
+
+#social-links-table .button--danger {
+  white-space: nowrap;
+}
+
+#social-links-table .tabledrag-handle {
+  margin-inline-end: 0.5rem;
+}
+
+.apex-social__platform-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.apex-social__platform-preview svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: currentcolor;
+}
+
+#edit-settings-links-section summary,
+#edit-settings-display-settings summary {
+  font-weight: 600;
+}
+
+.form-item--settings-display-settings-custom-color {
+  transition: opacity var(--apex-admin-duration-base) ease;
+}
+
+.apex-social__platform-select {
+  min-inline-size: 180px;
+}
+
+.apex-social__button-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+[dir="rtl"] .apex-social__color-picker {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] #social-links-table .tabledrag-handle {
+  margin-inline-start: 0.5rem;
+  margin-inline-end: 0;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 47.9988rem) {
+  #social-links-wrapper {
+    overflow-x: auto;
+  }
+
+  #social-links-table {
+    min-inline-size: 600px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-item--settings-display-settings-custom-color {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast overrides needed for social admin. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed for social admin. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print overrides needed for social admin. */
+}

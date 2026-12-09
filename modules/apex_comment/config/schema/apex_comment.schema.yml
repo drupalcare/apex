@@ -1,0 +1,78 @@
+# Schema for apex_comment theme settings.
+
+apex_apex_comment.theme_settings:
+  type: mapping
+  mapping:
+    # Comment display order: author before/after heading.
+    # FALSE (default) = heading first (recommended for accessibility).
+    # TRUE = author first (not recommended for screen readers).
+    comment__author_first_on:
+      type: boolean
+      label: 'Display author information before subject/heading'
+      default_value: false
+
+    # Comment form position: before or after comments.
+    comment__form_position:
+      type: string
+      label: 'Comment form position'
+      default_value: 'before'
+      constraints:
+        Choice:
+          choices:
+            - 'before'
+            - 'after'
+
+    # Comment visibility settings.
+    comment__show_author_on:
+      type: boolean
+      label: 'Show comment author name'
+      default_value: true
+
+    comment__show_date_on:
+      type: boolean
+      label: 'Show comment date'
+      default_value: true
+
+    comment__show_picture_on:
+      type: boolean
+      label: 'Show user picture'
+      default_value: true
+
+    comment__show_permalink_on:
+      type: boolean
+      label: 'Show comment permalink'
+      default_value: true
+
+    comment__show_new_indicator_on:
+      type: boolean
+      label: 'Show new comment indicator'
+      default_value: true
+
+    # Comment date format.
+    # Constrained by callback: the valid values are config entities a site
+    # owner creates and deletes, so they cannot be listed statically the way
+    # comment__form_position is. Without it any string validates, and
+    # DateFormatter::format() falls back to `medium` at render. The callback
+    # owns the valid set; the settings form's option list is asserted equal to
+    # it.
+    comment__date_format:
+      type: string
+      label: 'Comment date format'
+      default_value: 'medium'
+      constraints:
+        Choice:
+          callback: '\Drupal\apex_comment\ApexCommentDefaults::dateFormatChoices'
+
+    # Comment title/subject settings.
+    comment__title_tag:
+      type: string
+      label: 'Comment subject heading tag'
+      default_value: 'h3'
+      constraints:
+        Choice:
+          choices:
+            - 'h2'
+            - 'h3'
+            - 'h4'
+            - 'h5'
+            - 'h6'

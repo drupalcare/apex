@@ -1,0 +1,7 @@
+# There is no admin library here on purpose: the settings form uses the
+# shared apex-admin-* classes that apex/admin-settings owns.
+
+# The preloader overlay library is provided by the SDC plugin manager as
+# core/components.apex_preloader--overlay (auto-generated from
+# modules/apex/modules/apex_preloader/components/overlay/). See
+# docs/architecture/sdc-migration/apex_preloader_overlay.md.

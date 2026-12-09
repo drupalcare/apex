@@ -1,0 +1,81 @@
+# The icons container and per-icon component are provided by the SDC plugin
+# manager as core/components.apex_social--icons and
+# core/components.apex_social--icon.
+
+# Admin JS + CSS for social block config.
+admin:
+  css:
+    theme:
+      css/admin/admin-social.css: {}
+  js:
+    js/apex-social-admin.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - core/drupal.form
+    # Reads --apex-admin-border/-bg/-radius-*.
+    - apex/admin-tokens
+
+hover-bounce:
+  css:
+    component:
+      css/features/apex-social-hover-bounce.css: {}
+
+hover-lift:
+  css:
+    component:
+      css/features/apex-social-hover-lift.css: {}
+
+hover-glow:
+  css:
+    component:
+      css/features/apex-social-hover-glow.css: {}
+
+shape-rounded:
+  css:
+    component:
+      css/features/apex-social-shape-rounded.css: {}
+
+shape-square:
+  css:
+    component:
+      css/features/apex-social-shape-square.css: {}
+
+shape-pill:
+  css:
+    component:
+      css/features/apex-social-shape-pill.css: {}
+
+fill-solid:
+  css:
+    component:
+      css/features/apex-social-fill-solid.css: {}
+
+fill-outline:
+  css:
+    component:
+      css/features/apex-social-fill-outline.css: {}
+entrance-fade:
+  css:
+    component:
+      css/features/apex-social-entrance-fade.css: {}
+
+entrance-slide:
+  css:
+    component:
+      css/features/apex-social-entrance-slide.css: {}
+
+# The trigger is the parent's shared behavior (apex/entrance-animation). It
+# finds this block by the presence-only `data-apex-social-entrance` attribute
+# icons.twig emits and writes `apex-social--entered`, which the entrance-*
+# CSS selects on. Kept as its own library so buildFeatureLibraries() attaches
+# one CSS library plus one behavior.
+entrance:
+  dependencies:
+    - apex/entrance-animation
+
+tooltip:
+  css:
+    component:
+      css/features/apex-social-tooltip.css: {}

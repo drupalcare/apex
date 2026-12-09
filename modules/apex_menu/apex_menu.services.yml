@@ -1,0 +1,59 @@
+services:
+  # Explicit registration of the hook class to allow optional DI of the two
+  # sub-module providers (only available when those modules are installed).
+  # The '@?' prefix makes the argument NULL when the service does not exist.
+  # Required args first, optional last (PHP 8+).
+  Drupal\apex_menu\Hook\ApexMenuHooks:
+    arguments:
+      - '@apex_menu.type_manager'
+      - '@apex_menu.item_processor'
+      - '@apex_menu.item_props_builder'
+      - '@path.current'
+      - '@string_translation'
+      - '@?apex_menu_badge.manager'
+      - '@?apex_menu_icon.manager'
+
+  # Menu Item Processor Service.
+  # Attaches badge, icon and feature data to menu items for templates.
+  # Neither payload is derived here: apex_menu_badge owns the badge rules and
+  # apex_menu_icon the icon opt-in and SVG sanitizer, asked through
+  # MenuBadgeProviderInterface / MenuIconProviderInterface. '@?' resolves to
+  # NULL when a sub-module is not installed.
+  apex_menu.item_processor:
+    class: Drupal\apex_menu\Service\Menu\MenuItemProcessor
+    arguments:
+      - '@entity_type.manager'
+      - '@?apex_menu_badge.manager'
+      - '@?apex_menu_icon.manager'
+
+  # Interface alias for autowiring.
+  Drupal\apex_menu\Service\Menu\MenuItemProcessorInterface: '@apex_menu.item_processor'
+
+  # Menu Type Manager Service.
+  # Provides menu type configuration and library attachment.
+  apex_menu.type_manager:
+    class: Drupal\apex_menu\Service\Menu\MenuTypeManager
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # Interface alias for autowiring (required for OOP hooks).
+  Drupal\apex_menu\Service\Menu\MenuTypeManagerInterface: '@apex_menu.type_manager'
+
+  # Menu Item Props Builder Service.
+  # Projects enriched Drupal menu-tree items into flat props for the
+  # apex_menu:item SDC. Pure projection — no side effects.
+  apex_menu.item_props_builder:
+    class: Drupal\apex_menu\Service\Menu\MenuItemPropsBuilder
+    arguments:
+      - '@renderer'
+      - '@module_handler'
+
+  # Interface alias for autowiring.
+  Drupal\apex_menu\Service\Menu\MenuItemPropsBuilderInterface: '@apex_menu.item_props_builder'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_menu.feature_provider:
+    class: Drupal\apex_menu\Feature\ApexMenuFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

@@ -1,0 +1,9 @@
+category: performance_and_media
+docs: 'https://docs.flashwebcenter.com/apex-theme/responsive-images'
+features:
+  - id: responsive_image_modes
+    label: 'Responsive image modes'
+    description: 'Define which image style serves from which screen width.'
+  - id: responsive_image_formatter
+    label: 'Layout-aware image formatter'
+    description: 'Writes srcset and sizes from the real site width, region padding and gaps, and loads the first image on the page with high priority.'

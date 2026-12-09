@@ -1,0 +1,12 @@
+category: color_and_schemes
+docs: 'https://docs.flashwebcenter.com/apex-theme/region-backgrounds'
+features:
+  - id: region_background_image
+    label: 'Region background image'
+    description: 'Sets an image behind a region, with size, position, repeat and blend options.'
+  - id: region_background_color
+    label: 'Region background color'
+    description: 'Sets a background color for a region, with an opacity.'
+  - id: region_background_gradient
+    label: 'Region background gradient'
+    description: 'Sets a gradient behind a region, with an angle.'

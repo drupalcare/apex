@@ -1,0 +1,41 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_search_bundle.wg_content_search_action
+    - field.field.paragraph.wg_search_bundle.wg_content_search_button
+    - field.field.paragraph.wg_search_bundle.wg_content_search_chip_legend
+    - field.field.paragraph.wg_search_bundle.wg_content_search_chip_param
+    - field.field.paragraph.wg_search_bundle.wg_content_search_chips
+    - field.field.paragraph.wg_search_bundle.wg_content_search_keyword_label
+    - field.field.paragraph.wg_search_bundle.wg_content_search_keyword_param
+    - field.field.paragraph.wg_search_bundle.wg_content_search_lede
+    - field.field.paragraph.wg_search_bundle.wg_content_search_placeholder
+    - field.field.paragraph.wg_search_bundle.wg_content_search_select_label
+    - field.field.paragraph.wg_search_bundle.wg_content_search_select_options
+    - field.field.paragraph.wg_search_bundle.wg_content_search_select_param
+    - field.field.paragraph.wg_search_bundle.wg_content_search_title
+    - paragraphs.paragraphs_type.wg_search_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_search_bundle.default
+targetEntityType: paragraph
+bundle: wg_search_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_search_action: true
+  wg_content_search_button: true
+  wg_content_search_chip_legend: true
+  wg_content_search_chip_param: true
+  wg_content_search_chips: true
+  wg_content_search_keyword_label: true
+  wg_content_search_keyword_param: true
+  wg_content_search_lede: true
+  wg_content_search_placeholder: true
+  wg_content_search_select_label: true
+  wg_content_search_select_options: true
+  wg_content_search_select_param: true
+  wg_content_search_title: true

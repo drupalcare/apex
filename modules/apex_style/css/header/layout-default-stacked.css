@@ -1,0 +1,54 @@
+/**
+ * @file
+ * Header layout: Default + Stacked. Above breakpoint = default; below = stacked (two rows, logo/name/slogan).
+ * Below-breakpoint responsive behavior is injected dynamically by apex_layout.
+ */
+.apex-header__inner.apex-header--layout-default-stacked {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.apex-header__inner.apex-header--layout-default-stacked > section.block-system-branding-block {
+  order: 1;
+}
+
+.apex-header__inner.apex-header--layout-default-stacked > *:not(section.block-system-branding-block, .apex-header__utilities) {
+  order: 2;
+}
+
+.apex-header__inner.apex-header--layout-default-stacked > section.block-system-branding-block + *:not(.apex-header__utilities) {
+  margin-inline-start: auto;
+}
+
+.apex-header__inner.apex-header--layout-default-stacked > .apex-header__utilities {
+  order: 3;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Layout-only styles; no print overrides needed.
+   -------------------------------------------------------------------------- */
+@media print {
+  /* No print-specific overrides needed for default-stacked header layout. */
+}

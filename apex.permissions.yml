@@ -1,0 +1,4 @@
+view apex features:
+  title: 'View the APEX features page'
+  description: 'See the page at /apex/features that lists every APEX module, its features and whether it is enabled. Granting this to anonymous visitors tells them which modules the site runs.'
+  restrict access: false

@@ -1,0 +1,85 @@
+/**
+ * @file
+ * APEX Social - CSS tooltips.
+ *
+ * Shows platform name tooltips on hover/focus.
+ * Pure CSS implementation using the visually-hidden text as content
+ * source via a data attribute set in the template.
+ *
+ * BEM: .apex-social--tooltip
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Tooltip Base
+   ========================================================================== */
+
+.apex-social--tooltip .apex-social__link {
+  position: relative;
+}
+
+.apex-social--tooltip .apex-social__link::after {
+  content: attr(data-apex-social-tooltip);
+  position: absolute;
+  inset-block-end: calc(100% + var(--apex-space-3xs));
+  inset-inline-start: 50%;
+  z-index: var(--apex-z-component);
+  padding: var(--apex-space-3xs) var(--apex-space-2xs);
+  font-size: var(--apex-text-2xs);
+  white-space: nowrap;
+  color: var(--r-text, CanvasText);
+  background: color-mix(in srgb, var(--r-background, Canvas), var(--r-text, CanvasText) 25%);
+  border-radius: var(--apex-radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity var(--apex-social-transition);
+}
+
+.apex-social--tooltip .apex-social__link:hover::after,
+.apex-social--tooltip .apex-social__link:focus-visible::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-social--tooltip .apex-social__link::after {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-social--tooltip .apex-social__link::after {
+    border: var(--apex-border-thin) solid Canvas;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-social--tooltip .apex-social__link::after {
+    background: Highlight;
+    color: HighlightText;
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--tooltip .apex-social__link::after {
+    display: none;
+  }
+}

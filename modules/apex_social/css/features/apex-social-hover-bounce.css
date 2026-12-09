@@ -1,0 +1,80 @@
+/**
+ * @file
+ * APEX Social - Bounce hover effect.
+ *
+ * Scales up on hover/focus and overshoots before settling, which makes it a
+ * bounce rather than a slower Scale.
+ *
+ * The easing is declared here because apex_theme ships no overshoot token
+ * (apex-variables.css has only ease-in, ease-out and ease-in-out).
+ *
+ * BEM: .apex-social--hover-bounce
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Bounce Hover
+   ========================================================================== */
+
+.apex-social--hover-bounce {
+  /*
+   * Overshoot easing: the curve passes above 1 before settling.
+   */
+  --apex-social-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.apex-social--hover-bounce .apex-social__link {
+  transition: transform var(--apex-duration-slow) var(--apex-social-ease-bounce),
+              opacity var(--apex-social-transition);
+}
+
+.apex-social--hover-bounce .apex-social__link:hover,
+.apex-social--hover-bounce .apex-social__link:focus-visible {
+  transform: scale(1.15);
+}
+
+.apex-social--hover-bounce .apex-social__link:active {
+  transform: scale(1.02);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-social--hover-bounce .apex-social__link {
+    transition: none;
+  }
+
+  .apex-social--hover-bounce .apex-social__link:hover,
+  .apex-social--hover-bounce .apex-social__link:focus-visible {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--hover-bounce .apex-social__link {
+    transform: none;
+  }
+}

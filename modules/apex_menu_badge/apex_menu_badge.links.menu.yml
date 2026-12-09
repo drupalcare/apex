@@ -1,0 +1,6 @@
+apex_menu_badge.settings:
+  title: 'APEX Menu Badge'
+  description: 'Configure menu badge settings, auto-badges, and display options.'
+  route_name: apex_menu_badge.settings
+  parent: system.admin_config_ui
+  weight: 10

@@ -1,0 +1,192 @@
+# Shared PHPStan suppressions for the APEX tree — THE ONLY COPY.
+#
+# WHY THIS FILE EXISTS, and it is Decision Principle 1 with a scar behind it.
+# These entries were written twice: once in `modules/apex/phpstan.neon` (the
+# config that ships in the tarball and runs on drupal.org's GitLab CI) and once
+# in the harness root's `phpstan.neon`. The two copies drifted, and nobody
+# noticed because each config is only ever run on its own. Measured 2026-08-30:
+# the module config suppressed 63 findings that the root config still reported,
+# so `composer phpstan` from the repo root read **69** while the packaged gate
+# read 6. A number that depends on which config you happened to run is not a
+# measurement. Both files now include this one and neither restates it.
+#
+# RELATIVE PATHS BELOW RESOLVE AGAINST THIS FILE'S DIRECTORY (`modules/apex/`),
+# not against whichever config included it — that is PHPStan's rule for every
+# relative path in a config file, and it is what makes one copy servable to two
+# includers whose own roots differ by three path segments.
+#
+# EVERY ENTRY CARRIES `reportUnmatched: false`, and that is a claim, not a
+# habit. `reportUnmatchedIgnoredErrors` is TRUE below so a suppression whose
+# code was FIXED fails loudly instead of outliving its reason. But the flag
+# cannot tell that case apart from a suppression conditional on the
+# ENVIRONMENT — an optional contrib module absent, a phpstan-drupal pin that
+# has since caught up. The first must fail; the second must not, because it
+# matches on one machine and not another and neither machine is wrong. So each
+# entry here says what it is conditional ON.
+parameters:
+  ignoreErrors:
+    # ---- phpstan-drupal's DependencySerializationTrait rules -----------
+    # DISPROVED, not tolerated. mglaman/phpstan-drupal 2.1.2 added two rules
+    # holding that `readonly` and private promoted properties cannot survive
+    # DependencySerializationTrait on PHP < 8.4. Our floor is 8.3 and
+    # CLAUDE.md rule 3 mandates `readonly` on every service, so this appeared
+    # to condemn the house style across 61 classes.
+    #
+    # The premise does not hold, and all three checks say so:
+    #   - `DependencySerializationTrait::__sleep()` calls `unset($vars[$key])`
+    #     on every container-built property, so it is ABSENT from the payload.
+    #     After unserialize it is UNINITIALISED, and assigning to an
+    #     uninitialised readonly property from class scope is legal PHP.
+    #     Measured: unserialize + re-inject SUCCEEDS on 8.3.33 and on 8.5.9.
+    #   - DRUPAL CORE SHIPS THE IDENTICAL PATTERN in 10 classes on the same
+    #     8.3 floor -- DblogFilterForm, MenuLinksetSettingsForm,
+    #     OverviewTerms, BlockController among them.
+    #   - Core does not run this rule; it is contrib, not core's own config.
+    #
+    # PINNED, so this suppression cannot outlive its reason:
+    # `ReadonlyServiceSerializationTest` proves re-injection works, proves the
+    # opposite case still throws (so a green cannot mean "readonly is
+    # unenforced"), and FAILS BY NAME if core ever drops that `unset()` line --
+    # the single line all of this rests on.
+    #
+    # Conditional on phpstan-drupal >= 2.1.2, where the rules were added; on an
+    # older pin they match nothing, and that machine is not wrong.
+    -
+      identifier: dependencySerializationTraitProperty.unsupportedReadOnlyProperty
+      reportUnmatched: false
+    -
+      identifier: dependencySerializationTraitProperty.unsupportedPrivateProperty
+      reportUnmatched: false
+    # ---- two more rules that disagree with CORE's own practice ---------
+    # Both were traced before being suppressed, and both are the same shape as
+    # the pair above: a contrib rule stating a preference core does not follow.
+    #
+    # entityStorageDirectInjection wants EntityTypeManagerInterface injected
+    # instead of a storage handler -- but `EntityListBuilder::__construct()`
+    # (core/lib/Drupal/Core/Entity/EntityListBuilder.php:80) REQUIRES
+    # `EntityStorageInterface $storage` as its second parameter, and every core
+    # list builder takes it. A subclass cannot call its own parent otherwise.
+    # The rule is sound advice for a service and wrong for a list builder.
+    -
+      identifier: drupal.entityStorageDirectInjection
+      path: modules/apex_schemes/src/ColorSchemeListBuilder.php
+      reportUnmatched: false
+    # varTag.nativeType on ApexResponsiveImageFormatter is an artefact of the
+    # ANALYZER'S ENVIRONMENT, not of the code: `@var ImageItem $item` is the
+    # truthful type, and PHPStan cannot see ImageItem's ancestry because the
+    # image MODULE's namespace is registered by Drupal at runtime rather than
+    # by Composer. Measured: the tag is load-bearing -- deleting it only trades
+    # this advisory for `property.notFound` on `$item->entity`, and narrowing
+    # to the resolvable ancestor `EntityReferenceItem` reports the SAME error
+    # plus a generics one. Scoped to the single file.
+    -
+      identifier: varTag.nativeType
+      path: modules/apex_responsive_image/src/Plugin/Field/FieldFormatter/ApexResponsiveImageFormatter.php
+      reportUnmatched: false
+    # ---- conditional on the ENVIRONMENT, not on our code ---------------
+    # Drush is installed on host sites, not here. Each config's own
+    # excludePaths already covers our Drush directories, so these only fire for
+    # references from elsewhere -- absent in this checkout, present on a host.
+    -
+      message: '#Drush\\\\#'
+      reportUnmatched: false
+    -
+      message: '#DrushCommands#'
+      reportUnmatched: false
+    -
+      identifier: class.notFound
+      message: '#Drush\\\\#'
+      reportUnmatched: false
+    # Key module is OPTIONAL contrib. apex_ai_gateway degrades gracefully without it
+    # (ApiKeyManager returns NULL when key.repository is missing), so whether
+    # these match depends on whether Key happens to be installed.
+    -
+      message: '#Drupal\\\\key\\\\#'
+      reportUnmatched: false
+    -
+      identifier: class.notFound
+      path: modules/apex_ai_gateway/src/Service/Key/ApiKeyManager.php
+      reportUnmatched: false
+    # Conditional on the phpstan-drupal version understanding the Drupal 11.1
+    # Hook attribute. Currently it does; an older pin would not.
+    -
+      identifier: attribute.notFound
+      message: '#Drupal\\\\Core\\\\Hook\\\\Attribute\\\\Hook#'
+      reportUnmatched: false
+    # phpstan-drupal contradicts itself on entity queries and the code has no
+    # say in it: EntityQueryHasAccessCheckRule REQUIRES accessCheck(), which
+    # Drupal itself also requires since 10.0, and the type extension then
+    # narrows the query in a truthy context so the mandatory call reads as
+    # always true. Measured on a scratch file: it fires for accessCheck(FALSE)
+    # AND accessCheck(TRUE), fluent AND statement form, so there is no spelling
+    # of a legal entity query that avoids it. Drop this the day the extension
+    # reads the argument.
+    -
+      identifier: method.alreadyNarrowedType
+      message: '#::accessCheck\(\) with (true|false) will always evaluate to true#'
+      reportUnmatched: false
+    # ---- apex_ai_bridge: moved here from the root phpstan-baseline.neon --
+    # Until 2026-10-12 these lived ONLY in the harness root's baseline, which
+    # the packaged config does not include on purpose (see its header). So the
+    # drupal.org gate, binding since `_PHPSTAN_ALLOW_FAILURE: '0'`, reported
+    # all of them. Each is scoped by identifier, message AND path, so a new
+    # finding of the same shape anywhere else still fails.
+    #
+    # Every entry is `reportUnmatched: false` for one reason: the root config
+    # includes the baseline BEFORE this file, the baseline's entries match
+    # these errors first, and these then match nothing in that run. Drop the
+    # baseline entries and these become the only copy; drop these and the
+    # drupal.org gate goes red again.
+    #
+    # ContextDefinition's $description is UNTYPED in core's signature; the
+    # `string|null` comes from its docblock only. drupal/ai's own function-call
+    # plugins pass a TranslatableMarkup, and casting `t()` to string would
+    # resolve the translation early. Same reasoning, same identifier and
+    # message, as modules/apex_builder/phpstan.neon. Remove when core types the
+    # parameter.
+    -
+      identifier: argument.type
+      message: '#^Parameter \$description of class Drupal\\Core\\Plugin\\Context\\ContextDefinition constructor expects string\|null, Drupal\\Core\\StringTranslation\\TranslatableMarkup given\.$#'
+      path: modules/apex_ai_bridge/src/Plugin/AiFunctionCall/*
+      reportUnmatched: false
+    # drupal/ai's ProviderProxy dispatches chat() through __call(), so no
+    # static analyser can see it. Exercised by the bridge's Kernel tests.
+    # Remove when drupal/ai declares the proxy's methods.
+    #
+    # `paths:` (a list), NOT `path:`, on purpose. PHPStan merges ignore
+    # entries that share a message and a single `path` and adds up their
+    # counts, so `path:` here fused with the baseline's `count: 1` entry and
+    # the root gate failed with "expected to occur 2 times". Measured.
+    -
+      identifier: method.notFound
+      message: '#^Call to an undefined method Drupal\\ai\\Plugin\\ProviderProxy\:\:chat\(\)\.$#'
+      paths:
+        - modules/apex_ai_bridge/src/Service/Gateway/DrupalAiGateway.php
+      reportUnmatched: false
+    # The is_string() key guard is KEPT, not removed: Apex.Arrays.
+    # RecursiveDomainGuard requires it on a foreach that passes its key on
+    # (ListSchemes hands it to renderCategory()), and at runtime PHP turns a
+    # numeric-string key into an int, which the declared array<string, ...>
+    # return types cannot rule out. PHPStan trusts those declared types and
+    # calls the guard always-true. Scoped to the two files and the one message.
+    -
+      identifier: function.alreadyNarrowedType
+      message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+      paths:
+        - modules/apex_ai_bridge/src/Plugin/AiFunctionCall/ListRegions.php
+        - modules/apex_ai_bridge/src/Plugin/AiFunctionCall/ListSchemes.php
+      reportUnmatched: false
+  # Flipped to TRUE 2026-08-06. While this was FALSE the baseline was a one-way
+  # ratchet: a finding you FIXED stayed suppressed forever, so the gate never
+  # noticed the improvement and the number could only ever grow. Regenerating
+  # on that day dropped 35 entries that matched nothing -- 24 in modules/apex,
+  # 11 in themes/apex_theme -- including two FileSystemInterface::EXISTS_*
+  # deprecations whose migration to FileExists:: had been completed and
+  # credited to nobody.
+  #
+  # With this TRUE the baseline tightens and never loosens: fix a finding, and
+  # PHPStan fails until its baseline entry is removed. That is the point. When
+  # it fails that way the fix is
+  # `vendor/bin/phpstan analyse -c phpstan.neon --generate-baseline=phpstan-baseline.neon`
+  # followed by reading the diff -- entries should only ever disappear.
+  reportUnmatchedIgnoredErrors: true

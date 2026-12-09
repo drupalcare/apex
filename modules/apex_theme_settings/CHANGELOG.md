@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+_Pre-release alpha. Nineteen runtime commits landed between the alpha tag and
+2026-08-23 without being logged._
+
+### Fixed
+
+- **Accordion icon fill validated with core.** `AccordionIconRegistry` keeps a
+  path's own `fill` only when `Color::validateHex()` accepts it, and falls
+  back to `currentColor` otherwise.
+- **Tests follow the rail layout and the disabled off-canvas block.** The
+  pipeline test checks the `data-apex-section` markers instead of the removed
+  "Settings - APEX Theme" subtitles; the untouched-save roster drops the eight
+  `nav_offcanvas` background keys, which a stock install no longer has.
+- **One owner for container membership, and it was FOUR copies, not the three
+  the finding predicted.**
+- **The site logo's alt text is no longer filed under a region that can
+  vanish**, which took the alt text with it.
+- **The settings form's section order is stated ONCE.**
+- Core's logo/favicon handling is guarded, and the two copy-pasted form helpers
+  have one owner.
+- Markup removed from translatable strings (SEC-02).
+- Inline SVG icons carry the suite's alignment class.
+
+### Removed
+
+- **Eleven methods nothing calls.**
+
+### Changed
+
+- Relicensed **MIT to GPL-2.0-or-later** with the rest of the free APEX suite.
+
+## [1.0.0-alpha1] — 2026-04-27
+
+Initial public alpha. Tagged for v1.0 production-readiness gate (Phase 0 of the APEX v1.0 launch plan).
+
+### Added
+
+- Module shipped as part of the APEX v1.0 alpha. Feature set, services, and integration points captured in the module's `README.md`.
+
+### Notes
+
+- Phase 0 work toward production-readiness (tests, full PHPDoc, security audit, performance audit, docs polish) tracked in the project's v1-readiness workstream.

@@ -1,0 +1,255 @@
+/**
+ * @file
+ * APEX Form: Float Label Styles.
+ *
+ * Labels start inside the input and float up on focus or when it has a
+ * value. JavaScript adds the wrapper class and active state; CSS does the
+ * transitions.
+ *
+ * @package apex_form
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   FLOAT LABEL WRAPPER
+   ==========================================================================
+   Applied by JS to .form-item elements that qualify for float labels.
+   Position: relative creates the containing block for the absolutely
+   positioned label.
+   ========================================================================== */
+
+.apex-float-label {
+  position: relative;
+  container-type: inline-size;
+  container-name: apex-float-label;
+  /* A size container takes no width from its content, so in a flex row (the
+     search form's .container-inline) it collapsed to 0px and its input
+     spilled under the button. Growing into the row gives it the width its
+     content no longer can; outside a flex row this does nothing. */
+  flex: 1 1 auto;
+}
+
+/* ==========================================================================
+   LABEL - RESTING STATE (inside input)
+   ==========================================================================
+   Label sits inside the input area, vertically centered. Uses absolute
+   positioning with logical properties for RTL support.
+   ========================================================================== */
+
+.apex-float-label label {
+  position: absolute;
+  inset-block-start: var(--apex-form-padding-y);
+  inset-inline-start: var(--apex-form-padding-x);
+  margin-block-end: 0;
+  padding-inline: var(--apex-space-3xs);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-normal);
+  line-height: var(--apex-leading-normal);
+  color: var(--r-text, CanvasText);
+  opacity: var(--apex-opacity-secondary);
+  background-color: transparent;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition:
+    transform var(--apex-duration-fast) var(--apex-ease-out),
+    font-size var(--apex-duration-fast) var(--apex-ease-out),
+    opacity var(--apex-duration-fast) var(--apex-ease-out),
+    background-color var(--apex-duration-fast) var(--apex-ease-out);
+  z-index: var(--apex-z-component, 1);
+}
+
+/* ==========================================================================
+   INPUT ADJUSTMENTS
+   ==========================================================================
+   Add extra block-start padding to inputs inside float-label wrappers so
+   the resting label does not overlap typed text.
+   ========================================================================== */
+
+.apex-float-label .apex-input,
+.apex-float-label .apex-textarea {
+  padding-block-start: calc(var(--apex-form-padding-y) + var(--apex-space-xs));
+}
+
+/* ==========================================================================
+   LABEL - FLOATED STATE (active / focused)
+   ==========================================================================
+   When the wrapper has --active or --focused modifier, the label floats up
+   and centers on the input's top border (0.5lh is half its own line box).
+   Its patch is transparent above the border and the field's fill below, so
+   it hides the border line without a box of the field color showing over
+   whatever surface the field sits on.
+   ========================================================================== */
+
+.apex-float-label--active label,
+.apex-float-label--focused label {
+  transform: translateY(calc(var(--apex-form-padding-y) * -1 - 0.5lh));
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-medium);
+  opacity: 1;
+  background: linear-gradient(to bottom, transparent 50%, var(--r-form-background, var(--r-background, Canvas)) 50%);
+}
+
+/* A floated label straddles the field's top edge with a transparent upper
+   half, so apex_theme's focus ring (an outline outside the edge,
+   apex-base.css) would draw through its text, and an outline drawn inside
+   the edge still paints over the label (measured: 48px of it). Inside a
+   float-label field the ring is an inset box-shadow instead: it is painted
+   with the field's background, under the positioned label, so the label
+   covers it as it covers the border, and elsewhere it keeps the ring's
+   width and the text color against the field fill (WCAG 2.4.7, 3:1). The
+   outline stays, transparent, because forced-colors mode drops shadows and
+   paints a transparent outline in the system color. An opaque backing over
+   the whole label would instead paint a box of the field color over the
+   region. */
+.apex-float-label :is(.apex-input, .apex-textarea):focus-visible {
+  outline-color: transparent;
+  outline-offset: calc((var(--apex-focus-ring-width) + var(--apex-form-border-width)) * -1);
+  box-shadow: inset 0 0 0 var(--apex-focus-ring-width) var(--apex-focus-ring-color);
+}
+
+/* ==========================================================================
+   CSS-ONLY DETECTION
+   ==========================================================================
+   Pure CSS fallback for focus detection without JS. The JS approach is
+   preferred because it also handles autofill and programmatic value changes.
+   ========================================================================== */
+
+.apex-float-label:focus-within label {
+  transform: translateY(calc(var(--apex-form-padding-y) * -1 - 0.5lh));
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-medium);
+  opacity: 1;
+  background: linear-gradient(to bottom, transparent 50%, var(--r-form-background, var(--r-background, Canvas)) 50%);
+}
+
+/* Placeholder-shown detection: when placeholder IS shown, the input is
+   empty AND not focused - reset label to resting state. This overrides
+   the :focus-within rule above only when the input is truly empty and
+   unfocused (placeholder-shown + not focus-within). */
+.apex-float-label:not(:focus-within) .apex-input:placeholder-shown ~ label,
+.apex-float-label:not(:focus-within) .apex-textarea:placeholder-shown ~ label {
+  transform: none;
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-normal);
+  opacity: var(--apex-opacity-secondary);
+  background: transparent;
+}
+
+/* ==========================================================================
+   FOCUSED MODIFIER - VISUAL EMPHASIS
+   ========================================================================== */
+
+.apex-float-label--focused label {
+  color: var(--r-link, Highlight);
+}
+
+/* ==========================================================================
+   DESCRIPTION ADJUSTMENT
+   ==========================================================================
+   Ensure description text clears the float label area.
+   ========================================================================== */
+
+.apex-float-label .description {
+  position: relative;
+  z-index: var(--apex-z-base, 0);
+}
+
+/* ==========================================================================
+   CONTAINER QUERY - RESPONSIVE SIZING
+   ==========================================================================
+   Reduce label font size and padding on narrow containers.
+   ========================================================================== */
+
+@container apex-float-label (max-width: 20rem) {
+  .apex-float-label label {
+    font-size: var(--apex-text-xs);
+    padding-inline: var(--apex-space-3xs);
+  }
+
+  .apex-float-label--active label,
+  .apex-float-label--focused label,
+  .apex-float-label:focus-within label {
+    font-size: var(--apex-text-2xs);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ==========================================================================
+   Disable all transitions for users who prefer reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-float-label label {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ==========================================================================
+   Ensure label remains visible with stronger borders and opaque background.
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-float-label--active label,
+  .apex-float-label--focused label,
+  .apex-float-label:focus-within label {
+    font-weight: var(--apex-font-bold);
+    opacity: 1;
+  }
+
+  .apex-float-label label {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   FORCED COLORS MODE
+   ==========================================================================
+   Use system color keywords to ensure visibility in Windows High Contrast.
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-float-label label {
+    color: CanvasText;
+  }
+
+  .apex-float-label--active label,
+  .apex-float-label--focused label,
+  .apex-float-label:focus-within label {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-float-label--focused label {
+    color: Highlight;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ==========================================================================
+   In print, show labels in floated position so they do not overlap values.
+   ========================================================================== */
+
+@media print {
+  .apex-float-label label {
+    position: static;
+    transform: none;
+    font-size: var(--apex-text-xs);
+    font-weight: var(--apex-font-medium);
+    opacity: 1;
+    background: transparent;
+    transition: none;
+  }
+
+  .apex-float-label .apex-input,
+  .apex-float-label .apex-textarea {
+    padding-block-start: var(--apex-form-padding-y);
+  }
+}
+} /* end @layer apex.components */

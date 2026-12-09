@@ -1,0 +1,14 @@
+<?php
+
+/**
+ * @file
+ * APEX Accessibility module.
+ *
+ * Provides accessibility features for APEX theme including ARIA landmarks
+ * and skip links configuration.
+ *
+ * Theme settings form integration uses event subscribers.
+ * See src/EventSubscriber/ThemeSettingsSubscriber.php for form alter logic.
+ */
+
+declare(strict_types=1);

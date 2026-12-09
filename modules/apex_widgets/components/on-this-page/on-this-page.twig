@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * apex_widgets:on-this-page: links to the page's sections.
+ *
+ * A <nav> named by its own heading (aria-labelledby, as planned), with an
+ * ordered list: the sections have an order. The block's own title is hidden
+ * by default (OnThisPageBlock::defaultConfiguration()) so the name is not
+ * printed twice. The
+ * links are plain fragment links, so they work without JavaScript; under an
+ * APEX theme the scroll-spy behavior (apexWgOnThisPage) marks the section in
+ * view with aria-current="location". The call to action, when configured,
+ * consumes the theme's own .button class rather than restating it.
+ *
+ * @see on-this-page.component.yml
+ */
+#}
+{% if links is not empty %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/on-this-page') }}
+    {{ attach_library('apex_widgets/on-this-page-spy') }}
+  {% endif %}
+  {% set heading_id = 'apex-wg-on-this-page-title'|clean_unique_id %}
+  {% set level = heading_level in [2, 3, 4, 5, 6] ? heading_level : 2 %}
+  {% set classes = [
+    'apex-wg-on-this-page',
+    orientation == 'horizontal' ? 'apex-wg-on-this-page--horizontal',
+    sticky ? 'apex-wg-on-this-page--sticky',
+  ] %}
+  <nav{{ attributes
+    .addClass(classes)
+    .setAttribute('aria-labelledby', heading_id)
+    .setAttribute('data-apex-wg-toc', '') }}>
+    <h{{ level }} id="{{ heading_id }}" class="apex-wg-on-this-page__title">{{ title ?: 'On this page'|t }}</h{{ level }}>
+    <ol class="apex-wg-on-this-page__list">
+      {% for link in links %}
+        <li class="apex-wg-on-this-page__item">
+          <a class="apex-wg-on-this-page__link" href="{{ link.url }}">{{ link.label }}</a>
+        </li>
+      {% endfor %}
+    </ol>
+    {% if cta.url is not empty and cta.title is not empty %}
+      <p class="apex-wg-on-this-page__cta">
+        <a class="button" href="{{ cta.url }}">{{ cta.title }}</a>
+      </p>
+    {% endif %}
+  </nav>
+{% endif %}

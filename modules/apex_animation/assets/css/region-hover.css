@@ -1,0 +1,67 @@
+/**
+ * @file
+ * Region hover animation styles.
+ *
+ * Provides subtle scale animation for grouped regions (top, bottom, footer)
+ * when the user hovers over them.
+ *
+ * Uses CSS variable:
+ * - --apex-shadow-color: Shadow color from region text color (inherits from --r-text)
+ */
+
+/* Hover scale animation keyframe. */
+@keyframes apex-animation-region-hover {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.01);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Base styles for hover animation. */
+.apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner {
+  position: relative;
+  transition: transform var(--apex-duration-slow) var(--apex-ease-in-out),
+              box-shadow var(--apex-duration-slow) var(--apex-ease-in-out);
+}
+
+/* Apply animation and shadow on hover. */
+.apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner:hover {
+  animation: apex-animation-region-hover 2s var(--apex-ease-in-out);
+  box-shadow: 0 25px 50px 0 color-mix(in srgb, var(--apex-shadow-color) 35%, transparent);
+}
+
+/* Reduced motion support. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner:hover {
+    animation: none;
+    box-shadow: var(--apex-shadow-sm);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner:hover {
+    box-shadow: none;
+    outline: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner:hover {
+    animation: none;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner {
+    box-shadow: none;
+  }
+}

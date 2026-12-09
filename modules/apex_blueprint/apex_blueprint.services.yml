@@ -1,0 +1,80 @@
+services:
+  # Blueprint renderer service.
+  apex_blueprint.renderer:
+    class: Drupal\apex_blueprint\Service\Blueprint\BlueprintRenderer
+    arguments:
+      - '@apex.regions_provider'
+      - '@apex_blueprint.region_descriptions'
+      - '@apex.region_block_status'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # Interface alias for autowiring.
+  Drupal\apex_blueprint\Service\Blueprint\BlueprintRendererInterface: '@apex_blueprint.renderer'
+
+  # The one home of each region's purpose and examples, read by the admin
+  # blueprint and the public blueprint page.
+  apex_blueprint.region_descriptions:
+    class: Drupal\apex_blueprint\Service\Blueprint\RegionDescriptions
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+  Drupal\apex_blueprint\Service\Blueprint\RegionDescriptionsInterface: '@apex_blueprint.region_descriptions'
+
+  # What each region and container can do, from settings installed modules
+  # really own. Read by the public blueprint page.
+  apex_blueprint.region_features:
+    class: Drupal\apex_blueprint\Service\Blueprint\RegionFeatures
+    arguments:
+      - '@apex.feature_registry'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+  Drupal\apex_blueprint\Service\Blueprint\RegionFeaturesInterface: '@apex_blueprint.region_features'
+
+  # Deprecated: the standalone-page plumbing moved to the APEX parent
+  # (apex.standalone_stylesheets, apex.standalone_document). These old ids
+  # forward to it for callers outside APEX; removed in the next major version.
+  apex_blueprint.stylesheets:
+    class: Drupal\apex_blueprint\Service\Blueprint\BlueprintStylesheets
+    arguments:
+      - '@apex.standalone_stylesheets'
+    deprecated: 'The "%service_id%" service is deprecated in apex:1.0.0 and is removed from apex:2.0.0. Use "apex.standalone_stylesheets" instead. See https://www.drupal.org/project/apex'
+  Drupal\apex_blueprint\Service\Blueprint\BlueprintStylesheetsInterface: '@apex_blueprint.stylesheets'
+
+  apex_blueprint.standalone_document:
+    class: Drupal\apex_blueprint\Service\Document\StandaloneDocument
+    arguments:
+      - '@apex.standalone_document'
+    deprecated: 'The "%service_id%" service is deprecated in apex:1.0.0 and is removed from apex:2.0.0. Use "apex.standalone_document" instead. See https://www.drupal.org/project/apex'
+  Drupal\apex_blueprint\Service\Document\StandaloneDocumentInterface: '@apex_blueprint.standalone_document'
+
+  # The data behind the public blueprint page (/apex/blueprint). The layout
+  # generator is optional: without apex_layout the site-wide breakpoint is used.
+  apex_blueprint.model:
+    class: Drupal\apex_blueprint\Service\Blueprint\BlueprintModel
+    arguments:
+      - '@apex.regions_provider'
+      - '@apex_blueprint.region_descriptions'
+      - '@apex.theme_detection'
+      - '@apex.site_breakpoint'
+      - '@apex_blueprint.region_features'
+      - '@?apex_layout.css_generator'
+  Drupal\apex_blueprint\Service\Blueprint\BlueprintModelInterface: '@apex_blueprint.model'
+
+  # Event subscriber for theme settings form.
+  # Priority 100 ensures blueprint is added early (at top of form).
+  # The subscriber owns no user-facing string of its own - the accordion's
+  # title and description belong to the coordinator - so it takes no
+  # string_translation.
+  apex_blueprint.theme_settings_subscriber:
+    class: Drupal\apex_blueprint\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_blueprint.renderer'
+    tags:
+      - { name: event_subscriber }
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_blueprint.feature_provider:
+    class: Drupal\apex_blueprint\Feature\ApexBlueprintFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

@@ -1,0 +1,24 @@
+# Health Tech — healthcare
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: health-tech
+name: 'Health Tech'
+category: healthcare
+description: |
+  Pine headings, blue links and a orange button.
+
+curator:
+  palette:
+    primary:       '#005042'   # pine — headings, ground tint
+    secondary:     '#528bc0'   # blue — links
+    accent:        '#ed6e12'   # orange — buttons
+    ink_light:     '#e5f2ee'   # ink on dark grounds
+    ink_dark:      '#121d1a'   # ink on light grounds
+
+  tags:
+    mood: ['precise', 'fresh']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['health-tech', 'devices']

@@ -1,0 +1,15 @@
+category: extending_apex
+docs: 'https://docs.flashwebcenter.com/apex-theme/code-injection'
+features:
+  - id: css_inline
+    label: 'Inline CSS'
+    description: 'Prints your CSS in the page head, cleaned and minified on each page build.'
+    settings: [injector__css_inline_on]
+  - id: css_dynamic
+    label: 'Dynamic CSS file'
+    description: 'Saves your CSS to a file served as a cacheable stylesheet.'
+    settings: [injector__css_dynamic_on]
+  - id: js_dynamic
+    label: 'Dynamic JavaScript file'
+    description: 'Saves your JavaScript to a file loaded on APEX pages; guarded by a permission.'
+    settings: [injector__js_dynamic_on]

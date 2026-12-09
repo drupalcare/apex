@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * APEX Blueprint module.
+ *
+ * Provides visual blueprint of page HTML structure for APEX theme settings.
+ *
+ * Hook implementations are in src/Hook/ApexBlueprintHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * This module uses event subscribers for form integration.
+ * See src/EventSubscriber/ThemeSettingsSubscriber.php for form alter logic.
+ */
+
+declare(strict_types=1);

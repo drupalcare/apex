@@ -1,0 +1,85 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Style module.
+ *
+ * Hook implementations are in src/Hook/ApexStyleHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * Theme settings form integration uses event subscribers.
+ * See src/EventSubscriber/ThemeSettingsSubscriber.php for form alter logic.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_style\ApexStyleDefaults;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Element\Checkboxes;
+
+/**
+ * Submit handler for style theme settings.
+ *
+ * Transforms checkbox values to sequences for config schema compliance.
+ * Checkboxes return ['key' => 'key', 'key2' => 0] but schema expects
+ * a sequence ['key'] with only selected values.
+ *
+ * Runs before ThemeSettingsSubscriber::dropDefaultsSubmit(), so the list it
+ * normalizes and the defaults its resets write are what the default dropper
+ * compares; it must not write a key the form did not render, or the dropper
+ * would clear a stored choice the administrator was never shown.
+ *
+ * This must remain procedural as it's referenced by string name in the
+ * form's #submit array.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_style_theme_settings_submit(array &$form, FormStateInterface $form_state): void {
+  // Transform reading_mode_list checkboxes to a sequence of the checked
+  // content types. Core's helper is the one Checkboxes element semantics
+  // own; the cast keeps a numeric machine name a string, as the schema
+  // declares. Skipped when the field is not on the form.
+  $reading_mode_list = $form_state->getValue('style__reading_mode_list');
+  if (is_array($reading_mode_list)) {
+    $form_state->setValue(
+      'style__reading_mode_list',
+      array_map(strval(...), Checkboxes::getCheckedCheckboxes($reading_mode_list)),
+    );
+  }
+
+  // Reset border values when the feature checkbox is unchecked so stale values
+  // do not reappear on re-tick (`#states` is client-side only; inputs still
+  // POST). The reset writes the owner defaults, not 0 / none, which would
+  // render an enabled but invisible border. The color has no non-null
+  // default; empty means "use var(--r-border)". The default dropper then
+  // keeps all four out of config.
+  //
+  // A container's accordion is built only when one of its regions holds a
+  // block, so a toggle absent from the submitted values is not "unchecked":
+  // it was not on the form, and its stored border is left alone.
+  $containers = ['top', 'main', 'bottom', 'footer'];
+  foreach ($containers as $container) {
+    if (!$form_state->hasValue("style__{$container}_border_on")) {
+      continue;
+    }
+    $borderOn = $form_state->getValue("style__{$container}_border_on");
+    if (empty($borderOn)) {
+      $form_state->setValue(
+        "style__{$container}_border_width",
+        ApexStyleDefaults::BORDER_WIDTH,
+      );
+      $form_state->setValue(
+        "style__{$container}_border_style",
+        ApexStyleDefaults::BORDER_STYLE,
+      );
+      $form_state->setValue("style__{$container}_border_color", NULL);
+      $form_state->setValue(
+        "style__{$container}_border_radius",
+        ApexStyleDefaults::BORDER_RADIUS,
+      );
+    }
+  }
+}

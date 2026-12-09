@@ -1,0 +1,13 @@
+name: 'APEX Copyright'
+type: module
+description: 'Provides a configurable copyright block with legal links, branding, and Schema.org support for APEX theme.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  # Required: the branding tab builds a `#type: text_format` element and the
+  # block renders the stored value through a filter-owned `processed_text`
+  # element.
+  - drupal:filter

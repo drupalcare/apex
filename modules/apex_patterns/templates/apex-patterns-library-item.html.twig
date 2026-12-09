@@ -1,0 +1,83 @@
+{#
+/**
+ * @file
+ * One item of the Apex pattern library: its label, notes and sample.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Available variables:
+ * - id: The pattern or component id.
+ * - name: The item's name.
+ * - kind: 'section', 'component' or 'foundation'.
+ * - classes: The registry class names of a section.
+ * - stage: A section's stage: `width`, `ground`, `width_label`, `ground_label`.
+ * - serves: The site types a section serves best, best first.
+ * - available: Whether this site has what the item needs.
+ * - missing_modules, missing_bundles: What to enable or create when not.
+ * - sample: The rendered sample, or NULL.
+ * - sample_failed: TRUE when the sample could not be built.
+ * - listing_note: TRUE for a listing (a view the editor picks), whose rows
+ *   the sample leaves empty.
+ * - heading_level: 2, or 3 when the items sit under a region band's h2.
+ * - own_page: The URL of the item alone on its own page, or NULL.
+ */
+#}
+{% set heading_tag = 'h' ~ (heading_level in [2, 3, 4, 5, 6] ? heading_level : 2) %}
+{% set item_attributes = create_attribute().addClass([
+  'apex-patterns-library-item',
+  not available ? 'apex-patterns-library-item--unavailable',
+]).setAttribute('aria-labelledby', 'library-item-' ~ id|clean_id) %}
+<article{{ item_attributes }}>
+  <header class="apex-patterns-library-item__header">
+    <{{ heading_tag }} class="apex-patterns-library-item__name" id="library-item-{{ id|clean_id }}">{{ name }}</{{ heading_tag }}>
+    <p class="apex-patterns-library-item__id"><code>{{ id }}</code></p>
+    {% if classes %}
+      <p class="apex-patterns-library-item__classes">
+        <span class="apex-patterns-library-item__label">{{ 'Classes'|t }}</span>
+        {% for class in classes %}<code>{{ class }}</code>{% if not loop.last %} {% endif %}{% endfor %}
+      </p>
+    {% endif %}
+    {% if stage %}
+      <p class="apex-patterns-library-item__stage">
+        <span class="apex-patterns-library-item__label">{{ 'Stage'|t }}</span>
+        <span class="apex-patterns-library-item__stage-badge apex-patterns-library-item__stage-badge--{{ stage.ground }}">{{ '@width, @ground'|t({'@width': stage.width_label, '@ground': stage.ground_label}) }}</span>
+      </p>
+    {% endif %}
+    {% if serves %}
+      <p class="apex-patterns-library-item__serves">
+        <span class="apex-patterns-library-item__label">{{ 'Best for'|t }}</span>
+        {% for site in serves %}<span class="apex-patterns-library-item__serves-tag">{{ site }}</span>{% if not loop.last %} {% endif %}{% endfor %}
+      </p>
+    {% endif %}
+    {% if stage %}
+      <p class="apex-patterns-library-item__as-is">
+        <span class="apex-patterns-library-item__label">{{ 'Use as is'|t }}</span>
+        {{ 'This section was checked on its stage at phone, tablet and desktop widths, left to right and right to left. Use it as it ships: changing its classes, stage or layout can bring back problems the checks removed.'|t }}
+      </p>
+    {% endif %}
+    {% if own_page %}
+      <p class="apex-patterns-library-item__own-page"><a href="{{ own_page }}" target="_blank" rel="noopener">{{ 'Open on its own page'|t }}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span></a></p>
+    {% endif %}
+  </header>
+  {% if not available %}
+    <p class="apex-patterns-library-item__note">
+      {% if missing_modules %}
+        {{ 'Not available on this site. Enable: @modules.'|t({'@modules': missing_modules|join(', ')}) }}
+      {% elseif not missing_bundles %}
+        {{ 'Not available on this site.'|t }}
+      {% else %}
+        {{ 'Not available on this site. Missing paragraph types: @bundles.'|t({'@bundles': missing_bundles|join(', ')}) }}
+      {% endif %}
+    </p>
+  {% elseif sample %}
+    <div class="apex-patterns-library-item__sample">{{ sample }}</div>
+    {% if listing_note %}
+      <p class="apex-patterns-library-item__note apex-patterns-library-item__listing-note">{{ 'The rows come from a view on your site. Pick the view after you insert the pattern; this sample does not invent them.'|t }}</p>
+    {% endif %}
+  {% elseif sample_failed %}
+    <p class="apex-patterns-library-item__note">{{ 'The sample could not be built on this site.'|t }}</p>
+  {% else %}
+    <p class="apex-patterns-library-item__note apex-patterns-library-item__placeholder">{{ 'Sample coming.'|t }}</p>
+  {% endif %}
+</article>

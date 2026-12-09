@@ -1,0 +1,91 @@
+/**
+ * @file
+ * APEX Accessibility - WCAG AAA enhancements (opt-in).
+ *
+ * Attached by ApexA11yHooks::pageAttachments when `a11y__aaa_on` is true;
+ * not loaded otherwise. The opt-in rule for every AAA enhancement lives here,
+ * while component CSS keeps its always-loaded capability-driven rules
+ * (`apex-has-touch`, `apex-contrast--more`).
+ *
+ * Covers WCAG 2.5.5 Target Size (Enhanced) and 1.4.11 Non-text Contrast
+ * (thicker focus ring).
+ *
+ * WHY THIS FILE CARRIES NONE OF THE FOUR REQUIRED MEDIA QUERIES: it declares
+ * only sizes, nothing animates or sets a color, a minimum tap target is
+ * meaningless on paper, and `prefers-contrast` users already get the 3px ring
+ * through `.apex-contrast--more` in component CSS.
+ */
+
+@layer apex.components {
+
+  /* WCAG 2.5.5 - 44x44 interactive targets. */
+
+  /* apex_menu - all menu types. */
+  .apex-menu li > a,
+  .apex-menu li > button {
+    min-block-size: var(--apex-interactive-min-size);
+  }
+
+  /* apex_form - inputs, selects, textareas, buttons, file uploads. */
+  .apex-input,
+  select.apex-input,
+  textarea.apex-input,
+  .apex-button,
+  .apex-file-upload__button {
+    min-block-size: var(--apex-interactive-min-size);
+  }
+
+  /* apex_share - platform links + utility buttons. Both axes because
+     the icons are square. */
+  .apex-share li > a,
+  .apex-share li > button {
+    min-block-size: var(--apex-interactive-min-size);
+    min-inline-size: var(--apex-interactive-min-size);
+  }
+
+  /* apex_social - icon links. Both axes for square hit area. */
+  .apex-social li > a,
+  .apex-social .apex-social__item > a {
+    min-block-size: var(--apex-interactive-min-size);
+    min-inline-size: var(--apex-interactive-min-size);
+  }
+
+  /* apex_tabs - tab triggers across every style. */
+  .apex-page .tabs > li > a {
+    min-block-size: var(--apex-interactive-min-size);
+  }
+
+  /* Pager - full and views mini-pager (both share .apex-pager__item). Both
+     axes because page-number targets are roughly square. */
+  .apex-pager__item a {
+    min-block-size: var(--apex-interactive-min-size);
+    min-inline-size: var(--apex-interactive-min-size);
+  }
+
+  /* Book navigation pager. Block axis only; the links are wide rectangles. */
+  .apex-book-nav__pager-item a {
+    min-block-size: var(--apex-interactive-min-size);
+  }
+
+  /* apex_comment - reply/edit/delete links + threading toggle. Block axis
+     only (wider than tall). The permalink is already 48x48; author and title
+     links are inline text, exempt under 2.5.5. */
+  .apex-comment__links a,
+  button.apex-comment__replies-toggle {
+    min-block-size: var(--apex-interactive-min-size);
+  }
+
+  /* apex_back_to_top - floating action button. Both axes so it stays round
+     or square; the configurable size can be below the AAA floor. */
+  .apex-back-to-top {
+    min-block-size: var(--apex-interactive-min-size);
+    min-inline-size: var(--apex-interactive-min-size);
+  }
+
+  /* Thicker focus ring: every :focus-visible rule uses
+     var(--apex-focus-ring-width), so the token bump propagates. */
+
+  :root {
+    --apex-focus-ring-width: 3px;
+  }
+}

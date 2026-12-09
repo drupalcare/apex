@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_region_backgrounds
+name: apex_region_bg_tablet
+label: 'APEX Region Background (tablet, 1200w)'
+effects:
+  apex_region_bg_tablet_scale:
+    uuid: ca6f3f1d-2f8a-4f27-9a3e-3a1b3a1c0b02
+    id: image_scale
+    weight: 1
+    data:
+      width: 1200
+      height: null
+      upscale: false

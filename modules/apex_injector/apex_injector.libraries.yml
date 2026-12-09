@@ -1,0 +1,34 @@
+# APEX Injector Libraries
+#
+# File-based storage architecture:
+# - Code stored in public://apex_injector/ (inline.css, dynamic.css, dynamic.js)
+# - Placeholder files replaced via hook_library_info_alter()
+#
+# Files are only written on theme settings form submit.
+# Libraries attached only when enabled and file exists.
+
+# Dynamic CSS library
+# File path: public://apex_injector/dynamic.css
+# Replaced via hook_library_info_alter()
+# Weight 999 ensures it loads last (after all theme CSS)
+css-dynamic:
+  css:
+    theme:
+      # Placeholder - actual file added via hook_library_info_alter()
+      css/css-dynamic-placeholder.css: { weight: 999 }
+  dependencies:
+    - apex_theme/global
+
+# Dynamic JS library
+# File path: public://apex_injector/dynamic.js
+# Replaced via hook_library_info_alter()
+# Dependencies ensure proper load order
+js-dynamic:
+  js:
+    # Placeholder - actual file added via hook_library_info_alter()
+    js/js-dynamic-placeholder.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - apex_theme/global

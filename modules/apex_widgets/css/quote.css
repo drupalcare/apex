@@ -1,0 +1,135 @@
+/**
+ * @file
+ * APEX Widgets - Quote.
+ *
+ * Attached from quote.twig only under an APEX theme (rule 12b). A quotation
+ * over a byline: a picture or a monogram of the initials, the name and role,
+ * and an optional link. Colours are region roles only, so the quote follows
+ * the ground it sits on. No font-size and no line-height (plan D6). Every
+ * side a rule depends on is set.
+ *
+ * BEM: .apex-wg-quote
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--r-text);
+}
+
+.apex-wg-quote__text {
+  margin: 0;
+  padding: 0;
+  color: var(--r-heading);
+  border: 0;
+}
+
+.apex-wg-quote__text p {
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-quote__by {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-space-xs);
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-quote__photo {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.apex-wg-quote__photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+}
+
+.apex-wg-quote__monogram {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  margin: 0;
+  padding: 0;
+  color: var(--r-background);
+  background-color: var(--r-heading);
+  border: 0;
+  border-radius: 50%;
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-quote__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-quote__name {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-quote__link {
+  color: var(--r-link);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-quote__link:hover {
+  color: var(--r-link-hover);
+}
+
+.apex-wg-quote__link:focus-visible {
+  outline: var(--apex-border-medium) solid currentcolor;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-quote__monogram {
+    color: CanvasText;
+    background-color: Canvas;
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-quote {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

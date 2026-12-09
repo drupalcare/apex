@@ -1,0 +1,4 @@
+# Planted: a quote and a brace in the label. FontLabelAllowlistDriftTest must
+# flag this file as `label`.
+label: "Evil'}body{color:red"
+generic: sans-serif

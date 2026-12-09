@@ -1,0 +1,249 @@
+/**
+ * @file
+ * Back to top button: BEM .apex-back-to-top, uses --apex-back-to-top-* vars.
+ * RTL-safe, reduced-motion, print hidden. Variable names match config keys (see schema).
+ *
+ * No inline `var(--x, 46px)` fallbacks: `apex_theme` declares all thirteen
+ * properties in `@layer apex.tokens`
+ * (`themes/apex_theme/css/components/back-to-top.css`, pinned to
+ * `BackToTopDefaults` by `BackToTopThemeDefaultsDriftTest`). It loses to the
+ * `@layer apex.components` block `ApexBackToTopHooks::preprocessHtml()`
+ * injects and applies whenever a setting is unset, so a bare `var()` here is
+ * the fallback in its one canonical place.
+ */
+
+@layer apex.components {
+  /**
+ * The wrapper must not clip the sentinel: IntersectionObserver clips a
+ * target's intersection rect against every containing block, so a
+ * zero-height clipping wrapper reduces the sentinel to a line at its top edge
+ * and the threshold setting controls nothing. The sentinel is instead taken
+ * out of flow (absolute inside a zero-height relative wrapper).
+ */
+  .apex-back-to-top-sentinel-wrapper {
+    position: relative;
+    block-size: 0;
+    pointer-events: none;
+  }
+
+  .apex-back-to-top-sentinel {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--apex-back-to-top-sentinel-height);
+  }
+
+  .apex-back-to-top {
+    position: fixed;
+    inset-block-end: var(--apex-back-to-top-margin-vertical);
+    inline-size: var(--apex-back-to-top-size);
+    block-size: var(--apex-back-to-top-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: var(--apex-back-to-top-border-size) solid var(--apex-back-to-top-border);
+    border-radius: var(--apex-back-to-top-radius);
+    background-color: var(--apex-back-to-top-background);
+    color: var(--apex-back-to-top-icon);
+    cursor: pointer;
+    z-index: var(--apex-z-notification, 440);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(var(--apex-space-s, 0.75rem));
+    transition:
+      opacity var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease),
+      visibility var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease),
+      transform var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease),
+      color var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease);
+    overflow: visible;
+    /* The faint light edge separates a dark button from a dark page. */
+    box-shadow:
+      0 4px 14px rgb(0 0 0 / 0.22),
+      0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+
+  .apex-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .apex-back-to-top:hover {
+    color: var(--apex-back-to-top-hover);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .apex-back-to-top:where(.is-visible):hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  .apex-back-to-top:focus-visible {
+    outline: var(--apex-focus-ring-width, 2px) solid var(--apex-focus-ring-color, currentcolor);
+    outline-offset: var(--apex-focus-ring-offset, 2px);
+  }
+
+  /* WCAG 2.5.5 AAA target size on touch devices. Button size is admin-
+   configurable down to a floor well below the AAA target, so enforcing
+   the target here protects touch users when the admin picks a small
+   size. The range and its default are deliberately NOT restated in this
+   comment - `BackToTopDefaults::BOUNDS` and `::BUTTON_SIZE` own them,
+   and the numbers that used to be written here ("24-120px, schema
+   default 48px") were wrong in all three figures by the time anyone
+   read them. Both axes because the FAB is a circle/square - asymmetric
+   min-sizes would turn the circle into an ellipse. `apex-has-touch` is
+   set on <body> by apex/capabilities when any-pointer:coarse matches.
+   Admins who want AAA on every device opt in via Global > Accessibility
+   (the apex_a11y/aaa library covers that case). */
+  .apex-has-touch .apex-back-to-top {
+    min-block-size: var(--apex-interactive-min-size);
+    min-inline-size: var(--apex-interactive-min-size);
+  }
+
+  /* Position modifiers (names match config back_to_top__position). Core's
+   displace offsets keep the button clear of the admin sidebar; they are
+   physical, so RTL swaps them. */
+  .apex-back-to-top {
+    --_start: var(--drupal-displace-offset-left, 0px);
+    --_end: var(--drupal-displace-offset-right, 0px);
+  }
+
+  [dir="rtl"] .apex-back-to-top {
+    --_start: var(--drupal-displace-offset-right, 0px);
+    --_end: var(--drupal-displace-offset-left, 0px);
+  }
+
+  .apex-back-to-top--bottom-right {
+    inset-inline: auto calc(var(--apex-back-to-top-margin-horizontal) + var(--_end));
+  }
+
+  .apex-back-to-top--bottom-left {
+    inset-inline: calc(var(--apex-back-to-top-margin-horizontal) + var(--_start)) auto;
+  }
+
+  .apex-back-to-top--center {
+    inset-inline: var(--_start) var(--_end);
+    margin-inline: auto;
+  }
+
+  /* Outline style: see-through, tinted so the icon reads on any page color. */
+  .apex-back-to-top--outline {
+    background-color: color-mix(in srgb, var(--apex-back-to-top-background) 65%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Progress ring. The border is the track: ::before is the part still to
+   scroll and ::after the part done, each masked by --_scroll (button.js), so
+   the two never overlap and leave no fringe. Real borders, because browsers
+   antialias an SVG stroke this thin badly. The button's own border is
+   transparent, and its background stops 1px inside the outer edge. */
+  .apex-back-to-top--progress {
+    border-color: transparent;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .apex-back-to-top--progress::before {
+    position: absolute;
+    z-index: -1;
+    inset: calc(1px - var(--apex-back-to-top-border-size));
+    border-radius: max(0px, calc(var(--apex-back-to-top-radius) - 1px));
+    background-color: var(--apex-back-to-top-background);
+    content: "";
+  }
+
+  .apex-back-to-top--progress:where(.apex-back-to-top--outline)::before {
+    background-color: color-mix(in srgb, var(--apex-back-to-top-background) 65%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .apex-back-to-top__progress {
+    position: absolute;
+    inset: calc(-1 * var(--apex-back-to-top-border-size));
+    pointer-events: none;
+  }
+
+  .apex-back-to-top__progress::before,
+  .apex-back-to-top__progress::after {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border-radius: var(--apex-back-to-top-radius);
+    content: "";
+  }
+
+  .apex-back-to-top__progress::before {
+    border: var(--apex-back-to-top-border-size) solid var(--apex-back-to-top-border);
+    mask: conic-gradient(transparent var(--_scroll, 0%), #000 0);
+  }
+
+  /* A ring thinner than the border keeps the border color inside it. */
+  .apex-back-to-top__progress::after {
+    border: var(--apex-back-to-top-progress-size) solid var(--apex-back-to-top-progress);
+    box-shadow: inset 0 0 0 max(0px, calc(var(--apex-back-to-top-border-size) - var(--apex-back-to-top-progress-size))) var(--apex-back-to-top-border);
+    mask: conic-gradient(#000 var(--_scroll, 0%), transparent 0);
+  }
+
+  .apex-back-to-top__icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--apex-back-to-top-icon-size);
+    block-size: var(--apex-back-to-top-icon-size);
+  }
+
+  .apex-back-to-top__icon-svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Visibility below a viewport width is injected in head via data-apex-back-to-top="hide-below-width". */
+
+  @media (prefers-reduced-motion: reduce) {
+    .apex-back-to-top {
+      transition: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .apex-back-to-top:focus-visible {
+      outline-width: var(--apex-border-thick);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .apex-back-to-top {
+      background-color: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+
+    .apex-back-to-top:hover {
+      color: HighlightText;
+      background-color: Highlight;
+    }
+
+    .apex-back-to-top--progress::before {
+      background-color: ButtonFace;
+    }
+
+    .apex-back-to-top__progress::before {
+      border-color: ButtonText;
+    }
+
+    .apex-back-to-top__progress::after {
+      border-color: Highlight;
+    }
+  }
+
+  @media print {
+    .apex-back-to-top-sentinel-wrapper,
+    .apex-back-to-top {
+      display: none !important;
+    }
+  }
+} /* end @layer apex.components */

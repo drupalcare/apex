@@ -1,0 +1,86 @@
+apex.regions:
+  type: config_object
+  label: 'APEX Regions Configuration'
+  mapping:
+    regions:
+      type: sequence
+      label: 'Regions'
+      sequence:
+        type: mapping
+        label: 'Region'
+        mapping:
+          type:
+            type: string
+            label: 'Type'
+            # Closed set, as RegionsProviderInterface:43 types it.
+            constraints:
+              Choice:
+                choices:
+                  - individual
+                  - wrapper
+          group:
+            type: string
+            label: 'Parent Group'
+            nullable: true
+          label:
+            # `label`, not `string`: the region names show in the admin and on
+            # the public blueprint page, so they are translatable (config
+            # translation). The loader reads through the config factory, which
+            # applies the language override.
+            type: label
+            label: 'Human-readable Label'
+          css_selector:
+            type: string
+            label: 'CSS Selector'
+          ui_group:
+            type: string
+            label: 'UI Group'
+            # Closed set: every value must be a key of the `ui_groups` mapping
+            # below, from which the theme-settings form builds its tabs.
+            constraints:
+              Choice:
+                choices:
+                  - header_area
+                  - top_area
+                  - content_area
+                  - bottom_area
+                  - footer_area
+          role:
+            type: string
+            label: 'Behavioral Role'
+            # Closed set: `RoleToneMapper::mapToFields()` falls through to the
+            # `{tone}.default` baseline without throwing for an unknown role,
+            # so a typo would silently give the wrong colors. Adding a role is
+            # a two-file change: this list and the tone mappings.
+            constraints:
+              Choice:
+                choices:
+                  - cascade_root
+                  - overlay
+                  - announcement
+                  - branding
+                  - navigation_bar
+                  - showcase
+                  - container_wrap
+                  - grid_column
+                  - utility
+                  - reading_area
+                  - sidebar
+                  - footer_column
+                  - footer_nav
+                  - footer_ground
+          ai_hint:
+            type: string
+            label: 'AI Design Hint'
+    color_attributes:
+      type: sequence
+      label: 'Color Attributes'
+      sequence:
+        type: string
+        label: 'CSS Variable'
+    ui_groups:
+      type: sequence
+      label: 'UI Group Labels'
+      sequence:
+        type: string
+        label: 'Group Label'

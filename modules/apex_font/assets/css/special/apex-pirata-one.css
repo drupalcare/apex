@@ -1,0 +1,20 @@
+/**
+ * @file
+ * pirata-one - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Pirata One';
+  --apex-font-special-fallback: system-ui;
+}
+
+/* Utility class for manual application */
+.pirata-one {
+  font-family: 'Pirata One', var(--apex-font-special-fallback, system-ui);
+}
+
+} /* end @layer apex.base */

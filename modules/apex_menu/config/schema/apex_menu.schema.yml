@@ -1,0 +1,232 @@
+block.settings.apex_menu_block:*:
+  type: block_settings
+  label: 'APEX Menu block settings'
+  mapping:
+    # The enumerated values carry a Choice constraint because block
+    # configuration is a trust boundary: it reaches build() from config import
+    # and hand-edited YAML without meeting the form. The constraint is the
+    # import-time half; MenuTypeManager::normalizeType()/normalizeBreakpoint()
+    # is the render-time half, since schema is not enforced on every save. An
+    # unrecognized type is HTTP 500 site-wide, an unrecognized breakpoint a
+    # silently non-responsive menu.
+    menu__type:
+      type: string
+      label: 'Menu type'
+      constraints:
+        Choice:
+          choices:
+            - 'basic'
+            - 'standard'
+            - 'sidebar'
+            - 'mega'
+    menu__interaction_mode:
+      type: string
+      label: 'Interaction mode'
+      constraints:
+        Choice:
+          choices:
+            - 'click'
+            - 'hover'
+    menu__breakpoint:
+      type: string
+      label: 'Mobile breakpoint'
+      constraints:
+        Choice:
+          choices:
+            - '576'
+            - '768'
+            - '992'
+            - '1200'
+            - '1400'
+    menu__animation_speed_large:
+      type: integer
+      label: 'Animation speed - large screen'
+      # The schema layer of the animation range; the form's #min/#max
+      # (ApexMenuBlock.php:596-597) and the render clamp
+      # (ApexMenuDefaults::animationSpeed()) read
+      # ApexMenuDefaults::ANIMATION_SPEED_MS. YAML cannot read a PHP constant,
+      # so these literals are a copy by necessity and
+      # MenuAnimationSpeedRangeDriftTest keeps them honest.
+      constraints:
+        Range:
+          min: 10
+          max: 700
+    menu__animation_speed_small:
+      type: integer
+      label: 'Animation speed - small screen'
+      constraints:
+        Range:
+          min: 10
+          max: 200
+    menu__alignment:
+      type: string
+      label: 'Menu alignment'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'center'
+            - 'end'
+            - 'space-between'
+    menu__expand_direction:
+      type: string
+      label: 'Submenu expand direction'
+      constraints:
+        Choice:
+          choices:
+            - 'right'
+            - 'left'
+    menu__mega_layout:
+      type: string
+      label: 'Mega menu layout'
+    menu__mega_level2_headers_on:
+      type: boolean
+      label: 'Style level 2 as headers'
+    menu__hide_arrows_on:
+      type: boolean
+      label: 'Hide dropdown arrows'
+    menu__sidebar_fold_on:
+      type: boolean
+      label: 'Fold the sidebar menu on small screens'
+    menu__first_link_image_on:
+      type: boolean
+      label: 'Display first link as image'
+    menu__first_link_svg:
+      type: string
+      label: 'SVG icon code for first link'
+    menu__first_link_label:
+      type: label
+      label: 'Accessibility label for first link image'
+    menu__first_link_width:
+      type: integer
+      label: 'Width in pixels for first link image'
+      # ApexMenuDefaults::INTEGER_RANGES; MenuIntegerRangeDriftTest pins it.
+      constraints:
+        Range:
+          min: 6
+          max: 200
+    menu__first_link_height:
+      type: integer
+      label: 'Height in pixels for first link image'
+      # ApexMenuDefaults::INTEGER_RANGES; MenuIntegerRangeDriftTest pins it.
+      constraints:
+        Range:
+          min: 6
+          max: 200
+    menu__first_link_external_on:
+      type: boolean
+      label: 'Open first link in new tab'
+    menu__debug_enabled_on:
+      type: boolean
+      label: 'Enable debug mode'
+    menu__level:
+      type: integer
+      label: 'Initial menu level'
+      # ApexMenuDefaults::INTEGER_RANGES; MenuIntegerRangeDriftTest pins it.
+      constraints:
+        Range:
+          min: 1
+          max: 9
+    menu__depth:
+      type: integer
+      label: 'Maximum depth'
+      # ApexMenuDefaults::INTEGER_RANGES; MenuIntegerRangeDriftTest pins it.
+      constraints:
+        Range:
+          min: 0
+          max: 9
+    menu__expand_all_items_on:
+      type: boolean
+      label: 'Expand all menu items'
+    menu__active_trail_class_on:
+      type: boolean
+      label: 'Add a CSS class to ancestors of the current page'
+    # Style dimensions. The Range bounds mirror ApexMenuDefaults::PX_RANGES,
+    # which the form and the render clamp also read; a drift test pins them
+    # together. Config arriving by import is gated by this schema alone, so the
+    # two must agree. 0 means "inherit the theme's own value".
+    menu__style_font_size:
+      type: float
+      label: 'Font size'
+      constraints:
+        Range:
+          min: 0
+          max: 100
+    menu__style_font_size_unit:
+      type: string
+      label: 'Font size unit (px or rem)'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    menu__style_padding_block:
+      type: float
+      label: 'Vertical padding for top-level items'
+      constraints:
+        Range:
+          min: 0
+          max: 100
+    menu__style_padding_block_unit:
+      type: string
+      label: 'Vertical padding unit (px or rem)'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    menu__style_padding_block_nested:
+      type: float
+      label: 'Vertical padding for nested items'
+      constraints:
+        Range:
+          min: 0
+          max: 100
+    menu__style_padding_block_nested_unit:
+      type: string
+      label: 'Vertical padding nested unit (px or rem)'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    # The four block colors. Every key permits empty as well as the stored
+    # six-digit form: blockSubmit() writes '' for all four when "Apply custom
+    # colors" is unticked, meaning "inherit the region color", so a bare
+    # pattern would make the block's own reset state schema-invalid.
+    #
+    # `Length` lets the shared color field builder derive `#maxlength` from
+    # schema rather than typing 7 by hand; a form stricter than its schema
+    # locks out every later save. See SchemaBoundResolverInterface.
+    menu__style_text_color:
+      type: string
+      label: 'Text color'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    menu__style_bg_color:
+      type: string
+      label: 'Background color'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    menu__style_hover_text_color:
+      type: string
+      label: 'Hover text color'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    menu__style_hover_color:
+      type: string
+      label: 'Hover color'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7

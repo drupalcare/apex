@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * apex_widgets:opening-hours: today's sentence or the week's hours.
+ *
+ * Every value is plain text, escaped by Twig. The status is a class
+ * modifier only; the sentence carries the meaning in words. The heading is
+ * the block title, so the component prints none. Renders only with a
+ * sentence (today) or rows (week) (Emptiness Guards). No font-size or
+ * line-height (plan D6).
+ *
+ * @see opening-hours.component.yml
+ */
+#}
+{% set is_week = display == 'week' %}
+{% if (is_week and rows is not empty) or (not is_week and sentence) %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/opening-hours') }}
+  {% endif %}
+  {% set classes = [
+    'apex-wg-opening-hours',
+    'apex-wg-opening-hours--' ~ (is_week ? 'week' : 'today'),
+    status and not is_week ? 'apex-wg-opening-hours--' ~ status,
+  ] %}
+  <div{{ attributes.addClass(classes) }}>
+    {% if is_week %}
+      <dl class="apex-wg-opening-hours__list">
+        {% for row in rows %}
+          <div{{ create_attribute({class: ['apex-wg-opening-hours__row', row.closed ? 'apex-wg-opening-hours__row--closed']}) }}>
+            <dt class="apex-wg-opening-hours__days">{{ row.days }}</dt>
+            <dd class="apex-wg-opening-hours__hours">{{ row.hours }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+      {% if notes %}
+        <p class="apex-wg-opening-hours__notes">{{ notes }}</p>
+      {% endif %}
+    {% else %}
+      <p class="apex-wg-opening-hours__today">
+        <strong class="apex-wg-opening-hours__sentence">{{ sentence }}</strong>
+        {%- if notes %} <span class="apex-wg-opening-hours__notes">{{ notes }}</span>{% endif %}
+      </p>
+      {% if action_label and action_url %}
+        <a class="apex-wg-opening-hours__action" href="{{ action_url }}">{{ action_label }}</a>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,25 @@
+<?php
+
+// Fixture for NoDirectThemeComparisonDriftTest: must pass when read as
+// src/Subtheme/Clean.php. Words in comments are not uses: getActiveTheme(),
+// ThemeManagerInterface, 'apex_saas', 'theme.manager'.
+// Not autoloaded, not linted (.fixture suffix).
+
+declare(strict_types=1);
+
+namespace Drupal\Tests\apex_subtheme_helper\Fixture;
+
+/**
+ * A handler bound to its theme by the THEME constant, the one allowed literal.
+ *
+ * Calls getThemeHierarchy() in a docblock only.
+ */
+final class Clean {
+
+  public const string THEME = 'apex_saas';
+
+  public function preprocessPage(array &$variables): void {
+    $variables['clean'] = TRUE;
+  }
+
+}

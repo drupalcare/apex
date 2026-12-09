@@ -1,0 +1,156 @@
+/**
+ * @file
+ * APEX social icon SDC styles - per-icon rules only.
+ *
+ * Scope:
+ * - .apex-social__link (the <a>) - hover/focus/active transitions.
+ * - .apex-social__icon (the <span>) - sizing via --apex-social-icon-size.
+ * - Nested SVG sizing.
+ * - Custom-icon fill override via parent <li>.apex-social__item--custom.
+ *
+ * Container-level rules (brand tokens, .apex-social, .apex-social__list,
+ * .apex-social__item base, .apex-social--custom-color) live in
+ * components/icons/icons.css; feature modifiers live in css/features/.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Link
+   ========================================================================== */
+
+.apex-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--r-text, CanvasText);
+  gap: var(--apex-space-3xs);
+  text-decoration: none;
+  border-radius: var(--apex-radius-sm);
+  transition: transform var(--apex-social-transition),
+              opacity var(--apex-social-transition);
+}
+
+.apex-social__link:hover,
+.apex-social__link:focus-visible {
+  transform: scale(1.15);
+}
+
+/* Icon only: the icon is the whole button, so the link takes its shape and
+   a glow or focus ring follows it. With a label the link stays a small
+   rounded rectangle around icon and text, as apex_share's. */
+.apex-social--icon-only .apex-social__link {
+  border-radius: var(--apex-social-radius);
+}
+
+.apex-social--icon-label .apex-social__link,
+.apex-social--label-only .apex-social__link {
+  padding: var(--apex-space-3xs) var(--apex-space-2xs);
+}
+
+.apex-social__label {
+  font-size: var(--apex-text-xs);
+  white-space: nowrap;
+}
+
+/* Raised while hovered or focused: its glow then paints over its neighbours,
+   and its tooltip (::after) clears a menu placed before it, which sits in a
+   raised layer of its own (apex_menu .apex-menu__inner). Only while active,
+   so an icon never covers a menu's dropdown at rest. */
+.apex-social__link:is(:hover, :focus-visible) {
+  position: relative;
+  z-index: var(--apex-z-dropdown);
+}
+
+.apex-social__link:focus-visible {
+  outline: var(--apex-social-focus-ring);
+  outline-offset: var(--apex-social-focus-offset);
+}
+
+.apex-social__link:active {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Icon container
+   ========================================================================== */
+
+.apex-social__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--apex-social-icon-size, 2.5rem);
+  block-size: var(--apex-social-icon-size, 2.5rem);
+  border-radius: var(--apex-social-radius);
+}
+
+.apex-social__icon svg,
+.apex-social__icon .apex-social-icon__svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ==========================================================================
+   Custom-icon fill override (when parent <li> has .apex-social__item--custom)
+   ========================================================================== */
+
+.apex-social__item--custom .apex-social__icon svg path,
+.apex-social__item--custom .apex-social__icon svg circle,
+.apex-social__item--custom .apex-social__icon svg rect,
+.apex-social__item--custom .apex-social__icon svg polygon {
+  fill: var(--apex-social-custom) !important;
+}
+
+/* ==========================================================================
+   Required media queries
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-social__link {
+    transition: none;
+  }
+
+  .apex-social__link:hover,
+  .apex-social__link:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-social__link:focus-visible {
+    outline-width: var(--apex-border-heavy);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-social__link {
+    forced-color-adjust: none;
+  }
+
+  .apex-social__link:focus-visible {
+    outline: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+@media print {
+  /* Nothing icon-specific to add here. */
+}
+
+/* WCAG 2.5.5 AAA target size (44x44 CSS pixels) applied to social
+   icon links on touch devices only.
+   `apex-has-touch` is set on <body> by apex/capabilities when
+   `any-pointer: coarse` matches (touchscreen available).
+   Adds ONLY a min-size floor on both axes. Icon inside
+   (--apex-social-icon-size, admin-configurable) stays at its
+   chosen size; the link hit area grows around it via the link's
+   existing flex centering.
+   Admins who want AAA on every device opt in via Global >
+   Accessibility; the `apex_a11y/aaa` library covers that case. */
+.apex-has-touch .apex-social li > a {
+  min-block-size: var(--apex-interactive-min-size);
+  min-inline-size: var(--apex-interactive-min-size);
+}
+
+} /* end @layer apex.components */

@@ -1,0 +1,18 @@
+# Denim Swirl -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in denim-swirl--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: denim-swirl--dark
+name: 'Denim Swirl'
+category: denim-influences
+mode: dark
+description: 'Indigo midnight, denim-dark from the masthead all the way down.'
+palette:
+  primary: '#000006'
+  secondary: '#a1a1fd'
+  accent: '#010138'
+  ink_light: '#e4e4fe'
+  ink_dark: '#000000'

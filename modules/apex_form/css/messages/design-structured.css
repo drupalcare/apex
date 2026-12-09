@@ -1,0 +1,257 @@
+/**
+ * @file
+ * Message design C "Structured" (card name: Index Tab): a square card with
+ * a solid colour tab at the start that holds the type icon.
+ *
+ * Built from docs/mockups/messages/messages.html, direction C (M2,
+ * 2026-10-26). Sits on the shared base `apex_theme/messages` (structure +
+ * a11y) in `@layer apex.components`. Targets only the contract classes,
+ * never `.apex-page` (the toast sits outside it) and never the region
+ * around the messages (#messages, .apex-messages, .messages-list,
+ * .messages__wrapper): that ground belongs to the region colours.
+ * Colours: only var(--apex-msg-{error,warning,status,info}) mixed with
+ * Canvas / CanvasText, so the four colour pickers drive the design and the
+ * Dark add-on (color-scheme: dark) flips it. No `!important`.
+ *
+ * The tab is the raw picked colour; its glyph is Canvas (warning:
+ * light-dark(CanvasText, Canvas)). A stored colour too close to Canvas
+ * lowers the glyph's contrast: there is no automatic guard (CD review r2).
+ * The mockup's toast column gap and offset progress line are not ported:
+ * apex-toast.css is unlayered and owns the container gap and
+ * `.apex-toast__progress`.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+.apex-message--error { --apex-msg-accent: var(--apex-msg-error); }
+.apex-message--warning { --apex-msg-accent: var(--apex-msg-warning); }
+.apex-message--status { --apex-msg-accent: var(--apex-msg-status); }
+.apex-message--info { --apex-msg-accent: var(--apex-msg-info); }
+
+.apex-message {
+  padding: 0;
+  margin-block: 0;
+  overflow: hidden;
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-normal);
+  color: color-mix(in srgb, var(--apex-msg-accent) 15%, CanvasText);
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 6%, Canvas);
+  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-msg-accent) 28%, Canvas);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-message:not(.hidden) ~ .apex-message:not(.apex-toast) {
+  margin-block-start: 0.5rem;
+}
+
+.apex-message .messages__container {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: stretch;
+  min-block-size: 3.5rem;
+}
+
+/* The index tab. */
+.apex-message .messages__header {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block-start: 1rem;
+  color: Canvas;
+  background-color: var(--apex-msg-accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.875rem), calc(100% - 0.875rem) 100%, 0 100%);
+}
+
+.apex-message:not(.apex-toast) .messages__header {
+  animation: apex-msg-c-tab calc(var(--apex-duration-normal) * 2) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.apex-message--warning .messages__header {
+  color: light-dark(CanvasText, Canvas);
+}
+
+.apex-message .messages__icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.apex-message .messages__content {
+  align-self: center;
+  max-inline-size: 75ch;
+  padding-block: 1rem;
+  padding-inline: 1.25rem;
+}
+
+.apex-message:not(.apex-toast) .messages__content {
+  animation: apex-msg-c-text calc(var(--apex-duration-normal) * 2) var(--apex-duration-fast) ease-out both;
+}
+
+.apex-message .messages__content a {
+  font-weight: 600;
+  text-decoration-thickness: var(--apex-border-thin);
+  text-underline-offset: 0.2em;
+}
+
+.apex-message .messages__content a:hover {
+  text-decoration-thickness: var(--apex-border-medium);
+}
+
+.apex-message .messages__button {
+  align-items: flex-start;
+  padding-block-start: 0.5rem;
+  padding-inline-end: 0.5rem;
+}
+
+.apex-message .messages__button > :is(.messages__close, .apex-icon-button) {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0.625rem;
+  border: 0;
+  border-radius: var(--apex-radius-md);
+  background-color: transparent;
+  color: color-mix(in srgb, var(--apex-msg-accent) 40%, CanvasText);
+}
+
+.apex-message .messages__button > :is(.messages__close, .apex-icon-button):hover {
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 14%, transparent);
+}
+
+/* Several messages of one type: square markers, divided by hairlines. */
+.apex-message .messages__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.375rem;
+}
+
+.apex-message .messages__item + .messages__item {
+  border-block-start: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-msg-accent) 16%, Canvas);
+}
+
+.apex-message .messages__item:first-child {
+  padding-block-start: 0;
+}
+
+.apex-message .messages__item:last-child {
+  padding-block-end: 0;
+}
+
+.apex-message .messages__item::before {
+  content: "";
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  background-color: var(--apex-msg-accent);
+  transform: translateY(-0.0625rem);
+}
+
+/* Toast: the same card, a narrower tab, lifted. */
+.apex-toast.apex-message {
+  font-size: 0.9375em;
+
+  --apex-msg-shadow-1: 0 12px 28px -14px light-dark(color-mix(in srgb, CanvasText 40%, transparent), color-mix(in srgb, Canvas 90%, transparent));
+
+  box-shadow: var(--apex-msg-shadow-1);
+}
+
+.apex-toast .messages__container {
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  min-block-size: 3.25rem;
+}
+
+.apex-toast .messages__header {
+  padding-block-start: 0.875rem;
+  clip-path: none;
+}
+
+.apex-toast .messages__content {
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+}
+
+@media (max-width: 36rem) {
+  .apex-message .messages__container {
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  }
+
+  .apex-message .messages__content {
+    padding-block: 0.875rem;
+    padding-inline: 1rem;
+  }
+
+  .apex-message .messages__header {
+    padding-block-start: 0.9375rem;
+  }
+}
+
+@keyframes apex-msg-c-tab {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.875rem), calc(100% - 0.875rem) 100%, 0 100%); }
+}
+
+@keyframes apex-msg-c-text {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-message:not(.apex-toast) .messages__header,
+  .apex-message:not(.apex-toast) .messages__content {
+    animation: none;
+  }
+}
+
+/* ===== M4 (2026-10-26): toast progress shape, overflow and gap =====
+   apex-toast.css keeps these in the nested layer apex.components.toast,
+   so the rules below (directly in apex.components) win whatever the load
+   order. Reduced motion: apex-toast.css stops the countdown (unlayered);
+   the mockup also hides the bar, done here. */
+
+/* C: index cards stack 2px apart; the line starts after the tab. */
+.apex-toast-container {
+  gap: var(--apex-px2);
+}
+
+.apex-toast .apex-toast__progress {
+  inset-block-end: 0;
+  inset-inline-start: 3rem;
+  inline-size: calc(100% - 3rem);
+  block-size: var(--apex-border-thick);
+  border-radius: 0;
+  background: var(--apex-msg-accent);
+  transform-origin: left;
+  animation: apex-msg-c-count var(--apex-toast-duration, 8s) linear forwards;
+}
+
+[dir="rtl"] .apex-toast .apex-toast__progress {
+  transform-origin: right;
+}
+
+@keyframes apex-msg-c-count {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-toast .apex-toast__progress {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Text and icon colors are strong mixes of CanvasText already. */
+}
+
+@media (forced-colors: active) {
+  /* System colors apply; the base messages.css sets the forced-colors icon and close glyph. */
+}
+
+@media print {
+  .apex-toast .apex-toast__progress {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

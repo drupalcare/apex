@@ -1,0 +1,2662 @@
+{
+ "Neutral Dark": {
+  "caption": "C 0.008 \u00b7 the shipping default",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#262729",
+    "border": "#3d3f41"
+   },
+   "bottom_first": {
+    "background": "#2a2b2d",
+    "border": "#404144"
+   },
+   "bottom_fourth": {
+    "background": "#27282a",
+    "border": "#3e3f41"
+   },
+   "bottom_second": {
+    "background": "#292a2c",
+    "border": "#3f4143"
+   },
+   "bottom_third": {
+    "background": "#28292b",
+    "border": "#3e4042"
+   },
+   "breadcrumb": {
+    "background": "#1e1f21",
+    "border": "#36373a"
+   },
+   "content": {
+    "background": "#1c1d1f",
+    "border": "#353739"
+   },
+   "content_above": {
+    "background": "#191a1c",
+    "border": "#333437"
+   },
+   "content_below": {
+    "background": "#191a1c",
+    "border": "#333437"
+   },
+   "copyright": {
+    "background": "#2b2c2f",
+    "border": "#414346"
+   },
+   "footer_container": {
+    "background": "#2b2c2e",
+    "border": "#414245"
+   },
+   "footer_first": {
+    "background": "#2e3032",
+    "border": "#444749"
+   },
+   "footer_second": {
+    "background": "#2e2f31",
+    "border": "#444648"
+   },
+   "footer_third": {
+    "background": "#2d2e30",
+    "border": "#434447"
+   },
+   "header": {
+    "background": "#202123",
+    "border": "#38393c"
+   },
+   "hero": {
+    "background": "#202123",
+    "border": "#38393c"
+   },
+   "highlight": {
+    "background": "#1f2022",
+    "border": "#37383b"
+   },
+   "main_container": {
+    "background": "#18191b",
+    "border": "#323436"
+   },
+   "messages": {
+    "background": "#1e1f20",
+    "border": "#363739"
+   },
+   "nav_footer": {
+    "background": "#2c2d2f",
+    "border": "#424346"
+   },
+   "nav_offcanvas": {
+    "background": "#2f3133",
+    "border": "#45474a"
+   },
+   "nav_primary": {
+    "background": "#333537",
+    "border": "#484a4d"
+   },
+   "overlay_login": {
+    "background": "#1c1e1f",
+    "border": "#353739"
+   },
+   "overlay_search": {
+    "background": "#1d1e20",
+    "border": "#363739"
+   },
+   "sidebar_first": {
+    "background": "#1a1b1d",
+    "border": "#343537"
+   },
+   "sidebar_second": {
+    "background": "#1b1c1e",
+    "border": "#343638"
+   },
+   "title": {
+    "background": "#1f2022",
+    "border": "#37383b"
+   },
+   "top_container": {
+    "background": "#212224",
+    "border": "#393a3d"
+   },
+   "top_first": {
+    "background": "#252628",
+    "border": "#3c3e40"
+   },
+   "top_second": {
+    "background": "#242527",
+    "border": "#3b3d3f"
+   },
+   "top_third": {
+    "background": "#222325",
+    "border": "#393b3d"
+   }
+  }
+ },
+ "Neutral Light": {
+  "caption": "C 0.008 \u00b7 the shipping default",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#dbdcdf",
+    "border": "#babbbd"
+   },
+   "bottom_first": {
+    "background": "#e0e2e4",
+    "border": "#bfc1c2"
+   },
+   "bottom_fourth": {
+    "background": "#dcdde0",
+    "border": "#bbbcbe"
+   },
+   "bottom_second": {
+    "background": "#dfe0e3",
+    "border": "#bebfc1"
+   },
+   "bottom_third": {
+    "background": "#dddfe2",
+    "border": "#bcbdc0"
+   },
+   "breadcrumb": {
+    "background": "#ebedf0",
+    "border": "#c9cacd"
+   },
+   "content": {
+    "background": "#f6f8fa",
+    "border": "#d2d4d5"
+   },
+   "content_above": {
+    "background": "#f1f3f6",
+    "border": "#cecfd2"
+   },
+   "content_below": {
+    "background": "#f3f4f7",
+    "border": "#cfd0d3"
+   },
+   "copyright": {
+    "background": "#d4d6d9",
+    "border": "#b4b5b8"
+   },
+   "footer_container": {
+    "background": "#d3d5d7",
+    "border": "#b3b5b6"
+   },
+   "footer_first": {
+    "background": "#d9dbdd",
+    "border": "#b9babc"
+   },
+   "footer_second": {
+    "background": "#d8d9dc",
+    "border": "#b8b9bb"
+   },
+   "footer_third": {
+    "background": "#d7d8db",
+    "border": "#b7b7ba"
+   },
+   "header": {
+    "background": "#eff0f3",
+    "border": "#cccdcf"
+   },
+   "hero": {
+    "background": "#eeeff2",
+    "border": "#cbccce"
+   },
+   "highlight": {
+    "background": "#edeff1",
+    "border": "#cacccd"
+   },
+   "main_container": {
+    "background": "#f0f2f5",
+    "border": "#cdcfd1"
+   },
+   "messages": {
+    "background": "#ebecef",
+    "border": "#c9c9cc"
+   },
+   "nav_footer": {
+    "background": "#d6d7da",
+    "border": "#b6b7b9"
+   },
+   "nav_offcanvas": {
+    "background": "#ccced0",
+    "border": "#adaeb0"
+   },
+   "nav_primary": {
+    "background": "#d2d3d6",
+    "border": "#b2b3b6"
+   },
+   "overlay_login": {
+    "background": "#e9eaed",
+    "border": "#c7c8ca"
+   },
+   "overlay_search": {
+    "background": "#eaebee",
+    "border": "#c8c9cb"
+   },
+   "sidebar_first": {
+    "background": "#f4f5f8",
+    "border": "#d0d1d4"
+   },
+   "sidebar_second": {
+    "background": "#f5f6f9",
+    "border": "#d1d2d5"
+   },
+   "title": {
+    "background": "#eceef1",
+    "border": "#c9cacd"
+   },
+   "top_container": {
+    "background": "#e2e3e6",
+    "border": "#c0c1c4"
+   },
+   "top_first": {
+    "background": "#e8e9ec",
+    "border": "#c6c6c9"
+   },
+   "top_second": {
+    "background": "#e6e7ea",
+    "border": "#c4c4c7"
+   },
+   "top_third": {
+    "background": "#e4e5e8",
+    "border": "#c2c3c6"
+   }
+  }
+ },
+ "Neutral Mixed": {
+  "caption": "C 0.008 \u00b7 light frame, dark nav / bottom / footer",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#262729",
+    "border": "#3d3f41"
+   },
+   "bottom_first": {
+    "background": "#2a2b2d",
+    "border": "#404144"
+   },
+   "bottom_fourth": {
+    "background": "#27282a",
+    "border": "#3e3f41"
+   },
+   "bottom_second": {
+    "background": "#292a2c",
+    "border": "#3f4143"
+   },
+   "bottom_third": {
+    "background": "#28292b",
+    "border": "#3e4042"
+   },
+   "breadcrumb": {
+    "background": "#ebedf0",
+    "border": "#c9cacd"
+   },
+   "content": {
+    "background": "#f6f8fa",
+    "border": "#d2d4d5"
+   },
+   "content_above": {
+    "background": "#f1f3f6",
+    "border": "#cecfd2"
+   },
+   "content_below": {
+    "background": "#f3f4f7",
+    "border": "#cfd0d3"
+   },
+   "copyright": {
+    "background": "#2b2c2f",
+    "border": "#414346"
+   },
+   "footer_container": {
+    "background": "#2b2c2e",
+    "border": "#414245"
+   },
+   "footer_first": {
+    "background": "#2e3032",
+    "border": "#444749"
+   },
+   "footer_second": {
+    "background": "#2e2f31",
+    "border": "#444648"
+   },
+   "footer_third": {
+    "background": "#2d2e30",
+    "border": "#434447"
+   },
+   "header": {
+    "background": "#eff0f3",
+    "border": "#cccdcf"
+   },
+   "hero": {
+    "background": "#eeeff2",
+    "border": "#cbccce"
+   },
+   "highlight": {
+    "background": "#edeff1",
+    "border": "#cacccd"
+   },
+   "main_container": {
+    "background": "#f0f2f5",
+    "border": "#cdcfd1"
+   },
+   "messages": {
+    "background": "#ebecef",
+    "border": "#c9c9cc"
+   },
+   "nav_footer": {
+    "background": "#2c2d2f",
+    "border": "#424346"
+   },
+   "nav_offcanvas": {
+    "background": "#2f3133",
+    "border": "#45474a"
+   },
+   "nav_primary": {
+    "background": "#333537",
+    "border": "#484a4d"
+   },
+   "overlay_login": {
+    "background": "#e9eaed",
+    "border": "#c7c8ca"
+   },
+   "overlay_search": {
+    "background": "#eaebee",
+    "border": "#c8c9cb"
+   },
+   "sidebar_first": {
+    "background": "#f4f5f8",
+    "border": "#d0d1d4"
+   },
+   "sidebar_second": {
+    "background": "#f5f6f9",
+    "border": "#d1d2d5"
+   },
+   "title": {
+    "background": "#eceef1",
+    "border": "#c9cacd"
+   },
+   "top_container": {
+    "background": "#e2e3e6",
+    "border": "#c0c1c4"
+   },
+   "top_first": {
+    "background": "#e8e9ec",
+    "border": "#c6c6c9"
+   },
+   "top_second": {
+    "background": "#e6e7ea",
+    "border": "#c4c4c7"
+   },
+   "top_third": {
+    "background": "#e4e5e8",
+    "border": "#c2c3c6"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Blue": {
+  "caption": "C 0.008 \u00b7 hue 262\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#25272b",
+    "border": "#3c3f43"
+   },
+   "bottom_first": {
+    "background": "#292b2f",
+    "border": "#3f4146"
+   },
+   "bottom_fourth": {
+    "background": "#26282c",
+    "border": "#3d3f44"
+   },
+   "bottom_second": {
+    "background": "#282a2e",
+    "border": "#3e4145"
+   },
+   "bottom_third": {
+    "background": "#27292d",
+    "border": "#3d4044"
+   },
+   "breadcrumb": {
+    "background": "#1d1f23",
+    "border": "#35383c"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#2a2d31",
+    "border": "#404448"
+   },
+   "footer_container": {
+    "background": "#2a2c30",
+    "border": "#404247"
+   },
+   "footer_first": {
+    "background": "#2d3034",
+    "border": "#43464b"
+   },
+   "footer_second": {
+    "background": "#2d2f33",
+    "border": "#43464a"
+   },
+   "footer_third": {
+    "background": "#2c2e32",
+    "border": "#424549"
+   },
+   "header": {
+    "background": "#1f2125",
+    "border": "#37393e"
+   },
+   "hero": {
+    "background": "#1f2125",
+    "border": "#37393e"
+   },
+   "highlight": {
+    "background": "#1e2024",
+    "border": "#36383d"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#1c1f22",
+    "border": "#34383b"
+   },
+   "nav_footer": {
+    "background": "#2b2d31",
+    "border": "#414348"
+   },
+   "nav_offcanvas": {
+    "background": "#2e3135",
+    "border": "#44474c"
+   },
+   "nav_primary": {
+    "background": "#323539",
+    "border": "#474a4f"
+   },
+   "overlay_login": {
+    "background": "#1b1e21",
+    "border": "#34383b"
+   },
+   "overlay_search": {
+    "background": "#1c1e22",
+    "border": "#35373b"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#1e2024",
+    "border": "#36383d"
+   },
+   "top_container": {
+    "background": "#202226",
+    "border": "#383b3f"
+   },
+   "top_first": {
+    "background": "#24262a",
+    "border": "#3b3e42"
+   },
+   "top_second": {
+    "background": "#232529",
+    "border": "#3a3c41"
+   },
+   "top_third": {
+    "background": "#212327",
+    "border": "#383b3f"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Green": {
+  "caption": "C 0.008 \u00b7 hue 145\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#252824",
+    "border": "#3c403b"
+   },
+   "bottom_first": {
+    "background": "#282c28",
+    "border": "#3e433e"
+   },
+   "bottom_fourth": {
+    "background": "#252925",
+    "border": "#3c413c"
+   },
+   "bottom_second": {
+    "background": "#272b27",
+    "border": "#3d423d"
+   },
+   "bottom_third": {
+    "background": "#262a26",
+    "border": "#3d413c"
+   },
+   "breadcrumb": {
+    "background": "#1d201d",
+    "border": "#353835"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#2a2e2a",
+    "border": "#404440"
+   },
+   "footer_container": {
+    "background": "#292d29",
+    "border": "#3f443f"
+   },
+   "footer_first": {
+    "background": "#2d312d",
+    "border": "#434843"
+   },
+   "footer_second": {
+    "background": "#2c302c",
+    "border": "#424742"
+   },
+   "footer_third": {
+    "background": "#2c2f2c",
+    "border": "#424542"
+   },
+   "header": {
+    "background": "#1f221f",
+    "border": "#373a37"
+   },
+   "hero": {
+    "background": "#1e221e",
+    "border": "#363a36"
+   },
+   "highlight": {
+    "background": "#1e211e",
+    "border": "#363936"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#1c201c",
+    "border": "#343934"
+   },
+   "nav_footer": {
+    "background": "#2b2e2b",
+    "border": "#414441"
+   },
+   "nav_offcanvas": {
+    "background": "#2e322e",
+    "border": "#444844"
+   },
+   "nav_primary": {
+    "background": "#323632",
+    "border": "#484c47"
+   },
+   "overlay_login": {
+    "background": "#1b1f1b",
+    "border": "#343834"
+   },
+   "overlay_search": {
+    "background": "#1c1f1c",
+    "border": "#353834"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#1d211d",
+    "border": "#353935"
+   },
+   "top_container": {
+    "background": "#202320",
+    "border": "#383c38"
+   },
+   "top_first": {
+    "background": "#242724",
+    "border": "#3b3e3b"
+   },
+   "top_second": {
+    "background": "#222622",
+    "border": "#393d39"
+   },
+   "top_third": {
+    "background": "#212421",
+    "border": "#393c38"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Orange": {
+  "caption": "C 0.008 \u00b7 hue 60\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#2a2623",
+    "border": "#423d3a"
+   },
+   "bottom_first": {
+    "background": "#2e2a27",
+    "border": "#45413d"
+   },
+   "bottom_fourth": {
+    "background": "#2b2724",
+    "border": "#433e3b"
+   },
+   "bottom_second": {
+    "background": "#2d2926",
+    "border": "#443f3c"
+   },
+   "bottom_third": {
+    "background": "#2c2825",
+    "border": "#433e3b"
+   },
+   "breadcrumb": {
+    "background": "#221e1b",
+    "border": "#3b3633"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#302c29",
+    "border": "#47423f"
+   },
+   "footer_container": {
+    "background": "#2f2b28",
+    "border": "#46423e"
+   },
+   "footer_first": {
+    "background": "#332f2c",
+    "border": "#4a4542"
+   },
+   "footer_second": {
+    "background": "#322e2b",
+    "border": "#484441"
+   },
+   "footer_third": {
+    "background": "#312d2a",
+    "border": "#484340"
+   },
+   "header": {
+    "background": "#24201d",
+    "border": "#3d3935"
+   },
+   "hero": {
+    "background": "#24201d",
+    "border": "#3d3935"
+   },
+   "highlight": {
+    "background": "#231f1c",
+    "border": "#3c3734"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#221e1b",
+    "border": "#3b3633"
+   },
+   "nav_footer": {
+    "background": "#302c29",
+    "border": "#47423f"
+   },
+   "nav_offcanvas": {
+    "background": "#34302d",
+    "border": "#4a4643"
+   },
+   "nav_primary": {
+    "background": "#383431",
+    "border": "#4e4946"
+   },
+   "overlay_login": {
+    "background": "#201d1a",
+    "border": "#3a3633"
+   },
+   "overlay_search": {
+    "background": "#211d1a",
+    "border": "#3a3633"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#231f1c",
+    "border": "#3c3734"
+   },
+   "top_container": {
+    "background": "#25211e",
+    "border": "#3d3936"
+   },
+   "top_first": {
+    "background": "#292522",
+    "border": "#413c39"
+   },
+   "top_second": {
+    "background": "#282421",
+    "border": "#403b38"
+   },
+   "top_third": {
+    "background": "#262320",
+    "border": "#3e3b37"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Pink": {
+  "caption": "C 0.008 \u00b7 hue 350\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#2a2527",
+    "border": "#423c3f"
+   },
+   "bottom_first": {
+    "background": "#2e292b",
+    "border": "#453f42"
+   },
+   "bottom_fourth": {
+    "background": "#2b2628",
+    "border": "#433d3f"
+   },
+   "bottom_second": {
+    "background": "#2d282a",
+    "border": "#443e41"
+   },
+   "bottom_third": {
+    "background": "#2c2729",
+    "border": "#433d40"
+   },
+   "breadcrumb": {
+    "background": "#221e20",
+    "border": "#3b3639"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#302b2d",
+    "border": "#474244"
+   },
+   "footer_container": {
+    "background": "#2f2a2c",
+    "border": "#464043"
+   },
+   "footer_first": {
+    "background": "#332e30",
+    "border": "#494446"
+   },
+   "footer_second": {
+    "background": "#322d2f",
+    "border": "#494345"
+   },
+   "footer_third": {
+    "background": "#312c2f",
+    "border": "#484246"
+   },
+   "header": {
+    "background": "#242022",
+    "border": "#3d383a"
+   },
+   "hero": {
+    "background": "#241f21",
+    "border": "#3d373a"
+   },
+   "highlight": {
+    "background": "#231f21",
+    "border": "#3c373a"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#221d1f",
+    "border": "#3b3538"
+   },
+   "nav_footer": {
+    "background": "#312c2e",
+    "border": "#484245"
+   },
+   "nav_offcanvas": {
+    "background": "#342f31",
+    "border": "#4a4547"
+   },
+   "nav_primary": {
+    "background": "#383335",
+    "border": "#4e484b"
+   },
+   "overlay_login": {
+    "background": "#211c1e",
+    "border": "#3b3537"
+   },
+   "overlay_search": {
+    "background": "#211d1f",
+    "border": "#3a3538"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#231e20",
+    "border": "#3c3739"
+   },
+   "top_container": {
+    "background": "#252123",
+    "border": "#3e393b"
+   },
+   "top_first": {
+    "background": "#292426",
+    "border": "#413b3e"
+   },
+   "top_second": {
+    "background": "#282325",
+    "border": "#403b3d"
+   },
+   "top_third": {
+    "background": "#272224",
+    "border": "#3f3a3c"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Purple": {
+  "caption": "C 0.008 \u00b7 hue 305\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#28262a",
+    "border": "#403d42"
+   },
+   "bottom_first": {
+    "background": "#2c2a2e",
+    "border": "#434145"
+   },
+   "bottom_fourth": {
+    "background": "#29272b",
+    "border": "#403e43"
+   },
+   "bottom_second": {
+    "background": "#2b292d",
+    "border": "#423f44"
+   },
+   "bottom_third": {
+    "background": "#2a282c",
+    "border": "#413e43"
+   },
+   "breadcrumb": {
+    "background": "#201e22",
+    "border": "#39363b"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#2d2c30",
+    "border": "#444347"
+   },
+   "footer_container": {
+    "background": "#2d2b2f",
+    "border": "#444246"
+   },
+   "footer_first": {
+    "background": "#302f33",
+    "border": "#47454a"
+   },
+   "footer_second": {
+    "background": "#302e32",
+    "border": "#464449"
+   },
+   "footer_third": {
+    "background": "#2f2d31",
+    "border": "#464348"
+   },
+   "header": {
+    "background": "#222024",
+    "border": "#3b393d"
+   },
+   "hero": {
+    "background": "#212024",
+    "border": "#3a383d"
+   },
+   "highlight": {
+    "background": "#211f23",
+    "border": "#3a383c"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#1f1e22",
+    "border": "#38363b"
+   },
+   "nav_footer": {
+    "background": "#2e2c31",
+    "border": "#454348"
+   },
+   "nav_offcanvas": {
+    "background": "#313034",
+    "border": "#47464b"
+   },
+   "nav_primary": {
+    "background": "#353438",
+    "border": "#4b494e"
+   },
+   "overlay_login": {
+    "background": "#1e1d21",
+    "border": "#38363b"
+   },
+   "overlay_search": {
+    "background": "#1f1d21",
+    "border": "#38363b"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#201f23",
+    "border": "#39383c"
+   },
+   "top_container": {
+    "background": "#232125",
+    "border": "#3c393e"
+   },
+   "top_first": {
+    "background": "#272529",
+    "border": "#3f3d41"
+   },
+   "top_second": {
+    "background": "#252428",
+    "border": "#3d3c40"
+   },
+   "top_third": {
+    "background": "#242227",
+    "border": "#3c393f"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Red": {
+  "caption": "C 0.008 \u00b7 hue 29\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#2b2525",
+    "border": "#433c3c"
+   },
+   "bottom_first": {
+    "background": "#2f2928",
+    "border": "#463f3e"
+   },
+   "bottom_fourth": {
+    "background": "#2c2626",
+    "border": "#433d3d"
+   },
+   "bottom_second": {
+    "background": "#2e2827",
+    "border": "#453f3d"
+   },
+   "bottom_third": {
+    "background": "#2d2727",
+    "border": "#443e3e"
+   },
+   "breadcrumb": {
+    "background": "#231e1d",
+    "border": "#3c3635"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#302b2a",
+    "border": "#474140"
+   },
+   "footer_container": {
+    "background": "#302a29",
+    "border": "#47413f"
+   },
+   "footer_first": {
+    "background": "#342e2d",
+    "border": "#4b4443"
+   },
+   "footer_second": {
+    "background": "#332d2c",
+    "border": "#4a4442"
+   },
+   "footer_third": {
+    "background": "#322d2c",
+    "border": "#494442"
+   },
+   "header": {
+    "background": "#25201f",
+    "border": "#3e3937"
+   },
+   "hero": {
+    "background": "#241f1e",
+    "border": "#3d3736"
+   },
+   "highlight": {
+    "background": "#241f1e",
+    "border": "#3d3736"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#221d1c",
+    "border": "#3b3635"
+   },
+   "nav_footer": {
+    "background": "#312c2b",
+    "border": "#484241"
+   },
+   "nav_offcanvas": {
+    "background": "#352f2e",
+    "border": "#4b4544"
+   },
+   "nav_primary": {
+    "background": "#393332",
+    "border": "#4f4947"
+   },
+   "overlay_login": {
+    "background": "#211c1b",
+    "border": "#3b3634"
+   },
+   "overlay_search": {
+    "background": "#221d1c",
+    "border": "#3b3635"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#231e1d",
+    "border": "#3c3635"
+   },
+   "top_container": {
+    "background": "#262120",
+    "border": "#3f3938"
+   },
+   "top_first": {
+    "background": "#2a2524",
+    "border": "#423d3b"
+   },
+   "top_second": {
+    "background": "#282322",
+    "border": "#403b39"
+   },
+   "top_third": {
+    "background": "#272221",
+    "border": "#3f3a38"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Teal": {
+  "caption": "C 0.008 \u00b7 hue 195\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#232828",
+    "border": "#3a3f3f"
+   },
+   "bottom_first": {
+    "background": "#262c2c",
+    "border": "#3c4342"
+   },
+   "bottom_fourth": {
+    "background": "#242929",
+    "border": "#3b4040"
+   },
+   "bottom_second": {
+    "background": "#252b2b",
+    "border": "#3b4242"
+   },
+   "bottom_third": {
+    "background": "#242a2a",
+    "border": "#3a4141"
+   },
+   "breadcrumb": {
+    "background": "#1b2020",
+    "border": "#333938"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#282e2e",
+    "border": "#3e4444"
+   },
+   "footer_container": {
+    "background": "#272d2d",
+    "border": "#3d4343"
+   },
+   "footer_first": {
+    "background": "#2b3131",
+    "border": "#414747"
+   },
+   "footer_second": {
+    "background": "#2a3030",
+    "border": "#404646"
+   },
+   "footer_third": {
+    "background": "#2a2f2f",
+    "border": "#404545"
+   },
+   "header": {
+    "background": "#1d2222",
+    "border": "#353a3a"
+   },
+   "hero": {
+    "background": "#1c2222",
+    "border": "#343b3a"
+   },
+   "highlight": {
+    "background": "#1c2121",
+    "border": "#343a39"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#1a2020",
+    "border": "#323939"
+   },
+   "nav_footer": {
+    "background": "#292f2e",
+    "border": "#3f4544"
+   },
+   "nav_offcanvas": {
+    "background": "#2c3232",
+    "border": "#424948"
+   },
+   "nav_primary": {
+    "background": "#303636",
+    "border": "#454c4c"
+   },
+   "overlay_login": {
+    "background": "#191f1f",
+    "border": "#323938"
+   },
+   "overlay_search": {
+    "background": "#1a1f1f",
+    "border": "#333938"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#1b2121",
+    "border": "#333939"
+   },
+   "top_container": {
+    "background": "#1e2323",
+    "border": "#363b3b"
+   },
+   "top_first": {
+    "background": "#222727",
+    "border": "#393f3e"
+   },
+   "top_second": {
+    "background": "#202626",
+    "border": "#373d3d"
+   },
+   "top_third": {
+    "background": "#1f2525",
+    "border": "#363d3c"
+   }
+  }
+ },
+ "Tinted Dark \u00b7 Yellow": {
+  "caption": "C 0.008 \u00b7 hue 100\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#121517",
+    "border": "#2e3134"
+   },
+   "bottom_container": {
+    "background": "#282723",
+    "border": "#403e3a"
+   },
+   "bottom_first": {
+    "background": "#2c2b26",
+    "border": "#43413c"
+   },
+   "bottom_fourth": {
+    "background": "#292824",
+    "border": "#403f3b"
+   },
+   "bottom_second": {
+    "background": "#2b2a25",
+    "border": "#42413b"
+   },
+   "bottom_third": {
+    "background": "#2a2925",
+    "border": "#413f3b"
+   },
+   "breadcrumb": {
+    "background": "#201f1b",
+    "border": "#393833"
+   },
+   "content": {
+    "background": "#1d1d1d",
+    "border": "#373736"
+   },
+   "content_above": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "content_below": {
+    "background": "#1a1a1a",
+    "border": "#353434"
+   },
+   "copyright": {
+    "background": "#2d2d28",
+    "border": "#43433e"
+   },
+   "footer_container": {
+    "background": "#2d2c27",
+    "border": "#44423d"
+   },
+   "footer_first": {
+    "background": "#30302b",
+    "border": "#464741"
+   },
+   "footer_second": {
+    "background": "#302f2a",
+    "border": "#474540"
+   },
+   "footer_third": {
+    "background": "#2f2e2a",
+    "border": "#464540"
+   },
+   "header": {
+    "background": "#22211d",
+    "border": "#3b3935"
+   },
+   "hero": {
+    "background": "#21211d",
+    "border": "#393935"
+   },
+   "highlight": {
+    "background": "#21201c",
+    "border": "#3a3834"
+   },
+   "main_container": {
+    "background": "#191919",
+    "border": "#343333"
+   },
+   "messages": {
+    "background": "#1f1f1a",
+    "border": "#383832"
+   },
+   "nav_footer": {
+    "background": "#2e2d29",
+    "border": "#45433f"
+   },
+   "nav_offcanvas": {
+    "background": "#31312c",
+    "border": "#474842"
+   },
+   "nav_primary": {
+    "background": "#353530",
+    "border": "#4a4b45"
+   },
+   "overlay_login": {
+    "background": "#1e1e19",
+    "border": "#373832"
+   },
+   "overlay_search": {
+    "background": "#1f1e1a",
+    "border": "#393733"
+   },
+   "sidebar_first": {
+    "background": "#1b1b1b",
+    "border": "#353434"
+   },
+   "sidebar_second": {
+    "background": "#1c1c1c",
+    "border": "#363535"
+   },
+   "title": {
+    "background": "#20201b",
+    "border": "#383833"
+   },
+   "top_container": {
+    "background": "#23221e",
+    "border": "#3b3a36"
+   },
+   "top_first": {
+    "background": "#272622",
+    "border": "#3f3d39"
+   },
+   "top_second": {
+    "background": "#252520",
+    "border": "#3c3d37"
+   },
+   "top_third": {
+    "background": "#24241f",
+    "border": "#3b3c36"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Blue": {
+  "caption": "C 0.008 \u00b7 hue 262\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#d9dce1",
+    "border": "#b9bbc0"
+   },
+   "bottom_first": {
+    "background": "#dfe2e7",
+    "border": "#bec1c5"
+   },
+   "bottom_fourth": {
+    "background": "#dbdee3",
+    "border": "#babcc1"
+   },
+   "bottom_second": {
+    "background": "#dde0e6",
+    "border": "#bcbfc4"
+   },
+   "bottom_third": {
+    "background": "#dcdfe4",
+    "border": "#bbbec2"
+   },
+   "breadcrumb": {
+    "background": "#eaedf3",
+    "border": "#c7cad0"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#d3d6db",
+    "border": "#b3b6ba"
+   },
+   "footer_container": {
+    "background": "#d2d5da",
+    "border": "#b2b5b9"
+   },
+   "footer_first": {
+    "background": "#d8dbe0",
+    "border": "#b8babf"
+   },
+   "footer_second": {
+    "background": "#d7dadf",
+    "border": "#b7babe"
+   },
+   "footer_third": {
+    "background": "#d5d8de",
+    "border": "#b5b7bd"
+   },
+   "header": {
+    "background": "#edf0f6",
+    "border": "#caccd2"
+   },
+   "hero": {
+    "background": "#edf0f5",
+    "border": "#cacdd1"
+   },
+   "highlight": {
+    "background": "#eceff4",
+    "border": "#c9cbd0"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#e9ecf2",
+    "border": "#c6c9cf"
+   },
+   "nav_footer": {
+    "background": "#d4d7dd",
+    "border": "#b4b7bc"
+   },
+   "nav_offcanvas": {
+    "background": "#cbced3",
+    "border": "#acafb3"
+   },
+   "nav_primary": {
+    "background": "#d1d4d9",
+    "border": "#b1b4b9"
+   },
+   "overlay_login": {
+    "background": "#e8ebf0",
+    "border": "#c6c8cd"
+   },
+   "overlay_search": {
+    "background": "#e8ebf1",
+    "border": "#c6c8ce"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#ebeef3",
+    "border": "#c8cbcf"
+   },
+   "top_container": {
+    "background": "#e0e3e9",
+    "border": "#bfc1c7"
+   },
+   "top_first": {
+    "background": "#e6e9ef",
+    "border": "#c4c6cc"
+   },
+   "top_second": {
+    "background": "#e4e7ed",
+    "border": "#c2c5ca"
+   },
+   "top_third": {
+    "background": "#e2e5eb",
+    "border": "#c0c3c8"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Green": {
+  "caption": "C 0.008 \u00b7 hue 145\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#d9ddd9",
+    "border": "#b8bcb9"
+   },
+   "bottom_first": {
+    "background": "#dfe3df",
+    "border": "#bec2be"
+   },
+   "bottom_fourth": {
+    "background": "#dadfda",
+    "border": "#b9beb9"
+   },
+   "bottom_second": {
+    "background": "#dde2dd",
+    "border": "#bcc0bc"
+   },
+   "bottom_third": {
+    "background": "#dce0dc",
+    "border": "#bbbfbb"
+   },
+   "breadcrumb": {
+    "background": "#eaeeea",
+    "border": "#c7cbc8"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#d3d7d3",
+    "border": "#b3b6b3"
+   },
+   "footer_container": {
+    "background": "#d2d6d2",
+    "border": "#b2b5b2"
+   },
+   "footer_first": {
+    "background": "#d7dcd7",
+    "border": "#b7bbb7"
+   },
+   "footer_second": {
+    "background": "#d6dbd6",
+    "border": "#b6bab6"
+   },
+   "footer_third": {
+    "background": "#d5dad5",
+    "border": "#b5b9b5"
+   },
+   "header": {
+    "background": "#edf2ed",
+    "border": "#caceca"
+   },
+   "hero": {
+    "background": "#ecf1ec",
+    "border": "#c9cec9"
+   },
+   "highlight": {
+    "background": "#ebf0eb",
+    "border": "#c8cdc8"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#e9eee9",
+    "border": "#c6cbc7"
+   },
+   "nav_footer": {
+    "background": "#d4d9d4",
+    "border": "#b4b8b4"
+   },
+   "nav_offcanvas": {
+    "background": "#cbcfcb",
+    "border": "#acafac"
+   },
+   "nav_primary": {
+    "background": "#d0d5d0",
+    "border": "#b0b4b0"
+   },
+   "overlay_login": {
+    "background": "#e7ece7",
+    "border": "#c5c9c5"
+   },
+   "overlay_search": {
+    "background": "#e8ede8",
+    "border": "#c5cac6"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#ebefeb",
+    "border": "#c8ccc8"
+   },
+   "top_container": {
+    "background": "#e0e5e0",
+    "border": "#bfc3bf"
+   },
+   "top_first": {
+    "background": "#e6ebe6",
+    "border": "#c4c8c4"
+   },
+   "top_second": {
+    "background": "#e4e9e4",
+    "border": "#c2c7c2"
+   },
+   "top_third": {
+    "background": "#e2e7e2",
+    "border": "#c0c4c0"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Orange": {
+  "caption": "C 0.008 \u00b7 hue 60\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#e0dbd7",
+    "border": "#bfbab7"
+   },
+   "bottom_first": {
+    "background": "#e6e1dd",
+    "border": "#c4bfbc"
+   },
+   "bottom_fourth": {
+    "background": "#e2dcd8",
+    "border": "#c1bbb7"
+   },
+   "bottom_second": {
+    "background": "#e5dfdb",
+    "border": "#c3beba"
+   },
+   "bottom_third": {
+    "background": "#e3deda",
+    "border": "#c1bdb9"
+   },
+   "breadcrumb": {
+    "background": "#f1ece8",
+    "border": "#cec9c5"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#dad5d1",
+    "border": "#b9b5b1"
+   },
+   "footer_container": {
+    "background": "#d9d4d0",
+    "border": "#b8b4b0"
+   },
+   "footer_first": {
+    "background": "#dfd9d5",
+    "border": "#beb8b5"
+   },
+   "footer_second": {
+    "background": "#ded8d4",
+    "border": "#bdb7b4"
+   },
+   "footer_third": {
+    "background": "#dcd7d3",
+    "border": "#bbb6b3"
+   },
+   "header": {
+    "background": "#f5efeb",
+    "border": "#d1cbc8"
+   },
+   "hero": {
+    "background": "#f4eeea",
+    "border": "#d0cbc7"
+   },
+   "highlight": {
+    "background": "#f3eee9",
+    "border": "#d0cbc6"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#f0ebe7",
+    "border": "#cdc8c5"
+   },
+   "nav_footer": {
+    "background": "#dbd6d2",
+    "border": "#bab6b2"
+   },
+   "nav_offcanvas": {
+    "background": "#d2cdc9",
+    "border": "#b2aeaa"
+   },
+   "nav_primary": {
+    "background": "#d8d2ce",
+    "border": "#b8b2ae"
+   },
+   "overlay_login": {
+    "background": "#efe9e5",
+    "border": "#ccc6c3"
+   },
+   "overlay_search": {
+    "background": "#f0eae6",
+    "border": "#cdc7c4"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#f2ede9",
+    "border": "#cecac6"
+   },
+   "top_container": {
+    "background": "#e7e2de",
+    "border": "#c5c1bd"
+   },
+   "top_first": {
+    "background": "#ede8e4",
+    "border": "#cac5c2"
+   },
+   "top_second": {
+    "background": "#ebe6e2",
+    "border": "#c8c3c0"
+   },
+   "top_third": {
+    "background": "#e9e4e0",
+    "border": "#c6c2be"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Pink": {
+  "caption": "C 0.008 \u00b7 hue 350\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#e0dadd",
+    "border": "#bfb9bc"
+   },
+   "bottom_first": {
+    "background": "#e6e0e2",
+    "border": "#c4bec0"
+   },
+   "bottom_fourth": {
+    "background": "#e2dbde",
+    "border": "#c1babd"
+   },
+   "bottom_second": {
+    "background": "#e5dee1",
+    "border": "#c3bcbf"
+   },
+   "bottom_third": {
+    "background": "#e3dde0",
+    "border": "#c1bcbe"
+   },
+   "breadcrumb": {
+    "background": "#f2ebee",
+    "border": "#cfc9cb"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#dad4d7",
+    "border": "#b9b4b7"
+   },
+   "footer_container": {
+    "background": "#d9d3d5",
+    "border": "#b8b3b5"
+   },
+   "footer_first": {
+    "background": "#dfd9db",
+    "border": "#beb8ba"
+   },
+   "footer_second": {
+    "background": "#ded7da",
+    "border": "#bdb7b9"
+   },
+   "footer_third": {
+    "background": "#ddd6d9",
+    "border": "#bcb6b8"
+   },
+   "header": {
+    "background": "#f5eef1",
+    "border": "#d1cbcd"
+   },
+   "hero": {
+    "background": "#f4edf0",
+    "border": "#d0cacd"
+   },
+   "highlight": {
+    "background": "#f3edef",
+    "border": "#d0cacc"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#f1eaed",
+    "border": "#cec7ca"
+   },
+   "nav_footer": {
+    "background": "#dcd5d8",
+    "border": "#bbb4b7"
+   },
+   "nav_offcanvas": {
+    "background": "#d2ccce",
+    "border": "#b2adae"
+   },
+   "nav_primary": {
+    "background": "#d8d1d4",
+    "border": "#b8b1b4"
+   },
+   "overlay_login": {
+    "background": "#efe8eb",
+    "border": "#ccc6c8"
+   },
+   "overlay_search": {
+    "background": "#f0e9ec",
+    "border": "#cdc6c9"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#f2ecee",
+    "border": "#cfc9cb"
+   },
+   "top_container": {
+    "background": "#e8e1e4",
+    "border": "#c6c0c2"
+   },
+   "top_first": {
+    "background": "#eee7ea",
+    "border": "#cbc5c7"
+   },
+   "top_second": {
+    "background": "#ece5e8",
+    "border": "#c9c3c5"
+   },
+   "top_third": {
+    "background": "#eae3e6",
+    "border": "#c7c1c4"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Purple": {
+  "caption": "C 0.008 \u00b7 hue 305\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#dddbe0",
+    "border": "#bcbabf"
+   },
+   "bottom_first": {
+    "background": "#e3e1e6",
+    "border": "#c1bfc4"
+   },
+   "bottom_fourth": {
+    "background": "#dfdce2",
+    "border": "#bebbc0"
+   },
+   "bottom_second": {
+    "background": "#e1dfe5",
+    "border": "#bfbdc3"
+   },
+   "bottom_third": {
+    "background": "#e0dee3",
+    "border": "#bebdc1"
+   },
+   "breadcrumb": {
+    "background": "#eeecf1",
+    "border": "#cbc9ce"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#d7d5da",
+    "border": "#b7b5b9"
+   },
+   "footer_container": {
+    "background": "#d6d4d9",
+    "border": "#b6b4b8"
+   },
+   "footer_first": {
+    "background": "#dcd9df",
+    "border": "#bbb8be"
+   },
+   "footer_second": {
+    "background": "#dbd8de",
+    "border": "#bab7bd"
+   },
+   "footer_third": {
+    "background": "#d9d7dd",
+    "border": "#b8b7bc"
+   },
+   "header": {
+    "background": "#f1eff5",
+    "border": "#cdcbd1"
+   },
+   "hero": {
+    "background": "#f1eef4",
+    "border": "#cecbd0"
+   },
+   "highlight": {
+    "background": "#f0edf3",
+    "border": "#cdcacf"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#edebf1",
+    "border": "#cac8ce"
+   },
+   "nav_footer": {
+    "background": "#d8d6db",
+    "border": "#b7b5ba"
+   },
+   "nav_offcanvas": {
+    "background": "#cfccd2",
+    "border": "#b0adb2"
+   },
+   "nav_primary": {
+    "background": "#d4d2d8",
+    "border": "#b4b2b8"
+   },
+   "overlay_login": {
+    "background": "#ece9ef",
+    "border": "#c9c7cc"
+   },
+   "overlay_search": {
+    "background": "#eceaf0",
+    "border": "#c9c8cd"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#efedf2",
+    "border": "#cbcace"
+   },
+   "top_container": {
+    "background": "#e4e2e8",
+    "border": "#c2c1c6"
+   },
+   "top_first": {
+    "background": "#eae8ed",
+    "border": "#c7c6ca"
+   },
+   "top_second": {
+    "background": "#e8e6eb",
+    "border": "#c5c4c8"
+   },
+   "top_third": {
+    "background": "#e6e4ea",
+    "border": "#c4c2c8"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Red": {
+  "caption": "C 0.008 \u00b7 hue 29\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#e1dad9",
+    "border": "#c0b9b8"
+   },
+   "bottom_first": {
+    "background": "#e7e0df",
+    "border": "#c5bfbe"
+   },
+   "bottom_fourth": {
+    "background": "#e3dcda",
+    "border": "#c2bbb9"
+   },
+   "bottom_second": {
+    "background": "#e6dedd",
+    "border": "#c4bdbc"
+   },
+   "bottom_third": {
+    "background": "#e4dddc",
+    "border": "#c2bbbb"
+   },
+   "breadcrumb": {
+    "background": "#f2ebea",
+    "border": "#cfc8c7"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#dbd4d3",
+    "border": "#bab3b3"
+   },
+   "footer_container": {
+    "background": "#dad3d2",
+    "border": "#b9b3b2"
+   },
+   "footer_first": {
+    "background": "#e0d9d8",
+    "border": "#bfb8b8"
+   },
+   "footer_second": {
+    "background": "#dfd8d6",
+    "border": "#beb8b6"
+   },
+   "footer_third": {
+    "background": "#ded6d5",
+    "border": "#bdb5b5"
+   },
+   "header": {
+    "background": "#f6eeed",
+    "border": "#d2cbca"
+   },
+   "hero": {
+    "background": "#f5eeec",
+    "border": "#d1cbc9"
+   },
+   "highlight": {
+    "background": "#f4edec",
+    "border": "#d0cac9"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#f1eae9",
+    "border": "#cec8c7"
+   },
+   "nav_footer": {
+    "background": "#dcd5d4",
+    "border": "#bbb5b4"
+   },
+   "nav_offcanvas": {
+    "background": "#d3cccb",
+    "border": "#b3adac"
+   },
+   "nav_primary": {
+    "background": "#d9d2d0",
+    "border": "#b9b2b0"
+   },
+   "overlay_login": {
+    "background": "#f0e9e7",
+    "border": "#cdc6c5"
+   },
+   "overlay_search": {
+    "background": "#f1e9e8",
+    "border": "#cec7c6"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#f3eceb",
+    "border": "#d0c9c8"
+   },
+   "top_container": {
+    "background": "#e9e1e0",
+    "border": "#c7bfbf"
+   },
+   "top_first": {
+    "background": "#eee7e6",
+    "border": "#cbc4c4"
+   },
+   "top_second": {
+    "background": "#ece5e4",
+    "border": "#c9c2c2"
+   },
+   "top_third": {
+    "background": "#eae3e2",
+    "border": "#c8c1c1"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Teal": {
+  "caption": "C 0.008 \u00b7 hue 195\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#d6dede",
+    "border": "#b5bcbd"
+   },
+   "bottom_first": {
+    "background": "#dce4e3",
+    "border": "#bbc2c2"
+   },
+   "bottom_fourth": {
+    "background": "#d8dfdf",
+    "border": "#b7bdbe"
+   },
+   "bottom_second": {
+    "background": "#dbe2e2",
+    "border": "#bac0c1"
+   },
+   "bottom_third": {
+    "background": "#d9e1e0",
+    "border": "#b8c0bf"
+   },
+   "breadcrumb": {
+    "background": "#e7efef",
+    "border": "#c4cccc"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#d0d8d8",
+    "border": "#b0b8b8"
+   },
+   "footer_container": {
+    "background": "#cfd7d6",
+    "border": "#afb7b6"
+   },
+   "footer_first": {
+    "background": "#d5dcdc",
+    "border": "#b4bbbb"
+   },
+   "footer_second": {
+    "background": "#d4dbdb",
+    "border": "#b4babb"
+   },
+   "footer_third": {
+    "background": "#d3dada",
+    "border": "#b3b9ba"
+   },
+   "header": {
+    "background": "#ebf2f2",
+    "border": "#c8cecf"
+   },
+   "hero": {
+    "background": "#eaf1f1",
+    "border": "#c7cdce"
+   },
+   "highlight": {
+    "background": "#e9f0f0",
+    "border": "#c6cccd"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#e6eeee",
+    "border": "#c4cbcb"
+   },
+   "nav_footer": {
+    "background": "#d1d9d9",
+    "border": "#b1b8b9"
+   },
+   "nav_offcanvas": {
+    "background": "#c8cfcf",
+    "border": "#a9b0b0"
+   },
+   "nav_primary": {
+    "background": "#ced5d5",
+    "border": "#aeb5b5"
+   },
+   "overlay_login": {
+    "background": "#e5ecec",
+    "border": "#c3caca"
+   },
+   "overlay_search": {
+    "background": "#e6eded",
+    "border": "#c3caca"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#e8f0ef",
+    "border": "#c5cccc"
+   },
+   "top_container": {
+    "background": "#dee5e5",
+    "border": "#bcc3c3"
+   },
+   "top_first": {
+    "background": "#e3ebeb",
+    "border": "#c1c9c9"
+   },
+   "top_second": {
+    "background": "#e1e9e9",
+    "border": "#bfc6c7"
+   },
+   "top_third": {
+    "background": "#dfe7e7",
+    "border": "#bdc5c5"
+   }
+  }
+ },
+ "Tinted Light \u00b7 Yellow": {
+  "caption": "C 0.008 \u00b7 hue 100\u00b0",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#dddcd6",
+    "border": "#bcbbb6"
+   },
+   "bottom_first": {
+    "background": "#e3e2dc",
+    "border": "#c1c1bb"
+   },
+   "bottom_fourth": {
+    "background": "#deded8",
+    "border": "#bdbdb7"
+   },
+   "bottom_second": {
+    "background": "#e1e1db",
+    "border": "#c0c0ba"
+   },
+   "bottom_third": {
+    "background": "#e0dfd9",
+    "border": "#bebdb8"
+   },
+   "breadcrumb": {
+    "background": "#eeede7",
+    "border": "#cbcac4"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#d7d6d0",
+    "border": "#b6b5b0"
+   },
+   "footer_container": {
+    "background": "#d6d5cf",
+    "border": "#b6b5af"
+   },
+   "footer_first": {
+    "background": "#dcdbd5",
+    "border": "#bbbbb5"
+   },
+   "footer_second": {
+    "background": "#dadad4",
+    "border": "#bab9b4"
+   },
+   "footer_third": {
+    "background": "#d9d8d3",
+    "border": "#b8b8b3"
+   },
+   "header": {
+    "background": "#f1f1eb",
+    "border": "#cecec8"
+   },
+   "hero": {
+    "background": "#f1f0ea",
+    "border": "#cdccc7"
+   },
+   "highlight": {
+    "background": "#f0efe9",
+    "border": "#cdccc6"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#edece6",
+    "border": "#cacac4"
+   },
+   "nav_footer": {
+    "background": "#d8d7d1",
+    "border": "#b7b6b1"
+   },
+   "nav_offcanvas": {
+    "background": "#cfcec8",
+    "border": "#afafa9"
+   },
+   "nav_primary": {
+    "background": "#d4d4ce",
+    "border": "#b4b4ae"
+   },
+   "overlay_login": {
+    "background": "#ecebe5",
+    "border": "#c9c9c3"
+   },
+   "overlay_search": {
+    "background": "#ecece6",
+    "border": "#cac9c4"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#efeee8",
+    "border": "#cccbc5"
+   },
+   "top_container": {
+    "background": "#e4e3dd",
+    "border": "#c2c2bc"
+   },
+   "top_first": {
+    "background": "#eae9e3",
+    "border": "#c7c6c1"
+   },
+   "top_second": {
+    "background": "#e8e7e1",
+    "border": "#c5c5bf"
+   },
+   "top_third": {
+    "background": "#e6e5df",
+    "border": "#c4c3bd"
+   }
+  }
+ },
+ "Tinted Mixed \u00b7 Red": {
+  "caption": "C 0.008 \u00b7 hue 29\u00b0 \u00b7 light frame, dark nav / bottom / footer",
+  "surfaces": {
+   "apex_page": {
+    "background": "#f9f9f9",
+    "border": "#d5d4d4"
+   },
+   "bottom_container": {
+    "background": "#2b2525",
+    "border": "#433c3c"
+   },
+   "bottom_first": {
+    "background": "#2f2928",
+    "border": "#463f3e"
+   },
+   "bottom_fourth": {
+    "background": "#2c2626",
+    "border": "#433d3d"
+   },
+   "bottom_second": {
+    "background": "#2e2827",
+    "border": "#453f3d"
+   },
+   "bottom_third": {
+    "background": "#2d2727",
+    "border": "#443e3e"
+   },
+   "breadcrumb": {
+    "background": "#f2ebea",
+    "border": "#cfc8c7"
+   },
+   "content": {
+    "background": "#f8f8f8",
+    "border": "#d4d3d3"
+   },
+   "content_above": {
+    "background": "#f3f3f3",
+    "border": "#d0cfcf"
+   },
+   "content_below": {
+    "background": "#f4f4f4",
+    "border": "#d1d0d0"
+   },
+   "copyright": {
+    "background": "#302b2a",
+    "border": "#474140"
+   },
+   "footer_container": {
+    "background": "#302a29",
+    "border": "#47413f"
+   },
+   "footer_first": {
+    "background": "#342e2d",
+    "border": "#4b4443"
+   },
+   "footer_second": {
+    "background": "#332d2c",
+    "border": "#4a4442"
+   },
+   "footer_third": {
+    "background": "#322d2c",
+    "border": "#494442"
+   },
+   "header": {
+    "background": "#f6eeed",
+    "border": "#d2cbca"
+   },
+   "hero": {
+    "background": "#f5eeec",
+    "border": "#d1cbc9"
+   },
+   "highlight": {
+    "background": "#f4edec",
+    "border": "#d0cac9"
+   },
+   "main_container": {
+    "background": "#f2f2f2",
+    "border": "#cfcece"
+   },
+   "messages": {
+    "background": "#f1eae9",
+    "border": "#cec8c7"
+   },
+   "nav_footer": {
+    "background": "#312c2b",
+    "border": "#484241"
+   },
+   "nav_offcanvas": {
+    "background": "#352f2e",
+    "border": "#4b4544"
+   },
+   "nav_primary": {
+    "background": "#393332",
+    "border": "#4f4947"
+   },
+   "overlay_login": {
+    "background": "#f0e9e7",
+    "border": "#cdc6c5"
+   },
+   "overlay_search": {
+    "background": "#f1e9e8",
+    "border": "#cec7c6"
+   },
+   "sidebar_first": {
+    "background": "#f5f5f5",
+    "border": "#d2d1d1"
+   },
+   "sidebar_second": {
+    "background": "#f6f6f6",
+    "border": "#d2d2d1"
+   },
+   "title": {
+    "background": "#f3eceb",
+    "border": "#d0c9c8"
+   },
+   "top_container": {
+    "background": "#e9e1e0",
+    "border": "#c7bfbf"
+   },
+   "top_first": {
+    "background": "#eee7e6",
+    "border": "#cbc4c4"
+   },
+   "top_second": {
+    "background": "#ece5e4",
+    "border": "#c9c2c2"
+   },
+   "top_third": {
+    "background": "#eae3e2",
+    "border": "#c8c1c1"
+   }
+  }
+ }
+}

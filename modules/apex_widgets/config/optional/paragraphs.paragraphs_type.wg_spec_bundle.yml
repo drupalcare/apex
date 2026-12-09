@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_spec_bundle
+label: 'Spec sheet'
+icon_uuid: null
+icon_default: null
+description: 'Terms and their descriptions as one definition list, with an optional title and note. Wrap it in a column bundle for a panel.'
+behavior_plugins: {  }

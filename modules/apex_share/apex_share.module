@@ -1,0 +1,11 @@
+<?php
+
+/**
+ * @file
+ * APEX Share module.
+ *
+ * Provides social share buttons for node content pages.
+ * All hook implementations are in src/Hook/ using OOP hooks.
+ */
+
+declare(strict_types=1);

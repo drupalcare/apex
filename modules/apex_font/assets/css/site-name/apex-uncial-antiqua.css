@@ -1,0 +1,20 @@
+/**
+ * @file
+ * uncial-antiqua - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Uncial Antiqua';
+  --apex-font-site-name-fallback: system-ui;
+}
+
+/* Utility class for manual application */
+.uncial-antiqua {
+  font-family: 'Uncial Antiqua', var(--apex-font-site-name-fallback, system-ui);
+}
+
+} /* end @layer apex.base */

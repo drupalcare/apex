@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_tier_bundle
+label: 'Price tier'
+icon_uuid: null
+icon_default: null
+description: 'One price tier: a name, a price, a list of facts and an optional link. A row of tiers is a grid of these.'
+behavior_plugins: {  }

@@ -1,0 +1,66 @@
+/**
+ * @file
+ * Smooth page load animation feature.
+ *
+ * Provides a fade-in animation effect for the entire page when loaded,
+ * gradually increasing visibility from transparent to fully opaque.
+ *
+ * @package Drupal\apex_animation
+ */
+
+/* ==========================================================================
+   APEX Animation: Page Load Animation
+   Pattern: .apex-animation-[component]__[element]--[modifier]
+   ========================================================================== */
+
+/**
+ * Smooth fade-in animation for page load.
+ *
+ * The class is on the page wrapper (#apex-page), the same element that
+ * carries --apex-animation-page-load-duration, because custom properties
+ * inherit downward only.
+ */
+.apex-animation-page__fade-in {
+  animation: apex-animation-page-fade-in var(--apex-animation-page-load-duration, 800ms);
+  animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/**
+ * Fade-in keyframes animation.
+ *
+ * Transitions from fully transparent to fully opaque.
+ */
+@keyframes apex-animation-page-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/**
+ * Accessibility: Respect reduced motion preference.
+ *
+ * Users who prefer reduced motion will not see the animation.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-animation-page__fade-in {
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Fade-in animation does not affect contrast - no override needed. */
+}
+
+@media (forced-colors: active) {
+  /* Fade-in animation does not affect forced colors - no override needed. */
+}
+
+@media print {
+  .apex-animation-page__fade-in {
+    animation: none;
+  }
+}

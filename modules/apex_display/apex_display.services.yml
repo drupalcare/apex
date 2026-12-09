@@ -1,0 +1,30 @@
+services:
+  # Event subscriber for theme settings form.
+  # Priority 45 ensures display settings are added after layout and style.
+  apex_display.theme_settings_subscriber:
+    class: Drupal\apex_display\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex_display.region_visibility'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    tags:
+      - { name: event_subscriber }
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_display.region_visibility:
+    class: Drupal\apex_display\Service\Display\RegionVisibility
+    arguments:
+      - '@string_translation'
+      - '@apex.theme_detection'
+      - '@apex.regions_provider'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_display\Service\Display\RegionVisibilityInterface: '@apex_display.region_visibility'
+
+  # Feature Registry provider; collected through the apex.feature_provider tag.
+  apex_display.feature_provider:
+    class: Drupal\apex_display\Feature\ApexDisplayFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

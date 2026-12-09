@@ -1,0 +1,12 @@
+name: 'APEX Social Icons'
+type: module
+description: 'Provides configurable social media icon blocks with support for custom platforms and SVG icons.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+lifecycle: stable
+
+dependencies:
+  - drupal:block
+  - apex:apex
+  - apex:apex_theme_settings

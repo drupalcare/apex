@@ -1,0 +1,123 @@
+/**
+ * @file
+ * pb-sl-shape -- the shape family.
+ */
+
+.paragraphs-bundles.pb-sl-shape--circle .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--circle img {
+  border-radius: 50%;
+}
+
+.paragraphs-bundles.pb-sl-shape--oval .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--oval img {
+  border-radius: var(--apex-radius-full);
+  aspect-ratio: 3 / 2;
+}
+
+.paragraphs-bundles.pb-sl-shape--bordered .pb-image__wrapper {
+  box-shadow:
+    inset 0 0 0 var(--pb-px2) currentcolor,
+    inset 0 0 0 var(--pb-px6) var(--pb-sl-surface, var(--r-background)),
+    inset 0 0 0 var(--pb-px8) currentcolor;
+}
+
+.paragraphs-bundles.pb-sl-shape--offset .pb-image__wrapper {
+  box-shadow: var(--pb-px10) var(--pb-px10) 0 currentcolor;
+}
+
+.paragraphs-bundles.pb-sl-shape--arch .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--arch img {
+  border-radius: var(--apex-radius-full) var(--apex-radius-full) var(--pb-sl-radius) var(--pb-sl-radius);
+}
+
+.paragraphs-bundles.pb-sl-shape--ticket .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--ticket img {
+  border-radius: var(--pb-sl-radius);
+  mask:
+    radial-gradient(circle at 0 50%, transparent 11px, #000 11.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 11px, #000 11.5px) right / 51% 100% no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-shape--hex .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--hex img {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+
+.paragraphs-bundles.pb-sl-shape--blob .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--blob img {
+  border-radius: 62% 38% 55% 45% / 45% 58% 42% 55%;
+}
+
+.paragraphs-bundles.pb-sl-shape--brackets {
+  .pb-image__wrapper {
+    position: relative;
+    outline: var(--pb-px3) solid transparent;
+  }
+
+  .pb-image__wrapper::before,
+  .pb-image__wrapper::after {
+    content: "";
+    position: absolute;
+    width: 18%;
+    height: 18%;
+    border: var(--pb-px3) solid currentcolor;
+    z-index: 1;
+  }
+
+  .pb-image__wrapper::before {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    border-width: 0;
+    border-block-start-width: var(--pb-px3);
+    border-inline-start-width: var(--pb-px3);
+  }
+
+  .pb-image__wrapper::after {
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    border-width: 0;
+    border-block-end-width: var(--pb-px3);
+    border-inline-end-width: var(--pb-px3);
+  }
+}
+
+.paragraphs-bundles.pb-sl-shape--polaroid .pb-image__wrapper {
+  background: var(--pb-sl-surface, var(--r-background));
+  padding: var(--pb-px8) var(--pb-px8) 22%;
+  box-shadow: 0 var(--pb-px6) var(--pb-px14) color-mix(in srgb, var(--pb-sl-shadow-ink) 14%, transparent);
+  rotate: -3deg;
+}
+
+.paragraphs-bundles.pb-sl-shape--squircle .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--squircle img {
+  border-radius: 30%;
+}
+
+.paragraphs-bundles.pb-sl-shape--stamp .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--stamp img {
+  mask:
+    radial-gradient(circle 5px at 50% 50%, transparent 4.5px, #000 5px) -6px -6px / var(--pb-px12) var(--pb-px12),
+    linear-gradient(#000 0 0) center / calc(100% - var(--pb-px12)) calc(100% - var(--pb-px12)) no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-shape--ring {
+  .pb-image__wrapper {
+    border-radius: 50%;
+    outline: var(--pb-px2) dashed currentcolor;
+    outline-offset: var(--pb-px6);
+  }
+
+  img {
+    border-radius: 50%;
+  }
+}
+
+.paragraphs-bundles.pb-sl-shape--slant .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--slant img {
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+}
+
+.paragraphs-bundles.pb-sl-shape--notch .pb-image__wrapper,
+.paragraphs-bundles.pb-sl-shape--notch img {
+  clip-path: polygon(0 0, 78% 0, 100% 22%, 100% 100%, 0 100%);
+}

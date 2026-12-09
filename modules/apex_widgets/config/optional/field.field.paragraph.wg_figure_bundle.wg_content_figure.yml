@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_figure
+    - paragraphs.paragraphs_type.wg_figure_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_figure_bundle.wg_content_figure
+field_name: wg_content_figure
+entity_type: paragraph
+bundle: wg_figure_bundle
+label: Figure
+description: 'The value is shown exactly as typed. The label says what the number counts.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_figure

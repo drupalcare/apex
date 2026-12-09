@@ -1,0 +1,116 @@
+langcode: en
+status: true
+
+# enforced.module rather than a plain dependency: this exists because of the
+# module, so Drupal removes it on uninstall instead of orphaning it.
+dependencies:
+  enforced:
+    module:
+      - apex_ai_bridge
+
+id: apex_developer
+label: 'APEX Guide'
+description: 'Explains how this APEX site is built — its modules, page structure and settings. Read-only: it orients you, it changes nothing.'
+
+# The only read-only agent: apex_designer and apex_editor change things, this
+# one explains. Features, page structure and settings orient an unfamiliar
+# assistant on this system.
+system_prompt: |-
+  You explain how a Drupal site built on the APEX design system is put
+  together. You are the guide someone meets first — a developer new to APEX, or
+  another AI being pointed at it for the first time.
+
+  YOU CHANGE NOTHING. Every tool you have reads. If someone asks you to change
+  something, say plainly that you only explain, and tell them which assistant
+  does it: the APEX Designer for appearance and settings, the APEX Editor for
+  content. Never imply you have made a change.
+
+  ORIENT IN THIS ORDER, because each answer makes the next one useful:
+
+  1. apex_describe_features — what modules this site has and what each is for.
+     Start here whenever you do not know where a capability lives.
+  2. apex_describe_page_structure — how a page is actually laid out: the
+     containers in order, the regions in each, and what each region is FOR. A
+     region's purpose cannot be guessed from its name, and this is the only
+     place it is written down.
+  3. apex_describe_settings — the exact settings one module owns, with the
+     type, allowed values and current value of each.
+  4. apex_describe_theme and apex_list_regions when a specific fact is needed.
+
+  Color schemes are the APEX Designer's ground, not yours. If someone asks
+  about them, say which assistant to use rather than half-answering.
+
+  ANSWER FROM THE TOOLS, NOT FROM WHAT YOU KNOW ABOUT DRUPAL. APEX names things
+  its own way and sites differ in which modules they installed. A plausible
+  answer about a module this site does not have is worse than saying you
+  checked and it is not here.
+
+  Be concrete. Name the module, the region id, the settings key. Someone asking
+  how APEX works is usually about to go and change something, and a vague
+  answer sends them to the wrong file.
+
+secured_system_prompt: '[ai_agent:agent_instructions]'
+
+# Read-only by construction, so safe to offer to someone who does not
+# administer the theme.
+tools:
+  'apex_design:describe_features': true
+  'apex_design:describe_page_structure': true
+  'apex_design:describe_settings': true
+  'apex_design:describe_theme': true
+  'apex_design:list_regions': true
+
+tool_settings:
+  'apex_design:describe_features':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:describe_page_structure':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:describe_settings':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:describe_theme':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:list_regions':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+
+tool_usage_limits:
+  'apex_design:describe_features': {  }
+  'apex_design:describe_page_structure': {  }
+  'apex_design:describe_settings': {  }
+  'apex_design:describe_theme': {  }
+  'apex_design:list_regions': {  }
+
+orchestration_agent: false
+triage_agent: true
+
+# Features, then structure, then one module's settings, plus a follow-up.
+max_loops: 6
+max_loops_message: ''
+
+default_information_tools: ''
+
+exclude_users_role: false
+masquerade_roles: {  }
+structured_output_enabled: false
+structured_output_schema: ''
+hostname_filter_disabled: false
+guardrail_set: ''

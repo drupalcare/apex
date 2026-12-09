@@ -1,0 +1,6 @@
+category: color_and_schemes
+docs: 'https://docs.flashwebcenter.com/apex-theme/live-color-editor'
+features:
+  - id: live_color_editor
+    label: 'Live color editor'
+    description: 'A floating panel on the front end where an administrator changes region colors and sees the result at once.'

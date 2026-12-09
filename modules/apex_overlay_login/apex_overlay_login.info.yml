@@ -1,0 +1,11 @@
+name: 'APEX Overlay Login'
+type: module
+description: 'Provides a configurable overlay login block with accessibility support, focus trap, and screen reader announcements.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  - drupal:user
+  - drupal:block

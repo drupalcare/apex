@@ -1,0 +1,50 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Date strip
+description: |
+  A <nav> with a list of day links (Today, Tomorrow, then weekday and day
+  number). The link for the day in the current request carries
+  aria-current="true". Renders nothing without items. Its CSS is NOT
+  co-located; the template attaches apex_widgets/date-strip only when
+  `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - items
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    label:
+      type: string
+      title: Label
+      description: Accessible name of the navigation; "Choose a day" when empty.
+    items:
+      type: array
+      title: Days
+      items:
+        type: object
+        required: [label, date, url]
+        properties:
+          label:
+            type: string
+          date:
+            type: string
+            description: The day as YYYY-MM-DD.
+          url:
+            type: string
+          current:
+            type: boolean
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

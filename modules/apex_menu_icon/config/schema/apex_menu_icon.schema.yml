@@ -1,0 +1,22 @@
+apex_menu_icon.settings:
+  type: config_object
+  label: 'APEX Menu Icon settings'
+  mapping:
+    default_position:
+      type: string
+      label: 'Default icon position'
+    default_size:
+      type: integer
+      label: 'Default icon size'
+    icon_gap:
+      type: integer
+      label: 'Gap between icon and text'
+    enable_transitions:
+      type: boolean
+      label: 'Enable icon transitions'
+    enabled_menus:
+      type: sequence
+      label: 'Enabled menus'
+      sequence:
+        type: string
+        label: 'Menu name'

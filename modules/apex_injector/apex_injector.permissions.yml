@@ -1,0 +1,4 @@
+administer apex code injection:
+  title: 'Administer APEX code injection'
+  description: 'Add custom CSS and JavaScript that runs on every page of the site. This grants the ability to execute arbitrary code in every visitor''s browser and is equivalent to full control of the site — grant only to fully trusted administrators.'
+  restrict access: true

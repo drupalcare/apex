@@ -1,0 +1,18 @@
+# Silk Elegance -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in silk-elegance--light.css beside this file.
+#
+# Polarity is light, using APEX's own vocabulary (SchemeMode).
+id: silk-elegance--light
+name: 'Silk Elegance'
+category: elegant-whites-and-neutrals
+mode: light
+description: 'Soft silk whites with pale green accents, light in every band.'
+palette:
+  primary: '#e6eae0'
+  secondary: '#455136'
+  accent: '#cdd6c1'
+  ink_light: '#fffffe'
+  ink_dark: '#2b3222'

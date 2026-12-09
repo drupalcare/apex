@@ -1,0 +1,18 @@
+# Azure Flame -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in azure-flame--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: azure-flame--dark
+name: 'Azure Flame'
+category: bold-and-dramatic-colors
+mode: dark
+description: 'Royal blue laid over near-black, with azure links carrying the accent.'
+palette:
+  primary: '#050619'
+  secondary: '#2b36d0'
+  accent: '#2b36d0'
+  ink_light: '#dfe1f9'
+  ink_dark: '#02030b'

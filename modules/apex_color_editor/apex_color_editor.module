@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * APEX Color Editor module.
+ *
+ * Provides the live region color editor UI for administrators.
+ * Color infrastructure (field definitions, sanitizer, CSS pipeline)
+ * is provided by apex_color; this module adds the admin editing UI.
+ *
+ * Hook implementations are in src/Hook/ApexColorEditorHooks.php
+ * using Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * Theme settings form integration uses event subscribers.
+ * See src/EventSubscriber/ThemeSettingsSubscriber.php.
+ */
+
+declare(strict_types=1);

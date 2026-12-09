@@ -1,0 +1,47 @@
+# Schema for apex_tabs theme settings (stored in apex_theme.settings).
+# Config keys follow naming: tabs__{feature}[_{type}]
+# @see docs/requirements/naming.md
+
+apex_apex_tabs.theme_settings:
+  type: mapping
+  mapping:
+    tabs__style_value:
+      type: string
+      label: 'Primary tab style'
+      default_value: 'default'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'pills'
+            - 'underline'
+            - 'minimal'
+            - 'boxed'
+            - 'aurora'
+            - 'neon'
+            - 'whisper'
+    tabs__secondary_style_value:
+      type: string
+      label: 'Secondary tab style'
+      default_value: 'default'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'pills'
+            - 'underline'
+            - 'minimal'
+            - 'boxed'
+            - 'aurora'
+            - 'neon'
+            - 'whisper'
+    tabs__align_value:
+      type: string
+      label: 'Tab alignment'
+      default_value: 'start'
+      constraints:
+        Choice:
+          choices:
+            - 'start'
+            - 'justify'
+            - 'end'

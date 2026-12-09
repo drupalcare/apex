@@ -1,0 +1,175 @@
+/**
+ * @file
+ * Theme settings > Messages > Appearance: the four designs as picture cards.
+ *
+ * Editing-interface chrome inside the admin theme, so UN-LAYERED (as
+ * apex_patterns' picker): a layered rule loses to the admin theme's
+ * un-layered form CSS.
+ *
+ * Scoped to the radios fieldset (`fieldset.apex-msg-design__options`, the
+ * element's #attributes): radios render in a fieldset, which never prints
+ * #wrapper_attributes. The radio stays native and keyboard operable but is
+ * visually hidden inside the card, so admin switch styling (Selectify's
+ * `input.selectify-radio`) never shows there; the label covers the whole card
+ * so a click anywhere selects it. Selected = thicker border AND a check mark,
+ * never color alone; keyboard focus = outline on the card. The pictures are
+ * decorative (the name is the label); with Dark ticked they switch to the
+ * dark pictures (:has(), no JS).
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* The picker's own values, in one place. Admin chrome: apex_theme's tokens
+   are not loaded under the admin theme, so the picker declares its own. */
+fieldset.apex-msg-design__options {
+  --apex-msg-picker-line: 1px;
+  --apex-msg-picker-line-checked: 3px;
+  --apex-msg-picker-border: #8e929c;
+  --apex-msg-picker-mark-fg: #fff;
+  --apex-msg-picker-mark-bg: #222330;
+  --apex-msg-picker-focus-offset: 2px;
+}
+
+fieldset.apex-msg-design__options :has(> .apex-msg-design__option) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0.75rem;
+  border: var(--apex-msg-picker-line) solid var(--apex-msg-picker-border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option::before {
+  display: block;
+  aspect-ratio: 8 / 5;
+  margin-block-end: 0.5rem;
+  content: "";
+  border-radius: 0.25rem;
+  background: center / cover no-repeat;
+}
+
+/* The native radio: focusable and announced, not painted. */
+fieldset.apex-msg-design__options .apex-msg-design__option input[type="radio"] {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  width: var(--apex-msg-picker-line);
+  min-width: 0;
+  height: var(--apex-msg-picker-line);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option label {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+}
+
+/* The label's hit area covers the whole card. */
+fieldset.apex-msg-design__options .apex-msg-design__option label::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option label::after {
+  display: none;
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option .form-item__description,
+fieldset.apex-msg-design__options .apex-msg-design__option .description {
+  margin: 0.25rem 0 0;
+  padding: 0;
+}
+
+/* Pictures of the real rendered messages (one status, one error). */
+fieldset.apex-msg-design__options .apex-msg-design__option--editorial::before {
+  background-image: url("../../images/messages/editorial-light.png");
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option--product::before {
+  background-image: url("../../images/messages/product-light.png");
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option--structured::before {
+  background-image: url("../../images/messages/structured-light.png");
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option--classic::before {
+  background-image: url("../../images/messages/classic-light.png");
+}
+
+form:has(input[name="form__msg_dark_on"]:checked) fieldset.apex-msg-design__options .apex-msg-design__option--editorial::before {
+  background-image: url("../../images/messages/editorial-dark.png");
+}
+
+form:has(input[name="form__msg_dark_on"]:checked) fieldset.apex-msg-design__options .apex-msg-design__option--product::before {
+  background-image: url("../../images/messages/product-dark.png");
+}
+
+form:has(input[name="form__msg_dark_on"]:checked) fieldset.apex-msg-design__options .apex-msg-design__option--structured::before {
+  background-image: url("../../images/messages/structured-dark.png");
+}
+
+form:has(input[name="form__msg_dark_on"]:checked) fieldset.apex-msg-design__options .apex-msg-design__option--classic::before {
+  background-image: url("../../images/messages/classic-dark.png");
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option:has(input:checked) {
+  padding: calc(0.75rem + var(--apex-msg-picker-line) - var(--apex-msg-picker-line-checked));
+  border: var(--apex-msg-picker-line-checked) solid currentcolor;
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option:has(input:checked)::after {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  /* Decorative: the checked radio already says it. Empty alt text. */
+  content: "\2713" / "";
+  padding: 0 0.4rem;
+  color: var(--apex-msg-picker-mark-fg);
+  border-radius: 1rem;
+  background: var(--apex-msg-picker-mark-bg);
+  font-weight: 700;
+}
+
+fieldset.apex-msg-design__options .apex-msg-design__option:has(input:focus-visible) {
+  outline: var(--apex-msg-picker-line-checked) solid var(--apex-msg-picker-mark-bg);
+  outline-offset: var(--apex-msg-picker-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+@media (prefers-contrast: more) {
+  fieldset.apex-msg-design__options .apex-msg-design__option {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  /* Admin form: nothing to print differently. */
+}
+
+@media (forced-colors: active) {
+  fieldset.apex-msg-design__options .apex-msg-design__option:has(input:checked) {
+    border-color: Highlight;
+  }
+
+  fieldset.apex-msg-design__options .apex-msg-design__option:has(input:focus-visible) {
+    outline-color: Highlight;
+  }
+}

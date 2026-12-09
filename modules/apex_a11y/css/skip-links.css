@@ -1,0 +1,138 @@
+/**
+ * @file
+ * Skip links styling for APEX accessibility.
+ *
+ * Skip links are hidden by default but become visible when focused,
+ * allowing keyboard users to quickly navigate to main content areas.
+ */
+
+@layer apex.base {
+
+/**
+ * Skip link base styling.
+ * Uses .focusable class to show on focus while keeping visually-hidden default.
+ */
+.apex-skip-link {
+  position: absolute;
+  inset-inline-start: -10000px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  z-index: var(--apex-z-skip-link);
+}
+
+/**
+ * Skip link visible state on focus.
+ * Uses region variables for consistent theming.
+ *
+ * `position: fixed` is currently inert: two `!important` rules set
+ * `position: static` on the focused link and outrank this one.
+ *   .visually-hidden.focusable:active, :focus-within  (unlayered)
+ *     core/modules/system/css/components/hidden.module.css:39
+ *   .visually-hidden:focus, .sr-only:focus  (@layer apex.reset)
+ *     themes/apex_theme/css/base/apex-normalize.css:147
+ * `!important` inverts layer order, so the earlier `apex.reset` layer wins
+ * and `!important` here cannot help; the theme's reset is intentional
+ * (apex-normalize.css:18-22). The feature still works (reveal on focus, focus
+ * moves to the landmark; see SkipLinkFocusRevealTest); only the viewport pin
+ * is lost. The declaration is kept to state the intent.
+ */
+.apex-skip-link:focus,
+.apex-skip-link:active {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: auto;
+  block-size: auto;
+  overflow: visible;
+  padding-block: var(--apex-space-xs);
+  padding-inline: var(--apex-space-m);
+  background-color: var(--r-background);
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  text-decoration: none;
+  border: var(--apex-border-thick) solid var(--r-link);
+  border-radius: 0;
+  border-end-end-radius: var(--apex-radius-md);
+  box-shadow: var(--apex-shadow-md);
+  outline: var(--apex-focus-ring-width) solid transparent;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/**
+ * Skip link focus ring for high visibility.
+ */
+.apex-skip-link:focus {
+  outline: var(--apex-border-thick) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/**
+ * Skip link hover state.
+ */
+.apex-skip-link:hover {
+  background-color: var(--r-button-background);
+  color: var(--r-button-text);
+}
+
+/**
+ * Skip anchor targets - invisible anchor points in content.
+ */
+.apex-skip-target {
+  position: absolute;
+  outline: none;
+}
+
+/**
+ * Focus visible indicator for skip anchor targets.
+ * Brief highlight when user lands on the target.
+ */
+.apex-skip-target:focus {
+  outline: var(--apex-focus-ring-width) dashed var(--r-link);
+  outline-offset: var(--apex-px4);
+}
+
+/**
+ * High contrast mode support.
+ */
+@media (prefers-contrast: more) {
+  .apex-skip-link:focus,
+  .apex-skip-link:active {
+    border-width: var(--apex-border-heavy);
+    border-color: currentcolor;
+  }
+}
+
+/**
+ * Reduced motion - disable transitions.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-skip-link {
+    transition: none;
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast) - use system colors.
+ */
+@media (forced-colors: active) {
+  .apex-skip-link:focus,
+  .apex-skip-link:active {
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/**
+ * Print styles - hide skip links.
+ */
+@media print {
+  .apex-skip-link {
+    display: none;
+  }
+}
+
+} /* end @layer apex.base */

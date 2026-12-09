@@ -1,0 +1,44 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Color Editor button
+description: |
+  Admin-only trigger button for the Live Region Color Editor panel.
+  Single-instance per page (renders id="apex-color-button"), rendered
+  server-side by ApexColorEditorHooks::pageBottom() behind the same
+  gate as the editor library. The panel itself, the click handler and
+  the drupalSettings payload belong to the separate
+  apex_color_editor/live-editor library, which depends on this
+  component's library so the button CSS is guaranteed to load
+  alongside the panel CSS that lays out around it.
+
+  Callers pass untranslated source strings for label and aria_label;
+  the component Twig runs them through |t.
+status: experimental
+
+props:
+  type: object
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Extra attributes on the button element.
+
+    label:
+      type: string
+      title: Button label
+      description: |
+        Visible text next to the icon. Passed as an untranslated source
+        string; component runs it through |t.
+      default: Color Editor
+
+    aria_label:
+      type: string
+      title: Accessible label
+      description: |
+        Used as aria-label on the button. Passed as an untranslated
+        source string; component runs it through |t.
+      default: Open Color Editor
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

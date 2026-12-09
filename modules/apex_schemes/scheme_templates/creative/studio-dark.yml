@@ -1,0 +1,24 @@
+# Studio Dark — creative
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: studio-dark
+name: 'Studio Dark'
+category: creative
+description: |
+  Slate blue headings, amber links and a coral button.
+
+curator:
+  palette:
+    primary:       '#005a72'   # slate blue — headings, ground tint
+    secondary:     '#d18e35'   # amber — links
+    accent:        '#e5405c'   # coral — buttons
+    ink_light:     '#e5f1f5'   # ink on dark grounds
+    ink_dark:      '#111c21'   # ink on light grounds
+
+  tags:
+    mood: ['dramatic', 'sharp']
+    style: ['gallery']
+    saturation: ['vibrant']
+    use_case: ['portfolio', 'studio']

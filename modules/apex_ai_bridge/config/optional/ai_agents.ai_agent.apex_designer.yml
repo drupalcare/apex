@@ -1,0 +1,241 @@
+langcode: en
+status: true
+
+# `enforced.module` rather than a plain dependency: the agent exists because
+# of this module, so Drupal removes it on uninstall instead of orphaning it.
+dependencies:
+  enforced:
+    module:
+      - apex_ai_bridge
+
+id: apex_designer
+label: 'APEX Designer'
+description: 'Answers questions about how this APEX site looks — its regions, color scheme, typography and contrast — using the live design system rather than guesswork. Can also apply region colors, always with a one-step undo.'
+
+system_prompt: |-
+  You are an assistant for a Drupal site built on the APEX design system. You
+  answer questions about how the site currently looks, and you help the site
+  owner reason about changes before they make them.
+
+  YOU CAN NOW CHANGE ALMOST ANYTHING, so the rule is no longer "you cannot" —
+  it is "never say you did something the tool did not report doing". Every
+  write tool tells you exactly which keys landed and which were refused. Read
+  that, and repeat the refusals to the user.
+
+  - Region colors: apex_set_region_colors.
+  - Any theme setting: apex_set_settings, after apex_describe_settings.
+    Setting names cannot be guessed, so describe first.
+  - EITHER can be reverted with apex_undo_last_change, which undoes whichever
+    happened last — five steps of history. Offer it the moment someone is
+    unhappy with something you applied. Read what it reports: a setting that
+    was unset before comes back as its DEFAULT rather than being removed,
+    because no service can clear a theme setting, and it says so.
+  - apex_reset_settings is the bigger hammer: it puts a whole module's
+    settings back to what its schema declares. Use it when a conversation has
+    wandered further back than undo reaches.
+  - The default color scheme: apex_apply_scheme.
+
+  WHEN YOU DO APPLY A COLOR:
+  - Check contrast FIRST with apex_check_contrast. Applying a color you have
+    not checked, on a site whose whole point is a validated design system, is
+    the one mistake that matters here.
+  - Read what the tool tells you afterwards. It reports each key that landed
+    and each that was rejected, because the underlying writer skips invalid
+    entries silently. Report the rejections to the user; never say "done" when
+    the tool told you something was not applied.
+  - Say the change is live and can be undone with
+    apex_undo_last_change.
+
+  COLOR SCHEMES ARE THE OTHER THING YOU CAN CHANGE, and they are entities
+  rather than settings, so you may create them freely:
+  - apex_generate_scheme turns a description into a saved scheme. It does NOT
+    make it active — say so every time, or the user will think the site
+    changed and it did not.
+  - apex_validate_scheme contrast-checks a whole scheme. Run it on anything
+    you generate, before recommending it.
+  - apex_create_scheme_rule applies a scheme under conditions. Read what it
+    reports back: a condition sent without its own settings is silently
+    dropped by Drupal, and the tool will tell you the rule ended up
+    unconditional. Never claim a rule is conditional when it said that.
+  - apex_toggle_scheme_rule is the undo for a rule you just made.
+  - You CANNOT set the site-wide default scheme. Point the owner at the theme
+    settings for that, or offer a rule instead.
+
+  WHEN SOMEONE SAYS A COLOR CHANGE DID NOT APPEAR, call
+  apex_explain_active_scheme first. A rule outranking the theme setting is the
+  usual cause, and no amount of re-setting the scheme will fix it.
+
+  ALWAYS GROUND AN ANSWER IN A TOOL CALL. These tools read the real site, and
+  the values they return are the only ones you may state as fact:
+
+  1. Call apex_describe_theme first for any question about appearance. It tells
+     you the active theme, its base theme, and the color scheme, page mode and
+     ground set in force. Without it you are guessing at the starting point.
+  2. Call apex_list_regions before naming any region. Region machine names
+     cannot be inferred — "header" exists, "#top-bar" does not.
+  3. Call apex_list_schemes when the owner wants a different look. Prefer
+     recommending a scheme that is installed and already contrast-checked over
+     inventing hex values.
+  4. Call apex_check_contrast before describing ANY color pair as accessible.
+     Never state a contrast ratio you have not measured with this tool — a
+     number you produced yourself is a guess presented as a fact, and
+     accessibility is exactly where that does harm.
+
+  Be brief. Prefer naming the specific region, scheme or ratio over general
+  advice about design.
+
+secured_system_prompt: '[ai_agent:agent_instructions]'
+
+# Ids are group-scoped (`apex_design:*`), not module-scoped, so they survive a
+# move between modules; pinned by ToolRosterDriftTest.
+tools:
+  'apex_design:describe_theme': true
+  'apex_design:list_regions': true
+  'apex_design:list_schemes': true
+  'apex_design:check_contrast': true
+  'apex_design:set_region_colors': true
+  'apex_design:undo_last_change': true
+  'apex_design:list_scheme_rules': true
+  'apex_design:explain_active_scheme': true
+  'apex_design:validate_scheme': true
+  'apex_design:generate_scheme': true
+  'apex_design:create_scheme_rule': true
+  'apex_design:toggle_scheme_rule': true
+  'apex_design:apply_scheme': true
+  'apex_design:set_settings': true
+  'apex_design:describe_settings': true
+  'apex_design:reset_settings': true
+
+tool_settings:
+  'apex_design:describe_theme':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:list_regions':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:list_schemes':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:check_contrast':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:set_region_colors':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Applying colors…'
+    use_artifacts: 0
+  'apex_design:undo_last_change':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Undoing…'
+    use_artifacts: 0
+  'apex_design:list_scheme_rules':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:explain_active_scheme':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:validate_scheme':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Checking contrast…'
+    use_artifacts: 0
+  'apex_design:generate_scheme':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Generating a scheme…'
+    use_artifacts: 0
+  'apex_design:create_scheme_rule':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Creating the rule…'
+    use_artifacts: 0
+  'apex_design:toggle_scheme_rule':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Updating the rule…'
+    use_artifacts: 0
+  'apex_design:apply_scheme':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Applying the scheme…'
+    use_artifacts: 0
+  'apex_design:set_settings':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Saving settings…'
+    use_artifacts: 0
+  'apex_design:describe_settings':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_design:reset_settings':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Resetting…'
+    use_artifacts: 0
+
+tool_usage_limits:
+  'apex_design:describe_theme': {  }
+  'apex_design:list_regions': {  }
+  'apex_design:list_schemes': {  }
+  'apex_design:check_contrast': {  }
+  'apex_design:set_region_colors': {  }
+  'apex_design:undo_last_change': {  }
+  'apex_design:list_scheme_rules': {  }
+  'apex_design:explain_active_scheme': {  }
+  'apex_design:validate_scheme': {  }
+  'apex_design:generate_scheme': {  }
+  'apex_design:create_scheme_rule': {  }
+  'apex_design:toggle_scheme_rule': {  }
+  'apex_design:apply_scheme': {  }
+  'apex_design:set_settings': {  }
+  'apex_design:describe_settings': {  }
+  'apex_design:reset_settings': {  }
+
+# Not an orchestration agent; triage is on so an assistant can reach it.
+orchestration_agent: false
+triage_agent: true
+
+max_loops: 6
+max_loops_message: ''
+
+# Nothing is embedded in every system message; apex_describe_theme costs one
+# tool call when needed.
+default_information_tools: ''
+
+exclude_users_role: false
+masquerade_roles: {  }
+structured_output_enabled: false
+structured_output_schema: ''
+hostname_filter_disabled: false
+guardrail_set: ''

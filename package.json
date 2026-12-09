@@ -1,0 +1,25 @@
+{
+  "name": "apex-design-system",
+  "version": "1.0.0",
+  "description": "APEX Design System for Drupal 11.3+ - CSS and JS linting",
+  "private": true,
+  "scripts": {
+    "lint:css": "stylelint '**/*.css' --ignore-path .gitignore --ignore-path .stylelintignore",
+    "lint:css:fix": "stylelint '**/*.css' --fix --ignore-path .gitignore --ignore-path .stylelintignore",
+    "lint:js": "eslint '**/*.js' --ignore-path .gitignore",
+    "lint:js:fix": "eslint '**/*.js' --fix --ignore-path .gitignore",
+    "lint:libraries": "node scripts/lint-libraries.js",
+    "lint": "npm run lint:css && npm run lint:js && npm run lint:libraries",
+    "lint:fix": "npm run lint:css:fix && npm run lint:js:fix",
+    "test": "npm run lint"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "stylelint": "^16.2.0",
+    "stylelint-config-standard": "^36.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

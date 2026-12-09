@@ -1,0 +1,136 @@
+block.settings.apex_copyright_block:
+  type: block_settings
+  label: 'Copyright block settings'
+  mapping:
+    copyright__text:
+      type: string
+      label: 'Copyright text'
+    copyright__start_year:
+      type: string
+      label: 'Start year'
+    copyright__auto_year_on:
+      type: boolean
+      label: 'Auto-update year'
+    copyright__organization_name:
+      type: string
+      label: 'Organization name'
+    copyright__organization_url:
+      type: string
+      label: 'Organization URL'
+    copyright__legal_links:
+      type: sequence
+      label: 'Legal links'
+      sequence:
+        type: mapping
+        mapping:
+          type:
+            type: string
+            label: 'Link type'
+          label:
+            type: string
+            label: 'Link label'
+          url:
+            type: string
+            label: 'Link URL'
+          weight:
+            type: integer
+            label: 'Weight'
+          enabled:
+            type: boolean
+            label: 'Enabled'
+          new_tab:
+            type: boolean
+            label: 'Open in new tab'
+    copyright__use_formatted_on:
+      type: boolean
+      label: 'Use formatted text for branding'
+    copyright__formatted_text:
+      type: mapping
+      label: 'Formatted branding text'
+      mapping:
+        value:
+          type: string
+          label: 'Text value'
+        format:
+          type: string
+          label: 'Text format'
+    copyright__powered_by_text:
+      type: string
+      label: 'Powered by text'
+    copyright__developer_name:
+      type: string
+      label: 'Developer name'
+    copyright__developer_url:
+      type: string
+      label: 'Developer URL'
+    copyright__show_logo_on:
+      type: boolean
+      label: 'Show logo'
+    copyright__layout:
+      type: string
+      label: 'Layout'
+      # Mirrors CopyrightDefaults::VOCABULARIES; CopyrightBlockTest pins both.
+      constraints:
+        Choice:
+          choices:
+            - 'inline'
+            - 'stacked'
+            - 'two-column'
+    copyright__separator:
+      type: string
+      label: 'Separator'
+      # Mirrors CopyrightDefaults::VOCABULARIES; CopyrightBlockTest pins both.
+      constraints:
+        Choice:
+          choices:
+            - '|'
+            - '•'
+            - '-'
+            - '/'
+            - ' '
+            - 'none'
+    copyright__alignment:
+      type: string
+      label: 'Alignment'
+      # Mirrors CopyrightDefaults::VOCABULARIES; CopyrightBlockTest pins both.
+      constraints:
+        Choice:
+          choices:
+            - 'left'
+            - 'center'
+            - 'right'
+    copyright__collapse_breakpoint:
+      type: integer
+      label: 'Collapse breakpoint'
+      # YAML cannot read a PHP constant, so these literals copy
+      # CopyrightDefaults::MIN_BREAKPOINT / ::MAX_BREAKPOINT;
+      # CopyrightBreakpointRangeDriftTest keeps them in sync.
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+    copyright__show_icons_on:
+      type: boolean
+      label: 'Show icons'
+    copyright__extra_classes:
+      type: string
+      label: 'Extra CSS classes'
+    copyright__schema_org_enabled_on:
+      type: boolean
+      label: 'Enable Schema.org'
+    copyright__schema_org_type:
+      type: string
+      label: 'Organization type'
+      # Mirrors CopyrightDefaults::VOCABULARIES; CopyrightBlockTest pins both.
+      constraints:
+        Choice:
+          choices:
+            - 'Organization'
+            - 'Corporation'
+            - 'LocalBusiness'
+            - 'NGO'
+            - 'EducationalOrganization'
+            - 'GovernmentOrganization'
+    copyright__business_registration:
+      type: string
+      label: 'Business registration'

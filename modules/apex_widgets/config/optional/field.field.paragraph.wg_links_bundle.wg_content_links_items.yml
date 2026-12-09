@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_links_items
+    - paragraphs.paragraphs_type.wg_links_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_links_bundle.wg_content_links_items
+field_name: wg_content_links_items
+entity_type: paragraph
+bundle: wg_links_bundle
+label: Entries
+description: 'Each entry is a label, an optional link, an optional note and an optional tone.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_entry

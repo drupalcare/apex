@@ -1,0 +1,11 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Copyright module.
+ *
+ * Hook implementations are in src/Hook/ApexCopyrightHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ */
+
+declare(strict_types=1);

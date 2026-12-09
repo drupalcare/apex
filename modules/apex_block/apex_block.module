@@ -1,0 +1,65 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Block module.
+ *
+ * Provides enhanced block title visibility controls for the APEX theme
+ * and all its sub-themes.
+ *
+ * Hook implementations are in src/Hook/ApexBlockHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * The entity builder callback remains here as it's referenced by string name.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_block\Service\BlockTitleVisibility\BlockTitleVisibilityMigratorInterface;
+use Drupal\block\BlockInterface;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Entity builder callback for block form.
+ *
+ * Saves the visibility mode and heading tag as the block's third-party
+ * settings (`third_party_settings.apex_block`). They used to go into the
+ * plugin `settings`, under a `block.settings.*` schema that replaced the one
+ * core owns. The form elements keep their `settings[...]` names, so only the
+ * storage moved.
+ *
+ * A visibility of 'none' renders no title, so the tag select is hidden for it
+ * (`#states`). Hidden inputs still post, so the tag is reset to
+ * BlockTitleVisibilityMigratorInterface::DEFAULT_TAG rather than stored
+ * (CLAUDE.md rule 27a). DEFAULT_TAG is also what an unset tag renders with.
+ *
+ * Core's `label_display` is not written here: `BlockForm::submitForm()` runs
+ * the plugin submit handler after the entity builders (`BlockForm.php:336`)
+ * and `BlockPluginTrait::submitConfigurationForm()` (`BlockPluginTrait.php:232`)
+ * overwrites it. ApexBlockHooks::syncLabelDisplayValidate() sets it instead.
+ *
+ * Procedural because it is referenced by string name in #entity_builders.
+ *
+ * @param string $entity_type
+ *   The entity type identifier.
+ * @param \Drupal\block\BlockInterface $block
+ *   The block entity being built.
+ * @param array<string, mixed> $form
+ *   The complete form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The current state of the form.
+ */
+function _apex_block_form_entity_builder(string $entity_type, BlockInterface $block, array &$form, FormStateInterface $form_state): void {
+  $visibility = $form_state->getValue(['settings', 'block__title_visibility']);
+  if (isset($visibility)) {
+    $block->setThirdPartySetting('apex_block', 'block__title_visibility', $visibility);
+  }
+
+  $tag = $form_state->getValue(['settings', 'block__title_tag']);
+  if ($visibility === BlockTitleVisibilityMigratorInterface::VISIBILITY_NONE) {
+    $tag = BlockTitleVisibilityMigratorInterface::DEFAULT_TAG;
+  }
+  if (isset($tag)) {
+    $block->setThirdPartySetting('apex_block', 'block__title_tag', $tag);
+  }
+}

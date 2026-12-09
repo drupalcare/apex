@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_bars_layout
+    - paragraphs.paragraphs_type.wg_bars_bundle
+  module:
+    - options
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_bars_bundle.wg_content_bars_layout
+field_name: wg_content_bars_layout
+entity_type: paragraph
+bundle: wg_bars_bundle
+label: 'Layout'
+description: 'Bar table: one bar per row, each against the largest. Proportion bar: one bar split by each row''s share of the total.'
+required: true
+translatable: true
+default_value:
+  -
+    value: table
+default_value_callback: ''
+settings: {  }
+field_type: list_string

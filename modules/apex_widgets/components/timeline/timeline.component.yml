@@ -1,0 +1,47 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Timeline
+description: |
+  Dated milestones as one ordered list, one rule per entry, each with a
+  machine date (<time datetime>), its text and an optional state shown as
+  words. Entries are the shape ApexTimelineFormatter builds. Renders nothing
+  without entries. Its CSS is NOT co-located; the template attaches
+  apex_widgets/timeline only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties (conflict with rule 12b recorded as hand-off D-e).
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - entries
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the <ol>.
+    entries:
+      type: array
+      title: Entries
+      items:
+        type: object
+        required: [text]
+        properties:
+          date:
+            type: string
+          date_label:
+            type: string
+          text:
+            type: string
+          state:
+            type: string
+          state_label:
+            type: string
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

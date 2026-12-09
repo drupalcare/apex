@@ -1,0 +1,12 @@
+view apex patterns:
+  title: 'View the Apex patterns page'
+  description: 'See the page at /apex/patterns that shows every Apex pattern and the modules it needs.'
+  restrict access: false
+view apex pattern library:
+  title: 'View the Apex pattern library'
+  description: 'See the library at /apex/patterns/library with a live sample of every pattern. Separate from the Apex patterns page, so the library can be public without listing the site''s modules. Also needs "View media".'
+  restrict access: false
+insert apex patterns:
+  title: 'Insert Apex patterns'
+  description: 'Add a ready-made pattern section to content the user may already edit. Also needs edit access to that content; the pattern''s sample pictures are added only when the user may also create that media type.'
+  restrict access: false

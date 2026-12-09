@@ -1,0 +1,119 @@
+/**
+ * @file
+ * Admin styles for the APEX color scheme add/edit form.
+ *
+ * Accordion controls, region groups, color field grids and the category
+ * accent borders. Layout only, per the admin-CSS rule — the swatch and
+ * accent colors below are the category legend itself, not chrome.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Color scheme form
+   ========================================================================== */
+
+.accordion-controls {
+  margin-block-end: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.region-group {
+  margin-block-end: 1rem;
+}
+
+.region-group > summary {
+  font-weight: 600;
+}
+
+.apex-color__fields-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.apex-color__fields-grid > * {
+  min-width: 0;
+}
+
+.apex-color__fields-grid .form-item {
+  margin: 0;
+}
+
+/* Category legend swatch colors (admin UI convention; literal colors intentional). */
+.apex-color-legend__color--background {
+  background-color: #2271b1;
+}
+
+.apex-color-legend__color--links {
+  background-color: #00a32a;
+}
+
+.apex-color-legend__color--menu {
+  background-color: #dba617;
+}
+
+.apex-color-legend__color--buttons {
+  background-color: #d63638;
+}
+
+/*
+ * The category accent borders are not restated here: they are owned by
+ * modules/apex/css/admin-color-picker.css, which the `apex_schemes/scheme-form`
+ * library depends on (apex_schemes.libraries.yml:26). The legend swatch colors
+ * above stay here because nothing else declares them.
+ */
+
+.apex-message--warning {
+  margin-block: 1rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 61.9988rem) {
+  .apex-color__fields-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 35.9988rem) {
+  .apex-color__fields-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions in the scheme form. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast overrides needed for the scheme form. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed for the scheme form. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print overrides needed for the scheme form. */
+}

@@ -1,0 +1,56 @@
+/**
+ * @file
+ * APEX Tab Alignment Modifiers.
+ *
+ * Justify: stretch tabs to fill the container width.
+ * End: align tabs to the inline-end.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page .tabs.apex-tabs--align-justify > li {
+  flex: 1;
+  text-align: center;
+}
+
+.apex-page .tabs.apex-tabs--align-justify > li > a {
+  inline-size: 100%;
+  justify-content: center;
+}
+
+.apex-page .tabs.apex-tabs--align-end {
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Container Query - revert justify on narrow regions
+   ========================================================================== */
+
+@container apex-region (max-width: 25rem) {
+  .tabs.apex-tabs--align-justify > li {
+    flex: initial;
+    text-align: start;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions in this file - placeholder for compliance. */
+}
+
+@media (prefers-contrast: more) {
+  /* Alignment modifiers do not affect contrast - placeholder for compliance. */
+}
+
+@media (forced-colors: active) {
+  /* Alignment modifiers do not affect colors - placeholder for compliance. */
+}
+
+@media print {
+  /* Alignment modifiers apply as-is in print - placeholder for compliance. */
+}

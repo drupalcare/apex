@@ -1,0 +1,75 @@
+name: 'APEX Full'
+description: 'Installs all APEX modules and sets the APEX theme as default.'
+type: 'Theme'
+
+install:
+  # ── Foundation ──────────────────────────────────────────────
+  - apex
+  - apex_theme_settings
+  # ── Design system ───────────────────────────────────────────
+  - apex_layout
+  - apex_width
+  - apex_typography
+  - apex_color
+  - apex_color_editor
+  - apex_font
+  - apex_schemes
+  # ── UI controls ─────────────────────────────────────────────
+  - apex_style
+  - apex_form
+  - apex_menu
+  - apex_menu_badge
+  - apex_menu_icon
+  - apex_display
+  # ── Accessibility and navigation ────────────────────────────
+  - apex_a11y
+  - apex_breadcrumb
+  - apex_off_canvas
+  # ── Overlays ────────────────────────────────────────────────
+  - apex_overlay_search
+  - apex_overlay_login
+  # ── Footer ──────────────────────────────────────────────────
+  - apex_copyright
+  - apex_social
+  # ── UX enhancements ─────────────────────────────────────────
+  - apex_back_to_top
+  - apex_animation
+  - apex_preloader
+  - apex_toast
+  # ── Block, layout, and content ──────────────────────────────
+  - apex_block
+  - apex_blueprint
+  - apex_comment
+  - apex_layout_builder
+  # ── Tables and tabs ─────────────────────────────────────────
+  - apex_table
+  - apex_tabs
+  # ── Code injection ──────────────────────────────────────────
+  - apex_injector
+  # ── Search ──────────────────────────────────────────────────
+  - apex_search
+  # ── Region backgrounds ─────────────────────────────────────
+  - apex_region_backgrounds
+  # ── Responsive images ───────────────────────────────────────
+  - apex_responsive_image
+  # ── Performance ─────────────────────────────────────────────
+  - apex_performance
+  # ── Sharing ─────────────────────────────────────────────────
+  - apex_share
+  # ── AI ──────────────────────────────────────────────────────
+  - apex_ai_gateway
+  # ── Theme ───────────────────────────────────────────────────
+  # Installed here because the config action below makes it the default.
+  - apex_theme
+
+config:
+  actions:
+    system.theme:
+      simpleConfigUpdate:
+        default: apex_theme
+
+# apex_menu_badge and apex_menu_icon are included above. They are
+# config-inert on install (no per-menu fields are created); badges
+# and SVG icons are opt-in per menu via the toggle on each menu's
+# edit page. apex-theme-starter still omits them, as the theme does
+# not require them.

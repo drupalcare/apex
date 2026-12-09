@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the APEX Injector module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_injector\Service\Injector\InjectorOptionsProviderInterface;
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Removes the generated code files written by InjectorFileManager; leaving
+ * them would keep admin-authored code publicly downloadable.
+ */
+function apex_injector_uninstall(): void {
+  $directory = InjectorOptionsProviderInterface::DIRECTORY_URI;
+  if (is_dir($directory)) {
+    /** @var \Drupal\Core\File\FileSystemInterface $fileSystem */
+    $fileSystem = \Drupal::service('file_system');
+    $fileSystem->deleteRecursive($directory);
+  }
+}

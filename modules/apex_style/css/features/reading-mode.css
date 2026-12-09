@@ -1,0 +1,66 @@
+/**
+ * @file
+ * Reading mode styles for optimal text readability.
+ *
+ * Sets a maximum text width in ch units for comfortable line lengths
+ * (45-75 characters).
+ *
+ * @package Drupal\apex_style
+ */
+
+/* ==========================================================================
+   APEX Style: Reading Mode
+   Pattern: .apex-style-[component]__[element]--[modifier]
+   ========================================================================== */
+
+/* Reading mode - limit text width for comfortable reading.
+ * Targets long filtered text fields (text_long, text_with_summary).
+ * Excludes comment body fields by using :not() with parent selector.
+ * Only applies in full view mode (class added by preprocess_node).
+ */
+.apex-style-reading-mode.node--view-mode-full .field--type-text-long,
+.apex-style-reading-mode.node--view-mode-full .field--type-text-with-summary {
+  max-width: var(--apex-style-reading-width, 65ch);
+  margin-inline: auto;
+  margin-block: 0;
+}
+
+/* Exclude comment body fields from reading mode.
+ * Comment fields are inside .comment class wrapper.
+ */
+.apex-style-reading-mode.node--view-mode-full .comment .field--type-text-long,
+.apex-style-reading-mode.node--view-mode-full .comment .field--type-text-with-summary {
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Use full width for print layout.
+   -------------------------------------------------------------------------- */
+@media print {
+  .apex-style-reading-mode.node--view-mode-full .field--type-text-long,
+  .apex-style-reading-mode.node--view-mode-full .field--type-text-with-summary {
+    max-width: none;
+  }
+}

@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * The head every APEX standalone page shares: title, description, robots,
+ * canonical, social cards, favicon, structured data and the style sheet links.
+ *
+ * Included by apex-blueprint-page.html.twig and apex-patterns-book.html.twig.
+ *
+ * Available variables:
+ * - title: The full page title, shown in the tab and in social cards.
+ * - site_name: The site's name.
+ * - langcode: The document's language.
+ * - head: description, canonical, logo, favicon and json_ld (pre-escaped
+ *   JSON), from StandaloneDocumentInterface::head().
+ * - style sheets: URLs to link, in order.
+ */
+#}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ head.description }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ head.canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site_name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ head.description }}">
+  <meta property="og:url" content="{{ head.canonical }}">
+  <meta property="og:locale" content="{{ langcode }}">
+  {% if head.logo %}
+    <meta property="og:image" content="{{ head.logo }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ head.description }}">
+  {% if head.favicon %}
+    <link rel="icon" href="{{ head.favicon }}">
+  {% endif %}
+  <script type="application/ld+json">{{ head.json_ld }}</script>
+  {% for url in stylesheets %}
+    <link rel="stylesheet" href="{{ url }}">
+  {% endfor %}

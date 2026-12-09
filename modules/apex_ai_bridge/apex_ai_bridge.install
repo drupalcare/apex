@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the APEX AI Bridge module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_ai_bridge\Service\Snapshot\ChangeSnapshotInterface;
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Deletes the undo stacks ChangeSnapshot keeps in State, one key per theme.
+ * Every theme on disk is covered, not only the installed ones: a stack
+ * written while a theme was installed outlives that theme's uninstall.
+ */
+function apex_ai_bridge_uninstall(): void {
+  \Drupal::service(ChangeSnapshotInterface::class)->purge(
+    array_keys(\Drupal::service('extension.list.theme')->getList())
+  );
+}

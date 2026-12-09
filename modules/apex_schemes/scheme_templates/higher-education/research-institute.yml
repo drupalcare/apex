@@ -1,0 +1,24 @@
+# Research Institute — higher-education
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: research-institute
+name: 'Research Institute'
+category: higher-education
+description: |
+  Deep teal headings, blue links and a amber button.
+
+curator:
+  palette:
+    primary:       '#005051'   # deep teal — headings, ground tint
+    secondary:     '#437eb9'   # blue — links
+    accent:        '#f68c11'   # amber — buttons
+    ink_light:     '#e4f2f1'   # ink on dark grounds
+    ink_dark:      '#101d1d'   # ink on light grounds
+
+  tags:
+    mood: ['precise', 'serious']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['research', 'institute']

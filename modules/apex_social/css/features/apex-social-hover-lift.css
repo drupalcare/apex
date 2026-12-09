@@ -1,0 +1,85 @@
+/**
+ * @file
+ * APEX Social - Lift hover effect.
+ *
+ * Translates the icon upward and adds a shadow on hover/focus.
+ *
+ * BEM: .apex-social--hover-lift
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Lift Hover
+   ========================================================================== */
+
+/* The lift distance plus its small shadow. */
+/* Two classes: outranks the default on .apex-social whatever the load order. */
+.apex-social.apex-social--hover-lift {
+  --apex-social-hover-reach: var(--apex-space-2xs);
+}
+
+.apex-social--hover-lift .apex-social__link {
+  transition: transform var(--apex-transition-slow),
+              opacity var(--apex-social-transition),
+              box-shadow var(--apex-transition-slow);
+}
+
+.apex-social--hover-lift .apex-social__link:hover,
+.apex-social--hover-lift .apex-social__link:focus-visible {
+  transform: translateY(calc(-1 * var(--apex-space-3xs)));
+  box-shadow: var(--apex-shadow-sm);
+}
+
+.apex-social--hover-lift .apex-social__link:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-social--hover-lift .apex-social__link {
+    transition: none;
+  }
+
+  .apex-social--hover-lift .apex-social__link:hover,
+  .apex-social--hover-lift .apex-social__link:focus-visible {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-social--hover-lift .apex-social__link:hover,
+  .apex-social--hover-lift .apex-social__link:focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-social--hover-lift .apex-social__link:hover,
+  .apex-social--hover-lift .apex-social__link:focus-visible {
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--hover-lift .apex-social__link {
+    transform: none;
+    box-shadow: none;
+  }
+}

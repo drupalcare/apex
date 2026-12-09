@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * APEX Region Backgrounds module.
+ *
+ * Hook implementations live in src/Hook/ApexRegionBackgroundsHooks.php
+ * using Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * Theme settings form integration uses an event subscriber; see
+ * src/EventSubscriber/ThemeSettingsSubscriber.php.
+ *
+ * All logic is in services, hooks, and event subscribers; this file exists
+ * only as a Drupal module marker.
+ */
+
+declare(strict_types=1);

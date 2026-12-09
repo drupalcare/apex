@@ -1,0 +1,50 @@
+/**
+ * @file
+ * pb-sl-stat-strip -- the stat-strip family.
+ */
+
+/* cspell:ignore nums */
+
+.paragraphs-bundles.pb-sl-stat-strip {
+  .pb-grid__wrapper {
+    gap: var(--pb-sl-gap);
+  }
+
+  .pb-icon__inner {
+    border: 0;
+    background: none;
+    text-align: center;
+    padding-block: var(--pb-sl-gap);
+  }
+
+  .pb-icon__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  .pb-icon__header .icon-wrapper {
+    order: -1;
+  }
+
+  .pb-icon .pb-content__title {
+    font-size: var(--apex-text-4xl);
+    font-weight: var(--apex-font-bold);
+    letter-spacing: var(--pb-sl-tracking-snug);
+    line-height: var(--apex-leading-none);
+    font-variant-numeric: tabular-nums;
+    margin-block: 0;
+  }
+
+  .pb-icon .field--name-pb-content-body {
+    font-size: var(--apex-text-2xs);
+    text-transform: uppercase;
+    letter-spacing: var(--apex-tracking-wider);
+    opacity: 0.75;
+  }
+
+  .field--name-pb-content-body p {
+    margin: 0;
+  }
+}

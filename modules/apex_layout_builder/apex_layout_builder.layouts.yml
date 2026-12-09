@@ -1,0 +1,91 @@
+apex_1col:
+  label: 'APEX: One Column'
+  category: 'APEX: 1 Column'
+  class: '\Drupal\apex_layout_builder\Plugin\Layout\ApexLayoutBase'
+  template: templates/layout/apex-1col
+  library: apex_layout_builder/layouts
+  icon_map:
+    - [content]
+  regions:
+    content:
+      label: Content
+
+apex_2col:
+  label: 'APEX: Two Column'
+  category: 'APEX: 2 Columns'
+  class: '\Drupal\apex_layout_builder\Plugin\Layout\ApexTwoColumnLayout'
+  template: templates/layout/apex-2col
+  library: apex_layout_builder/layouts
+  icon_map:
+    - [first, second]
+  regions:
+    first:
+      label: First
+    second:
+      label: Second
+
+apex_3col:
+  label: 'APEX: Three Column'
+  category: 'APEX: 3 Columns'
+  class: '\Drupal\apex_layout_builder\Plugin\Layout\ApexThreeColumnLayout'
+  template: templates/layout/apex-3col
+  library: apex_layout_builder/layouts
+  icon_map:
+    - [first, second, third]
+  regions:
+    first:
+      label: First
+    second:
+      label: Second
+    third:
+      label: Third
+
+apex_4col:
+  label: 'APEX: Four Column'
+  category: 'APEX: 4 Columns'
+  class: '\Drupal\apex_layout_builder\Plugin\Layout\ApexFourColumnLayout'
+  template: templates/layout/apex-4col
+  library: apex_layout_builder/layouts
+  icon_map:
+    - [first, second, third, fourth]
+  regions:
+    first:
+      label: First
+    second:
+      label: Second
+    third:
+      label: Third
+    fourth:
+      label: Fourth
+
+apex_card:
+  label: 'APEX: Card'
+  category: 'APEX: Cards'
+  class: '\Drupal\apex_layout_builder\Plugin\Layout\ApexLayoutBase'
+  template: templates/layout/apex-card
+  library: apex_layout_builder/layouts
+  icon_map:
+    - [header]
+    - [content]
+    - [footer]
+  regions:
+    header:
+      label: Header
+    content:
+      label: Content
+    footer:
+      label: Footer
+
+apex_card_horizontal:
+  label: 'APEX: Card Horizontal'
+  category: 'APEX: Cards'
+  class: '\Drupal\apex_layout_builder\Plugin\Layout\ApexLayoutBase'
+  template: templates/layout/apex-card-horizontal
+  library: apex_layout_builder/layouts
+  icon_map:
+    - [media, content]
+  regions:
+    media:
+      label: Media
+    content:
+      label: Content

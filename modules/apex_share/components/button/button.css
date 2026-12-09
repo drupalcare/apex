@@ -1,0 +1,102 @@
+/**
+ * @file
+ * apex_share:button SDC styles.
+ *
+ * Per-button rules: item, link (with :focus-visible), icon and SVG sizing,
+ * label. Rules that depend on `<nav>`-level modifier state live in
+ * components/bar/bar.css and css/features/.
+ */
+
+@layer apex.components {
+.apex-share__item {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.apex-share__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apex-space-3xs);
+  min-inline-size: var(--apex-share-min-target);
+  min-block-size: var(--apex-share-min-target);
+  padding: var(--apex-space-3xs);
+  color: var(--r-text, CanvasText);
+  font: inherit;
+  font-size: var(--apex-text-xs);
+  text-decoration: none;
+  background: transparent;
+  border: 0 none;
+  border-radius: var(--apex-radius-sm);
+  box-shadow: 0 0 0 0 transparent;
+  cursor: pointer;
+  transition: transform var(--apex-share-transition),
+              opacity var(--apex-share-transition),
+              box-shadow var(--apex-share-transition);
+}
+
+/* Raised while hovered or focused: its glow then paints over its neighbours,
+   and its tooltip (::after) clears a menu placed before it, which sits in a
+   raised layer of its own (apex_menu .apex-menu__inner). Only while active,
+   so an icon never covers a menu's dropdown at rest. */
+.apex-share__link:is(:hover, :focus-visible) {
+  position: relative;
+  z-index: var(--apex-z-dropdown);
+}
+
+.apex-share--icon-only .apex-share__link {
+  border-radius: var(--apex-share-radius);
+}
+
+.apex-share__link:focus-visible {
+  outline: var(--apex-share-focus-ring);
+  outline-offset: var(--apex-share-focus-offset);
+}
+
+.apex-share__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--apex-share-icon-size, var(--apex-space-l));
+  block-size: var(--apex-share-icon-size, var(--apex-space-l));
+  border-radius: var(--apex-share-radius);
+}
+
+.apex-share__icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.apex-share__label {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share__link {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-share__link:focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-share__link {
+    forced-color-adjust: none;
+  }
+
+  .apex-share__link:focus-visible {
+    outline: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+@media print {
+  /* Container (.apex-share) is hidden via display:none in apex-share.css;
+     no per-button print override needed. */
+}
+
+} /* end @layer apex.components */

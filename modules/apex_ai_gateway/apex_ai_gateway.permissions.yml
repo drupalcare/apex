@@ -1,0 +1,5 @@
+# This module's own permission: who may configure the API keys and models.
+administer apex ai:
+  title: 'Administer APEX AI'
+  description: 'Configure AI providers, models and API keys.'
+  restrict access: true

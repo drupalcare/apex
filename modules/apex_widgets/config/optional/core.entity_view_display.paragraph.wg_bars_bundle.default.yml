@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_caption
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_head_label
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_head_value
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_items
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_layout
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_source
+    - paragraphs.paragraphs_type.wg_bars_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_bars_bundle.default
+targetEntityType: paragraph
+bundle: wg_bars_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_bars_caption: true
+  wg_content_bars_head_label: true
+  wg_content_bars_head_value: true
+  wg_content_bars_items: true
+  wg_content_bars_layout: true
+  wg_content_bars_source: true

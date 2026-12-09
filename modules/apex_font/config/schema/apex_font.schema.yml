@@ -1,0 +1,128 @@
+# Schema for apex_font theme settings.
+
+apex_apex_font.theme_settings:
+  type: mapping
+  mapping:
+    # Font Awesome version selection.
+    # Valid values: none, fa7
+    font__awesome:
+      type: string
+      label: 'Font Awesome library version'
+      default_value: 'none'
+      constraints:
+        Choice:
+          choices:
+            - 'none'
+            - 'fa7'
+
+    # Serve Font Awesome from this module rather than cdnjs.
+    font__awesome_local_on:
+      type: boolean
+      label: 'Load Font Awesome locally'
+      default_value: false
+
+    # Material Symbols style selection.
+    # Valid values: none, outlined, rounded, sharp
+    font__material_symbols:
+      type: string
+      label: 'Material Symbols style'
+      default_value: 'none'
+      constraints:
+        Choice:
+          choices:
+            - 'none'
+            - 'outlined'
+            - 'rounded'
+            - 'sharp'
+
+    # Serve Material Symbols from this module rather than Google Fonts.
+    font__material_symbols_local_on:
+      type: boolean
+      label: 'Load Material Symbols locally'
+      default_value: false
+
+    # Load global fonts locally.
+    font__global_local_on:
+      type: boolean
+      label: 'Load global fonts locally'
+      default_value: false
+
+    # Load heading fonts locally.
+    font__heading_local_on:
+      type: boolean
+      label: 'Load heading fonts locally'
+      default_value: false
+
+    # Load special font locally.
+    font__special_local_on:
+      type: boolean
+      label: 'Load special font locally'
+      default_value: false
+
+    # Load site name font locally.
+    font__site_name_local_on:
+      type: boolean
+      label: 'Load site name font locally'
+      default_value: false
+
+    # Load page title font locally.
+    font__title_local_on:
+      type: boolean
+      label: 'Load page title font locally'
+      default_value: false
+
+    # Global site font.
+    font__global:
+      type: string
+      label: 'Global site font'
+      nullable: true
+      default_value: ~
+
+    # Heading font (h1, h2, h3).
+    font__heading:
+      type: string
+      label: 'Heading font'
+      nullable: true
+      default_value: ~
+
+    # Site name font.
+    font__site_name:
+      type: string
+      label: 'Site name font'
+      nullable: true
+      default_value: ~
+
+    # Page title font.
+    font__title:
+      type: string
+      label: 'Page title font'
+      nullable: true
+      default_value: ~
+
+    # Special font (import only).
+    font__special:
+      type: string
+      label: 'Special font'
+      nullable: true
+      default_value: ~
+
+    # Custom Google Fonts import URL 1.
+    font__import_url_1:
+      type: string
+      label: 'Custom Google Fonts import URL 1'
+      nullable: true
+      default_value: ~
+
+    # Custom Google Fonts import URL 2.
+    font__import_url_2:
+      type: string
+      label: 'Custom Google Fonts import URL 2'
+      nullable: true
+      default_value: ~
+
+    # Custom Google Fonts import URL 3.
+    font__import_url_3:
+      type: string
+      label: 'Custom Google Fonts import URL 3'
+      nullable: true
+      default_value: ~

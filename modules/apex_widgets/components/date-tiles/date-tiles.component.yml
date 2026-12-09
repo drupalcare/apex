@@ -1,0 +1,54 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Date tiles
+description: |
+  A date or date range as a row of day tiles (number and weekday), each a
+  <time datetime>, then the month and year and an optional place. Built by
+  DateTilesBuilder, used by the wg_date_tiles field formatter and the
+  wg_dates_bundle paragraph. Its CSS is NOT co-located; the template attaches
+  apex_widgets/date-tiles only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - tiles
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    tiles:
+      type: array
+      title: Tiles
+      description: One entry per day shown.
+      items:
+        type: object
+        properties:
+          day:
+            type: string
+          weekday:
+            type: string
+          datetime:
+            type: string
+          joined:
+            type: boolean
+            description: TRUE on the last tile of a long range, which is read as "to" the first.
+    month:
+      type: string
+      title: Month line
+      description: The month and year, already translated.
+    place:
+      type: string
+      title: Place
+      description: Optional plain text under the dates.
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

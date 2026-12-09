@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_timeline_items
+    - paragraphs.paragraphs_type.wg_timeline_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_timeline_bundle.wg_content_timeline_items
+field_name: wg_content_timeline_items
+entity_type: paragraph
+bundle: wg_timeline_bundle
+label: Milestones
+description: 'Each milestone is a date, what happens on it, and an optional state. They are shown in the order entered.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_milestone

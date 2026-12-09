@@ -1,0 +1,140 @@
+/**
+ * @file
+ * APEX Widgets - Timeline.
+ *
+ * Attached from timeline.twig only under an APEX theme (rule 12b). The
+ * entries' rules join into one line along the inline-start edge; a done or
+ * closed entry is marked by its printed state and a dashed rule, an open one
+ * also takes the link role, never colour alone. No font-size and no
+ * line-height (plan D6).
+ *
+ * BEM: .apex-wg-timeline
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-inline-size: 0;
+}
+
+.apex-wg-timeline__entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  margin: 0;
+  padding-inline-start: var(--apex-space-s);
+  padding-block-end: var(--apex-space-s);
+  border-inline-start: var(--apex-border-medium) solid var(--r-border);
+}
+
+/* The entries carry the space inside their own line instead of a gap between
+   them, so the rules join into one continuous line. */
+.apex-wg-timeline__entry:last-child {
+  padding-block-end: 0;
+}
+
+.apex-wg-timeline__entry.apex-wg-timeline__entry--open {
+  border-color: var(--r-link);
+}
+
+.apex-wg-timeline__entry.apex-wg-timeline__entry--done,
+.apex-wg-timeline__entry.apex-wg-timeline__entry--closed {
+  border-inline-start-style: dashed;
+}
+
+.apex-wg-timeline__date {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-wg-timeline__text,
+.apex-wg-timeline__state {
+  margin: 0;
+}
+
+.apex-wg-timeline__state {
+  color: var(--r-text);
+  font-weight: var(--apex-font-normal);
+}
+
+/* A region wide enough for a row: the entries run side by side, each led by
+   a line along its top (dashed when done or closed), so a short timeline
+   fills the width instead of one narrow column at the start edge. */
+@container apex-region (min-width: 48rem) {
+  .apex-wg-timeline {
+    flex-direction: row;
+  }
+
+  .apex-wg-timeline__entry {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-block: var(--apex-space-xs) 0;
+    padding-inline: 0 var(--apex-space-s);
+    border-inline-start: 0;
+    border-block-start: var(--apex-border-medium) solid var(--r-border);
+  }
+
+  .apex-wg-timeline__entry:last-child {
+    padding-inline-end: 0;
+  }
+
+  .apex-wg-timeline__entry.apex-wg-timeline__entry--open {
+    border-color: var(--r-link);
+  }
+
+  .apex-wg-timeline__entry.apex-wg-timeline__entry--done,
+  .apex-wg-timeline__entry.apex-wg-timeline__entry--closed {
+    border-block-start-style: dashed;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-timeline__entry {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-timeline__entry {
+    border-inline-start-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-timeline__entry {
+    border-inline-start-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-timeline__entry {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

@@ -1,0 +1,11 @@
+name: 'APEX Comment'
+type: module
+description: 'Provides enhanced comment display preprocessing for APEX theme. Controls heading order, date formatting, visibility of author, date, picture, permalink, and new comment indicators.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  - drupal:comment

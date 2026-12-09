@@ -1,0 +1,56 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Quote
+description: |
+  One quotation as a figure: a blockquote over a figcaption with the name,
+  the role, an optional link, and a picture (the `image` slot) or, without
+  one, a monogram of the name's initials hidden from assistive technology.
+  Renders nothing without text. Its CSS is NOT co-located; the template
+  attaches apex_widgets/quote only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - text
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    text:
+      type: string
+      title: Text
+      description: The quotation, plain text; line breaks are kept.
+    name:
+      type: string
+      title: Name
+    role:
+      type: string
+      title: Role
+    monogram:
+      type: string
+      title: Monogram
+      description: The name's initials, shown only when there is no picture.
+    link_url:
+      type: string
+      title: Link URL
+      description: Already re-checked by the URL policy; empty when none or not allowed.
+    link_label:
+      type: string
+      title: Link text
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.
+
+slots:
+  image:
+    title: Picture
+    description: The rendered image field; its alt text is required when set.

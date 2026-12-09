@@ -1,0 +1,20 @@
+/**
+ * @file
+ * dancing-script - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Dancing Script';
+  --apex-font-heading-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.dancing-script {
+  font-family: 'Dancing Script', var(--apex-font-heading-fallback, cursive);
+}
+
+} /* end @layer apex.base */

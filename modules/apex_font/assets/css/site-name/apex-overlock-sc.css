@@ -1,0 +1,20 @@
+/**
+ * @file
+ * overlock-sc - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Overlock SC';
+  --apex-font-site-name-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.overlock-sc {
+  font-family: 'Overlock SC', var(--apex-font-site-name-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

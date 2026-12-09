@@ -1,0 +1,44 @@
+# The Apex patterns page: every pattern, its picture and what it needs. A
+# standalone HTML document built like /apex/blueprint (same code, same look),
+# with none of the site's theme in it. Nobody is granted the permission in
+# code; the site owner grants it to the roles that build the site; the page
+# shows which modules are enabled, so it is not a page for anonymous visitors.
+apex_patterns.book:
+  path: '/apex/patterns'
+  defaults:
+    _controller: '\Drupal\apex_patterns\Controller\PatternBookController::view'
+    _title: 'Apex patterns'
+  requirements:
+    _permission: 'view apex patterns'
+
+# The pattern library: the same patterns as the book, drawn as real samples in
+# the site's own theme. Needs `view media` too, because sample images are media
+# and core hides media from anyone without it.
+apex_patterns.library:
+  path: '/apex/patterns/library'
+  defaults:
+    _controller: '\Drupal\apex_patterns\Controller\PatternLibraryController::index'
+    _title: 'Apex pattern library'
+  requirements:
+    _permission: 'view apex pattern library,view media'
+
+apex_patterns.library.group:
+  path: '/apex/patterns/library/{group}'
+  defaults:
+    _controller: '\Drupal\apex_patterns\Controller\PatternLibraryController::group'
+    _title_callback: '\Drupal\apex_patterns\Controller\PatternLibraryController::groupTitle'
+  requirements:
+    _permission: 'view apex pattern library,view media'
+    group: '[a-z0-9-]+'
+
+# The same group page with no site chrome, for the width frames: the group
+# route's access, 404s and `?region=` handling, shown without toolbar,
+# navigation or menus (see ApexPatternsHooks).
+apex_patterns.library.preview:
+  path: '/apex/patterns/library/{group}/preview'
+  defaults:
+    _controller: '\Drupal\apex_patterns\Controller\PatternLibraryController::preview'
+    _title: 'Apex pattern library preview'
+  requirements:
+    _permission: 'view apex pattern library,view media'
+    group: '[a-z0-9-]+'

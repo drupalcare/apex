@@ -1,0 +1,220 @@
+/**
+ * @file
+ * APEX Color Editor button SDC styles.
+ *
+ * Owns:
+ * - tokens for the editor UI palette (--apex-live-editor-*), declared on the
+ *   three elements that read them rather than :root: the button, the panel
+ *   container, and the toast (appended to <body> by JS). They live here
+ *   because this library is always loaded first (SDC auto-attach and a
+ *   dependency of apex_color_editor/live-editor); live-editor.css consumes
+ *   them.
+ * - All #apex-color-button / .apex-color-button__* rules, toolbar
+ *   adjustments and the print-hide rule.
+ *
+ * Panel / form / editor rules stay in live-editor.css.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Design Tokens (shared with apex_color_editor/live-editor)
+   ========================================================================== */
+#apex-color-button,
+#apex-color-container,
+.apex-color-toast {
+  /* Backgrounds (dark UI - slate scale) */
+  --apex-live-editor-bg: #1e293b;
+  --apex-live-editor-bg-deep: #0f172a;
+  --apex-live-editor-bg-deepest: #050a15;
+  --apex-live-editor-bg-region: #334155;
+  --apex-live-editor-bg-region-hover: #2a3749;
+  --apex-live-editor-bg-muted: #475569;
+
+  /* Text colors */
+  --apex-live-editor-text: #f1f5f9;
+  --apex-live-editor-text-bright: #f8fafc;
+  --apex-live-editor-text-muted: #cbd5e1;
+  --apex-live-editor-text-dimmed: #94a3b8;
+  --apex-live-editor-text-placeholder: #64748b;
+  --apex-live-editor-text-hover: #cdd7ee;
+  --apex-live-editor-text-region-hover: #a0c1f1;
+  --apex-live-editor-text-on-dark: #fff;
+
+  /* Accent - indigo */
+  --apex-live-editor-accent: #6366f1;
+  --apex-live-editor-accent-hover: #4f46e5;
+  --apex-live-editor-accent-light: #8b5cf6;
+  --apex-live-editor-accent-light-hover: #7c3aed;
+
+  /* Semantic - success (emerald) */
+  --apex-live-editor-success: #10b981;
+  --apex-live-editor-success-hover: #059669;
+
+  /* Semantic - danger (red) */
+  --apex-live-editor-danger: #ef4444;
+  --apex-live-editor-danger-strong: #dc2626;
+  --apex-live-editor-danger-dark: #b91c1c;
+
+  /* Semantic - info */
+  --apex-live-editor-info: #3b82f6;
+
+  /* Category legend colors: one neutral default only. The per-category
+     values are owned by apex_color.fields:category_legend.<key>.color and
+     written onto the panel by live-editor.js. */
+  --apex-live-editor-cat-default: #8c8f94;
+
+  /* Borders (reuse bg-region and bg-muted for borders) */
+  --apex-live-editor-border: var(--apex-live-editor-bg-region);
+  --apex-live-editor-border-medium: var(--apex-live-editor-bg-muted);
+
+  /* The panel's open width: the open state animates to it and the children
+     are laid out at it. */
+  --apex-live-editor-panel-width: 460px;
+
+  /* Duration tokens */
+  --apex-live-editor-duration-fast: 0.1s;
+  --apex-live-editor-duration: 0.2s;
+  --apex-live-editor-duration-slow: 0.3s;
+  --apex-live-editor-duration-slower: 0.4s;
+}
+
+/* ==========================================================================
+   Button - fixed right edge, half-hidden, expands on hover
+   ========================================================================== */
+#apex-color-button {
+  border: none;
+  outline: none;
+  font-family: inherit;
+  position: fixed;
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(calc(100% - 52px));
+  background: linear-gradient(135deg, var(--apex-live-editor-accent), var(--apex-live-editor-accent-light));
+  color: var(--apex-live-editor-text-on-dark);
+  padding: 14px 18px;
+  cursor: pointer;
+  /* Above the preloader, derived from the token that owns the ceiling
+     (--apex-z-preloader). The overlay covers the viewport while loading,
+     which is slowest right after a save or wipe (CacheManager::flushCssJs()
+     invalidates every aggregate); admin chrome must not hide behind it. */
+  z-index: calc(var(--apex-z-preloader) + 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 50px 0 0 50px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: -2px 4px 12px color-mix(in srgb, var(--apex-live-editor-accent) 40%, transparent);
+  transition: transform var(--apex-live-editor-duration-slow) ease, background var(--apex-live-editor-duration-slow) ease;
+}
+
+#apex-color-button:focus-visible {
+  outline: var(--apex-border-medium) solid var(--apex-live-editor-text-on-dark);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+#apex-color-button:hover {
+  transform: translateY(-50%) translateX(0);
+  background: linear-gradient(135deg, var(--apex-live-editor-accent-hover), var(--apex-live-editor-accent-light-hover));
+}
+
+.apex-color-button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.apex-color-button__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.apex-color-button__text {
+  opacity: 0;
+  max-width: 0;
+  /* `clip` - clips overflowing text during the max-width reveal
+     transition; no scroll semantics needed. */
+  overflow: clip;
+  transition: opacity var(--apex-live-editor-duration-slow) ease, max-width var(--apex-live-editor-duration-slow) ease;
+}
+
+#apex-color-button:hover .apex-color-button__text {
+  opacity: 1;
+  max-width: 200px;
+}
+
+/* Active state - panel is open (90% hidden, shows only 10%). */
+#apex-color-button.apex-color-button--active {
+  background: linear-gradient(135deg, var(--apex-live-editor-success), var(--apex-live-editor-success-hover));
+  transform: translateY(-50%) translateX(90%);
+}
+
+#apex-color-button.apex-color-button--active:hover {
+  transform: translateY(-50%) translateX(0);
+}
+
+#apex-color-button.apex-color-button--active .apex-color-button__text {
+  opacity: 0;
+  max-width: 0;
+}
+
+#apex-color-button.apex-color-button--active:hover .apex-color-button__text {
+  opacity: 1;
+  max-width: 200px;
+}
+
+/* Toolbar adjustments - push button down below horizontal/vertical toolbar. */
+body.toolbar-horizontal #apex-color-button {
+  top: calc(50% + 39px);
+}
+
+body.toolbar-vertical #apex-color-button {
+  top: calc(50% + 39px);
+}
+
+/* Hide on admin theme settings page (avoid confusion with form controls). */
+.path-admin-appearance-settings #apex-color-button {
+  display: none;
+}
+
+/* ==========================================================================
+   Required media queries (per docs/requirements/css.md)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  #apex-color-button,
+  .apex-color-button__text {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  #apex-color-button {
+    outline: var(--apex-border-medium) solid currentcolor;
+  }
+}
+
+@media (forced-colors: active) {
+  #apex-color-button {
+    background: ButtonFace;
+    color: ButtonText;
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+
+  #apex-color-button:focus-visible {
+    outline: var(--apex-border-medium) solid Highlight;
+  }
+}
+
+@media print {
+  #apex-color-button {
+    display: none !important;
+  }
+}
+
+} /* end @layer apex.components */

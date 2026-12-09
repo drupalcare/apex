@@ -1,0 +1,126 @@
+/**
+ * @file
+ * APEX Tab Style: Aurora - Slide-up background reveal animation.
+ *
+ * On hover, a colored background slides up from below the tab.
+ * Active tab keeps the colored background permanently.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page .tabs.apex-tabs--aurora > li > a {
+  position: relative;
+  /* `clip` - crops the decorative ::before pseudo; no scrolling. */
+  overflow: clip;
+  color: var(--apex-tab-color);
+  transition:
+    color var(--apex-transition),
+    box-shadow var(--apex-transition);
+}
+
+.apex-page .tabs.apex-tabs--aurora > li > a::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--apex-tab-color);
+  transition: transform var(--apex-transition);
+  z-index: -1;
+  transform: translateY(100%);
+}
+
+.apex-page .tabs.apex-tabs--aurora > li > a:hover::before {
+  transform: translateY(0);
+}
+
+.apex-page .tabs.apex-tabs--aurora > li > a:hover {
+  background-color: transparent;
+  color: var(--r-background, Canvas);
+}
+
+.apex-page .tabs.apex-tabs--aurora > li:hover .apex-style-tabs__icon {
+  fill: var(--r-background, Canvas);
+}
+
+/* Active tab: background stays revealed */
+.apex-page .tabs.apex-tabs--aurora > li.is-active > a {
+  background-color: var(--apex-tab-color);
+  color: var(--r-background, Canvas);
+}
+
+.apex-page .tabs.apex-tabs--aurora > li.is-active > a::before {
+  transform: translateY(0);
+}
+
+.apex-page .tabs.apex-tabs--aurora > li.is-active .apex-style-tabs__icon {
+  fill: var(--r-background, Canvas);
+}
+
+/* ==========================================================================
+   Responsive: Mobile adjustments
+   ========================================================================== */
+
+@media (max-width: 35.9988rem) {
+  .apex-page .tabs.apex-tabs--aurora > li > a::before {
+    transform: translateX(-100%);
+  }
+
+  .apex-page .tabs.apex-tabs--aurora > li > a:hover::before {
+    transform: translateX(0);
+  }
+
+  .apex-page .tabs.apex-tabs--aurora > li.is-active > a::before {
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs.apex-tabs--aurora > li > a,
+  .apex-page .tabs.apex-tabs--aurora > li > a::before {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs.apex-tabs--aurora > li.is-active > a {
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .tabs.apex-tabs--aurora > li > a {
+    color: LinkText;
+  }
+
+  .apex-page .tabs.apex-tabs--aurora > li > a::before {
+    background-color: Highlight;
+  }
+
+  .apex-page .tabs.apex-tabs--aurora > li.is-active > a {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .apex-page .tabs.apex-tabs--aurora > li.is-active .apex-style-tabs__icon {
+    fill: HighlightText;
+  }
+}
+
+@media print {
+  .apex-page .tabs.apex-tabs--aurora > li > a {
+    transition: none;
+    color: CanvasText;
+  }
+
+  .apex-page .tabs.apex-tabs--aurora > li > a::before {
+    display: none;
+  }
+}

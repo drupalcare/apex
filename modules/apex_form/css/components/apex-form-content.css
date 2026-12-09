@@ -1,0 +1,159 @@
+/**
+ * @file
+ * APEX Form: the content styles apex_theme does not already paint.
+ *
+ * ApexContentStyles (src/Editor/) is the one owner of the vocabulary. Lead
+ * paragraph, small text and the primary button link apply apex_theme's own
+ * classes (`apex-text-lead`, `apex-text-small`, `button`) and get no rule
+ * here (rule 31). This file paints the rest, from tokens only:
+ *
+ * - Callouts: the region's own background and text, a thin edge in the
+ *   region text, and a thick start edge in the status color (--apex-msg-*).
+ *   No fill tint: the text pair is the region's, so its contrast is the
+ *   region's. The status color is an extra cue only; the meaning is the
+ *   leading bold label the accessibility helper asks for (WCAG 1.4.1).
+ * - Secondary button link: apex_theme's `button` with ONE override, an
+ *   outline at rest in the region's text pair. Hover, focus, padding and
+ *   radius stay the theme's (`:not(:hover)` lets its hover through).
+ * - Accent text: the region's link color.
+ * - Icons: every icon from the apex_form_icon filter is a 1em square in the
+ *   middle of the line, so it follows the text size (automatic or fixed
+ *   typography alike); a directional icon is mirrored in right-to-left text.
+ *   Own class `apex-wysiwyg-icon`, not rule 39's shared `apex-icon`.
+ *
+ * Contrast, measured 2026-10-07 over the 684 shipped palettes that declare
+ * --r-background and --r-text as literals (36 files under themes/ and
+ * apex_schemes): callout and secondary text 4.52:1 at the lowest, and the
+ * thin edge is the same pair, above the 3:1 non-text floor.
+ *
+ * Under `prefers-contrast: more`, or apex/capabilities' `.apex-contrast--more`
+ * on <body>, the callout's thin edge thickens.
+ *
+ * Loaded only under an APEX theme: ApexFormContentHooks attaches the library
+ * to formatted text that uses an apex-form-* class, and apex_form/ckeditor5
+ * depends on it for the front-end editor. Pinned by
+ * ContentStyleVocabularyDriftTest.
+ *
+ * @package apex_form
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Callouts
+   ========================================================================== */
+
+.apex-form-callout {
+  /* The status color of this callout; each modifier sets it. */
+  --apex-form-callout-color: var(--apex-msg-info);
+
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-m);
+  color: var(--r-text);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-text);
+  border-inline-start: var(--apex-border-thick) solid var(--apex-form-callout-color);
+  border-radius: var(--apex-radius-sm);
+}
+
+.apex-form-callout--info {
+  --apex-form-callout-color: var(--apex-msg-info);
+}
+
+.apex-form-callout--success {
+  --apex-form-callout-color: var(--apex-msg-status);
+}
+
+.apex-form-callout--warning {
+  --apex-form-callout-color: var(--apex-msg-warning);
+}
+
+.apex-form-callout--danger {
+  --apex-form-callout-color: var(--apex-msg-error);
+}
+
+/* ==========================================================================
+   Secondary button link (on apex_theme's `button`)
+   ========================================================================== */
+
+.apex-form-button-link--secondary:not(:hover) {
+  color: var(--r-text);
+  background-color: transparent;
+  border-color: currentcolor;
+}
+
+/* ==========================================================================
+   Accent text
+   ========================================================================== */
+
+.apex-form-text--accent {
+  color: var(--r-link);
+}
+
+/* ==========================================================================
+   Icons (the apex_form_icon filter)
+   ========================================================================== */
+
+/* 1em: the size of the text the icon sits in, so headings get bigger icons
+   and the typography setting decides the size. The filter attaches this file
+   wherever it renders an icon.
+   Centered on the capital letters, not the lowercase: `middle` puts the
+   icon's center at half the x-height, measured 0.09em low beside capitals
+   (3.5px in a 39px h2). Shifting the 1em box down by half of (1em - 1cap)
+   puts its center at half the cap height. `middle` stays for a browser
+   without the `cap` unit. */
+.apex-wysiwyg-icon {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: middle;
+  vertical-align: calc((1cap - 1em) / 2);
+}
+
+/* A directional icon points the reading way: mirrored in right-to-left text.
+   The filter adds the class (WysiwygIconDiscoveryInterface::FLIP_IN_RTL). */
+.apex-wysiwyg-icon--flip-rtl:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   Accessibility and print
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-form-button-link--secondary {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-form-callout {
+    border-block-width: var(--apex-border-medium);
+    border-inline-end-width: var(--apex-border-medium);
+  }
+}
+
+.apex-contrast--more .apex-form-callout {
+  border-block-width: var(--apex-border-medium);
+  border-inline-end-width: var(--apex-border-medium);
+}
+
+@media (forced-colors: active) {
+  .apex-form-callout {
+    border-color: CanvasText;
+  }
+
+  .apex-form-button-link--secondary:not(:hover) {
+    border-color: ButtonText;
+  }
+}
+
+@media print {
+  .apex-form-callout {
+    break-inside: avoid;
+  }
+}
+
+} /* end @layer apex.components */

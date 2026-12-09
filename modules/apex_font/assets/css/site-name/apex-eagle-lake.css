@@ -1,0 +1,20 @@
+/**
+ * @file
+ * eagle-lake - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Eagle Lake';
+  --apex-font-site-name-fallback: serif;
+}
+
+/* Utility class for manual application */
+.eagle-lake {
+  font-family: 'Eagle Lake', var(--apex-font-site-name-fallback, serif);
+}
+
+} /* end @layer apex.base */

@@ -1,0 +1,18 @@
+# Magnolia Afternoon -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in magnolia-afternoon--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: magnolia-afternoon--light-dark
+name: 'Magnolia Afternoon'
+category: soft-and-subtle-hues
+mode: mixed
+description: 'Warm magnolia cream in the body with dark bands closing the page.'
+palette:
+  primary: '#120f10'
+  secondary: '#9c8490'
+  accent: '#251e21'
+  ink_light: '#fffeff'
+  ink_dark: '#2f252a'

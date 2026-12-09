@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the APEX Width module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function apex_width_install(): void {
+  \Drupal::messenger()->addStatus(t('APEX Width module installed. Configure width settings in your theme settings under Layout & Dimensions.'));
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function apex_width_uninstall(): void {
+  // Clean up any node width entities if the table exists.
+  try {
+    $entity_type_manager = \Drupal::entityTypeManager();
+
+    // Check if entity type definition exists.
+    if (!$entity_type_manager->hasDefinition('apex_node_width')) {
+      return;
+    }
+
+    $storage = $entity_type_manager->getStorage('apex_node_width');
+    $ids = $storage->getQuery()->accessCheck(FALSE)->execute();
+
+    if (!empty($ids)) {
+      $entities = $storage->loadMultiple($ids);
+      $storage->delete($entities);
+      \Drupal::messenger()->addStatus(t('Deleted @count content width settings.', [
+        '@count' => count($ids),
+      ]));
+    }
+  }
+  catch (\Exception $e) {
+    // No table (never fully installed, or deleted): nothing to clean up.
+    \Drupal::logger('apex_width')->notice('Could not clean up apex_node_width entities during uninstall: @message', [
+      '@message' => $e->getMessage(),
+    ]);
+  }
+}

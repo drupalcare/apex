@@ -1,0 +1,66 @@
+/**
+ * @file
+ * APEX Social - Slide up entrance animation.
+ *
+ * Slides the social icons upward from below when they enter the viewport.
+ * The .apex-social--entered class is added by JS via IntersectionObserver.
+ *
+ * BEM: .apex-social--entrance-slide
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Slide Up Entrance
+   ========================================================================== */
+
+.apex-social--entrance-slide {
+  opacity: 0;
+  transform: translateY(var(--apex-space-m));
+  transition: opacity var(--apex-transition-slow),
+              transform var(--apex-transition-slow);
+}
+
+.apex-social--entrance-slide.apex-social--entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-social--entrance-slide {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--entrance-slide {
+    opacity: 1;
+    transform: none;
+  }
+}

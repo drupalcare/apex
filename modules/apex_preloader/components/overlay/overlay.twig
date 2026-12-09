@@ -1,0 +1,96 @@
+{#
+  @file
+  APEX preloader overlay SDC.
+
+  Single-instance component (renders id="apex-preloader"). Props mirror
+  apex_preloader.schema.yml enum values exactly. JS in overlay.js binds to
+  #apex-preloader, .apex-preloader__dots, .apex-preloader__progress-fill,
+  [data-apex-preloader-percent], and data-{transition,hide-on,progress}.
+
+  @see overlay.component.yml for prop schema.
+#}
+
+{% set classes = [
+  'apex-preloader',
+  'apex-preloader--style-' ~ style|clean_class,
+  'apex-preloader--animation-' ~ animation|clean_class,
+  'apex-preloader--transition-' ~ transition|clean_class,
+] %}
+
+{% if modifiers is iterable %}
+  {% set classes = classes|merge(modifiers|map(m => "apex-preloader--#{m}")) %}
+{% endif %}
+
+{# Capture the message slot once; position via progress_position. #}
+{% set message_markup %}
+  {% block message %}{% endblock %}
+{% endset %}
+{% set has_message = (message_markup|trim) is not empty %}
+
+{# Progress markup: identical above/below; capture once. #}
+{% set progress_markup %}
+  {% if progress != 'none' %}
+    <div class="apex-preloader__progress apex-preloader__progress--{{ progress_position }}" aria-hidden="true">
+      {% if progress == 'both' %}
+        <div class="apex-preloader__progress-group">
+          <div class="apex-preloader__progress-bar"><span class="apex-preloader__progress-fill"></span></div>
+          <span class="apex-preloader__percentage" data-apex-preloader-percent>0%</span>
+        </div>
+      {% elseif progress == 'percentage' %}
+        <div class="apex-preloader__progress-group">
+          <span class="apex-preloader__percentage" data-apex-preloader-percent>0%</span>
+        </div>
+      {% elseif progress == 'bar' %}
+        <div class="apex-preloader__progress-bar"><span class="apex-preloader__progress-fill"></span></div>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endset %}
+
+<div{{ attributes
+  .setAttribute('id', 'apex-preloader')
+  .setAttribute('role', 'status')
+  .setAttribute('aria-live', 'polite')
+  .setAttribute('aria-label', 'Page loading'|t)
+  .setAttribute('data-transition', transition)
+  .setAttribute('data-hide-on', hide_on)
+  .setAttribute('data-progress', progress)
+  .addClass(classes) }}>
+  <div class="apex-preloader__inner">
+    {% if progress_position == 'above' %}
+      {{ progress_markup }}
+      {% if has_message %}
+        <div class="apex-preloader__message apex-preloader__message--above">{{ message_markup }}</div>
+      {% endif %}
+    {% endif %}
+
+    <div class="apex-preloader__loader">
+      {% if style == 'spinner' %}
+        <div class="apex-preloader__dots" aria-hidden="true">
+          {% for _ in 1..6 %}<span class="apex-preloader__dot"></span>{% endfor %}
+        </div>
+      {% elseif style == 'text' and text_text %}
+        <span class="apex-preloader__text">{{ text_text }}</span>
+      {% elseif style == 'logo' and logo_url %}
+        <img class="apex-preloader__logo" src="{{ logo_url }}" alt="" width="{{ logo_width }}" height="{{ logo_height }}" loading="eager" />
+      {% elseif style == 'logo_text' and logo_url and text_text %}
+        <div class="apex-preloader__hero">
+          <img class="apex-preloader__hero-logo" src="{{ logo_url }}" alt="" width="{{ logo_width }}" height="{{ logo_height }}" loading="eager" />
+          <span class="apex-preloader__hero-text">{{ text_text }}</span>
+        </div>
+      {% else %}
+        {# Fallback: dot spinner (e.g. style=logo with missing logo_url). #}
+        <div class="apex-preloader__dots" aria-hidden="true">
+          {% for _ in 1..6 %}<span class="apex-preloader__dot"></span>{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if progress_position == 'below' %}
+      {% if has_message %}
+        <div class="apex-preloader__message apex-preloader__message--below">{{ message_markup }}</div>
+      {% endif %}
+      {{ progress_markup }}
+    {% endif %}
+  </div>
+</div>

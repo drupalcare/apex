@@ -1,0 +1,81 @@
+/**
+ * @file
+ * Header layout: Nav center. Branding left, nav links centered, utilities right.
+ * Below 992px: branding moves to its own row to avoid crowding.
+ */
+.apex-header__inner.apex-header--layout-nav-center {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.apex-header__inner.apex-header--layout-nav-center > section.block-system-branding-block {
+  order: 1;
+}
+
+.apex-header__inner.apex-header--layout-nav-center > *:not(section.block-system-branding-block, .apex-header__utilities) {
+  order: 2;
+  flex: 1 1 0%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.apex-header__inner.apex-header--layout-nav-center > .apex-header__utilities {
+  order: 3;
+}
+
+/* Below 992px: branding on top (first row), nav + utilities on row below. */
+@media (max-width: 61.9988rem) {
+  .apex-header__inner.apex-header--layout-nav-center {
+    justify-content: flex-end;
+  }
+
+  .apex-header__inner.apex-header--layout-nav-center > section.block-system-branding-block {
+    order: 1;
+    flex-basis: 100%;
+    inline-size: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .apex-header__inner.apex-header--layout-nav-center > *:not(section.block-system-branding-block, .apex-header__utilities) {
+    order: 2;
+    flex: 0 0 auto;
+  }
+
+  .apex-header__inner.apex-header--layout-nav-center > .apex-header__utilities {
+    order: 2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Layout-only styles; no print overrides needed.
+   -------------------------------------------------------------------------- */
+@media print {
+  /* No print-specific overrides needed for nav-center header layout. */
+}

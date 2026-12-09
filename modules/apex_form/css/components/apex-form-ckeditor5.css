@@ -1,0 +1,355 @@
+/**
+ * @file
+ * APEX Form: CKEditor 5 takes the colors of the region it sits in.
+ *
+ * CKEditor 5 paints from its own public theming variables, declared on
+ * `:root` by its "lark" theme in core's vendored build
+ * (core/assets/vendor/ckeditor5/ckeditor5-dll/ckeditor5-dll.js, CKEditor
+ * 47.6.3 per core/core.libraries.yml). Every `--ck-color-*` below is one of
+ * those, and each is fed from a region token, so a dark region gives a dark
+ * editor and a light region a light one (rule 31: feed the variable, never
+ * restate CKEditor's rules). All fifteen region variables are mapped (owner,
+ * 2026-10-06): surfaces and text, links, the menu (dropdowns, lists), the
+ * button (pressed, action, switch), the region border (decorative edges)
+ * and background; headings take --r-heading from apex_theme's heading rule.
+ *
+ * Each derived variable is set by name because CKEditor resolves them on
+ * `:root`: `--ck-color-panel-background: var(--ck-color-base-background)` is
+ * computed there once and inherited as a value, so setting only the base
+ * variable here would leave every panel white.
+ *
+ * Two consumers, both named (rule 35, never `:root`):
+ * - `.apex-page .ck.ck-editor`, the editor itself, which inherits the tokens
+ *   of the region it renders in;
+ * - `.ck-body-wrapper.apex-form-ckeditor-body`, the floating UI (link
+ *   balloon, tooltips) CKEditor appends to `<body>`, outside `.apex-page`
+ *   and so outside every region. CSS cannot read another element's tokens,
+ *   so js/apex-form-ckeditor5.js copies the region tokens this file reads from
+ *   the editor last focused or pointed at onto the wrapper, then adds the
+ *   class. Until it has, the wrapper keeps CKEditor's own colors.
+ *
+ * Loaded only with CKEditor 5 itself, and only under an APEX theme:
+ * ApexFormHooks::libraryInfoAlter() adds this library to `core/ckeditor5`.
+ * The region text rule in apex_theme excludes `.ck-content`, so inside the
+ * editor these variables are the one source of color.
+ *
+ * Pinned by CkeditorRegionPaletteDriftTest (tokens only, every variable a
+ * real CKEditor one) and CkeditorRegionContrastTest (WCAG AA in dark, light
+ * and mixed, and untouched under an admin theme).
+ *
+ * @package apex_form
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Region palette
+   ========================================================================== */
+
+.apex-page .ck.ck-editor,
+.ck-body-wrapper.apex-form-ckeditor-body {
+  /* Every field and editor edge reads --apex-form-border-color, the one
+     form control border apex_theme declares at each color boundary (3:1
+     per WCAG 1.4.11, the text color under prefers-contrast: more).
+     Decorative edges (panels, separators) read the region's --r-border. */
+
+  /* Base: the field surface and its text. --ck-color-base-foreground is
+     CKEditor's secondary surface (behind embedded HTML and media widgets),
+     the step beside the field, which is the region's own background. */
+  --ck-color-base-background: var(--r-form-background);
+  --ck-color-base-foreground: var(--r-background);
+  --ck-color-base-border: var(--apex-form-border-color);
+  --ck-color-base-text: var(--r-text);
+  --ck-color-base-focus: var(--r-link);
+  --ck-color-base-active: var(--r-link);
+  --ck-color-base-active-focus: var(--r-link-hover);
+  --ck-color-text: var(--r-text);
+
+  /* Toolbar. Its separators are decorative (see below). */
+  --ck-color-toolbar-background: var(--r-form-background);
+  --ck-color-toolbar-border: var(--apex-form-border-color);
+  --ck-color-block-toolbar-button: var(--r-text);
+
+  /* Toolbar buttons at rest and hover lean toward the text. A pressed
+     ("on") button takes a light tint of the region's button fill and keeps
+     the text color for its icon: core's editor.css outlines a pressed
+     button in --ck-color-button-on-color, and the button pair itself
+     (--r-button-text on --r-button-background) measured that outline at
+     1.32:1 against a dark toolbar (gallery-white, dark). The text color
+     keeps icon and outline at the region's text contrast on any tint. */
+  --ck-color-button-default-hover-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
+  --ck-color-button-default-active-background: color-mix(in srgb, var(--r-text) 18%, var(--r-form-background));
+  --ck-color-button-on-background: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
+  --ck-color-button-on-hover-background: color-mix(in srgb, var(--r-button-background-hover) 22%, var(--r-form-background));
+  --ck-color-button-on-active-background: color-mix(in srgb, var(--r-button-background-hover) 28%, var(--r-form-background));
+  --ck-color-button-on-disabled-background: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
+  --ck-color-button-on-color: var(--r-text);
+  --ck-color-split-button-hover-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
+  --ck-color-split-button-hover-border: var(--r-border);
+
+  /* The action buttons (the link balloon's Insert and Save) are the
+     region's button: the scheme engine solves --r-button-text against
+     --r-button-background, and the hover text against the hover fill
+     (BackgroundFirstFieldDeriver), or against the region background when
+     a fill is `transparent`, which the layer over --r-background
+     reproduces (see the menu below). */
+  --ck-color-button-action-background: linear-gradient(var(--r-button-background), var(--r-button-background)) var(--r-background);
+  --ck-color-button-action-hover-background: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
+  --ck-color-button-action-active-background: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
+  --ck-color-button-action-disabled-background: color-mix(in srgb, var(--r-button-background) 50%, var(--r-form-background));
+  --ck-color-button-action-text: var(--r-button-text);
+  /* The switch is a control, not a button: its track must reach 3:1
+     against the panel and against its knob (the field surface) in both
+     states, which the button fill does not promise. On, it is the text
+     color; off, the form control border. */
+  --ck-color-switch-button-on-background: var(--r-text);
+  --ck-color-switch-button-on-hover-background: color-mix(in srgb, var(--r-text) 85%, var(--r-form-background));
+  --ck-color-switch-button-off-background: var(--apex-form-border-color);
+  --ck-color-switch-button-off-hover-background: color-mix(in srgb, var(--r-text) 90%, var(--apex-form-border-color));
+
+  /* Dropdowns and lists are the region's menu: menu background and text,
+     and their hover pair. The menu backgrounds are `transparent` wherever
+     the region fades (BackgroundFirstFieldDeriver::menuGround()), and the
+     engine then solves the menu text against the region background
+     (SchemeStyleRulesValidator::checkRegionContrastRatios()). So each is
+     painted as a layer over --r-background, which is never transparent:
+     the surface is the menu color where there is one, and the ground its
+     text was solved against where there is not. CKEditor paints all of
+     these through the `background` shorthand, which takes the layer.
+     The --ck-color-list-button-on-* pair applies only to plain list
+     buttons (core's rule skips `.ck-list-item-button`); it inverts the
+     region text pair, never the menu pair, whose background may be
+     transparent. CKEditor 47's dropdown items ARE `.ck-list-item-button`:
+     their current choice is a pressed button (--ck-color-button-on-*,
+     the button tint with the text color, above) plus a check mark. */
+  --ck-color-dropdown-panel-background: linear-gradient(var(--r-menu-background), var(--r-menu-background)) var(--r-background);
+  --ck-color-dropdown-panel-border: var(--r-border);
+  --ck-color-list-background: linear-gradient(var(--r-menu-background), var(--r-menu-background)) var(--r-background);
+  --ck-color-list-button-hover-background: linear-gradient(var(--r-menu-background-hover), var(--r-menu-background-hover)) var(--r-background);
+  --ck-color-list-button-on-background: var(--r-text);
+  --ck-color-list-button-on-background-focus: var(--r-text);
+  --ck-color-list-button-on-text: var(--r-form-background);
+  --ck-color-panel-background: var(--r-form-background);
+  --ck-color-panel-border: var(--r-border);
+  --ck-color-dialog-background: var(--r-form-background);
+  --ck-color-dialog-form-header-border: var(--r-border);
+
+  /* The Style dropdown's grid: the strip under each preview carries the
+     style's name in --ck-color-text, so it must be the field surface, not
+     CKEditor's light #f0f0f0 (measured 1.18:1 on a dark scheme). The tints
+     are the button hover pair's, so the strip reads as part of the button. */
+  --ck-style-panel-button-label-background: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
+  --ck-style-panel-button-hover-label-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
+  --ck-style-panel-button-hover-border-color: var(--r-border);
+
+  /* The accessibility help dialog (Alt+0): its key names and code samples
+     sit on --ck-accessibility-help-dialog-code-background-color, #ededed,
+     in --ck-color-text (measured 1.14:1 on a dark scheme). */
+  --ck-accessibility-help-dialog-code-background-color: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
+  --ck-accessibility-help-dialog-border-color: var(--r-border);
+  --ck-accessibility-help-dialog-kbd-shadow-color: var(--r-border);
+
+  /* Inputs (the link balloon's URL field). */
+  --ck-color-input-background: var(--r-form-background);
+  --ck-color-input-border: var(--apex-form-border-color);
+  --ck-color-input-text: var(--r-text);
+  --ck-color-input-disabled-background: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
+  --ck-color-input-disabled-border: var(--apex-form-border-color);
+  /* Full text, not a lighter mix: CKEditor also paints an empty field's
+     visible label with this variable (`.ck-labeled-field-view_empty ...
+     .ck-label`), and a 70% mix measured 3.26:1 on a light scheme. */
+  --ck-color-input-disabled-text: var(--r-text);
+  --ck-color-labeled-field-label-background: var(--r-form-background);
+  --ck-color-switch-button-inner-background: var(--r-form-background);
+
+  /* Focus, links and tooltips (a tooltip inverts the panel). Headings in
+     the editable take --r-heading from apex_theme's heading rule, which
+     reaches `.ck-content` (only its text rule is kept out). */
+  --ck-color-focus-border: var(--r-link);
+  /* Focus is drawn as a ring outside the 1px focus border, in the link
+     color itself, not a 30% tint: CKEditor's --ck-focus-ring is also the
+     focused button's and field's border, so widening it would move their
+     content. Core keeps the ring's 3px geometry. */
+  --ck-color-focus-outer-shadow: var(--r-link);
+  /* Both are composed on `:root` by CKEditor, so they are restated here to
+     resolve against this region (see the note at the top of this file). */
+  --ck-focus-ring: var(--apex-border-thin) solid var(--r-link);
+  --ck-focus-outer-shadow: var(--ck-focus-outer-shadow-geometry) var(--r-link);
+  --ck-color-link-default: var(--r-link);
+  --ck-color-tooltip-background: var(--r-text);
+  --ck-color-tooltip-text: var(--r-form-background);
+
+  /* Editable content and widgets. `.ck-content` paints its text from
+     --ck-content-font-color (#000 on `:root`), not from --ck-color-text. */
+  --ck-content-font-color: var(--r-text);
+  /* 90%, not lighter: a 70% placeholder measured about 3.2:1 on a light
+     scheme, and placeholder text is still text (WCAG 1.4.3). */
+  --ck-color-engine-placeholder-text: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
+  --ck-color-editable-blur-selection: color-mix(in srgb, var(--r-text) 20%, transparent);
+  --ck-color-widget-editable-focus-background: var(--r-form-background);
+  --ck-color-widget-drag-handler-icon-color: var(--r-form-background);
+  --ck-color-widget-type-around-button-icon: var(--r-form-background);
+}
+
+/* ==========================================================================
+   Content typography: the editor writes in the page's own text
+   ==========================================================================
+   CKEditor's content stylesheet is un-layered (core/ckeditor5's
+   ckeditor5-dll.js style loader on Drupal 11, ckeditor5.css on Drupal 12),
+   so its `.ck-content { font-family, font-size, line-height:
+   var(--ck-content-*) }` beats every `@layer apex.*` rule, and its `:root`
+   values (Helvetica, `medium`, 1.5) replaced the page's text inside the
+   editor. `initial` is the guaranteed-invalid value: each var() then fails
+   at computed-value time, the declaration behaves as `unset`, and these
+   three inherited properties take the value of `.apex-page`, the page's
+   own text settings. The rendered body field takes the same line height:
+   its link-stack spacing is a row gap from --apex-target-spacing-min, not a
+   line height, and CkeditorContentTypographyTest pins the two equal.
+   Nothing is restated here
+   (rules 31 and 34): apex_typography and apex_font stay the only owners.
+   Editor-only: the floating UI has no `.ck-content`. Pinned by
+   CkeditorContentTypographyDriftTest and, in a browser, by
+   CkeditorContentTypographyTest. */
+
+.apex-page .ck.ck-editor {
+  --ck-content-font-family: initial;
+  --ck-content-font-size: initial;
+  --ck-content-line-height: initial;
+}
+
+/* ==========================================================================
+   Accessibility suggestions after the editor
+   ==========================================================================
+   A plain list js/apex-form-ckeditor5-a11y.js writes after the editor;
+   empty when there is nothing to suggest. Its edge is the form control
+   border and its title reads like the field label above it. */
+
+.apex-page .apex-form-a11y-helper:not(:empty) {
+  margin-block-start: var(--apex-space-xs);
+  padding-inline-start: var(--apex-space-s);
+  border-inline-start: var(--apex-border-medium) solid var(--apex-form-border-color);
+}
+
+.apex-page .apex-form-a11y-helper__title {
+  margin-block: 0 var(--apex-space-3xs);
+  font-weight: var(--apex-font-medium);
+}
+
+/* ==========================================================================
+   States CKEditor paints from one variable at rest and on hover
+   ==========================================================================
+   Each feeds the variable CKEditor already reads, on the hovered element
+   only, so the theme's hover pair applies without restating a CKEditor
+   rule (rule 31). */
+
+/* Menu items: the menu hover text on the menu hover background. */
+.apex-page .ck.ck-editor .ck-list__item > .ck-button:not(.ck-on):hover,
+.ck-body-wrapper.apex-form-ckeditor-body .ck-list__item > .ck-button:not(.ck-on):hover {
+  --ck-color-text: var(--r-menu-text-hover);
+}
+
+/* Dropdown panels: menu text at rest. */
+.apex-page .ck.ck-editor .ck-dropdown__panel,
+.ck-body-wrapper.apex-form-ckeditor-body .ck-dropdown__panel {
+  --ck-color-text: var(--r-menu-text);
+}
+
+/* Action buttons: the button hover text on the hover fill. */
+.apex-page .ck.ck-editor .ck-button-action:not(.ck-disabled):hover,
+.ck-body-wrapper.apex-form-ckeditor-body .ck-button-action:not(.ck-disabled):hover {
+  --ck-color-button-action-text: var(--r-button-text-hover);
+}
+
+/* The focused editable has no outer ring in core (it draws an inset
+   shadow), so its ring is that inset shadow, in the link color at the
+   theme's ring width: thicker than the resting 1px edge, and the text
+   does not move. */
+.apex-page .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+  --ck-inner-shadow: inset 0 0 0 var(--apex-focus-ring-width) var(--r-link);
+}
+
+/* Toolbar separators are decorative: the region border, while the
+   toolbar's own edge stays the form control border. */
+.apex-page .ck.ck-editor .ck-toolbar__separator,
+.ck-body-wrapper.apex-form-ckeditor-body .ck-toolbar__separator {
+  --ck-color-toolbar-border: var(--r-border);
+}
+
+/* Headings below large-text size need 4.5:1 (WCAG 1.4.3), which
+   --r-heading does not promise on the field background: it is solved
+   against the region background, and measured 4.08:1 on the field
+   (gallery-white, dark). The heading scale is fluid, so each level is
+   judged at its smallest, 320px: h2 (26.54px at 700) and h3 (22.12px at
+   700) stay large text and keep --r-heading at 3:1; h4 (18.43px at 700,
+   under the 18.67px bold floor), h5 and h6 are not, and take the editor's
+   text color. */
+.apex-page .ck-content :is(h4, h5, h6),
+.apex-page .ck-content :is(h4, h5, h6) :where(a, span, small, strong, em, b, i) {
+  color: var(--r-text);
+}
+
+/* ==========================================================================
+   Text format wrapper
+   ========================================================================== */
+
+.text-format-wrapper .ck-editor {
+  border: none;
+}
+
+.text-format-wrapper .ck.ck-editor__main > .ck-editor__editable {
+  min-block-size: 8rem;
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Field edges follow --apex-form-border-color, which apex_theme raises to
+     the text color here. Decorative edges (panels, dialogs, the split
+     button, separators) are raised with them, so no edge stays at the
+     region border's divider contrast. */
+  .apex-page .ck.ck-editor,
+  .ck-body-wrapper.apex-form-ckeditor-body {
+    --ck-color-dropdown-panel-border: var(--apex-form-border-color);
+    --ck-color-panel-border: var(--apex-form-border-color);
+    --ck-color-dialog-form-header-border: var(--apex-form-border-color);
+    --ck-color-split-button-hover-border: var(--apex-form-border-color);
+  }
+
+  .apex-page .ck.ck-editor .ck-toolbar__separator,
+  .ck-body-wrapper.apex-form-ckeditor-body .ck-toolbar__separator {
+    --ck-color-toolbar-border: var(--apex-form-border-color);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. CKEditor ships its own
+     reduced-motion rules (ckeditor5-dll.js, e.g. `.ck.ck-button`). */
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* The browser forces every color these variables feed, and CKEditor ships
+     its own forced-colors rules (ckeditor5-dll.js, `.ck-placeholder`). */
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+@media print {
+  /* Balloons and tooltips are interaction chrome; nothing to print. */
+  .ck-body-wrapper.apex-form-ckeditor-body {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

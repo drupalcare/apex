@@ -1,0 +1,20 @@
+/**
+ * @file
+ * frijole - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Frijole';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.frijole {
+  font-family: Frijole, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

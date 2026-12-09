@@ -1,0 +1,57 @@
+{#
+/**
+ * @file
+ * apex_widgets:compare: before/after values of one measure as one <dl>.
+ *
+ * Each figure is a <div> group of one <dt> (its label) and one <dd> (its
+ * value), which HTML allows inside a <dl>. The arrow before the later values
+ * is decorative: a cleaned Google Material "arrow_forward" (rule 39),
+ * hidden from assistive technology, mirrored for right-to-left by CSS. The
+ * value line comes from the one shared partial. No font-size or line-height
+ * here or in the CSS (plan D6). The heading level is a prop (default 3),
+ * never hard-coded: the caller knows the outline, the component does not.
+ *
+ * @see compare.component.yml
+ */
+#}
+{% if styled %}
+  {{ attach_library('apex_widgets/compare') }}
+{% endif %}
+{% set figures = [before, after]|merge(third ? [third] : []) %}
+<div{{ attributes.addClass('apex-wg-compare') }}>
+  {% if heading %}
+    {% set level = heading_level in [2, 3, 4, 5, 6] ? heading_level : 3 %}
+    <h{{ level }} class="apex-wg-compare__heading">{{ heading }}</h{{ level }}>
+  {% endif %}
+  <dl class="apex-wg-compare__list">
+    {% for figure in figures %}
+      <div class="apex-wg-compare__item">
+        <dt class="apex-wg-compare__label">{{ figure.label }}</dt>
+        <dd class="apex-wg-compare__value">
+          {%- if not loop.first -%}
+            <svg class="apex-icon apex-wg-compare__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>
+          {%- endif -%}
+          {{- include('@apex_widgets/partials/figure-value.html.twig', {
+            prefix: figure.prefix,
+            value: figure.value,
+            unit: figure.unit,
+            unit_is_word: figure.unit_is_word,
+          }, false) -}}
+        </dd>
+        {% if figure.source_url or figure.source_date %}
+          {% set label = figure.label %}
+          <dd class="apex-wg-compare__source">
+            {% if figure.source_url %}
+              <a href="{{ figure.source_url }}">
+                {%- trans %}Source <span class="visually-hidden">for {{ label }}</span>{% endtrans -%}
+              </a>
+            {% endif %}
+            {% if figure.source_date %}
+              <time datetime="{{ figure.source_date }}">{{ figure.source_date_label ?: figure.source_date }}</time>
+            {% endif %}
+          </dd>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </dl>
+</div>

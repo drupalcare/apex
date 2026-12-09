@@ -1,0 +1,11 @@
+name: 'APEX Menu Badge'
+type: module
+description: 'Adds customizable badges (New, Updated, Sale, etc.) on menu items with expiration and styling. Config-inert on install — enable badges per menu on the menu edit page.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex_menu
+  - drupal:menu_link_content
+
+configure: apex_menu_badge.settings

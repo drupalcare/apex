@@ -1,0 +1,358 @@
+/**
+ * @file
+ * APEX Login Overlay styles.
+ *
+ * Styles for the login overlay that integrates with the theme's
+ * _overlay-login.html.twig partial.
+ *
+ * Uses RTL-safe logical properties and CSS custom properties.
+ */
+
+/* ==========================================================================
+   CSS Custom Properties
+   All colors mapped to region variables for consistent theming.
+   ========================================================================== */
+.apex-overlay-login {
+  /* Custom Properties */
+  --apex-overlay-login-animation-duration: var(--apex-duration-slow);
+  --apex-overlay-login-backdrop-color: color-mix(in srgb, var(--r-text) 50%, transparent);
+  --apex-overlay-login-bg: var(--r-background);
+  --apex-overlay-login-close-color: var(--r-text);
+  --apex-overlay-login-close-hover-bg: var(--r-menu-background-hover);
+  --apex-overlay-login-focus-color: var(--r-link);
+  --apex-overlay-login-input-border: var(--r-border);
+  --apex-overlay-login-button-bg: var(--r-button-background);
+  --apex-overlay-login-button-hover-bg: var(--r-button-background-hover);
+  --apex-overlay-login-button-color: var(--r-button-text);
+  --apex-overlay-login-link-color: var(--r-link);
+}
+
+/* Popover container: `:popover-open` drives the transition, and
+   `allow-discrete` + `@starting-style` let opacity fade from display:none. */
+.apex-overlay-login[popover] {
+  position: fixed;
+  inset: 0;
+  /* Reset UA popover box sizing so the overlay fills the viewport. */
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  margin: 0;
+  padding-block: 5rem;
+  padding-inline: 1rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  overflow: auto;
+  /* Alignment lives here, not on `:popover-open`, or the inner box stretches
+     to full height while fading out. */
+  align-items: flex-start;
+  justify-content: center;
+  opacity: 0;
+  transition:
+    opacity var(--apex-overlay-login-animation-duration) ease,
+    overlay var(--apex-overlay-login-animation-duration) ease allow-discrete,
+    display var(--apex-overlay-login-animation-duration) ease allow-discrete;
+}
+
+.apex-overlay-login[popover] > * {
+  /* Keep the UA popover styling from stretching children. */
+  block-size: auto;
+}
+
+/* Open state. */
+.apex-overlay-login:popover-open {
+  display: flex;
+  opacity: 1;
+}
+
+/* Fade-in from closed to open. */
+@starting-style {
+  .apex-overlay-login:popover-open {
+    opacity: 0;
+  }
+}
+
+/* Backdrop color. */
+.apex-overlay-login::backdrop {
+  background-color: var(--apex-overlay-login-backdrop-color);
+  transition: background-color var(--apex-overlay-login-animation-duration) ease;
+}
+
+/* ==========================================================================
+   Inner Container
+   ========================================================================== */
+.apex-overlay-login__inner {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+}
+
+/* ==========================================================================
+   Content Wrapper
+   ========================================================================== */
+.apex-overlay-login__panel {
+  block-size: auto;
+  padding: 2rem;
+  background-color: var(--apex-overlay-login-bg);
+  border-radius: var(--apex-radius-lg);
+  box-shadow: var(--apex-shadow-lg);
+  transform: translateY(-1.25rem);
+  transition: transform var(--apex-overlay-login-animation-duration) ease;
+}
+
+.apex-overlay-login:popover-open .apex-overlay-login__panel {
+  transform: translateY(0);
+}
+
+@starting-style {
+  .apex-overlay-login:popover-open .apex-overlay-login__panel {
+    transform: translateY(-1.25rem);
+  }
+}
+
+/* ==========================================================================
+   Close Button
+   ========================================================================== */
+.apex-overlay-login__trigger--close {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 1rem;
+}
+
+.apex-overlay-login__trigger--close button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.25rem;
+  color: var(--r-button-text);
+  background: var(--r-button-background);
+  border: var(--apex-border-medium) solid var(--r-border);
+  border-radius: var(--apex-radius-sm);
+  cursor: pointer;
+  transition: background-color var(--apex-transition), border-color var(--apex-transition);
+}
+
+.apex-overlay-login__trigger--close button svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.apex-overlay-login__trigger--close button:hover {
+  background-color: var(--r-button-background-hover);
+}
+
+.apex-overlay-login__trigger--close button:focus {
+  outline: var(--apex-focus-ring-width) solid var(--r-border);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   Login Form Styling
+   ========================================================================== */
+.apex-overlay-login__panel .form-item {
+  margin-block-end: 1rem;
+}
+
+.apex-overlay-login__panel .form-item__label {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-overlay-login__panel input[type="text"],
+.apex-overlay-login__panel input[type="password"],
+.apex-overlay-login__panel input[type="email"] {
+  inline-size: 100%;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-sm);
+  transition: border-color var(--apex-transition);
+}
+
+.apex-overlay-login__panel input:focus {
+  outline: var(--apex-focus-ring-width) solid var(--r-border);
+  outline-offset: var(--apex-focus-ring-offset);
+  border-color: var(--r-border);
+}
+
+.apex-overlay-login__panel .form-actions {
+  margin-block-start: 1.5rem;
+}
+
+.apex-overlay-login__panel form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0.75rem;
+  padding-inline: 1.5rem;
+  font-size: 1rem;
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-button-text);
+  background: var(--r-button-background);
+  border: none;
+  border-radius: var(--apex-radius-sm);
+  cursor: pointer;
+  transition: background-color var(--apex-transition);
+}
+
+.apex-overlay-login__panel .button:hover {
+  background-color: var(--r-button-background-hover);
+}
+
+.apex-overlay-login__panel .button:focus {
+  outline: var(--apex-focus-ring-width) solid var(--r-border);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Links in form */
+.apex-overlay-login__panel .apex-item-list {
+  margin-block-start: 1rem;
+}
+
+.apex-overlay-login__panel .apex-item-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  justify-content: start;
+}
+
+.apex-overlay-login__panel a {
+  color: var(--r-link);
+  text-decoration: underline;
+}
+
+.apex-overlay-login__panel a:hover {
+  color: var(--r-link-hover);
+  text-decoration: none;
+}
+
+.apex-overlay-login__panel a:focus {
+  outline: var(--apex-focus-ring-width) solid var(--r-link-hover);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   Body Class (Prevent Scrolling)
+   ========================================================================== */
+body.apex-overlay-login-open {
+  overflow: hidden;
+}
+
+/* The live region is not styled here: the JS creates it with core's own
+   `visually-hidden` class. */
+
+/* ==========================================================================
+   Trigger Buttons
+   ========================================================================== */
+[data-apex-overlay-login-trigger],
+.apex-overlay-login-trigger {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width:48rem) {
+  /* [popover] is required: the base rule is `.apex-overlay-login[popover]`
+     (0,2,0), which a bare class would lose to. */
+  .apex-overlay-login[popover] {
+    padding-block: 2rem;
+  }
+
+  .apex-overlay-login__inner {
+    max-inline-size: 95%;
+  }
+
+  .apex-overlay-login__panel {
+    padding: 1.5rem;
+  }
+
+  /* Ensure touch targets are at least 44x44px */
+  .apex-overlay-login__trigger--close button {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+
+}
+
+/* ==========================================================================
+ High Contrast Mode
+ ========================================================================== */
+@media (prefers-contrast:more) {
+  .apex-overlay-login__trigger--close button:focus,
+  .apex-overlay-login__panel input:focus,
+  .apex-overlay-login__panel .button:focus,
+  .apex-overlay-login__panel a:focus {
+    outline-width: var(--apex-border-thick);
+  }
+
+  .apex-overlay-login__panel {
+    border: var(--apex-border-medium) solid;
+  }
+
+}
+
+/* ==========================================================================
+ Reduced Motion
+ ========================================================================== */
+@media (prefers-reduced-motion:reduce) {
+  .apex-overlay-login,
+  .apex-overlay-login__panel {
+    transition: none;
+  }
+
+  /* ::backdrop must be named: `transition: none` on the popover does not
+     reach it, and a non-default Animation Duration is written inline, which
+     outranks the theme's 0ms token. */
+  .apex-overlay-login::backdrop {
+    transition: none;
+  }
+
+}
+
+/* ==========================================================================
+ Forced Colors (Windows High Contrast)
+ ========================================================================== */
+@media (forced-colors:active) {
+  .apex-overlay-login__panel {
+    border: var(--apex-border-medium) solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-overlay-login__trigger--close button {
+    border-color: ButtonText;
+  }
+
+  .apex-overlay-login__panel input {
+    border-color: CanvasText;
+  }
+
+  .apex-overlay-login__panel .button {
+    background-color: ButtonFace;
+    color: ButtonText;
+    border: var(--apex-border-thin) solid ButtonText;
+  }
+
+}
+
+/* ==========================================================================
+ Print Styles
+ ========================================================================== */
+@media print {
+  .apex-overlay-login,
+  [data-apex-overlay-login-trigger],
+  .apex-overlay-login-trigger {
+    display: none !important;
+  }
+
+}

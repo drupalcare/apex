@@ -1,0 +1,25 @@
+# Base schema for the APEX theme settings config object.
+#
+# apex_theme_settings owns the canonical `apex_theme.settings` config object and
+# the shared `theme_settings__*` branding namespace. Every APEX feature module
+# contributes its keys as a separate `apex_<module>.theme_settings` fragment,
+# which ApexHooks::configSchemaInfoAlter() merges into the mapping below.
+#
+# Fragments are required because ConfigSchemaDiscovery overwrites, not merges,
+# duplicate top-level keys (\Drupal\Core\Config\Schema\ConfigSchemaDiscovery::
+# getDefinitions()); redefining `apex_theme.settings` per module would leave
+# only the last one and raise SchemaIncompleteException on export/import.
+apex_theme.settings:
+  type: theme_settings
+  label: 'APEX Theme settings'
+  mapping:
+    # Shared branding namespace owned by apex_theme_settings.
+    theme_settings__header_logo_alt:
+      type: string
+      label: 'Site Logo Alt Text'
+      nullable: true
+    # Read by apex_theme (ApexThemeHooks::brandingHeading()); absent = on.
+    theme_settings__front_site_name_h1_on:
+      type: boolean
+      label: 'Site name is the front page h1'
+      default_value: true

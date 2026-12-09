@@ -1,0 +1,23 @@
+category: motion_and_overlays
+docs: 'https://docs.flashwebcenter.com/apex-theme/loading-and-transitions'
+features:
+  - id: preloader_overlay
+    label: 'Full-page preloader'
+    description: 'Covers the page with a loading screen until it has loaded, and shows it again when a visitor follows a link.'
+    settings: [preloader__on]
+  - id: preloader_look
+    label: 'Preloader appearance'
+    description: 'Sets the animation, style, spinner color, background and logo.'
+    settings: [preloader__animation, preloader__background_color, preloader__background_gradient_from, preloader__background_gradient_to, preloader__background_image_url, preloader__background_opacity_value, preloader__background_type, preloader__logo_height_value, preloader__logo_opacity_value, preloader__logo_url, preloader__logo_use_default_on, preloader__logo_width_value, preloader__spinner_color, preloader__style, preloader__transition]
+  - id: preloader_timing
+    label: 'Preloader timing'
+    description: 'Sets the minimum and maximum display time.'
+    settings: [preloader__force_show_30s_on, preloader__max_display_time_value, preloader__min_display_time_value]
+  - id: preloader_message
+    label: 'Preloader message and progress'
+    description: 'Shows a message and a progress indicator while the page loads.'
+    settings: [preloader__message, preloader__message_format, preloader__progress, preloader__progress_position, preloader__text_font_size_value, preloader__text_text]
+  - id: preloader_rules
+    label: 'Preloader visibility rules'
+    description: 'Hides the preloader on small screens, for signed-in users, or on paths you choose.'
+    settings: [preloader__disable_authenticated_on, preloader__hide_below_width_value, preloader__hide_on, preloader__path_rules, preloader__visibility]

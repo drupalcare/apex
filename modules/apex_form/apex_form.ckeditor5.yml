@@ -1,0 +1,47 @@
+# CKEditor 5 plugins provided by APEX Form.
+#
+# apex_form_a11y_helper: accessibility suggestions after the editor (empty
+# heading, skipped heading level, empty / "click here" / bare-address link
+# text, table with no header cells). `elements: false` and no toolbar items
+# or conditions, so CKEditor5PluginManager::getEnabledDefinitions() enables
+# it on every CKEditor 5 format without a format being edited, and it never
+# changes what HTML a format allows. ApexFormHooks::editorJsSettingsAlter()
+# removes it from every editor when the active theme is not APEX.
+# The `apexForm` build is ApexFormHooks::CKEDITOR5_BUILD; the class is
+# registered in js/apex-form-ckeditor5-a11y.js. Pinned by
+# CkeditorA11yHelperPluginTest.
+apex_form_a11y_helper:
+  ckeditor5:
+    plugins:
+      - apexForm.ApexA11yHelper
+  drupal:
+    label: APEX accessibility helper
+    library: apex_form/ckeditor5-a11y-helper
+    elements: false
+
+# apex_form_icon: a toolbar picker that places <apex-icon name="…"> in text,
+# shown in the editor as the catalogue's SVG (a non-editable inline widget).
+# The apex_form_icon filter renders it on APEX pages (src/Plugin/Filter/
+# ApexIconFilter.php); the class hands the catalog to the JS plugin
+# (src/Plugin/CKEditor5/ApexIcon.php). The build is `apexFormIcons`, not
+# `apexForm`, on purpose: ApexFormHooks::editorJsSettingsAlter() strips every
+# `apexForm.*` plugin outside APEX pages, and without this plugin the editor
+# would drop every <apex-icon> on load and save (data loss in the admin
+# editor). Only the rendered icon depends on the theme; editing never does.
+apex_form_icon:
+  ckeditor5:
+    plugins:
+      - apexFormIcons.ApexIcon
+  drupal:
+    label: APEX icons
+    library: apex_form/ckeditor5-icons
+    admin_library: apex_form/ckeditor5-icons.admin
+    class: Drupal\apex_form\Plugin\CKEditor5\ApexIcon
+    toolbar_items:
+      apexIcon:
+        label: Icon
+    elements:
+      - <apex-icon>
+      - <apex-icon name>
+    conditions:
+      filter: apex_form_icon

@@ -1,0 +1,9 @@
+name: 'APEX Off-Canvas'
+type: module
+description: 'Provides configurable off-canvas navigation functionality for APEX theme including position, animation, and width settings.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

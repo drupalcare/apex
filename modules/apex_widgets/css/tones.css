@@ -1,0 +1,51 @@
+/**
+ * @file
+ * APEX Widgets - Entry tones.
+ *
+ * Shared by the link list and the steps list. Six tones, each a CSS
+ * variable made only of the region colour roles, so a theme may override
+ * `--apex-wg-tone-1` to `--apex-wg-tone-6`. A tone is a class on an entry
+ * (`apex-wg-tone--N`); the entry's label always shows, so meaning never
+ * rests on colour alone.
+ *
+ * BEM: .apex-wg-tone
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+:where(.apex-wg-links, .apex-wg-steps) {
+  --apex-wg-tone-1: var(--r-link);
+  --apex-wg-tone-2: var(--r-heading);
+  --apex-wg-tone-3: color-mix(in srgb, var(--r-link) 60%, var(--r-heading));
+  --apex-wg-tone-4: color-mix(in srgb, var(--r-link) 60%, var(--r-background));
+  --apex-wg-tone-5: color-mix(in srgb, var(--r-heading) 60%, var(--r-background));
+  --apex-wg-tone-6: color-mix(in srgb, var(--r-text) 50%, var(--r-border));
+}
+
+.apex-wg-tone--1 {
+  --apex-wg-tone: var(--apex-wg-tone-1);
+}
+
+.apex-wg-tone--2 {
+  --apex-wg-tone: var(--apex-wg-tone-2);
+}
+
+.apex-wg-tone--3 {
+  --apex-wg-tone: var(--apex-wg-tone-3);
+}
+
+.apex-wg-tone--4 {
+  --apex-wg-tone: var(--apex-wg-tone-4);
+}
+
+.apex-wg-tone--5 {
+  --apex-wg-tone: var(--apex-wg-tone-5);
+}
+
+.apex-wg-tone--6 {
+  --apex-wg-tone: var(--apex-wg-tone-6);
+}
+} /* end @layer apex.components */

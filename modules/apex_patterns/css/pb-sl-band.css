@@ -1,0 +1,13 @@
+/**
+ * @file
+ * pb-sl-band -- the band family.
+ */
+
+:where(.paragraphs-bundles.pb-sl-band) {
+  padding-block: var(--apex-space-2xl);
+  margin-block-end: var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-band :is(h2, h3) {
+  font-size: var(--apex-text-2xl);
+}

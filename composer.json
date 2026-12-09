@@ -1,0 +1,53 @@
+{
+    "name": "drupal/apex",
+    "description": "APEX Design System for Drupal 11.3+",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "drupal/ai": "^1.4",
+        "drupal/coder": "^8.3",
+        "drupal/entity_reference_revisions": "^1.10",
+        "drupal/paragraphs": "^1.18",
+        "drupal/paragraphs_bundles": "^2.0",
+        "mglaman/phpstan-drupal": "^2.0",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "squizlabs/php_codesniffer": "^3.7",
+        "vincentlanglet/twig-cs-fixer": "^3.0"
+    },
+    "suggest": {
+        "drupal/paragraphs": "REQUIRED by the apex_widgets sub-module: its widget paragraph types are built on Paragraphs, so that sub-module cannot be enabled without it.",
+        "drupal/paragraphs_bundles": "REQUIRED by the apex_patterns sub-module: its ready-made sections are built from Paragraphs Bundles paragraph types, so without it that sub-module is simply not installed.",
+        "drupal/key": "REQUIRED by the apex_ai_gateway sub-module: it stores the AI provider API key as a Key reference and never in configuration, so its settings form refuses to configure a provider until Key is enabled.",
+        "drupal/ai": "Lets APEX route its AI calls through the contrib AI module, via the optional apex_ai_bridge sub-module.",
+        "drupal/styleguide": "Used by the apex_theme_test_kit sub-module (development only): it adds the theme-primitives page that the kit calls layer 1 of a theme sweep. The kit works without it and says so.",
+        "drupal/better_exposed_filters": "Used by the apex_theme_test_kit sub-module (development only): it adds the BEF exposed-filter widget scenarios. Without it the kit skips that one view and reports the skip rather than half-building it."
+    },
+    "scripts": {
+        "phpcs": "phpcs --standard=phpcs.xml",
+        "phpcbf": "phpcbf --standard=phpcs.xml",
+        "phpstan": "phpstan analyse -c phpstan.neon --memory-limit=512M",
+        "twig-cs": "twig-cs-fixer lint modules/",
+        "twig-cs:fix": "twig-cs-fixer fix modules/",
+        "lint:php": [
+            "@phpcs",
+            "@phpstan"
+        ],
+        "lint:all": [
+            "@lint:php",
+            "@twig-cs"
+        ],
+        "test": "@lint:all"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        }
+    }
+}

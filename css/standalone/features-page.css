@@ -1,0 +1,288 @@
+/**
+ * @file
+ * The APEX features page (/apex/features): totals, jump list and one table
+ * per category.
+ *
+ * Linked after css/standalone/standalone-page.css, which owns the document,
+ * the palette (--apex-blueprint-*, from the site's scheme), the hero and the
+ * footer. This file styles only the page's own .apex-features__* parts.
+ * Mobile first: wide tables scroll inside their own box, never the page.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-features__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-l);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Totals
+   ========================================================================== */
+
+.apex-features__totals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--apex-space-s);
+  margin: 0;
+}
+
+.apex-features__total {
+  min-inline-size: 12rem;
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-m);
+  border: var(--apex-border-thin) solid var(--apex-blueprint-line);
+  border-radius: var(--apex-radius-lg);
+  background-color: var(--apex-blueprint-surface);
+  text-align: center;
+}
+
+.apex-features__total-label {
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.apex-features__total-value {
+  margin: 0;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--apex-leading-tight);
+}
+
+/* ==========================================================================
+   Jump list
+   ========================================================================== */
+
+.apex-features__jump-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--apex-space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-features__jump-link {
+  display: inline-block;
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-xs);
+  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-blueprint-accent) 35%, transparent);
+  border-radius: var(--apex-radius-full);
+  color: inherit;
+  font-size: var(--apex-text-xs);
+  text-decoration: none;
+}
+
+.apex-features__jump-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   Category tables
+   ========================================================================== */
+
+.apex-features__group-title {
+  margin: 0 0 var(--apex-space-xs);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-xl);
+  line-height: var(--apex-leading-tight);
+}
+
+.apex-features__scroll {
+  overflow-x: auto;
+  border: var(--apex-border-thin) solid var(--apex-blueprint-line);
+  border-radius: var(--apex-radius-lg);
+  background-color: var(--apex-blueprint-surface);
+}
+
+.apex-features__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--apex-text-xs);
+}
+
+.apex-features__caption {
+  padding-block: var(--apex-space-2xs);
+  padding-inline: var(--apex-space-s);
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+  text-align: start;
+}
+
+.apex-features__table th,
+.apex-features__table td {
+  padding-block: var(--apex-space-2xs);
+  padding-inline: var(--apex-space-s);
+  border-block-start: var(--apex-border-thin) solid var(--apex-blueprint-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.apex-features__table th[scope="col"] {
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.apex-features__name {
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-features__machine {
+  font-family: var(--apex-font-mono, ui-monospace, monospace);
+  font-size: var(--apex-text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Features list
+   ========================================================================== */
+
+.apex-features__features {
+  min-inline-size: 14rem;
+}
+
+.apex-features__summary {
+  cursor: pointer;
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-features__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2xs);
+  margin: var(--apex-space-2xs) 0 0;
+  padding-inline-start: var(--apex-space-s);
+}
+
+.apex-features__item-label {
+  display: block;
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-features__item-description {
+  display: block;
+  color: var(--apex-blueprint-muted);
+}
+
+.apex-features__note {
+  display: block;
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Status - the word carries the meaning; the mark only repeats it
+   ========================================================================== */
+
+.apex-features__state {
+  display: inline-block;
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-xs);
+  border: var(--apex-border-thin) solid currentcolor;
+  border-radius: var(--apex-radius-full);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  white-space: nowrap;
+}
+
+.apex-features__state--enabled {
+  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 14%, transparent);
+}
+
+.apex-features__state--disabled {
+  border-style: dashed;
+  color: var(--apex-blueprint-muted);
+}
+
+/* ==========================================================================
+   Links
+   ========================================================================== */
+
+.apex-features__links {
+  white-space: nowrap;
+}
+
+.apex-features__link {
+  color: inherit;
+  font-weight: var(--apex-font-semibold);
+  text-underline-offset: 0.2em;
+}
+
+.apex-features__link + .apex-features__link {
+  margin-inline-start: var(--apex-space-xs);
+}
+
+.apex-features__visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  inline-size: var(--apex-border-thin);
+  block-size: var(--apex-border-thin);
+  word-wrap: normal;
+}
+
+/* ==========================================================================
+   Focus
+   ========================================================================== */
+
+.apex-features__jump-link:focus-visible,
+.apex-features__summary:focus-visible,
+.apex-features__link:focus-visible,
+.apex-features__scroll:focus-visible {
+  outline: var(--apex-focus-ring-width, var(--apex-border-medium)) solid var(--apex-blueprint-accent);
+  outline-offset: var(--apex-focus-ring-offset, var(--apex-border-medium));
+}
+
+@media (forced-colors: active) {
+  .apex-features__state {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-features__jump-link,
+  .apex-features__summary,
+  .apex-features__link {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-features__scroll,
+  .apex-features__table th,
+  .apex-features__table td {
+    border-color: CanvasText;
+  }
+
+  .apex-features__caption,
+  .apex-features__total-label,
+  .apex-features__table th[scope="col"] {
+    color: CanvasText;
+  }
+}
+
+@media print {
+  .apex-features__scroll {
+    overflow: visible;
+    border-color: CanvasText;
+  }
+
+  .apex-features__link {
+    text-decoration: underline;
+  }
+}

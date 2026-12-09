@@ -1,0 +1,64 @@
+services:
+  # Width Calculator Service.
+  apex_width.calculator:
+    class: Drupal\apex_width\Service\Width\WidthCalculator
+    arguments:
+      - '@entity_type.manager'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Width Form Builder Service.
+  apex_width.form_builder:
+    class: Drupal\apex_width\Service\Width\WidthFormBuilder
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex_width.calculator'
+      - '@config.factory'
+      - '@string_translation'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.dimension_field_builder'
+
+  # Adds the per-type and per-node levels to the parent's resolved site width.
+  # Decoration, not a sibling service: consumers inject the parent interface
+  # and keep working on the global width when this module is uninstalled.
+  apex_width.resolved_width_provider:
+    class: Drupal\apex_width\Service\Width\CascadingResolvedWidthProvider
+    decorates: apex.width.resolved_width_provider
+    arguments:
+      - '@.inner'
+      - '@apex_width.calculator'
+      - '@apex_width.current_node_resolver'
+
+  # The node the current page shows: one owner for the cap and the width.
+  apex_width.current_node_resolver:
+    class: Drupal\apex_width\Service\Width\CurrentNodeResolver
+    arguments:
+      - '@current_route_match'
+      - '@entity_type.manager'
+
+  # Theme settings form event subscriber.
+  apex_width.theme_settings_subscriber:
+    class: Drupal\apex_width\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@entity_type.manager'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.dimension_field_builder'
+      - '@apex_width.calculator'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_width\Service\Width\WidthCalculatorInterface: '@apex_width.calculator'
+  Drupal\apex_width\Service\Width\WidthFormBuilderInterface: '@apex_width.form_builder'
+  Drupal\apex_width\Service\Width\CurrentNodeResolverInterface: '@apex_width.current_node_resolver'
+  Drupal\apex\Service\ThemeDetectionServiceInterface: '@apex.theme_detection'
+  Drupal\Core\StringTranslation\TranslationInterface: '@string_translation'
+
+  # Feature Registry provider; collected through the apex.feature_provider tag.
+  apex_width.feature_provider:
+    class: Drupal\apex_width\Feature\ApexWidthFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

@@ -1,0 +1,13 @@
+name: 'APEX Region Backgrounds'
+type: module
+description: 'Overrides region background image, color, and gradient for APEX theme. Adds a "Backgrounds" vertical tab to each region accordion in theme settings; generates CSS that composes over apex_schemes via source-order cascade.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  - apex:apex_schemes
+  # Core — image styles for responsive breakpoints.
+  - drupal:image

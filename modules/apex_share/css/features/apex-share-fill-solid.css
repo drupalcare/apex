@@ -1,0 +1,160 @@
+/**
+ * @file
+ * APEX Share - Solid fill style.
+ *
+ * Fills the icon container with the platform brand color and renders
+ * the SVG in a contrasting color. Each list item receives --apex-share-platform-color
+ * via an inline style set in the Twig template.
+ *
+ * BEM: .apex-share--fill-solid
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Solid Fill
+   ========================================================================== */
+
+.apex-share--fill-solid .apex-share__icon {
+  background: var(--apex-social-override, var(--apex-share-platform-color, var(--r-text, CanvasText)));
+}
+
+/* The tile is the shape, so the icon is the logo alone
+   (ApexSocialDefaults::FILL_ARTWORK), with room around it. */
+.apex-share--fill-solid .apex-share__icon svg {
+  inline-size: 55%;
+  block-size: 55%;
+}
+
+/**
+ * Override platform SVG fills to contrast against the solid background.
+ * The inline style on SVG paths uses fill: var(--apex-social-{platform}),
+ * which must be overridden for legibility on the colored background.
+ *
+ * `:not([fill="none"])` excludes the stroke-only utility icons (fill="none"
+ * on the <svg>); filling them in the stroke color would make them vanish.
+ */
+.apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) path,
+.apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) g path,
+.apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) circle,
+.apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) rect,
+.apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) polygon {
+  /*
+   * The knock-out color is apex_social's contrast-measured
+   * `--apex-social-{platform}-glyph`, passed in by button.twig as
+   * --apex-social-glyph. --r-background comes second: it can be defined
+   * yet transparent, and a var() fallback only fires when undefined.
+   */
+  fill: var(--apex-social-glyph, var(--r-background, Canvas)) !important;
+}
+
+/**
+ * Stroke-based utility icons (copy, webshare, print, qrcode).
+ * These use stroke instead of fill, so override stroke color.
+ *
+ * Utility buttons have no platform glyph variable, and `--r-background` can
+ * be defined yet transparent, so the stroke reads the system `Canvas`
+ * directly. It pairs with the `CanvasText` tile fallback in light and dark;
+ * `--apex-social-glyph` still wins when an item sets one. Not measured on a
+ * page that paints its own light background under a dark OS preference.
+ */
+.apex-share--fill-solid .apex-share__item--copy .apex-share__icon svg,
+.apex-share--fill-solid .apex-share__item--webshare .apex-share__icon svg,
+.apex-share--fill-solid .apex-share__item--print .apex-share__icon svg,
+.apex-share--fill-solid .apex-share__item--qrcode .apex-share__icon svg {
+  stroke: var(--apex-social-glyph, Canvas);
+}
+
+.apex-share--fill-solid .apex-share__item--copy .apex-copy__icon {
+  color: var(--apex-social-glyph, Canvas);
+}
+
+/**
+ * Utility items have no platform color. Use region text or override color.
+ */
+.apex-share--fill-solid .apex-share__item--copy .apex-share__icon,
+.apex-share--fill-solid .apex-share__item--webshare .apex-share__icon,
+.apex-share--fill-solid .apex-share__item--print .apex-share__icon,
+.apex-share--fill-solid .apex-share__item--qrcode .apex-share__icon {
+  background: var(--apex-social-override, var(--r-text, CanvasText));
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--fill-solid .apex-share__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--fill-solid .apex-share__icon {
+    background: LinkText;
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) path,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) g path,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) circle,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) rect,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) polygon {
+    fill: Canvas !important;
+  }
+
+  .apex-share--fill-solid .apex-share__item--copy .apex-share__icon svg,
+  .apex-share--fill-solid .apex-share__item--webshare .apex-share__icon svg,
+  .apex-share--fill-solid .apex-share__item--print .apex-share__icon svg,
+  .apex-share--fill-solid .apex-share__item--qrcode .apex-share__icon svg {
+    stroke: Canvas;
+  }
+
+  .apex-share--fill-solid .apex-share__item--copy .apex-copy__icon::before {
+    background-color: Canvas;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--fill-solid .apex-share__icon {
+    background: CanvasText;
+  }
+
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) path,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) g path,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) circle,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) rect,
+  .apex-share--fill-solid .apex-share__icon svg:not([fill="none"]) polygon {
+    fill: Canvas !important;
+  }
+
+  .apex-share--fill-solid .apex-share__item--copy .apex-share__icon svg,
+  .apex-share--fill-solid .apex-share__item--webshare .apex-share__icon svg,
+  .apex-share--fill-solid .apex-share__item--print .apex-share__icon svg,
+  .apex-share--fill-solid .apex-share__item--qrcode .apex-share__icon svg {
+    stroke: Canvas;
+  }
+
+  .apex-share--fill-solid .apex-share__item--copy .apex-copy__icon::before {
+    background-color: Canvas;
+  }
+}
+} /* end @layer apex.components */

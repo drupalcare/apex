@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * apex_menu_icon:icon SDC.
+ *
+ * Renders a single <span class="apex-menu__icon apex-menu__icon--{position}"
+ * aria-hidden="true" style="--apex-menu-icon-width:…;--apex-menu-icon-height:…
+ * [;--apex-menu-icon-color:…]">{svg|raw}</span>.
+ *
+ * Props: see icon.component.yml.
+ *
+ * Accessibility: aria-hidden="true" because the icon is decorative. The
+ * link's accessible name comes from the title text (or the visually-hidden
+ * title when position=replace, handled by the surrounding menu-item
+ * template).
+ */
+#}
+{% set _position = position|default('before')|clean_class %}
+{% set _classes = ['apex-menu__icon', 'apex-menu__icon--' ~ _position] %}
+
+{% set _styles = [] %}
+{% if width %}
+  {% set _styles = _styles|merge(['--apex-menu-icon-width: ' ~ width ~ 'px']) %}
+{% endif %}
+{% if height %}
+  {% set _styles = _styles|merge(['--apex-menu-icon-height: ' ~ height ~ 'px']) %}
+{% endif %}
+{% if color %}
+  {% set _styles = _styles|merge(['--apex-menu-icon-color: ' ~ color]) %}
+{% endif %}
+
+<span{{ attributes
+  .addClass(_classes)
+  .setAttribute('aria-hidden', 'true')
+  .setAttribute('style', _styles ? _styles|join('; ') : false) }}>
+  {# svg is pre-sanitized upstream by SvgSanitizerInterface; |raw is safe. #}
+  {{ svg|raw }}
+</span>

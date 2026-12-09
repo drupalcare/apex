@@ -1,0 +1,7 @@
+apex_menu_badge.settings:
+  path: '/admin/config/user-interface/apex-menu-badge'
+  defaults:
+    _form: '\Drupal\apex_menu_badge\Form\SettingsForm'
+    _title: 'APEX Menu Badge Settings'
+  requirements:
+    _permission: 'administer themes'

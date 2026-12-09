@@ -1,0 +1,24 @@
+# Cloud Platform — technology
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: cloud-platform
+name: 'Cloud Platform'
+category: technology
+description: |
+  Deep indigo headings, teal links and a orange button.
+
+curator:
+  palette:
+    primary:       '#004c9f'   # deep indigo — headings, ground tint
+    secondary:     '#21adae'   # teal — links
+    accent:        '#f4741e'   # orange — buttons
+    ink_light:     '#e9eff8'   # ink on dark grounds
+    ink_dark:      '#151b23'   # ink on light grounds
+
+  tags:
+    mood: ['open', 'scalable']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['cloud', 'infrastructure']

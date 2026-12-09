@@ -1,0 +1,529 @@
+/**
+ * @file
+ * APEX Table Global Styles.
+ *
+ * Base table styling for all three contexts. Views and system tables carry
+ * .apex-table on the <table>; content tables carry only .apex-table-content
+ * on the field wrapper (TableStyleBuilder::buildClasses()), so the parallel
+ * .apex-table-content:is(.field, .apex-table-content--editor) block below scopes the same rules through the
+ * nested table / th / td. Each context also has a unique class for override
+ * scoping.
+ *
+ * Style modifiers control layout only. Colors come solely from
+ * --apex-table-bg-odd, --apex-table-bg-even, --apex-table-bg-hover and
+ * --apex-table-header-bg. All selectors are scoped inside .apex-page.
+ *
+ * @package apex_table
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   CSS Custom Properties
+   ========================================================================== */
+
+.apex-page .apex-table {
+  /* Spacing - fluid tokens from apex-tokens.css */
+  --apex-table-padding-block: var(--apex-space-xs);
+  --apex-table-padding-inline: var(--apex-space-s);
+  --apex-table-border-width: var(--apex-border-thin);
+
+  /* Typography - fluid type scale token */
+  --apex-table-font-size: var(--apex-text-xs);
+  --apex-table-header-font-weight: var(--apex-font-semibold);
+
+  /* Transitions - duration/easing tokens */
+  --apex-table-transition: var(--apex-duration-fast) var(--apex-ease-in-out);
+
+  /* Table Base Styles */
+  inline-size: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: var(--apex-table-font-size);
+  color: var(--r-text, CanvasText);
+  background-color: var(--r-background, Canvas);
+}
+
+/* Content tables: .apex-table-content is on the field wrapper <div>,
+   all styles scoped to the nested <table>. */
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor) table {
+  --apex-table-padding-block: var(--apex-space-xs);
+  --apex-table-padding-inline: var(--apex-space-s);
+  --apex-table-border-width: var(--apex-border-thin);
+  --apex-table-font-size: var(--apex-text-xs);
+  --apex-table-header-font-weight: var(--apex-font-semibold);
+  --apex-table-transition: var(--apex-duration-fast) var(--apex-ease-in-out);
+
+  inline-size: 100%;
+  border-collapse: collapse;
+  color: var(--r-text, CanvasText);
+  font-size: var(--apex-table-font-size);
+}
+
+/* ==========================================================================
+   Table Wrapper (responsive)
+   ========================================================================== */
+
+.apex-page .apex-table__wrapper {
+  display: flow-root;
+  margin-block-end: var(--apex-space-m);
+}
+
+.apex-page .apex-table__wrapper--scroll:not(.wrapper-sticky) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Sticky safety - :has() covers system tables where sticky-header is on <table> */
+.apex-page .apex-table__wrapper--scroll:has(.sticky-header) {
+  overflow-x: visible;
+}
+
+/**
+ * Narrow screens: scrolling wins over the sticky exemption.
+ *
+ * The rule above sets `overflow-x: visible` when the wrapper contains
+ * `.sticky-header`, so a sticky header is not trapped in a scroll container.
+ * Below the desktop breakpoint a data table cannot fit regardless, and
+ * `visible` makes the whole page scroll sideways, so containment is restored
+ * here. `.sticky-header` is a name core also uses (added by core's
+ * `#type => table`, made real by `drupal.tableheader`).
+ */
+@media (max-width: 63.9988rem) {
+  /* Both selectors are needed: the exemption above is (0,3,0) and a plain
+     `.apex-page .apex-table__wrapper--scroll` (0,2,0) would lose to it, so the
+     `:has()` selector is repeated to tie specificity and let source order win. */
+  .apex-page .apex-table__wrapper--scroll,
+  .apex-page .apex-table__wrapper--scroll:has(.sticky-header) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* ==========================================================================
+   Table Header
+   ========================================================================== */
+
+.apex-page .apex-table th,
+.apex-page .apex-table td {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.apex-page .apex-table th {
+  padding-block: var(--apex-table-padding-block);
+  padding-inline: var(--apex-table-padding-inline);
+  font-weight: var(--apex-table-header-font-weight);
+  text-align: start;
+  color: var(--r-text, CanvasText);
+  background-color: var(--apex-table-header-bg);
+  border-block-end: var(--apex-border-medium) solid var(--r-border, CanvasText);
+}
+
+/* Sortable header links */
+.apex-page .apex-table th a {
+  color: var(--r-text, CanvasText);
+  text-decoration: none;
+}
+
+.apex-page .apex-table th a:hover {
+  text-decoration: underline;
+}
+
+.apex-page .apex-table th.is-active {
+  background-color: var(--r-menu-background-hover);
+}
+
+/* ==========================================================================
+   Table Body
+   ========================================================================== */
+
+.apex-page .apex-table td {
+  padding-block: var(--apex-table-padding-block);
+  padding-inline: var(--apex-table-padding-inline);
+  border-block-end: var(--apex-table-border-width) solid var(--r-border, CanvasText);
+  vertical-align: top;
+}
+
+/* Row colors - always applied, controlled by four color variables */
+.apex-page .apex-table tr:nth-child(odd) {
+  background-color: var(--apex-table-bg-odd);
+}
+
+.apex-page .apex-table tr:nth-child(even) {
+  background-color: var(--apex-table-bg-even);
+}
+
+/* Row hover */
+.apex-page .apex-table tr:hover {
+  background-color: var(--apex-table-bg-hover);
+  transition: background-color var(--apex-table-transition);
+}
+
+/* Empty message */
+.apex-page .apex-table td.empty {
+  padding-block: var(--apex-space-l);
+  text-align: center;
+  color: var(--r-text, CanvasText);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Table Footer
+   ========================================================================== */
+
+.apex-page .apex-table tfoot :where(td, th) {
+  padding-block: var(--apex-table-padding-block);
+  padding-inline: var(--apex-table-padding-inline);
+  font-weight: var(--apex-table-header-font-weight);
+  border-block-start: var(--apex-border-medium) solid var(--r-border, CanvasText);
+  background-color: var(--r-background, Canvas);
+}
+
+/* ==========================================================================
+   Focus States
+   ========================================================================== */
+
+.apex-page .apex-table a:focus {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   STYLE MODIFIERS - layout/structure only, never colors
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Bordered (grid - borders on all cell sides)
+   -------------------------------------------------------------------------- */
+
+.apex-page .apex-table--bordered,
+.apex-page .apex-table--bordered th,
+.apex-page .apex-table--bordered td {
+  border: var(--apex-border-thin) solid var(--r-border, CanvasText);
+}
+
+/* --------------------------------------------------------------------------
+   Minimal (no internal borders, header underline only)
+   -------------------------------------------------------------------------- */
+
+.apex-page .apex-table--minimal th,
+.apex-page .apex-table--minimal td {
+  border: 0;
+}
+
+.apex-page .apex-table--minimal th {
+  border-block-end: var(--apex-border-medium) solid var(--r-border, CanvasText);
+}
+
+/* --------------------------------------------------------------------------
+   Separated (modern - visual row spacing via border-spacing)
+   -------------------------------------------------------------------------- */
+
+.apex-page .apex-table--separated {
+  border-collapse: separate;
+  border-spacing: 0 var(--apex-space-2xs);
+}
+
+.apex-page .apex-table--separated th,
+.apex-page .apex-table--separated td {
+  border: 0;
+}
+
+.apex-page .apex-table--separated th {
+  border-block-end: var(--apex-border-medium) solid var(--r-border, CanvasText);
+}
+
+/* ==========================================================================
+   PADDING MODIFIERS - spacing only, never colors
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Compact (dense data tables, reports)
+   -------------------------------------------------------------------------- */
+
+.apex-page .apex-table--compact th,
+.apex-page .apex-table--compact td {
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-2xs);
+}
+
+/* --------------------------------------------------------------------------
+   Comfortable (content-heavy tables, documentation)
+   -------------------------------------------------------------------------- */
+
+.apex-page .apex-table--comfortable th,
+.apex-page .apex-table--comfortable td {
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-m);
+}
+
+/* --------------------------------------------------------------------------
+   Spacious (marketing, feature comparison tables)
+   -------------------------------------------------------------------------- */
+
+.apex-page .apex-table--spacious th,
+.apex-page .apex-table--spacious td {
+  padding-block: var(--apex-space-m);
+  padding-inline: var(--apex-space-l);
+}
+
+/* ==========================================================================
+   Content Tables - base styles for raw HTML tables in text fields.
+   .apex-table-content is on the field wrapper <div> (.field), so all
+   applied styles must target the nested table / th / td elements.
+   ========================================================================== */
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor) th,
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor) td {
+  padding-block: var(--apex-table-padding-block);
+  padding-inline: var(--apex-table-padding-inline);
+  border-block-end: var(--apex-table-border-width) solid var(--r-border, CanvasText);
+  vertical-align: top;
+  text-align: start;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor) th {
+  font-weight: var(--apex-table-header-font-weight);
+  background: var(--apex-table-header-bg);
+  border-block-end-width: var(--apex-border-medium);
+}
+
+/* Row colors - always applied */
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr:nth-child(odd) {
+  background-color: var(--apex-table-bg-odd);
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr:nth-child(even) {
+  background-color: var(--apex-table-bg-even);
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr:hover {
+  background-color: var(--apex-table-bg-hover);
+  transition: background-color var(--apex-table-transition);
+}
+
+/* Content table bordered modifier */
+.apex-page .apex-table-content.apex-table--bordered th,
+.apex-page .apex-table-content.apex-table--bordered td {
+  border: var(--apex-border-thin) solid var(--r-border, CanvasText);
+}
+
+/* Content table minimal modifier */
+.apex-page .apex-table-content.apex-table--minimal th,
+.apex-page .apex-table-content.apex-table--minimal td {
+  border: 0;
+}
+
+.apex-page .apex-table-content.apex-table--minimal th {
+  border-block-end: var(--apex-border-medium) solid var(--r-border, CanvasText);
+}
+
+/* Content table separated modifier */
+.apex-page .apex-table-content.apex-table--separated table {
+  border-collapse: separate;
+  border-spacing: 0 var(--apex-space-2xs);
+}
+
+.apex-page .apex-table-content.apex-table--separated th,
+.apex-page .apex-table-content.apex-table--separated td {
+  border: 0;
+}
+
+.apex-page .apex-table-content.apex-table--separated th {
+  border-block-end: var(--apex-border-medium) solid var(--r-border, CanvasText);
+}
+
+/* Content table compact modifier */
+.apex-page .apex-table-content.apex-table--compact th,
+.apex-page .apex-table-content.apex-table--compact td {
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-2xs);
+}
+
+/* Content table comfortable modifier */
+.apex-page .apex-table-content.apex-table--comfortable th,
+.apex-page .apex-table-content.apex-table--comfortable td {
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-m);
+}
+
+/* Content table spacious modifier */
+.apex-page .apex-table-content.apex-table--spacious th,
+.apex-page .apex-table-content.apex-table--spacious td {
+  padding-block: var(--apex-space-m);
+  padding-inline: var(--apex-space-l);
+}
+
+/* ==========================================================================
+   Form Elements in Table Cells
+   ========================================================================== */
+
+.apex-page .apex-table td .form-type-radio,
+.apex-page .apex-table td .form-type-checkbox {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Priority Column Hiding (Drupal tableresponsive)
+   ========================================================================== */
+
+.apex-page .apex-table th.hide-empty-column,
+.apex-page .apex-table td.hide-empty-column,
+.apex-page .apex-table th.priority-low,
+.apex-page .apex-table th.priority-medium,
+.apex-page .apex-table td.priority-low,
+.apex-page .apex-table td.priority-medium {
+  display: none;
+}
+
+@media (min-width: 36rem) {
+  .apex-page .apex-table th.priority-medium,
+  .apex-page .apex-table td.priority-medium {
+    display: table-cell;
+  }
+}
+
+@media (min-width: 62rem) {
+  .apex-page .apex-table th.priority-low,
+  .apex-page .apex-table td.priority-low {
+    display: table-cell;
+  }
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 47.9988rem) {
+  .apex-page .apex-table,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) table {
+    --apex-table-padding-block: var(--apex-space-2xs);
+    --apex-table-padding-inline: var(--apex-space-xs);
+    --apex-table-font-size: var(--apex-text-2xs);
+  }
+
+  /* Reduce spacious/comfortable padding on small screens */
+  .apex-page .apex-table--spacious th,
+  .apex-page .apex-table--spacious td {
+    padding-block: var(--apex-space-xs);
+    padding-inline: var(--apex-space-s);
+  }
+
+  .apex-page .apex-table--comfortable th,
+  .apex-page .apex-table--comfortable td {
+    padding-block: var(--apex-space-2xs);
+    padding-inline: var(--apex-space-xs);
+  }
+}
+
+/* ==========================================================================
+   Container Query - Responsive White-Space
+   ========================================================================== */
+
+@container apex-region (min-width: 36rem) {
+  .apex-page .apex-table th {
+    white-space: nowrap;
+  }
+}
+
+@container apex-region (max-width: 35.9988rem) {
+  .apex-page .apex-table th {
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - disable hover transitions.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .apex-table tr,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr {
+    transition: none;
+  }
+}
+
+/**
+ * High contrast mode - stronger borders.
+ */
+@media (prefers-contrast: more) {
+  .apex-page .apex-table,
+  .apex-page .apex-table th,
+  .apex-page .apex-table td {
+    border-width: var(--apex-border-medium);
+  }
+
+  .apex-page .apex-table a:focus {
+    outline-width: var(--apex-border-thick);
+  }
+
+  .apex-page .apex-table--bordered th,
+  .apex-page .apex-table--bordered td {
+    border-width: var(--apex-border-medium);
+  }
+
+  .apex-page .apex-table th {
+    border-block-end-width: var(--apex-border-thick);
+  }
+
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) th,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) td {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast).
+ */
+@media (forced-colors: active) {
+  .apex-page .apex-table,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) table {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .apex-page .apex-table th,
+  .apex-page .apex-table td,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) th,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) td {
+    border-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .apex-page .apex-table tr:hover,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* ==========================================================================
+   PRINT - simplify tables.
+   ========================================================================== */
+
+@media print {
+  .apex-page .apex-table__wrapper {
+    overflow: visible;
+  }
+
+  .apex-page .apex-table,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) table {
+    font-size: 10pt;
+  }
+
+  .apex-page .apex-table tr:hover,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr:hover {
+    background-color: inherit;
+  }
+}
+} /* end @layer apex.components */

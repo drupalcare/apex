@@ -1,0 +1,31 @@
+entity.apex_responsive_image_mode.collection:
+  path: '/admin/config/media/apex-responsive-image-mode'
+  defaults:
+    _entity_list: 'apex_responsive_image_mode'
+    _title: 'APEX Responsive Image Modes'
+  requirements:
+    _permission: 'administer apex responsive image modes'
+
+entity.apex_responsive_image_mode.add_form:
+  path: '/admin/config/media/apex-responsive-image-mode/add'
+  defaults:
+    _entity_form: 'apex_responsive_image_mode.add'
+    _title: 'Add APEX Responsive Image Mode'
+  requirements:
+    _permission: 'administer apex responsive image modes'
+
+entity.apex_responsive_image_mode.edit_form:
+  path: '/admin/config/media/apex-responsive-image-mode/{apex_responsive_image_mode}/edit'
+  defaults:
+    _entity_form: 'apex_responsive_image_mode.edit'
+    _title: 'Edit APEX Responsive Image Mode'
+  requirements:
+    _permission: 'administer apex responsive image modes'
+
+entity.apex_responsive_image_mode.delete_form:
+  path: '/admin/config/media/apex-responsive-image-mode/{apex_responsive_image_mode}/delete'
+  defaults:
+    _entity_form: 'apex_responsive_image_mode.delete'
+    _title: 'Delete APEX Responsive Image Mode'
+  requirements:
+    _permission: 'administer apex responsive image modes'

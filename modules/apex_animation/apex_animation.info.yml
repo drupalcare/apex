@@ -1,0 +1,10 @@
+name: 'APEX Animation'
+type: module
+description: 'Provides animation services for APEX theme including text animations for site name and page title, and region border/hover animations.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

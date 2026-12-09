@@ -1,0 +1,165 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Width module.
+ *
+ * Provides custom width controls for the APEX theme and all its sub-themes,
+ * including site-wide, per-content-type, and per-node width settings.
+ *
+ * Hook implementations are in src/Hook/ApexWidthHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityFormInterface;
+use Drupal\Core\Extension\ThemeSettingsProvider;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Node-form submit handler: persists the per-node width override.
+ *
+ * Appended to the node form's save action by
+ * \Drupal\apex_width\Service\Width\WidthFormBuilder, so it runs after
+ * ContentEntityForm::save() — which is what gives a brand-new node the ID this
+ * needs. Referenced by string name, hence procedural.
+ *
+ * The values come from the Form API, never the raw request, so unrelated
+ * node saves cannot write a width.
+ *
+ * Unticking the override deletes the row; the editor is looking at the node
+ * being changed, so nothing is stranded. The site-wide per-node toggle
+ * behaves differently (see WidthCalculatorInterface::countNodeWidths()).
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_width_node_form_submit(array &$form, FormStateInterface $form_state): void {
+  $form_object = $form_state->getFormObject();
+  if (!$form_object instanceof EntityFormInterface) {
+    return;
+  }
+
+  $node = $form_object->getEntity();
+  if (!$node instanceof NodeInterface) {
+    return;
+  }
+
+  $node_id = (int) $node->id();
+  if ($node_id === 0) {
+    return;
+  }
+
+  /** @var \Drupal\apex_width\Service\Width\WidthCalculatorInterface $calculator */
+  $calculator = \Drupal::service('apex_width.calculator');
+
+  $enabled = (bool) $form_state->getValue('apex_node_width_enabled');
+  $value = (float) ($form_state->getValue('apex_node_width_value') ?? 0);
+  $unit = (string) ($form_state->getValue('apex_node_width_unit') ?? '');
+
+  if ($enabled && $value > 0.0) {
+    $calculator->saveNodeWidth($node_id, $value, $unit);
+
+    return;
+  }
+
+  $calculator->deleteNodeWidth($node_id);
+}
+
+/**
+ * Theme-settings submit handler: persists per-bundle widths to entities.
+ *
+ * Per content type, upserts an apex_type_width entity when the submitted
+ * width__type_{bundle}_value is greater than zero, else deletes it (inherit
+ * global). The entity is the sole store, so the flat keys are stripped from
+ * form_state before the core save runs.
+ *
+ * When width__per_type_on is unchecked the write path is skipped ('#states'
+ * is client-side only, so hidden fields still post) and every entity is
+ * deleted - but only when no other installed APEX theme still has the gate
+ * on. The gate is per theme while the entities are site-wide, so deleting
+ * them would reset widths another theme still renders with; then they are
+ * kept and the owner is told which theme uses them. Per-bundle widths are
+ * config, so the reset is recoverable from an export; per-node widths are
+ * not (see WidthCalculatorInterface::countNodeWidths()).
+ *
+ * Referenced by string name; ThemeSettingsSubscriber unshifts it ahead of the
+ * core save.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_width_type_widths_submit(array &$form, FormStateInterface $form_state): void {
+  $calculator = \Drupal::service('apex_width.calculator');
+  $node_types = \Drupal::entityTypeManager()
+    ->getStorage('node_type')
+    ->loadMultiple();
+
+  if (!$form_state->getValue('width__per_type_on')) {
+    foreach (array_keys($node_types) as $bundle) {
+      $form_state->unsetValue('width__type_' . $bundle . '_value');
+      $form_state->unsetValue('width__type_' . $bundle . '_unit');
+    }
+
+    // The theme being saved (core's ThemeSettingsForm posts its config key)
+    // is judged by its submitted value, so only the OTHER installed APEX
+    // themes are asked whether they still use the site-wide widths.
+    $edited = preg_replace('/\.settings$/', '', (string) ($form_state->getValue('config_key') ?? ''));
+    $detection = \Drupal::service('apex.theme_detection');
+    $settings = \Drupal::service(ThemeSettingsProvider::class);
+    $stillUsing = [];
+    foreach (\Drupal::service('theme_handler')->listInfo() as $name => $theme) {
+      if ($name !== $edited && $detection->isApexBasedTheme($name)
+        && $settings->getSetting('width__per_type_on', $name)) {
+        $stillUsing[] = (string) ($theme->info['name'] ?? $name);
+      }
+    }
+    if ($stillUsing !== []) {
+      \Drupal::messenger()->addStatus(\Drupal::translation()->formatPlural(
+        count($stillUsing),
+        'Per-content-type widths are off for this theme. The stored widths were kept because @themes still uses them.',
+        'Per-content-type widths are off for this theme. The stored widths were kept because @themes still use them.',
+        ['@themes' => implode(', ', $stillUsing)],
+      ));
+
+      return;
+    }
+
+    $deleted = $calculator->deleteAllBundleWidths();
+
+    if ($deleted > 0) {
+      \Drupal::messenger()->addStatus(\Drupal::translation()->formatPlural(
+        $deleted,
+        'Per-content-type widths are off: 1 content type was reset to the global width.',
+        'Per-content-type widths are off: @count content types were reset to the global width.'
+      ));
+    }
+
+    return;
+  }
+
+  foreach (array_keys($node_types) as $bundle) {
+    $bundle = (string) $bundle;
+
+    $raw = $form_state->getValue('width__type_' . $bundle . '_value');
+    $value = ($raw === NULL || $raw === '') ? 0.0 : (float) $raw;
+    $unit = (string) ($form_state->getValue('width__type_' . $bundle . '_unit') ?? '');
+
+    if ($value > 0.0) {
+      $calculator->saveBundleWidth($bundle, $value, $unit);
+    }
+    else {
+      $calculator->deleteBundleWidth($bundle);
+    }
+
+    // Drop the flat keys so they never reach THEME.settings.
+    $form_state->unsetValue('width__type_' . $bundle . '_value');
+    $form_state->unsetValue('width__type_' . $bundle . '_unit');
+  }
+}

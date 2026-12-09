@@ -1,0 +1,12 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/pattern-library'
+features:
+  - id: pattern_library
+    label: 'Ready-made section patterns'
+    description: 'A library of page sections built from Paragraphs Bundles that you insert into a page.'
+  - id: pattern_book
+    label: 'Pattern book page'
+    description: 'A standalone page at /apex/patterns that shows each pattern, its classes and the modules it needs.'
+  - id: pattern_availability
+    label: 'Per-site availability'
+    description: 'Each pattern shows whether this site has what it needs to use it.'

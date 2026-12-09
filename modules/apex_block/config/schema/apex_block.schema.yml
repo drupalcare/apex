@@ -1,0 +1,89 @@
+# Schema for APEX Block module.
+
+# Per-block title settings, stored as the block entity's third-party settings.
+# Core owns `block.settings.*` (core.data_types.schema.yml), and schema
+# discovery overwrites a top-level key instead of merging it, so this module
+# uses core's extension point for config entities instead. The Choice lists
+# restate BlockTitleVisibilityMigratorInterface::LABEL_DISPLAY_BY_VISIBILITY
+# keys and ::ALLOWED_TAGS; BlockTitleTagDefaultsDriftTest pins them.
+# Both keys are optional: an absent visibility is derived from core's
+# label_display and an absent tag falls back to DEFAULT_TAG, which is what an
+# unmigrated block renders with. block.block.* is FullyValidatable, so without
+# `requiredKey: false` an absent key would be a violation.
+block.block.*.third_party.apex_block:
+  type: mapping
+  label: 'APEX Block settings'
+  mapping:
+    block__title_visibility:
+      type: string
+      label: 'Block title visibility mode'
+      requiredKey: false
+      constraints:
+        Choice:
+          choices:
+            - 'visible'
+            - 'visually_hidden'
+            - 'none'
+    block__title_tag:
+      type: string
+      label: 'Block title HTML tag'
+      requiredKey: false
+      constraints:
+        Choice:
+          choices:
+            - 'h1'
+            - 'h2'
+            - 'h3'
+            - 'h4'
+            - 'h5'
+            - 'h6'
+            - 'div'
+    # Classes printed on the block wrapper, separated by single spaces. The
+    # pattern restates the token rule of apex's CssClassValidator;
+    # BlockCssClassesSchemaDriftTest pins the two together. Absent when the
+    # block has none (no default, no generated class).
+    block__classes:
+      type: string
+      label: 'Block CSS classes'
+      requiredKey: false
+      constraints:
+        Regex:
+          pattern: '/^-?[_a-zA-Z][_a-zA-Z0-9-]*( -?[_a-zA-Z][_a-zA-Z0-9-]*)*$/'
+
+# Theme settings added by apex_block (stored in apex_theme.settings).
+apex_apex_block.theme_settings:
+  type: mapping
+  mapping:
+    # Feature: Block title visibility controls (master enable toggle).
+    block__title_visibility_on:
+      type: boolean
+      label: 'Enable block title visibility controls'
+      default_value: false
+
+    # Default title visibility mode applied to new blocks.
+    block__default_visibility:
+      type: string
+      label: 'Default block title visibility'
+      default_value: 'visible'
+      constraints:
+        Choice:
+          choices:
+            - 'visible'
+            - 'visually_hidden'
+            - 'none'
+
+    # Default heading tag applied to new block titles.
+    block__default_tag:
+      type: string
+      label: 'Default block title tag'
+      default_value: 'h2'
+      constraints:
+        Choice:
+          choices:
+            - 'h1'
+            - 'h2'
+            - 'h3'
+            - 'h4'
+            - 'h5'
+            - 'h6'
+            - 'div'

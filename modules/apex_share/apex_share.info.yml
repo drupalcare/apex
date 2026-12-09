@@ -1,0 +1,13 @@
+name: 'APEX Share'
+type: module
+description: 'Adds social share buttons to content with configurable platforms, styles, and accessibility features.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+lifecycle: stable
+
+dependencies:
+  - drupal:node
+  - apex:apex
+  - apex:apex_theme_settings
+  - apex:apex_social

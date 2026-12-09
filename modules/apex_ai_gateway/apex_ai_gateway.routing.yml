@@ -1,0 +1,10 @@
+# The only route this module ships.
+apex_ai_gateway.settings:
+  path: '/admin/config/apex/ai-settings'
+  defaults:
+    _form: 'Drupal\apex_ai_gateway\Form\AiSettingsForm'
+    _title: 'APEX AI Settings'
+  options:
+    _admin_route: TRUE
+  requirements:
+    _permission: 'administer apex ai'

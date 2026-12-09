@@ -1,0 +1,24 @@
+# Luxury Store — ecommerce
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: luxury-store
+name: 'Luxury Store'
+category: ecommerce
+description: |
+  Russet headings, gold links and a teal button.
+
+curator:
+  palette:
+    primary:       '#64271f'   # russet — headings, ground tint
+    secondary:     '#b48b39'   # gold — links
+    accent:        '#118186'   # teal — buttons
+    ink_light:     '#f8ebe9'   # ink on dark grounds
+    ink_dark:      '#221816'   # ink on light grounds
+
+  tags:
+    mood: ['premium', 'restrained']
+    style: ['classic']
+    saturation: ['muted']
+    use_case: ['luxury', 'boutique']

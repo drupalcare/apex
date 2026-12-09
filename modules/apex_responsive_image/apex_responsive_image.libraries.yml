@@ -1,0 +1,6 @@
+debug:
+  js:
+    js/apex-ri-debug.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Tabs module.
+ *
+ * Hooks are in src/Hook/ApexTabsHooks.php. This file exists for the theme
+ * settings submit handler, which the Form API references by function name.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_tabs\ApexTabsDefaults;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Keeps the three tab keywords out of config unless the owner chose them.
+ *
+ * The three selects render `'#default_value' => stored ?? ApexTabsDefaults::*`
+ * (ThemeSettingsSubscriber::onThemeSettingsFormAlter()), and core's
+ * ThemeSettingsForm::submitForm() saves every value it renders, so one save of
+ * the System Tabs tab would write all three constants into THEME.settings.
+ *
+ * These keys are keywords, not custom properties: ApexTabsHooks::
+ * preprocessMenuLocalTasks() turns them into a CSS class and an
+ * attach_library() name, and ApexTabsDefaults::keyword() maps a stored
+ * 'default' and an absent key identically. apex_theme's --apex-tabs-*
+ * declarations (css/components/system-tabs.css:51-61) are fed by no setting
+ * here. The cost of seeding is a second owner for a fact ApexTabsDefaults
+ * already owns.
+ *
+ * Registered with array_unshift() so it runs before core's save; appending it
+ * would silently change nothing.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_tabs_theme_settings_submit(array &$form, FormStateInterface $form_state): void {
+  // SCHEMA_DEFAULTS is already the canonical key => default map.
+  \Drupal::service('apex.form.settings_default_dropper')
+    ->drop($form_state, ApexTabsDefaults::SCHEMA_DEFAULTS);
+}

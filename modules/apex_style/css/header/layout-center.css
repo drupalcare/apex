@@ -1,0 +1,61 @@
+/**
+ * @file
+ * Header layout: Center.
+ * Row 1 (top): nav (apex-menu) + utility buttons (.apex-header__utilities), aligned end.
+ * Row 2: block-system-branding-block on its own row, centered.
+ */
+.apex-header__inner.apex-header--layout-center {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Branding on its own row, full width, content centered. */
+.apex-header__inner.apex-header--layout-center > section.block-system-branding-block {
+  order: 2;
+  flex-basis: 100%;
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+/* Nav (apex-menu) and utilities: same row, aligned end. */
+.apex-header__inner.apex-header--layout-center > *:not(section.block-system-branding-block, .apex-header__utilities) {
+  order: 1;
+  flex-shrink: 0;
+  min-inline-size: 0;
+}
+
+.apex-header__inner.apex-header--layout-center > .apex-header__utilities {
+  order: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Layout-only styles; no print overrides needed.
+   -------------------------------------------------------------------------- */
+@media print {
+  /* No print-specific overrides needed for center header layout. */
+}

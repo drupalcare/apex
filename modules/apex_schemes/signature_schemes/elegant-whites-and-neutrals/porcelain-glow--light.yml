@@ -1,0 +1,18 @@
+# Porcelain Glow -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in porcelain-glow--light.css beside this file.
+#
+# Polarity is light, using APEX's own vocabulary (SchemeMode).
+id: porcelain-glow--light
+name: 'Porcelain Glow'
+category: elegant-whites-and-neutrals
+mode: light
+description: 'Clean porcelain with a cool blue glow through the chrome.'
+palette:
+  primary: '#edf1fe'
+  secondary: '#3b4046'
+  accent: '#dde4fd'
+  ink_light: '#fcfff9'
+  ink_dark: '#24272a'

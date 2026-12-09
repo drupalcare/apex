@@ -1,0 +1,512 @@
+/**
+ * @file
+ * APEX Layout Builder - Admin editing page styles.
+ *
+ * Styles for the Layout Builder editing interface, NOT theme settings.
+ * Covers section containers, action buttons, block borders, region labels,
+ * and off-canvas layout chooser.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/*
+ * Deliberately un-layered, for two reasons: ApexLayoutBuilderHooks::
+ * pageAttachments() attaches this file on every `layout_builder.` route, and
+ * those routes do not share a theme:
+ *   - the editing routes set _admin_route FALSE
+ *     (DefaultsSectionStorage.php:170, OverridesSectionStorage.php:217), so
+ *     they render under apex_theme and compete with core's un-layered
+ *     layout-builder.css;
+ *   - the dialog routes are _admin_route: TRUE and render under the admin
+ *     theme (Gin or Claro), also un-layered.
+ * Un-layered CSS outranks every cascade layer, so a layered rule here would
+ * lose in both contexts. See docs/requirements/css.md "Admin CSS".
+ *
+ * Scoped on .layout-builder, not .layout-builder-form: core renders the UI to
+ * markup in a #pre_render and appends it after the form's HTML
+ * (LayoutBuilder.php:94-97, :119-126, :145-147), so .layout-builder-form is
+ * never an ancestor of #layout-builder. .layout-builder is the class core
+ * puts on that container (LayoutBuilder.php:196). The form-scoped rules
+ * (.form-actions, #edit-actions, .layout-builder__message) keep
+ * .layout-builder-form, which they need to avoid matching a second element.
+ */
+
+/* ==========================================================================
+   Layout Builder - Editing page
+   ========================================================================== */
+
+.apex-page .layout-builder-form .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  margin-block-end: 1rem;
+  border-block-end: var(--apex-admin-border-thin) solid CanvasText;
+}
+
+.apex-page .layout-builder-form .form-actions .button {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding-block: 0.25rem;
+  padding-inline: 1rem;
+  border-radius: var(--apex-admin-radius-md);
+  cursor: pointer;
+}
+
+.apex-page .layout-builder-form .form-actions label {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.apex-page .layout-builder-form .form-actions .button--primary {
+  font-weight: 600;
+}
+
+.apex-page .layout-builder-form .form-actions #edit-preview-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.apex-page .layout-builder-form .form-actions #edit-preview-toggle .form-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.apex-page .layout-builder {
+  /*
+   * APEX layout chrome, scoped to the editing container rather than :root;
+   * nothing outside the Layout Builder UI reads these. Declared in the
+   * layered component stylesheet they would lose to core's un-layered CSS.
+   */
+  --apex-lb-badge-text: #fff;
+  --apex-lb-badge-gradient-start: #1a6b4a;
+  --apex-lb-badge-gradient-end: #2a9d6e;
+  --apex-lb-region-outline: #2a9d6e;
+  --apex-lb-region-info-text: #1a6b4a;
+  --apex-lb-region-info-bg: #e8f5ee;
+  --apex-lb-region-info-border: #c3e6d1;
+  --apex-lb-add-block-bg: #f4faf7;
+
+  padding-block: 0.75rem;
+}
+
+/*
+ * Dark mode keys off the site's scheme, not Gin or the OS. Other admin
+ * stylesheets key off `html.gin--dark-mode`, but this file reaches only the
+ * full-page editing route (hook_page_attachments runs from
+ * HtmlRenderer.php:313; the dialog renderers never invoke it), which
+ * apex_theme renders, so Gin's init.js never runs there.
+ *
+ * The #drupal-off-canvas-wrapper rules at the foot are not an exception:
+ * off-canvas.js:164 creates that wrapper inside the editing page's own
+ * document.
+ *
+ * `color-scheme: dark` is the load-bearing declaration: the file's colors use
+ * the system keywords Canvas / CanvasText / Highlight, which resolve to light
+ * values unless `color-scheme` is dark. Core does the same
+ * (core/themes/default_admin/css/base/elements.css:282-284).
+ *
+ * `mixed` is a light reading path and deliberately not matched: match
+ * ="dark" exactly, never "not light".
+ */
+html[data-apex-scheme-mode="dark"] .apex-page .layout-builder {
+  color-scheme: dark;
+
+  --apex-lb-region-outline: #3fbf88;
+  --apex-lb-region-info-text: #8fdcb8;
+  --apex-lb-region-info-bg: #16281f;
+  --apex-lb-region-info-border: #245640;
+  --apex-lb-add-block-bg: #12211a;
+}
+
+/* ==========================================================================
+   APEX layout sections inside the editing interface
+
+   Everything below is scoped to .apex-layout-builder, so it decorates APEX
+   sections only and leaves core's layouts to the neutral rules above. The
+   section badge and the container reset were the only two of these that had
+   ever rendered; the region outline, the region-info surface and the
+   add-block tint were written in a cascade layer and lost to core.
+   ========================================================================== */
+
+/* -- Section container: cancel the front-end padding/gap ------------------ */
+
+.apex-page .layout-builder .apex-layout-builder {
+  grid-template-columns: var(--apex-layout-builder-columns, 1fr);
+  gap: 0;
+  padding-inline: 0;
+  padding-block: 0;
+  position: relative;
+}
+
+/* -- Section badge -------------------------------------------------------- */
+
+.apex-page .layout-builder .apex-layout-builder::before {
+  content: var(--apex-lb-label, "APEX Layout");
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-block: 0.375em;
+  padding-inline: 0.75em;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apex-lb-badge-text);
+  background: linear-gradient(135deg, var(--apex-lb-badge-gradient-start), var(--apex-lb-badge-gradient-end));
+  border-start-start-radius: 16px;
+  border-start-end-radius: 16px;
+  inline-size: 100%;
+}
+
+/* Per-layout-type labels. */
+.apex-page .layout-builder .apex-layout-builder--1col { --apex-lb-label: "APEX - I"; }
+.apex-page .layout-builder .apex-layout-builder--2col { --apex-lb-label: "APEX - II"; }
+.apex-page .layout-builder .apex-layout-builder--3col { --apex-lb-label: "APEX - III"; }
+.apex-page .layout-builder .apex-layout-builder--4col { --apex-lb-label: "APEX - IV"; }
+.apex-page .layout-builder .apex-layout-builder--card { --apex-lb-label: "APEX - V"; }
+.apex-page .layout-builder .apex-layout-builder--card-horizontal { --apex-lb-label: "APEX - VI"; }
+
+/* -- Region outlines ------------------------------------------------------ */
+
+/*
+ * Core paints every region with `.layout-builder__region { outline: 2px
+ * dashed #2f91da }` (layout-builder.css:61), un-layered, and both classes sit
+ * on the same element - core adds layout-builder__region in
+ * LayoutBuilder.php:370, the APEX layout templates add layout__region. At
+ * (0,4,0) this beats it for APEX sections only.
+ */
+.apex-page .layout-builder .apex-layout-builder .layout__region {
+  outline: 2px dashed var(--apex-lb-region-outline);
+}
+
+.apex-page .layout-builder .apex-layout-builder .layout__region:first-child {
+  border-start-start-radius: var(--apex-admin-radius-xl);
+}
+
+.apex-page .layout-builder .apex-layout-builder .layout__region:last-child {
+  border-start-end-radius: var(--apex-admin-radius-xl);
+}
+
+/* -- Region info label ---------------------------------------------------- */
+
+/*
+ * The same element carries layout__region-info AND layout-builder__region-label
+ * (LayoutBuilder.php:387), so this is the APEX modifier on the neutral
+ * .layout-builder__region-label rule above, not a second copy of it. Core
+ * keeps it display:none and reveals it only while the move-blocks mode is on
+ * (layout-builder.css:153-159), so it is visible during block reordering.
+ */
+.apex-page .layout-builder .apex-layout-builder .layout__region-info {
+  padding-block: 0.4em;
+  padding-inline: 0.75em;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--apex-lb-region-info-text);
+  background: var(--apex-lb-region-info-bg);
+  border-block-end: var(--apex-admin-border-thin) solid var(--apex-lb-region-info-border);
+}
+
+/* -- Add block area ------------------------------------------------------- */
+
+.apex-page .layout-builder .apex-layout-builder .layout-builder__add-block {
+  padding-block: 1.5em;
+  padding-inline: 0;
+  text-align: center;
+  background: var(--apex-lb-add-block-bg);
+}
+
+.apex-page .layout-builder .layout-builder__section {
+  position: relative;
+  border: var(--apex-admin-border-medium) dashed CanvasText;
+  border-radius: var(--apex-admin-radius-lg);
+  padding-block: 1rem;
+  padding-inline: 0.75rem;
+  margin-block-end: 0.75rem;
+  transition: border-color var(--apex-admin-duration-fast) ease;
+}
+
+.apex-page .layout-builder .layout-builder__section:hover {
+  border-color: Highlight;
+}
+
+.apex-page .layout-builder .layout-builder__section > .layout-builder__link {
+  display: inline-block;
+  font-size: 0.875rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.5rem;
+  margin-inline-end: 0.25rem;
+  margin-block-end: 0.5rem;
+  border-radius: var(--apex-admin-radius-md);
+  text-decoration: none;
+  transition: background-color var(--apex-admin-duration-fast) ease;
+}
+
+.apex-page .layout-builder .layout-builder__section > .layout-builder__link--remove {
+  color: color-mix(in srgb, CanvasText, red 60%);
+  background: color-mix(in srgb, Canvas, red 12%);
+}
+
+.apex-page .layout-builder .layout-builder__section > .layout-builder__link--remove:hover {
+  background: color-mix(in srgb, Canvas, red 22%);
+}
+
+.apex-page .layout-builder .layout-builder__section > .layout-builder__link--configure {
+  color: color-mix(in srgb, CanvasText, blue 50%);
+  background: color-mix(in srgb, Canvas, blue 10%);
+}
+
+.apex-page .layout-builder .layout-builder__section > .layout-builder__link--configure:hover {
+  background: color-mix(in srgb, Canvas, blue 20%);
+}
+
+.apex-page .layout-builder .layout-builder__add-section,
+.apex-page .layout-builder .layout-builder__add-block {
+  text-align: center;
+  padding-block: 0.5rem;
+}
+
+.apex-page .layout-builder .layout-builder__link--add {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding-block: 0.25rem;
+  padding-inline: 1rem;
+  border: var(--apex-admin-border-thin) dashed CanvasText;
+  border-radius: var(--apex-admin-radius-md);
+  text-decoration: none;
+  color: CanvasText;
+  transition: border-color var(--apex-admin-duration-fast) ease, color var(--apex-admin-duration-fast) ease;
+}
+
+.apex-page .layout-builder .layout-builder__link--add:hover {
+  border-color: Highlight;
+  color: Highlight;
+  border-style: solid;
+}
+
+.apex-page .layout-builder .layout-builder__region-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: color-mix(in srgb, CanvasText, Canvas 40%);
+  padding-block: 0.25rem;
+  padding-inline: 0.5rem;
+  margin-block-end: 0.25rem;
+  background: color-mix(in srgb, Canvas, CanvasText 5%);
+  border-radius: var(--apex-admin-radius-md);
+}
+
+.apex-page .layout-builder .layout-builder-block {
+  border: var(--apex-admin-border-thin) solid CanvasText;
+  border-radius: var(--apex-admin-radius-md);
+  margin-block-end: 0.5rem;
+  transition: border-color var(--apex-admin-duration-fast) ease;
+}
+
+.apex-page .layout-builder .layout-builder-block:hover {
+  border-color: Highlight;
+}
+
+.apex-page .layout-builder-form .layout-builder__message {
+  margin-block-end: 0.75rem;
+}
+
+/*
+ * Applies only on the overrides route (/node/N/layout): the vertical tabs
+ * come from the node entity form (OverridesEntityForm extends
+ * ContentEntityForm, so the `advanced` group renders as
+ * `#type: vertical_tabs` inside .layout-builder-form), which the defaults
+ * route (DefaultsEntityForm) has no fields to build. All three rules are
+ * load-bearing: margin and font-size on .vertical-tabs, border-top on __menu,
+ * and border-bottom plus border-inline-start on __menu li.
+ */
+.apex-page .layout-builder-form .vertical-tabs {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.apex-page .layout-builder-form .vertical-tabs__menu {
+  border: none;
+  padding: 0;
+}
+
+.apex-page .layout-builder-form .vertical-tabs__menu li {
+  border: none;
+}
+
+.apex-page .layout-builder-form #edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.apex-page .layout-builder-form #edit-actions > input {
+  border-radius: 999px;
+  border: var(--apex-admin-border-thin) solid CanvasText;
+}
+
+.apex-page .layout-builder-form #edit-actions > #edit-preview-toggle {
+  order: 99;
+  margin-inline-start: auto;
+}
+
+/*
+ * Applies on both discard routes. `.layout-builder-discard-changes` is a
+ * class, not a form id: core appends every form's id as a class
+ * (FormBuilder.php:548) and DiscardLayoutChangesForm::getFormId() returns
+ * 'layout_builder_discard_changes' (DiscardLayoutChangesForm.php:72);
+ * `.confirmation` comes from ConfirmFormBase.php:44. The route inherits
+ * _admin_route: FALSE (LayoutBuilderRoutesTrait.php:73-79), so it renders in
+ * apex_theme and .apex-page is an ancestor. Both rules are load-bearing.
+ */
+.apex-page .layout-builder-discard-changes.confirmation #edit-actions {
+  margin-block-end: 1rem;
+}
+
+.apex-page .layout-builder-discard-changes.confirmation #edit-actions > * {
+  font-size: 0.875rem;
+  border-radius: 999px;
+}
+
+#drupal-off-canvas-wrapper .apex-layouts-group--core li a,
+#drupal-off-canvas-wrapper .apex-layouts-group--apex li a {
+  padding: var(--apex-admin-space-xs) 0;
+  font-size: 1rem;
+}
+
+#drupal-off-canvas-wrapper .apex-layouts-group__label {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  min-block-size: 60px;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .layout-builder .layout-builder__section,
+  .apex-page .layout-builder .layout-builder-block,
+  .apex-page .layout-builder .layout-builder__link--add,
+  .apex-page .layout-builder .layout-builder__section > .layout-builder__link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-page .layout-builder .layout-builder__section {
+    border-width: var(--apex-admin-border-thick);
+  }
+
+  .apex-page .layout-builder .layout-builder-block {
+    border-width: var(--apex-admin-border-medium);
+  }
+
+  .apex-page .layout-builder .layout-builder__region-label {
+    font-weight: 700;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder::before {
+    font-weight: 800;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder .layout__region {
+    outline-width: var(--apex-admin-border-thick);
+  }
+
+  .apex-page .layout-builder .apex-layout-builder .layout__region-info {
+    font-weight: 700;
+    border-block-end-width: var(--apex-admin-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-page .layout-builder .layout-builder__section {
+    border-color: CanvasText;
+  }
+
+  .apex-page .layout-builder .layout-builder-block {
+    border-color: CanvasText;
+  }
+
+  .apex-page .layout-builder .layout-builder__region-label {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-page .layout-builder .layout-builder__section > .layout-builder__link--remove,
+  .apex-page .layout-builder .layout-builder__section > .layout-builder__link--configure {
+    background: Canvas;
+    color: LinkText;
+    forced-color-adjust: none;
+  }
+
+  .apex-page .layout-builder .layout-builder__link--add {
+    border-color: CanvasText;
+    color: LinkText;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder::before {
+    color: CanvasText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder .layout__region {
+    outline-color: CanvasText;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder .layout__region-info {
+    color: CanvasText;
+    background: Canvas;
+    border-block-end-color: CanvasText;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder .layout-builder__add-block {
+    background: Canvas;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-page .layout-builder .layout-builder__section {
+    border: var(--apex-admin-border-thin) solid CanvasText;
+  }
+
+  .apex-page .layout-builder .layout-builder__link--add,
+  .apex-page .layout-builder .layout-builder__section > .layout-builder__link {
+    display: none;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder::before,
+  .apex-page .layout-builder .apex-layout-builder .layout__region-info,
+  .apex-page .layout-builder .apex-layout-builder .layout-builder__add-block {
+    display: none;
+  }
+
+  .apex-page .layout-builder .apex-layout-builder .layout__region {
+    outline: none;
+  }
+}

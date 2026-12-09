@@ -1,0 +1,140 @@
+/**
+ * @file
+ * APEX Widgets - Menu pager.
+ *
+ * Attached from menu-pager.twig only under an APEX theme (rule 12b). The
+ * previous link sits at the inline start and the next at the inline end,
+ * so the layout mirrors for right-to-left; the arrows mirror with it. No
+ * font-size and no line-height (plan D6).
+ *
+ * BEM: .apex-wg-menu-pager
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-menu-pager__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--apex-space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-wg-menu-pager__item {
+  min-inline-size: 0;
+}
+
+.apex-wg-menu-pager__item.apex-wg-menu-pager__item--next {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.apex-wg-menu-pager__link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-3xs) var(--apex-space-2xs);
+  color: var(--r-link);
+}
+
+.apex-wg-menu-pager__direction {
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-menu-pager__arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* Previous and next are two equal outlined boxes with breathing room above
+   and below (CD built review 2026-10-23, theme pages): a bare text line
+   between two bands read as a stray line. The direction word sits above the
+   title. Border, radius and spacing are theme tokens; colours stay the
+   region's (--r-border, --r-link). */
+.apex-wg-menu-pager {
+  margin-block: var(--apex-space-l);
+}
+
+.apex-wg-menu-pager__item {
+  flex: 1 1 14rem;
+}
+
+.apex-wg-menu-pager__link {
+  /* Arrow beside the direction word, title under the word. */
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  justify-items: start;
+  block-size: 100%;
+  padding: var(--apex-space-s) var(--apex-space-m);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+  text-decoration: none;
+}
+
+.apex-wg-menu-pager__link .apex-wg-menu-pager__title {
+  grid-column: 2;
+}
+
+.apex-wg-menu-pager__item--next .apex-wg-menu-pager__link {
+  grid-template-columns: 1fr auto;
+  justify-items: end;
+}
+
+.apex-wg-menu-pager__item--next .apex-wg-menu-pager__link :is(.apex-wg-menu-pager__direction, .apex-wg-menu-pager__title) {
+  grid-column: 1;
+}
+
+.apex-wg-menu-pager__item--next .apex-wg-menu-pager__arrow {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.apex-wg-menu-pager__link:is(:hover, :focus-visible) {
+  border-color: var(--r-link);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-menu-pager__link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-menu-pager__link {
+    text-decoration-thickness: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-menu-pager__link {
+    color: LinkText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-menu-pager {
+    display: none;
+  }
+}
+} /* end @layer apex.components */

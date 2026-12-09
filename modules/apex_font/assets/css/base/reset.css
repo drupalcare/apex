@@ -1,0 +1,43 @@
+/**
+ * @file
+ * APEX Font Base Reset Styles.
+ *
+ * Applies font variables to base elements.
+ * Font-specific CSS files override the variables defined in variables.css.
+ *
+ * Wrapped in @layer apex.base - this is foundation typography, not
+ * a reset despite the filename.
+ */
+
+@layer apex.base {
+
+/* Global font - applied to body, inherits to all elements */
+body {
+  font-family: var(--apex-font-global), var(--apex-font-global-fallback);
+  letter-spacing: var(--apex-font-body-spacing);
+}
+
+/* Heading fonts - h1, h2, h3 */
+h1,
+h2,
+h3 {
+  font-family: var(--apex-font-heading), var(--apex-font-heading-fallback);
+  letter-spacing: var(--apex-font-heading-spacing);
+  font-weight: var(--apex-font-heading-weight);
+}
+
+/* Site name font */
+.site-branding__name,
+.site-name {
+  font-family: var(--apex-font-site-name), var(--apex-font-site-name-fallback);
+  letter-spacing: var(--apex-font-site-name-spacing);
+}
+
+/* Page title font */
+.apex-title,
+.block-title-block h1 {
+  font-family: var(--apex-font-title), var(--apex-font-title-fallback);
+  letter-spacing: var(--apex-font-title-spacing);
+}
+
+} /* end @layer apex.base */

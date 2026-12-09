@@ -1,0 +1,77 @@
+{#
+/**
+ * @file
+ * APEX Menu block template.
+ *
+ * This template follows Drupal's block--system-menu-block.html.twig pattern,
+ * using <nav> as the block wrapper element. All configuration classes are
+ * consolidated on this wrapper for clean CSS scoping.
+ *
+ * Available variables:
+ * - plugin_id: The ID of the block implementation.
+ * - label: The configured label of the block if visible.
+ * - configuration: A list of the block's configuration values.
+ * - block: The block plugin instance.
+ * - content: The content of this block.
+ * - attributes: HTML attributes for the containing element.
+ * - title_attributes: HTML attributes for the title element.
+ * - content_attributes: HTML attributes for the content element.
+ * - title_prefix: Additional output before the title.
+ * - title_suffix: Additional output after the title.
+ * - attributes: Also carries the menu-styling modifier classes added by
+ *   ApexMenuHooks::preprocessBlockApexMenuBlock().
+ * - apex_menu_name: Machine name of the menu.
+ * - apex_menu_type: Menu type (basic, standard, sidebar, mega).
+ * - apex_interaction_type: Interaction mode (click, hover).
+ * - apex_menu_style: Inline CSS variables for menu styling (font, colors).
+ * - apex_animation_speed_large: Ms per submenu item on large screens.
+ * - apex_animation_speed_small: Ms per submenu item on small screens.
+ * - apex_animation_max_duration: Ceiling for a computed reveal, in ms.
+ * - configuration.block__title_tag: The block title's heading tag (div/h1-h6)
+ *   set by ApexBlockHooks::preprocessBlock(). Validated here against an
+ *   allowlist too, since block templates render without that preprocess
+ *   (e.g. a block preview).
+ *
+ * The animation values are attributes on this wrapper, not drupalSettings
+ * entries, because two blocks can render the same menu and a settings branch
+ * keyed by menu name would be overwritten. apex-menu-utils.js reads them via
+ * closest('[data-menu-name]').
+ *
+ * @see template_preprocess_block()
+ * @see apex_menu_preprocess_block__apex_menu_block()
+ */
+#}
+{% set heading_id = attributes.id ~ '-menu'|clean_id %}
+{% set title_tag = configuration.block__title_tag is defined
+  and configuration.block__title_tag in ['div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']
+  ? configuration.block__title_tag
+  : 'h2' %}
+<nav{{ attributes.addClass('block', 'block-apex-menu') }}
+    role="navigation"
+    aria-labelledby="{{ heading_id }}"
+    data-menu-name="{{ apex_menu_name }}"
+    data-menu-type="{{ apex_menu_type }}"
+    data-interaction-type="{{ apex_interaction_type }}"
+    data-breakpoint="{{ apex_breakpoint }}"
+    {% if apex_animation_speed_large is not null %}
+      data-animation-speed-large="{{ apex_animation_speed_large }}"
+    {% endif %}
+    {% if apex_animation_speed_small is not null %}
+      data-animation-speed-small="{{ apex_animation_speed_small }}"
+    {% endif %}
+    {% if apex_animation_max_duration is not null %}
+      data-animation-max-duration="{{ apex_animation_max_duration }}"
+    {% endif %}
+    {% if apex_menu_style %}style="{{ apex_menu_style }}"{% endif %}>
+  {# Label. If not displayed, we still provide it for screen readers. #}
+  {% if not configuration.label_display %}
+    {% set title_attributes = title_attributes.addClass('visually-hidden') %}
+  {% endif %}
+  {{ title_prefix }}
+  <{{ title_tag }}{{ title_attributes.setAttribute('id', heading_id) }}>{{ configuration.label }}</{{ title_tag }}>
+  {{ title_suffix }}
+
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</nav>

@@ -1,0 +1,13 @@
+/**
+ * @file
+ * pb-sl-flip -- the flip family.
+ */
+
+:where(.paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__scene) {
+  border-radius: var(--pb-sl-radius);
+  box-shadow: var(--pb-sl-raise);
+}
+
+:where(.paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__front, .paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__back) {
+  border-radius: var(--pb-sl-radius);
+}

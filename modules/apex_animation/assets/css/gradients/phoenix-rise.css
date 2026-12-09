@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Phoenix Rise gradient animation.
+ *
+ * Green to purple jewel tones.
+ */
+
+.animate-apex-phoenix-rise,
+body.animate-site-phoenix-rise a.site-name-link,
+body.animate-title-phoenix-rise #apex-page .title-text,
+body.animate-title-phoenix-rise #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #008856, #00a1c2, #9065ca, #9a4eae, #9a4eae, #9065ca, #00a1c2, #008856);
+}

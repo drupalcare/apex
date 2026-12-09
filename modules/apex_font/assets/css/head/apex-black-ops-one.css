@@ -1,0 +1,20 @@
+/**
+ * @file
+ * black-ops-one - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Black Ops One';
+  --apex-font-heading-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.black-ops-one {
+  font-family: 'Black Ops One', var(--apex-font-heading-fallback, cursive);
+}
+
+} /* end @layer apex.base */

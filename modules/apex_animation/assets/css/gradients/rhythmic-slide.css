@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Rhythmic Slide gradient animation.
+ *
+ * Purple to pink spectrum.
+ */
+
+.animate-apex-rhythmic-slide,
+body.animate-site-rhythmic-slide a.site-name-link,
+body.animate-title-rhythmic-slide #apex-page .title-text,
+body.animate-title-rhythmic-slide #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #6a1b9a, #ab47bc, #ce93d8, #e1bee7, #f8bbd0, #f48fb1, #f06292, #ec407a, #ff80ab, #ff4081, #f50057, #c51162, #c51162, #f50057, #ff4081, #ff80ab, #ec407a, #f06292, #f48fb1, #f8bbd0, #e1bee7, #ce93d8, #ab47bc, #6a1b9a);
+}

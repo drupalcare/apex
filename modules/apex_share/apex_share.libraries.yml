@@ -1,0 +1,161 @@
+# Base JS (copy-link, web-share); container CSS lives in the apex_share:bar
+# SDC. ShareFeatureLibraryBuilder always prepends this library.
+share:
+  js:
+    js/apex-share.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
+    # The copy routine, its http fallback and the copy/check glyph.
+    - apex/clipboard
+    # Brand-color tokens (--apex-social-{platform}) live in apex_social:icons.
+    - core/components.apex_social--icons
+
+# --- Position features ---
+
+position-float-left:
+  css:
+    component:
+      css/features/apex-share-position-float-left.css: {}
+  js:
+    js/features/apex-share-position.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+position-float-right:
+  css:
+    component:
+      css/features/apex-share-position-float-right.css: {}
+  js:
+    js/features/apex-share-position.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+position-bottom-bar:
+  css:
+    component:
+      css/features/apex-share-position-bottom-bar.css: {}
+  js:
+    js/features/apex-share-position.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# --- Shape features ---
+
+shape-rounded:
+  css:
+    component:
+      css/features/apex-share-shape-rounded.css: {}
+
+shape-square:
+  css:
+    component:
+      css/features/apex-share-shape-square.css: {}
+
+shape-pill:
+  css:
+    component:
+      css/features/apex-share-shape-pill.css: {}
+
+# --- Fill features ---
+
+fill-solid:
+  css:
+    component:
+      css/features/apex-share-fill-solid.css: {}
+
+fill-outline:
+  css:
+    component:
+      css/features/apex-share-fill-outline.css: {}
+
+# --- Tooltip ---
+
+tooltip:
+  css:
+    component:
+      css/features/apex-share-tooltip.css: {}
+
+# --- Separator ---
+
+separator:
+  css:
+    component:
+      css/features/apex-share-separator.css: {}
+
+# --- Hover effects ---
+
+hover-bounce:
+  css:
+    component:
+      css/features/apex-share-hover-bounce.css: {}
+
+hover-lift:
+  css:
+    component:
+      css/features/apex-share-hover-lift.css: {}
+
+hover-glow:
+  css:
+    component:
+      css/features/apex-share-hover-glow.css: {}
+
+# --- Entrance animations ---
+
+# The parent's apex/entrance-animation behavior finds the bar by its
+# `data-apex-share-entrance` attribute and adds `apex-share--entered`. The
+# CSS stays separate from apex_social: the slide file has share-only rules
+# and the modules sit on opposite sides of the `@layer apex.components` split.
+entrance-fade:
+  css:
+    component:
+      css/features/apex-share-entrance-fade.css: {}
+  dependencies:
+    - apex/entrance-animation
+
+entrance-slide:
+  css:
+    component:
+      css/features/apex-share-entrance-slide.css: {}
+  dependencies:
+    - apex/entrance-animation
+
+# --- More toggle (float positions) ---
+
+more-toggle:
+  css:
+    component:
+      css/features/apex-share-more-toggle.css: {}
+  js:
+    js/features/apex-share-more-toggle.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
+
+# --- Scroll toggle ---
+
+scroll-toggle:
+  css:
+    component:
+      css/features/apex-share-scroll-toggle.css: {}
+
+# --- Utility buttons ---
+
+print:
+  js:
+    js/features/apex-share-print.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+qrcode:
+  js:
+    js/features/apex-share-qrcode.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

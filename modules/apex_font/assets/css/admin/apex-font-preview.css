@@ -1,0 +1,166 @@
+/**
+ * @file
+ * Admin-only styles for font preview and info cards in theme settings.
+ *
+ * These styles run inside the admin theme (Claro, etc.), NOT the frontend
+ * APEX theme. APEX design tokens (--apex-*) are not available here.
+ * Uses only inherited colors and system keywords to respect the admin theme.
+ *
+ * @see Drupal\apex_font\EventSubscriber\ThemeSettingsSubscriber
+ */
+
+/* Font classification guide. Its card (ground, edge, padding) comes from
+   apex/css/admin/apex-admin-settings.css, like every notice on the form. */
+
+.apex-font-guide__title {
+  margin-block: 0 0.5rem;
+}
+
+.apex-font-guide ul {
+  margin-block: 0.25rem 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.apex-font-guide__classes {
+  margin-block: 0;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+/* Font info card - shown when a font is selected. */
+.apex-font-info {
+  margin-block: 0.75rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  border: 1px solid;
+  border-radius: 4px;
+  display: none;
+}
+
+.apex-font-info[data-visible] {
+  display: block;
+}
+
+.apex-font-info__label {
+  margin-block: 0 0.5rem;
+  font-weight: 700;
+}
+
+.apex-font-info__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-block-end: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.apex-font-info__meta-item {
+  display: inline;
+}
+
+.apex-font-info__meta-key {
+  font-weight: 600;
+}
+
+.apex-font-info__best-for {
+  margin-block: 0.5rem 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.apex-font-info__designer {
+  margin-block: 0.25rem 0;
+  font-size: 0.8125rem;
+  opacity: 0.65;
+}
+
+/* Font preview - live rendering of the selected font. */
+.apex-font-preview {
+  margin-block: 0.5rem 1rem;
+  padding-block: 1rem;
+  padding-inline: 1rem;
+  border: 1px dashed;
+  border-radius: 4px;
+  display: none;
+}
+
+.apex-font-preview[data-visible] {
+  display: block;
+}
+
+.apex-font-preview__heading {
+  margin-block: 0 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.apex-font-preview__body {
+  margin-block: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Loading state while font downloads. */
+.apex-font-preview--loading {
+  opacity: 0.4;
+}
+
+/* Readability badge in info card. */
+.apex-font-info__grade {
+  display: inline-block;
+  padding-block: 0.1rem;
+  padding-inline: 0.35rem;
+  border: 1px solid;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+}
+
+/* Reduced motion: skip font-load fade. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-font-preview,
+  .apex-font-info {
+    transition: none;
+  }
+}
+
+/* High contrast: ensure borders are visible. */
+@media (prefers-contrast: more) {
+  .apex-font-guide,
+  .apex-font-info,
+  .apex-font-preview {
+    border-width: 2px;
+  }
+
+  .apex-font-info__grade {
+    border-width: 2px;
+  }
+}
+
+/* Forced colors: rely on system colors. */
+@media (forced-colors: active) {
+  .apex-font-guide,
+  .apex-font-info,
+  .apex-font-preview {
+    border-color: ButtonText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-font-info__grade {
+    border-color: ButtonText;
+    color: CanvasText;
+  }
+}
+
+/* Print: hide preview, show info inline. */
+@media print {
+  .apex-font-preview {
+    display: none;
+  }
+
+  .apex-font-info {
+    border: none;
+    padding: 0;
+  }
+}

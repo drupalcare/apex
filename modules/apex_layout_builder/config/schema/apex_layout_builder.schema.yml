@@ -1,0 +1,156 @@
+apex_apex_layout_builder.theme_settings:
+  type: mapping
+  mapping:
+    # Range and default mirror ApexLayoutBuilderDefaults, and
+    # ApexLayoutBuilderDefaultsTest fails if the two ever drift apart.
+    #
+    # The Range rejects an out-of-domain value where it enters config;
+    # otherwise only clampBreakpoint() at render would guard it.
+    layout_builder__2col_collapse_breakpoint:
+      type: integer
+      label: 'Layout Builder 2-column collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+    layout_builder__3col_collapse_breakpoint:
+      type: integer
+      label: 'Layout Builder 3-column collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+    layout_builder__4col_collapse_breakpoint:
+      type: integer
+      label: 'Layout Builder 4-column collapse breakpoint'
+      default_value: 992
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+# Per-section settings for APEX Layout Builder layout plugins.
+#
+# Every APEX layout plugin (ApexLayoutBase and its multi-column subclasses)
+# stores these keys in each section's layout_settings. Drupal resolves the
+# type via layout_plugin.settings.<plugin_id>. The base type covers the five
+# keys ApexLayoutBase::defaultConfiguration() always writes; the multi-width
+# subtypes add the column_widths selector the column subclasses write.
+apex_layout_builder.section:
+  type: layout_plugin.settings
+  label: 'APEX Layout Builder section settings'
+  mapping:
+    extra_class:
+      type: string
+      label: 'Extra CSS classes'
+      # The bound's one owner. The form derives #maxlength from this via
+      # apex.form.schema_bound_resolver and clamps #default_value to it; the
+      # constraint alone is not enough because core never validates
+      # constraints on save.
+      constraints:
+        Length:
+          max: 128
+    padding_inline:
+      type: integer
+      label: 'Inline padding (px)'
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    padding_block:
+      type: integer
+      label: 'Block padding (px)'
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    gap:
+      type: integer
+      label: 'Gap (px)'
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    collapse_breakpoint:
+      type: integer
+      label: 'Collapse breakpoint (px)'
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+apex_layout_builder.section_2col:
+  type: apex_layout_builder.section
+  label: 'APEX Layout Builder two-column section settings'
+  mapping:
+    column_widths:
+      type: string
+      label: 'Column widths'
+      constraints:
+        Choice:
+          choices:
+            - '1-1'
+            - '2-1'
+            - '1-2'
+            - '3-1'
+            - '1-3'
+            - '4-1'
+            - '1-4'
+
+apex_layout_builder.section_3col:
+  type: apex_layout_builder.section
+  label: 'APEX Layout Builder three-column section settings'
+  mapping:
+    column_widths:
+      type: string
+      label: 'Column widths'
+      constraints:
+        Choice:
+          choices:
+            - '1-1-1'
+            - '1-2-1'
+            - '2-1-1'
+            - '1-1-2'
+
+apex_layout_builder.section_4col:
+  type: apex_layout_builder.section
+  label: 'APEX Layout Builder four-column section settings'
+  mapping:
+    column_widths:
+      type: string
+      label: 'Column widths'
+      constraints:
+        Choice:
+          choices:
+            - '1-1-1-1'
+            - '2-1-1-1'
+            - '1-1-1-2'
+            - '2-3-3-2'
+            - '3-2-2-3'
+
+# Bind each APEX layout plugin ID to the matching settings type.
+layout_plugin.settings.apex_1col:
+  type: apex_layout_builder.section
+  label: 'APEX one-column section settings'
+
+layout_plugin.settings.apex_2col:
+  type: apex_layout_builder.section_2col
+  label: 'APEX two-column section settings'
+
+layout_plugin.settings.apex_3col:
+  type: apex_layout_builder.section_3col
+  label: 'APEX three-column section settings'
+
+layout_plugin.settings.apex_4col:
+  type: apex_layout_builder.section_4col
+  label: 'APEX four-column section settings'
+
+layout_plugin.settings.apex_card:
+  type: apex_layout_builder.section
+  label: 'APEX card section settings'
+
+layout_plugin.settings.apex_card_horizontal:
+  type: apex_layout_builder.section
+  label: 'APEX card horizontal section settings'

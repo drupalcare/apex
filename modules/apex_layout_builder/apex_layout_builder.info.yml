@@ -1,0 +1,10 @@
+name: 'APEX Layout Builder'
+type: module
+description: 'Provides pre-built Layout Builder layouts using CSS Grid with APEX design tokens. Includes 1-4 column grids, card, and media object layouts. Respects its own configurable collapse breakpoint.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  - drupal:layout_builder

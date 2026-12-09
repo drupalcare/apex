@@ -1,0 +1,18 @@
+# Ivory Breeze -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in ivory-breeze--light.css beside this file.
+#
+# Polarity is light, using APEX's own vocabulary (SchemeMode).
+id: ivory-breeze--light
+name: 'Ivory Breeze'
+category: elegant-whites-and-neutrals
+mode: light
+description: 'Soft ivory throughout, lifted by a gentle teal-green masthead.'
+palette:
+  primary: '#edf2f8'
+  secondary: '#1f3550'
+  accent: '#bccfe5'
+  ink_light: '#f9fbfd'
+  ink_dark: '#1a2d44'

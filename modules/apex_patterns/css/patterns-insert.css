@@ -1,0 +1,515 @@
+/**
+ * @file
+ * The node form's "Add pattern" picker (design PD3, 2026-10-25).
+ *
+ * Copyright (c) 2026 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Editing-interface chrome, drawn inside the admin theme, so this file is
+ * UN-LAYERED (docs/requirements/css.md, admin CSS rules 6 and 7): a rule in
+ * an @layer loses to Claro's un-layered form CSS at any specificity.
+ * Colours and spacing are Claro's own variables; nothing here names a colour
+ * Claro already has. The wireframes are drawn by patterns-book.css (a
+ * dependency of this library); patterns-insert.js adds the toolbar.
+ *
+ * @package Drupal\apex_patterns
+ */
+
+/* 1. Shell: Claro's own details; the mark and the name sit in its summary, so
+   they show while the picker is closed. */
+.apex-patterns-insert .apex-patterns-insert__logo {
+  display: inline-block;
+  inline-size: auto;
+  block-size: 1.5rem;
+  margin-inline-end: var(--space-xs);
+  vertical-align: middle;
+}
+
+.apex-patterns-insert .apex-patterns-insert__name {
+  vertical-align: middle;
+}
+
+.apex-patterns-insert__intro {
+  margin-block: 0 var(--space-m);
+  color: var(--color-gray-800);
+}
+
+/* 2. Toolbar (built by patterns-insert.js; absent without JS). */
+.apex-patterns-insert__toolbar {
+  display: grid;
+  gap: var(--space-s);
+  margin-block-end: var(--space-m);
+}
+
+.apex-patterns-insert__search {
+  position: relative;
+  max-inline-size: 28rem;
+}
+
+/* Material "search", painted in the text colour through a mask. */
+.apex-patterns-insert__search::before {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-s);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  content: "";
+  background-color: var(--color-gray-800);
+  translate: 0 -50%;
+  mask: url("../images/icons/material/search.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.apex-patterns-insert__search .form-element {
+  inline-size: 100%;
+  padding-inline-start: calc(var(--space-s) + 1.25rem + var(--space-xs));
+}
+
+.apex-patterns-insert__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-patterns-insert__chips > li {
+  margin: 0;
+}
+
+.apex-patterns-insert__chip {
+  min-block-size: 2.25rem;
+  padding-block: 0.25rem;
+  padding-inline: var(--space-s);
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--color-text);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 2rem;
+  background: var(--color-white);
+  font: inherit;
+  font-size: var(--font-size-s);
+}
+
+.apex-patterns-insert__chip:hover {
+  border-color: var(--color-absolutezero);
+}
+
+.apex-patterns-insert__chip-count {
+  margin-inline-start: 0.25rem;
+  color: var(--color-gray-800);
+}
+
+/* Pressed: filled AND bold, never colour alone. */
+.apex-patterns-insert__chip[aria-pressed="true"] {
+  color: var(--color-white);
+  border-color: var(--color-absolutezero);
+  background: var(--color-absolutezero);
+  font-weight: var(--apex-font-bold);
+}
+
+.apex-patterns-insert__chip[aria-pressed="true"] .apex-patterns-insert__chip-count {
+  color: inherit;
+}
+
+.apex-patterns-insert__chip:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.apex-patterns-insert__count,
+.apex-patterns-insert__empty {
+  margin: 0;
+  color: var(--color-gray-800);
+  font-size: var(--font-size-s);
+}
+
+/* 3. The list: one fieldset (one radio group, its legend for screen readers
+   only) holding every card in one grid. Claro's fieldset frame is replaced by
+   the list box (section 5). */
+.apex-patterns-insert .apex-patterns-insert__list.fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+.apex-patterns-insert__list > .fieldset__wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.apex-patterns-insert__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: var(--space-m);
+}
+
+.apex-patterns-insert__option[hidden] {
+  display: none;
+}
+
+/* 4. One card. */
+.apex-patterns-insert__option {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--base-border-radius);
+  background: var(--color-white);
+}
+
+.apex-patterns-insert__option:hover {
+  border-color: var(--color-absolutezero);
+}
+
+.apex-patterns-insert__figure {
+  padding: var(--space-xs);
+  border-block-end: 1px solid var(--color-gray-200);
+  background: var(--color-gray-050);
+}
+
+.apex-patterns-insert__figure svg,
+.apex-patterns-insert__figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* The APEX mark on each thumbnail: the logo on a 32px white circle in the
+   top-left corner, just before the family tag, legible on any picture. */
+.apex-patterns-insert .apex-patterns-insert__figure {
+  position: relative;
+}
+
+.apex-patterns-insert .apex-patterns-insert__figure::after {
+  position: absolute;
+  inset-block-start: calc(var(--space-xs) + 0.25rem);
+  inset-inline-start: calc(var(--space-xs) + 0.25rem);
+  inline-size: 32px;
+  block-size: 32px;
+  content: "";
+  border-radius: 50%;
+  background: var(--color-white) url("../images/brand/apex-logo.svg") center / 22px auto no-repeat;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 20%, transparent);
+  pointer-events: none;
+}
+
+/* Every photograph in the same 4:3 frame, so the titles line up across a
+   row. The whole width always shows (a wide sample is never cut at the
+   sides); a short one sits at the top of the frame. */
+.apex-patterns-insert .apex-patterns-insert__figure img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: top center;
+}
+
+/* Two rows under the picture: the radio and its title (the title is the
+   radio's label and wraps beside it), then the description. Every box here is
+   this module's own markup (see apex-patterns-radio.html.twig), so no admin
+   theme's form-item or toggle styling reaches it; the layout is set in full
+   rather than inherited. */
+.apex-patterns-insert .apex-patterns-insert__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-block: var(--space-s) 0;
+  padding-inline: var(--space-s);
+}
+
+.apex-patterns-insert .apex-patterns-insert__radio {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0.125rem 0 0;
+  padding: 0;
+  cursor: pointer;
+  appearance: auto;
+  accent-color: var(--color-absolutezero);
+}
+
+.apex-patterns-insert .apex-patterns-insert__title {
+  display: block;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--font-size-s);
+  font-weight: var(--apex-font-bold);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+/* The whole card is the click target: the label stretches over it. */
+.apex-patterns-insert .apex-patterns-insert__title::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* Three lines on every card, the same height on all of them: the box is
+   exactly three line-heights tall and clips there, so no part of a fourth
+   line shows. It runs the card's full width, under the radio too. The full
+   text stays in the DOM, read through the radio's aria-describedby. */
+.apex-patterns-insert .apex-patterns-insert__description {
+  display: -webkit-box;
+  overflow: hidden;
+  box-sizing: content-box;
+  block-size: calc(3 * 1.4em);
+  margin-block: var(--space-xs) var(--space-s);
+  margin-inline: var(--space-s);
+  padding: 0;
+  color: var(--color-gray-800);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Selected: ring + badge + Claro's filled radio; never colour alone. */
+.apex-patterns-insert__option:has(input:checked) {
+  border-color: var(--color-absolutezero);
+  box-shadow: 0 0 0 2px var(--color-absolutezero);
+}
+
+/* Keyboard focus sits on the radio; the CARD shows it. */
+.apex-patterns-insert__option:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.apex-patterns-insert__badge {
+  position: absolute;
+  /* On the logo circle's centre line, like the family tag. */
+  inset-block-start: calc(var(--space-xs) + 0.25rem + 16px);
+  inset-inline-end: calc(var(--space-xs) + 0.25rem);
+  translate: 0 -50%;
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 0.125rem;
+  padding-inline: 0.25rem var(--space-xs);
+  color: var(--color-white);
+  border-radius: 2rem;
+  background: var(--color-absolutezero);
+  font-size: var(--font-size-xxs);
+  font-weight: var(--apex-font-bold);
+}
+
+/* The family tag, over the picture's top corner: the cards of every family
+   run together, so each says which kind it is. */
+.apex-patterns-insert .apex-patterns-insert__tag {
+  position: absolute;
+  z-index: 1;
+  /* After the 32px logo circle, centred on it. */
+  inset-block-start: calc(var(--space-xs) + 0.25rem + 16px);
+  translate: 0 -50%;
+  inset-inline-start: calc(var(--space-xs) + 0.25rem + 32px + 0.375rem);
+  max-inline-size: calc(100% - 2 * var(--space-xs) - 32px - 0.625rem);
+  overflow: hidden;
+  padding-block: 0.125rem;
+  padding-inline: var(--space-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-text);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 2rem;
+  background: var(--color-white);
+  font-size: var(--font-size-xxs);
+  font-weight: var(--apex-font-bold);
+  line-height: 1.4;
+}
+
+/* Selected: the badge takes the other corner; on a narrow card the tag
+   gives way. */
+.apex-patterns-insert__option:has(input:checked) .apex-patterns-insert__tag {
+  max-inline-size: calc(100% - 7rem - 32px - 0.625rem);
+}
+
+/* Material "check_circle", painted in the badge's text colour. */
+.apex-patterns-insert__badge::before {
+  inline-size: 1rem;
+  block-size: 1rem;
+  content: "";
+  background-color: currentcolor;
+  mask: url("../images/icons/material/check_circle.svg") center / contain no-repeat;
+}
+
+.apex-patterns-insert__option:has(input:checked) .apex-patterns-insert__badge {
+  display: inline-flex;
+}
+
+/* 5. The search and the Insert bar share one row: search on one side, the
+   status line and the button on the other. Without the script the bar sits
+   alone above the list. */
+.apex-patterns-insert .apex-patterns-insert__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+}
+
+.apex-patterns-insert .apex-patterns-insert__bar > .apex-patterns-insert__search {
+  flex: 1 1 18rem;
+}
+
+.apex-patterns-insert .apex-patterns-insert__actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-s) var(--space-m);
+  margin: 0;
+  padding: 0;
+}
+
+/* The list: one box of fixed height that scrolls on its own, so the search,
+   the chips and the button stay in view. */
+.apex-patterns-insert .apex-patterns-insert__list {
+  overflow-y: auto;
+  max-block-size: min(36rem, 70vh);
+  padding: var(--space-s);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--base-border-radius);
+  overscroll-behavior: contain;
+}
+
+/* Once a pattern is chosen the bar becomes the next step: a framed, tinted
+   panel around the choice and the button, and one ring pulse on the button
+   so the eye goes to it. Frame and pulse, not colour alone. */
+.apex-patterns-insert:has(.apex-patterns-insert__radio:checked) .apex-patterns-insert__actions {
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-s) var(--space-xs);
+  border: 2px solid var(--color-absolutezero);
+  border-radius: var(--base-border-radius);
+  background: color-mix(in srgb, var(--color-absolutezero) 8%, var(--color-white));
+}
+
+.apex-patterns-insert:has(.apex-patterns-insert__radio:checked) .apex-patterns-insert__submit {
+  animation: apex-patterns-insert-pulse 1.2s ease-out 2;
+}
+
+@keyframes apex-patterns-insert-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-absolutezero) 55%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--color-absolutezero) 0%, transparent);
+  }
+}
+
+.apex-patterns-insert__status {
+  flex: 0 1 auto;
+  text-align: end;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.apex-patterns-insert__actions .apex-patterns-insert__submit {
+  margin: 0;
+}
+
+/* aria-disabled, not disabled: the button stays focusable and its message
+   readable. */
+.apex-patterns-insert__submit[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: var(--color-gray-800);
+  border-color: var(--color-gray-300);
+  background: var(--color-gray-200);
+}
+
+/* 6. Responsive: two narrow cards on a phone, summaries hidden (still read
+   through aria-describedby). Admin chrome, so the PB breakpoint convention
+   does not apply. */
+@media (max-width: 29.99rem) {
+  .apex-patterns-insert__search {
+    max-inline-size: none;
+  }
+
+  .apex-patterns-insert__chips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-block: 0.25rem;
+  }
+
+  .apex-patterns-insert__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+
+  .apex-patterns-insert .apex-patterns-insert__description {
+    display: none;
+  }
+
+  .apex-patterns-insert__actions .apex-patterns-insert__submit {
+    inline-size: 100%;
+  }
+}
+
+/* 768: three cards a row. */
+@media (min-width: 30rem) and (max-width: 61.99rem) {
+  .apex-patterns-insert__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Coarse pointers: 44px chip targets. */
+@media (pointer: coarse) {
+  .apex-patterns-insert__chip {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-patterns-insert__option {
+    transition: none;
+  }
+
+  .apex-patterns-insert .apex-patterns-insert__submit {
+    animation: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-patterns-insert__option {
+    border-width: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-patterns-insert:has(.apex-patterns-insert__radio:checked) .apex-patterns-insert__actions {
+    border-color: Highlight;
+  }
+
+  .apex-patterns-insert__option:has(input:checked) {
+    outline: 3px solid Highlight;
+  }
+
+  .apex-patterns-insert__chip[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+
+  .apex-patterns-insert__search::before,
+  .apex-patterns-insert__badge::before {
+    background-color: CanvasText;
+  }
+
+  .apex-patterns-insert .apex-patterns-insert__figure::after {
+    display: none;
+  }
+}
+
+@media print {
+  .apex-patterns-insert {
+    display: none;
+  }
+}

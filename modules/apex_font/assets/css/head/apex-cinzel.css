@@ -1,0 +1,20 @@
+/**
+ * @file
+ * cinzel - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Cinzel';
+  --apex-font-heading-fallback: serif;
+}
+
+/* Utility class for manual application */
+.cinzel {
+  font-family: Cinzel, var(--apex-font-heading-fallback, serif);
+}
+
+} /* end @layer apex.base */

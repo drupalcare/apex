@@ -1,0 +1,4 @@
+administer apex responsive image modes:
+  title: 'Administer APEX responsive image modes'
+  description: 'Create, edit, and delete APEX responsive image mode configurations.'
+  restrict access: true

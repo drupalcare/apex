@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_hero_xs
+label: 'APEX Hero XS 480x270'
+effects:
+  75f09199-461d-4780-8262-577d47d6e83a:
+    uuid: 75f09199-461d-4780-8262-577d47d6e83a
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  5b2d450f-05ec-455e-8299-5679473d0310:
+    uuid: 5b2d450f-05ec-455e-8299-5679473d0310
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 480
+      height: 270
+      anchor: center-center

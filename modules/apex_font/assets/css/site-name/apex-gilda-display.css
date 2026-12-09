@@ -1,0 +1,20 @@
+/**
+ * @file
+ * gilda-display - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Gilda Display';
+  --apex-font-site-name-fallback: serif;
+}
+
+/* Utility class for manual application */
+.gilda-display {
+  font-family: 'Gilda Display', var(--apex-font-site-name-fallback, serif);
+}
+
+} /* end @layer apex.base */

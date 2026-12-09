@@ -1,0 +1,260 @@
+/**
+ * @file
+ * APEX copyright block SDC styles - container / layout / branding.
+ *
+ * Container rules: base and alignment modifiers, content, primary cluster,
+ * text, formatted branding, logo, links wrappers, and credit lines. Per-link
+ * rules live in components/link/link.css.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* Base */
+.apex-copyright-block {
+  font-size: var(--apex-text-xs);
+}
+
+/* Alignment (block-level; primary inherits for flex children). */
+.apex-copyright-block--align-left {
+  text-align: start;
+}
+
+.apex-copyright-block--align-center {
+  text-align: center;
+}
+
+.apex-copyright-block--align-right {
+  text-align: end;
+}
+
+/* Primary cluster: logo, (c) line, branding (formatted or legacy), registration. */
+.apex-copyright-block__primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-2xs) var(--apex-space-s);
+  min-inline-size: 0;
+}
+
+.apex-copyright-block--stacked .apex-copyright-block__primary {
+  flex-direction: column;
+  align-items: inherit;
+}
+
+.apex-copyright-block--align-center .apex-copyright-block__primary {
+  justify-content: center;
+}
+
+.apex-copyright-block--align-right .apex-copyright-block__primary {
+  justify-content: flex-end;
+}
+
+/* Outer content: primary + legal links (inline & stacked). */
+.apex-copyright-block__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-s) var(--apex-space-m);
+}
+
+.apex-copyright-block--align-center .apex-copyright-block__content {
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.apex-copyright-block--align-right .apex-copyright-block__content {
+  justify-content: flex-end;
+}
+
+/* Inline: primary and links on one flow when space allows. */
+.apex-copyright-block--inline .apex-copyright-block__content {
+  flex-direction: row;
+}
+
+/* Stacked: primary block, then links below. */
+.apex-copyright-block--stacked .apex-copyright-block__content {
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--apex-space-xs);
+}
+
+.apex-copyright-block--stacked.apex-copyright-block--align-center .apex-copyright-block__content {
+  align-items: center;
+}
+
+.apex-copyright-block--stacked.apex-copyright-block--align-right .apex-copyright-block__content {
+  align-items: flex-end;
+}
+
+/* Two-column: primary splits into left (logo+text) and right (branding). */
+.apex-copyright-block--two-column .apex-copyright-block__primary {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--apex-space-m);
+  inline-size: 100%;
+}
+
+.apex-copyright-block__primary-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-2xs) var(--apex-space-s);
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.apex-copyright-block__primary-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-2xs) var(--apex-space-s);
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+/* Copyright text */
+.apex-copyright-block__text {
+  color: var(--r-text, CanvasText);
+}
+
+/* Formatted branding (filter output); grid/flex children need min 0 for shrink. */
+.apex-copyright-block__branding-formatted {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.apex-copyright-block__branding-formatted > :first-child {
+  margin-block-start: 0;
+}
+
+.apex-copyright-block__branding-formatted > :last-child {
+  margin-block-end: 0;
+}
+
+.apex-copyright-block--branding-formatted .apex-copyright-block__primary-left {
+  gap: var(--apex-space-xs);
+}
+
+/* Logo */
+.apex-copyright-block__logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.apex-copyright-block__logo img {
+  /* A fixed height and a width from the image's own proportions. With
+     width: auto and only a max height, the theme's `max-inline-size: 100%`
+     of an inline-flex wrapper sized by the image collapsed a viewBox-only SVG
+     logo to 0x0 (measured 2026-10-24: logo on, nothing visible). */
+  block-size: var(--apex-px24);
+  inline-size: auto;
+  max-inline-size: none;
+  aspect-ratio: auto;
+}
+
+/* Legal links navigation (the <nav> + <ul> wrappers; per-link rules in link.css). */
+.apex-copyright-block__links {
+  display: inline-block;
+}
+
+.apex-copyright-block__links-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-copyright-block--stacked .apex-copyright-block__links-list {
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  align-items: inherit;
+}
+
+.apex-copyright-block--stacked.apex-copyright-block--align-center .apex-copyright-block__links-list {
+  align-items: center;
+}
+
+.apex-copyright-block--stacked.apex-copyright-block--align-right .apex-copyright-block__links-list {
+  align-items: flex-end;
+}
+
+/* Stacked-mode separator margin override - container-modifier descendant,
+   stays here. Base separator styling lives in link.css. */
+.apex-copyright-block--stacked .apex-copyright-block__separator {
+  margin-inline: 0;
+}
+
+/* Powered by, developer credit and registration are not faded with
+   `opacity` (0.8 gave 3.46:1 against WCAG AA's 4.5:1); de-emphasis is by
+   size only, so the text keeps --r-text's contrast. */
+
+.apex-copyright-block__developer a {
+  color: var(--r-text, CanvasText);
+}
+
+/* Registration number */
+.apex-copyright-block__registration {
+  font-size: var(--apex-text-2xs);
+}
+
+/*
+ * Two-column and inline collapse rules are injected as dynamic inline <style>
+ * from CopyrightBlock::build() using the block's collapse_breakpoint setting.
+ */
+
+/* ==========================================================================
+   Required media queries
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Per-link transitions handled in link.css. */
+}
+
+@media (prefers-contrast: more) {
+  /* Nothing to restore: no text here is faded (see Powered by, above). */
+}
+
+@media (forced-colors: active) {
+  /* Per-link focus/color handled in link.css. */
+}
+
+@media print {
+  .apex-copyright-block {
+    font-size: var(--apex-text-xs);
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .apex-copyright-block script[type="application/ld+json"] {
+    display: none;
+  }
+
+  .apex-copyright-block--two-column .apex-copyright-block__primary {
+    flex-direction: column;
+    align-items: inherit;
+  }
+
+  .apex-copyright-block__primary-left,
+  .apex-copyright-block__primary-right {
+    flex: 1 1 auto;
+    inline-size: 100%;
+  }
+
+  .apex-copyright-block__content {
+    display: block;
+  }
+
+  .apex-copyright-block__primary {
+    display: block;
+    margin-block-end: var(--apex-space-2xs);
+  }
+}
+
+} /* end @layer apex.components */

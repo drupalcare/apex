@@ -1,0 +1,72 @@
+/**
+ * @file
+ * Header layout: Flipped. Utilities + nav left, branding on the right (logo at end).
+ */
+.apex-header__inner.apex-header--layout-flipped,
+.apex-header__inner.apex-header--layout-end {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.apex-header__inner.apex-header--layout-flipped > section.block-system-branding-block,
+.apex-header__inner.apex-header--layout-end > section.block-system-branding-block {
+  order: 3;
+  margin-inline-start: auto;
+}
+
+.apex-header__inner.apex-header--layout-flipped > *:not(section.block-system-branding-block, .apex-header__utilities),
+.apex-header__inner.apex-header--layout-end > *:not(section.block-system-branding-block, .apex-header__utilities) {
+  order: 2;
+}
+
+.apex-header__inner.apex-header--layout-flipped > .apex-header__utilities,
+.apex-header__inner.apex-header--layout-end > .apex-header__utilities {
+  order: 1;
+}
+
+.apex-header__inner.apex-header--layout-flipped .apex-header__utilities,
+.apex-header__inner.apex-header--layout-flipped .apex-branding__wrapper,
+.apex-header__inner.apex-header--layout-end .apex-branding__wrapper {
+  flex-direction: row-reverse;
+}
+
+.apex-header__inner.apex-header--layout-flipped .apex-branding__wrapper .branding-second,
+.apex-header__inner.apex-header--layout-end .apex-branding__wrapper .branding-second {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.apex-header__inner.apex-header--layout-flipped .apex-branding__wrapper .site-slogan,
+.apex-header__inner.apex-header--layout-end .apex-branding__wrapper .site-slogan {
+  padding-inline-start: 0;
+  padding-inline-end: var(--apex-space-2xs);
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Layout-only styles; no print overrides needed.
+   -------------------------------------------------------------------------- */
+@media print {
+  /* No print-specific overrides needed for flipped header layout. */
+}

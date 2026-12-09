@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_content_xs
+label: 'APEX Content XS 480x360'
+effects:
+  8d78fff7-6635-4d74-beb3-3183f508f0eb:
+    uuid: 8d78fff7-6635-4d74-beb3-3183f508f0eb
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  ed28aad7-72cf-4166-9678-27f689ed713b:
+    uuid: ed28aad7-72cf-4166-9678-27f689ed713b
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 480
+      height: 360
+      anchor: center-center

@@ -1,0 +1,61 @@
+/**
+ * @file
+ * APEX Social - Rounded square shape.
+ *
+ * Applies a rounded square border-radius to social icons.
+ *
+ * BEM: .apex-social--shape-rounded
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Rounded Square Shape
+   ========================================================================== */
+
+/* Two classes: outranks the default on .apex-social whatever the load order. */
+.apex-social.apex-social--shape-rounded {
+  --apex-social-radius: 25%;
+}
+
+.apex-social--shape-rounded .apex-social__icon {
+  border-radius: var(--apex-social-radius);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-social--shape-rounded .apex-social__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-social--shape-rounded .apex-social__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--shape-rounded .apex-social__icon {
+    border-radius: var(--apex-social-radius);
+  }
+}

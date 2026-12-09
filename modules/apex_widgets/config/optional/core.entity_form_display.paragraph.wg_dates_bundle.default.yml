@@ -1,0 +1,42 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_dates_bundle.wg_content_dates_place
+    - field.field.paragraph.wg_dates_bundle.wg_content_dates_range
+    - paragraphs.paragraphs_type.wg_dates_bundle
+  module:
+    - datetime_range
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_dates_bundle.default
+targetEntityType: paragraph
+bundle: wg_dates_bundle
+mode: default
+content:
+  wg_content_dates_range:
+    type: daterange_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_dates_place:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

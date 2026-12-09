@@ -1,0 +1,24 @@
+# Hope Foundation — nonprofit
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: hope-foundation
+name: 'Hope Foundation'
+category: nonprofit
+description: |
+  Deep teal headings, blue links and a terracotta button.
+
+curator:
+  palette:
+    primary:       '#005c58'   # deep teal — headings, ground tint
+    secondary:     '#4f8ac6'   # blue — links
+    accent:        '#f86e42'   # terracotta — buttons
+    ink_light:     '#e5f2f0'   # ink on dark grounds
+    ink_dark:      '#111d1c'   # ink on light grounds
+
+  tags:
+    mood: ['steady', 'kind']
+    style: ['natural']
+    saturation: ['balanced']
+    use_case: ['foundation', 'grants']

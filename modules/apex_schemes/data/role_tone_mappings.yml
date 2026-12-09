@@ -1,0 +1,278 @@
+# Tonal ramp → region color field mappings for RoleToneMapper.
+#
+# Each v3 scheme template provides 5 hex colors (primary, secondary,
+# accent, ink_light, ink_dark). OklchTonalRampBuilder expands
+# each one into a 22-step lightness ramp. RoleToneMapper consumes the
+# 5 ramps and resolves this YAML to produce 15 color fields per
+# region.
+#
+# Resolution order (later rows override earlier ones):
+#
+#   1. {areaTone}.default — baseline for every region.
+#   2. {areaTone}.{role} — role-level override for regions sharing a
+#      behavioral role (e.g. navigation_bar menu field tweaks).
+#      Role names must match apex.regions.yml.
+#   3. {areaTone}.region_overrides.{region_id} — per-region override.
+#      This layer is where the "all 32 backgrounds distinct" rule is
+#      satisfied by construction. Every region has an explicit
+#      (palette, tone) background assignment that does not collide
+#      with any other region in the same mode, except the sidebar_
+#      first/sidebar_second rule 3 exception where both sidebars
+#      intentionally share one tone.
+#
+# Palette names you can reference under `palette:`:
+#   - primary, secondary, accent (the brand colors)
+#   - ink_light (used in the `light:` path for backgrounds)
+#   - ink_dark (used in the `dark:` path for backgrounds)
+#
+# Tone keys come from OklchTonalRampBuilder::TONE_LIGHTNESS:
+# T0, T5, T10, T15, T20, T25, T30, T35, T40, T50, T60, T70, T80,
+# T90, T91, T92, T93, T94, T95, T96, T97, T98, T99, T100.
+#
+# Field values:
+#   - { palette: <name>, tone: <key> }
+#   - transparent
+#   - inherit.<field_id> — copy resolved hex/transparent from another
+#     field.
+#
+# Mono vs Duo is a theme-wide user toggle (style__duo_mode + the
+# .apex-page--duo modifier) handled entirely in
+# themes/apex_theme/css/base/apex-variables-regions.css. The engine
+# produces one background per region and the theme decides how to
+# paint it across the outer and inner layers.
+
+light:
+  default:
+    background: { palette: ink_light, tone: T99 }
+    text: { palette: ink_light, tone: T10 }
+    heading: { palette: primary, tone: T20 }
+    link: { palette: secondary, tone: T40 }
+    link_hover: { palette: secondary, tone: T30 }
+    border: { palette: ink_light, tone: T80 }
+    form_background: inherit.background
+    menu_link_text: { palette: ink_light, tone: T10 }
+    menu_link_text_hover: { palette: accent, tone: T40 }
+    menu_link_bg: inherit.background
+    menu_link_bg_hover: { palette: ink_light, tone: T95 }
+    button_text: { palette: ink_light, tone: T99 }
+    button_text_hover: { palette: ink_light, tone: T99 }
+    button_bg: { palette: accent, tone: T50 }
+    button_bg_hover: { palette: accent, tone: T40 }
+  navigation_bar:
+    menu_link_bg: inherit.background
+  footer_nav:
+    menu_link_bg: transparent
+    menu_link_bg_hover: transparent
+  reading_area:
+    menu_link_bg: transparent
+  # ----------------------------------------------------------------
+  # Per-region background overrides — light path
+  #
+  # 32 regions, 31 unique background hex values (sidebar_first and
+  # sidebar_second share one pair). T100 is reserved for apex_page only.
+  #
+  # In mode: light every region background must stay high-luminance
+  # (scheme-rules-reference.md §9): large fills use ink_light / ink_dark
+  # only, since primary/secondary at high tones give tinted panels, and
+  # ink_light below ~T50 reads as charcoal. nav_offcanvas stays ink_dark T20.
+  # ----------------------------------------------------------------
+  region_overrides:
+
+    apex_page:
+      background: { palette: ink_light, tone: T100 }
+
+    # An overlay derives from main_container's background, one tone step up,
+    # so it reads as related to the surface beneath (same palette, visibly but
+    # not dramatically different). Here main_container is ink_dark T95.
+    overlay_search:
+      background: { palette: ink_dark, tone: T97 }
+    overlay_login:
+      background: { palette: ink_dark, tone: T97 }
+    highlight:
+      background: { palette: ink_light, tone: T97 }
+    header:
+      background: { palette: ink_light, tone: T96 }
+    nav_primary:
+      background: { palette: ink_light, tone: T95 }
+    nav_offcanvas:
+      background: { palette: ink_dark, tone: T20 }
+    hero:
+      background: { palette: ink_light, tone: T94 }
+
+    top_container:
+      background: { palette: ink_light, tone: T93 }
+    top_first:
+      background: { palette: ink_light, tone: T92 }
+    top_second:
+      background: { palette: ink_light, tone: T91 }
+    top_third:
+      background: { palette: ink_light, tone: T90 }
+
+    messages:
+      background: { palette: ink_dark, tone: T99 }
+    title:
+      background: { palette: ink_dark, tone: T98 }
+    breadcrumb:
+      background: { palette: ink_dark, tone: T97 }
+
+    content_above:
+      background: { palette: ink_dark, tone: T96 }
+
+    main_container:
+      background: { palette: ink_dark, tone: T95 }
+    sidebar_first:
+      background: { palette: ink_dark, tone: T94 }
+    sidebar_second:
+      background: { palette: ink_dark, tone: T94 }
+    content:
+      background: { palette: ink_dark, tone: T93 }
+
+    content_below:
+      background: { palette: ink_dark, tone: T92 }
+
+    bottom_container:
+      background: { palette: ink_dark, tone: T91 }
+    # Bottom + footer: ink_dark only (same chroma family); mixing ink_light
+    # and ink_dark at similar tones gives different undertones. For mode:
+    # light use T90+, since mid tones (T60, ~#8b9095) are not a light
+    # surface. Reusing (palette, tone) pairs from bands above may duplicate
+    # hexes (style warnings).
+    bottom_first:
+      background: { palette: ink_dark, tone: T90 }
+    bottom_second:
+      background: { palette: ink_dark, tone: T93 }
+    bottom_third:
+      background: { palette: ink_dark, tone: T92 }
+    bottom_fourth:
+      background: { palette: ink_dark, tone: T91 }
+
+    footer_container:
+      background: { palette: ink_dark, tone: T99 }
+    footer_first:
+      background: { palette: ink_dark, tone: T98 }
+    footer_second:
+      background: { palette: ink_dark, tone: T97 }
+    footer_third:
+      background: { palette: ink_dark, tone: T96 }
+
+    nav_footer:
+      background: { palette: ink_dark, tone: T98 }
+    copyright:
+      background: { palette: ink_dark, tone: T99 }
+
+dark:
+  default:
+    background: { palette: primary, tone: T20 }
+    text: { palette: ink_dark, tone: T90 }
+    heading: { palette: ink_dark, tone: T99 }
+    link: { palette: secondary, tone: T70 }
+    link_hover: { palette: accent, tone: T60 }
+    border: { palette: ink_dark, tone: T30 }
+    form_background: inherit.background
+    menu_link_text: { palette: ink_dark, tone: T90 }
+    menu_link_text_hover: { palette: accent, tone: T60 }
+    menu_link_bg: inherit.background
+    menu_link_bg_hover: { palette: primary, tone: T30 }
+    button_text: { palette: ink_dark, tone: T99 }
+    button_text_hover: { palette: ink_dark, tone: T99 }
+    button_bg: { palette: accent, tone: T50 }
+    button_bg_hover: { palette: accent, tone: T40 }
+  navigation_bar:
+    menu_link_bg: inherit.background
+  footer_nav:
+    menu_link_bg: transparent
+    menu_link_bg_hover: transparent
+  footer_ground:
+    text: { palette: ink_dark, tone: T60 }
+  reading_area:
+    menu_link_bg: transparent
+  # ----------------------------------------------------------------
+  # Per-region background overrides — dark path
+  #
+  # T0 is reserved for apex_page only (all ramps map T0 to #000000).
+  # Vivid palette backgrounds stay at T30 or below. Slot families use
+  # the same palette as the light path for cohesion.
+  # ----------------------------------------------------------------
+  region_overrides:
+
+    apex_page:
+      background: { palette: ink_dark, tone: T0 }
+
+    # Derived from main_container as in the light block: same palette, one
+    # tone step away, dark like the page and distinguishable from it.
+    #
+    # T25 (one step down from main_container's T30) rather than T35: at T35
+    # and T40 the engine's WCAG pass cannot resolve menu_link_text_hover for
+    # berry-blue-dreams and midnight-denim-swirl, because the derived hover
+    # background lands at OKLCH L=0.5, where neither black nor white text
+    # reaches 4.5:1. T25 and T20 clear it across all templates.
+    overlay_search:
+      background: { palette: primary, tone: T25 }
+    overlay_login:
+      background: { palette: primary, tone: T25 }
+    highlight:
+      background: { palette: accent, tone: T30 }
+    header:
+      background: { palette: primary, tone: T15 }
+    nav_primary:
+      background: { palette: primary, tone: T5 }
+    nav_offcanvas:
+      background: { palette: secondary, tone: T5 }
+    hero:
+      background: { palette: accent, tone: T5 }
+
+    top_container:
+      background: { palette: ink_dark, tone: T10 }
+    top_first:
+      background: { palette: ink_dark, tone: T15 }
+    top_second:
+      background: { palette: ink_dark, tone: T20 }
+    top_third:
+      background: { palette: ink_dark, tone: T25 }
+
+    messages:
+      background: { palette: ink_dark, tone: T30 }
+    title:
+      background: { palette: ink_light, tone: T10 }
+    breadcrumb:
+      background: { palette: ink_light, tone: T15 }
+
+    content_above:
+      background: { palette: ink_light, tone: T20 }
+
+    main_container:
+      background: { palette: primary, tone: T30 }
+    sidebar_first:
+      background: { palette: primary, tone: T25 }
+    sidebar_second:
+      background: { palette: primary, tone: T25 }
+    content:
+      background: { palette: primary, tone: T20 }
+
+    content_below:
+      background: { palette: ink_light, tone: T25 }
+
+    bottom_container:
+      background: { palette: secondary, tone: T30 }
+    bottom_first:
+      background: { palette: secondary, tone: T25 }
+    bottom_second:
+      background: { palette: secondary, tone: T20 }
+    bottom_third:
+      background: { palette: secondary, tone: T15 }
+    bottom_fourth:
+      background: { palette: secondary, tone: T10 }
+
+    footer_container:
+      background: { palette: accent, tone: T30 }
+    footer_first:
+      background: { palette: accent, tone: T25 }
+    footer_second:
+      background: { palette: accent, tone: T20 }
+    footer_third:
+      background: { palette: accent, tone: T15 }
+
+    nav_footer:
+      background: { palette: ink_light, tone: T30 }
+    copyright:
+      background: { palette: ink_dark, tone: T35 }

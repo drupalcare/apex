@@ -1,0 +1,15 @@
+name: 'APEX Patterns'
+type: module
+description: 'Provides a library of ready-made sections built from Paragraphs Bundles, with a page that shows each one and the modules it needs.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_blueprint
+  - drupal:media
+  - paragraphs_bundles:paragraphs_bundles
+  # Pattern pictures are sized from the box they land in (APEX responsive
+  # images), not from the screen width: the bridge supplies those view modes.
+  - paragraphs_bundles:paragraphs_bundles_apex

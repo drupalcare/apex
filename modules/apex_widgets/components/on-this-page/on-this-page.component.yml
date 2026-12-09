@@ -1,0 +1,68 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: On this page
+description: |
+  Navigation to the current page's titled sections, with an optional call
+  to action. The links come from TocSectionSource; the minimum count is
+  enforced by OnThisPageBlock (ApexWidgetsDefaults::TOC_MIN_LINKS), and
+  this template renders nothing without links. CSS and the scroll-spy
+  JavaScript are NOT co-located; the template attaches them only when
+  `styled` is TRUE (rule 12b). The links work without JavaScript.
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own assets are attached by the
+# template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - links
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the <nav>.
+    title:
+      type: string
+      title: Title
+      description: The heading inside the nav, which names it (the block label).
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Level of the nav heading, 2 to 6. Default 2.
+      enum: [2, 3, 4, 5, 6]
+    links:
+      type: array
+      title: Links
+      items:
+        type: object
+        required: [url, label]
+        properties:
+          url:
+            type: string
+          label:
+            type: string
+    cta:
+      type: object
+      title: Call to action
+      properties:
+        url:
+          type: string
+        title:
+          type: string
+    orientation:
+      type: string
+      title: Orientation
+      enum: [vertical, horizontal]
+    sticky:
+      type: boolean
+      title: Sticky
+      description: Keeps the nav in view below the header while scrolling.
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the CSS and JS.

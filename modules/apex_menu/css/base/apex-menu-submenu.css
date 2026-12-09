@@ -1,0 +1,65 @@
+/**
+ * @file
+ * APEX Menu - the dropdown panel's one ground.
+ *
+ * A dropdown paints exactly one solid color; a panel that lets the region
+ * show through, or whose items each paint their own color, reads as broken.
+ *
+ * A region with a gradient hands the bar `transparent` via
+ * `--r-menu-background`, so the panel reads `--r-background` instead (see the
+ * rule below).
+ *
+ * All four menu types (basic, standard, mega, sidebar) share the
+ * `.apex-menu__submenu` class, so one file avoids four copies; `standard` has
+ * no base-level submenu rule, so a per-type approach would skip it. Loaded
+ * from `apex_menu/pre-base`, which every type reaches.
+ *
+ * Deliberately losable: `apex.components` sits below `apex.schemes`,
+ * `apex.region-colors`, `apex.region-backgrounds` and `apex.utilities`, and
+ * nothing here is `!important`, so a site builder's own background wins.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* The dropdown's single ground. One declaration, every menu type.
+ *
+ * It reads `--r-background`, not `--r-menu-background`: on a gradient region
+ * the menu ground is `transparent`, and a dropdown inheriting that would be
+ * see-through over page content. The region's flat ground is opaque and is
+ * what `apex-menu-basic.css` already paints panels with.
+ */
+.apex-menu ul.apex-menu__menubar ul.apex-menu__submenu,
+.apex-menu ul.apex-menu__submenu {
+  background-color: var(--r-background);
+}
+
+/* ==========================================================================
+   Required media queries
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+@media (prefers-contrast: more) {
+  /* The color comes from the region and its contrast is solved by the
+     engine, so there is nothing to raise here. */
+}
+
+@media (forced-colors: active) {
+  /* The system paints the panel; a scheme color must not fight it. */
+  .apex-menu__submenu {
+    background-color: Canvas;
+  }
+}
+
+@media print {
+  /* Ink is expensive and the panel is chrome. */
+  .apex-menu__submenu {
+    background-color: transparent;
+  }
+}
+
+} /* end @layer apex.components */

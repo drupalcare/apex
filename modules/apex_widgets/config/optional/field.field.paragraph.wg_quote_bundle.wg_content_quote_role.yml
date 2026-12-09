@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_quote_role
+    - paragraphs.paragraphs_type.wg_quote_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_quote_bundle.wg_content_quote_role
+field_name: wg_content_quote_role
+entity_type: paragraph
+bundle: wg_quote_bundle
+label: Role
+description: 'Optional. Their job and organisation.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

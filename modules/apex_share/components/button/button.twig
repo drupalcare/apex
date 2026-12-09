@@ -1,0 +1,50 @@
+{#
+/**
+ * @file
+ * apex_share:button SDC.
+ *
+ * Renders a single share-platform `<li>` inside the apex_share:bar
+ * container, which owns the `<nav>`-level modifier classes.
+ *
+ * Props: see button.component.yml.
+ */
+#}
+{% set _li_classes = [
+  'apex-share__item',
+  'apex-share__item--' ~ platform|clean_class,
+] %}
+{% if is_overflow %}
+  {% set _li_classes = _li_classes|merge(['apex-share__item--overflow']) %}
+{% endif %}
+
+{% set _styles = [] %}
+{% if color %}
+  {# An explicit per-item override still wins. #}
+  {% set _styles = _styles|merge(['--apex-share-platform-color: ' ~ color]) %}
+{% else %}
+  {# Otherwise inherit the shared apex_social palette (the `color` prop's documented default). #}
+  {% set _styles = _styles|merge(['--apex-share-platform-color: var(--apex-social-' ~ platform|clean_class ~ ')']) %}
+  {# Knock-out color: apex_social's own --apex-social-glyph, so share and social solid fills match. #}
+  {% set _styles = _styles|merge(['--apex-social-glyph: var(--apex-social-' ~ platform|clean_class ~ '-glyph)']) %}
+{% endif %}
+{% if is_overflow and overflow_index is not null %}
+  {% set _styles = _styles|merge(['--apex-share-overflow-i: ' ~ overflow_index]) %}
+{% endif %}
+
+<li{{ attributes
+  .addClass(_li_classes)
+  .setAttribute('style', _styles ? _styles|join('; ') : false) }}>
+  <a class="apex-share__link"
+    href="{{ url }}"
+    aria-label="{{ aria_label }}"
+    {%- if new_tab %} target="_blank" rel="noopener noreferrer"{% endif -%}
+  >
+    {% if style != 'label_only' and svg %}
+      {# svg is pre-sanitized upstream by SvgSanitizerInterface; |raw is safe. #}
+      <span class="apex-share__icon" aria-hidden="true">{{ svg|raw }}</span>
+    {% endif %}
+    {% if style != 'icon_only' %}
+      <span class="apex-share__label">{{ label }}</span>
+    {% endif %}
+  </a>
+</li>

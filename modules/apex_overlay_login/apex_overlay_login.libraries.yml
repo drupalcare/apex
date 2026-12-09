@@ -1,0 +1,13 @@
+# APEX Login Overlay Libraries
+
+# Main overlay functionality
+overlay:
+  css:
+    component:
+      css/overlay-login.css: {}
+  js:
+    js/overlay-login.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

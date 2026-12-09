@@ -1,0 +1,10 @@
+comment:
+  css:
+    component:
+      css/apex-comments.css: {}
+  js:
+    js/apex-comments.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - apex/slide-animation

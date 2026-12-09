@@ -1,0 +1,24 @@
+# Medical Trust — healthcare
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: medical-trust
+name: 'Medical Trust'
+category: healthcare
+description: |
+  Deep indigo headings, teal links and a terracotta button.
+
+curator:
+  palette:
+    primary:       '#104a97'   # deep indigo — headings, ground tint
+    secondary:     '#30a5a6'   # teal — links
+    accent:        '#df500c'   # terracotta — buttons
+    ink_light:     '#e9eff8'   # ink on dark grounds
+    ink_dark:      '#151b23'   # ink on light grounds
+
+  tags:
+    mood: ['reassuring', 'clear']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['hospital', 'health-system']

@@ -1,0 +1,34 @@
+services:
+  # Soft detection of the optional Search API companion: asks by string id and
+  # never type-hints a Search API class (see SearchEngineDetector).
+  apex_search.engine_detector:
+    class: Drupal\apex_search\Service\Search\SearchEngineDetector
+    arguments:
+      - '@module_handler'
+      - '@config.factory'
+      # Core Search's page repository, present only while core Search is
+      # installed: the search box falls back to it when Search API is not
+      # usable. The container rebuilds on install and uninstall.
+      - '@?search.search_page_repository'
+
+  # Interface alias for autowiring in src/Hook/ and event subscribers.
+  Drupal\apex_search\Service\Search\SearchEngineDetectorInterface: '@apex_search.engine_detector'
+
+  # Feature Registry provider — declares this module to the APEX parent
+  # registry. Tagged so ApexFeatureRegistry collects it automatically.
+  apex_search.feature_provider:
+    class: Drupal\apex_search\Feature\ApexSearchFeatureProvider
+    tags:
+      - { name: apex.feature_provider }
+
+  # Event subscriber for the theme settings form; without it the six settings
+  # exist in the schema and are unreachable.
+  apex_search.theme_settings_subscriber:
+    class: Drupal\apex_search\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex_search.engine_detector'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }

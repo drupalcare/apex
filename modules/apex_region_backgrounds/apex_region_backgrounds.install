@@ -1,0 +1,45 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall functions for apex_region_backgrounds.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Removes image styles shipped by this module. Also cleans up the generated
+ * CSS file and the uploaded-backgrounds directory.
+ */
+function apex_region_backgrounds_uninstall(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('image_style');
+
+  $style_ids = [
+    'apex_region_bg_mobile',
+    'apex_region_bg_tablet',
+    'apex_region_bg_desktop',
+    'apex_region_bg_hd',
+  ];
+
+  $styles = $storage->loadMultiple($style_ids);
+  if ($styles !== []) {
+    $storage->delete($styles);
+  }
+
+  // Remove the generated CSS file. The filename is stable (the manager busts
+  // the cache with core's query string), and the manager owns the naming.
+  /** @var \Drupal\apex\Service\Css\ApexCssFileManagerInterface $cssFileManager */
+  $cssFileManager = \Drupal::service('apex.css.file_manager');
+  $cssFileManager->delete('public://apex/region-backgrounds.css');
+
+  /** @var \Drupal\Core\File\FileSystemInterface $fileSystem */
+  $fileSystem = \Drupal::service('file_system');
+
+  // Remove uploaded background files.
+  $bgDir = 'public://apex-region-backgrounds';
+  if (is_dir($bgDir)) {
+    $fileSystem->deleteRecursive($bgDir);
+  }
+}

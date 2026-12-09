@@ -1,0 +1,85 @@
+{#
+/**
+ * @file
+ * apex_widgets:bars: a bar chart that reads without its bars.
+ *
+ * "table": a real table, the label a row header, the value as text, the bar
+ * an extra. "stacked": one proportion bar and a list that prints every label
+ * and value. The bars are aria-hidden and empty; a bar's length is a step
+ * class from css/bars.css, never a style attribute. Nothing renders without
+ * rows (html-twig.md, Emptiness Guards). No font-size or line-height here or
+ * in the CSS (plan D6).
+ *
+ * @see bars.component.yml
+ */
+#}
+{% if rows %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/bars') }}
+  {% endif %}
+  {% set stacked = layout == 'stacked' %}
+  {% set classes = ['apex-wg-bars', 'apex-wg-bars--' ~ (stacked ? 'stacked' : 'table')] %}
+  <div{{ attributes.addClass(classes) }}>
+    {% if stacked %}
+      {% if caption %}
+        <p class="apex-wg-bars__caption">{{ caption }}</p>
+      {% endif %}
+      <div class="apex-wg-bars__stack" aria-hidden="true">
+        {% for row in rows|filter(r => r.step) %}
+          <span class="apex-wg-bars__segment apex-wg-bars__segment--c{{ row.colour }} apex-wg-bars__bar--p{{ row.step }}"></span>
+        {% endfor %}
+      </div>
+      <ul class="apex-wg-bars__legend" role="list"{% if caption %} aria-label="{{ caption }}"{% endif %}>
+        {% for row in rows %}
+          <li class="apex-wg-bars__item">
+            <span class="apex-wg-bars__swatch apex-wg-bars__segment--c{{ row.colour }}" aria-hidden="true"></span>
+            <span class="apex-wg-bars__label">{{ row.label }}</span>
+            <span class="apex-wg-bars__value">
+              {{- include('@apex_widgets/partials/figure-value.html.twig', {
+                prefix: row.prefix,
+                value: row.value,
+                unit: row.unit,
+                unit_is_word: row.unit_is_word,
+              }, false) -}}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <table class="apex-wg-bars__table">
+        {% if caption %}
+          <caption class="apex-wg-bars__caption">{{ caption }}</caption>
+        {% endif %}
+        <thead>
+          <tr>
+            <th scope="col" class="apex-wg-bars__head">{{ head_label ?: 'Item'|t }}</th>
+            <th scope="col" class="apex-wg-bars__head">{{ head_value ?: 'Value'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr class="apex-wg-bars__row">
+              <th scope="row" class="apex-wg-bars__label">{{ row.label }}</th>
+              <td class="apex-wg-bars__cell">
+                <span class="apex-wg-bars__value">
+                  {{- include('@apex_widgets/partials/figure-value.html.twig', {
+                    prefix: row.prefix,
+                    value: row.value,
+                    unit: row.unit,
+                    unit_is_word: row.unit_is_word,
+                  }, false) -}}
+                </span>
+                {% if row.step is not null %}
+                  <span class="apex-wg-bars__track" aria-hidden="true"><span class="apex-wg-bars__fill apex-wg-bars__bar--p{{ row.step }}"></span></span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+    {% if source %}
+      <div class="apex-wg-bars__source">{{ source }}</div>
+    {% endif %}
+  </div>
+{% endif %}

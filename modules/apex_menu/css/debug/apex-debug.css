@@ -1,0 +1,318 @@
+/**
+ * @file
+ * APEX Menu Debug Mode - Visual Indicators
+ *
+ * Loaded only when debug mode is active.
+ *
+ * Debug color system (scoped to body.apex-debug-mode):
+ * - --apex-debug-success: Green - active, valid, managed states
+ * - --apex-debug-info: Blue - informational, flipped-right indicators
+ * - --apex-debug-accent: Purple - submenu markers, mega, managed
+ * - --apex-debug-warning: Orange - toggled, flipped-left, animations
+ * - --apex-debug-error: Red - errors, warnings, hidden elements
+ * - --apex-debug-neutral: Dark - console helper background
+ */
+
+@layer apex.components {
+
+/* ============================================
+   DEBUG MODE - SCOPED VARIABLES
+   ============================================ */
+
+body.apex-debug-mode {
+  --apex-debug-success: #4CAF50;
+  --apex-debug-info: #2196F3;
+  --apex-debug-accent: #9C27B0;
+  --apex-debug-warning: #FF9800;
+  --apex-debug-error: #F44336;
+  --apex-debug-neutral: #333;
+}
+
+/* ============================================
+   DEBUG MODE INDICATOR
+   ============================================ */
+
+body.apex-debug-mode::before {
+  content: 'APEX Debug Mode';
+  position: fixed;
+  inset-block-start: var(--apex-px10);
+  inset-inline-end: var(--apex-px10);
+  z-index: var(--apex-z-debug);
+  background: var(--apex-debug-success);
+  color: Canvas;
+  padding: var(--apex-px8) var(--apex-px16);
+  border-radius: var(--apex-radius-md);
+  font-size: var(--apex-px12);
+  font-weight: var(--apex-font-bold);
+  font-family: monospace;
+  box-shadow: var(--apex-shadow-md);
+  pointer-events: none;
+  animation: apex-debug-pulse 2s ease-in-out infinite;
+}
+
+@keyframes apex-debug-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: var(--apex-opacity-secondary); }
+}
+
+/* ============================================
+   STATE INDICATORS
+   ============================================ */
+
+/* Menu items with submenu */
+.apex-debug-mode li.apex-menu__item--has-children > button.apex-menu__toggler::after {
+  content: ' [SM]';
+  color: var(--apex-debug-accent);
+  font-size: var(--apex-px10);
+  font-weight: var(--apex-font-bold);
+  margin-inline-start: var(--apex-px4);
+}
+
+/* Active menu items */
+.apex-debug-mode li.is-active > a::before {
+  content: 'Active ';
+  color: var(--apex-debug-success);
+  font-weight: var(--apex-font-bold);
+}
+
+/* Toggled state */
+.apex-debug-mode .is-toggled::after {
+  content: ' [OPEN]';
+  color: var(--apex-debug-warning);
+  font-size: var(--apex-px10);
+  font-weight: var(--apex-font-bold);
+  margin-inline-start: var(--apex-px4);
+}
+
+/* ============================================
+   ARIA ATTRIBUTE VISUALIZATION
+   ============================================ */
+
+/* Show aria-expanded state */
+.apex-debug-mode [aria-expanded="true"]::before {
+  content: 'Expanded';
+  color: var(--apex-debug-success);
+  margin-inline-end: var(--apex-px4);
+  font-size: var(--apex-px10);
+}
+
+.apex-debug-mode [aria-expanded="false"]::before {
+  content: 'Collapsed';
+  color: var(--apex-debug-error);
+  margin-inline-end: var(--apex-px4);
+  font-size: var(--apex-px10);
+}
+
+/* Show aria-hidden state */
+.apex-debug-mode [aria-hidden="true"] {
+  border: var(--apex-border-medium) dashed var(--apex-debug-error) !important;
+  opacity: var(--apex-opacity-disabled);
+}
+
+/* Show items with tabindex */
+.apex-debug-mode [tabindex="-1"] {
+  background-color: color-mix(in srgb, var(--apex-debug-error) 10%, transparent) !important;
+}
+
+.apex-debug-mode [tabindex="0"] {
+  background-color: color-mix(in srgb, var(--apex-debug-success) 10%, transparent) !important;
+}
+
+/* ============================================
+   CONFLICT INDICATORS
+   ============================================ */
+
+/* Show elements with data-apex-conflict */
+.apex-debug-mode [data-apex-conflict] {
+  outline: var(--apex-border-thick) solid var(--apex-debug-error) !important;
+  animation: apex-conflict-flash 0.5s ease-in-out 3;
+}
+
+@keyframes apex-conflict-flash {
+  0%, 100% { outline-color: var(--apex-debug-error); }
+  50% { outline-color: transparent; }
+}
+
+/* ============================================
+   SUBMENU POSITIONING DEBUG
+   ============================================ */
+
+/* Show flipped submenus */
+.apex-debug-mode .submenu-flipped-left > .apex-menu__submenu {
+  border-inline-start: var(--apex-border-heavy) solid var(--apex-debug-warning) !important;
+}
+
+.apex-debug-mode .submenu-flipped-right > .apex-menu__submenu {
+  border-inline-end: var(--apex-border-heavy) solid var(--apex-debug-info) !important;
+}
+
+/* Show mega menus */
+.apex-debug-mode .apex-menu__submenu--mega,
+.apex-debug-mode .sub__mega {
+  outline: var(--apex-border-medium) dashed var(--apex-debug-accent) !important;
+}
+
+/* ============================================
+   MENU DEPTH VISUALIZATION
+   ============================================ */
+
+.apex-debug-mode .apex-menu__depth--1 { border-inline-start: var(--apex-border-thick) solid var(--apex-debug-error); }
+.apex-debug-mode .apex-menu__depth--2 { border-inline-start: var(--apex-border-thick) solid var(--apex-debug-info); }
+.apex-debug-mode .apex-menu__depth--3 { border-inline-start: var(--apex-border-thick) solid var(--apex-debug-success); }
+.apex-debug-mode .apex-menu__depth--4 { border-inline-start: var(--apex-border-thick) solid var(--apex-debug-warning); }
+
+/* ============================================
+   HOVER STATE DEBUG
+   ============================================ */
+
+.apex-debug-mode .navigation-responsive-hover li:hover::after {
+  content: ' [HOVER]';
+  color: var(--apex-debug-info);
+  font-size: var(--apex-px10);
+  font-weight: var(--apex-font-bold);
+}
+
+/* ============================================
+   MOBILE NAV DEBUG
+   ============================================ */
+
+.apex-debug-mode .apex-menu__mobile button[aria-expanded="true"]::after {
+  content: ' [MENU OPEN]';
+  color: var(--apex-debug-success);
+  font-size: var(--apex-px10);
+}
+
+/* ============================================
+   STATE MANAGER DEBUG
+   ============================================ */
+
+/* Show elements being managed by state manager */
+.apex-debug-mode [data-apex-managed]::after {
+  content: ' [MANAGED]';
+  color: var(--apex-debug-accent);
+  font-size: var(--apex-px10);
+  font-weight: var(--apex-font-bold);
+  margin-inline-start: var(--apex-px2);
+}
+
+/* ============================================
+   PERFORMANCE INDICATORS
+   ============================================ */
+
+/* Show elements with active animations */
+.apex-debug-mode [style*="transition"]::after {
+  content: ' [transition]';
+  color: var(--apex-debug-warning);
+  font-size: var(--apex-px12);
+}
+
+/* ============================================
+   ACCESSIBILITY WARNINGS
+   ============================================ */
+
+/* A disclosure navigation (W3C APG) carries no menu widget roles. */
+.apex-debug-mode .apex-menu :is([role="menubar"], [role="menu"], [role="menuitem"]) {
+  outline: var(--apex-border-thick) solid var(--apex-debug-error) !important;
+}
+
+/* A toggler button must report its state. */
+.apex-debug-mode .apex-menu button.apex-menu__toggler:not([aria-expanded]) {
+  outline: var(--apex-border-thick) solid var(--apex-debug-error) !important;
+}
+
+/* ============================================
+   CONSOLE LINK HELPER
+   ============================================ */
+
+body.apex-debug-mode::after {
+  content: 'Open Console > Type: showReport()';
+  position: fixed;
+  inset-block-end: var(--apex-px10);
+  inset-inline-end: var(--apex-px10);
+  z-index: calc(var(--apex-z-debug) - 1);
+  background: var(--apex-debug-neutral);
+  color: var(--apex-debug-success);
+  padding: var(--apex-px6) var(--apex-px12);
+  border-radius: var(--apex-radius-md);
+  font-size: var(--apex-px12);
+  font-family: monospace;
+  box-shadow: var(--apex-shadow-md);
+  pointer-events: none;
+  opacity: var(--apex-opacity-tertiary);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - disable debug animations.
+ */
+@media (prefers-reduced-motion: reduce) {
+  body.apex-debug-mode::before {
+    animation: none;
+  }
+
+  .apex-debug-mode [data-apex-conflict] {
+    animation: none;
+  }
+}
+
+/**
+ * High contrast mode - use system colors for debug indicators.
+ */
+@media (prefers-contrast: more) {
+  body.apex-debug-mode::before,
+  body.apex-debug-mode::after {
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast) - system colors.
+ */
+@media (forced-colors: active) {
+  body.apex-debug-mode::before {
+    background-color: Canvas;
+    color: CanvasText;
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+
+  body.apex-debug-mode::after {
+    background-color: Canvas;
+    color: CanvasText;
+    border: var(--apex-border-medium) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+@media print {
+  body.apex-debug-mode::before,
+  body.apex-debug-mode::after {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE - MOBILE DEBUG ADJUSTMENTS
+   ========================================================================== */
+
+@media (max-width: 48rem) {
+  body.apex-debug-mode::before {
+    font-size: var(--apex-px10);
+    padding: var(--apex-px6) var(--apex-px12);
+  }
+
+  body.apex-debug-mode::after {
+    inset-block-end: auto;
+    inset-block-start: var(--apex-px48);
+    font-size: var(--apex-px10);
+    padding: var(--apex-px4) var(--apex-px8);
+  }
+}
+
+
+} /* end @layer apex.components */

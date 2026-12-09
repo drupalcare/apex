@@ -1,0 +1,20 @@
+/**
+ * @file
+ * roboto-mono - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Roboto Mono';
+  --apex-font-global-fallback: monospace;
+}
+
+/* Utility class for manual application */
+.roboto-mono {
+  font-family: 'Roboto Mono', var(--apex-font-global-fallback, monospace);
+}
+
+} /* end @layer apex.base */

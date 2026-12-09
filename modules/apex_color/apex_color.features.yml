@@ -1,0 +1,6 @@
+category: color_and_schemes
+docs: 'https://docs.flashwebcenter.com/apex-theme/colors-and-color-schemes'
+features:
+  - id: region_colors
+    label: 'Per-region colors'
+    description: 'Stores a color for each attribute of each region and writes them as CSS variables in their own cascade layer, above the color schemes.'

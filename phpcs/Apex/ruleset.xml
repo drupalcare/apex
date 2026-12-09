@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<ruleset name="Apex">
+  <description>APEX Design System coding standards for Drupal 11.3+</description>
+
+  <!-- Recursive Domain Guard Pattern Enforcement -->
+  <rule ref="Apex.Arrays.RecursiveDomainGuard">
+    <severity>5</severity>
+    <type>error</type>
+  </rule>
+
+  <rule ref="Apex.Arrays.StructuralGate">
+    <severity>4</severity>
+    <type>warning</type>
+  </rule>
+
+  <!-- Library Name Validation in hook_library_info_build() -->
+  <rule ref="Apex.Libraries.LibraryName">
+    <severity>5</severity>
+    <type>error</type>
+  </rule>
+
+  <!--
+    Rule 21a: no HTML markup inside, or concatenated onto, a translatable
+    string. Drupal.Semantics.FunctionT does not check this at all, and its
+    concat check strip_tags()es the literal, so '<p>' . t('A') . '</p>' is
+    allowed upstream by design. Markup in a translatable string is rendered
+    trusted, which makes 'translate interface' a stored-XSS vector against
+    'administer themes'. See SEC-02 in docs/planning/stage1/SECURITY-AUDIT.md.
+  -->
+  <rule ref="Apex.Semantics.NoMarkupInT">
+    <severity>5</severity>
+    <type>error</type>
+  </rule>
+
+  <!--
+    No \Drupal:: inside a class under src/. A static container fetch hides the
+    dependency from the constructor, so the class cannot be unit-tested without
+    a container and services.yml no longer records what it needs.
+
+    ERROR, not warning: the pre-commit hook runs `phpcs -n`, which discards
+    warnings, so a warning here could never block a commit.
+
+    Measured 2026-08-20: DrupalPractice does not cover this. A probe class
+    calling \Drupal::service('renderer') from a plain final class under
+    src/Service/ passed the full ruleset clean, with a control error in the
+    same file proving phpcs had read it.
+  -->
+  <rule ref="Apex.Objects.NoStaticServiceCall">
+    <severity>5</severity>
+    <type>error</type>
+    <!--
+      NO include-pattern HERE, deliberately, and this is the second half of
+      a defect rather than a missing guard.
+
+      It used to read <include-pattern>*/modules/apex/*</include-pattern>,
+      added 2026-08-20 to stop the sniff firing on trees this lane does not
+      own when phpcs is run from the HARNESS ROOT: tree-wide it reported 145
+      errors in 39 files, 115 of them in modules/contrib (FROZEN), 29 in
+      modules/apex_builder (separate lane) and 1 in modules/v2. That scoping
+      is right, and it belongs to the harness — which is where it now lives,
+      in the repo-root phpcs.xml.dist.
+
+      Keeping it HERE broke the gate on drupal.org. The d.o. CI template
+      installs a contrib module at web/modules/custom/<name>
+      (include.drupalci.main.yml: DRUPAL_PROJECTS_PATH="${PROJECT_TYPE}s/custom"),
+      and "web/modules/custom/apex" does not contain the substring
+      "modules/apex" — so the pattern matched nothing and the sniff was
+      SILENT for every contributor running the project's own pipeline.
+      Measured 2026-08-25 with one identical file at both paths: the harness
+      layout reported the error and exited 1; the d.o. layout exited 0.
+
+      A gate that passes because it checked nothing is the failure this
+      whole stage exists to find, so the path-scoping stays out of the file
+      that ships.
+    -->
+  </rule>
+
+</ruleset>

@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * apex_widgets:timeline: dated milestones as one ordered list.
+ *
+ * An <ol>: milestones have an order. Each date is a <time> with the
+ * machine date; the state is printed as words, never shown by color
+ * alone. Nothing renders without entries (html-twig.md, Emptiness Guards).
+ * No font-size or line-height here or in the CSS (plan D6).
+ *
+ * @see timeline.component.yml
+ */
+#}
+{% if entries is not empty %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/timeline') }}
+  {% endif %}
+  <ol{{ attributes.addClass('apex-wg-timeline') }}>
+    {% for entry in entries %}
+      {% set entry_classes = [
+        'apex-wg-timeline__entry',
+        entry.state ? 'apex-wg-timeline__entry--' ~ entry.state|clean_class,
+      ] %}
+      <li{{ create_attribute().addClass(entry_classes) }}>
+        {% if entry.date %}
+          <time class="apex-wg-timeline__date" datetime="{{ entry.date }}">{{ entry.date_label }}</time>
+        {% endif %}
+        <p class="apex-wg-timeline__text">{{ entry.text }}</p>
+        {% if entry.state_label %}
+          <p class="apex-wg-timeline__state">{{ entry.state_label }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+{% endif %}

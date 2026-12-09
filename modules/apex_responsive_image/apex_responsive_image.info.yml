@@ -1,0 +1,12 @@
+name: 'APEX Responsive Image'
+type: module
+description: 'Sizes responsive images by layout. Calculates accurate sizes attributes based on actual region slot widths instead of viewport breakpoints.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_layout
+  - apex:apex_width
+  - drupal:image

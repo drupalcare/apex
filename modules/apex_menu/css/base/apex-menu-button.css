@@ -1,0 +1,100 @@
+/**
+ * @file
+ * APEX Menu: a menu link with the class `button` (plan G10, 2026-10-17).
+ *
+ * The class is set on the link itself, in its link options
+ * `attributes.class`; MenuItemPropsBuilder::buildLinkClasses() appends it to
+ * the `a.apex-menu__link`. Such a link is a call to action and takes the
+ * button look from the region's button tokens (--r-button-*), the same
+ * pairs as apex_theme's buttons.
+ *
+ * How the menu's own color rules skip it: every menu type paints its links
+ * from --r-menu-text / --r-menu-background (rest) and --r-menu-text-hover /
+ * --r-menu-background-hover (:hover, :focus-visible), on the link and on the
+ * spans inside it (title, icon). This file points those four tokens at the
+ * button tokens on a `.button` link only. So every menu rule, of every type
+ * and breakpoint, and the admin color variants (`nav.apex-menu[style*=...]`,
+ * set on the nav and inherited), paints the button pair on this link, and
+ * no menu rule needs a `:not(.button)`. The title and icon spans inherit the
+ * same tokens. The badge keeps its own colors.
+ *
+ * Shape: one class above the menu types' link rules
+ * (`.apex-menu--type-* .apex-menu__* li.apex-menu__item > :is(a, ...)`,
+ * (0,3,2)), so `border: none` there loses. Padding is the menu's own
+ * (--apex-menu-padding-* = --apex-interactive-padding-*, the buttons' too).
+ *
+ * No press nudge: apex_theme's nudge excludes `nav .button`
+ * (themes/apex_theme/css/base/apex-base.css:660-667), so this link does not
+ * press either.
+ *
+ * Library: apex_menu/pre-base, which every menu type reaches.
+ *
+ * @package apex_menu
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+  /* The menu's color tokens, pointed at the button's: the menu rules apply
+     them to the link and its spans at rest, hover and focus. */
+  --r-menu-text: var(--r-button-text);
+  --r-menu-background: var(--r-button-background);
+  --r-menu-text-hover: var(--r-button-text-hover);
+  --r-menu-background-hover: var(--r-button-background-hover);
+  /* The ring sits outside the fill, on the region: region text, as for
+     every filled button. */
+  --apex-focus-ring-color: var(--r-text);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apex-space-2xs);
+  font-weight: var(--apex-font-medium);
+  text-decoration: none;
+  border-width: var(--apex-form-border-width);
+  border-style: var(--apex-form-border-style);
+  border-color: var(--r-border);
+  border-radius: var(--apex-form-radius);
+}
+
+nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Reduced motion: the menu types' color transitions stop for this link too. */
+@media (prefers-reduced-motion: reduce) {
+  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
+    outline-width: var(--apex-border-thick);
+    outline-color: CanvasText;
+  }
+}
+
+/* Forced colors: the menu types' own forced rules still give the link
+   LinkText and the Highlight hover; the frame and ring are added here. */
+@media (forced-colors: active) {
+  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+    border-color: ButtonText;
+  }
+
+  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Print: the link prints as an outlined link, no fill. */
+@media print {
+  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+    border-color: currentcolor;
+    background: none;
+  }
+}
+
+} /* end @layer apex.components */

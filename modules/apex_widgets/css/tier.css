@@ -1,0 +1,147 @@
+/**
+ * @file
+ * APEX Widgets - Price tier.
+ *
+ * Attached from tier.twig only under an APEX theme (rule 12b). One tier is
+ * one box; a row of tiers is a grid of these, so the box fills the cell it
+ * is given. The featured tier is marked by a thicker border AND the printed
+ * word, never colour alone. Colours are region roles only. No font-size and
+ * no line-height (plan D6). Every side a rule depends on is set.
+ *
+ * BEM: .apex-wg-tier
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  box-sizing: border-box;
+  block-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--apex-space-m);
+  color: var(--r-text);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-wg-tier--featured {
+  border: var(--apex-border-thick) solid var(--r-heading);
+}
+
+.apex-wg-tier__badge,
+.apex-wg-tier__name,
+.apex-wg-tier__price,
+.apex-wg-tier__note,
+.apex-wg-tier__action {
+  margin: 0;
+}
+
+.apex-wg-tier__badge {
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--apex-space-3xs) var(--apex-space-2xs);
+  color: var(--r-background);
+  background-color: var(--r-heading);
+  border: 0;
+  border-radius: var(--apex-radius-md);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-tier__name {
+  color: var(--r-heading);
+}
+
+.apex-wg-tier__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--apex-space-3xs) var(--apex-space-2xs);
+  color: var(--r-heading);
+}
+
+.apex-wg-tier__amount {
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-tier__unit {
+  color: var(--r-text);
+}
+
+.apex-wg-tier__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-wg-tier__fact {
+  margin: 0;
+  padding: var(--apex-space-2xs) 0 0;
+  border: 0;
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+}
+
+.apex-wg-tier__action {
+  margin: auto 0 0;
+  padding: 0;
+}
+
+.apex-wg-tier__link {
+  color: var(--r-link);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-tier__link:hover {
+  color: var(--r-link-hover);
+}
+
+.apex-wg-tier__link:focus-visible {
+  outline: var(--apex-border-medium) solid currentcolor;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-tier {
+    border-color: var(--r-heading);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-tier {
+    border-color: CanvasText;
+  }
+
+  .apex-wg-tier__badge {
+    color: CanvasText;
+    background-color: Canvas;
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-tier {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

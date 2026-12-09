@@ -1,0 +1,88 @@
+/**
+ * @file
+ * APEX Widgets - Figure.
+ *
+ * Attached from figure.twig only under an APEX theme (rule 12b). No
+ * font-size and no line-height (plan D6): the value is emphasised by weight
+ * and tabular numerals, and every size follows the owner's typography
+ * setting.
+ *
+ * BEM: .apex-wg-figure
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  min-inline-size: 0;
+}
+
+.apex-wg-figure.apex-wg-figure--inline {
+  flex-flow: row wrap;
+  align-items: baseline;
+  column-gap: var(--apex-space-s);
+}
+
+.apex-wg-figure__value,
+.apex-wg-figure__label,
+.apex-wg-figure__source {
+  margin: 0;
+}
+
+.apex-wg-figure__value {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-wg-figure__source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-2xs);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-figure__source-link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-figure__value {
+    color: var(--r-text);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-figure__value {
+    color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-figure {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

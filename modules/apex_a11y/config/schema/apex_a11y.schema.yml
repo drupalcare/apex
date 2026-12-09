@@ -1,0 +1,222 @@
+# Schema for apex_a11y theme settings.
+#
+# Every `Length: max` below must equal the form's `#maxlength` (core enforces
+# it server-side). Owner: ApexA11yDefaults::TEXT_MAXLENGTH;
+# ApexA11yDefaultsDriftTest fails on disagreement.
+
+apex_apex_a11y.theme_settings:
+  type: mapping
+  mapping:
+    # ARIA landmark settings for container regions (role="region").
+    a11y__aria_top_on:
+      type: boolean
+      label: 'Enable ARIA landmark for top container'
+      default_value: false
+
+    a11y__aria_top_label:
+      type: label
+      label: 'Custom ARIA label for top container'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_bottom_on:
+      type: boolean
+      label: 'Enable ARIA landmark for bottom container'
+      default_value: false
+
+    a11y__aria_bottom_label:
+      type: label
+      label: 'Custom ARIA label for bottom container'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_footer_on:
+      type: boolean
+      label: 'Enable ARIA landmark for footer container'
+      default_value: false
+
+    a11y__aria_footer_label:
+      type: label
+      label: 'Custom ARIA label for footer container'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    # ARIA landmark settings for standalone regions (role="region").
+    a11y__aria_hero_on:
+      type: boolean
+      label: 'Enable ARIA landmark for hero region'
+      default_value: false
+
+    a11y__aria_hero_label:
+      type: label
+      label: 'Custom ARIA label for hero region'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_highlight_on:
+      type: boolean
+      label: 'Enable ARIA landmark for highlight region'
+      default_value: false
+
+    a11y__aria_highlight_label:
+      type: label
+      label: 'Custom ARIA label for highlight region'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    # Custom ARIA label settings for semantic regions, whose roles are fixed.
+    a11y__aria_header_on:
+      type: boolean
+      label: 'Enable custom ARIA label for header'
+      default_value: false
+
+    a11y__aria_header_label:
+      type: label
+      label: 'Custom ARIA label for header (role=banner)'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_nav_primary_on:
+      type: boolean
+      label: 'Enable custom ARIA label for primary navigation'
+      default_value: false
+
+    a11y__aria_nav_primary_label:
+      type: label
+      label: 'Custom ARIA label for primary navigation'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_nav_footer_on:
+      type: boolean
+      label: 'Enable custom ARIA label for footer navigation'
+      default_value: false
+
+    a11y__aria_nav_footer_label:
+      type: label
+      label: 'Custom ARIA label for footer navigation'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_nav_offcanvas_on:
+      type: boolean
+      label: 'Enable custom ARIA label for off-canvas navigation'
+      default_value: false
+
+    a11y__aria_nav_offcanvas_label:
+      type: label
+      label: 'Custom ARIA label for off-canvas navigation'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_copyright_on:
+      type: boolean
+      label: 'Enable custom ARIA label for copyright'
+      default_value: false
+
+    a11y__aria_copyright_label:
+      type: label
+      label: 'Custom ARIA label for copyright (role=contentinfo)'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_main_on:
+      type: boolean
+      label: 'Enable custom ARIA label for main content'
+      default_value: false
+
+    a11y__aria_main_label:
+      type: label
+      label: 'Custom ARIA label for main content'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_sidebar_first_on:
+      type: boolean
+      label: 'Enable custom ARIA label for sidebar first'
+      default_value: false
+
+    a11y__aria_sidebar_first_label:
+      type: label
+      label: 'Custom ARIA label for sidebar first'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    a11y__aria_sidebar_second_on:
+      type: boolean
+      label: 'Enable custom ARIA label for sidebar second'
+      default_value: false
+
+    a11y__aria_sidebar_second_label:
+      type: label
+      label: 'Custom ARIA label for sidebar second'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    # Skip link settings.
+    a11y__skip_header_on:
+      type: boolean
+      label: 'Enable skip to header content link'
+      default_value: false
+
+    a11y__skip_navigation_on:
+      type: boolean
+      label: 'Enable skip to navigation content link'
+      default_value: false
+
+    a11y__skip_main_on:
+      type: boolean
+      label: 'Enable skip to main content link'
+      default_value: true
+
+    a11y__skip_footer_on:
+      type: boolean
+      label: 'Enable skip to footer content link'
+      default_value: false
+
+    # Feature: Broken image placeholder.
+    a11y__broken_image_placeholder_on:
+      type: boolean
+      label: 'Enable broken image placeholder'
+      default_value: false
+
+    a11y__broken_image_placeholder_message:
+      type: label
+      label: 'Custom broken image placeholder message'
+      default_value: ''
+      constraints:
+        Length:
+          max: 128
+
+    # Feature: WCAG AAA enhancements opt-in. When enabled,
+    # ApexA11yHooks::pageAttachments attaches the `apex_a11y/aaa` library.
+    a11y__aaa_on:
+      type: boolean
+      label: 'Enable larger touch targets (WCAG 2.5.5) and a thicker focus ring on every device'
+      default_value: false

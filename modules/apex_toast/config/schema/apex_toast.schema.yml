@@ -1,0 +1,50 @@
+# Schema for apex_toast theme settings (stored in apex_theme.settings).
+# Config keys follow naming: toast__{feature}[_{type}]
+
+apex_apex_toast.theme_settings:
+  type: mapping
+  mapping:
+    toast__enabled_on:
+      type: boolean
+      label: 'Enable toast notifications'
+      default_value: false
+
+    toast__position_value:
+      type: string
+      label: 'Toast position'
+      default_value: 'bottom-end'
+      constraints:
+        Choice:
+          choices:
+            - 'top-start'
+            - 'top-end'
+            - 'bottom-start'
+            - 'bottom-end'
+
+    toast__delay_value:
+      type: integer
+      label: 'Auto-dismiss delay (ms)'
+      default_value: 8000
+      constraints:
+        Range:
+          min: 0
+          max: 30000
+
+    toast__max_visible_value:
+      type: integer
+      label: 'Maximum visible toasts'
+      default_value: 5
+      constraints:
+        Range:
+          min: 1
+          max: 12
+
+    toast__animation_value:
+      type: string
+      label: 'Animation style'
+      default_value: 'slide'
+      constraints:
+        Choice:
+          choices:
+            - 'slide'
+            - 'fade'

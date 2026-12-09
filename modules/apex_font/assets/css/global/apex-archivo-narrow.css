@@ -1,0 +1,20 @@
+/**
+ * @file
+ * archivo-narrow - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Archivo Narrow';
+  --apex-font-global-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.archivo-narrow {
+  font-family: 'Archivo Narrow', var(--apex-font-global-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

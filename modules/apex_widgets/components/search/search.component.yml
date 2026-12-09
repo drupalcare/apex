@@ -1,0 +1,98 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Search form
+description: |
+  A GET search form that sends the visitor to a results page on this site,
+  whose own filters do the search. A keyword box, an optional choice list
+  and optional shortcut buttons in a fieldset. Stores nothing, carries no
+  token and reads nothing from the request, so it stays cacheable. Every
+  control has a real label; the submit is a button. Renders nothing without
+  an action. Its CSS is NOT co-located; the template attaches
+  apex_widgets/search only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - form_id
+    - action
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    form_id:
+      type: string
+      title: Form id
+      description: Unique per paragraph (apex-wg-search-<uuid>); prefixes every control id.
+    action:
+      type: string
+      title: Action
+      description: The results page URL, already checked as an internal page by the URL policy.
+    title:
+      type: string
+      title: Title
+      description: Optional heading; also names the search landmark.
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Level of the heading, 2 to 6. Default 2.
+      enum: [2, 3, 4, 5, 6]
+    lede:
+      type: string
+      title: Lede
+      description: Optional plain text before the form.
+    keyword_name:
+      type: string
+      title: Keyword parameter
+      description: Query name of the keyword box, already checked.
+    keyword_label:
+      type: string
+      title: Keyword label
+      description: Visible label; when empty a screen-reader-only label is used.
+    placeholder:
+      type: string
+      title: Placeholder
+    select_name:
+      type: string
+      title: Choice parameter
+      description: Empty when the choice list is not shown.
+    select_label:
+      type: string
+      title: Choice label
+    options:
+      type: array
+      title: Options
+      items:
+        type: object
+        properties:
+          value:
+            type: string
+          label:
+            type: string
+    button:
+      type: string
+      title: Button text
+      description: Default "Search" (translated).
+    chip_name:
+      type: string
+      title: Shortcut parameter
+      description: Empty when the shortcuts are not shown.
+    chip_legend:
+      type: string
+      title: Shortcut legend
+    chips:
+      type: array
+      title: Shortcuts
+      items:
+        type: string
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

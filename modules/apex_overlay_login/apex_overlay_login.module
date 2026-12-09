@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Login Overlay module.
+ *
+ * Hook implementations are in src/Hook/ApexOverlayLoginHooks.php.
+ */
+
+declare(strict_types=1);

@@ -1,0 +1,241 @@
+/**
+ * @file
+ * APEX Overlay Search styles.
+ *
+ * Slide-down search overlay with RTL-safe logical properties and region
+ * color variables (--r-*).
+ *
+ * @package Drupalpex_overlay_search
+ *
+ * The normal styling is layered (@layer apex.components) so
+ * apex_region_backgrounds (@layer apex.region-backgrounds, higher in the
+ * ladder) can repaint the region; un-layered CSS would beat it at any
+ * specificity. applyBackgroundOpacity() in js/overlay-search.js reads the
+ * computed background and pins it inline with !important, so the default here
+ * would otherwise become permanent. The reduced-motion, high-contrast,
+ * forced-colors and print blocks stay un-layered on purpose: they must win
+ * over any region paint.
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Search Overlay Container
+   ========================================================================== */
+.apex-overlay-search {
+  display: block;
+  inline-size: 100%;
+  z-index: var(--apex-z-overlay);
+  height: 0;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  transition: height var(--apex-duration-slow) var(--apex-ease-out);
+  background-color: var(--r-background);
+  color: var(--r-text);
+}
+
+/* Toggled state - height controlled by JS, overflow ALWAYS hidden.
+   3D depth: bottom shadow on opened overlay container. */
+.apex-overlay-search.is-toggled {
+  box-shadow: var(--apex-shadow-bottom);
+}
+
+/* ==========================================================================
+ Search Overlay Inner Container
+ ========================================================================== */
+/* `overlay_search` is a general-purpose region: apex_theme owns its layout
+   (`.apex-grid`, css/layout/apex-layout.css:122), stacking any number of
+   blocks full width. This rule declares no `display` so the grid decides; a
+   flex row would make each block content-sized and the search box width would
+   depend on its form's `size` attribute. Only the module's own chrome is kept
+   here: centering cap, padding and minimum height. */
+.apex-overlay-search .apex-overlay-search__inner {
+  position: relative;
+  padding-block-start: 3.125rem;
+  padding-block-end: 3.125rem;
+  padding-inline: 1rem;
+  min-block-size: 200px;
+  max-inline-size: 1100px;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+ Close Button - Positioned absolutely in outer container
+ ========================================================================== */
+
+/* Close button container - fixed position in top-right corner */
+.apex-overlay-search__trigger--close {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 1;
+}
+
+/* ==========================================================================
+ Apex Overlay Search Form
+ ========================================================================== */
+.apex-overlay-search__inner form {
+  display: flex;
+  align-items: stretch;
+  inline-size: 100%;
+}
+
+/* Drupal wrappers must participate in flex layout */
+.apex-overlay-search__inner .form-item {
+  flex: 1 1 auto;
+  margin: 0;
+  display: flex;
+}
+
+.apex-overlay-search__inner .form-actions {
+  flex: 0 0 auto;
+  margin: 0;
+  display: flex;
+}
+
+/* Input fills available space */
+.apex-overlay-search__inner form input[type="search"],
+.apex-overlay-search__inner form input[type="text"] {
+  inline-size: 100%;
+  block-size: 100%;
+  flex: 1 1 auto;
+  padding: var(--apex-space-s-m, 1.25rem);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* Button sizing */
+.apex-overlay-search__inner form button[type="submit"],
+.apex-overlay-search__inner form input[type="submit"] {
+  block-size: 100%;
+  min-inline-size: 120px;
+  max-inline-size: 220px;
+  padding-inline: var(--apex-space-m, 1.5rem);
+  padding-block: var(--apex-space-s-m, 1.25rem);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+ Mobile collapse
+ -------------------------------------------------------------------------- */
+@media (max-width:35.9988rem) {
+  .apex-overlay-search__inner form {
+    flex-direction: column;
+    padding: var(--apex-space-s, 0.5rem);
+  }
+
+  .apex-overlay-search__inner .form-item,
+  .apex-overlay-search__inner .form-actions {
+    inline-size: 100%;
+  }
+
+  .apex-overlay-search__inner form button[type="submit"],
+  .apex-overlay-search__inner form input[type="submit"] {
+    max-inline-size: none;
+    inline-size: 100%;
+  }
+
+  .apex-overlay-search__inner form input {
+    border-radius: var(--apex-radius-sm);
+  }
+
+}
+
+@media (min-width:36rem) {
+  .apex-overlay-search__inner .form-actions {
+    margin-block: 0;
+    padding-block: 0;
+    border-block-start: none;
+    gap: 0;
+  }
+
+}
+
+/* ==========================================================================
+ Default Trigger Button
+ ========================================================================== */
+.apex-overlay-search__trigger--open {
+  display: flex;
+  align-items: center;
+}
+
+.apex-header .apex-overlay-search__trigger span svg,
+.apex-header .apex-overlay-search__trigger--open button span svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+/* 3D depth only for the search form (not the whole overlay). A descendant
+   selector, not `>`: a Search API exposed-filter block wraps its form in the
+   generic block template's `<section>`, and the overlay holds one form. */
+.apex-overlay-search.is-toggled .apex-overlay-search__inner form {
+  box-shadow: var(--apex-shadow-lg);
+}
+
+}
+
+/* ==========================================================================
+ Accessibility: Reduced Motion
+ ========================================================================== */
+@media (prefers-reduced-motion:reduce) {
+  #overlay-search {
+    transition: none;
+  }
+
+  .apex-overlay-search__trigger--close button,
+  .apex-overlay-search__trigger--open button,
+  .apex-overlay-search__trigger {
+    transition: none;
+  }
+
+}
+
+/* ==========================================================================
+ High Contrast Mode
+ ========================================================================== */
+@media (prefers-contrast:more) {
+  #overlay-search {
+    border-block-end: var(--apex-border-medium) solid currentcolor;
+  }
+
+  .apex-overlay-search__trigger--close button:focus {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+ Forced Colors (Windows High Contrast)
+ ========================================================================== */
+@media (forced-colors:active) {
+  #overlay-search {
+    border-block-end: var(--apex-border-medium) solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-overlay-search__trigger--close button {
+    border: var(--apex-border-medium) solid ButtonText;
+  }
+
+  .apex-overlay-search__trigger--close button:focus {
+    outline: var(--apex-border-thick) solid Highlight;
+  }
+
+}
+
+/* ==========================================================================
+ Print Styles
+ ========================================================================== */
+@media print {
+  #overlay-search {
+    display: none !important;
+  }
+
+  .apex-overlay-search__trigger--open {
+    display: none !important;
+  }
+
+}

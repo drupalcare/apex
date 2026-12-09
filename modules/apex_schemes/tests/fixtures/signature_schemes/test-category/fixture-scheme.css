@@ -1,0 +1,9 @@
+@layer apex.schemes {
+/* Fixture stylesheet for SignatureSchemeProviderTest. Not shipped. */
+
+.apex-page,
+.apex-skip-link {
+  --r-background: #07000b;
+  --r-text: #fdf9ff;
+}
+}

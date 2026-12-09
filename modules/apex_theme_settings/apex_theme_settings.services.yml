@@ -1,0 +1,119 @@
+services:
+  # OOP hooks in src/Hook/ are auto-discovered; no registration needed.
+
+  apex_theme_settings.helper:
+    class: Drupal\apex_theme_settings\Service\Settings\ThemeSettingsHelper
+    arguments:
+      - '@apex.region_block_status'
+      - '@apex.regions_provider'
+      - '@theme_handler'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_theme_settings.module_detector:
+    class: Drupal\apex_theme_settings\Service\Settings\ApexModuleDetector
+    arguments:
+      - '@apex.feature_registry'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_theme_settings.module_info_message_builder:
+    class: Drupal\apex_theme_settings\Service\Settings\ModuleInfoMessageBuilder
+    arguments:
+      - '@apex.feature_registry'
+      - '@apex_theme_settings.module_detector'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_theme_settings.accordion_title_builder:
+    class: Drupal\apex_theme_settings\Service\Settings\AccordionTitleBuilder
+
+  apex_theme_settings.region_form_structure_builder:
+    class: Drupal\apex_theme_settings\Service\Settings\RegionFormStructureBuilder
+    arguments:
+      - '@apex_theme_settings.module_info_message_builder'
+      - '@apex_theme_settings.accordion_title_builder'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_theme_settings.builder:
+    class: Drupal\apex_theme_settings\Service\Settings\ThemeSettingsBuilder
+    arguments:
+      - '@apex_theme_settings.helper'
+      - '@apex_theme_settings.module_info_message_builder'
+      - '@apex_theme_settings.accordion_title_builder'
+      - '@apex.feature_registry'
+      - '@apex_theme_settings.region_form_structure_builder'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_theme_settings.ownership_validator:
+    class: Drupal\apex_theme_settings\Service\Settings\SettingsOwnershipValidator
+    arguments:
+      - '@apex.feature_registry'
+      - '@config.factory'
+      - '@theme_handler'
+      - '@apex.theme_detection'
+      - '@logger.factory'
+
+  # Reads default_value from the merged apex_theme.settings schema definition.
+  # Used by ThemeSettingsResetService to restore disabled-feature settings.
+  apex_theme_settings.schema_defaults_resolver:
+    class: Drupal\apex_theme_settings\Service\Config\SchemaDefaultsResolver
+    arguments:
+      - '@apex.config.schema_defaults'
+
+  # Resets disabled feature settings to schema defaults on form save.
+  apex_theme_settings.reset_service:
+    class: Drupal\apex_theme_settings\Service\Config\ThemeSettingsResetService
+    arguments:
+      - '@apex.feature_registry'
+      - '@apex_theme_settings.schema_defaults_resolver'
+      - '@config.factory'
+      - '@apex.theme_detection'
+      - '@logger.factory'
+
+  # The one service that sets an arbitrary APEX theme setting, for Drush,
+  # recipes, migrations and AI tools. It validates against existing owners:
+  # `apex.feature_registry` says which installed module owns a key, and
+  # `config.typed` supplies the declared type, default and allowed values.
+  apex_theme_settings.settings_writer:
+    class: Drupal\apex_theme_settings\Service\Config\ThemeSettingsWriter
+    arguments:
+      - '@apex.feature_registry'
+      - '@config.typed'
+      - '@config.factory'
+
+  # Interface aliases for autowiring.
+
+  Drupal\apex_theme_settings\Service\Settings\ThemeSettingsBuilderInterface: '@apex_theme_settings.builder'
+
+  Drupal\apex_theme_settings\Service\Settings\ThemeSettingsHelperInterface: '@apex_theme_settings.helper'
+
+  Drupal\apex_theme_settings\Service\Settings\RegionFormStructureBuilderInterface: '@apex_theme_settings.region_form_structure_builder'
+
+  Drupal\apex_theme_settings\Service\Settings\ModuleInfoMessageBuilderInterface: '@apex_theme_settings.module_info_message_builder'
+
+  Drupal\apex_theme_settings\Service\Settings\AccordionTitleBuilderInterface: '@apex_theme_settings.accordion_title_builder'
+
+  Drupal\apex_theme_settings\Service\Settings\ApexModuleDetectorInterface: '@apex_theme_settings.module_detector'
+
+  Drupal\apex_theme_settings\Service\Settings\SettingsOwnershipValidatorInterface: '@apex_theme_settings.ownership_validator'
+
+  Drupal\apex_theme_settings\Service\Config\SchemaDefaultsResolverInterface: '@apex_theme_settings.schema_defaults_resolver'
+
+  Drupal\apex_theme_settings\Service\Config\ThemeSettingsResetServiceInterface: '@apex_theme_settings.reset_service'
+
+  Drupal\apex_theme_settings\Service\Config\ThemeSettingsWriterInterface: '@apex_theme_settings.settings_writer'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex\Service\ThemeDetectionServiceInterface: '@apex.theme_detection'
+  Drupal\apex\Service\Feature\ApexFeatureRegistryInterface: '@apex.feature_registry'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_theme_settings.feature_provider:
+    class: Drupal\apex_theme_settings\Feature\ApexThemeSettingsFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

@@ -1,0 +1,62 @@
+/**
+ * @file
+ * APEX Social - Fade entrance animation.
+ *
+ * Fades the social icons from transparent to opaque when they enter
+ * the viewport. The .apex-social--entered class is added by JS via
+ * IntersectionObserver.
+ *
+ * BEM: .apex-social--entrance-fade
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Fade Entrance
+   ========================================================================== */
+
+.apex-social--entrance-fade {
+  opacity: 0;
+  transition: opacity var(--apex-transition-slow);
+}
+
+.apex-social--entrance-fade.apex-social--entered {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-social--entrance-fade {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--entrance-fade {
+    opacity: 1;
+  }
+}

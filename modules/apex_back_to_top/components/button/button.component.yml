@@ -1,0 +1,77 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Back to top button
+description: |
+  Floating scroll-to-top button. Single-instance per page (renders
+  #apex-back-to-top and #apex-back-to-top-sentinel inside a
+  .apex-back-to-top-sentinel-wrapper). Enum values mirror
+  apex_back_to_top.schema.yml exactly so the admin's theme settings
+  map 1:1 to props.
+status: experimental
+
+props:
+  type: object
+  required:
+    - position
+    - shape
+    - style
+    - icon
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Wrapper attributes on the <button>.
+
+    position:
+      type: string
+      enum: [bottom-right, bottom-left, center]
+      meta:enum:
+        bottom-right: Bottom right
+        bottom-left: Bottom left
+        center: Center
+      default: bottom-right
+
+    shape:
+      type: string
+      enum: [circle, square, rounded-square]
+      meta:enum:
+        circle: Circle
+        square: Square
+        rounded-square: Rounded square
+      default: circle
+
+    style:
+      type: string
+      enum: [solid, outline]
+      meta:enum:
+        solid: Solid
+        outline: Outline
+      default: solid
+
+    icon:
+      type: string
+      enum: [arrow-up, chevron-up, arrow-minimal]
+      meta:enum:
+        arrow-up: Arrow up
+        chevron-up: Chevron up
+        arrow-minimal: Minimal arrow
+      default: arrow-up
+
+    progress_on:
+      type: boolean
+      default: true
+      description: |
+        When true, renders a progress ring that fills as the user scrolls.
+        JS sets --_scroll on .apex-back-to-top__progress.
+
+    modifiers:
+      type: array
+      title: Extra modifier classes
+      description: Applied as apex-back-to-top--<value>. Free-form for wave 1.
+      items:
+        type: string
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+    - core/once

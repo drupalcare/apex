@@ -1,0 +1,7 @@
+apex_form_pb_test.page:
+  path: '/apex-form-pb-test'
+  defaults:
+    _controller: '\Drupal\apex_form_pb_test\Controller\PbRevertController::page'
+    _title: 'PB revert'
+  requirements:
+    _access: 'TRUE'

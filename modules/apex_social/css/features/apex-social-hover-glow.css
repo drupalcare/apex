@@ -1,0 +1,84 @@
+/**
+ * @file
+ * APEX Social - Glow hover effect.
+ *
+ * Adds a glowing box-shadow using the current color on hover/focus.
+ *
+ * BEM: .apex-social--hover-glow
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Glow Hover
+   ========================================================================== */
+
+/* The glow's blur plus spread, as in its box-shadow below. */
+/* Two classes: outranks the default on .apex-social whatever the load order. */
+.apex-social.apex-social--hover-glow {
+  --apex-social-hover-reach: calc(var(--apex-space-s) + var(--apex-space-3xs));
+}
+
+.apex-social--hover-glow .apex-social__link {
+  transition: transform var(--apex-transition-slow),
+              opacity var(--apex-social-transition),
+              box-shadow var(--apex-transition-slow);
+}
+
+.apex-social--hover-glow .apex-social__link:hover,
+.apex-social--hover-glow .apex-social__link:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 0 var(--apex-space-s) var(--apex-space-3xs) color-mix(in srgb, var(--r-text, CanvasText), transparent 40%);
+}
+
+.apex-social--hover-glow .apex-social__link:active {
+  transform: scale(1);
+  box-shadow: 0 0 var(--apex-space-3xs) 0 color-mix(in srgb, var(--r-text, CanvasText), transparent 60%);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-social--hover-glow .apex-social__link {
+    transition: none;
+  }
+
+  .apex-social--hover-glow .apex-social__link:hover,
+  .apex-social--hover-glow .apex-social__link:focus-visible {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-social--hover-glow .apex-social__link:hover,
+  .apex-social--hover-glow .apex-social__link:focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-social--hover-glow .apex-social__link:hover,
+  .apex-social--hover-glow .apex-social__link:focus-visible {
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--hover-glow .apex-social__link {
+    box-shadow: none;
+  }
+}

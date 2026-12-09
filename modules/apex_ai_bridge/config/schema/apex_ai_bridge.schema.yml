@@ -1,0 +1,9 @@
+# Deliberately empty of keys: this module is a decorator over
+# apex_ai_gateway.gateway and stores nothing. The provider, model and key are
+# owned by ai.settings (drupal/ai) and apex_ai_gateway.settings. Which answers
+# is decided per call, so it is derived, not stored.
+#
+# The file exists because the README generator distinguishes "declares no
+# settings" from "the schema could not be parsed".
+# @see tools/ApexReadmeDerive.php::isDeclaredPlaceholder()
+# @see docs/requirements/naming.md

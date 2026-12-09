@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the APEX module.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Removes the generated style sheets left directly in `public://apex`, the
+ * directory ApexCssFileManager::write() prepares, and then the directory
+ * itself if that leaves it empty.
+ *
+ * This is a procedural function on purpose: core refuses an OOP
+ * `#[Hook('uninstall')]` (HookCollectorPass.php:679), so uninstall hooks
+ * cannot move to `src/Hook/`.
+ *
+ * The tree is NOT deleted recursively. apex_builder file fields upload into
+ * subdirectories of it (`file_directory: 'apex/<bundle>/...'`, for example
+ * apex_builder_location's `field.field.node.apex_location.apex_featured_image`
+ * config, line 23), so `public://apex/<bundle>/<date>/` holds editor uploads
+ * that cannot be rebuilt. Only top-level `*.css` files are deleted,
+ * non-recursively; that also catches stale generations such as
+ * `region-backgrounds.<hash>.css`. Sub-modules that depend on `apex:apex` are
+ * uninstalled first by core and delete their own files. The directory goes
+ * only when empty (rmdir never removes a non-empty directory).
+ */
+function apex_uninstall(): void {
+  $uri = 'public://apex';
+  if (!is_dir($uri)) {
+    return;
+  }
+  /** @var \Drupal\Core\File\FileSystemInterface $fileSystem */
+  $fileSystem = \Drupal::service('file_system');
+
+  $found = $fileSystem->scanDirectory($uri, '/\.css$/', ['recurse' => FALSE]);
+  foreach (array_keys($found) as $file) {
+    $fileSystem->delete($file);
+  }
+
+  if (array_diff(scandir($uri) ?: [], ['.', '..']) === []) {
+    $fileSystem->rmdir($uri);
+  }
+}

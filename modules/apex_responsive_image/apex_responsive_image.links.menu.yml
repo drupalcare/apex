@@ -1,0 +1,6 @@
+entity.apex_responsive_image_mode.collection:
+  title: 'Apex Responsive Image'
+  description: 'Manage layout-aware responsive image modes.'
+  route_name: entity.apex_responsive_image_mode.collection
+  parent: system.admin_config_media
+  weight: 10

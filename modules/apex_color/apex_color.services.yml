@@ -1,0 +1,101 @@
+services:
+  # Color utility: hexToHsl, lighten, darken, ensureContrast, contrast ratio.
+  # Used by apex_schemes.
+  apex_color.utility:
+    class: Drupal\apex_color\Service\Color\ColorUtility
+
+  # Color generator: generateRegionColors, generatePalette, generateScheme.
+  apex_color.generator:
+    class: Drupal\apex_color\Service\Color\ColorGenerator
+    arguments:
+      - '@apex_color.utility'
+      - '@apex.regions_provider'
+
+  # Logger channel for apex_color module.
+  logger.channel.apex_color:
+    parent: logger.channel_base
+    arguments: ['apex_color']
+
+  # Color field definition provider: reads apex_color.fields, falling back to
+  # config/install/apex_color.fields.yml.
+  apex_color.field_definition_provider:
+    class: Drupal\apex_color\Service\Color\ColorFieldDefinitionProvider
+    arguments:
+      - '@config.factory'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_color\Service\Color\ColorFieldDefinitionProviderInterface: '@apex_color.field_definition_provider'
+  Drupal\apex_color\Service\Color\ColorUtilityInterface: '@apex_color.utility'
+  Drupal\apex_color\Service\Color\ColorGeneratorInterface: '@apex_color.generator'
+  Drupal\apex_color\Service\Color\RegionColorManagerInterface: '@apex_color.manager'
+  Drupal\apex_color\Service\Color\ColorAttributeProviderInterface: '@apex_color.attribute_provider'
+  Drupal\apex_color\Service\Color\RegionColorCssServiceInterface: '@apex_color.css_generator'
+  Drupal\apex_color\Service\Color\RegionColorStateReaderInterface: '@apex_color.region_state_reader'
+  Drupal\apex_color\Service\Color\RegionColorStateWriterInterface: '@apex_color.region_state_writer'
+  Drupal\apex_color\Service\Color\ColorOptimizerInterface: '@apex_color.optimizer'
+
+  # Color attribute provider.
+  apex_color.attribute_provider:
+    class: Drupal\apex_color\Service\Color\ColorAttributeProvider
+    arguments:
+      - '@apex.regions_provider'
+      - '@apex_color.field_definition_provider'
+
+  # Region color manager: reads the saved per-region colors. Writes live in
+  # RegionColorStateWriter.
+  apex_color.manager:
+    class: Drupal\apex_color\Service\Color\RegionColorManager
+    arguments:
+      - '@config.factory'
+      - '@apex_color.attribute_provider'
+      - '@apex.regions_provider'
+
+  # Color optimizer: outputs only colors explicitly set. The sanitizer is the
+  # read-path guard, since config written by anything but the Live Editor
+  # endpoint never passed a validator.
+  apex_color.optimizer:
+    class: Drupal\apex_color\Service\Color\ColorOptimizer
+    arguments:
+      - '@config.factory'
+      - '@apex_color.attribute_provider'
+      - '@apex.regions_provider'
+      - '@apex.security.css_color_sanitizer'
+
+  # Region color state reader: fresh config snapshot for the Live Editor.
+  apex_color.region_state_reader:
+    class: Drupal\apex_color\Service\Color\RegionColorStateReader
+    arguments:
+      - '@apex_color.manager'
+
+  # Region color state writer: validates and persists per-region colors.
+  apex_color.region_state_writer:
+    class: Drupal\apex_color\Service\Color\RegionColorStateWriter
+    arguments:
+      - '@config.factory'
+      - '@apex_color.attribute_provider'
+      - '@apex.regions_provider'
+      - '@apex.security.css_color_sanitizer'
+
+  # CSS generator: writes region-colors.css through the shared
+  # region-variable renderer so output matches predefined schemes.
+  apex_color.css_generator:
+    class: Drupal\apex_color\Service\Color\RegionColorCssService
+    arguments:
+      - '@apex.theme_detection'
+      - '@logger.channel.apex_color'
+      - '@apex_color.optimizer'
+      - '@apex.css.region_variable_renderer'
+      - '@library.discovery'
+      - '@apex.css.file_manager'
+      # Background-override block: beating a scheme gradient takes real
+      # `background-*` properties on the region's selector.
+      - '@apex.regions_provider'
+      # The renderer fingerprint the file was written with, so a renderer
+      # change regenerates it (RegionColorCssService::STAMP_KEY).
+      - '@state'
+
+  # Feature Registry provider.
+  apex_color.feature_provider:
+    class: Drupal\apex_color\Feature\ApexColorFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

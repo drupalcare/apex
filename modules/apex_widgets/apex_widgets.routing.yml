@@ -1,0 +1,9 @@
+# The opening hours settings form. Access is the module's own permission
+# only; Form API adds the CSRF token to the form.
+apex_widgets.opening_hours:
+  path: '/admin/config/content/opening-hours'
+  defaults:
+    _form: '\Drupal\apex_widgets\Form\OpeningHoursForm'
+    _title: 'Opening hours'
+  requirements:
+    _permission: 'administer apex widgets opening hours'

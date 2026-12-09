@@ -1,0 +1,10 @@
+id: no-stylesheet
+name: 'No Stylesheet'
+category: test-category
+description: 'Declared but ships no CSS — the provider must skip it.'
+palette:
+  primary: '#111111'
+  secondary: '#222222'
+  accent: '#333333'
+  ink_light: '#ffffff'
+  ink_dark: '#000000'

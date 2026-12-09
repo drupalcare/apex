@@ -1,0 +1,264 @@
+/**
+ * @file
+ * Message design B "Product" (card name: Capsule, the default): a rounded
+ * capsule, the type icon in a soft circle, the close button in an end cap.
+ *
+ * Built from docs/mockups/messages/messages.html, direction B (M2,
+ * 2026-10-26). Sits on the shared base `apex_theme/messages` (structure +
+ * a11y) in `@layer apex.components`. Targets only the contract classes,
+ * never `.apex-page` (the toast sits outside it) and never the region
+ * around the messages (#messages, .apex-messages, .messages-list,
+ * .messages__wrapper): that ground belongs to the region colours.
+ * Colours: only var(--apex-msg-{error,warning,status,info}) mixed with
+ * Canvas / CanvasText, so the four colour pickers drive the design and the
+ * Dark add-on (color-scheme: dark) flips it. No `!important`.
+ *
+ * Toasts are a plain column (the mockup's resting "deck" was dropped in
+ * review round 2). The inset progress line of the mockup is not ported:
+ * apex-toast.css is unlayered and owns `.apex-toast__progress`.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+.apex-message--error { --apex-msg-accent: var(--apex-msg-error); }
+.apex-message--warning { --apex-msg-accent: var(--apex-msg-warning); }
+.apex-message--status { --apex-msg-accent: var(--apex-msg-status); }
+.apex-message--info { --apex-msg-accent: var(--apex-msg-info); }
+
+.apex-message {
+  padding: 0.5rem;
+  margin-block: 0;
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-normal);
+  color: color-mix(in srgb, var(--apex-msg-accent) 20%, CanvasText);
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 9%, Canvas);
+  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-msg-accent) 35%, Canvas);
+  border-radius: 1.75rem;
+
+  --apex-msg-shadow-1:
+    0 1px 2px color-mix(in srgb, var(--apex-msg-accent) 18%, transparent),
+    0 10px 28px -12px color-mix(in srgb, var(--apex-msg-accent) 40%, transparent);
+
+  box-shadow: var(--apex-msg-shadow-1);
+}
+
+.apex-message:not(.apex-toast) {
+  animation: apex-msg-b-in calc(var(--apex-duration-slow) * 1.1333) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.apex-message:not(.hidden) ~ .apex-message:not(.apex-toast) {
+  margin-block-start: 0.75rem;
+}
+
+.apex-message .messages__container {
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.apex-message .messages__icon {
+  position: relative;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.6875rem;
+  border-radius: 50%;
+  color: color-mix(in srgb, var(--apex-msg-accent) 60%, CanvasText);
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 22%, Canvas);
+}
+
+/* One soft ping on arrival (decorative). */
+.apex-message:not(.apex-toast) .messages__icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--apex-border-medium) solid var(--apex-msg-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: apex-msg-b-ping calc(var(--apex-duration-slow) * 3) calc(var(--apex-duration-normal) * 1.25) ease-out 1 both;
+}
+
+.apex-message .messages__content {
+  flex: 1;
+  align-self: center;
+  min-inline-size: 0;
+  max-inline-size: 75ch;
+  padding-block: 0.625rem;
+}
+
+.apex-message .messages__content a {
+  font-weight: 600;
+  text-decoration-thickness: var(--apex-border-thin);
+  text-underline-offset: 0.2em;
+}
+
+.apex-message .messages__content a:hover {
+  text-decoration-thickness: var(--apex-border-medium);
+}
+
+/* The end cap that holds the close button. */
+.apex-message .messages__button {
+  align-self: stretch;
+  align-items: flex-start;
+  margin-inline-start: auto;
+  padding-inline-start: 0.375rem;
+  border-inline-start: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-msg-accent) 22%, Canvas);
+}
+
+.apex-message .messages__button > :is(.messages__close, .apex-icon-button) {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: color-mix(in srgb, var(--apex-msg-accent) 40%, CanvasText);
+}
+
+.apex-message .messages__button > :is(.messages__close, .apex-icon-button):hover {
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 16%, transparent);
+}
+
+/* Several messages of one type: dots, divided by hairlines. */
+.apex-message .messages__item {
+  position: relative;
+  padding-block: 0.25rem;
+  padding-inline-start: 1rem;
+}
+
+.apex-message .messages__item + .messages__item {
+  margin-block-start: 0.25rem;
+  padding-block-start: 0.5rem;
+  border-block-start: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-msg-accent) 22%, Canvas);
+}
+
+.apex-message .messages__item::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(0.25rem + 0.75em - var(--apex-px6) / 2);
+  inset-inline-start: 0;
+  inline-size: var(--apex-px6);
+  block-size: var(--apex-px6);
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 60%, CanvasText);
+}
+
+.apex-message .messages__item + .messages__item::before {
+  inset-block-start: calc(0.5rem + 0.75em - var(--apex-px6) / 2);
+}
+
+/* Toast: a slimmer capsule. */
+.apex-toast.apex-message {
+  padding: 0.375rem;
+  font-size: 0.9375em;
+}
+
+.apex-toast .messages__icon {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0.5rem;
+}
+
+.apex-toast .messages__button > :is(.messages__close, .apex-icon-button) {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0.5625rem;
+}
+
+.apex-toast .messages__content {
+  padding-block: 0.4375rem;
+}
+
+@media (max-width: 36rem) {
+  .apex-message {
+    border-radius: 1.375rem;
+  }
+
+  .apex-message .messages__container {
+    gap: 0.625rem;
+  }
+}
+
+@keyframes apex-msg-b-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes apex-msg-b-ping {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-message:not(.apex-toast),
+  .apex-message:not(.apex-toast) .messages__icon::after {
+    animation: none;
+  }
+}
+
+/* ===== M4 (2026-10-26): toast progress shape, overflow and gap =====
+   apex-toast.css keeps these in the nested layer apex.components.toast,
+   so the rules below (directly in apex.components) win whatever the load
+   order. Reduced motion: apex-toast.css stops the countdown (unlayered);
+   the mockup also hides the bar, done here. */
+
+/* B: the capsule clips its content; a thin line inset from the ends. */
+.apex-toast.apex-message {
+  overflow: hidden;
+}
+
+.apex-toast .apex-toast__progress {
+  inset-block-end: 0;
+  inset-inline: 1.5rem;
+  inline-size: auto;
+  block-size: var(--apex-border-medium);
+  border-radius: var(--apex-radius-sm);
+  background: var(--apex-msg-accent);
+  transform-origin: left;
+  animation: apex-msg-b-count var(--apex-toast-duration, 8s) linear forwards;
+}
+
+[dir="rtl"] .apex-toast .apex-toast__progress {
+  transform-origin: right;
+}
+
+@keyframes apex-msg-b-count {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-toast .apex-toast__progress {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Text and icon colors are strong mixes of CanvasText already. */
+}
+
+@media (forced-colors: active) {
+  /* System colors apply; the base messages.css sets the forced-colors icon and close glyph. */
+}
+
+@media print {
+  .apex-toast .apex-toast__progress {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

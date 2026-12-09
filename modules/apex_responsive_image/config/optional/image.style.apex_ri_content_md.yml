@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_content_md
+label: 'APEX Content MD 960x720'
+effects:
+  e012ea88-bea6-4ca3-8316-b759edd9e56c:
+    uuid: e012ea88-bea6-4ca3-8316-b759edd9e56c
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  d83e6940-14c9-4de8-811d-d4f53279aeaa:
+    uuid: d83e6940-14c9-4de8-811d-d4f53279aeaa
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 960
+      height: 720
+      anchor: center-center

@@ -1,0 +1,167 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Menu Badge module.
+ *
+ * Hook implementations are in src/Hook/ApexMenuBadgeHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * The submit handler and pending data storage remain here as they are
+ * referenced by string name in form arrays.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityFormInterface;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Submit handler to save badge settings via the presave hook.
+ *
+ * Stores settings in pending_data for the presave hook to apply after the
+ * link widget finishes (it would overwrite options set directly here).
+ * Procedural because it is referenced by string name in #submit.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The current state of the form.
+ */
+function apex_menu_badge_form_submit(array &$form, FormStateInterface $form_state): void {
+  // Use getUserInput to get raw form values - more reliable than getValue
+  // for nested elements inside containers with #states.
+  $user_input = $form_state->getUserInput();
+  $settings = $user_input['badge_settings'] ?? [];
+  $original_options = $form_state->get('apex_original_link_options') ?? [];
+
+  $formObject = $form_state->getFormObject();
+  if (!$formObject instanceof EntityFormInterface) {
+    return;
+  }
+  /** @var \Drupal\menu_link_content\Entity\MenuLinkContent $entity */
+  $entity = $formObject->getEntity();
+
+  // Get entity ID as string (use 'new' for new entities).
+  $entity_id = $entity->id() ? (string) $entity->id() : 'new';
+
+  // Extract values from nested structure.
+  $row_1 = $settings['row_1'] ?? [];
+  $row_2 = $settings['row_2'] ?? [];
+
+  // Get badge type - check nested first, then flat.
+  $badge_type = trim($row_1['type'] ?? $settings['type'] ?? '');
+
+  // Colors come from the validated values: the shared color field's
+  // #element_validate normalizes hex forms to `#rrggbb` in form state, which
+  // the raw input never sees (MenuBadgeOptInRenderTest::
+  // testBadgeColorsAreTheSharedColorField).
+  $validated_row_2 = $form_state->getValue(['badge_settings', 'row_2']);
+  $validated_row_2 = is_array($validated_row_2) ? $validated_row_2 : [];
+  $bg_color = $validated_row_2['bg_color'] ?? $row_2['bg_color'] ?? $settings['bg_color'] ?? '';
+  $text_color = $validated_row_2['text_color'] ?? $row_2['text_color'] ?? $settings['text_color'] ?? '';
+
+  // Get expiration date and time.
+  $expires_date = $row_1['expires_date'] ?? $settings['expires_date'] ?? $row_1['expires'] ?? $settings['expires'] ?? '';
+  $expires_time = $row_1['expires_time'] ?? $settings['expires_time'] ?? '';
+
+  // Build the badge settings to pass to presave hook.
+  $badge_settings = [
+    'type' => $badge_type,
+    'custom_text' => trim($settings['custom_text'] ?? ''),
+    'expires_date' => $expires_date,
+    'expires_time' => $expires_time,
+    // Empty means "the caller named no style"; the normalizer then stores no
+    // style key and the site-wide default_style setting decides at render.
+    'style' => $row_2['style'] ?? $settings['style'] ?? '',
+    'text_size' => (int) ($row_2['text_size'] ?? $settings['text_size'] ?? 11),
+    'bg_color' => $bg_color,
+    'text_color' => $text_color,
+    // Flag to indicate badge should be removed when type is empty.
+    '_remove_badge' => ($badge_type === ''),
+  ];
+
+  // Store settings and original options for the presave hook to apply.
+  apex_menu_badge_pending_data($entity_id, [
+    'settings' => $badge_settings,
+    'original_options' => $original_options,
+  ]);
+}
+
+/**
+ * Static storage for pending badge data.
+ *
+ * This must remain procedural as it's called from both the submit handler
+ * and the presave hook.
+ *
+ * @param string|null $entity_id
+ *   The entity ID or 'new' for new entities.
+ * @param mixed $data
+ *   The data to store. Pass NULL to clear stored data for the entity.
+ *   Pass an array to store data. Pass FALSE (default) to retrieve data.
+ *
+ * @return array<string, mixed>|null
+ *   The stored data for the entity ID, or NULL if not found.
+ */
+function apex_menu_badge_pending_data(?string $entity_id = NULL, $data = FALSE): ?array {
+  static $pending = [];
+
+  // Clear data for entity.
+  if ($entity_id !== NULL && $data === NULL) {
+    unset($pending[$entity_id]);
+    return NULL;
+  }
+
+  // Store data for entity.
+  if ($entity_id !== NULL && $data !== FALSE) {
+    $pending[$entity_id] = $data;
+    return NULL;
+  }
+
+  // Retrieve data for entity.
+  if ($entity_id !== NULL) {
+    return $pending[$entity_id] ?? NULL;
+  }
+
+  return NULL;
+}
+
+/**
+ * Submit handler for the per-menu badge opt-in toggle.
+ *
+ * Adds or removes the menu from apex_menu_badge.settings:enabled_menus based
+ * on the "Enable APEX badges on this menu" checkbox on the menu edit form.
+ * Kept procedural because it is referenced by string name in the
+ * menu_edit_form #submit array.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The current form state.
+ */
+function apex_menu_badge_menu_form_submit(array &$form, FormStateInterface $form_state): void {
+  $formObject = $form_state->getFormObject();
+  if (!$formObject instanceof EntityFormInterface) {
+    return;
+  }
+  $menu_id = (string) $formObject->getEntity()->id();
+  $enable = (bool) $form_state->getValue('apex_menu_badge_enabled');
+
+  $config = \Drupal::configFactory()->getEditable('apex_menu_badge.settings');
+  $enabled = $config->get('enabled_menus');
+  $enabled = is_array($enabled) ? array_values(array_filter($enabled)) : [];
+  $has = in_array($menu_id, $enabled, TRUE);
+
+  if ($enable && !$has) {
+    $enabled[] = $menu_id;
+  }
+  elseif (!$enable && $has) {
+    $enabled = array_values(array_diff($enabled, [$menu_id]));
+  }
+  else {
+    // No change.
+    return;
+  }
+
+  $config->set('enabled_menus', $enabled)->save();
+}

@@ -1,0 +1,17 @@
+# Schema for the fixture theme's own settings object.
+#
+# Only the keys the tests read; not a second owner of the `schemes__*`
+# keys, whose definitions and constraints live in apex_schemes'
+# `apex_apex_schemes.theme_settings` fragment (merged into `apex_theme.settings`
+# by ApexHooks::configSchemaInfoAlter()). That fragment cannot be reused here
+# because a theme's settings object is named after the theme.
+apex_ground_test_theme.settings:
+  type: theme_settings
+  label: 'APEX ground-set fixture theme settings'
+  mapping:
+    schemes__ground_set:
+      type: string
+      label: 'Region background treatment'
+    schemes__mode:
+      type: string
+      label: 'Color scheme rendering mode'

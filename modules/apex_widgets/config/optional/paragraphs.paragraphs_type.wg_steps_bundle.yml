@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_steps_bundle
+label: 'Steps'
+icon_uuid: null
+icon_default: null
+description: 'Steps in order as one numbered list, each with a title, an optional text and an optional link.'
+behavior_plugins: {  }

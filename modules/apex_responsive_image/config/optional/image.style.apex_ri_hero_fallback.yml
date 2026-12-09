@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_hero_fallback
+label: 'APEX Hero Fallback 1024x576'
+effects:
+  e74ab949-c652-48ef-a6da-4e7c9acaeb87:
+    uuid: e74ab949-c652-48ef-a6da-4e7c9acaeb87
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  0eef04d8-18d9-4ec1-b9fb-ab0b8f8743ec:
+    uuid: 0eef04d8-18d9-4ec1-b9fb-ab0b8f8743ec
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1024
+      height: 576
+      anchor: center-center

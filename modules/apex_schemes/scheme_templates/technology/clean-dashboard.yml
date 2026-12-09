@@ -1,0 +1,24 @@
+# Clean Dashboard — technology
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: clean-dashboard
+name: 'Clean Dashboard'
+category: technology
+description: |
+  Pine headings, blue links and a orange button.
+
+curator:
+  palette:
+    primary:       '#005c4a'   # pine — headings, ground tint
+    secondary:     '#3c7ebe'   # blue — links
+    accent:        '#f4741e'   # orange — buttons
+    ink_light:     '#e6f2ee'   # ink on dark grounds
+    ink_dark:      '#121d1a'   # ink on light grounds
+
+  tags:
+    mood: ['neutral', 'functional']
+    style: ['modern']
+    saturation: ['balanced']
+    use_case: ['dashboard', 'analytics']

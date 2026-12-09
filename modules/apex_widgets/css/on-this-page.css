@@ -1,0 +1,117 @@
+/**
+ * @file
+ * APEX Widgets - On this page.
+ *
+ * Attached from on-this-page.twig only under an APEX theme (rule 12b). The
+ * link of the section in view (aria-current="location", set by the
+ * scroll-spy behavior) is marked by weight and an inline-start rule, never
+ * by colour alone. No font-size and no line-height (plan D6).
+ *
+ * BEM: .apex-wg-on-this-page
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-on-this-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  min-inline-size: 0;
+}
+
+.apex-wg-on-this-page.apex-wg-on-this-page--sticky {
+  position: sticky;
+  inset-block-start: var(--apex-scroll-offset);
+  z-index: var(--apex-z-component);
+}
+
+.apex-wg-on-this-page.apex-wg-on-this-page--horizontal .apex-wg-on-this-page__list {
+  flex-flow: row wrap;
+  column-gap: var(--apex-space-m);
+  list-style: none;
+}
+
+.apex-wg-on-this-page.apex-wg-on-this-page--horizontal .apex-wg-on-this-page__link {
+  padding-inline-start: 0;
+  padding-block-end: var(--apex-space-3xs);
+  border-inline-start: 0;
+  border-block-end: var(--apex-border-medium) solid transparent;
+}
+
+.apex-wg-on-this-page.apex-wg-on-this-page--horizontal .apex-wg-on-this-page__link[aria-current="location"] {
+  border-block-end-color: currentcolor;
+}
+
+.apex-wg-on-this-page__title {
+  margin: 0;
+}
+
+.apex-wg-on-this-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.apex-wg-on-this-page__link {
+  display: inline-block;
+  padding-inline-start: var(--apex-space-2xs);
+  border-inline-start: var(--apex-border-medium) solid transparent;
+  color: var(--r-link);
+  transition: border-color var(--apex-transition-fast);
+}
+
+.apex-wg-on-this-page__link[aria-current="location"] {
+  border-inline-start-color: currentcolor;
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-on-this-page__cta {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-on-this-page__link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-on-this-page__link[aria-current="location"] {
+    border-inline-start-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-on-this-page__link[aria-current="location"] {
+    border-inline-start-color: LinkText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-on-this-page {
+    display: none;
+  }
+}
+} /* end @layer apex.components */

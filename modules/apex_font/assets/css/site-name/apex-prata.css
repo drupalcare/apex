@@ -1,0 +1,20 @@
+/**
+ * @file
+ * prata - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Prata';
+  --apex-font-site-name-fallback: serif;
+}
+
+/* Utility class for manual application */
+.prata {
+  font-family: Prata, var(--apex-font-site-name-fallback, serif);
+}
+
+} /* end @layer apex.base */

@@ -1,0 +1,67 @@
+/**
+ * @file
+ * APEX Social - Outline fill style.
+ *
+ * Adds a border and transparent background to social icons,
+ * creating an outlined appearance. Uses --r-border for the border
+ * color, driven by the region's border variable.
+ *
+ * BEM: .apex-social--fill-outline
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Outline Fill
+   ========================================================================== */
+
+.apex-social--fill-outline .apex-social__icon {
+  border: var(--apex-border-medium) solid var(--r-border, CanvasText);
+  background: transparent;
+}
+
+/* The ring is the shape, so the icon is the logo alone
+   (ApexSocialDefaults::FILL_ARTWORK), with room around it. */
+.apex-social--fill-outline .apex-social__icon svg,
+.apex-social--fill-outline .apex-social__icon .apex-social-icon__svg {
+  inline-size: 55%;
+  block-size: 55%;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-social--fill-outline .apex-social__icon {
+    border-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-social--fill-outline .apex-social__icon {
+    border-color: LinkText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--fill-outline .apex-social__icon {
+    border-color: CanvasText;
+  }
+}

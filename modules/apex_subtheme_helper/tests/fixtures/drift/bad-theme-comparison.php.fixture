@@ -1,0 +1,24 @@
+<?php
+
+// Fixture for NoDirectThemeComparisonDriftTest: every line below must be
+// reported. Not autoloaded, not linted (.fixture suffix).
+
+declare(strict_types=1);
+
+namespace Drupal\Tests\apex_subtheme_helper\Fixture;
+
+use Drupal\Core\Theme\ThemeManagerInterface;
+
+final class BadThemeComparison {
+
+  public function __construct(private readonly ThemeManagerInterface $themeManager) {}
+
+  public function applies(): bool {
+    return $this->themeManager->getActiveTheme()->getName() === 'apex_saas';
+  }
+
+  public function service(): string {
+    return 'theme.manager';
+  }
+
+}

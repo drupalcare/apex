@@ -1,0 +1,47 @@
+services:
+  # The badge manager and the parent's MenuBadgeProviderInterface: every APEX
+  # menu badge is built here. apex_menu wires it as '@?'; this module is a
+  # sub-module, not a dependency.
+  apex_menu_badge.manager:
+    class: Drupal\apex_menu_badge\MenuBadgeManager
+    arguments:
+      - '@datetime.time'
+      - '@config.factory'
+      - '@apex_menu_badge.auto_badge'
+      - '@apex.security.css_color_sanitizer'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_menu_badge.auto_badge:
+    class: Drupal\apex_menu_badge\AutoBadgeService
+    arguments:
+      - '@entity_type.manager'
+      - '@datetime.time'
+      - '@config.factory'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_menu_badge.form_builder:
+    class: Drupal\apex_menu_badge\Service\MenuBadge\MenuBadgeFormBuilder
+    arguments:
+      - '@config.factory'
+      - '@string_translation'
+      - '@apex.form.color_field_builder'
+
+  apex_menu_badge.data_normalizer:
+    class: Drupal\apex_menu_badge\Service\MenuBadge\MenuBadgeDataNormalizer
+    arguments:
+      - '@apex.security.css_color_sanitizer'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_menu_badge\MenuBadgeManagerInterface: '@apex_menu_badge.manager'
+  Drupal\apex_menu_badge\AutoBadgeServiceInterface: '@apex_menu_badge.auto_badge'
+  Drupal\apex_menu_badge\Service\MenuBadge\MenuBadgeFormBuilderInterface: '@apex_menu_badge.form_builder'
+  Drupal\apex_menu_badge\Service\MenuBadge\MenuBadgeDataNormalizerInterface: '@apex_menu_badge.data_normalizer'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_menu_badge.feature_provider:
+    class: Drupal\apex_menu_badge\Feature\ApexMenuBadgeFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

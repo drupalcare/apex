@@ -1,0 +1,7 @@
+name: 'APEX Form icon base test'
+type: theme
+description: 'Test support: an apex_theme sub-theme whose wysiwyg-icons folder holds the starter set and edge cases.'
+package: Testing
+base theme: apex_theme
+core_version_requirement: ^11.3 || ^12
+hidden: true

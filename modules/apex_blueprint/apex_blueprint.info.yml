@@ -1,0 +1,10 @@
+name: 'APEX Blueprint'
+type: module
+description: 'Provides visual blueprint of page HTML structure for APEX theme settings.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

@@ -1,0 +1,78 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Bar chart
+description: |
+  A bar chart that reads without its bars. Layout "table" is a real table
+  (label, value, bar), each bar against the largest value; layout "stacked"
+  is one proportion bar split by each row's share, with a legend that prints
+  every label and value. A bar's length is a step class (apex-wg-bars__bar--p0
+  to --p100 in steps of 5), never a style attribute; a value that is not a
+  plain number has no bar. Renders nothing without rows. Its CSS is NOT
+  co-located; the template attaches apex_widgets/bars only when `styled` is
+  TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - rows
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    caption:
+      type: string
+      title: Caption
+      description: Optional. The table caption, or the label of the legend list.
+    head_label:
+      type: string
+      title: Label column heading
+      description: Optional; "Item" when empty.
+    head_value:
+      type: string
+      title: Value column heading
+      description: Optional; "Value" when empty.
+    layout:
+      type: string
+      title: Layout
+      description: table (default) or stacked.
+      enum: [table, stacked]
+    rows:
+      type: array
+      title: Rows
+      items:
+        type: object
+        required: [label, value]
+        properties:
+          label:
+            type: string
+          prefix:
+            type: string
+          value:
+            type: string
+          unit:
+            type: string
+          unit_is_word:
+            type: boolean
+          step:
+            type: [integer, 'null']
+            description: Bar length in percent, a multiple of 5, or null for no bar.
+          colour:
+            type: integer
+            description: Which of the six segment colours, 1 to 6 (stacked layout).
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.
+
+slots:
+  source:
+    title: Source
+    description: Optional formatted text saying where the numbers come from.

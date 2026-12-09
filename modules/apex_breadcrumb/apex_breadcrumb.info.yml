@@ -1,0 +1,11 @@
+name: 'APEX Breadcrumb'
+type: module
+description: 'Provides an enhanced breadcrumb builder that adds current page titles. Settings are controlled via theme settings.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - drupal:system
+  - apex:apex
+  - apex:apex_theme_settings

@@ -1,0 +1,66 @@
+services:
+  # Theme Settings Event Subscriber.
+  apex_font.theme_settings_subscriber:
+    class: Drupal\apex_font\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_font.options_provider'
+      - '@apex_font.data_provider'
+      - '@config.factory'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  logger.channel.apex_font:
+    parent: logger.channel_base
+    arguments: ['apex_font']
+
+  # Font Data Provider Service.
+  apex_font.data_provider:
+    class: Drupal\apex_font\Service\Font\FontDataProvider
+    arguments:
+      - '@logger.channel.apex_font'
+
+  # Font Library Builder Service.
+  apex_font.library_builder:
+    class: Drupal\apex_font\Service\Font\FontLibraryBuilder
+    arguments:
+      - '@apex_font.data_provider'
+
+  # Font Options Provider Service.
+  apex_font.options_provider:
+    class: Drupal\apex_font\Service\Font\FontOptionsProvider
+    arguments:
+      - '@apex_font.data_provider'
+      - '@string_translation'
+
+  # Font Attacher Service.
+  apex_font.attacher:
+    class: Drupal\apex_font\Service\Font\FontAttacher
+    arguments:
+      - '@apex_font.data_provider'
+      - '@apex.theme_detection'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Font Typography Builder Service.
+  apex_font.typography_builder:
+    class: Drupal\apex_font\Service\Font\FontTypographyBuilder
+    arguments:
+      - '@apex_font.data_provider'
+      - '@apex.theme_detection'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_font\Service\Font\FontAttacherInterface: '@apex_font.attacher'
+  Drupal\apex_font\Service\Font\FontLibraryBuilderInterface: '@apex_font.library_builder'
+  Drupal\apex_font\Service\Font\FontDataProviderInterface: '@apex_font.data_provider'
+  Drupal\apex_font\Service\Font\FontOptionsProviderInterface: '@apex_font.options_provider'
+  Drupal\apex_font\Service\Font\FontTypographyBuilderInterface: '@apex_font.typography_builder'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_font.feature_provider:
+    class: Drupal\apex_font\Feature\ApexFontFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

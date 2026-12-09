@@ -1,0 +1,17 @@
+entity.color_scheme.add_form:
+  title: 'Add Color Scheme'
+  route_name: entity.color_scheme.add_form
+  appears_on:
+    - entity.color_scheme.collection
+
+entity.color_scheme_rule.add_form:
+  title: 'Add Color Scheme Rule'
+  route_name: entity.color_scheme_rule.add_form
+  appears_on:
+    - entity.color_scheme_rule.collection
+
+apex_schemes.scheme_check:
+  title: 'Check the active scheme'
+  route_name: apex_schemes.scheme_check
+  appears_on:
+    - entity.color_scheme.collection

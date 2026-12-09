@@ -1,0 +1,111 @@
+/**
+ * @file
+ * APEX Share - Slide up entrance animation.
+ *
+ * Slides the share navigation upward from below when it enters the viewport.
+ * The .apex-share--entered class is added by JS via IntersectionObserver.
+ *
+ * BEM: .apex-share--entrance-slide
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Slide Up Entrance
+   ========================================================================== */
+
+.apex-share--entrance-slide {
+  opacity: 0;
+  transform: translateY(var(--apex-space-m));
+  transition: opacity var(--apex-transition-slow),
+              transform var(--apex-transition-slow);
+}
+
+.apex-share--entrance-slide.apex-share--entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Float Positions: Combine slide with vertical centering
+   ========================================================================== */
+
+.apex-share--position-float-left.apex-share--entrance-slide,
+.apex-share--position-float-right.apex-share--entrance-slide {
+  transform: translateY(calc(-50% + var(--apex-space-m)));
+}
+
+.apex-share--position-float-left.apex-share--entrance-slide.apex-share--entered,
+.apex-share--position-float-right.apex-share--entrance-slide.apex-share--entered {
+  transform: translateY(-50%);
+}
+
+/* ==========================================================================
+   Scroll Hide: Combined with slide entrance
+   When scroll-hidden is active after entrance completes, the hide transform
+   must win. These selectors match the entrance entered specificity + scroll.
+   ========================================================================== */
+
+.apex-share--entrance-slide.apex-share--entered.apex-share--scroll-hidden {
+  transform: translateY(100%);
+}
+
+.apex-share--position-float-left.apex-share--entrance-slide.apex-share--entered.apex-share--scroll-hidden {
+  transform: translate(-100%, -50%);
+}
+
+.apex-share--position-float-right.apex-share--entrance-slide.apex-share--entered.apex-share--scroll-hidden {
+  transform: translate(100%, -50%);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--entrance-slide {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .apex-share--position-float-left.apex-share--entrance-slide,
+  .apex-share--position-float-right.apex-share--entrance-slide {
+    transform: translateY(-50%);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--entrance-slide {
+    opacity: 1;
+    transform: none;
+  }
+
+  .apex-share--position-float-left.apex-share--entrance-slide,
+  .apex-share--position-float-right.apex-share--entrance-slide {
+    transform: translateY(-50%);
+  }
+}
+} /* end @layer apex.components */

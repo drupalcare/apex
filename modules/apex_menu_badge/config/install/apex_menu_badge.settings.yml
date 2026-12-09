@@ -1,0 +1,6 @@
+enable_auto_badges: false
+new_content_days: 7
+updated_content_days: 3
+auto_badge_priority: 'manual'
+default_style: 'default'
+enabled_menus: []

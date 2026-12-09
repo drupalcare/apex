@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Starry Glide gradient animation.
+ *
+ * Gray with lime accent.
+ */
+
+.animate-apex-starry-glide,
+body.animate-site-starry-glide a.site-name-link,
+body.animate-title-starry-glide #apex-page .title-text,
+body.animate-title-starry-glide #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #aebcbf, #6e7774, #cefc00, #ccc, #444, #ccc, #cefc00, #6e7774, #aebcbf);
+}

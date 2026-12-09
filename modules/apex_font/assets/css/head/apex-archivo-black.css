@@ -1,0 +1,20 @@
+/**
+ * @file
+ * archivo-black - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Archivo Black';
+  --apex-font-heading-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.archivo-black {
+  font-family: 'Archivo Black', var(--apex-font-heading-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

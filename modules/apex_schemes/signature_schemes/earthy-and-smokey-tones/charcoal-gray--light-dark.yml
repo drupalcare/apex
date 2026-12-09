@@ -1,0 +1,18 @@
+# Charcoal Gray -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in charcoal-gray--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: charcoal-gray--light-dark
+name: 'Charcoal Gray'
+category: earthy-and-smokey-tones
+mode: mixed
+description: 'Zombie-gray neutrals on soft white, with Braves-navy headings and a green link accent.'
+palette:
+  primary: '#494a45'
+  secondary: '#234994'
+  accent: '#2f2f2d'
+  ink_light: '#f2f2f1'
+  ink_dark: '#545454'

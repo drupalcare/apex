@@ -1,0 +1,480 @@
+# Schema for APEX Width module theme settings.
+# These settings are stored in the theme's configuration.
+
+# Extend theme settings for APEX theme.
+apex_apex_width.theme_settings:
+  type: mapping
+  mapping:
+    # Global site width.
+    width__global_value:
+      type: float
+      label: 'Global site width value'
+      default_value: 1400.0
+      # Pinned to ApexWidthDefaults::PX_RANGES['width'] by
+      # SchemaDefaultsDriftTest. The px bound is the outer gate (a constraint
+      # cannot see the sibling _unit); ApexWidthHooks clamps per unit. No max
+      # by design; only negatives are refused.
+      constraints:
+        Range:
+          min: 0
+    width__global_unit:
+      type: string
+      label: 'Global site width unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    # Region padding block (vertical).
+    width__region_padding_block_auto_on:
+      type: boolean
+      label: 'Auto-derive region block padding from fluid scale'
+      default_value: true
+    width__region_padding_block_value:
+      type: float
+      label: 'Region padding block value'
+      default_value: 24.0
+      # Spacing Ranges pinned to ApexWidthDefaults::PX_RANGES['spacing'] by
+      # SchemaDefaultsDriftTest; see the note on width__global_value.
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    width__region_padding_block_unit:
+      type: string
+      label: 'Region padding block unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    # Region padding inline (horizontal).
+    width__region_padding_inline_auto_on:
+      type: boolean
+      label: 'Auto-derive region inline padding from fluid scale'
+      default_value: true
+    width__region_padding_inline_value:
+      type: float
+      label: 'Region padding inline value'
+      default_value: 16.0
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    width__region_padding_inline_unit:
+      type: string
+      label: 'Region padding inline unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    # Container gap.
+    width__container_gap_auto_on:
+      type: boolean
+      label: 'Auto-derive container gap from fluid scale'
+      default_value: true
+    width__container_gap_value:
+      type: float
+      label: 'Container gap value'
+      default_value: 24.0
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    width__container_gap_unit:
+      type: string
+      label: 'Container gap unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    # Per content type widths.
+    width__per_type_on:
+      type: boolean
+      label: 'Enable custom widths for each content type'
+      default_value: false
+    # Per node widths.
+    width__per_node_on:
+      type: boolean
+      label: 'Enable custom widths for individual content items'
+      default_value: false
+
+    # =========================================================================
+    # Single Region Full Width Settings
+    # =========================================================================
+    width__highlight_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for highlight region'
+      default_value: false
+    width__highlight_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for highlight region'
+      default_value: false
+    width__highlight_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for highlight region'
+      default_value: false
+
+    width__header_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for header region'
+      default_value: false
+    width__header_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for header region'
+      default_value: false
+    width__header_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for header region'
+      default_value: false
+
+    width__nav_primary_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for primary navigation region'
+      default_value: false
+    width__nav_primary_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for primary navigation region'
+      default_value: true
+    width__nav_primary_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for primary navigation region'
+      default_value: true
+
+    width__hero_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for hero region'
+      default_value: false
+    width__hero_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for hero region'
+      default_value: false
+    width__hero_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for hero region'
+      default_value: false
+
+    width__title_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for title region'
+      default_value: false
+    width__title_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for title region'
+      default_value: false
+    width__title_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for title region'
+      default_value: false
+
+    width__breadcrumb_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for breadcrumb region'
+      default_value: false
+    width__breadcrumb_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for breadcrumb region'
+      default_value: false
+    width__breadcrumb_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for breadcrumb region'
+      default_value: false
+
+    width__content_above_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for content above region'
+      default_value: false
+    width__content_above_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for content above region'
+      default_value: false
+    width__content_above_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for content above region'
+      default_value: false
+
+    width__content_below_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for content below region'
+      default_value: false
+    width__content_below_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for content below region'
+      default_value: false
+    width__content_below_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for content below region'
+      default_value: false
+
+    width__nav_footer_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for footer navigation region'
+      default_value: false
+    width__nav_footer_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for footer navigation region'
+      default_value: false
+    width__nav_footer_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for footer navigation region'
+      default_value: false
+
+    width__copyright_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for copyright region'
+      default_value: false
+    width__copyright_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for copyright region'
+      default_value: false
+    width__copyright_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for copyright region'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Container (Parent Wrapper) - Top Container
+    # =========================================================================
+    width__top_container_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for top container'
+      default_value: false
+    width__top_container_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for top container wrapper'
+      default_value: false
+    width__top_container_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for top container wrapper'
+      default_value: false
+    width__top_container_gap_off_on:
+      type: boolean
+      label: 'Disable gap for top container'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Region (Child) - Top Container
+    # Full width is container-level only; children expose padding-off only.
+    # =========================================================================
+    width__top_first_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for top first region'
+      default_value: false
+    width__top_first_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for top first region'
+      default_value: false
+
+    width__top_second_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for top second region'
+      default_value: false
+    width__top_second_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for top second region'
+      default_value: false
+
+    width__top_third_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for top third region'
+      default_value: false
+    width__top_third_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for top third region'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Container (Parent Wrapper) - Main Container
+    # =========================================================================
+    width__main_container_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for main container'
+      default_value: false
+    width__main_container_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for main container wrapper'
+      default_value: false
+    width__main_container_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for main container wrapper'
+      default_value: false
+    width__main_container_gap_off_on:
+      type: boolean
+      label: 'Disable gap for main container'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Region (Child) - Main Container
+    # Full width is container-level only; children expose padding-off only.
+    # =========================================================================
+    width__sidebar_first_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for sidebar first region'
+      default_value: false
+    width__sidebar_first_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for sidebar first region'
+      default_value: false
+
+    width__content_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for content region'
+      default_value: false
+    width__content_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for content region'
+      default_value: false
+
+    width__sidebar_second_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for sidebar second region'
+      default_value: false
+    width__sidebar_second_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for sidebar second region'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Container (Parent Wrapper) - Bottom Container
+    # =========================================================================
+    width__bottom_container_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for bottom container'
+      default_value: false
+    width__bottom_container_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for bottom container wrapper'
+      default_value: false
+    width__bottom_container_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for bottom container wrapper'
+      default_value: false
+    width__bottom_container_gap_off_on:
+      type: boolean
+      label: 'Disable gap for bottom container'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Region (Child) - Bottom Container
+    # Full width is container-level only; children expose padding-off only.
+    # =========================================================================
+    width__bottom_first_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for bottom first region'
+      default_value: false
+    width__bottom_first_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for bottom first region'
+      default_value: false
+
+    width__bottom_second_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for bottom second region'
+      default_value: false
+    width__bottom_second_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for bottom second region'
+      default_value: false
+
+    width__bottom_third_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for bottom third region'
+      default_value: false
+    width__bottom_third_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for bottom third region'
+      default_value: false
+
+    width__bottom_fourth_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for bottom fourth region'
+      default_value: false
+    width__bottom_fourth_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for bottom fourth region'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Container (Parent Wrapper) - Footer Container
+    # =========================================================================
+    width__footer_container_fullwidth_on:
+      type: boolean
+      label: 'Enable full width for footer container'
+      default_value: false
+    width__footer_container_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for footer container wrapper'
+      default_value: false
+    width__footer_container_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for footer container wrapper'
+      default_value: false
+    width__footer_container_gap_off_on:
+      type: boolean
+      label: 'Disable gap for footer container'
+      default_value: false
+
+    # =========================================================================
+    # Grouped Region (Child) - Footer Container
+    # Full width is container-level only; children expose padding-off only.
+    # =========================================================================
+    width__footer_first_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for footer first region'
+      default_value: false
+    width__footer_first_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for footer first region'
+      default_value: false
+
+    width__footer_second_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for footer second region'
+      default_value: false
+    width__footer_second_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for footer second region'
+      default_value: false
+
+    width__footer_third_padding_inline_off_on:
+      type: boolean
+      label: 'Remove side padding for footer third region'
+      default_value: false
+    width__footer_third_padding_block_off_on:
+      type: boolean
+      label: 'Remove top and bottom padding for footer third region'
+      default_value: false
+
+# Per-content-type width config entity (keyed by bundle machine name).
+# Exportable config contract, edited from the APEX theme-settings form.
+apex_width.type_width.*:
+  type: config_entity
+  label: 'Type Width'
+  mapping:
+    id:
+      type: string
+      label: 'Bundle machine name'
+    value:
+      type: float
+      label: 'Width value'
+      default_value: 100.0
+      # Range pinned to ApexWidthDefaults::PX_RANGES['content_type_width'],
+      # which is unbounded above like the global width.
+      constraints:
+        Range:
+          min: 0
+    unit:
+      type: string
+      label: 'Width unit'
+      default_value: 'rem'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'

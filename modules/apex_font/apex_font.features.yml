@@ -1,0 +1,35 @@
+category: typography_and_fonts
+docs: 'https://docs.flashwebcenter.com/apex-theme/typography-and-fonts'
+features:
+  - id: global_font
+    label: 'Site font'
+    description: 'Sets the body font, loaded from Google Fonts or self-hosted.'
+    settings: [font__global_local_on, font__global]
+  - id: heading_font
+    label: 'Heading font'
+    description: 'Sets the font for headings h1 to h6.'
+    settings: [font__heading_local_on, font__heading]
+  - id: site_name_font
+    label: 'Site name font'
+    description: 'Sets the font of the site name in the header.'
+    settings: [font__site_name_local_on, font__site_name]
+  - id: page_title_font
+    label: 'Page title font'
+    description: 'Sets the font of the page title.'
+    settings: [font__title_local_on, font__title]
+  - id: special_font
+    label: 'Special font'
+    description: 'Loads one more font you can apply with a utility class.'
+    settings: [font__special_local_on, font__special]
+  - id: custom_font_imports
+    label: 'Custom font import URLs'
+    description: 'Adds up to three Google Fonts URLs, each checked before it is used.'
+    settings: [font__import_url_1, font__import_url_2, font__import_url_3]
+  - id: font_awesome
+    label: 'Font Awesome'
+    description: 'Loads Font Awesome from the module or a CDN.'
+    settings: [font__awesome, font__awesome_local_on]
+  - id: material_symbols
+    label: 'Material Symbols'
+    description: 'Loads one Google Material Symbols style (outlined, rounded or sharp), from the module or Google Fonts.'
+    settings: [font__material_symbols, font__material_symbols_local_on]

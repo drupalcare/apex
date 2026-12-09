@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_frame_bundle.wg_content_frame_actions
+    - field.field.paragraph.wg_frame_bundle.wg_content_frame_caption
+    - field.field.paragraph.wg_frame_bundle.wg_content_frame_chips
+    - field.field.paragraph.wg_frame_bundle.wg_content_frame_label
+    - field.field.paragraph.wg_frame_bundle.wg_content_frame_query
+    - field.field.paragraph.wg_frame_bundle.wg_content_frame_record
+    - field.field.paragraph.wg_frame_bundle.wg_content_frame_status
+    - paragraphs.paragraphs_type.wg_frame_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_frame_bundle.default
+targetEntityType: paragraph
+bundle: wg_frame_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_frame_actions: true
+  wg_content_frame_caption: true
+  wg_content_frame_chips: true
+  wg_content_frame_label: true
+  wg_content_frame_query: true
+  wg_content_frame_record: true
+  wg_content_frame_status: true

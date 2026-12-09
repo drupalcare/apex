@@ -1,0 +1,11 @@
+category: motion_and_overlays
+docs: 'https://docs.flashwebcenter.com/apex-theme/toast-notifications'
+features:
+  - id: toast_notifications
+    label: 'Toast notifications'
+    description: 'Shows status messages as notices that dismiss themselves.'
+    settings: [toast__enabled_on, toast__position_value, toast__animation_value]
+  - id: toast_timing
+    label: 'Toast timing and stacking'
+    description: 'Sets how long a toast stays and how many show at once.'
+    settings: [toast__delay_value, toast__max_visible_value]

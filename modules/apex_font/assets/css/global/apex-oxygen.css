@@ -1,0 +1,20 @@
+/**
+ * @file
+ * oxygen - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Oxygen';
+  --apex-font-global-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.oxygen {
+  font-family: Oxygen, var(--apex-font-global-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

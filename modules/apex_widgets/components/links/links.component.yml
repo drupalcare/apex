@@ -1,0 +1,96 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Link list
+description: |
+  Entries (a label, an optional link, an optional note) as ONE list in one
+  of five layouts: rows, chips, inline, legend or an A to Z index. Entries
+  are the shape EntryPropsBuilder::props() produces, with the link already
+  re-checked. Renders nothing when there are no entries. Its CSS is NOT
+  co-located; the template attaches apex_widgets/links only when `styled`
+  is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - entries
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    title:
+      type: string
+      title: Title
+      description: Optional heading, at heading_level.
+    title_url:
+      type: string
+      title: Title link
+      description: Optional destination of the heading, already checked.
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Level of the heading, 2 to 6. Default 3.
+      enum: [2, 3, 4, 5, 6]
+    lede:
+      type: string
+      title: Lede
+      description: Optional plain-text sentence before the list.
+    layout:
+      type: string
+      title: Layout
+      description: How the entries are laid out. Default rows.
+      enum: [rows, chips, inline, legend, az]
+    entries:
+      type: array
+      title: Entries
+      items:
+        type: object
+        required: [label]
+        properties:
+          label:
+            type: string
+          url:
+            type: string
+          note:
+            type: string
+          tone:
+            type: string
+    letters:
+      type: array
+      title: Letter bar
+      description: Only for the az layout; id is empty for a letter with no entry.
+      items:
+        type: object
+        properties:
+          letter:
+            type: string
+          id:
+            type: string
+    groups:
+      type: array
+      title: Letter groups
+      description: Only for the az layout.
+      items:
+        type: object
+        properties:
+          letter:
+            type: string
+          id:
+            type: string
+          entries:
+            type: array
+    caption:
+      type: string
+      title: Caption
+      description: Optional plain-text note after the list.
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

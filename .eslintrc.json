@@ -1,0 +1,133 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "extends": [
+    "eslint:recommended"
+  ],
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+  },
+  "globals": {
+    "Drupal": "readonly",
+    "drupalSettings": "readonly",
+    "once": "readonly",
+    "jQuery": "readonly",
+    "scheduler": "readonly"
+  },
+  "ignorePatterns": [
+    "vendor/**",
+    "node_modules/**",
+    "*.min.js",
+    "scripts/**"
+  ],
+  "rules": {
+    "no-console": "warn",
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "prefer-const": "error",
+    "no-var": "error",
+    "eqeqeq": [
+      "error",
+      "always"
+    ],
+    "curly": [
+      "error",
+      "all"
+    ],
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-func": "error",
+    "prefer-arrow-callback": "error",
+    "arrow-body-style": [
+      "error",
+      "as-needed"
+    ],
+    "prefer-template": "error",
+    "template-curly-spacing": [
+      "error",
+      "never"
+    ],
+    "no-useless-concat": "error",
+    "prefer-spread": "error",
+    "prefer-rest-params": "error",
+    "no-param-reassign": "warn",
+    "default-param-last": "error",
+    "no-duplicate-imports": "error",
+    "object-shorthand": [
+      "error",
+      "always"
+    ],
+    "prefer-destructuring": [
+      "warn",
+      {
+        "array": false,
+        "object": true
+      }
+    ],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "CallExpression[callee.object.name='$']",
+        "message": "jQuery is not allowed. Use vanilla JavaScript instead."
+      },
+      {
+        "selector": "CallExpression[callee.name='$']",
+        "message": "jQuery is not allowed. Use vanilla JavaScript instead."
+      }
+    ],
+    "no-use-before-define": [
+      "error",
+      {
+        "functions": false,
+        "classes": true,
+        "variables": true
+      }
+    ],
+    "no-void": [
+      "error",
+      {
+        "allowAsStatement": true
+      }
+    ],
+    "class-methods-use-this": "off",
+    "yml/no-empty-document": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/debug/**/*.js"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": [
+        "scripts/**/*.js"
+      ],
+      "env": {
+        "node": true,
+        "browser": false
+      },
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": [
+        "**/apex-share-qrcode.js"
+      ],
+      "rules": {
+        "no-bitwise": "off"
+      }
+    }
+  ]
+}

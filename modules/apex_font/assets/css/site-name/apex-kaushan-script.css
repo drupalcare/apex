@@ -1,0 +1,20 @@
+/**
+ * @file
+ * kaushan-script - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Kaushan Script';
+  --apex-font-site-name-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.kaushan-script {
+  font-family: 'Kaushan Script', var(--apex-font-site-name-fallback, cursive);
+}
+
+} /* end @layer apex.base */

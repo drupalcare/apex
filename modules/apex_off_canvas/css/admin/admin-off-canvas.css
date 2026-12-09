@@ -1,0 +1,57 @@
+/**
+ * @file
+ * APEX Off-Canvas - Admin settings styles.
+ *
+ * Region settings spacing for the off-canvas module admin form.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/*
+ * Deliberately un-layered: this file renders under Gin or Claro, whose own
+ * CSS is un-layered and outranks every cascade layer at any specificity. The
+ * apex ladder is declared by apex/layers, a front-end asset no admin route
+ * loads, so a layered rule here loses to the admin theme silently. See
+ * docs/requirements/css.md "Admin CSS".
+ */
+
+/* ==========================================================================
+   Off-Canvas - Region settings (nav_offcanvas)
+   ========================================================================== */
+
+.apex-offcanvas-settings,
+[data-module="apex_off_canvas"] {
+  margin-block-start: 0.5rem;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions in off-canvas admin styles. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast overrides needed for off-canvas admin. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed for off-canvas admin. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print overrides needed for off-canvas admin. */
+}

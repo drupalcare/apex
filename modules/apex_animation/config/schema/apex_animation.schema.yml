@@ -1,0 +1,278 @@
+# Schema for apex_animation theme settings.
+
+apex_apex_animation.theme_settings:
+  type: mapping
+  mapping:
+    # Site name animation effect.
+    # Empty string means no animation.
+    animation__site_name:
+      type: string
+      label: 'Site name animation'
+      default_value: ''
+
+    # Page title animation effect.
+    # Empty string means no animation.
+    animation__title:
+      type: string
+      label: 'Page title animation'
+      default_value: ''
+
+    # Site name animation speed (e.g., 5s, 10s, 15s).
+    animation__site_name_speed:
+      type: string
+      label: 'Site name animation speed'
+      default_value: '10s'
+      constraints:
+        Choice:
+          choices:
+            - '3s'
+            - '5s'
+            - '10s'
+            - '15s'
+
+    # Page title animation speed (e.g., 5s, 10s, 15s).
+    animation__title_speed:
+      type: string
+      label: 'Page title animation speed'
+      default_value: '10s'
+      constraints:
+        Choice:
+          choices:
+            - '3s'
+            - '5s'
+            - '10s'
+            - '15s'
+
+    # Page-level animation: Smooth page load fade-in.
+    animation__page_load_on:
+      type: boolean
+      label: 'Enable smooth page load animation'
+      default_value: false
+
+    # Page load fade-in duration in milliseconds.
+    animation__page_load_duration_value:
+      type: integer
+      label: 'Page load animation duration'
+      default_value: 800
+      constraints:
+        Range:
+          min: 100
+          max: 2000
+
+    # Page-level animation: Scroll opacity reveal (blocks fade in as you scroll).
+    animation__scroll_opacity_on:
+      type: boolean
+      label: 'Enable scroll opacity animation'
+      default_value: false
+
+    # Scroll opacity fade-in duration in milliseconds.
+    animation__scroll_opacity_fade_in_value:
+      type: integer
+      label: 'Scroll opacity fade-in duration'
+      default_value: 1000
+      constraints:
+        Range:
+          min: 100
+          max: 3000
+
+    # Scroll opacity fade-out duration in milliseconds.
+    animation__scroll_opacity_fade_out_value:
+      type: integer
+      label: 'Scroll opacity fade-out duration'
+      default_value: 500
+      constraints:
+        Range:
+          min: 100
+          max: 3000
+
+    # Scroll opacity animation zone as percentage of viewport height.
+    animation__scroll_opacity_zone_value:
+      type: integer
+      label: 'Scroll opacity animation zone'
+      default_value: 15
+      constraints:
+        Range:
+          min: 5
+          max: 50
+
+    # Page-level animation: Cross-document view transitions.
+    animation__view_transitions_on:
+      type: boolean
+      label: 'Enable view transitions'
+      default_value: false
+
+    # View transitions duration in milliseconds.
+    animation__view_transitions_duration_value:
+      type: integer
+      label: 'View transitions duration'
+      default_value: 300
+      constraints:
+        Range:
+          min: 50
+          max: 1000
+
+    # Region border animation settings — top.
+    animation__region_top_border_on:
+      type: boolean
+      label: 'Enable border animation for top region'
+      default_value: false
+
+    animation__region_top_border_width:
+      type: integer
+      label: 'Top region animated border width'
+      default_value: 2
+      constraints:
+        Range:
+          min: 1
+          max: 20
+
+    animation__region_top_border_style:
+      type: string
+      label: 'Top region animated border style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+
+    animation__region_top_border_color:
+      type: string
+      label: 'Top region animated border color'
+      nullable: true
+      default_value: ~
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+
+    animation__region_top_border_radius:
+      type: integer
+      label: 'Top region animated border radius'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 100
+
+    # Region border animation settings — bottom.
+    animation__region_bottom_border_on:
+      type: boolean
+      label: 'Enable border animation for bottom region'
+      default_value: false
+
+    animation__region_bottom_border_width:
+      type: integer
+      label: 'Bottom region animated border width'
+      default_value: 2
+      constraints:
+        Range:
+          min: 1
+          max: 20
+
+    animation__region_bottom_border_style:
+      type: string
+      label: 'Bottom region animated border style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+
+    animation__region_bottom_border_color:
+      type: string
+      label: 'Bottom region animated border color'
+      nullable: true
+      default_value: ~
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+
+    animation__region_bottom_border_radius:
+      type: integer
+      label: 'Bottom region animated border radius'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 100
+
+    # Region border animation settings — footer.
+    animation__region_footer_border_on:
+      type: boolean
+      label: 'Enable border animation for footer region'
+      default_value: false
+
+    animation__region_footer_border_width:
+      type: integer
+      label: 'Footer region animated border width'
+      default_value: 2
+      constraints:
+        Range:
+          min: 1
+          max: 20
+
+    animation__region_footer_border_style:
+      type: string
+      label: 'Footer region animated border style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'solid'
+            - 'dashed'
+            - 'dotted'
+            - 'double'
+
+    animation__region_footer_border_color:
+      type: string
+      label: 'Footer region animated border color'
+      nullable: true
+      default_value: ~
+      constraints:
+        AtLeastOneOf:
+          constraints:
+            - 'Null': {}
+            - Regex:
+                pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+
+    animation__region_footer_border_radius:
+      type: integer
+      label: 'Footer region animated border radius'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 100
+
+    # Region hover animation settings.
+    animation__region_top_hover_on:
+      type: boolean
+      label: 'Enable hover animation for top region'
+      default_value: false
+
+    animation__region_bottom_hover_on:
+      type: boolean
+      label: 'Enable hover animation for bottom region'
+      default_value: false
+
+    animation__region_footer_hover_on:
+      type: boolean
+      label: 'Enable hover animation for footer region'
+      default_value: false

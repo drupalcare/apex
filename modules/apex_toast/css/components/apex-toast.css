@@ -1,0 +1,341 @@
+/**
+ * @file
+ * APEX Toast Notifications.
+ *
+ * Toast elements reuse .apex-message and .apex-message--{type} classes, so
+ * every painted color (text, background, border, shadow, icon fill, close
+ * button) is derived by the theme's messages.css rules from four base
+ * --apex-msg-{type} variables. This file owns toast-specific concerns only:
+ * container positioning, sizing, animations, and progress bar.
+ *
+ * Two cascade tiers (M4, 2026-10-26):
+ * - Behaviour stays UNLAYERED so nothing can break it: container position,
+ *   z-index, scrolling, the margin reset, the slide/fade motion the JS waits
+ *   on, reduced motion, high contrast, forced colours and print.
+ * - The LOOK (container gap, toast overflow, the progress bar's shape,
+ *   colour and countdown) sits in `@layer apex.components.toast`, a nested
+ *   layer of apex.components. Rules written directly in apex.components
+ *   (the theme's messages.css and apex_form's message designs) beat a nested
+ *   layer whatever the load order, so a design can reshape the progress bar
+ *   while this file stays the default for every other case.
+ *
+ * The one exception is the four --apex-msg-* fallbacks below; see the
+ * comment on the .apex-toast-container block for where a toast's colors
+ * actually come from.
+ *
+ * @package apex_toast
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* Toast container - fixed position wrapper. */
+.apex-toast-container {
+  position: fixed;
+  /* The top of the ladder: a toast is never under anything. The container
+     is a direct child of <body>, so no ancestor's stacking context caps it. */
+  z-index: var(--apex-z-toast);
+  display: flex;
+  flex-direction: column;
+  max-inline-size: min(28rem, calc(100vw - var(--apex-space-m) * 2));
+  /* Dynamic viewport height keeps the toast stack from exceeding
+     the visible area on mobile as the URL bar collapses. */
+  max-block-size: calc(100dvh - var(--apex-space-m) * 2);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+
+  /* Fallback only. apex-toast.js appends this container to document.body, so
+     it is a sibling of .apex-page and cannot inherit --apex-msg-*, and
+     MessageColorAnalyzer::buildCss() cannot reach it either - that selector
+     is .apex-page.apex-page. Without these four a toast would color-mix()
+     over unset variables and render unstyled.
+
+     It is only a fallback: copyMessageColors() in apex-toast.js writes the
+     computed --apex-msg-* from .apex-page as inline styles on this container,
+     so a site owner's stored colors outrank this block.
+
+     These four copy a fact apex_form owns: ToastColorFallbackDriftTest fails
+     if they drift from MessageColorAnalyzerInterface::DEFAULT_* or if the JS
+     bridge is removed. */
+  --apex-msg-error: #dc3545;
+  --apex-msg-warning: #ffc107;
+  --apex-msg-status: #198754;
+  --apex-msg-info: #0d6efd;
+
+  /* Animation slide direction */
+  --apex-toast-slide-dir: 1;
+}
+
+/* Position variants */
+.apex-toast-container--top-start {
+  inset-block-start: var(--apex-space-m);
+  inset-inline-start: var(--apex-space-m);
+}
+
+.apex-toast-container--top-end {
+  inset-block-start: var(--apex-space-m);
+  inset-inline-end: var(--apex-space-m);
+}
+
+.apex-toast-container--bottom-start {
+  inset-block-end: var(--apex-space-m);
+  inset-inline-start: var(--apex-space-m);
+  flex-direction: column-reverse;
+}
+
+.apex-toast-container--bottom-end {
+  inset-block-end: var(--apex-space-m);
+  inset-inline-end: var(--apex-space-m);
+  flex-direction: column-reverse;
+}
+
+/* Individual toast - layout overrides on top of the .apex-message base. */
+.apex-toast {
+  position: relative;
+  pointer-events: auto;
+  inline-size: 100%;
+  flex-shrink: 0;
+}
+
+/* Reset inherited system-message margins - toasts use container gap. */
+.apex-toast.apex-message {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+/* Cap individual toast height - long messages scroll instead of filling screen. */
+.apex-toast .messages__content {
+  max-block-size: 10rem;
+  overflow-wrap: anywhere;
+}
+
+/* Constrain wide content (tables, pre, images) inside toasts. */
+.apex-toast .messages__content pre,
+.apex-toast .messages__content table,
+.apex-toast .messages__content img {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.apex-toast .messages__content img {
+  block-size: auto;
+}
+
+.apex-toast .messages__content table {
+  font-size: var(--apex-text-xs);
+}
+
+/* Move button glyph: the arrow points where the toasts will go. The
+   button box and mask base are the parent's `.apex-icon-button`
+   (apex/clipboard); the files are the parent's one copy of each icon. The
+   mask is set here directly rather than through a custom property, because
+   a relative url() in a property declared in this file but used in the
+   parent's would resolve against the wrong folder. Unlayered on purpose:
+   the parent's base sits directly in apex.components, which beats the nested
+   apex.components.toast layer, so a layered rule here would never apply. */
+.apex-toast-container .apex-toast__move-icon::before {
+  mask-image: url("../../../../images/icons/material/arrow_downward.svg");
+}
+
+.apex-toast-container--bottom-start .apex-toast__move-icon::before,
+.apex-toast-container--bottom-end .apex-toast__move-icon::before {
+  mask-image: url("../../../../images/icons/material/arrow_upward.svg");
+}
+
+/* The look: a nested layer, so the message designs win (see @file). */
+@layer apex.components.toast {
+  .apex-toast-container {
+    gap: var(--apex-space-xs);
+  }
+
+  .apex-toast {
+    overflow: visible;
+  }
+
+  /* Progress bar (auto-dismiss countdown). */
+  .apex-toast__progress {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: var(--apex-border-medium);
+    border-radius: 0 0 var(--apex-radius-md) var(--apex-radius-md);
+    /* transform-origin takes no logical keywords, so this is physical and
+       needs the RTL flip below. */
+    transform-origin: left;
+    animation: apex-toast-countdown var(--apex-toast-duration, 8s) linear forwards;
+  }
+
+  [dir="rtl"] .apex-toast__progress {
+    transform-origin: right;
+  }
+
+  .apex-message--error .apex-toast__progress {
+    background: color-mix(in srgb, var(--apex-msg-error) 70%, Canvas 30%);
+  }
+
+  .apex-message--warning .apex-toast__progress {
+    background: color-mix(in srgb, var(--apex-msg-warning) 70%, Canvas 30%);
+  }
+
+  .apex-message--status .apex-toast__progress {
+    background: color-mix(in srgb, var(--apex-msg-status) 70%, Canvas 30%);
+  }
+
+  .apex-message--info .apex-toast__progress {
+    background: color-mix(in srgb, var(--apex-msg-info) 70%, Canvas 30%);
+  }
+}
+
+@keyframes apex-toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Animation: slide. --apex-toast-slide-dir is 1 to slide from the end side
+   and -1 to slide from the start side. */
+
+.apex-toast-container--top-start,
+.apex-toast-container--bottom-start {
+  --apex-toast-slide-dir: -1;
+}
+
+/* Flip direction for RTL. */
+[dir="rtl"] .apex-toast-container {
+  --apex-toast-slide-dir: -1;
+}
+
+[dir="rtl"] .apex-toast-container--top-start,
+[dir="rtl"] .apex-toast-container--bottom-start {
+  --apex-toast-slide-dir: 1;
+}
+
+.apex-toast--slide-enter {
+  animation: apex-toast-slide-in var(--apex-duration-slow) var(--apex-ease-out) forwards;
+}
+
+.apex-toast--slide-exit {
+  animation: apex-toast-slide-out var(--apex-duration-normal) var(--apex-ease-in) forwards;
+}
+
+@keyframes apex-toast-slide-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--apex-toast-slide-dir) * 100%) 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes apex-toast-slide-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  to {
+    opacity: 0;
+    translate: calc(var(--apex-toast-slide-dir) * 100%) 0;
+  }
+}
+
+/* Animation: fade. */
+
+.apex-toast--fade-enter {
+  animation: apex-toast-fade-in var(--apex-duration-slow) var(--apex-ease-out) forwards;
+}
+
+.apex-toast--fade-exit {
+  animation: apex-toast-fade-out var(--apex-duration-normal) var(--apex-ease-in) forwards;
+}
+
+@keyframes apex-toast-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apex-toast-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Mobile - full-width toasts, tighter spacing. */
+
+@media (max-width: 36rem) {
+  .apex-toast-container {
+    max-inline-size: calc(100vw - var(--apex-space-s) * 2);
+    inset-inline-start: var(--apex-space-s) !important;
+    inset-inline-end: var(--apex-space-s) !important;
+  }
+
+  .apex-toast-container--top-start,
+  .apex-toast-container--top-end {
+    inset-block-start: var(--apex-space-s);
+  }
+
+  .apex-toast-container--bottom-start,
+  .apex-toast-container--bottom-end {
+    inset-block-end: var(--apex-space-s);
+  }
+}
+
+/**
+ * Reduced motion - disable all animations, show instantly.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-toast--slide-enter,
+  .apex-toast--slide-exit,
+  .apex-toast--fade-enter,
+  .apex-toast--fade-exit {
+    animation: none;
+  }
+
+  .apex-toast__progress {
+    animation: none;
+  }
+}
+
+/**
+ * High contrast mode - stronger borders.
+ */
+@media (prefers-contrast: more) {
+  .apex-toast.apex-message {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast).
+ */
+@media (forced-colors: active) {
+  .apex-toast__progress {
+    background: Highlight;
+  }
+}
+
+/* Print - hide toasts entirely. */
+
+@media print {
+  .apex-toast-container {
+    display: none;
+  }
+}

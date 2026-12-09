@@ -1,0 +1,25 @@
+apex_theme_test_kit.messages:
+  path: '/tk/messages'
+  defaults:
+    _controller: '\Drupal\apex_theme_test_kit\Controller\TkDemoController::messages'
+    _title: 'TK Messages'
+  requirements:
+    _permission: 'access content'
+
+apex_theme_test_kit.form:
+  path: '/tk/form'
+  defaults:
+    _form: '\Drupal\apex_theme_test_kit\Form\TkDemoForm'
+    _title: 'TK Form elements'
+  requirements:
+    _permission: 'access content'
+
+# A second tab on the form page, so local tasks render; a theme can lack tab
+# strip styling because most sites only show it to editors.
+apex_theme_test_kit.form_secondary:
+  path: '/tk/form/errors'
+  defaults:
+    _form: '\Drupal\apex_theme_test_kit\Form\TkDemoForm'
+    _title: 'TK Form with errors'
+  requirements:
+    _permission: 'access content'

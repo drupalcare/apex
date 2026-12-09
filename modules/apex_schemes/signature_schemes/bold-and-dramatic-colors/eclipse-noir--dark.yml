@@ -1,0 +1,18 @@
+# Eclipse Noir -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in eclipse-noir--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: eclipse-noir--dark
+name: 'Eclipse Noir'
+category: bold-and-dramatic-colors
+mode: dark
+description: 'Black throughout, with a plum-lit masthead as the only warmth on the page.'
+palette:
+  primary: '#11070b'
+  secondary: '#973c5a'
+  accent: '#421a27'
+  ink_light: '#eed3dc'
+  ink_dark: '#050203'

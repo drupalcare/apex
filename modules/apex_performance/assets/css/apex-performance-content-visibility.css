@@ -1,0 +1,103 @@
+/**
+ * @file
+ * APEX Performance - Content Visibility Optimization.
+ *
+ * Applies content-visibility: auto to below-the-fold region containers so the
+ * browser skips layout, paint, and style resolution until they are near the
+ * viewport.
+ *
+ * content-visibility: auto always applies contain: layout style paint, even
+ * on-screen, so:
+ *   1. position: fixed descendants position against the contained ancestor.
+ *   2. aria-live regions may not announce while rendering is skipped.
+ *   3. Above-the-fold content would be delayed, hurting FCP/LCP.
+ *
+ * Only containers that are reliably below the fold are targeted:
+ *   .apex-content-below  - Content below main area.
+ *   .apex-bottom         - Bottom container (grouped: 1-4 regions).
+ *   .apex-footer         - Footer container (grouped: 1-3 regions).
+ *   .apex-nav-footer     - Footer navigation.
+ *   .apex-copyright      - Copyright bar.
+ *
+ * Excluded containers (above the fold / positioning / a11y):
+ *   .apex-overlay        - Fixed-position overlays; containment breaks positioning.
+ *   .apex-offcanvas      - Fixed-position off-canvas; containment breaks positioning.
+ *   .apex-highlight      - Always above the fold (announcement bar).
+ *   .apex-header         - Always above the fold.
+ *   .apex-nav-primary    - Always above the fold, may be sticky.
+ *   .apex-hero           - Above the fold, likely LCP element.
+ *   .apex-top            - Immediately after hero, typically in viewport.
+ *   .apex-messages       - Uses aria-live; containment can prevent announcements.
+ *   .apex-title          - Above the fold (page title).
+ *   .apex-breadcrumb     - Above the fold.
+ *   .apex-content-above  - Typically in viewport on load.
+ *   .apex-main           - Main content; deferring hurts FCP/LCP.
+ *
+ * The `auto` keyword in contain-intrinsic-block-size remembers the real
+ * height after first render. Browsers without support ignore both properties.
+ *
+ * @see https://web.dev/articles/content-visibility
+ *
+ * @package Drupal\apex_performance
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Content Visibility - Skip Below-the-Fold Regions
+   ========================================================================== */
+
+.apex-page > .apex-content-below,
+.apex-page > .apex-bottom,
+.apex-page > .apex-footer,
+.apex-page > .apex-nav-footer,
+.apex-page > .apex-copyright {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 300px;
+}
+
+/* ==========================================================================
+   Fixed-Position Descendants - Exclude From Containment
+   contain: layout (implied by content-visibility: auto) creates a new
+   containing block, breaking position: fixed on descendants. Use :has()
+   to detect and exclude containers that hold fixed-position children.
+   ========================================================================== */
+
+.apex-page > .apex-container:has(.apex-share--position-bottom-bar),
+.apex-page > .apex-container:has(.apex-share--position-float-left),
+.apex-page > .apex-container:has(.apex-share--position-float-right),
+.apex-page > .apex-container:has(.apex-toast-container) {
+  content-visibility: visible;
+  contain-intrinsic-block-size: none;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* content-visibility does not involve animation - no override needed. */
+}
+
+@media (prefers-contrast: more) {
+  /* content-visibility does not affect contrast - no override needed. */
+}
+
+@media (forced-colors: active) {
+  /* content-visibility does not affect forced colors - no override needed. */
+}
+
+/* ==========================================================================
+   Print - Render All Content
+   ========================================================================== */
+
+@media print {
+  .apex-page > .apex-content-below,
+  .apex-page > .apex-bottom,
+  .apex-page > .apex-footer,
+  .apex-page > .apex-nav-footer,
+  .apex-page > .apex-copyright {
+    content-visibility: visible;
+    contain-intrinsic-block-size: none;
+  }
+}

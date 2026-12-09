@@ -1,0 +1,78 @@
+/**
+ * @file
+ * Broken image placeholder styling for APEX accessibility.
+ *
+ * Provides an accessible visual placeholder for images that fail to load.
+ * Fully token-driven - inherits region colors via --r-* variables and
+ * uses the APEX design token scale for all dimensions.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.base {
+
+/**
+ * Placeholder container replacing the hidden broken <img>; role="img" +
+ * aria-label for screen readers are set by JS.
+ */
+.apex-a11y-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--apex-space-3xl);
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-m);
+  background-color: color-mix(in srgb, var(--r-background, Canvas) 90%, var(--r-text, CanvasText) 10%);
+  color: color-mix(in srgb, var(--r-text, CanvasText) 60%, var(--r-background, Canvas) 40%);
+  border: var(--apex-border-thin) dashed color-mix(in srgb, var(--r-text, CanvasText) 25%, transparent);
+  border-radius: var(--apex-radius-sm);
+  font-size: var(--apex-text-xs);
+  font-style: italic;
+  text-align: center;
+}
+
+/**
+ * Reduced motion - no animations on placeholder.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-a11y-img-placeholder {
+    transition: none;
+  }
+}
+
+/**
+ * High contrast mode - solid border with system color.
+ */
+@media (prefers-contrast: more) {
+  .apex-a11y-img-placeholder {
+    border-style: solid;
+    border-width: var(--apex-border-thick);
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast) - use system colors.
+ */
+@media (forced-colors: active) {
+  .apex-a11y-img-placeholder {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/**
+ * Hide placeholder in print.
+ */
+@media print {
+  .apex-a11y-img-placeholder {
+    display: none;
+  }
+}
+
+} /* end @layer apex.base */

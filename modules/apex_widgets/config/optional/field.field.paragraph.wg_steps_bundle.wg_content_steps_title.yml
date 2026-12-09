@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_steps_title
+    - paragraphs.paragraphs_type.wg_steps_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_steps_bundle.wg_content_steps_title
+field_name: wg_content_steps_title
+entity_type: paragraph
+bundle: wg_steps_bundle
+label: Title
+description: 'Optional. Shown as a heading above the steps.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

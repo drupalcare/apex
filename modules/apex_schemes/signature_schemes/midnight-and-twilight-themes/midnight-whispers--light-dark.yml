@@ -1,0 +1,18 @@
+# Midnight Whispers -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in midnight-whispers--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: midnight-whispers--light-dark
+name: 'Midnight Whispers'
+category: midnight-and-twilight-themes
+mode: mixed
+description: 'Deep teal-slate chrome whispering over a very light body.'
+palette:
+  primary: '#19242c'
+  secondary: '#6c738c'
+  accent: '#394558'
+  ink_light: '#fbfbfc'
+  ink_dark: '#383c49'

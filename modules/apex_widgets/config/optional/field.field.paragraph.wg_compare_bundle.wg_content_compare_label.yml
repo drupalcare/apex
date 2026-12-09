@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_compare_label
+    - paragraphs.paragraphs_type.wg_compare_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_compare_bundle.wg_content_compare_label
+field_name: wg_content_compare_label
+entity_type: paragraph
+bundle: wg_compare_bundle
+label: Heading
+description: 'What is being compared, for example "Response time". Shown as a heading.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

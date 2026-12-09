@@ -1,0 +1,99 @@
+# The ground ladder — one okL per region, per band.
+#
+# Reference: https://claude.ai/code/artifact/d5c165cd-1842-43d4-91f4-43dad65ef0e6
+# Machine-readable copy: data/ground-reference.json (20 figures x 32
+# surfaces, background + border, exact hex). These are the numbers that
+# reference shows (18 grounds x 32 regions), recovered from its rendered hexes.
+#
+# Two independent movements:
+#   groups   step away from the canvas -- darker in the light band, lighter
+#            in the dark one. Order below is nearest-to-canvas first.
+#   elevation climbs within a group and never changes direction: a nested
+#            surface is raised, and raised is lighter in both bands, so every
+#            container is the first row of its group.
+#
+# `mixed` needs no numbers of its own: it is a per-group band assignment
+# (see mixed_bands), so a region cannot drift between modes.
+
+bands:
+  # page
+  apex_page: { light: 0.98212, dark: 0.19336 }
+  # reading
+  main_container: { light: 0.96048, dark: 0.21318 }
+  content_above: { light: 0.96348, dark: 0.21754 }
+  content_below: { light: 0.96724, dark: 0.21754 }
+  sidebar_first: { light: 0.97024, dark: 0.22188 }
+  sidebar_second: { light: 0.97323, dark: 0.22620 }
+  content: { light: 0.97818, dark: 0.23050 }
+  # chrome
+  overlay_login: { light: 0.93714, dark: 0.23332 }
+  overlay_search: { light: 0.94016, dark: 0.23478 }
+  messages: { light: 0.94318, dark: 0.23863 }
+  breadcrumb: { light: 0.94543, dark: 0.23905 }
+  highlight: { light: 0.95117, dark: 0.24329 }
+  title: { light: 0.94845, dark: 0.24329 }
+  hero: { light: 0.95222, dark: 0.24751 }
+  header: { light: 0.95523, dark: 0.24751 }
+  # top
+  top_container: { light: 0.91592, dark: 0.25172 }
+  top_third: { light: 0.92199, dark: 0.25591 }
+  top_second: { light: 0.92806, dark: 0.26423 }
+  top_first: { light: 0.93411, dark: 0.26837 }
+  # bottom
+  bottom_container: { light: 0.89458, dark: 0.27250 }
+  bottom_fourth: { light: 0.89764, dark: 0.27660 }
+  bottom_third: { light: 0.90297, dark: 0.28070 }
+  bottom_second: { light: 0.90679, dark: 0.28477 }
+  bottom_first: { light: 0.91182, dark: 0.28884 }
+  # footer
+  footer_container: { light: 0.87204, dark: 0.29289 }
+  copyright: { light: 0.87541, dark: 0.29329 }
+  nav_footer: { light: 0.87926, dark: 0.29692 }
+  footer_third: { light: 0.88233, dark: 0.30094 }
+  footer_second: { light: 0.88539, dark: 0.30495 }
+  footer_first: { light: 0.89046, dark: 0.30796 }
+  # nav
+  nav_offcanvas: { light: 0.85043, dark: 0.31194 }
+  nav_primary: { light: 0.86695, dark: 0.32776 }
+
+# Which band each group takes in `mixed`: the light header and reading
+# column, with the primary navigation, bottom bands and footer dark.
+mixed_bands:
+  page: light
+  reading: light
+  chrome: light
+  top: light
+  nav: dark
+  bottom: dark
+  footer: dark
+
+# Group membership, so a consumer can resolve mixed_bands per region.
+groups:
+  page: [apex_page]
+  reading: [main_container, content_above, content_below, sidebar_first, sidebar_second, content]
+  chrome: [overlay_login, overlay_search, messages, breadcrumb, highlight, title, hero, header]
+  top: [top_container, top_third, top_second, top_first]
+  bottom: [bottom_container, bottom_fourth, bottom_third, bottom_second, bottom_first]
+  footer: [footer_container, copyright, nav_footer, footer_third, footer_second, footer_first]
+  nav: [nav_offcanvas, nav_primary]
+
+# The seven surfaces that never take the tint: the pinned canvas and the
+# reading column. A page with every surface tinted reads as one color.
+neutral_surfaces: [apex_page, content_above, main_container, sidebar_first, content, sidebar_second, content_below]
+
+# Borders are contrast-targeted, not lightness-shifted.
+#
+# Across the reference's 64 neutral surfaces the okL delta to the border varies
+# (-0.100..-0.111 light, +0.081..+0.118 dark) while the contrast ratio does
+# not (1.385..1.415). So the border is the ground's own hue and chroma with
+# lightness solved to this ratio, moving away from the canvas.
+#
+# The shipped engine differs: BackgroundFirstFieldDeriver applies a fixed
+# shiftLightness(+/-0.08), which gives a varying ratio.
+border_contrast: 1.40
+
+# The canvas is pinned, not derived. Light and mixed share it.
+canvas:
+  light: '#f9f9f9'
+  mixed: '#f9f9f9'
+  dark: '#121517'

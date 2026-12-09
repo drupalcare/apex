@@ -1,0 +1,20 @@
+/**
+ * @file
+ * croissant-one - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Croissant One';
+  --apex-font-site-name-fallback: serif;
+}
+
+/* Utility class for manual application */
+.croissant-one {
+  font-family: 'Croissant One', var(--apex-font-site-name-fallback, serif);
+}
+
+} /* end @layer apex.base */

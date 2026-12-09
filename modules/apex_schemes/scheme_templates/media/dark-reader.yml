@@ -1,0 +1,24 @@
+# Dark Reader — media
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: dark-reader
+name: 'Dark Reader'
+category: media
+description: |
+  Deep teal headings, terracotta links and a amber button.
+
+curator:
+  palette:
+    primary:       '#005459'   # deep teal — headings, ground tint
+    secondary:     '#b36b51'   # terracotta — links
+    accent:        '#f09c17'   # amber — buttons
+    ink_light:     '#e4f1f2'   # ink on dark grounds
+    ink_dark:      '#101d1e'   # ink on light grounds
+
+  tags:
+    mood: ['quiet', 'nocturnal']
+    style: ['editorial']
+    saturation: ['muted']
+    use_case: ['reading', 'archive']

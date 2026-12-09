@@ -1,0 +1,92 @@
+/**
+ * @file
+ * Page title alignment feature.
+ *
+ * Provides left, center, and right alignment options for page titles.
+ *
+ * @package Drupal\apex_style
+ */
+
+/* ==========================================================================
+   APEX Style: Title Alignment
+   Pattern: .apex-style-[component]__[element]--[modifier]
+   ========================================================================== */
+
+/**
+ * Page title alignment - Left (default).
+ *
+ * Applied to #apex-page via body class.
+ */
+body.apex-style-title-align--left h1.title-text,
+body.apex-style-title-align--left h1.title-text span {
+  inline-size: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: start;
+}
+
+/**
+ * Page title alignment - Center.
+ *
+ * Applied to #apex-page via body class.
+ * Also supports legacy class for backwards compatibility.
+ */
+body.apex-style-title-align--center h1.title-text,
+body.apex-style-title-align--center h1.title-text span,
+#apex-page.apex-style-title-center h1.title-text,
+#apex-page.apex-style-title-center h1.title-text span,
+#apex-page.pt-center h1.title-text,
+#apex-page.pt-center h1.title-text span {
+  inline-size: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/**
+ * Page title alignment - Right.
+ *
+ * Applied to #apex-page via body class.
+ * Uses logical properties for RTL support.
+ */
+body.apex-style-title-align--right h1.title-text,
+body.apex-style-title-align--right h1.title-text span {
+  inline-size: 100%;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: end;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Reset alignment to start for readability.
+   -------------------------------------------------------------------------- */
+@media print {
+  body.apex-style-title-align--center h1.title-text,
+  body.apex-style-title-align--center h1.title-text span,
+  body.apex-style-title-align--right h1.title-text,
+  body.apex-style-title-align--right h1.title-text span {
+    text-align: start;
+    justify-content: flex-start;
+  }
+}

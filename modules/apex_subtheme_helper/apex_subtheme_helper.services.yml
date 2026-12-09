@@ -1,0 +1,78 @@
+services:
+  # Interface aliases for autowiring (the hook classes in src/Hook are
+  # autowired by core).
+  Drupal\apex_subtheme_helper\SubthemeDetectionInterface: '@apex_subtheme_helper.subtheme_detection'
+  Drupal\apex_subtheme_helper\Subtheme\SubthemeHandlersInterface: '@apex_subtheme_helper.subtheme_handlers'
+
+  # Answers which APEX sub-themes are in use, built on apex.theme_detection.
+  apex_subtheme_helper.subtheme_detection:
+    class: Drupal\apex_subtheme_helper\SubthemeDetection
+    arguments:
+      - '@apex.theme_detection'
+      - '@theme_handler'
+
+  # Receives the ids of the services tagged apex_subtheme_helper.subtheme and
+  # builds only the ones whose theme is in use (core's pattern for lazy
+  # handler lists, as context.repository).
+  apex_subtheme_helper.subtheme_handlers:
+    class: Drupal\apex_subtheme_helper\Subtheme\SubthemeHandlers
+    arguments:
+      - '@service_container'
+      - '@apex_subtheme_helper.subtheme_detection'
+    tags:
+      - { name: service_id_collector, tag: apex_subtheme_helper.subtheme }
+
+  # One service per sub-theme that has code. The id suffix is the theme's
+  # machine name and must equal the class's THEME constant.
+  apex_subtheme_helper.subtheme.apex_government:
+    class: Drupal\apex_subtheme_helper\Subtheme\ApexGovernment
+    arguments:
+      - '@menu.link_tree'
+    tags:
+      - { name: apex_subtheme_helper.subtheme }
+
+  apex_subtheme_helper.subtheme.apex_healthcare:
+    class: Drupal\apex_subtheme_helper\Subtheme\ApexHealthcare
+    arguments:
+      - '@menu.link_tree'
+    tags:
+      - { name: apex_subtheme_helper.subtheme }
+
+  apex_subtheme_helper.subtheme.apex_publication:
+    class: Drupal\apex_subtheme_helper\Subtheme\ApexPublication
+    arguments:
+      - '@datetime.time'
+      - '@date.formatter'
+      - '@config.factory'
+      - '@current_user'
+      - '@string_translation'
+    tags:
+      - { name: apex_subtheme_helper.subtheme }
+
+  apex_subtheme_helper.subtheme.apex_studio:
+    class: Drupal\apex_subtheme_helper\Subtheme\ApexStudio
+    arguments:
+      - '@module_handler'
+    tags:
+      - { name: apex_subtheme_helper.subtheme }
+
+  apex_subtheme_helper.subtheme.apex_university:
+    class: Drupal\apex_subtheme_helper\Subtheme\ApexUniversity
+    arguments:
+      - '@menu.link_tree'
+    tags:
+      - { name: apex_subtheme_helper.subtheme }
+
+  # Points system.site page.front/403/404 at the nodes a demo recipe names by UUID.
+  apex_subtheme_helper.recipe_pages_subscriber:
+    class: Drupal\apex_subtheme_helper\EventSubscriber\RecipePagesSubscriber
+    arguments:
+      - '@config.factory'
+      - '@entity.repository'
+      - '@logger.channel.apex_subtheme_helper'
+    tags:
+      - { name: event_subscriber }
+
+  logger.channel.apex_subtheme_helper:
+    parent: logger.channel_base
+    arguments: ['apex_subtheme_helper']

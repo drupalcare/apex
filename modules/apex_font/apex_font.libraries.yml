@@ -1,0 +1,26 @@
+# APEX Font module libraries.
+#
+# Static library definitions. Dynamic libraries (Google Fonts, Font Awesome)
+# are built via hook_library_info_build() in FontLibraryBuilder.
+
+# `apex_load_early: true` keeps these two out of the parent's move to weight
+# 900 (ApexHooks::cssAlter()): the variables and the reset must load before
+# the style sheets that read them.
+base:
+  css:
+    base:
+      assets/css/base/variables.css: { weight: -300, apex_load_early: true }
+    theme:
+      assets/css/base/reset.css: { weight: -100, apex_load_early: true }
+
+# Admin: font preview and info card for theme settings form.
+admin-font-preview:
+  css:
+    theme:
+      assets/css/admin/apex-font-preview.css: {}
+  js:
+    assets/js/admin/apex-font-preview.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

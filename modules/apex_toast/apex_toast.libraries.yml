@@ -1,0 +1,17 @@
+# Toast notification styles and behavior.
+# Lazy-loaded when toast feature is enabled (preprocess_status_messages).
+toast:
+  css:
+    component:
+      css/components/apex-toast.css: {}
+  js:
+    js/apex-toast.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupal.announce
+    - apex_theme/variables-regions
+    # Draws the toast's icon and close glyph (the toast prints no SVG).
+    - apex_theme/messages
+    # The copy button and its glyph (shared with inline messages).
+    - apex/clipboard

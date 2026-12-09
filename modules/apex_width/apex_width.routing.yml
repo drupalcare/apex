@@ -1,0 +1,27 @@
+entity.apex_node_width.collection:
+  path: '/admin/appearance/apex/node-widths'
+  defaults:
+    _entity_list: 'apex_node_width'
+    _title: 'Node widths'
+  requirements:
+    _permission: 'administer themes'
+
+apex_width.node_widths_clear_all:
+  path: '/admin/appearance/apex/node-widths/clear-all'
+  defaults:
+    _form: 'Drupal\apex_width\Form\ClearAllNodeWidthsForm'
+    _title: 'Clear all content widths'
+  requirements:
+    _permission: 'administer themes'
+
+entity.apex_node_width.delete_form:
+  path: '/admin/appearance/apex/node-widths/{apex_node_width}/delete'
+  defaults:
+    _entity_form: 'apex_node_width.delete'
+    _title: 'Clear content width'
+  requirements:
+    _permission: 'administer themes'
+  options:
+    parameters:
+      apex_node_width:
+        type: 'entity:apex_node_width'

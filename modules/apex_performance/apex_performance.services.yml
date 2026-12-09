@@ -1,0 +1,66 @@
+services:
+  # Performance Settings Reader Service.
+  apex_performance.settings_reader:
+    class: Drupal\apex_performance\Service\Performance\PerformanceSettingsReader
+    arguments:
+      - '@apex.theme_detection'
+
+  # Speculation Rules Builder Service.
+  apex_performance.speculation_rules_builder:
+    class: Drupal\apex_performance\Service\Performance\SpeculationRulesBuilder
+    arguments:
+      - '@apex_performance.settings_reader'
+
+  # Resource Hints Builder Service.
+  apex_performance.resource_hints_builder:
+    class: Drupal\apex_performance\Service\Performance\ResourceHintsBuilder
+    arguments:
+      - '@apex_performance.settings_reader'
+
+  # Font Metric Overrides Builder Service.
+  apex_performance.font_metric_overrides_builder:
+    class: Drupal\apex_performance\Service\Performance\FontMetricOverridesBuilder
+    arguments:
+      - '@apex_performance.settings_reader'
+      - '@apex_font.data_provider'
+      - '@apex.theme_detection'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # LCP Preload Builder Service.
+  apex_performance.lcp_preload_builder:
+    class: Drupal\apex_performance\Service\Performance\LcpPreloadBuilder
+    arguments:
+      - '@entity_type.manager'
+
+  # Performance Form Builder Service.
+  apex_performance.form_builder:
+    class: Drupal\apex_performance\Service\Performance\PerformanceFormBuilder
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # Theme Settings Event Subscriber.
+  apex_performance.theme_settings_subscriber:
+    class: Drupal\apex_performance\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_performance.form_builder'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
+    tags:
+      - { name: event_subscriber }
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_performance\Service\Performance\PerformanceSettingsReaderInterface: '@apex_performance.settings_reader'
+  Drupal\apex_performance\Service\Performance\SpeculationRulesBuilderInterface: '@apex_performance.speculation_rules_builder'
+  Drupal\apex_performance\Service\Performance\ResourceHintsBuilderInterface: '@apex_performance.resource_hints_builder'
+  Drupal\apex_performance\Service\Performance\FontMetricOverridesBuilderInterface: '@apex_performance.font_metric_overrides_builder'
+  Drupal\apex_performance\Service\Performance\LcpPreloadBuilderInterface: '@apex_performance.lcp_preload_builder'
+  Drupal\apex_performance\Service\Performance\PerformanceFormBuilderInterface: '@apex_performance.form_builder'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_performance.feature_provider:
+    class: Drupal\apex_performance\Feature\ApexPerformanceFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

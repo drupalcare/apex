@@ -1,0 +1,233 @@
+# Schema for apex_share theme settings.
+
+apex_apex_share.theme_settings:
+  type: mapping
+  mapping:
+    # Enabled share platforms.
+    share__platforms_list:
+      type: sequence
+      label: 'Enabled share platforms'
+      # The empty list: no platform. ApexShareDefaults::PLATFORMS_LIST.
+      default_value: []
+      sequence:
+        type: string
+        label: 'Platform ID'
+
+    # Content types with share buttons enabled.
+    share__content_types_list:
+      type: sequence
+      label: 'Content types with share buttons'
+      # The empty list: no content type. ApexShareDefaults::CONTENT_TYPES_LIST.
+      default_value: []
+      sequence:
+        type: string
+        label: 'Content type machine name'
+
+    # Display style: icon_only, icon_label, label_only.
+    share__style:
+      type: string
+      label: 'Share button display style'
+      default_value: 'icon_only'
+      # ApexShareDefaults::VOCABULARIES; ApexShareVocabularyDriftTest pins it.
+      constraints:
+        Choice:
+          choices:
+            - icon_only
+            - icon_label
+            - label_only
+
+    # Icon size: small, medium, large. Same vocabulary as apex_social.
+    share__size:
+      type: string
+      label: 'Share icon size'
+      default_value: 'medium'
+      constraints:
+        Choice:
+          choices:
+            - small
+            - medium
+            - large
+
+    # Color mode: brand, custom.
+    share__color_mode:
+      type: string
+      label: 'Share button color mode'
+      default_value: 'brand'
+      # ApexShareDefaults::VOCABULARIES; ApexShareVocabularyDriftTest pins it.
+      constraints:
+        Choice:
+          choices:
+            - brand
+            - custom
+
+    # Custom color hex value.
+    share__custom_color:
+      type: string
+      label: 'Custom share button color'
+      default_value: ''
+      constraints:
+        # The form derives `#maxlength` from Length; Regex is the actual
+        # color contract (7 characters also fits `#zzzzzz`).
+        Length:
+          max: 7
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+
+    # Optional heading above share buttons.
+    share__heading:
+      # `label`, not `string`: the heading is visitor-facing text.
+      type: label
+      label: 'Share buttons heading text'
+      default_value: ''
+      constraints:
+        Length:
+          max: 100
+
+    # Open share links in new window.
+    share__new_window_on:
+      type: boolean
+      label: 'Open share links in new window'
+      default_value: true
+
+    # Show copy link button.
+    share__copy_link_on:
+      type: boolean
+      label: 'Show copy link button'
+      default_value: true
+
+    # Enable Web Share API.
+    share__web_share_on:
+      type: boolean
+      label: 'Enable Web Share API'
+      default_value: true
+
+    # Position: inline, float_left, float_right, bottom_bar.
+    share__position:
+      type: string
+      label: 'Share buttons position'
+      default_value: 'inline'
+      # ApexShareDefaults::VOCABULARIES; ApexShareVocabularyDriftTest pins it.
+      constraints:
+        Choice:
+          choices:
+            - inline
+            - float_left
+            - float_right
+            - bottom_bar
+
+    # Shape: circle, rounded, square, pill. Same vocabulary as apex_social.
+    share__shape:
+      type: string
+      label: 'Share button shape'
+      default_value: 'circle'
+      constraints:
+        Choice:
+          choices:
+            - circle
+            - rounded
+            - square
+            - pill
+
+    # Fill style: none, solid, outline. Vocabulary and default match
+    # apex_social. The Choice constraint stops unsupported values, which
+    # would make the bar vanish silently.
+    share__fill:
+      type: string
+      label: 'Share button fill style'
+      default_value: 'none'
+      constraints:
+        Choice:
+          choices:
+            - none
+            - solid
+            - outline
+
+    # Show CSS tooltips on icon-only buttons.
+    share__tooltip_on:
+      type: boolean
+      label: 'Show tooltips on share buttons'
+      default_value: false
+
+    # Show separator between platform links and utility buttons.
+    share__separator_on:
+      type: boolean
+      label: 'Show separator between share groups'
+      default_value: false
+
+    # Show print button.
+    share__print_on:
+      type: boolean
+      label: 'Show print button'
+      default_value: false
+
+    # Show QR code button.
+    share__qrcode_on:
+      type: boolean
+      label: 'Show QR code button'
+      default_value: false
+
+    # Entrance animation: none, fade, slide.
+    share__entrance:
+      type: string
+      label: 'Share buttons entrance animation'
+      default_value: 'none'
+      # ApexShareDefaults::VOCABULARIES; ApexShareVocabularyDriftTest pins it.
+      constraints:
+        Choice:
+          choices:
+            - none
+            - fade
+            - slide
+
+    # Hover effect: scale, bounce, lift, glow.
+    share__hover:
+      type: string
+      label: 'Share button hover effect'
+      default_value: 'scale'
+      # ApexShareDefaults::VOCABULARIES; ApexShareVocabularyDriftTest pins it.
+      constraints:
+        Choice:
+          choices:
+            - scale
+            - bounce
+            - lift
+            - glow
+
+    # Auto-hide on scroll (floating/bottom positions only).
+    share__scroll_toggle_on:
+      type: boolean
+      label: 'Hide share buttons on scroll down'
+      default_value: false
+
+    # Max visible buttons in float positions before "more" toggle.
+    share__float_visible_count:
+      type: integer
+      label: 'Visible button count for float positions'
+      default_value: 5
+      constraints:
+        Range:
+          min: 1
+          max: 20
+
+    # Mobile breakpoint for float positions (px).
+    share__float_breakpoint_value:
+      type: integer
+      label: 'Float mobile breakpoint (px)'
+      default_value: 768
+      constraints:
+        Range:
+          min: 320
+          max: 1400
+
+    # Whether mobile breakpoint is active.
+    share__float_breakpoint_on:
+      type: boolean
+      label: 'Enable float mobile breakpoint'
+      default_value: true
+
+# Without this entry a placement falls back to the `block.settings.*`
+# wildcard, which reports core's own block keys as unknown.
+block.settings.apex_share_bar:
+  type: block_settings
+  label: 'APEX share bar block'
+  # No block settings of its own; options live in the theme settings.

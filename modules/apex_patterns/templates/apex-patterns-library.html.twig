@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * The Apex pattern library page: the group index, or one group's items.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Available variables:
+ * - mode: 'index' or 'group'.
+ * - groups: (index) each group's `id`, `name`, `count` and `url`.
+ * - group: (group) `id`, `name` and `items`, the rendered library items.
+ * - band: (group) the items inside a region's wrapper classes, or empty.
+ *   Its h2 heads the items, so their names are h3 (the builder sets
+ *   heading_level from the same ?region= that makes the band).
+ * - region_label: (group) the label of the region shown, or empty.
+ * - switcher: (group) links: `label`, `url`, `current`. Empty in the width
+ *   frame (preview route), which also hides the back link and the width
+ *   bar's stage marker.
+ * - item_links: (group) `all` (the whole group's url), `items` (one link per
+ *   item: `label`, `url`, `current`), and `previous` / `next` (`label`, `url`,
+ *   or empty) around the one item shown by `?item=`. Empty in the width frame.
+ */
+#}
+<div class="apex-patterns-library apex-patterns-library--{{ mode }}">
+  {% if mode == 'index' %}
+    <nav aria-label="{{ 'Library groups'|t }}">
+      <ul class="apex-patterns-library__groups">
+        {% for item in groups %}
+          <li class="apex-patterns-library__group">
+            <a class="apex-patterns-library__group-link" href="{{ item.url }}">
+              <span class="apex-patterns-library__group-name">{{ item.name }}</span>
+              {% set count = item.count %}
+              <span class="apex-patterns-library__group-count">{% trans %}{{ count }} item{% plural count %}{{ count }} items{% endtrans %}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% else %}
+    {% if switcher %}
+      <p class="apex-patterns-library__back"><a href="{{ path('apex_patterns.library') }}">{{ 'All library groups'|t }}</a></p>
+    {% endif %}
+    {% if switcher|length > 1 %}
+      <nav class="apex-patterns-library__regions" aria-label="{{ 'Show on a region'|t }}">
+        <ul class="apex-patterns-library__regions-list">
+          {% for link in switcher %}
+            <li><a class="apex-patterns-library__regions-link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+    {% if item_links.items %}
+      {% set showing_one = item_links.previous or item_links.next or (item_links.items|filter(link => link.current)|length) %}
+      <nav class="apex-patterns-library__picker" aria-label="{{ 'One item at a time'|t }}">
+        <ul class="apex-patterns-library__picker-list">
+          <li><a class="apex-patterns-library__picker-link" href="{{ item_links.all }}"{% if not showing_one %} aria-current="page"{% endif %}>{{ 'All'|t }}</a></li>
+          {% for link in item_links.items %}
+            <li><a class="apex-patterns-library__picker-link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% if showing_one %}
+        <nav class="apex-patterns-library__pager" aria-label="{{ 'Previous and next item'|t }}">
+          {% if item_links.previous %}
+            <a class="apex-patterns-library__pager-link apex-patterns-library__pager-link--previous" href="{{ item_links.previous.url }}" rel="prev">{{ 'Previous: @name'|t({'@name': item_links.previous.label}) }}</a>
+          {% endif %}
+          {% if item_links.next %}
+            <a class="apex-patterns-library__pager-link apex-patterns-library__pager-link--next" href="{{ item_links.next.url }}" rel="next">{{ 'Next: @name'|t({'@name': item_links.next.label}) }}</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% endif %}
+    {#
+      The stage: what the width bar (js/patterns-preview.js) hides when a
+      width is chosen and puts back for "Full page". Only on the group page;
+      the width frame itself has no bar.
+    #}
+    <div class="apex-patterns-library__stage"{% if switcher %} data-apex-patterns-stage{% endif %}>
+      {% if band %}
+        <h2 class="apex-patterns-library__band-title">{{ 'Shown on the @region region'|t({'@region': region_label}) }}</h2>
+        {{ band }}
+      {% elseif group.items %}
+        <div class="apex-patterns-library__items">
+          {{ group.items }}
+        </div>
+      {% else %}
+        <p class="apex-patterns-library__empty">{{ 'Nothing in this group yet.'|t }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

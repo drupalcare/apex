@@ -1,0 +1,100 @@
+/**
+ * @file
+ * APEX Social - Solid fill style.
+ *
+ * Fills the icon container with the platform brand color and renders
+ * the SVG in a contrasting color. Each list item receives the platform
+ * color via the CSS variable system in apex-social.css.
+ *
+ * BEM: .apex-social--fill-solid
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Solid Fill
+   ========================================================================== */
+
+.apex-social--fill-solid .apex-social__icon {
+  background: var(--apex-social-override, var(--apex-social-platform-color, var(--r-text, CanvasText)));
+}
+
+/* The tile is the shape, so the icon is the logo alone
+   (ApexSocialDefaults::FILL_ARTWORK), with room around it. */
+.apex-social--fill-solid .apex-social__icon svg,
+.apex-social--fill-solid .apex-social__icon .apex-social-icon__svg {
+  inline-size: 55%;
+  block-size: 55%;
+}
+
+/**
+ * Override platform SVG fills to contrast against the solid background.
+ *
+ * --apex-social-glyph is set per list item: black or white, chosen from that
+ * platform's own brand color (icons.css).
+ *
+ * The fallback covers custom color mode, where every tile takes one hex the
+ * site owner typed, so the contrast cannot be known from a stylesheet.
+ */
+.apex-social--fill-solid .apex-social__icon svg path,
+.apex-social--fill-solid .apex-social__icon svg g path,
+.apex-social--fill-solid .apex-social__icon svg circle,
+.apex-social--fill-solid .apex-social__icon svg rect,
+.apex-social--fill-solid .apex-social__icon svg polygon {
+  fill: var(--apex-social-glyph, var(--r-background, Canvas)) !important;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-social--fill-solid .apex-social__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-social--fill-solid .apex-social__icon {
+    background: LinkText;
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+
+  .apex-social--fill-solid .apex-social__icon svg path,
+  .apex-social--fill-solid .apex-social__icon svg g path,
+  .apex-social--fill-solid .apex-social__icon svg circle,
+  .apex-social--fill-solid .apex-social__icon svg rect,
+  .apex-social--fill-solid .apex-social__icon svg polygon {
+    fill: Canvas !important;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--fill-solid .apex-social__icon {
+    background: CanvasText;
+  }
+
+  .apex-social--fill-solid .apex-social__icon svg path,
+  .apex-social--fill-solid .apex-social__icon svg g path,
+  .apex-social--fill-solid .apex-social__icon svg circle,
+  .apex-social--fill-solid .apex-social__icon svg rect,
+  .apex-social--fill-solid .apex-social__icon svg polygon {
+    fill: Canvas !important;
+  }
+}

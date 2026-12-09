@@ -1,0 +1,10 @@
+name: 'APEX Color'
+type: module
+description: 'Generates and optimizes region colors for the APEX theme and builds their CSS. The editor UI is apex_color_editor.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

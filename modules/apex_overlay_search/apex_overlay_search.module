@@ -1,0 +1,12 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Overlay Search module.
+ *
+ * A slide-down search overlay: place any block in the overlay_search region
+ * and the module provides the accessible toggle. Configured through theme
+ * settings; hooks are in src/Hook/ApexOverlaySearchHooks.php.
+ */
+
+declare(strict_types=1);

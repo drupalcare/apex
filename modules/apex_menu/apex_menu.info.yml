@@ -1,0 +1,10 @@
+name: 'APEX Menu'
+type: module
+description: 'Provides configurable menu block types for APEX theme including basic, standard, sidebar, and mega menus, following the W3C disclosure navigation pattern.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - drupal:block
+  - apex:apex
+  - apex:apex_theme_settings

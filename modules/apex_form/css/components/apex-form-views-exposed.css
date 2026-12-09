@@ -1,0 +1,109 @@
+/**
+ * @file
+ * APEX Form - Views exposed form styles.
+ *
+ * Provides styling for Views exposed filter forms in APEX theme.
+ *
+ * @package Drupal\apex_form
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Views Exposed Form Layout
+   ========================================================================== */
+
+/**
+ * Inline form layout.
+ */
+.views-exposed-form.form--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-px16, 1rem);
+  align-items: flex-end;
+}
+
+.views-exposed-form.form--inline > .form-item {
+  margin-block-end: 0;
+}
+
+/* ==========================================================================
+   Date Range Fields
+   ========================================================================== */
+
+/**
+ * Date range container.
+ */
+.apex-date-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-px8, 0.5rem);
+  align-items: flex-end;
+}
+
+.apex-date-range .form-item {
+  flex: 1 1 auto;
+  min-inline-size: 120px;
+}
+
+.apex-date-range .fieldset-legend {
+  margin-block-end: var(--apex-px4, 0.25rem);
+}
+
+/* ==========================================================================
+   Single Date Container
+   ========================================================================== */
+
+/**
+ * Single date field container.
+ */
+.apex-single-date-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-px8, 0.5rem);
+  align-items: flex-end;
+}
+
+/* ==========================================================================
+   Fieldset Container
+   ========================================================================== */
+
+/**
+ * Container with nested fieldsets.
+ */
+.apex-has-fieldset {
+  padding: var(--apex-px8, 0.5rem);
+  border: var(--apex-border-thin) solid var(--r-border, var(--apex-color-border, currentcolor));
+  border-radius: var(--apex-radius-sm);
+}
+
+.apex-has-fieldset > legend,
+.apex-has-fieldset > .fieldset-legend {
+  padding-inline: var(--apex-px8, 0.5rem);
+  font-weight: var(--apex-font-semibold);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Views exposed form uses no transitions - placeholder for compliance. */
+}
+
+@media (prefers-contrast: more) {
+  .apex-has-fieldset {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-has-fieldset {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  /* Views exposed forms render as-is in print - placeholder for compliance. */
+}
+} /* end @layer apex.components */

@@ -1,0 +1,194 @@
+/**
+ * @file
+ * APEX Form: block content in the front-end editor takes the theme's look.
+ *
+ * DELIBERATELY UN-LAYERED, and every value is `revert-layer`.
+ *
+ * CKEditor 5's content styles are un-layered (Drupal 11: each plugin's
+ * build injects them, e.g. core/assets/vendor/ckeditor5/block-quote/
+ * block-quote.js; Drupal 12: ckeditor5.css). Un-layered author rules beat
+ * every `@layer apex.*` rule at any specificity (CSS Cascade 5, "Cascade
+ * Layers"), so inside the editor CKEditor's grey quote bar, bordered table,
+ * 4px hr and #353535 code block replaced apex_theme's styling, light
+ * on dark on a dark scheme. A layered rule here
+ * could never win; only an un-layered one can.
+ *
+ * `revert-layer` in an un-layered rule rolls the property back as if every
+ * un-layered declaration for it were removed, to the value the layered
+ * rules give (CSS Cascade 5, 7.4 "Rolling Back Cascade Layers",
+ * https://www.w3.org/TR/css-cascade-5/#revert-layer; MDN "revert-layer"),
+ * so each property below takes exactly what apex_theme's `@layer
+ * apex.base` gives the same element on the rendered page. Nothing is
+ * restated (rules 31 and 34): this file holds no color, size or value of its
+ * own, which CkeditorContentRevertDriftTest pins.
+ *
+ * Each selector carries `.apex-page`, one class more than the CKEditor rule
+ * it cancels: both are un-layered, CKEditor's loads after this file, so this
+ * one must win on specificity.
+ *
+ * Reverted: every property CKEditor's content rules set on blockquote,
+ * inline code, pre, hr, the table figure, the table, its cells and its
+ * caption, and an image's caption. Not here: nested ol/ul. CKEditor letters them, but Drupal core
+ * already clears those list-style-type rules in the editor
+ * (Drupal.behaviors.editorStyleFix, core/modules/ckeditor5/js/ckeditor5.js),
+ * so the page's markers show without help. Kept: what serves editing or an author's choice, namely
+ * a data cell's background (CKEditor's focused-cell state), the caption's
+ * outline offset, the alignment classes (table-style-align-*), resized
+ * column widths (.ck-table-resized), list marker formatting
+ * (ck-list-marker-*), paragraph margins inside list items and cells, and
+ * to-do lists. Logical properties cancel CKEditor's physical ones
+ * (border-left and border-right on a quote in either direction).
+ *
+ * Loaded with apex_form/ckeditor5, which ApexFormHooks::libraryInfoAlter()
+ * adds to core/ckeditor5 only under an APEX theme, so only the front-end
+ * editor on an APEX page ever sees it. Pinned in a browser, under a dark
+ * scheme, by CkeditorContentElementsTest.
+ *
+ * Owner, 2026-10-07: step 1b (docs/planning/briefs/WYSIWYG-FEATURES-PLAN.md).
+ *
+ * @package apex_form
+ */
+
+/* ==========================================================================
+   Blockquote
+   ========================================================================== */
+
+.apex-page .ck-content blockquote,
+.apex-page .ck-content[dir="rtl"] blockquote {
+  border-inline: revert-layer;
+  font-style: revert-layer;
+  margin-inline: revert-layer;
+  overflow: revert-layer;
+  padding-inline: revert-layer;
+}
+
+/* ==========================================================================
+   Code and code blocks
+   ========================================================================== */
+
+/* Inline code, and code inside a code block. */
+.apex-page .ck-content code {
+  background: revert-layer;
+  border-radius: revert-layer;
+  padding: revert-layer;
+}
+
+.apex-page .ck-content pre {
+  background: revert-layer;
+  border: revert-layer;
+  border-radius: revert-layer;
+  color: revert-layer;
+  direction: revert-layer;
+  font-style: revert-layer;
+  min-width: revert-layer;
+  padding: revert-layer;
+  tab-size: revert-layer;
+  text-align: revert-layer;
+  white-space: revert-layer;
+}
+
+/* ==========================================================================
+   Horizontal rule
+   ========================================================================== */
+
+.apex-page .ck-content hr {
+  background: revert-layer;
+  border: revert-layer;
+  height: revert-layer;
+  margin: revert-layer;
+}
+
+/* ==========================================================================
+   Tables. CKEditor wraps each table in a figure that shrinks to fit;
+   the page renders the bare table at the full column width.
+   ========================================================================== */
+
+.apex-page .ck-content figure.table:not(.layout-table) {
+  display: revert-layer;
+  height: revert-layer;
+  margin: revert-layer;
+  width: revert-layer;
+}
+
+.apex-page .ck-content figure.table:not(.layout-table) > table {
+  border: revert-layer;
+  border-collapse: revert-layer;
+  border-spacing: revert-layer;
+  height: revert-layer;
+  width: revert-layer;
+}
+
+.apex-page .ck-content figure.table:not(.layout-table) :is(td, th) {
+  border: revert-layer;
+  min-width: revert-layer;
+  overflow-wrap: revert-layer;
+  padding: revert-layer;
+  text-align: revert-layer;
+}
+
+/* Header cells only: a data cell's background is CKEditor's focus state. */
+.apex-page .ck-content figure.table:not(.layout-table) th {
+  background: revert-layer;
+  font-weight: revert-layer;
+}
+
+.apex-page .ck-content figure.table:not(.layout-table) > table > caption,
+.apex-page .ck-content figure.table:not(.layout-table) > figcaption {
+  background-color: revert-layer;
+  caption-side: revert-layer;
+  color: revert-layer;
+  display: revert-layer;
+  font-size: revert-layer;
+  overflow-wrap: revert-layer;
+  padding: revert-layer;
+  text-align: revert-layer;
+  word-break: revert-layer;
+}
+
+/* An image's caption: CKEditor paints it a #f7f7f7 box with #333 text at
+   0.75em (core/assets/vendor/ckeditor5/image/image.js), which the page
+   never shows (measured 2026-10-08 on a dark scheme). */
+.apex-page .ck-content .image > figcaption {
+  background-color: revert-layer;
+  break-before: revert-layer;
+  caption-side: revert-layer;
+  color: revert-layer;
+  display: revert-layer;
+  font-size: revert-layer;
+  overflow-wrap: revert-layer;
+  padding: revert-layer;
+  word-break: revert-layer;
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Nothing to add: the reverted properties take apex_theme's own
+     high-contrast rules, which are layered too. */
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* The browser forces every color the reverted rules paint. */
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+@media print {
+  /* The editor is a form control; nothing here is printed differently. */
+}

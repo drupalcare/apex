@@ -1,0 +1,205 @@
+/**
+ * @file
+ * APEX Tab Base - Shared foundation for all tab styles.
+ *
+ * Provides RGB color variables, per-tab-type color assignments,
+ * icon display, and generic responsive/accessibility rules.
+ * Loaded as a dependency of every style library.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   RGB Color Variables (per tab type - used for opacity control)
+   ========================================================================== */
+
+.tabs {
+  --apex-tab-view-rgb: 40, 167, 69;
+  --apex-tab-edit-rgb: 23, 162, 184;
+  --apex-tab-delete-rgb: 220, 53, 69;
+  --apex-tab-revisions-rgb: 111, 66, 193;
+  --apex-tab-clone-rgb: 255, 152, 0;
+  --apex-tab-translate-rgb: 0, 150, 136;
+  --apex-tab-devel-rgb: 96, 125, 139;
+  --apex-tab-layout-rgb: 233, 30, 99;
+  --apex-tab-login-rgb: 0, 188, 212;
+  --apex-tab-register-rgb: 139, 195, 74;
+  --apex-tab-reset-password-rgb: 255, 193, 7;
+  /* No --apex-tabs-radius here: the theme owns the tab corner radius as
+     `--apex-tabs-border-radius`, declared on this same `.tabs` element in
+     apex_theme/css/components/system-tabs.css:54. Safe to consume because
+     system-tabs.css is attached by
+     apex_theme/templates/navigation/menu-local-tasks.html.twig:26, and `.tabs`
+     markup exists only when that template renders. */
+}
+
+/* ==========================================================================
+   Per-Tab Color Assignment
+   --apex-tab-color is set per <li> and inherited by children.
+   Untyped tabs fall back to region link color.
+   ========================================================================== */
+
+.apex-page .tabs > li {
+  --apex-tab-color: var(--r-link, LinkText);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item {
+  --apex-tab-rgb: 128, 128, 128;
+  --apex-tab-color: rgb(var(--apex-tab-rgb));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--view { --apex-tab-rgb: var(--apex-tab-view-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--edit { --apex-tab-rgb: var(--apex-tab-edit-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--delete { --apex-tab-rgb: var(--apex-tab-delete-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--revisions { --apex-tab-rgb: var(--apex-tab-revisions-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--clone { --apex-tab-rgb: var(--apex-tab-clone-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--translate { --apex-tab-rgb: var(--apex-tab-translate-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--devel { --apex-tab-rgb: var(--apex-tab-devel-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--layout { --apex-tab-rgb: var(--apex-tab-layout-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--login { --apex-tab-rgb: var(--apex-tab-login-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--register { --apex-tab-rgb: var(--apex-tab-register-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--reset-password { --apex-tab-rgb: var(--apex-tab-reset-password-rgb); }
+
+/* ==========================================================================
+   Icon Base - Show icons for all styles
+   Overrides system-tabs.css display:none. Uses absolute positioning
+   within the <li>; pointer-events:none lets clicks pass to the <a>.
+   ========================================================================== */
+
+.apex-page .tabs .apex-style-tabs__icon {
+  display: block;
+  z-index: 1;
+  position: absolute;
+  inset-inline-start: var(--apex-space-2xs);
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+  pointer-events: none;
+  fill: var(--apex-tab-color);
+}
+
+/* Extra start padding on typed tab links to make room for the icon. */
+.apex-page .tabs[class*="apex-tabs--"] > li.apex-style-tabs__item > a {
+  padding-inline-start: var(--apex-space-l);
+}
+
+/* ==========================================================================
+   WCAG 2.5.5 AAA target size on touch devices
+   Adds ONLY a min-size floor to tab triggers; padding, alignment, and
+   per-style visuals are untouched. `apex-has-touch` is set on <body> by
+   apex/capabilities when any-pointer:coarse matches. Admins who want
+   AAA on every device opt in via Global > Accessibility (the
+   apex_a11y/aaa library covers that case).
+   ========================================================================== */
+
+.apex-has-touch .apex-page .tabs > li > a {
+  min-block-size: var(--apex-interactive-min-size);
+}
+
+/* ==========================================================================
+   Responsive: Vertical collapse on small screens (< 36rem / 576px)
+   Generic rules shared by all styles.
+   ========================================================================== */
+
+@media (max-width: 35.9988rem) {
+  .apex-page .tabs[class*="apex-tabs--"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] > li {
+    inline-size: 100%;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] > li > a {
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  /* Icon: switch to inline flow for vertical layout */
+  .apex-page .tabs[class*="apex-tabs--"] .apex-style-tabs__icon {
+    position: static;
+    margin-inline-end: var(--apex-space-2xs);
+    flex-shrink: 0;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] > li.apex-style-tabs__item > a {
+    padding-inline-start: var(--apex-tabs-padding-inline, var(--apex-space-s));
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs[class*="apex-tabs--"] > li > a,
+  .apex-page .tabs[class*="apex-tabs--"] > li > a::before,
+  .apex-page .tabs[class*="apex-tabs--"] > li > a::after {
+    transition: none;
+    animation: none;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] .apex-style-tabs__icon {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs[class*="apex-tabs--"] > li > a {
+    border: var(--apex-border-medium) solid currentcolor;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: Forced Colors (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-page .tabs[class*="apex-tabs--"] > li > a {
+    forced-color-adjust: none;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] > li.is-active > a {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] .apex-style-tabs__icon {
+    fill: CanvasText;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] > li.is-active .apex-style-tabs__icon {
+    fill: HighlightText;
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+@media print {
+  .apex-page .tabs[class*="apex-tabs--"] > li > a {
+    border: none;
+    box-shadow: none;
+    background: none;
+    color: inherit;
+    opacity: 1;
+  }
+
+  .apex-page .tabs[class*="apex-tabs--"] > li > a::before,
+  .apex-page .tabs[class*="apex-tabs--"] > li > a::after {
+    display: none;
+  }
+}

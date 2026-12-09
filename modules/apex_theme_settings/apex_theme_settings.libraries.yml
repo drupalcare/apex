@@ -1,0 +1,3 @@
+admin-form:
+  dependencies:
+    - apex/admin-settings

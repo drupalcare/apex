@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_links_lede
+    - paragraphs.paragraphs_type.wg_links_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_links_bundle.wg_content_links_lede
+field_name: wg_content_links_lede
+entity_type: paragraph
+bundle: wg_links_bundle
+label: Lede
+description: 'Optional. One or two plain-text sentences before the list.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

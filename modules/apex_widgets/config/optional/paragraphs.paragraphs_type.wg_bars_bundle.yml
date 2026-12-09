@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_bars_bundle
+label: 'Bar chart'
+icon_uuid: null
+icon_default: null
+description: 'A bar chart as a table or one proportion bar: a label and a number for each row, always readable as text.'
+behavior_plugins: {  }

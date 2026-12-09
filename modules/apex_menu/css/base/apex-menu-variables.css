@@ -1,0 +1,439 @@
+/**
+ * @file
+ * APEX Menu - CSS Design Tokens.
+ *
+ * Shared menu tokens scoped to .apex-menu for per-instance isolation.
+ * Multiple menus on the same page each inherit these independently.
+ * Override any variable via inline style attribute on the <nav> element.
+ *
+ * Architecture (cascade order):
+ *   1. .apex-menu          - shared defaults (this file)
+ *   2. .apex-menu--type-*  - type-specific overrides (type files)
+ *   3. inline style=""     - per-instance overrides (block config)
+ *
+ * Dependencies:
+ *   - apex_theme/variables  (--apex-px*, --apex-z-*, --apex-duration-*, etc.)
+ *   - apex_theme/variables-regions (--r-*, --s-b)
+ *
+ * @see apex-menu-basic.css
+ * @see apex-menu-standard.css
+ * @see apex-menu-side-base.css
+ * @see apex-menu-mega.css
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   SHARED MENU TOKENS - Scoped to .apex-menu
+   Each menu instance gets its own copy of these variables.
+   ========================================================================== */
+
+.apex-menu {
+
+  /* Z-Index - menu-specific base for normal regions.
+     Nav-primary and header layers use theme tokens directly
+     in the z-index layering section below. */
+  --apex-menu-z-base: 10;
+
+  /* Toggler dimensions */
+  --apex-menu-toggler-size: 3.125rem;
+  --apex-menu-toggler-icon-size: var(--apex-px24);
+
+  /* Spacing - the theme's interactive padding, which form buttons share
+     (apex_theme/css/base/apex-variables.css). Block padding is larger than
+     inline padding in every menu type.
+     padding-block is overridable per-instance via block config "Item Padding". */
+  --apex-menu-padding-block: var(--apex-interactive-padding-block);
+  --apex-menu-padding-inline: var(--apex-interactive-padding-inline);
+  --apex-menu-padding-block-nested: var(--apex-space-xs);
+  --apex-menu-gap: var(--apex-space-xs);
+
+  /* Indentation per level (mobile accordion) */
+  --apex-menu-indent-level-2: var(--apex-px24);
+  --apex-menu-indent-level-3: var(--apex-px32);
+  --apex-menu-indent-level-4: 2.5rem;
+
+  /* Submenu dimensions */
+  --apex-menu-submenu-min-width: 12rem;
+
+  /* Transitions - references theme duration and easing tokens.
+     Reusable shorthand tokens eliminate repeated longhand across type files. */
+  --apex-menu-transition-duration: var(--apex-duration-normal);
+  --apex-menu-transition-timing: var(--apex-ease-out);
+  --apex-menu-transition-interactive:
+    color var(--apex-menu-transition-duration) var(--apex-menu-transition-timing),
+    background-color var(--apex-menu-transition-duration) var(--apex-menu-transition-timing);
+  --apex-menu-transition-transform:
+    transform var(--apex-menu-transition-duration) var(--apex-menu-transition-timing);
+  --apex-menu-transition-visibility:
+    opacity var(--apex-menu-transition-duration) var(--apex-menu-transition-timing),
+    visibility var(--apex-menu-transition-duration) var(--apex-menu-transition-timing);
+
+  /* Arrow rotation angles - semantic tokens for dropdown arrow states */
+  --apex-menu-arrow-down: rotate(0deg);
+  --apex-menu-arrow-up: rotate(180deg);
+  --apex-menu-arrow-end: rotate(-90deg);
+  --apex-menu-arrow-start: rotate(90deg);
+
+  /* Focus - inward outline for menu items */
+  --apex-menu-focus-offset: calc(-1 * var(--apex-focus-ring-offset));
+
+  /* Multi-layer dropdown shadow - full (all sides).
+     Uses color-mix() with --apex-shadow-color for context-aware themed shadows.
+     No dark/light mode overrides needed - shadow color adapts automatically. */
+  --apex-menu-shadow:
+    0 1px 2px color-mix(in srgb, var(--apex-shadow-color) 2%, transparent),
+    0 2px 4px color-mix(in srgb, var(--apex-shadow-color) 2%, transparent),
+    0 4px 8px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
+    0 8px 16px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
+    0 16px 32px color-mix(in srgb, var(--apex-shadow-color) 4%, transparent);
+
+  /* Shadow without inline-end side (shifted left) -
+     for parent when child expands right */
+  --apex-menu-shadow-no-end:
+    -1px 1px 2px color-mix(in srgb, var(--apex-shadow-color) 2%, transparent),
+    -2px 2px 4px color-mix(in srgb, var(--apex-shadow-color) 2%, transparent),
+    -4px 4px 8px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
+    -8px 8px 16px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
+    -16px 16px 32px color-mix(in srgb, var(--apex-shadow-color) 4%, transparent);
+
+  /* Shadow without inline-start side (shifted right) -
+     for child that expands from parent */
+  --apex-menu-shadow-no-start:
+    1px 1px 2px color-mix(in srgb, var(--apex-shadow-color) 2%, transparent),
+    2px 2px 4px color-mix(in srgb, var(--apex-shadow-color) 2%, transparent),
+    4px 4px 8px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
+    8px 8px 16px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
+    16px 16px 32px color-mix(in srgb, var(--apex-shadow-color) 4%, transparent);
+
+  /* Shadow without top side - for nested dropdowns and mega panels.
+     Uses negative spread to prevent blur from bleeding upward. */
+  --apex-menu-shadow-no-top:
+    0 4px 4px -2px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
+    0 8px 8px -4px color-mix(in srgb, var(--apex-shadow-color) 4%, transparent),
+    0 12px 16px -6px color-mix(in srgb, var(--apex-shadow-color) 5%, transparent);
+
+  /* Typography - references theme fluid tokens.
+     font-size and line-height are overridable per-instance via block config.
+     padding-block listed above is also overridable per-instance. The line
+     height is the body role (--apex-leading-normal), which follows the
+     typography setting in both modes; --apex-leading-base is the fluid
+     scale's fixed 1.5 and ignores a fixed-mode value. */
+  --apex-menu-font-size: var(--apex-text-base);
+  --apex-menu-line-height: var(--apex-leading-normal);
+
+  /* Colors are not re-declared here: the menu reads the region variables
+     --r-menu-text / --r-menu-background and their -hover pair directly, and a
+     per-instance override sets those same variables inline. */
+}
+
+/* WCAG 2.5.5 AAA target size (44x44 CSS pixels) for menu links on touch
+   devices only. `apex-has-touch` is set on <body> by apex/capabilities when
+   `any-pointer: coarse` matches. Adds only a min-size floor; each menu type
+   owns its display/alignment. `apex_a11y/aaa` covers AAA on every device. */
+.apex-has-touch .apex-menu li > a,
+.apex-has-touch .apex-menu li > button {
+  min-block-size: var(--apex-interactive-min-size);
+}
+
+/* ==========================================================================
+   BADGE / ARROW ORDERING (RTL-aware)
+   ========================================================================== */
+
+nav.apex-menu ul li span.apex-menu__badge,
+[dir="rtl"] nav.apex-menu ul li span.apex-menu__arrow {
+  order: 3;
+}
+
+nav.apex-menu ul li span.apex-menu__arrow,
+[dir="rtl"] nav.apex-menu ul li span.apex-menu__badge {
+  order: 4;
+}
+
+/* Mobile menu toggle (Standard and Mega, the only types with one): taller
+   than the theme's 44px toggle floor so the bar reads as its own section.
+   The full 40px icon plus 2xs block padding, never below the floor. */
+nav.apex-menu .apex-menu__mobile .mobile-menubar-toggler-button {
+  block-size: auto;
+  min-block-size: var(--apex-interactive-min-size);
+  padding-block: var(--apex-space-2xs);
+}
+
+/* Dropdown arrow size, every menu type. The generic `.apex-icon` (1em) drew
+   it at 16px; the chevron fills half its viewBox width, so it looked 8x4. */
+nav.apex-menu .apex-menu__toggler-icon .apex-icon {
+  inline-size: var(--apex-menu-toggler-icon-size);
+  block-size: var(--apex-menu-toggler-icon-size);
+}
+
+/* ==========================================================================
+   BASE RESETS
+   ========================================================================== */
+
+ul.apex-menu__menubar,
+ul.apex-menu__menubar ul.apex-menu__submenu,
+ul.apex-menu__menubar li.apex-menu__item,
+ul.apex-menu__menubar li > a.apex-menu__link,
+ul.apex-menu__menubar li > button.apex-menu__button {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: none;
+  white-space: nowrap;
+}
+
+.apex-menu__menubar li.apex-menu__item > a {
+  text-decoration: none;
+}
+
+/* `ul.apex-menu__submenu` is not in this list: inheriting the bar's ground
+ * suits items in the bar, but on a gradient region the menu ground is
+ * `transparent` and an inheriting dropdown would float over page content.
+ * The panel's ground is set in css/base/apex-menu-submenu.css. */
+ul.apex-menu__menubar li.apex-menu__item,
+ul.apex-menu__menubar ul.apex-menu__menubar {
+  background-color: inherit;
+}
+
+/* ==========================================================================
+   ACTIVE STATE
+   ========================================================================== */
+
+ul.apex-menu__menubar li > a.is-active,
+ul.apex-menu__menubar li.is-active > a,
+ul.apex-menu__menubar li.is-active > button {
+  font-weight: var(--apex-font-bold);
+}
+
+/* ==========================================================================
+   BASE TRANSITIONS
+   ========================================================================== */
+
+ul.apex-menu__menubar li > a:hover,
+ul.apex-menu__menubar li > button:hover,
+ul.apex-menu__menubar .apex-menu__arrow {
+  transition: all var(--apex-transition);
+}
+
+/* ==========================================================================
+   Z-INDEX LAYERING - Normal regions
+   Base menus placed in non-header, non-nav-primary regions.
+   ========================================================================== */
+
+.apex-menu .apex-menu__inner,
+.apex-menu .apex-menu__inner ul.apex-menu__menubar {
+  position: relative;
+  z-index: var(--apex-menu-z-base);
+}
+
+/* Active menu (mouse OR keyboard) rises above stacked menus */
+.apex-menu .apex-menu__inner:hover,
+.apex-menu .apex-menu__inner:focus-within {
+  z-index: calc(var(--apex-menu-z-base) + 1);
+}
+
+.apex-menu .apex-menu__inner ul.apex-menu__menubar {
+  z-index: calc(var(--apex-menu-z-base) + 10);
+}
+
+.apex-menu .apex-menu__inner ul.apex-menu__menubar > li > ul {
+  z-index: calc(var(--apex-menu-z-base) + 20);
+}
+
+.apex-menu .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul {
+  z-index: calc(var(--apex-menu-z-base) + 30);
+}
+
+.apex-menu .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul > li > ul {
+  z-index: calc(var(--apex-menu-z-base) + 40);
+}
+
+/* ==========================================================================
+   Z-INDEX LAYERING - Nav Primary region
+   Uses theme z-index token for nav-primary layer.
+   ========================================================================== */
+
+.apex-nav-primary .apex-menu .apex-menu__inner {
+  z-index: var(--apex-z-nav-primary);
+}
+
+.apex-nav-primary .apex-menu .apex-menu__inner:hover,
+.apex-nav-primary .apex-menu .apex-menu__inner:focus-within {
+  z-index: calc(var(--apex-z-nav-primary) + 1);
+}
+
+.apex-nav-primary .apex-menu .apex-menu__inner ul.apex-menu__menubar {
+  z-index: calc(var(--apex-z-nav-primary) + 10);
+}
+
+.apex-nav-primary .apex-menu .apex-menu__inner ul.apex-menu__menubar > li > ul {
+  z-index: calc(var(--apex-z-nav-primary) + 20);
+}
+
+.apex-nav-primary .apex-menu .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul {
+  z-index: calc(var(--apex-z-nav-primary) + 30);
+}
+
+.apex-nav-primary .apex-menu .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul > li > ul {
+  z-index: calc(var(--apex-z-nav-primary) + 40);
+}
+
+/* ==========================================================================
+   Z-INDEX LAYERING - Header region
+   Uses theme z-index token for header layer.
+   ========================================================================== */
+
+.apex-overlay-login .apex-menu__inner,
+.apex-overlay-search .apex-menu__inner,
+.apex-page:not(.menu-flipped) .apex-header__inner .apex-menu__inner {
+  z-index: var(--apex-z-header);
+}
+
+.apex-overlay-login .apex-menu__inner:hover,
+.apex-overlay-login .apex-menu__inner:focus-within,
+.apex-overlay-search .apex-menu__inner:hover,
+.apex-overlay-search .apex-menu__inner:focus-within,
+.apex-page:not(.menu-flipped) .apex-header__inner .apex-menu__inner:hover,
+.apex-page:not(.menu-flipped) .apex-header__inner .apex-menu__inner:focus-within {
+  z-index: calc(var(--apex-z-header) + 1);
+}
+
+.apex-overlay-login .apex-menu__inner ul.apex-menu__menubar,
+.apex-overlay-search .apex-menu__inner ul.apex-menu__menubar,
+.apex-page:not(.menu-flipped) .apex-header__inner .apex-menu__inner ul.apex-menu__menubar {
+  z-index: calc(var(--apex-z-header) + 10);
+}
+
+.apex-overlay-login .apex-menu__inner ul.apex-menu__menubar > li > ul,
+.apex-overlay-search .apex-menu__inner ul.apex-menu__menubar > li > ul,
+.apex-page:not(.menu-flipped) .apex-header__inner .apex-menu__inner ul.apex-menu__menubar > li > ul {
+  z-index: calc(var(--apex-z-header) + 20);
+}
+
+.apex-overlay-login .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul,
+.apex-overlay-search .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul,
+.apex-page:not(.menu-flipped) .apex-header__inner .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul {
+  z-index: calc(var(--apex-z-header) + 30);
+}
+
+.apex-overlay-login .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul > li > ul,
+.apex-overlay-search .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul > li > ul,
+.apex-page:not(.menu-flipped) .apex-header__inner .apex-menu__inner ul.apex-menu__menubar > li > ul > li > ul > li > ul {
+  z-index: calc(var(--apex-z-header) + 40);
+}
+
+/* ==========================================================================
+   MENU STYLE - Per-instance color styling via block config
+
+   The block writes the region color variables (--r-menu-*) as inline styles
+   on <nav>, never a private copy: the type stylesheets already read them for
+   the items, so an instance override is a narrower declaration of the same
+   variable.
+
+   These rules exist because the type stylesheets color the items only; the
+   containers (bar, toggle, submenu panels) and SVG icon strokes have no color
+   of their own, so an instance override has to reach them here.
+
+   The [style*="--r-menu-background:"] gate keeps that reach opt-in. The
+   trailing colon matters: without it the selector would also match
+   --r-menu-background-hover and paint the bar with the base color.
+   ========================================================================== */
+
+/* Containers and panels take the instance background.
+   Base paint uses :where() (0,0,0) so type/theme hover rules win without !important. */
+:where(
+  nav.apex-menu[style*="--r-menu-background:"],
+  nav.apex-menu[style*="--r-menu-background:"] .apex-svg-toggle,
+  nav.apex-menu[style*="--r-menu-background:"] .apex-menu__menubar,
+  nav.apex-menu[style*="--r-menu-background:"] .apex-svg-toggle button,
+  nav.apex-menu[style*="--r-menu-background:"] .apex-menu__menubar ul.apex-menu__submenu
+) {
+  background-color: var(--r-menu-background);
+}
+
+/* Hover background on the toggle and on immediate children of li. */
+nav.apex-menu[style*="--r-menu-background-hover:"] .apex-svg-toggle:is(:hover, :focus-within),
+nav.apex-menu[style*="--r-menu-background-hover:"] .apex-svg-toggle:is(:hover, :focus-within) *,
+nav.apex-menu[style*="--r-menu-background-hover:"] .apex-menu__menubar li > a:is(:hover, :focus-visible),
+nav.apex-menu[style*="--r-menu-background-hover:"] .apex-menu__menubar li > button:is(:hover, :focus-visible),
+nav.apex-menu[style*="--r-menu-background-hover:"] .apex-menu__menubar li > button[aria-expanded="true"] {
+  background-color: var(--r-menu-background-hover);
+}
+
+/* The toggle's SVG follows the text color; it is a stroke, not text. The
+   dropdown arrow is filled with currentcolor and follows its span instead. */
+:where(
+  nav.apex-menu[style*="--r-menu-text:"] .apex-svg-toggle button .svg-stroke,
+  nav.apex-menu[style*="--r-menu-text:"] .apex-svg-toggle button path
+) {
+  stroke: var(--r-menu-text);
+}
+
+nav.apex-menu[style*="--r-menu-text:"] .apex-svg-toggle button {
+  border: none;
+}
+
+:where(
+  nav.apex-menu[style*="--r-menu-text:"] ul li span.apex-menu__url-title,
+  nav.apex-menu[style*="--r-menu-text:"] ul li span.apex-menu__url-title--enabled,
+  nav.apex-menu[style*="--r-menu-text:"] ul li span.apex-menu__url-title--disabled,
+  nav.apex-menu[style*="--r-menu-text:"] ul li span.apex-menu__arrow
+) {
+  color: var(--r-menu-text);
+}
+
+/* Hover text, including the arrow's span, so a hovered item changes as a
+   whole rather than only its background. */
+nav.apex-menu[style*="--r-menu-text-hover:"] .apex-menu__menubar li > a:is(:hover, :focus-visible) span,
+nav.apex-menu[style*="--r-menu-text-hover:"] .apex-menu__menubar li > button:is(:hover, :focus-visible) span,
+nav.apex-menu[style*="--r-menu-text-hover:"] .apex-menu__menubar li > button[aria-expanded="true"] span {
+  color: var(--r-menu-text-hover);
+}
+
+/* Typography - always applied, driven by fluid tokens.
+   Block config inline styles override the variables automatically. */
+nav.apex-menu ul li span.apex-menu__url-title,
+nav.apex-menu ul li span.apex-menu__url-title--enabled,
+nav.apex-menu ul li span.apex-menu__url-title--disabled {
+  font-size: var(--apex-menu-font-size);
+  line-height: var(--apex-menu-line-height);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  ul.apex-menu__menubar li > a:hover,
+  ul.apex-menu__menubar li > button:hover,
+  ul.apex-menu__menubar .apex-menu__arrow {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print-specific styles in this file. */
+}
+
+
+} /* end @layer apex.components */

@@ -1,0 +1,142 @@
+# Schema for APEX Overlay Search theme settings.
+# These settings extend the theme settings schema directly.
+#
+# Every default_value literal below MUST match the corresponding constant on
+# \Drupal\apex_overlay_search\ApexOverlaySearchDefaults (the single source of
+# truth). This is enforced by OverlaySearchDefaultsDriftTest.
+
+apex_apex_overlay_search.theme_settings:
+  type: mapping
+  mapping:
+    # Trigger settings.
+    overlay_search__use_default_trigger:
+      type: boolean
+      label: 'Use default search trigger button'
+      default_value: true
+    overlay_search__custom_triggers:
+      type: string
+      label: 'Custom trigger selectors'
+      default_value: ''
+      constraints:
+        Length:
+          max: 512
+    overlay_search__trigger_svg:
+      type: string
+      label: 'Custom SVG icon for trigger button'
+      default_value: ''
+
+    # Behavior settings.
+    overlay_search__animation_duration:
+      type: integer
+      label: 'Animation duration in milliseconds'
+      default_value: 300
+      constraints:
+        Range:
+          min: 0
+          max: 2000
+    overlay_search__close_on_escape:
+      type: boolean
+      label: 'Close on Escape key'
+      default_value: true
+    overlay_search__close_on_outside_click:
+      type: boolean
+      label: 'Close on outside click'
+      default_value: true
+
+    # Accessibility settings.
+    overlay_search__focus_trap:
+      type: boolean
+      label: 'Enable focus trap'
+      default_value: true
+    overlay_search__announce_to_screen_readers:
+      type: boolean
+      label: 'Announce to screen readers'
+      default_value: true
+    overlay_search__return_focus_on_close:
+      type: boolean
+      label: 'Return focus on close'
+      default_value: true
+    overlay_search__auto_focus_input:
+      type: boolean
+      label: 'Auto-focus search input'
+      default_value: true
+
+    # Layout settings.
+    #
+    # Every Range is pinned to ApexOverlaySearchDefaults::PX_RANGES by
+    # OverlaySearchDefaultsDriftTest and is the union across units (the rem
+    # minimum and the px maximum): a schema constraint cannot see the sibling
+    # _unit key, so it must admit every value either unit can hold. Do not
+    # copy apex_width's px pair; it is safe there only because its minima are
+    # 0, whereas 1100px stored as 68.75rem would fail a min of 100. The
+    # unit-aware gate is DimensionValueValidator on the settings form, and the
+    # render path clamps again.
+    overlay_search__content_max_width_value:
+      type: float
+      label: 'Content max width value'
+      default_value: 1100.0
+      constraints:
+        Range:
+          min: 6.25
+          max: 2000
+    overlay_search__content_max_width_unit:
+      type: string
+      label: 'Content max width unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    overlay_search__content_max_height_value:
+      type: float
+      label: 'Content max height value'
+      default_value: 500.0
+      constraints:
+        Range:
+          min: 6.25
+          max: 2000
+    overlay_search__content_max_height_unit:
+      type: string
+      label: 'Content max height unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+    overlay_search__content_margin_top_value:
+      type: float
+      label: 'Content margin top value'
+      default_value: 74.0
+      constraints:
+        Range:
+          min: 4.625
+          max: 500
+    overlay_search__content_margin_top_unit:
+      type: string
+      label: 'Content margin top unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Advanced settings.
+    overlay_search__z_index:
+      type: integer
+      label: 'Z-index'
+      default_value: 5000
+      constraints:
+        Range:
+          min: 1
+          max: 99999
+    overlay_search__background_opacity:
+      type: integer
+      label: 'Background opacity'
+      default_value: 100
+      constraints:
+        Range:
+          min: 0
+          max: 100

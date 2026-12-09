@@ -1,0 +1,405 @@
+/**
+ * @file
+ * APEX Form - Field display layout system.
+ *
+ * All 8 combinations of label position x items direction, which core does
+ * not offer for multiple field items. Classes come from
+ * FieldDisplayClassBuilder: a base class, one label-position class, one
+ * items-direction class, combo overrides (label x items), and inline-only
+ * separator classes.
+ *
+ * @package Drupal\apex_form
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   CSS Custom Properties (Field Display Tokens)
+   ========================================================================== */
+
+.apex-field {
+  --apex-field-gap: var(--apex-space-2xs);
+  --apex-field-label-width: auto;
+  --apex-field-label-font-weight: var(--apex-font-bold);
+  --apex-field-separator-spacing: 0.35em;
+
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.apex-field .field__label {
+  font-weight: var(--apex-field-label-font-weight);
+  margin-block-end: var(--apex-field-gap);
+}
+
+.apex-field .field__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0 var(--apex-field-gap);
+  max-inline-size: 100%;
+}
+
+.apex-field .field__item {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* --- Label position: Above (default) ---
+   Label stacks above items with gap. No special layout needed. */
+.apex-field--label-above .field__label {
+  margin-block-end: var(--apex-field-gap);
+}
+
+/* --- Label position: Inline ---
+   Label sits beside items on the same line. */
+.apex-field--label-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-field-gap);
+  align-items: baseline;
+}
+
+.apex-field--label-inline .field__label {
+  flex: 0 0 auto;
+  margin-block-end: 0;
+  white-space: nowrap;
+}
+
+.apex-field--label-inline .field__label::after {
+  content: ":";
+}
+
+/* Basis 0, not auto: an auto basis is the items' full one-line width, so
+   many items (or one long value) wrapped below the label instead of beside
+   it. With 0 they take the room beside the label and wrap inside it. A
+   single value has no items wrapper; its item is the flex child. */
+.apex-field--label-inline .field__items,
+.apex-field--label-inline > .field__item {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+/* --- Label position: Hidden ---
+   Label not rendered. Items take full width. */
+.apex-field--label-hidden .field__label {
+  display: none;
+}
+
+/* --- Label position: Visually Hidden ---
+   Label hidden visually but accessible to screen readers. */
+.apex-field--label-vhidden .field__label {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   2. Items Direction: Stacked (Default)
+   Items flow vertically. Base .apex-field .field__items already provides
+   this as the default (flex-direction: column with gap).
+   This class exists for explicitness and specificity when needed.
+
+   A stack of links is a stack of tap targets (WCAG 2.5.8), and this module
+   is the only emitter of the class, so it owns the spacing. Two parts, both
+   from apex_theme's tokens and never from a line height (the same field
+   may hold prose that keeps the owner's typography setting):
+   - the row gap, --apex-stacked-link-row-gap, adds only what one line
+     leaves short of --apex-target-spacing-min (24px);
+   - an item holding a link is at least that tall, so a link sits in its
+     own 24px band even where the items are not a flex stack.
+   Both are doubled because field.html.twig puts `.field__items` (label
+   hidden, several items) or `.field__item` (label hidden, one item) on the
+   field wrapper itself, and on a child otherwise.
+   ========================================================================== */
+
+.apex-field--items-stacked.field__items,
+.apex-field--items-stacked .field__items {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--apex-stacked-link-row-gap);
+  column-gap: var(--apex-field-gap);
+}
+
+.apex-field--items-stacked.field__item:has(a),
+.apex-field--items-stacked .field__item:has(a) {
+  min-block-size: var(--apex-target-spacing-min);
+}
+
+/* ==========================================================================
+   3. Items Direction: Inline
+   Items flow horizontally with wrapping.
+   ========================================================================== */
+
+.apex-field--items-inline .field__items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--apex-field-gap);
+  align-items: baseline;
+}
+
+/* ==========================================================================
+   4. COMBO: Label Above + Items Inline
+   +---------------------------------+
+   | Tags                            |
+   | ----------------                |
+   | Drupal  PHP  CSS  JavaScript    |
+   +---------------------------------+
+   ========================================================================== */
+
+.apex-field--label-above-items-inline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-field-gap);
+}
+
+.apex-field--label-above-items-inline .field__label {
+  flex: 0 0 auto;
+  margin-block-end: 0;
+}
+
+.apex-field--label-above-items-inline .field__items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--apex-field-gap);
+  align-items: baseline;
+}
+
+/* ==========================================================================
+   5. COMBO: Label Inline + Items Stacked
+   +---------------------------------+
+   | Tags:  Drupal                   |
+   |        PHP                      |
+   |        CSS                      |
+   +---------------------------------+
+   Overrides the base label-inline flex layout with CSS Grid so label
+   aligns with first item and items stack vertically beside the label.
+   ========================================================================== */
+
+.apex-field--label-inline-items-stacked {
+  display: grid;
+  grid-template-columns: var(--apex-field-label-width, auto) 1fr;
+  gap: 0 var(--apex-field-gap);
+  align-items: start;
+  flex-wrap: unset;
+}
+
+.apex-field--label-inline-items-stacked > * {
+  min-inline-size: 0;
+}
+
+.apex-field--label-inline-items-stacked .field__label {
+  grid-column: 1;
+  grid-row: 1;
+  margin-block-end: 0;
+  padding-block-start: 0;
+  white-space: nowrap;
+}
+
+.apex-field--label-inline-items-stacked .field__label::after {
+  content: ":";
+}
+
+.apex-field--label-inline-items-stacked .field__items {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  /* Same tap-target row gap as section 2: this later rule would otherwise
+     reset it to 0 for a label-inline stack. */
+  row-gap: var(--apex-stacked-link-row-gap);
+  column-gap: var(--apex-field-gap);
+}
+
+/* ==========================================================================
+   6. COMBO: Label Inline + Items Inline
+   +---------------------------------+
+   | Tags: Drupal  PHP  CSS          |
+   +---------------------------------+
+   The most requested layout. Everything flows on one line with wrapping.
+   ========================================================================== */
+
+.apex-field--label-inline-items-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-field-gap);
+  align-items: baseline;
+}
+
+.apex-field--label-inline-items-inline .field__label {
+  flex: 0 0 auto;
+  margin-block-end: 0;
+  white-space: nowrap;
+}
+
+.apex-field--label-inline-items-inline .field__label::after {
+  content: ":";
+}
+
+.apex-field--label-inline-items-inline .field__items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--apex-field-gap);
+  align-items: baseline;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+/* ==========================================================================
+   7. COMBO: Label Hidden + Items Inline
+   +---------------------------------+
+   | Drupal  PHP  CSS  JavaScript    |
+   +---------------------------------+
+   ========================================================================== */
+
+/* With the label hidden, field.html.twig (core's and apex_theme's) puts
+   `field__items` on the field element itself, so this is a compound selector,
+   not a descendant one. */
+.apex-field--label-hidden-items-inline.field__items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--apex-field-gap);
+  align-items: baseline;
+}
+
+/* ==========================================================================
+   8. COMBO: Label Visually Hidden + Items Inline
+   Same layout as hidden but label remains accessible to screen readers.
+   ========================================================================== */
+
+.apex-field--label-vhidden-items-inline .field__items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--apex-field-gap);
+  align-items: baseline;
+}
+
+/* ==========================================================================
+   Separators
+   Applied via ::after pseudo-element on each item except the last.
+   Only effective when items are inline.
+   ========================================================================== */
+
+/* --- Comma separator --- */
+.apex-field--separator-comma .field__item:not(:last-child)::after {
+  content: ",";
+  margin-inline-start: var(--apex-field-separator-spacing);
+}
+
+/* --- Pipe separator --- */
+.apex-field--separator-pipe .field__item:not(:last-child)::after {
+  content: "|";
+  margin-inline-start: var(--apex-field-separator-spacing);
+  margin-inline-end: var(--apex-field-separator-spacing);
+  opacity: var(--apex-opacity-disabled);
+}
+
+/* --- Bullet separator --- */
+.apex-field--separator-bullet .field__item:not(:last-child)::after {
+  content: ".";
+  margin-inline-start: var(--apex-field-separator-spacing);
+  margin-inline-end: var(--apex-field-separator-spacing);
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* --- Slash separator --- */
+.apex-field--separator-slash .field__item:not(:last-child)::after {
+  content: "/";
+  margin-inline-start: var(--apex-field-separator-spacing);
+  margin-inline-end: var(--apex-field-separator-spacing);
+  opacity: var(--apex-opacity-disabled);
+}
+
+/* ==========================================================================
+   Field Type Specific Adjustments
+   Some field types need additional layout tweaks.
+   ========================================================================== */
+
+/**
+ * Image fields - inline items become a gallery grid.
+ */
+.apex-field--items-inline .field__item img {
+  block-size: auto;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+/**
+ * Link fields inline - ensure links have proper spacing.
+ */
+.apex-field--items-inline .field__item a {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Container Query - Responsive Field Layout
+   Stacks inline labels when the region is narrow.
+   ========================================================================== */
+
+@container apex-region (max-width: 19.9988rem) {
+  /* Force stacked on narrow regions for all label-inline variants. */
+  .apex-field--label-inline,
+  .apex-field--label-inline-items-inline,
+  .apex-field--label-inline-items-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: var(--apex-field-gap);
+  }
+
+  .apex-field--label-inline .field__label,
+  .apex-field--label-inline-items-inline .field__label,
+  .apex-field--label-inline-items-stacked .field__label {
+    white-space: normal;
+  }
+
+  .apex-field--label-inline .field__label::after,
+  .apex-field--label-inline-items-inline .field__label::after,
+  .apex-field--label-inline-items-stacked .field__label::after {
+    content: none;
+  }
+
+  .apex-field--label-inline-items-stacked .field__items {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Field display uses no transitions - placeholder for compliance. */
+}
+
+@media (prefers-contrast: more) {
+  .apex-field .field__label {
+    font-weight: var(--apex-font-bold);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-field--separator-pipe .field__item:not(:last-child)::after,
+  .apex-field--separator-bullet .field__item:not(:last-child)::after,
+  .apex-field--separator-slash .field__item:not(:last-child)::after {
+    opacity: 1;
+    color: CanvasText;
+  }
+}
+
+@media print {
+  .apex-field--separator-pipe .field__item:not(:last-child)::after,
+  .apex-field--separator-bullet .field__item:not(:last-child)::after,
+  .apex-field--separator-slash .field__item:not(:last-child)::after {
+    opacity: 1;
+  }
+}
+} /* end @layer apex.components */

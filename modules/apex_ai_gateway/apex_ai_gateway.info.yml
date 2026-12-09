@@ -1,0 +1,18 @@
+name: 'APEX AI Gateway'
+type: module
+description: 'Connects the APEX design system to Claude or OpenAI with your own key. Provides no user-facing feature on its own: other APEX modules detect it and light up their AI options when it is installed and keyed.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+# Only the parent: an optional add-on must not depend on what it augments.
+# Consumers use it optionally, via '@?apex_ai_gateway.gateway'.
+dependencies:
+  - apex:apex
+
+configure: apex_ai_gateway.settings
+
+# The Key module is required to configure a provider:
+# AiSettingsForm::buildForm() returns an error when `key` is absent. It is not
+# a `dependencies:` entry, since that would force the download on every APEX
+# site; the parent's composer.json `suggest` lists it instead.

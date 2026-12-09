@@ -1,0 +1,7 @@
+# Lets the opening hours notes be translated when core's config_translation
+# module is on; without it this file is ignored.
+apex_widgets.opening_hours:
+  title: 'Opening hours'
+  base_route_name: apex_widgets.opening_hours
+  names:
+    - apex_widgets.opening_hours

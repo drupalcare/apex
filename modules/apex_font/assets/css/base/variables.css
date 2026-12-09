@@ -1,0 +1,66 @@
+/**
+ * @file
+ * APEX Font CSS Custom Properties (Variables).
+ *
+ * Defines default font-family variables for the APEX theme system.
+ * These variables are overridden by font-specific CSS files when loaded.
+ *
+ * Variable naming convention:
+ * --apex-font-{category}: Font family for that category
+ *
+ * Categories:
+ * - global: Applied to body, inherits to all elements
+ * - heading: Applied to h1, h2, h3
+ * - site-name: Applied to site branding text
+ * - title: Applied to main page title
+ * - special: Available via utility class only
+ */
+
+@layer apex.tokens {
+:root {
+  /* Default system font stack - used when no font is selected */
+  --apex-font-system: system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+
+  /* Global site font - applied to body, inherits everywhere */
+  --apex-font-global: var(--apex-font-system);
+  --apex-font-global-fallback: sans-serif;
+
+  /* Heading font - applied to h1, h2, h3 */
+  --apex-font-heading: inherit;
+  --apex-font-heading-fallback: sans-serif;
+
+  /* Site name font - applied to site branding */
+  --apex-font-site-name: inherit;
+  --apex-font-site-name-fallback: sans-serif;
+
+  /* Page title font - applied to main page title */
+  --apex-font-title: inherit;
+  --apex-font-title-fallback: sans-serif;
+
+  /* Special font - only available via utility class */
+  --apex-font-special: inherit;
+  --apex-font-special-fallback: sans-serif;
+
+  /* Body letter spacing - set dynamically per selected global font */
+  --apex-font-body-spacing: normal;
+
+  /* Heading letter spacing - set dynamically per selected heading font */
+  --apex-font-heading-spacing: normal;
+
+  /* Site name letter spacing - set dynamically per selected site-name font */
+  --apex-font-site-name-spacing: normal;
+
+  /* Title letter spacing - set dynamically per selected title font */
+  --apex-font-title-spacing: normal;
+
+  /* Heading font weight */
+  --apex-font-heading-weight: 700;
+
+  /*
+   * --apex-font-lh-adjust is NOT declared here: apex_theme owns its default
+   * (1, in @layer apex.tokens) and FontTypographyBuilder writes the
+   * x-height-derived value only when a global font defines one.
+   */
+}
+
+} /* end @layer apex.tokens */

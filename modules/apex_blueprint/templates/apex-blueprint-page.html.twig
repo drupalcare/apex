@@ -1,0 +1,144 @@
+{#
+/**
+ * @file
+ * The public blueprint page: a complete, standalone HTML document.
+ *
+ * Rendered in isolation by BlueprintPageController, so none of the site's
+ * theme, regions, blocks, menus, toolbar or scripts are in it. It links only
+ * the design tokens, the active color scheme and the APEX parent's shared
+ * css/standalone/standalone-page.css.
+ *
+ * Each container stacks into one column below its own breakpoint, exactly as
+ * the real layout does (LayoutCssGenerator): the media queries are written
+ * here from each container's real setting, in rem, because a media query
+ * cannot read a custom property.
+ *
+ * Available variables:
+ * - site_name: The site's name.
+ * - langcode, direction: The document's language and direction.
+ * - style sheets: URLs to link, in order.
+ * - head: description, canonical, logo, favicon and json_ld (pre-escaped
+ *   JSON) for search engines and social cards.
+ * - region_count: How many regions the page shows.
+ * - apex_url: The APEX project page, credited in the footer. rel="nofollow":
+ *   a link repeated on every site that turns this page on is the kind of
+ *   template link Google treats as a link scheme when it passes ranking.
+ * - shared_features: Feature lines every region has, listed once; they are
+ *   removed from each region's own list.
+ * - page: The frame region, with `id`, `label` and `selectors`.
+ * - sections: Top-level regions and containers in page order. Each has `id`,
+ *   `kind` ('region' or 'container'), `label`, `purpose`, `features`
+ *   (translated lines, only for settings this site really has). A container
+ *   also has `breakpoint` (px) and `regions`.
+ *
+ * @see \Drupal\apex_blueprint\Service\Blueprint\BlueprintModelInterface
+ *
+ * cspell:ignore minmax
+ */
+#}
+{# level: the heading level of the box label, 2 for a region on its own and 3 for a region inside a container (the container's label is the h2). #}
+{% macro box(region = {}, level = 3) %}
+  <article class="bp-box" data-region="{{ region.id }}">
+    <h{{ level }} class="bp-box__label">{{ region.label }}</h{{ level }}>
+    {% if region.purpose %}
+      <p class="bp-box__purpose">{{ region.purpose }}</p>
+    {% endif %}
+    {% if region.examples %}
+      <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'For example:'|t }}</span> {{ region.examples }}</p>
+    {% endif %}
+    {% if region.features %}
+      <ul class="bp-chips" aria-label="{{ 'What it can do'|t }}">
+        {% for feature in region.features %}
+          <li class="bp-chip">{{ feature }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </article>
+{% endmacro %}
+{% import _self as bp %}
+{% set overlays = sections|filter(s => s.id starts with 'overlay_') %}
+{% set rows = sections|filter(s => not (s.id starts with 'overlay_')) %}
+<!DOCTYPE html>
+<html lang="{{ langcode }}" dir="{{ direction }}">
+<head>
+{{ include('@apex/apex-standalone-head.html.twig', {title: 'Page blueprint'|t ~ ' · ' ~ site_name, site_name: site_name, langcode: langcode, head: head, stylesheets: stylesheets}, false) }}
+  <style>
+    {% for s in rows|filter(s => s.kind == 'container') %}
+      @media (min-width: {{ (s.breakpoint / 16)|round(4) }}rem) {
+        .bp-container--{{ s.id|clean_class }} > .bp-grid { grid-template-columns: var(--apex-blueprint-columns); }
+      }
+    {% endfor %}
+  </style>
+</head>
+<body class="bp" data-region="{{ page.id }}">
+  <a href="#main-content" class="bp-skip-link">{{ 'Skip to main content'|t }}</a>
+  <header class="bp-hero">
+    <p class="bp-hero__eyebrow">{{ 'Page blueprint'|t }}</p>
+    <h1 class="bp-hero__title">{{ site_name }}</h1>
+    <p class="bp-hero__lead">{{ 'Every page on this site is built from these @count regions. Each one has its own colors, layout and behavior, and none of it needs code.'|t({'@count': region_count}) }}</p>
+    {% if shared_features %}
+      <div class="bp-shared">
+        <p class="bp-shared__label">{{ 'Every region can have'|t }}</p>
+        <ul class="bp-chips bp-chips--shared">
+          {% for feature in shared_features %}
+            <li class="bp-chip">{{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </header>
+
+  <main id="main-content" class="bp-window" tabindex="-1" aria-label="{{ 'The page, region by region'|t }}">
+    <div class="bp-window__bar" aria-hidden="true">
+      <span class="bp-window__dot"></span><span class="bp-window__dot"></span><span class="bp-window__dot"></span>
+    </div>
+
+    <div class="bp-page">
+      {% if overlays %}
+        <ul class="bp-overlays" aria-label="{{ 'Overlays'|t }}">
+          {% for overlay in overlays %}
+            <li class="bp-overlay" data-region="{{ overlay.id }}">
+              <span class="bp-overlay__label">{{ overlay.label }}</span>
+              {% if overlay.purpose %}<span class="bp-overlay__purpose">{{ overlay.purpose }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% for s in rows %}
+        {% if s.kind == 'container' %}
+          {% set count = s.regions|length %}
+          {% set columns = s.id == 'main_container' and count == 3
+            ? 'minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)'
+            : 'repeat(' ~ count ~ ', minmax(0, 1fr))' %}
+          <section class="bp-container bp-container--{{ s.id|clean_class }}" data-region="{{ s.id }}" aria-labelledby="bp-{{ s.id|clean_class }}">
+            <div class="bp-container__head">
+              <h2 class="bp-container__label" id="bp-{{ s.id|clean_class }}">{{ s.label }}</h2>
+              <span class="bp-container__breakpoint">{{ 'Stacks below @width px'|t({'@width': s.breakpoint}) }}</span>
+            </div>
+            {% if s.features %}
+              <ul class="bp-chips bp-chips--container" aria-label="{{ 'What it can do'|t }}">
+                {% for feature in s.features %}
+                  <li class="bp-chip">{{ feature }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            <div class="bp-grid" style="--apex-blueprint-columns: {{ columns }}">
+              {% for region in s.regions %}
+                {{ bp.box(region) }}
+              {% endfor %}
+            </div>
+          </section>
+        {% else %}
+          {{ bp.box(s, 2) }}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </main>
+
+  <footer class="bp-foot">
+    <p>{{ 'Resize this window: each row stacks into one column at its own width, exactly as the site does.'|t }}</p>
+    <p class="bp-foot__credit">{{ 'Built with the'|t }} <a href="{{ apex_url }}" rel="nofollow noopener" target="_blank">{{ 'APEX design system'|t }}</a></p>
+  </footer>
+</body>
+</html>

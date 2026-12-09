@@ -1,0 +1,31 @@
+# APEX A11y module libraries.
+
+skip-links:
+  css:
+    component:
+      css/skip-links.css: {}
+  js:
+    js/skip-links.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# Feature: Broken image placeholder
+broken-images:
+  css:
+    component:
+      css/broken-images.css: {}
+  js:
+    js/broken-images.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/drupalSettings
+    - core/once
+
+# WCAG AAA opt-in bundle (tap sizes, thicker focus ring). Attached by
+# ApexA11yHooks::pageAttachments only when `a11y__aaa_on` is true.
+aaa:
+  css:
+    component:
+      css/apex-a11y-aaa.css: {}

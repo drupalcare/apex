@@ -1,0 +1,20 @@
+/**
+ * @file
+ * londrina-outline - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Londrina Outline';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.londrina-outline {
+  font-family: 'Londrina Outline', var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

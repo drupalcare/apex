@@ -1,0 +1,36 @@
+services:
+  logger.channel.apex_breadcrumb:
+    parent: logger.channel_base
+    arguments: ['apex_breadcrumb']
+
+  apex_breadcrumb.breadcrumb_builder:
+    class: Drupal\apex_breadcrumb\Breadcrumb\ApexBreadcrumbBuilder
+    arguments:
+      - '@theme.manager'
+      - '@title_resolver'
+      - '@request_stack'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@logger.channel.apex_breadcrumb'
+      - '@system.breadcrumb.default'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      # Just above core's fallback (0), so any other builder a site adds wins.
+      - { name: breadcrumb_builder, priority: 1 }
+
+  # Theme settings form subscriber — adds breadcrumb options to the form.
+  apex_breadcrumb.theme_settings_subscriber:
+    class: Drupal\apex_breadcrumb\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_breadcrumb.feature_provider:
+    class: Drupal\apex_breadcrumb\Feature\ApexBreadcrumbFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

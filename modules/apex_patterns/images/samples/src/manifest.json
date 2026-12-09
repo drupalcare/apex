@@ -1,0 +1,110 @@
+{
+  "sample-landscape-1.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "design": "waves",
+    "svg": "sample-landscape-1.svg",
+    "brand_box": [
+      663,
+      514,
+      1260.4599882749524,
+      582.625
+    ]
+  },
+  "sample-landscape-2.jpg": {
+    "width": 1920,
+    "height": 823,
+    "design": "bubbles",
+    "svg": "sample-landscape-2.svg",
+    "brand_box": [
+      728,
+      390,
+      1195.3577686582962,
+      445.15277777777777
+    ]
+  },
+  "sample-detail-1.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "design": "hexagons",
+    "svg": "sample-detail-1.svg",
+    "brand_box": [
+      566,
+      686,
+      1358.6133176999365,
+      774.8333333333334
+    ]
+  },
+  "sample-square-1.jpg": {
+    "width": 1920,
+    "height": 1920,
+    "design": "bubbles",
+    "svg": "sample-square-1.svg",
+    "brand_box": [
+      429,
+      916,
+      1494.8279788949144,
+      1033.125
+    ]
+  },
+  "sample-portrait-1.jpg": {
+    "width": 1440,
+    "height": 1920,
+    "design": "waves",
+    "svg": "sample-portrait-1.svg",
+    "brand_box": [
+      326,
+      926,
+      1118.6133176999365,
+      1014.8333333333334
+    ]
+  },
+  "sample-person-1.jpg": {
+    "width": 1920,
+    "height": 1920,
+    "design": "hexagons",
+    "svg": "sample-person-1.svg",
+    "brand_box": [
+      429,
+      916,
+      1494.8279788949144,
+      1033.125
+    ]
+  },
+  "sample-portrait-2.jpg": {
+    "width": 1440,
+    "height": 1920,
+    "design": "hexagons",
+    "svg": "sample-portrait-2.svg",
+    "brand_box": [
+      326,
+      926,
+      1118.6133176999365,
+      1014.8333333333334
+    ]
+  },
+  "sample-portrait-3.jpg": {
+    "width": 1440,
+    "height": 1920,
+    "design": "bubbles",
+    "svg": "sample-portrait-3.svg",
+    "brand_box": [
+      326,
+      926,
+      1118.6133176999365,
+      1014.8333333333334
+    ]
+  },
+  "sample-landscape-3.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "design": "hexagons",
+    "svg": "sample-landscape-3.svg",
+    "brand_box": [
+      663,
+      514,
+      1260.4599882749524,
+      582.625
+    ]
+  }
+}

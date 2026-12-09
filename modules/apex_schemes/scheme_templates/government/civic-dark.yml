@@ -1,0 +1,24 @@
+# Civic Dark — government
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: civic-dark
+name: 'Civic Dark'
+category: government
+description: |
+  Indigo headings, sky blue links and a gold button.
+
+curator:
+  palette:
+    primary:       '#342d69'   # indigo — headings, ground tint
+    secondary:     '#009fac'   # sky blue — links
+    accent:        '#da9e3f'   # gold — buttons
+    ink_light:     '#ededf8'   # ink on dark grounds
+    ink_dark:      '#1a1a23'   # ink on light grounds
+
+  tags:
+    mood: ['formal', 'quiet']
+    style: ['institutional']
+    saturation: ['muted']
+    use_case: ['government', 'agency']

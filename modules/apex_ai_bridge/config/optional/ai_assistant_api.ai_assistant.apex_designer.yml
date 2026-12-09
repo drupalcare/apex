@@ -1,0 +1,59 @@
+langcode: en
+status: true
+
+# Deliberately sparse: only keys `AiAssistant::config_export` declares in both
+# ai 1.4.x and 1.5.x, since a key the installed entity does not know is
+# silently dropped on install. `allow_history` is a mode string in 1.4 and a
+# chat-memory plugin id in 1.5, so chat history is left to the site.
+# AssistantConfigKeyDriftTest pins this file against the installed entity.
+
+# `config` for the agent (the assistant cannot work without it); the
+# `enforced.module` records ownership so both go when apex_ai_bridge is
+# uninstalled.
+dependencies:
+  config:
+    - ai_agents.ai_agent.apex_designer
+  enforced:
+    module:
+      - apex_ai_bridge
+
+id: apex_designer
+label: 'APEX Designer'
+description: 'Ask about how this site looks. Reads the live APEX design system — regions, color scheme, typography, contrast.'
+
+# `__default__` is a sentinel AiAssistantApiRunner.php:754 checks for: it
+# resolves the site's own chat provider, so no vendor is baked in. With
+# nothing configured the runner returns an empty array (:756-758).
+llm_provider: __default__
+llm_model: ''
+llm_configuration: {  }
+
+# The tools live on the agent, not here: `actions_enabled` is a different
+# plugin type (Plugin/AiAssistantAction, not Plugin/AiFunctionCall).
+#   ai_chatbot block -> this assistant -> ai_agent -> FunctionCall tools.
+ai_agent: apex_designer
+actions_enabled: {  }
+use_function_calling: true
+
+system_prompt: ''
+pre_action_prompt: ''
+instructions: ''
+error_message: 'Something went wrong reaching the AI provider. The details are in the log.'
+specific_error_messages: {  }
+
+# Locked to administrators: an empty map is read as "all roles allowed"
+# (AiAssistantForm.php:423), and userHasAccess() runs just before the provider
+# call (AiAssistantApiRunner.php:407), so this stands between an account and a
+# paid request. The shape is `role_id => role_id` because userHasAccess()
+# calls hasRole() on the key; a YAML sequence would match nobody.
+#
+# `administrator` is not in dependencies.config: it ships only in some
+# profiles, and an unmet dependency would fail the install. Without the role
+# the lock fails closed to uid 1. Pinned by ShippedAssistantRoleLockTest.
+roles:
+  administrator: administrator
+
+# Empty: a non-nullable string in ai 1.4 (the entity fails to construct
+# without the key) and a chat-memory plugin id in 1.5, so any value is wrong
+# on one of them. Chat history is the site's choice.
+allow_history: ''

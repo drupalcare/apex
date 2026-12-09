@@ -1,0 +1,103 @@
+/**
+ * @file
+ * File extension icon styles for APEX display.
+ *
+ * Displays SVG file type icons next to file links using a single CSS
+ * custom property (--apex-file-icon) set by JavaScript. Supports 70+
+ * file types. Token-driven sizing and spacing.
+ *
+ * Icons: https://iconduck.com/sets/svg-file-type-icons
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.layout {
+
+/* ==========================================================================
+   FILE EXTENSION ICONS
+   ========================================================================== */
+
+/**
+ * Base file element - icon via CSS custom property set by JS.
+ *
+ * The JS sets --apex-file-icon: url(...) per element based on extension.
+ * This single rule handles all 70+ file types without individual selectors.
+ */
+.apex-display-file[style*="--apex-file-icon"] {
+  display: inline-block;
+  min-block-size: var(--apex-px24);
+  padding-inline-start: var(--apex-px32);
+  background-image: var(--apex-file-icon);
+  background-repeat: no-repeat;
+  /* Physical keywords, paired with the [dir="rtl"] rule below, because
+     `background-position` has no logical keyword any browser accepts —
+     `CSS.supports('background-position', 'inline-start center')` is false, so
+     a logical value here is dropped and the icon falls back to `0% 0%`. */
+  background-position: left center;
+  background-size: var(--apex-px24) var(--apex-px24);
+}
+
+/**
+ * RTL adjustment - icon position.
+ */
+[dir="rtl"] .apex-display-file[style*="--apex-file-icon"] {
+  background-position: right center;
+  padding-inline-start: 0;
+  padding-inline-end: var(--apex-px32);
+}
+
+/**
+ * Spacing between file items.
+ */
+.field--type-file .field__items .field__item {
+  margin-block-end: var(--apex-px8);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - no animation needed (static icons).
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-display-file[style*="--apex-file-icon"] {
+    /* Static content - no transitions to disable. */
+  }
+}
+
+/**
+ * High contrast mode - ensure icon visibility.
+ */
+@media (prefers-contrast: more) {
+  .apex-display-file[style*="--apex-file-icon"] {
+    background-size: var(--apex-px24) var(--apex-px24);
+  }
+}
+
+/**
+ * Forced colors mode - icons may not render, show fallback text.
+ */
+@media (forced-colors: active) {
+  .apex-display-file[style*="--apex-file-icon"] {
+    padding-inline-start: 0;
+    background-image: none;
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+/**
+ * Print - hide decorative icons to save ink.
+ */
+@media print {
+  .apex-display-file[style*="--apex-file-icon"] {
+    padding-inline-start: 0;
+    background-image: none;
+  }
+}
+
+} /* end @layer apex.layout */

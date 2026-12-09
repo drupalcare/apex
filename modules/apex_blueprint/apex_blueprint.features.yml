@@ -1,0 +1,6 @@
+category: foundation_and_platform
+docs: 'https://docs.flashwebcenter.com/apex-theme/design-tokens-reference'
+features:
+  - id: page_blueprint
+    label: 'Page structure blueprint'
+    description: 'A standalone page at /apex/blueprint that maps the theme regions and the structure of a page.'

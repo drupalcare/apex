@@ -1,0 +1,24 @@
+# APEX Display module libraries.
+
+# Feature: File extension icons (70+ SVG file type icons)
+file-extensions:
+  css:
+    component:
+      css/file-extensions.css: {}
+  js:
+    js/file-extensions.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings
+
+# Feature: Clickable image detection
+clickable-images:
+  css:
+    component:
+      css/clickable-images.css: {}
+  js:
+    js/clickable-images.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

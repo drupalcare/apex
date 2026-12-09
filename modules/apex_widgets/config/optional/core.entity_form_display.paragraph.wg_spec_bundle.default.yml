@@ -1,0 +1,51 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_spec_bundle.wg_content_spec_items
+    - field.field.paragraph.wg_spec_bundle.wg_content_spec_note
+    - field.field.paragraph.wg_spec_bundle.wg_content_spec_title
+    - paragraphs.paragraphs_type.wg_spec_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_spec_bundle.default
+targetEntityType: paragraph
+bundle: wg_spec_bundle
+mode: default
+content:
+  wg_content_spec_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_spec_items:
+    type: wg_definition_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_spec_note:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

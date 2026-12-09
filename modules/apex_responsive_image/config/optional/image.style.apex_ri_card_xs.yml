@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_card_xs
+label: 'APEX Card XS 480x320'
+effects:
+  cf3d6e46-9adf-4536-b656-34873165a634:
+    uuid: cf3d6e46-9adf-4536-b656-34873165a634
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  8395d4df-a4aa-40c4-99ca-3576bbc54810:
+    uuid: 8395d4df-a4aa-40c4-99ca-3576bbc54810
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 480
+      height: 320
+      anchor: center-center

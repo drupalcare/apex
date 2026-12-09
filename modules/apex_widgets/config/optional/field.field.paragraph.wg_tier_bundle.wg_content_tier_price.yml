@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_tier_price
+    - paragraphs.paragraphs_type.wg_tier_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_tier_bundle.wg_content_tier_price
+field_name: wg_content_tier_price
+entity_type: paragraph
+bundle: wg_tier_bundle
+label: Price
+description: 'The price as it should read, for example $29 or Free.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

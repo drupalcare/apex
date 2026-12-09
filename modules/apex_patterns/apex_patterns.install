@@ -1,0 +1,191 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall steps for APEX Patterns.
+ *
+ * The library page shows each pattern filled with sample pictures. Those
+ * pictures ship in images/samples/ and are listed once, in data/samples.json.
+ * Installing copies them into SampleContentInterface::SAMPLE_DIRECTORY as
+ * permanent files used by this module; uninstalling deletes them. The page
+ * itself never writes a file.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_patterns\Service\Sample\SampleContentInterface;
+use Drupal\Core\File\FileExists;
+use Drupal\Core\File\FileSystemInterface;
+use Drupal\file\FileInterface;
+
+/**
+ * Implements hook_install().
+ */
+function apex_patterns_install(bool $is_syncing): void {
+  _apex_patterns_use_apex_images();
+  // A config sync brings no files; the pictures are installed where the
+  // module is first enabled, and a synced site gets them on its own install.
+  if ($is_syncing || !\Drupal::moduleHandler()->moduleExists('file')) {
+    return;
+  }
+  $module_path = \Drupal::service('extension.list.module')->getPath('apex_patterns');
+  $directory = SampleContentInterface::SAMPLE_DIRECTORY;
+  /** @var \Drupal\Core\File\FileSystemInterface $file_system */
+  $file_system = \Drupal::service('file_system');
+  $file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
+
+  /** @var \Drupal\file\FileRepositoryInterface $repository */
+  $repository = \Drupal::service('file.repository');
+  /** @var \Drupal\file\FileUsage\FileUsageInterface $usage */
+  $usage = \Drupal::service('file.usage');
+  foreach (_apex_patterns_sample_image_names() as $name) {
+    $source = $module_path . '/images/samples/' . $name;
+    $data = is_file($source) ? file_get_contents($source) : FALSE;
+    if ($data === FALSE) {
+      \Drupal::logger('apex_patterns')->warning('Sample image @name is missing from the module; the library shows that slot without a picture.', ['@name' => $name]);
+      continue;
+    }
+    $file = $repository->writeData($data, $directory . '/' . $name, FileExists::Replace);
+    $file->setPermanent();
+    $file->save();
+    $usage->add($file, 'apex_patterns', 'apex_patterns', 1);
+  }
+  _apex_patterns_install_sample_icons();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function apex_patterns_uninstall(bool $is_syncing): void {
+  if (!\Drupal::entityTypeManager()->hasDefinition('file')) {
+    return;
+  }
+  $uris = [];
+  foreach (_apex_patterns_sample_image_names() as $name) {
+    $uris[] = SampleContentInterface::SAMPLE_DIRECTORY . '/' . $name;
+  }
+  foreach (array_keys(_apex_patterns_sample_icon_sources()) as $name) {
+    $uris[] = SampleContentInterface::ICON_DIRECTORY . '/' . $name . '.svg';
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage('file');
+  $usage = \Drupal::service('file.usage');
+  foreach ($storage->loadByProperties(['uri' => $uris]) as $file) {
+    if ($file instanceof FileInterface) {
+      $usage->delete($file, 'apex_patterns', 'apex_patterns', 1, 0);
+      $file->delete();
+    }
+  }
+}
+
+/**
+ * The sample picture file names, read from data/samples.json.
+ *
+ * @return list<string>
+ *   File names, for example "sample-landscape-1.jpg".
+ */
+function _apex_patterns_sample_image_names(): array {
+  $path = \Drupal::service('extension.list.module')->getPath('apex_patterns') . '/data/samples.json';
+  $raw = is_file($path) ? file_get_contents($path) : FALSE;
+  $samples = $raw === FALSE ? [] : json_decode($raw, TRUE);
+  $names = [];
+  foreach ($samples['images'] ?? [] as $image) {
+    if (isset($image['file']) && is_string($image['file']) && basename($image['file']) === $image['file']) {
+      $names[] = $image['file'];
+    }
+  }
+  return $names;
+}
+
+/**
+ * Copies the module's Material icons into ICON_DIRECTORY as permanent files.
+ *
+ * The icons are Google Material SVGs the module already ships
+ * (images/icons/material/*.svg, see SOURCE.md there), copied unchanged so an
+ * image field can reference them. Running it again replaces the same files.
+ *
+ * @return int
+ *   How many icons were installed.
+ */
+function _apex_patterns_install_sample_icons(): int {
+  $directory = SampleContentInterface::ICON_DIRECTORY;
+  \Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
+  /** @var \Drupal\file\FileRepositoryInterface $repository */
+  $repository = \Drupal::service('file.repository');
+  /** @var \Drupal\file\FileUsage\FileUsageInterface $usage */
+  $usage = \Drupal::service('file.usage');
+  $count = 0;
+  foreach (_apex_patterns_sample_icon_sources() as $name => $source) {
+    $data = file_get_contents($source);
+    if ($data === FALSE) {
+      continue;
+    }
+    $uri = $directory . '/' . $name . '.svg';
+    $file = $repository->writeData($data, $uri, FileExists::Replace);
+    $file->setPermanent();
+    $file->save();
+    // One usage row per file, however often this runs.
+    if (!isset($usage->listUsage($file)['apex_patterns'])) {
+      $usage->add($file, 'apex_patterns', 'apex_patterns', 1);
+    }
+    $count++;
+  }
+  return $count;
+}
+
+/**
+ * The Material icons the module ships, by name.
+ *
+ * @return array<string, string>
+ *   Icon name (for example "bolt") => path of its SVG in the module.
+ */
+function _apex_patterns_sample_icon_sources(): array {
+  $directory = \Drupal::service('extension.list.module')->getPath('apex_patterns') . '/images/icons/material';
+  $icons = [];
+  foreach (glob($directory . '/*.svg') ?: [] as $path) {
+    $name = basename($path, '.svg');
+    if (preg_match('/^[a-z0-9_]+$/', $name) === 1) {
+      $icons[$name] = $path;
+    }
+  }
+  return $icons;
+}
+
+/**
+ * Renders the Paragraphs Bundles pictures through APEX responsive images.
+ *
+ * The five image bundles a pattern uses switch from PB's screen-width view
+ * modes to the bridge's slot-width ones (paragraphs_bundles_apex). A bundle
+ * whose display a site already changed is left alone, and so is parallax:
+ * its display paints a CSS background, which the APEX formatter cannot.
+ *
+ * @return list<string>
+ *   The paragraph types switched.
+ */
+function _apex_patterns_use_apex_images(): array {
+  $map = [
+    'hero_bundle' => ['pb_media_responsive_wide', 'pb_apex_wide'],
+    'image_wide_bundle' => ['pb_media_responsive_wide', 'pb_apex_wide'],
+    'image_overlay_bundle' => ['pb_media_responsive_wide', 'pb_apex_wide'],
+    'image_narrow_bundle' => ['pb_media_responsive_narrow', 'pb_apex_narrow'],
+    'card_image_section_bundle' => ['pb_media_card', 'pb_apex_card'],
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('entity_view_display');
+  if ($storage->load('media.pb_media_image.pb_apex_wide') === NULL) {
+    return [];
+  }
+  $switched = [];
+  foreach ($map as $bundle => [$from, $to]) {
+    if (!is_string($bundle)) {
+      continue;
+    }
+    $display = $storage->load('paragraph.' . $bundle . '.default');
+    $component = $display?->getComponent('pb_content_image');
+    if ($component === NULL || ($component['settings']['view_mode'] ?? NULL) !== $from) {
+      continue;
+    }
+    $component['settings']['view_mode'] = $to;
+    $display->setComponent('pb_content_image', $component)->save();
+    $switched[] = $bundle;
+  }
+  return $switched;
+}

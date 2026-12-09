@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Gliding Letters gradient animation.
+ *
+ * Warm to cool spectrum.
+ */
+
+.animate-apex-gliding-letters,
+body.animate-site-gliding-letters a.site-name-link,
+body.animate-title-gliding-letters #apex-page .title-text,
+body.animate-title-gliding-letters #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #f44336, #9c27b0, #2196f3, #4caf50, #ff9800, #ff9800, #4caf50, #2196f3, #9c27b0, #f44336);
+}

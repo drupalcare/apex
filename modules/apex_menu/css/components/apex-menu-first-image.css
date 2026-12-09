@@ -1,0 +1,147 @@
+/**
+ * @file
+ * APEX Menu - First Link as Image component.
+ *
+ * Protects the first-link-image element from inheriting
+ * unwanted menu link styles. Treats it as a pure image container.
+ */
+
+@layer apex.components {
+
+/* First image list item - reset menu item styles */
+.apex-menu__item--first-image {
+  /* Remove any padding/margin that menu items might have */
+  padding-block: 0;
+  padding-inline: 0;
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+/* First image link - protected from menu link styles */
+.apex-menu__first-image-link {
+  /* Reset inherited link styles */
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+
+  /* Display as inline-flex for proper icon centering */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Remove text styling that might affect SVG */
+  font-size: 0;
+  line-height: 1;
+
+  /* Ensure consistent padding */
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.apex-menu__first-image-link::after {
+  content: none!important;
+}
+
+/* Hover/focus states - keep transparent */
+.apex-menu__first-image-link:hover,
+.apex-menu__first-image-link:focus,
+.apex-menu__first-image-link:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  outline: none;
+}
+
+/* Focus visible for keyboard navigation */
+.apex-menu__first-image-link:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Icon container - pure image holder */
+.apex-menu__first-image-icon {
+  /* Reset any inherited styles */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding-block: 0;
+  padding-inline: 0;
+  margin-block: 0;
+  margin-inline: 0;
+
+  /* Ensure SVG sizing */
+  line-height: 0;
+  font-size: 0;
+}
+
+/* SVG inside the icon container - uses CSS variables for dimensions */
+.apex-menu__first-image-icon svg {
+  /* Size controlled by CSS variables set via inline style */
+  width: var(--apex-first-image-width, var(--apex-px32));
+  height: var(--apex-first-image-height, var(--apex-px32));
+
+  /* Allow color inheritance via currentcolor */
+  display: block;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - disable transitions.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu__first-image-link,
+  .apex-menu__first-image-icon,
+  .apex-menu__first-image-icon svg {
+    transition: none;
+  }
+}
+
+/**
+ * High contrast mode - ensure focus ring is visible.
+ */
+@media (prefers-contrast: more) {
+  .apex-menu__first-image-link:focus-visible {
+    outline-width: var(--apex-border-thick);
+    outline-color: CanvasText;
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast) - system colors for focus.
+ */
+@media (forced-colors: active) {
+  .apex-menu__first-image-link:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .apex-menu__first-image-icon svg {
+    forced-color-adjust: none;
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+/**
+ * Print - show the image, hide interactive styling.
+ */
+@media print {
+  .apex-menu__first-image-link:focus-visible {
+    outline: none;
+  }
+}
+
+
+} /* end @layer apex.components */

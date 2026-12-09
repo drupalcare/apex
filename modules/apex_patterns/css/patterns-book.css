@@ -1,0 +1,1006 @@
+/**
+ * @file
+ * The Apex patterns page: the pattern grid, cards and wireframes.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Checked before building (CLAUDE.md rules 30 and 31): the suite has no
+ * component that lists patterns (APEX-SUITE-CAPABILITIES.md inventories what
+ * can be placed, not a catalogue of recipes), and the parent theme's tokens
+ * (--apex-space-*, --apex-border-*, --apex-radius-*, --apex-text-*) and region
+ * colors (--r-*) are consumed here: the page maps them once to the blueprint
+ * palette (.apex-patterns-page), never restated.
+ *
+ * The wireframes are small pictograms, so their internal geometry cannot come
+ * from the spacing scale. It is declared once, as custom properties scoped to
+ * .apex-patterns-wf (rule 35: not :root), in rem and percent. The pictograms'
+ * colors are derived from --r-text and --r-link with color-mix(), so they
+ * follow whatever color scheme the region wears.
+ *
+ * @package Drupal\apex_patterns
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Page - the blueprint page's look (blueprint-page.css, linked first) plus
+   the pattern grid. The page's own classes only; the shared ones are the
+   blueprint's.
+   ========================================================================== */
+
+/* The wireframes draw with the region color variables (--r-*) of the site's
+   theme, which a standalone page does not have. Map them, once, on the page's
+   own root, to the blueprint palette so the pictures follow the scheme. */
+.apex-patterns-page {
+  --r-text: var(--apex-blueprint-ink);
+  --r-background: var(--apex-blueprint-surface);
+  --r-link: var(--apex-blueprint-accent);
+  --r-border: var(--apex-blueprint-line);
+}
+
+/* The jump links are chips that can be followed. */
+.apex-patterns-jump {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.apex-patterns-jump:hover {
+  border-color: var(--apex-blueprint-accent);
+  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 24%, transparent);
+}
+
+.apex-patterns-jump:focus-visible {
+  outline: var(--apex-focus-ring-width, var(--apex-border-medium)) solid var(--apex-blueprint-accent);
+  outline-offset: var(--apex-focus-ring-offset, var(--apex-border-medium));
+}
+
+.apex-patterns-family {
+  scroll-margin-block-start: var(--apex-space-m);
+}
+
+.apex-patterns-family__count {
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+}
+
+.apex-patterns-family__summary {
+  margin: 0;
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+}
+
+.apex-patterns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--apex-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-patterns-grid__item {
+  display: grid;
+  min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Card - the blueprint's box (bp-box) holding a wireframe
+   ========================================================================== */
+
+/* A grid item's and a flex item's automatic minimum is its longest unbroken
+   word, so a machine name (paragraph_bundle_image_background) pushed the card
+   past its own edge. The card may shrink, and its text may break anywhere it
+   would otherwise overflow. */
+.apex-patterns-card {
+  align-content: start;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: var(--apex-space-m);
+}
+
+/* The needs-module chips are the shared bp-chip (blueprint-page.css, not
+   edited here). Each chip is capped at its list's width and may break, so a
+   long module name wraps inside the pill instead of overflowing the card. */
+.apex-patterns-card__needs > li {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.apex-patterns-card:target {
+  outline: var(--apex-focus-ring-width, var(--apex-border-medium)) solid var(--apex-blueprint-accent);
+  outline-offset: var(--apex-focus-ring-offset, var(--apex-border-medium));
+}
+
+.apex-patterns-card__figure {
+  overflow: hidden;
+  border: var(--apex-border-thin) solid var(--apex-blueprint-line);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-patterns-card--missing .apex-patterns-card__figure {
+  opacity: var(--apex-opacity-secondary);
+}
+
+.apex-patterns-card__badge--available {
+  background-color: color-mix(in srgb, var(--apex-blueprint-accent-2) 22%, transparent);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-patterns-card__badge--unavailable {
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.apex-patterns-card__spec > summary {
+  cursor: pointer;
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-patterns-card__spec > summary:focus-visible {
+  outline: var(--apex-focus-ring-width, var(--apex-border-medium)) solid var(--apex-blueprint-accent);
+  outline-offset: var(--apex-focus-ring-offset, var(--apex-border-medium));
+}
+
+.apex-patterns-card__spec {
+  min-inline-size: 0;
+}
+
+.apex-patterns-card__spec[open] {
+  display: grid;
+  gap: var(--apex-space-2xs);
+}
+
+.apex-patterns-card__spec code,
+.apex-patterns-card__id {
+  font-family: var(--apex-font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* Visible to assistive technology only: names the control's card. */
+.apex-patterns-card__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Wireframes
+   ========================================================================== */
+
+.apex-patterns-wf {
+  --apex-patterns-wf-ink: var(--r-text, CanvasText);
+  --apex-patterns-wf-ground: var(--r-background, Canvas);
+  --apex-patterns-wf-line: color-mix(in srgb, var(--apex-patterns-wf-ink) 35%, transparent);
+  --apex-patterns-wf-line-strong: color-mix(in srgb, var(--apex-patterns-wf-ink) 70%, transparent);
+  --apex-patterns-wf-hatch: color-mix(in srgb, var(--r-link, Highlight) 30%, transparent);
+  --apex-patterns-wf-fill: color-mix(in srgb, var(--r-link, Highlight) 12%, transparent);
+  --apex-patterns-wf-sunk: color-mix(in srgb, var(--apex-patterns-wf-ink) 10%, transparent);
+  --apex-patterns-wf-pad: 0.55rem;
+  --apex-patterns-wf-gap: 0.4rem;
+  --apex-patterns-wf-bar: 0.2rem;
+  --apex-patterns-wf-dot: 0.4rem;
+
+  position: relative;
+  display: grid;
+  gap: var(--apex-patterns-wf-gap);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  max-inline-size: 100%;
+  padding: var(--apex-patterns-wf-pad);
+  background-color: var(--apex-patterns-wf-ground);
+}
+
+/* The picture placeholder: hatching over a tint. */
+.apex-patterns-wf__image {
+  position: relative;
+  min-block-size: 0;
+  min-inline-size: 0;
+  border-radius: var(--apex-radius-sm);
+  background:
+    repeating-linear-gradient(135deg, var(--apex-patterns-wf-hatch) 0 0.1rem, transparent 0.1rem 0.45rem),
+    var(--apex-patterns-wf-fill);
+}
+
+.apex-patterns-wf__image--dim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--apex-patterns-wf-ink) 22%, transparent);
+}
+
+.apex-patterns-wf__image--hero {
+  position: relative;
+}
+
+/* The text placeholder: a heading bar, then four lines. */
+.apex-patterns-wf__text {
+  min-block-size: 0;
+  min-inline-size: 0;
+  border-radius: var(--apex-radius-sm);
+  background:
+    linear-gradient(var(--apex-patterns-wf-line-strong) 0 0) 0 0.2rem / 62% 0.35rem no-repeat,
+    linear-gradient(var(--apex-patterns-wf-line) 0 0) 0 1rem / 100% 0.2rem no-repeat,
+    linear-gradient(var(--apex-patterns-wf-line) 0 0) 0 1.5rem / 92% 0.2rem no-repeat,
+    linear-gradient(var(--apex-patterns-wf-line) 0 0) 0 2rem / 78% 0.2rem no-repeat,
+    linear-gradient(var(--apex-patterns-wf-line) 0 0) 0 2.5rem / 85% 0.2rem no-repeat;
+}
+
+/* The hero text box and its nine positions. */
+.apex-patterns-wf__hero-box {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: var(--apex-patterns-wf-bar);
+  inline-size: 48%;
+  padding: 0.35rem;
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-ink);
+}
+
+.apex-patterns-wf__hero-box::before,
+.apex-patterns-wf__hero-box::after {
+  content: "";
+  block-size: 0.3rem;
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-ground);
+}
+
+.apex-patterns-wf__hero-box::after {
+  block-size: 0.2rem;
+  inline-size: 70%;
+  opacity: var(--apex-opacity-secondary);
+}
+
+.apex-patterns-wf__hero-box--tl,
+.apex-patterns-wf__hero-box--tc,
+.apex-patterns-wf__hero-box--tr {
+  inset-block-start: 9%;
+}
+
+.apex-patterns-wf__hero-box--ml,
+.apex-patterns-wf__hero-box--mc,
+.apex-patterns-wf__hero-box--mr {
+  inset-block-start: 34%;
+}
+
+.apex-patterns-wf__hero-box--bl,
+.apex-patterns-wf__hero-box--bc,
+.apex-patterns-wf__hero-box--br {
+  inset-block-end: 9%;
+}
+
+.apex-patterns-wf__hero-box--tl,
+.apex-patterns-wf__hero-box--ml,
+.apex-patterns-wf__hero-box--bl {
+  inset-inline-start: 6%;
+}
+
+.apex-patterns-wf__hero-box--tc,
+.apex-patterns-wf__hero-box--mc,
+.apex-patterns-wf__hero-box--bc {
+  inset-inline-start: 26%;
+}
+
+.apex-patterns-wf__hero-box--tr,
+.apex-patterns-wf__hero-box--mr,
+.apex-patterns-wf__hero-box--br {
+  inset-inline-end: 6%;
+}
+
+/* Full-bleed frames: hero, backdrop, image overlay. */
+.apex-patterns-wf--full {
+  padding: 0;
+}
+
+.apex-patterns-wf--full > .apex-patterns-wf__image {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+.apex-patterns-wf--overlay .apex-patterns-wf__veil {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  place-items: center;
+  block-size: 40%;
+  background-color: color-mix(in srgb, var(--apex-patterns-wf-ink) 86%, transparent);
+}
+
+.apex-patterns-wf__veil-line {
+  inline-size: 46%;
+  block-size: 0.3rem;
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-ground);
+}
+
+/* Alert strip above a page. */
+.apex-patterns-wf--page {
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
+  padding: 0;
+}
+
+.apex-patterns-wf__alert-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-patterns-wf-gap);
+  padding: var(--apex-patterns-wf-gap) var(--apex-patterns-wf-pad);
+  border-inline-start: var(--apex-border-heavy) solid var(--r-link, Highlight);
+  background-color: var(--apex-patterns-wf-sunk);
+}
+
+.apex-patterns-wf__alert-dot {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border: var(--apex-border-medium) solid var(--r-link, Highlight);
+  border-radius: var(--apex-radius-full);
+}
+
+.apex-patterns-wf__alert-line {
+  flex: 1;
+  block-size: var(--apex-patterns-wf-bar);
+  background-color: var(--apex-patterns-wf-line-strong);
+}
+
+.apex-patterns-wf__alert-count {
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-patterns-wf--page > .apex-patterns-wf__image {
+  margin: var(--apex-patterns-wf-pad) var(--apex-patterns-wf-pad) 0;
+}
+
+.apex-patterns-wf--page > .apex-patterns-wf__text {
+  block-size: 2.2rem;
+  margin: var(--apex-patterns-wf-pad);
+}
+
+/* Dots and arrows for the sliding patterns. */
+.apex-patterns-wf__dots {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 0.4rem;
+  inset-inline-start: 50%;
+  display: flex;
+  gap: var(--apex-patterns-wf-gap);
+  translate: -50% 0;
+}
+
+.apex-patterns-wf__dots > i {
+  inline-size: var(--apex-patterns-wf-dot);
+  block-size: var(--apex-patterns-wf-dot);
+  border-radius: var(--apex-radius-full);
+  background-color: var(--apex-patterns-wf-line);
+}
+
+.apex-patterns-wf__dots > i:first-child {
+  background-color: var(--apex-patterns-wf-ink);
+}
+
+.apex-patterns-wf__arrow {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 50%;
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  margin-block-start: -0.4rem;
+  border: var(--apex-border-medium) solid var(--apex-patterns-wf-ink);
+  border-width: var(--apex-border-medium) var(--apex-border-medium) 0 0;
+}
+
+.apex-patterns-wf__arrow--l {
+  inset-inline-start: 0.6rem;
+  rotate: -135deg;
+}
+
+.apex-patterns-wf__arrow--r {
+  inset-inline-end: 0.6rem;
+  rotate: 45deg;
+}
+
+.apex-patterns-wf__arrow--u {
+  inset-inline-start: 50%;
+  inset-block-start: 0.45rem;
+  margin-inline-start: -0.4rem;
+  rotate: -45deg;
+}
+
+.apex-patterns-wf__arrow--d {
+  inset-inline-start: 50%;
+  inset-block: auto 0.45rem;
+  margin-inline-start: -0.4rem;
+  rotate: 135deg;
+}
+
+.apex-patterns-wf:dir(rtl) .apex-patterns-wf__arrow--l {
+  rotate: 45deg;
+}
+
+.apex-patterns-wf:dir(rtl) .apex-patterns-wf__arrow--r {
+  rotate: -135deg;
+}
+
+/* Slideshow. */
+.apex-patterns-wf--slide {
+  padding: 1rem 1.8rem 1.4rem;
+}
+
+/* 3D coverflow: five cards fanned in perspective. */
+.apex-patterns-wf--c3d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 1rem 0.25rem 1.4rem;
+  perspective: 22rem;
+}
+
+.apex-patterns-wf--c3d > * {
+  flex: none;
+  inline-size: 26%;
+  block-size: 68%;
+  outline: var(--apex-border-thin) solid var(--apex-patterns-wf-line);
+  background-color: var(--apex-patterns-wf-ground);
+}
+
+.apex-patterns-wf--c3d > :nth-child(1) {
+  transform: translateX(56%) rotateY(58deg) scale(0.72);
+  opacity: var(--apex-opacity-disabled);
+}
+
+.apex-patterns-wf--c3d > :nth-child(2) {
+  transform: translateX(22%) rotateY(38deg) scale(0.86);
+  opacity: var(--apex-opacity-tertiary);
+}
+
+.apex-patterns-wf--c3d > :nth-child(3) {
+  z-index: 2;
+  transform: scale(1.14);
+}
+
+.apex-patterns-wf--c3d > :nth-child(4) {
+  transform: translateX(-22%) rotateY(-38deg) scale(0.86);
+  opacity: var(--apex-opacity-tertiary);
+}
+
+.apex-patterns-wf--c3d > :nth-child(5) {
+  transform: translateX(-56%) rotateY(-58deg) scale(0.72);
+  opacity: var(--apex-opacity-disabled);
+}
+
+.apex-patterns-wf--c3d .apex-patterns-wf__hero-box {
+  inset-inline: 10%;
+  inline-size: 80%;
+  padding: 0.25rem;
+}
+
+/* Carousels. */
+.apex-patterns-wf--car-h {
+  grid-template-columns: repeat(3, 1fr) 0.35fr;
+  padding-block: 1rem 1.5rem;
+  padding-inline: 1.8rem 0;
+}
+
+.apex-patterns-wf--car-h > :nth-child(4) {
+  opacity: var(--apex-opacity-disabled);
+}
+
+.apex-patterns-wf--car-v {
+  grid-template-rows: repeat(3, 1fr);
+  padding: 1.5rem 20%;
+}
+
+.apex-patterns-wf--marquee {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  mask-image: linear-gradient(90deg, transparent, CanvasText 18%, CanvasText 82%, transparent);
+}
+
+.apex-patterns-wf__logo {
+  flex: 1;
+  block-size: 24%;
+  border: var(--apex-border-medium) solid var(--apex-patterns-wf-line-strong);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-patterns-wf--hybrid {
+  grid-template-columns: 3fr 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.apex-patterns-wf__desk {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--apex-patterns-wf-bar);
+  block-size: 62%;
+}
+
+.apex-patterns-wf__phone {
+  display: grid;
+  gap: var(--apex-patterns-wf-bar);
+  block-size: 92%;
+  padding: 0.25rem 0.2rem;
+  border: var(--apex-border-medium) solid var(--apex-patterns-wf-ink);
+  border-radius: var(--apex-radius-lg);
+}
+
+/* Tabs. */
+.apex-patterns-wf--tabs-h {
+  grid-template-rows: auto 1fr;
+}
+
+.apex-patterns-wf__tab-row {
+  display: flex;
+  gap: var(--apex-patterns-wf-bar);
+  border-block-end: var(--apex-border-medium) solid var(--apex-patterns-wf-line);
+}
+
+.apex-patterns-wf__tab-row > i {
+  inline-size: 22%;
+  block-size: 0.75rem;
+  border-start-start-radius: var(--apex-radius-sm);
+  border-start-end-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-sunk);
+}
+
+.apex-patterns-wf__tab-row > i:first-child,
+.apex-patterns-wf__tab-column > i:first-child {
+  background-color: var(--apex-patterns-wf-ink);
+}
+
+.apex-patterns-wf__panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--apex-patterns-wf-gap);
+  min-block-size: 0;
+}
+
+.apex-patterns-wf__panel--n1 {
+  grid-template-columns: 1fr;
+}
+
+.apex-patterns-wf--tabs-v {
+  grid-template-columns: 30% 1fr;
+}
+
+.apex-patterns-wf__tab-column {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-patterns-wf-bar);
+  padding-inline-end: var(--apex-patterns-wf-gap);
+  border-inline-end: var(--apex-border-medium) solid var(--apex-patterns-wf-line);
+}
+
+.apex-patterns-wf__tab-column > i {
+  block-size: 0.75rem;
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-sunk);
+}
+
+.apex-patterns-wf__tab-column--icons > i {
+  background-image: radial-gradient(circle at 0.45rem 50%, var(--r-link, Highlight) 0.22rem, transparent 0.25rem);
+}
+
+/* Columns at the ratio the tree sets. */
+.apex-patterns-wf--cols {
+  grid-auto-flow: column;
+}
+
+.apex-patterns-wf--ratio-6-6 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.apex-patterns-wf--ratio-4-8 {
+  grid-template-columns: 1fr 2fr;
+}
+
+.apex-patterns-wf--ratio-8-4 {
+  grid-template-columns: 2fr 1fr;
+}
+
+.apex-patterns-wf--ratio-3-9 {
+  grid-template-columns: 1fr 3fr;
+}
+
+.apex-patterns-wf--ratio-9-3 {
+  grid-template-columns: 3fr 1fr;
+}
+
+.apex-patterns-wf--ratio-4-4-4 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.apex-patterns-wf--ratio-2-8-2 {
+  grid-template-columns: 1fr 4fr 1fr;
+}
+
+.apex-patterns-wf--ratio-2-2-8 {
+  grid-template-columns: 1fr 1fr 4fr;
+}
+
+.apex-patterns-wf--ratio-8-2-2 {
+  grid-template-columns: 4fr 1fr 1fr;
+}
+
+.apex-patterns-wf--ratio-3-6-3 {
+  grid-template-columns: 1fr 2fr 1fr;
+}
+
+.apex-patterns-wf--ratio-6-3-3 {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.apex-patterns-wf--ratio-3-3-6 {
+  grid-template-columns: 1fr 1fr 2fr;
+}
+
+.apex-patterns-wf--cols-sticky > :first-child {
+  outline: var(--apex-border-medium) dashed var(--r-link, Highlight);
+  outline-offset: calc(var(--apex-border-medium) * -1);
+}
+
+.apex-patterns-wf--cols-fold > :first-child,
+.apex-patterns-wf--cols-fold > :last-child {
+  outline: var(--apex-border-thin) dashed var(--apex-patterns-wf-line-strong);
+  outline-offset: calc(var(--apex-border-thin) * -1);
+  opacity: var(--apex-opacity-disabled);
+}
+
+/* Grids of N columns. */
+.apex-patterns-wf--grid {
+  grid-auto-rows: 1fr;
+  align-content: center;
+}
+
+.apex-patterns-wf--grid-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+
+.apex-patterns-wf--grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.apex-patterns-wf--grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.apex-patterns-wf--grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.apex-patterns-wf--grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.apex-patterns-wf--grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.apex-patterns-wf--grid-7 {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.apex-patterns-wf--grid-8 {
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.apex-patterns-wf--grid-shaped > .apex-patterns-wf__image {
+  inline-size: 84%;
+  aspect-ratio: 1;
+  align-self: center;
+  justify-self: center;
+  border-radius: var(--apex-radius-full);
+}
+
+.apex-patterns-wf--gallery > .apex-patterns-wf__image::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.2rem;
+  inset-inline-end: 0.2rem;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border: var(--apex-border-thin) solid var(--apex-patterns-wf-ink);
+  border-inline-start: 0;
+  border-block-end: 0;
+}
+
+/* Small cells placed inside the frames above. */
+.apex-patterns-wf__accordion {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-patterns-wf-bar);
+}
+
+.apex-patterns-wf__accordion > i {
+  block-size: 0.7rem;
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-sunk);
+  box-shadow: inset 0.2rem 0 0 var(--apex-patterns-wf-line-strong);
+}
+
+.apex-patterns-wf__accordion > .apex-patterns-wf__accordion-open {
+  block-size: 1.9rem;
+  box-shadow: inset 0.2rem 0 0 var(--r-link, Highlight);
+}
+
+.apex-patterns-wf__form {
+  display: grid;
+  align-content: center;
+  gap: var(--apex-patterns-wf-gap);
+  padding: var(--apex-patterns-wf-bar);
+}
+
+.apex-patterns-wf__form > i {
+  block-size: 0.75rem;
+  border: var(--apex-border-thin) solid var(--apex-patterns-wf-line);
+  border-radius: var(--apex-radius-sm);
+}
+
+.apex-patterns-wf__form > b {
+  inline-size: 45%;
+  block-size: 0.75rem;
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-ink);
+}
+
+.apex-patterns-wf__mini-carousel {
+  display: grid;
+  align-content: center;
+  gap: var(--apex-patterns-wf-bar);
+}
+
+.apex-patterns-wf__mini-carousel > i {
+  block-size: 1.2rem;
+  border: var(--apex-border-thin) solid var(--apex-patterns-wf-line);
+  border-radius: var(--apex-radius-sm);
+  background:
+    linear-gradient(var(--apex-patterns-wf-line-strong) 0 0) 0.3rem 0.3rem / 50% 0.25rem no-repeat,
+    var(--apex-patterns-wf-ground);
+}
+
+.apex-patterns-wf__links {
+  display: grid;
+  align-content: center;
+  gap: var(--apex-patterns-wf-gap);
+  padding: var(--apex-patterns-wf-bar);
+}
+
+.apex-patterns-wf__links > i {
+  inline-size: 80%;
+  block-size: 0.5rem;
+  border-block-end: var(--apex-border-medium) solid var(--r-link, Highlight);
+}
+
+.apex-patterns-wf__card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--apex-patterns-wf-bar);
+  min-block-size: 0;
+  padding: var(--apex-patterns-wf-bar);
+  border: var(--apex-border-thin) solid var(--apex-patterns-wf-line);
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-ground);
+}
+
+.apex-patterns-wf__card > b {
+  inline-size: 60%;
+  block-size: var(--apex-patterns-wf-bar);
+  background-color: var(--apex-patterns-wf-line-strong);
+}
+
+.apex-patterns-wf__card:has(> .apex-patterns-wf__text:only-child) {
+  grid-template-rows: 1fr;
+}
+
+.apex-patterns-wf__rows {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-patterns-wf-gap);
+}
+
+.apex-patterns-wf__rows > i {
+  block-size: 1rem;
+  border-radius: var(--apex-radius-sm);
+  background: linear-gradient(90deg, var(--apex-patterns-wf-hatch) 0 16%, transparent 16% 20%, var(--apex-patterns-wf-line) 20% 72%, transparent 72%);
+}
+
+.apex-patterns-wf--list {
+  grid-template-rows: auto 1fr;
+}
+
+.apex-patterns-wf__list-head {
+  inline-size: 40%;
+  block-size: 0.45rem;
+  background-color: var(--apex-patterns-wf-line-strong);
+}
+
+.apex-patterns-wf__icon {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--apex-patterns-wf-gap);
+  border: var(--apex-border-thin) solid var(--apex-patterns-wf-line);
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-ground);
+}
+
+.apex-patterns-wf__icon > i {
+  inline-size: 34%;
+  aspect-ratio: 1;
+  border: var(--apex-border-medium) solid var(--r-link, Highlight);
+  border-radius: var(--apex-radius-full);
+}
+
+.apex-patterns-wf__icon > b {
+  inline-size: 60%;
+  block-size: var(--apex-patterns-wf-bar);
+  background-color: var(--apex-patterns-wf-line-strong);
+}
+
+.apex-patterns-wf__flip {
+  display: grid;
+  perspective: 12rem;
+}
+
+.apex-patterns-wf__flip > .apex-patterns-wf__image {
+  transform: rotateY(24deg);
+  box-shadow: -0.2rem 0 0 var(--apex-patterns-wf-line-strong);
+}
+
+/* Modal: a button, and a dialog open over the page. */
+.apex-patterns-wf--modal {
+  place-items: center;
+  align-content: center;
+}
+
+.apex-patterns-wf--modal > .apex-patterns-wf__text {
+  inline-size: 70%;
+  block-size: 1.8rem;
+}
+
+.apex-patterns-wf__button {
+  inline-size: 40%;
+  block-size: 0.8rem;
+  border-radius: var(--apex-radius-sm);
+  background-color: var(--apex-patterns-wf-ink);
+}
+
+.apex-patterns-wf__dialog {
+  position: absolute;
+  inset: 16% 22%;
+  display: grid;
+  padding: var(--apex-patterns-wf-gap);
+  border: var(--apex-border-medium) solid var(--apex-patterns-wf-ink);
+  border-radius: var(--apex-radius-md);
+  background-color: var(--apex-patterns-wf-ground);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--apex-patterns-wf-ink) 28%, transparent);
+}
+
+/* Parallax bands. */
+.apex-patterns-wf--para {
+  grid-auto-rows: 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.apex-patterns-wf--para-one {
+  grid-template-rows: 1fr 1.5fr 1fr;
+  gap: var(--apex-patterns-wf-gap);
+  padding: 0 var(--apex-patterns-wf-pad);
+}
+
+.apex-patterns-wf__band {
+  position: relative;
+  overflow: hidden;
+  border-block-end: var(--apex-border-thin) solid var(--apex-patterns-wf-ground);
+}
+
+.apex-patterns-wf--para-one .apex-patterns-wf__band {
+  margin-inline: calc(var(--apex-patterns-wf-pad) * -1);
+}
+
+.apex-patterns-wf__band > .apex-patterns-wf__image {
+  position: absolute;
+  inset-block: -25%;
+  inset-inline: 0;
+  border-radius: 0;
+}
+
+.apex-patterns-wf__band > .apex-patterns-wf__hero-box {
+  inset-block-start: 30%;
+  inset-inline-start: 30%;
+  inline-size: 40%;
+}
+
+/* ==========================================================================
+   Motion, contrast, forced colors and print
+   ========================================================================== */
+
+/**
+ * Reduced motion: nothing here animates, but the declaration is the
+ * contract, so a future transition is off by default.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-patterns-page *,
+  .apex-patterns-page *::before,
+  .apex-patterns-page *::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+/**
+ * Stronger contrast: heavier borders on cards and the pictograms.
+ */
+@media (prefers-contrast: more) {
+  .apex-patterns-card,
+  .apex-patterns-card__figure {
+    border-width: var(--apex-border-medium);
+    border-color: CanvasText;
+  }
+
+  .apex-patterns-wf {
+    --apex-patterns-wf-line: CanvasText;
+    --apex-patterns-wf-line-strong: CanvasText;
+  }
+}
+
+/**
+ * Windows High Contrast: system colors, and the pictograms keep their own
+ * hatching because they are drawings of a layout, not content.
+ */
+@media (forced-colors: active) {
+  .apex-patterns-card,
+  .apex-patterns-card__figure {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-patterns-card:target {
+    outline-color: Highlight;
+  }
+
+  .apex-patterns-wf {
+    --apex-patterns-wf-ink: CanvasText;
+    --apex-patterns-wf-ground: Canvas;
+    --apex-patterns-wf-line: CanvasText;
+    --apex-patterns-wf-line-strong: CanvasText;
+    --apex-patterns-wf-hatch: CanvasText;
+    --apex-patterns-wf-fill: Canvas;
+    --apex-patterns-wf-sunk: Canvas;
+
+    forced-color-adjust: none;
+  }
+}
+
+/**
+ * Print: cards do not split across pages, and the jump links are not needed
+ * on paper.
+ */
+@media print {
+  .apex-patterns-card {
+    break-inside: avoid;
+  }
+
+  .apex-patterns-jump {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

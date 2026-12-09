@@ -1,0 +1,22 @@
+# Style sheets that fit a contributed module into APEX.
+#
+# One entry per integration. IntegrationLibraryProvider turns each into a
+# library, `apex/integration.<id>`, and attaches it to the contributed
+# module's own library, so it loads exactly when that library does: only
+# when the module is installed and only under an APEX theme.
+#
+# To style another contributed module: add its style sheet under
+# css/integrations/ and one entry here. No code.
+#
+#   <id>:
+#     module: the contributed module's machine name
+#     library: its library to ride on (without the module prefix)
+#     css: the style sheet, relative to this module
+#
+# IntegrationRegistryDriftTest checks every entry's shape and file.
+
+cookies:
+  module: cookies
+  # Both banner libraries (local and CDN) depend on this one.
+  library: cookiesjsr.conf
+  css: css/integrations/cookies.css

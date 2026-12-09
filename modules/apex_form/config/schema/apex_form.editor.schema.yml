@@ -1,0 +1,43 @@
+# Third-party settings apex_form stores on a CKEditor 5 text editor.
+#
+# Kept apart from apex_form.schema.yml on purpose: that file holds the one
+# theme-settings type, and FormSchemaTrait (tests/src/Traits) reads it as
+# exactly one type so a restructure cannot leave a drift test reading an
+# empty mapping. Drupal loads every *.yml in config/schema/.
+
+# What the per-format "Add APEX styles" action appended (styles and icons),
+# so "Remove APEX styles" deletes only that (ApexStyleInstaller). Plain strings, not labels:
+# this is a copy of the Style plugin's entries, which config translation
+# already covers.
+editor.editor.*.third_party.apex_form:
+  type: mapping
+  label: 'APEX styles and icons added by the per-format action'
+  mapping:
+    added_styles:
+      type: sequence
+      label: 'Styles the action appended'
+      sequence:
+        type: mapping
+        label: 'Style'
+        mapping:
+          label:
+            type: string
+            label: 'Style label'
+          element:
+            type: string
+            label: 'Style tag and classes'
+    added_style_button:
+      type: boolean
+      label: 'Whether the action added the Style toolbar button'
+    original_allowed_html:
+      type: string
+      label: 'The allowed HTML before the action, restored byte for byte on Remove'
+    added_icon_filter:
+      type: boolean
+      label: 'Whether the action enabled the APEX icon filter'
+    icon_filter_weight_before:
+      type: integer
+      label: 'The icon filter weight before the action; absent when the format stored no entry'
+    added_icon_button:
+      type: boolean
+      label: 'Whether the action added the Icon toolbar button'

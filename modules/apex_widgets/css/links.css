@@ -1,0 +1,249 @@
+/**
+ * @file
+ * APEX Widgets - Link list.
+ *
+ * Attached from links.twig only under an APEX theme (rule 12b). One block
+ * per layout: rows, chips, inline, legend and the A to Z index. Tones come
+ * from tones.css. Colours are region roles only. No font-size and no
+ * line-height (plan D6). Every side a rule depends on is set.
+ *
+ * BEM: .apex-wg-links
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  min-inline-size: 0;
+}
+
+.apex-wg-links__title,
+.apex-wg-links__lede,
+.apex-wg-links__caption,
+.apex-wg-links__group-title {
+  margin: 0;
+}
+
+.apex-wg-links__title {
+  color: var(--r-heading);
+}
+
+.apex-wg-links__group-title {
+  color: var(--r-heading);
+}
+
+.apex-wg-links__list,
+.apex-wg-links__letter-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-wg-links__link,
+.apex-wg-links__title-link,
+.apex-wg-links__letter a {
+  color: var(--r-link);
+}
+
+.apex-wg-links__link:hover,
+.apex-wg-links__title-link:hover,
+.apex-wg-links__letter a:hover {
+  color: var(--r-link-hover);
+}
+
+.apex-wg-links__link:focus-visible,
+.apex-wg-links__title-link:focus-visible,
+.apex-wg-links__letter a:focus-visible {
+  outline: var(--apex-border-medium) solid currentcolor;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.apex-wg-links__label {
+  color: var(--r-heading);
+}
+
+.apex-wg-links__note {
+  display: block;
+  color: var(--r-text);
+}
+
+/* ==========================================================================
+   Layout: rows
+   ========================================================================== */
+
+.apex-wg-links--rows .apex-wg-links__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2xs);
+}
+
+.apex-wg-links--rows .apex-wg-links__item {
+  padding-block: 0 var(--apex-space-2xs);
+  padding-inline: 0;
+  border: 0;
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+}
+
+/* ==========================================================================
+   Layout: chips
+   ========================================================================== */
+
+.apex-wg-links--chips .apex-wg-links__list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--apex-space-2xs);
+}
+
+.apex-wg-links--chips .apex-wg-links__item {
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-s);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-wg-links--chips .apex-wg-links__note {
+  display: inline;
+}
+
+.apex-wg-links--chips .apex-wg-links__item[class*="apex-wg-tone--"] {
+  border-color: var(--apex-wg-tone);
+}
+
+/* ==========================================================================
+   Layout: inline
+   ========================================================================== */
+
+.apex-wg-links--inline .apex-wg-links__list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--apex-space-3xs) var(--apex-space-s);
+}
+
+.apex-wg-links--inline .apex-wg-links__item + .apex-wg-links__item::before {
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 0 var(--apex-space-s);
+  color: var(--r-border);
+  content: "/" / "";
+}
+
+.apex-wg-links--inline .apex-wg-links__note {
+  display: inline;
+}
+
+/* ==========================================================================
+   Layout: legend
+   ========================================================================== */
+
+.apex-wg-links--legend .apex-wg-links__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2xs);
+}
+
+.apex-wg-links--legend .apex-wg-links__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--apex-space-2xs);
+  align-items: baseline;
+}
+
+.apex-wg-links--legend .apex-wg-links__swatch {
+  display: block;
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  background-color: var(--apex-wg-tone, var(--r-border));
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-wg-links--legend .apex-wg-links__note {
+  grid-column: 2;
+}
+
+/* ==========================================================================
+   Layout: A to Z index
+   ========================================================================== */
+
+.apex-wg-links__letter-list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--apex-space-3xs) var(--apex-space-2xs);
+}
+
+.apex-wg-links__letter {
+  padding-block: 0;
+  padding-inline: var(--apex-space-3xs);
+  color: var(--r-border);
+}
+
+.apex-wg-links--az .apex-wg-links__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2xs);
+  scroll-margin-block-start: var(--apex-scroll-offset, 0);
+}
+
+.apex-wg-links--az .apex-wg-links__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-links__link,
+  .apex-wg-links__title-link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-links--rows .apex-wg-links__item {
+    border-block-end-width: var(--apex-border-medium);
+  }
+
+  .apex-wg-links--chips .apex-wg-links__item {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-links--rows .apex-wg-links__item,
+  .apex-wg-links--chips .apex-wg-links__item,
+  .apex-wg-links--legend .apex-wg-links__swatch {
+    border-color: CanvasText;
+  }
+
+  .apex-wg-links--legend .apex-wg-links__swatch {
+    background-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-links__item {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

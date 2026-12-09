@@ -1,0 +1,127 @@
+# APEX Libraries
+# Shared libraries for all APEX submodules.
+
+# Cascade layer declaration. Loaded at css.base weight -1000 so the full
+# @layer ladder is parsed before any file that opens an `@layer apex.X` block.
+# See docs/architecture/css-cascade-layers.md.
+layers:
+  css:
+    base:
+      css/base/apex-layers.css: { weight: -1000 }
+
+# @property declarations for the --r-* region variables, loaded at weight -990
+# so they exist before any region selector sets a value.
+region-properties:
+  css:
+    base:
+      css/base/apex-region-properties.css: { weight: -990 }
+  dependencies:
+    - apex/layers
+
+# Capability classes: emits stable <body> classes reflecting the visitor's
+# input capabilities and preferences. No styling is applied here.
+# See docs/architecture/apex-capabilities.md.
+capabilities:
+  header: true
+  js:
+    js/apex-capabilities.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# Shared slideUp/slideDown/slideToggle utilities (Drupal.apex.*).
+slide-animation:
+  js:
+    js/apex-slide-animation.js: {}
+  dependencies:
+    - core/drupal
+
+# One IntersectionObserver that marks an element `apex-<module>--entered` the
+# first time it enters the viewport. The start state and transition stay in the
+# consuming module's CSS; this decides only when. Used by apex_social and
+# apex_share.
+#
+# `core/once` is declared because it attaches per element and must survive an
+# Ajax re-attach without double-observing.
+entrance-animation:
+  js:
+    js/apex-entrance-animation.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# The one copy-to-clipboard routine and copy button for the suite
+# (Drupal.apex.clipboard): the Clipboard API on https, a textarea fallback on
+# plain http. The CSS draws the copy/check glyph from images/icons/material/.
+# Used by apex_share, apex_form (inline status messages), apex_toast and
+# apex_blueprint.
+clipboard:
+  css:
+    component:
+      css/components/apex-icon-button.css: {}
+  js:
+    js/apex-clipboard.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - apex/layers
+
+# Admin color field: [color square] [hex input] [clear button].
+# See docs/architecture/COLOR_FIELDS.md.
+admin-color-picker:
+  css:
+    theme:
+      css/admin-color-picker.css: { weight: 200 }
+  js:
+    js/admin-color-picker.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    # Reads --apex-admin-border-*/-radius-*/-duration-*.
+    - apex/admin-tokens
+
+# The one --apex-admin-* palette every admin CSS file reads, as its own library
+# so any admin library can depend on it.
+admin-tokens:
+  css:
+    theme:
+      css/admin/apex-admin-tokens.css: { weight: 99 }
+
+# The shared px/rem dimension field (CSS + behavior), split out of
+# admin-settings so a form needing only dimension fields (the apex_menu block
+# form) attaches just these assets. admin-settings depends on it.
+admin-dimension:
+  css:
+    theme:
+      css/admin/apex-admin-dimension.css: { weight: 103 }
+  js:
+    js/admin/apex-admin-dimension.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    # The unit color-coding reads --apex-admin-unit-px / -rem.
+    - apex/admin-tokens
+
+# Shared admin CSS/JS framework for the theme settings form, attached by
+# apex_theme_settings.
+admin-settings:
+  css:
+    theme:
+      css/admin/apex-admin-settings.css: { weight: 100 }
+      css/admin/apex-admin-status-message.css: { weight: 106 }
+  js:
+    js/admin/apex-admin-settings-nav.js: {}
+    js/admin/apex-admin-settings-help.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - core/drupal.form
+    # The admin CSS styles core's vertical tabs and apex-admin-settings-nav.js
+    # adds icons to the .vertical-tabs__menu-link elements core's JS builds,
+    # so the order is declared rather than left to library weight.
+    - core/drupal.vertical-tabs
+    - apex/admin-color-picker
+    - apex/admin-tokens
+    - apex/admin-dimension

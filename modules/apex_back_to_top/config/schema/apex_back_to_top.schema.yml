@@ -1,0 +1,186 @@
+# Schema for apex_back_to_top theme settings (stored in apex_theme.settings).
+# Config keys follow naming: back_to_top__{feature}[_{type}]
+# @see docs/requirements/naming.md
+
+apex_apex_back_to_top.theme_settings:
+  type: mapping
+  mapping:
+    # Visibility / behavior.
+    back_to_top__progress_on:
+      type: boolean
+      label: 'Enable scroll progress indicator'
+      default_value: true
+    back_to_top__disable_authenticated_on:
+      type: boolean
+      label: 'Hide for authenticated users'
+      default_value: false
+    back_to_top__hide_below_width_value:
+      type: integer
+      label: 'Hide below viewport width (px)'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+
+    # Scroll / position / appearance (values map to CSS variables).
+    back_to_top__scroll_threshold_value:
+      type: integer
+      label: 'Scroll threshold (px)'
+      default_value: 400
+      constraints:
+        Range:
+          min: 200
+          max: 800
+    back_to_top__position:
+      type: string
+      label: 'Button position'
+      default_value: 'bottom-right'
+      constraints:
+        Choice:
+          choices:
+            - 'bottom-right'
+            - 'bottom-left'
+            - 'center'
+    back_to_top__shape:
+      type: string
+      label: 'Button shape'
+      default_value: 'circle'
+      constraints:
+        Choice:
+          choices:
+            - 'circle'
+            - 'square'
+            - 'rounded-square'
+    back_to_top__style:
+      type: string
+      label: 'Button style'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'solid'
+            - 'outline'
+    back_to_top__icon:
+      type: string
+      label: 'Icon type'
+      default_value: 'arrow-up'
+      constraints:
+        Choice:
+          choices:
+            - 'arrow-up'
+            - 'chevron-up'
+            - 'arrow-minimal'
+    back_to_top__margin_vertical_value:
+      type: integer
+      label: 'Margin vertical (px)'
+      default_value: 24
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    back_to_top__margin_horizontal_value:
+      type: integer
+      label: 'Margin horizontal (px)'
+      default_value: 24
+      constraints:
+        Range:
+          min: 0
+          max: 200
+    back_to_top__scroll_duration_value:
+      type: integer
+      label: 'Scroll duration (ms)'
+      default_value: 500
+      constraints:
+        Range:
+          min: 100
+          max: 1000
+    back_to_top__button_size_value:
+      type: integer
+      label: 'Button size (px)'
+      default_value: 48
+      constraints:
+        Range:
+          min: 32
+          max: 80
+    back_to_top__border_size_value:
+      type: integer
+      label: 'Border size (px)'
+      default_value: 2
+      constraints:
+        Range:
+          min: 0
+          max: 10
+    back_to_top__icon_size_value:
+      type: integer
+      label: 'Icon size (px)'
+      default_value: 24
+      constraints:
+        Range:
+          min: 12
+          max: 48
+    back_to_top__progress_size_value:
+      type: integer
+      label: 'Progress stroke size (px)'
+      default_value: 3
+      constraints:
+        Range:
+          min: 1
+          max: 10
+
+    # Colors (hex; map to --apex-back-to-top-* CSS variables).
+    #
+    # The empty string is legal: it is how "unset" is spelled. The module
+    # writes only what the site owner chose (sanitizeHex() returns NULL for
+    # '' and buildScopedCss() omits the declaration, so apex_theme's default
+    # applies). Core's theme-settings submit stores cleared fields as '', so
+    # a pattern rejecting '' would make that gesture produce invalid config.
+    # An invalid value is re-validated by CssColorSanitizer at render and
+    # omitted.
+    #
+    # `Length: 7` ('#' plus six digits) lets the shared color field builder
+    # derive `#maxlength`, so the form is never stricter than the schema.
+    back_to_top__background_color:
+      type: string
+      label: 'Background color'
+      default_value: '#1c1917'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    back_to_top__border_color:
+      type: string
+      label: 'Border color'
+      default_value: '#1c1917'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    back_to_top__icon_color:
+      type: string
+      label: 'Icon color'
+      default_value: '#ffffff'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    back_to_top__progress_color:
+      type: string
+      label: 'Progress color'
+      default_value: '#2563eb'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7
+    back_to_top__hover_color:
+      type: string
+      label: 'Hover color'
+      default_value: '#2563eb'
+      constraints:
+        Regex:
+          pattern: '/^(#[0-9a-fA-F]{6})?$/'
+        Length:
+          max: 7

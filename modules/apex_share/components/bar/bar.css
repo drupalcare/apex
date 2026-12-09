@@ -1,0 +1,373 @@
+/**
+ * @file
+ * apex_share:bar SDC styles.
+ *
+ * Owns the container <nav> shell, heading, list, inline utility buttons,
+ * the QR dialog and the print hide rule. Per-button rules live in
+ * components/button/button.css; feature variants live in css/features/ as
+ * separate libraries attached by ShareRenderer.
+ *
+ * Reuses platform color tokens from apex_social (--apex-social-{platform}).
+ * Each share nav instance is scoped via inline CSS custom properties:
+ *   --apex-share-icon-size: The size of each icon.
+ *   --apex-share-gap: The gap between items.
+ *   --apex-social-override: Custom color (when custom mode is active).
+ *
+ * BEM: .apex-share, .apex-share__[element], .apex-share--[modifier]
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   APEX Share: Container Variables + Shell
+   ========================================================================== */
+
+.apex-share {
+  --apex-share-transition: var(--apex-transition);
+  /* The icon shape, read by the icon and (when it is the whole button) the
+     link, so a glow and focus ring take the icon's shape. Circle by
+     default; each apex-share-shape-*.css sets its own. */
+  --apex-share-radius: 50%;
+  /* How far the chosen hover effect paints beyond an icon; each
+     apex-share-hover-*.css sets its own. The list keeps that much room so no
+     effect is cut off at an edge. The default covers scale and bounce
+     (scale 1.15 with an overshoot, about 6px per side at the large size). */
+  --apex-share-hover-reach: var(--apex-space-2xs);
+  --apex-share-focus-ring: var(--apex-focus-ring-width) solid var(--r-text, CanvasText);
+  --apex-share-focus-offset: var(--apex-focus-ring-offset);
+  --apex-share-min-target: var(--apex-space-l);
+
+  display: block;
+  margin-block: var(--apex-space-s) 0;
+}
+
+/* ==========================================================================
+   Heading
+   ========================================================================== */
+
+.apex-share__heading {
+  display: block;
+  margin-block-end: var(--apex-space-xs);
+  font-weight: var(--apex-font-semibold);
+  font-size: var(--apex-text-xs);
+  color: var(--r-heading, CanvasText);
+}
+
+/* ==========================================================================
+   List Container
+   ========================================================================== */
+
+.apex-share__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-share-gap, var(--apex-space-xs));
+  margin: 0;
+  padding: var(--apex-share-hover-reach);
+  list-style: none;
+}
+
+/* ==========================================================================
+   Container-Modifier Hover Variants
+   These descendant rules depend on `<nav>`-level state and therefore
+   belong with the container, not the per-button SDC.
+   ========================================================================== */
+
+.apex-share--hover-scale .apex-share__link:hover,
+.apex-share--hover-scale .apex-share__link:focus-visible {
+  transform: scale(1.1);
+}
+
+.apex-share--hover-scale .apex-share__link:active {
+  transform: scale(1.02);
+}
+
+/* ==========================================================================
+   Utility Button Reset
+   Copy-link / web-share / print / QR-code buttons sit inside the list
+   alongside platform buttons, but they are NOT the per-platform SDC.
+   They stay here with the container.
+   ========================================================================== */
+
+.apex-share .apex-share__copy-btn,
+.apex-share .apex-share__webshare-btn,
+.apex-share .apex-share__print-btn,
+.apex-share .apex-share__qr-btn {
+  background: transparent;
+  border: none;
+  padding: var(--apex-space-3xs);
+}
+
+/* ==========================================================================
+   Utility Buttons: Stroke Icons
+   These use stroke-based SVGs (not fill-based like social platform icons).
+   ========================================================================== */
+
+.apex-share__item--copy .apex-share__icon svg,
+.apex-share__item--webshare .apex-share__icon svg,
+.apex-share__item--print .apex-share__icon svg,
+.apex-share__item--qrcode .apex-share__icon svg {
+  stroke: var(--apex-social-override, var(--r-text, CanvasText));
+}
+
+/* The copy glyph is the parent's mask (apex/clipboard), painted with
+   currentColor, so it takes the same colour as the stroke icons beside it. */
+.apex-share__item--copy .apex-copy__icon {
+  color: var(--apex-social-override, var(--r-text, CanvasText));
+}
+
+/* ==========================================================================
+   Web Share: Hidden by Default
+   JS removes the hidden attribute when navigator.share is available.
+   ========================================================================== */
+
+.apex-share__item--webshare[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   Per-link base `transition: none` lives in button.css. Container-modifier
+   hover/focus overrides live here.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--hover-scale .apex-share__link:hover,
+  .apex-share--hover-scale .apex-share__link:focus-visible {
+    transform: none;
+  }
+
+  .apex-share__qr-dialog {
+    transition: none;
+    transform: none;
+  }
+
+  .apex-share__qr-dialog::backdrop {
+    transition: none;
+  }
+
+  .apex-share__qr-close {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share__heading,
+  .apex-share__qr-title {
+    color: CanvasText;
+  }
+
+  .apex-share__qr-dialog {
+    border-width: var(--apex-border-thick);
+  }
+
+  .apex-share__qr-header {
+    border-block-end-width: var(--apex-border-medium);
+  }
+
+  .apex-share__qr-close {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share__item--copy .apex-share__icon svg,
+  .apex-share__item--webshare .apex-share__icon svg,
+  .apex-share__item--print .apex-share__icon svg,
+  .apex-share__item--qrcode .apex-share__icon svg {
+    stroke: LinkText;
+  }
+
+  .apex-share__item--copy .apex-copy__icon::before {
+    background-color: LinkText;
+  }
+
+  .apex-share__heading {
+    color: CanvasText;
+  }
+
+  .apex-share__qr-dialog {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .apex-share__qr-title {
+    color: CanvasText;
+  }
+
+  .apex-share__qr-header {
+    border-block-end-color: CanvasText;
+  }
+
+  .apex-share__qr-close {
+    color: ButtonText;
+    border-color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .apex-share__qr-close:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .apex-share__qr-hint {
+    color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   QR Code Dialog
+   ========================================================================== */
+
+.apex-share__qr-dialog {
+  max-inline-size: 20rem;
+  padding: 0;
+  border: var(--apex-border-thin) solid var(--r-border, color-mix(in srgb, CanvasText, Canvas 70%));
+  border-radius: var(--apex-radius-md);
+  background: var(--r-background, Canvas);
+  color: var(--r-text, CanvasText);
+  box-shadow: var(--apex-shadow-lg);
+  opacity: 0;
+  transform: scale(0.9) translateY(var(--apex-space-xs));
+  transition: opacity var(--apex-transition-slow),
+              transform var(--apex-transition-slow),
+              display var(--apex-transition-slow) allow-discrete;
+  overflow: hidden;
+}
+
+.apex-share__qr-dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@starting-style {
+  .apex-share__qr-dialog[open] {
+    opacity: 0;
+    transform: scale(0.9) translateY(var(--apex-space-xs));
+  }
+}
+
+.apex-share__qr-dialog::backdrop {
+  background: color-mix(in srgb, var(--r-text, CanvasText), transparent 50%);
+  opacity: 0;
+  transition: opacity var(--apex-transition-slow),
+              display var(--apex-transition-slow) allow-discrete;
+}
+
+.apex-share__qr-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .apex-share__qr-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.apex-share__qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--apex-space-xs) var(--apex-space-s);
+  border-block-end: var(--apex-border-thin) solid var(--r-border, color-mix(in srgb, CanvasText, Canvas 70%));
+}
+
+.apex-share__qr-title {
+  display: block;
+  margin: 0;
+  font-weight: var(--apex-font-semibold);
+  font-size: var(--apex-text-xs);
+  color: var(--r-heading, CanvasText);
+}
+
+.apex-share__qr-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--apex-space-l);
+  block-size: var(--apex-space-l);
+  min-inline-size: var(--apex-share-min-target);
+  min-block-size: var(--apex-share-min-target);
+  padding: 0;
+  font: inherit;
+  font-size: var(--apex-text-base);
+  line-height: 1;
+
+  /*
+   * At rest the button is transparent over the dialog's --r-background, so
+   * it uses --r-text; --r-button-text is only guaranteed against the
+   * button background, which the hover state below paints.
+   */
+  color: var(--r-text, CanvasText);
+  background: transparent;
+  border: var(--apex-border-thin) solid var(--r-border, CanvasText);
+  border-radius: var(--apex-radius-sm);
+  cursor: pointer;
+  transition: color var(--apex-transition-fast),
+              background var(--apex-transition-fast);
+}
+
+.apex-share__qr-close:hover {
+  color: var(--r-button-text-hover, CanvasText);
+  background: var(--r-button-background-hover, color-mix(in srgb, CanvasText, Canvas 90%));
+}
+
+.apex-share__qr-close:focus-visible {
+  outline: var(--apex-share-focus-ring);
+  outline-offset: var(--apex-share-focus-offset);
+}
+
+.apex-share__qr-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--apex-space-xs);
+  padding: var(--apex-space-s);
+}
+
+.apex-share__qr-dialog canvas {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.apex-share__qr-hint {
+  font-size: var(--apex-text-xs);
+  color: color-mix(in srgb, var(--r-text, CanvasText), var(--r-background, Canvas) 30%);
+}
+
+/* ==========================================================================
+   Print: Hide Share Buttons
+   ========================================================================== */
+
+@media print {
+  .apex-share {
+    display: none;
+  }
+}
+
+/* WCAG 2.5.5 AAA target size (44x44 CSS pixels) applied to share
+   platform links and utility buttons on touch devices only.
+   `apex-has-touch` is set on <body> by apex/capabilities when
+   `any-pointer: coarse` matches (touchscreen available).
+   Adds ONLY a min-size floor on both axes - does NOT modify icon
+   size, padding, or any existing style.
+   Admins who want AAA on every device opt in via Global >
+   Accessibility; the `apex_a11y/aaa` library covers that case. */
+.apex-has-touch .apex-share li > a,
+.apex-has-touch .apex-share li > button {
+  min-block-size: var(--apex-interactive-min-size);
+  min-inline-size: var(--apex-interactive-min-size);
+}
+
+} /* end @layer apex.components */

@@ -1,0 +1,160 @@
+{#
+/**
+ * @file
+ * The Apex patterns page: a complete, standalone HTML document.
+ *
+ * Copyright (c) 2025 Flash Web Center, LLC
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Rendered in isolation by PatternBookController, exactly like the blueprint
+ * page (apex_blueprint's apex-blueprint-page.html.twig): none of the site's
+ * theme, regions, blocks, menus, toolbar or scripts are in it. It shares the
+ * blueprint's head partial and its `bp-*` look, and adds only the pattern
+ * cards and the wireframes (css/patterns-book.css).
+ *
+ * Available variables:
+ * - site_name: The site's name.
+ * - langcode, direction: The document's language and direction.
+ * - style sheets: URLs to link, in order.
+ * - head: description, canonical, logo, favicon and json_ld.
+ * - description: The one-line description under the title.
+ * - apex_url: The APEX project page, credited in the footer (rel="nofollow").
+ * - counts: `patterns`, `families`, `available` and `missing` totals.
+ * - families: Family id => `id`, `anchor`, `name`, `summary` and `patterns`.
+ *   A pattern has `id`, `anchor`, `name`, `summary`, `use_when`, `avoid_when`,
+ *   `a11y`, `stage` (`width`, `ground`, `width_label`, `ground_label`),
+ *   `serves` (site type names), `classes` (`global`, `variant`), `wireframe` (safe markup built by
+ *   WireframeBuilder) and `availability` (`available`, `modules`,
+ *   `missing_bundles`, `missing_modules`).
+ * - shapes: The grid shapes, each with `id`, `name`, `why` and `class`.
+ *
+ * The pictures are decorative: the heading beside each one carries the name.
+ *
+ * cspell:ignore wireframes
+ */
+#}
+<!DOCTYPE html>
+<html lang="{{ langcode }}" dir="{{ direction }}">
+<head>
+{{ include('@apex/apex-standalone-head.html.twig', {title: 'Apex patterns'|t ~ ' · ' ~ site_name, site_name: site_name, langcode: langcode, head: head, stylesheets: stylesheets}, false) }}
+</head>
+<body class="bp apex-patterns-page">
+  <a href="#main-content" class="bp-skip-link">{{ 'Skip to main content'|t }}</a>
+  <header class="bp-hero">
+    <p class="bp-hero__eyebrow">{{ site_name }}</p>
+    <h1 class="bp-hero__title">{{ 'Apex patterns'|t }}</h1>
+    <p class="bp-hero__lead">{{ description }}</p>
+    <nav class="bp-shared" aria-label="{{ 'Pattern families'|t }}">
+      <ul class="bp-chips bp-chips--shared">
+        {% for family in families %}
+          <li><a class="bp-chip apex-patterns-jump" href="#{{ family.anchor }}">{{ family.name }}</a></li>
+        {% endfor %}
+        {% if shapes %}
+          <li><a class="bp-chip apex-patterns-jump" href="#apex-patterns-shapes">{{ 'Grid shapes'|t }}</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="bp-window" tabindex="-1" aria-label="{{ 'The patterns, family by family'|t }}">
+    <div class="bp-window__bar" aria-hidden="true">
+      <span class="bp-window__dot"></span><span class="bp-window__dot"></span><span class="bp-window__dot"></span>
+    </div>
+
+    <div class="bp-page">
+      {% for family in families %}
+        <section class="bp-container apex-patterns-family" id="{{ family.anchor }}" aria-labelledby="{{ family.anchor }}-title">
+          <div class="bp-container__head">
+            <h2 class="bp-container__label" id="{{ family.anchor }}-title">{{ family.name }}</h2>
+            <span class="apex-patterns-family__count">
+              {% set pattern_total = family.patterns|length %}
+              {% trans %}{{ pattern_total }} pattern{% plural pattern_total %}{{ pattern_total }} patterns{% endtrans %}
+            </span>
+          </div>
+          <p class="apex-patterns-family__summary">{{ family.summary }}</p>
+          <ul class="apex-patterns-grid" role="list">
+            {% for pattern in family.patterns %}
+              {% set card_classes = ['bp-box', 'apex-patterns-card'] %}
+              {% if not pattern.availability.available %}
+                {% set card_classes = card_classes|merge(['apex-patterns-card--missing']) %}
+              {% endif %}
+              <li class="apex-patterns-grid__item">
+                <article{{ create_attribute({id: pattern.anchor}).addClass(card_classes) }} aria-labelledby="{{ pattern.anchor }}-title">
+                  <div class="apex-patterns-card__figure" aria-hidden="true">{{ pattern.wireframe }}</div>
+                  <h3 class="bp-box__label" id="{{ pattern.anchor }}-title">{{ pattern.name }}</h3>
+                  <p class="bp-box__purpose">{{ pattern.summary }}</p>
+                  <ul class="bp-chips apex-patterns-card__needs" aria-label="{{ 'Needs modules'|t }}">
+                    {% for module in pattern.availability.modules %}
+                      <li class="bp-chip">{{ module }}</li>
+                    {% endfor %}
+                    {% if pattern.availability.available %}
+                      <li class="bp-chip apex-patterns-card__badge apex-patterns-card__badge--available">{{ 'Ready to use'|t }}</li>
+                    {% else %}
+                      <li class="bp-chip apex-patterns-card__badge apex-patterns-card__badge--unavailable apex-patterns-card__missing">
+                        {% if pattern.availability.missing_modules %}
+                          {% set missing_modules = pattern.availability.missing_modules|join(', ') %}
+                          {% trans %}Enable {{ missing_modules }}{% endtrans %}
+                        {% else %}
+                          {% set missing_bundles = pattern.availability.missing_bundles|join(', ') %}
+                          {% trans %}No paragraph type: {{ missing_bundles }}{% endtrans %}
+                        {% endif %}
+                      </li>
+                    {% endif %}
+                  </ul>
+                  <details class="apex-patterns-card__spec">
+                    <summary>{{ 'Details'|t }}<span class="apex-patterns-card__sr">: {{ pattern.name }}</span></summary>
+                    <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'Id'|t }}</span> <code class="apex-patterns-card__id">{{ pattern.id }}</code></p>
+                    {% if pattern.use_when %}
+                      <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'Use when'|t }}</span> {{ pattern.use_when }}</p>
+                    {% endif %}
+                    {% if pattern.avoid_when %}
+                      <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'Avoid when'|t }}</span> {{ pattern.avoid_when }}</p>
+                    {% endif %}
+                    {% if pattern.a11y %}
+                      <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'Accessibility'|t }}</span> {{ pattern.a11y }}</p>
+                    {% endif %}
+                    <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'Stage'|t }}</span> {{ '@width, @ground'|t({'@width': pattern.stage.width_label, '@ground': pattern.stage.ground_label}) }}</p>
+                    {% if pattern.serves %}
+                      <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'Best for'|t }}</span> {{ pattern.serves|join(', ') }}</p>
+                    {% endif %}
+                    <p class="bp-box__examples apex-patterns-card__as-is"><span class="bp-box__examples-label">{{ 'Use as is'|t }}</span> {{ 'This section was checked on its stage at phone, tablet and desktop widths, left to right and right to left. Use it as it ships: changing its classes, stage or layout can bring back problems the checks removed.'|t }}</p>
+                    <p class="bp-box__examples"><span class="bp-box__examples-label">{{ 'Classes'|t }}</span> <code>{{ pattern.classes.global }}</code>{% for variant in pattern.classes.variant %} <code>{{ variant }}</code>{% endfor %}</p>
+                  </details>
+                </article>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+
+      {% if shapes %}
+        <section class="bp-container apex-patterns-family" id="apex-patterns-shapes" aria-labelledby="apex-patterns-shapes-title">
+          <div class="bp-container__head">
+            <h2 class="bp-container__label" id="apex-patterns-shapes-title">{{ 'Grid shapes'|t }}</h2>
+            <span class="apex-patterns-family__count">
+              {% set shape_total = shapes|length %}
+              {% trans %}{{ shape_total }} shape{% plural shape_total %}{{ shape_total }} shapes{% endtrans %}
+            </span>
+          </div>
+          <p class="apex-patterns-family__summary">{{ 'The picture treatment a shaped grid can wear. A site chooses one.'|t }}</p>
+          <ul class="apex-patterns-grid" role="list">
+            {% for shape in shapes %}
+              <li class="apex-patterns-grid__item">
+                <article class="bp-box">
+                  <h3 class="bp-box__label">{{ shape.name }}</h3>
+                  <p class="bp-box__purpose">{{ shape.why }}</p>
+                  <ul class="bp-chips"><li class="bp-chip"><code>{{ shape.class }}</code></li></ul>
+                </article>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </div>
+  </main>
+
+  <footer class="bp-foot">
+    <p class="bp-foot__credit">{{ 'Built with the'|t }} <a href="{{ apex_url }}" rel="nofollow noopener" target="_blank">{{ 'APEX design system'|t }}</a></p>
+  </footer>
+</body>
+</html>

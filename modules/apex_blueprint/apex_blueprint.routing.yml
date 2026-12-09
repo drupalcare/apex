@@ -1,0 +1,10 @@
+# The public blueprint page: the active APEX theme's regions, in page order.
+# Rendered in the front-end theme so the site's own scheme applies. Nobody is
+# granted the permission in code; the site owner grants it (e.g. to anonymous).
+apex_blueprint.page:
+  path: '/apex/blueprint'
+  defaults:
+    _controller: '\Drupal\apex_blueprint\Controller\BlueprintPageController::view'
+    _title: 'Theme blueprint'
+  requirements:
+    _permission: 'view apex blueprint'

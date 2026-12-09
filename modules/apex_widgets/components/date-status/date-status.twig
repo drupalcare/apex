@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * apex_widgets:date-status: "Opens in 23 days", "Closing soon", "Ended".
+ *
+ * The sentence carries the meaning; the state class only styles it, so
+ * nothing is said by color alone. No font-size or line-height (plan D6).
+ *
+ * @see date-status.component.yml
+ */
+#}
+{% if styled %}
+  {{ attach_library('apex_widgets/date-status') }}
+{% endif %}
+{% set classes = [
+  'apex-wg-date-status',
+  'apex-wg-date-status--' ~ state|clean_class,
+] %}
+<span{{ attributes.addClass(classes) }}><time datetime="{{ datetime }}">{{ label }}</time></span>

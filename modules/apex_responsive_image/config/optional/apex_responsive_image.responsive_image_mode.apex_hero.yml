@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.apex_ri_hero_xs
+    - image.style.apex_ri_hero_sm
+    - image.style.apex_ri_hero_md
+    - image.style.apex_ri_hero_lg
+    - image.style.apex_ri_hero_xl
+    - image.style.apex_ri_hero_fallback
+  enforced:
+    module:
+      - apex_responsive_image
+id: apex_hero
+label: 'APEX Hero (16:9)'
+mappings:
+  -
+    image_style: apex_ri_hero_xs
+  -
+    image_style: apex_ri_hero_sm
+  -
+    image_style: apex_ri_hero_md
+  -
+    image_style: apex_ri_hero_lg
+  -
+    image_style: apex_ri_hero_xl
+fallback_image_style: apex_ri_hero_fallback

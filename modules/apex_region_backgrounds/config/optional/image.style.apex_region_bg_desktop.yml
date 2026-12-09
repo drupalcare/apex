@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_region_backgrounds
+name: apex_region_bg_desktop
+label: 'APEX Region Background (desktop, 1920w)'
+effects:
+  apex_region_bg_desktop_scale:
+    uuid: ca6f3f1d-2f8a-4f27-9a3e-3a1b3a1c0b03
+    id: image_scale
+    weight: 1
+    data:
+      width: 1920
+      height: null
+      upscale: false

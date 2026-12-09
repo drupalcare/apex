@@ -1,0 +1,84 @@
+services:
+  logger.channel.apex_ai_gateway:
+    parent: logger.channel_base
+    arguments: ['apex_ai_gateway']
+
+  # API Key Management.
+  apex_ai_gateway.api_key_manager:
+    class: Drupal\apex_ai_gateway\Service\Key\ApiKeyManager
+    arguments:
+      - '@config.factory'
+      - '@logger.channel.apex_ai_gateway'
+      - '@?key.repository'
+    # getUnavailabilityReason() is shown to a site owner (apex_schemes returns
+    # it in a 503 body), so it is translated. Setter injection because that is
+    # how core wires StringTranslationTrait into a service.
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # Model catalog — reads each vendor's own /v1/models so a retired id can
+  # never be offered and a new release needs no code change.
+  apex_ai_gateway.model_catalog:
+    class: Drupal\apex_ai_gateway\Service\Catalog\ModelCatalog
+    arguments:
+      - '@http_client'
+      - '@apex_ai_gateway.api_key_manager'
+      - '@cache.default'
+      - '@datetime.time'
+      - '@logger.channel.apex_ai_gateway'
+
+  Drupal\apex_ai_gateway\Service\Catalog\ModelCatalogInterface: '@apex_ai_gateway.model_catalog'
+
+  # Per-account call cap, on core flood.
+  #
+  # Injected into the providers, not the gateway: apex_builder_ai injects
+  # '@apex_ai_gateway.provider.claude' directly.
+  apex_ai_gateway.call_limiter:
+    class: Drupal\apex_ai_gateway\Service\Limit\AiCallLimiter
+    arguments:
+      - '@flood'
+      - '@current_user'
+      - '@logger.channel.apex_ai_gateway'
+
+  Drupal\apex_ai_gateway\Service\Limit\AiCallLimiterInterface: '@apex_ai_gateway.call_limiter'
+
+  # AI Providers.
+  apex_ai_gateway.provider.claude:
+    class: Drupal\apex_ai_gateway\Service\Provider\ClaudeProvider
+    arguments:
+      - '@http_client'
+      - '@apex_ai_gateway.api_key_manager'
+      - '@config.factory'
+      - '@logger.channel.apex_ai_gateway'
+      - '@apex_ai_gateway.call_limiter'
+
+  apex_ai_gateway.provider.openai:
+    class: Drupal\apex_ai_gateway\Service\Provider\OpenAiProvider
+    arguments:
+      - '@http_client'
+      - '@apex_ai_gateway.api_key_manager'
+      - '@config.factory'
+      - '@logger.channel.apex_ai_gateway'
+      - '@apex_ai_gateway.call_limiter'
+
+  # The gateway — this module's entire public surface.
+  #
+  # Domain-free: keys, providers, models and cost only. Consumers inject it
+  # with '@?' and hide their AI features when it does not resolve.
+  apex_ai_gateway.gateway:
+    class: Drupal\apex_ai_gateway\Service\Gateway\AiGateway
+    arguments:
+      - '@config.factory'
+      - '@logger.channel.apex_ai_gateway'
+      - '@apex_ai_gateway.api_key_manager'
+      - '@apex_ai_gateway.provider.claude'
+      - '@apex_ai_gateway.provider.openai'
+
+  Drupal\apex_ai_gateway\Service\Gateway\AiGatewayInterface: '@apex_ai_gateway.gateway'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_ai_gateway.feature_provider:
+    class: Drupal\apex_ai_gateway\Feature\ApexAiFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

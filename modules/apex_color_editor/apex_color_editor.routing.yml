@@ -1,0 +1,31 @@
+apex_color_editor.load_all:
+  path: '/admin/api/apex/region-colors'
+  defaults:
+    _controller: '\Drupal\apex_color_editor\Controller\RegionColorController::loadAll'
+  requirements:
+    _permission: 'administer themes'
+  options:
+    _format: 'json'
+  methods: [GET]
+
+apex_color_editor.save:
+  path: '/admin/api/apex/region-colors/save'
+  defaults:
+    _controller: '\Drupal\apex_color_editor\Controller\RegionColorController::save'
+  requirements:
+    _permission: 'administer themes'
+    _csrf_request_header_token: 'TRUE'
+  options:
+    _format: 'json'
+  methods: [POST]
+
+apex_color_editor.wipe_all:
+  path: '/admin/api/apex/region-colors/wipe-all'
+  defaults:
+    _controller: '\Drupal\apex_color_editor\Controller\RegionColorController::wipeAll'
+  requirements:
+    _permission: 'administer themes'
+    _csrf_request_header_token: 'TRUE'
+  options:
+    _format: 'json'
+  methods: [POST]

@@ -1,0 +1,91 @@
+# Base: CSS Variables (Design Tokens)
+base:
+  css:
+    base:
+      css/base/apex-style-variables.css: {}
+
+# Admin styles for border fieldset child sizing (attached by ThemeSettingsSubscriber).
+admin:
+  css:
+    theme:
+      css/admin/admin-style.css: {}
+
+# Region style component
+region-style:
+  css:
+    component:
+      css/components/apex-region-style.css: {}
+  dependencies:
+    - apex_style/base
+
+# Feature: Centered login page
+login-centered:
+  css:
+    layout:
+      css/features/login-centered.css: {}
+  dependencies:
+    - apex_style/base
+
+# Feature: Reading mode for content types
+reading-mode:
+  css:
+    component:
+      css/features/reading-mode.css: {}
+  dependencies:
+    - apex_style/base
+
+# Feature: Flip header and menu order
+flip-header-menu:
+  css:
+    component:
+      css/features/flip-header-menu.css: {}
+  dependencies:
+    - apex_style/base
+
+# Feature: Page title alignment (left/center/right)
+title-align:
+  css:
+    component:
+      css/features/page-title-align.css: {}
+  dependencies:
+    - apex_style/base
+
+# Feature: Sticky primary navigation
+nav-sticky:
+  css:
+    component:
+      css/features/nav-sticky.css: {}
+  js:
+    js/features/nav-sticky.js: {}
+  dependencies:
+    - apex_style/base
+    - core/drupal
+    - core/once
+
+# Feature: Sticky header (applies only while the Primary Navigation region is empty)
+header-sticky:
+  css:
+    component:
+      css/features/header-sticky.css: {}
+  js:
+    js/features/header-sticky.js: {}
+  dependencies:
+    - apex_style/base
+    - core/drupal
+    - core/once
+
+# Feature: Region block alignment (left/center/right)
+region-alignment:
+  css:
+    component:
+      css/features/region-alignment.css: {}
+  dependencies:
+    - apex_style/base
+
+# Feature: Region vertical alignment (start/center/end)
+region-valign:
+  css:
+    component:
+      css/features/region-valign.css: {}
+  dependencies:
+    - apex_style/base

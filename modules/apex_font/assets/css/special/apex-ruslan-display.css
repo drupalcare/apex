@@ -1,0 +1,20 @@
+/**
+ * @file
+ * ruslan-display - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Ruslan Display';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.ruslan-display {
+  font-family: 'Ruslan Display', var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

@@ -1,0 +1,18 @@
+# Indigo Pulse -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in indigo-pulse--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: indigo-pulse--light-dark
+name: 'Indigo Pulse'
+category: denim-influences
+mode: mixed
+description: 'Flat indigo chrome against a clean white page, with no fades anywhere.'
+palette:
+  primary: '#0f8ef4'
+  secondary: '#042844'
+  accent: '#075796'
+  ink_light: '#f3f9fe'
+  ink_dark: '#000204'

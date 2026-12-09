@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_spec_bundle.wg_content_spec_items
+    - field.field.paragraph.wg_spec_bundle.wg_content_spec_note
+    - field.field.paragraph.wg_spec_bundle.wg_content_spec_title
+    - paragraphs.paragraphs_type.wg_spec_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_spec_bundle.default
+targetEntityType: paragraph
+bundle: wg_spec_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_spec_items: true
+  wg_content_spec_note: true
+  wg_content_spec_title: true

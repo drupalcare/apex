@@ -1,0 +1,54 @@
+/**
+ * @file
+ * Header layout: Default + Center. Above breakpoint = default; below = center (two rows).
+ * Below-breakpoint responsive behavior is injected dynamically by apex_layout.
+ */
+.apex-header__inner.apex-header--layout-default-center {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.apex-header__inner.apex-header--layout-default-center > section.block-system-branding-block {
+  order: 1;
+}
+
+.apex-header__inner.apex-header--layout-default-center > *:not(section.block-system-branding-block, .apex-header__utilities) {
+  order: 2;
+}
+
+.apex-header__inner.apex-header--layout-default-center > section.block-system-branding-block + *:not(.apex-header__utilities) {
+  margin-inline-start: auto;
+}
+
+.apex-header__inner.apex-header--layout-default-center > .apex-header__utilities {
+  order: 3;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Layout-only styles; no print overrides needed.
+   -------------------------------------------------------------------------- */
+@media print {
+  /* No print-specific overrides needed for default-center header layout. */
+}

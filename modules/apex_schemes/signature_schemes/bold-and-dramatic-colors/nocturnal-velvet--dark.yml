@@ -1,0 +1,18 @@
+# Nocturnal Velvet -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in nocturnal-velvet--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: nocturnal-velvet--dark
+name: 'Nocturnal Velvet'
+category: bold-and-dramatic-colors
+mode: dark
+description: 'Violet-black velvet, the masthead a shade warmer than the body it sits above.'
+palette:
+  primary: '#12001c'
+  secondary: '#eac6ff'
+  accent: '#3d0060'
+  ink_light: '#fdf9ff'
+  ink_dark: '#07000b'

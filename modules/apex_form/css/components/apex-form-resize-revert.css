@@ -1,0 +1,63 @@
+/**
+ * @file
+ * APEX Form: a resizable textarea keeps the theme's minimum height.
+ *
+ * DELIBERATELY UN-LAYERED, and the only value is `revert-layer`.
+ *
+ * Core's resize.module.css (core/misc/components/resize.module.css) sets
+ * `.resize-vertical { min-height: 2em }` un-layered, and an un-layered
+ * declaration beats every `@layer apex.*` rule at any specificity (CSS
+ * Cascade 5, "Cascade Layers"), so it replaced apex_theme's textarea floor
+ * (`min-block-size: 8rem`, themes/apex_theme/css/base/apex-base.css) on every
+ * textarea core marks resizable. A layered rule here could never win.
+ *
+ * `revert-layer` in an un-layered rule rolls the property back as if every
+ * un-layered declaration for it were removed, to the value the layered rules
+ * give (CSS Cascade 5, 7.4 "Rolling Back Cascade Layers",
+ * https://www.w3.org/TR/css-cascade-5/#revert-layer), so the textarea takes
+ * exactly what apex_theme gives it. Nothing is restated (rules 31 and 34):
+ * this file holds no value of its own, which ResizeRevertDriftTest pins.
+ *
+ * The selector carries `.apex-page` and the element, two more than core's
+ * `.resize-vertical`: both are un-layered and either may load first, so this
+ * one wins on specificity. `.apex-page` keeps it off every non-APEX theme
+ * (rule 12b).
+ *
+ * @package apex_form
+ */
+
+.apex-page textarea.resize-vertical {
+  min-height: revert-layer;
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Nothing to add: the reverted property takes the theme's own rules. */
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No colors in this file. */
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+@media print {
+  /* A textarea's minimum height is the same on paper. */
+}

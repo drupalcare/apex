@@ -1,0 +1,24 @@
+# Calm Recovery — healthcare
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: calm-recovery
+name: 'Calm Recovery'
+category: healthcare
+description: |
+  Aubergine headings, teal links and a amber button.
+
+curator:
+  palette:
+    primary:       '#594878'   # aubergine — headings, ground tint
+    secondary:     '#6db2b6'   # teal — links
+    accent:        '#d59558'   # amber — buttons
+    ink_light:     '#f0edf7'   # ink on dark grounds
+    ink_dark:      '#1c1922'   # ink on light grounds
+
+  tags:
+    mood: ['quiet', 'kind']
+    style: ['soft']
+    saturation: ['muted']
+    use_case: ['recovery', 'mental-health']

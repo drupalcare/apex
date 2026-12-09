@@ -1,0 +1,490 @@
+/**
+ * @file
+ * Comment layout styles for APEX theme.
+ * Clean stacked design with no background colors.
+ * Supports accessible heading-first display order.
+ */
+
+/* Comment wrapper */
+.apex-comment-wrapper {
+  display: grid;
+  margin-block: var(--apex-px8);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.apex-comment-wrapper .indented {
+  margin-inline-start: clamp(12px, 2vw, 28px);
+  padding-inline-start: clamp(12px, 2vw, 20px);
+  display: grid;
+  min-inline-size: 0;
+}
+
+.apex-comment-add__form,
+.apex-comment-wrapper > div {
+  min-inline-size: 0;
+}
+
+.apex-comment-wrapper .comment {
+  padding-block-start: var(--apex-px16);
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+}
+
+.apex-comment-wrapper .indented .comment {
+  border-block-start: var(--apex-border-thin) dashed var(--r-border);
+}
+
+.apex-comment-wrapper .apex-comment-add + .comment {
+  border-block-start: 0!important;
+}
+
+.apex-comment-wrapper h2.comment-form__title {
+  margin-block-end: var(--apex-px24);
+}
+
+.field-node--comment {
+  font-size: var(--apex-text-xs);
+}
+
+.apex-comments__title,
+.apex-comments__title .apex-comments__icon {
+  display: inline-flex;
+  justify-content: start;
+  align-items: center;
+  gap: var(--apex-px4);
+}
+
+/* Individual comment - stacked layout */
+.comment {
+  margin-block-end:  var(--apex-px8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-px16);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+[dir="rtl"] .comment {
+  direction: rtl;
+}
+
+[dir="rtl"] .apex-comment__header {
+  direction: rtl;
+}
+
+.user-profile-compact a {
+  display: flex;
+}
+
+/* Heading-first modifier - title appears before header */
+.apex-comment--heading-first .apex-comment__body {
+  order: -1;
+  margin-block-end: var(--apex-px8);
+}
+
+.apex-comment--heading-first .apex-comment__title {
+  margin: 0;
+}
+
+/* Comment Header - picture, author, time in one row */
+.apex-comment__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--apex-px12);
+  position: relative;
+}
+
+.apex-comment__header p,
+.apex-comment__header time {
+  margin: 0;
+  line-height: var(--apex-leading-relaxed);
+}
+
+.apex-comment__picture {
+  flex-shrink: 0;
+  inline-size: var(--apex-px48);
+  block-size: var(--apex-px48);
+}
+
+.apex-comment__picture img {
+  border-radius: 50%;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.apex-comment__header-info {
+  flex-grow: 1;
+  min-inline-size: 0;
+}
+
+.apex-comment__author {
+  margin: 0 0 var(--apex-px4);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-tight);
+}
+
+.apex-comment__author a {
+  text-decoration: none;
+}
+
+.apex-comment__author a:hover,
+.apex-comment__author a:focus {
+  color: var(--r-link-hover);
+  text-decoration: underline;
+}
+
+.apex-comment__time {
+  display: block;
+  margin: 0;
+  font-size: var(--apex-text-xs);
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* Permalink icon */
+.apex-comment__permalink {
+  inline-size: var(--apex-px48);
+  block-size: var(--apex-px48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--apex-opacity-disabled);
+  transition: all var(--apex-transition);
+}
+
+.comment:hover .apex-comment__permalink,
+.comment:focus-within .apex-comment__permalink {
+  opacity: 1;
+}
+
+.apex-comment__permalink a {
+  top: 0;
+  inset-inline-end: 0;
+  position: absolute;
+  background-color: transparent !important;
+  font-size: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.apex-comment__permalink a:hover,
+.apex-comment__permalink a:focus {
+  opacity: 1;
+  background-color: var(--r-menu-background-hover);
+}
+
+.apex-comment__permalink svg {
+  inline-size: var(--apex-px24);
+  block-size: var(--apex-px24);
+  fill: var(--r-text);
+}
+
+/* New comment indicator - semantic mark element */
+.apex-page .apex-comment-new {
+  position: absolute;
+  top: 0;
+  inset-inline-end: var(--apex-px48);
+  inline-size: var(--apex-px48);
+  block-size: var(--apex-px48);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--apex-px4);
+  padding: var(--apex-px4) var(--apex-px8);
+  color: var(--r-link);
+  background-color: transparent;
+  font-size: var(--apex-px12);
+  font-weight: var(--apex-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--apex-tracking-wide);
+  line-height: 1;
+  border-radius: 0;
+}
+
+/*
+ * No rules for the badge's children: the template's two spans never paint.
+ * While unread the mark is `hidden`; when core decides it is new,
+ * `core/modules/history/js/comment-new-indicator.js:33` does
+ * `placeholder.textContent = newCommentString`, replacing the subtree. Only
+ * the mark itself is ours to style.
+ */
+
+/* Hide until core's history JS removes the class (base wins on specificity) */
+.apex-comment-new.hidden {
+  display: none !important;
+}
+
+/* Comment Body - no left padding, stacked below header */
+.apex-comment__body {
+  margin: 0;
+}
+
+/* Comment content wrapper (used in heading-first mode) */
+.apex-comment__content {
+  margin: 0;
+}
+
+.apex-comment__content .field {
+  margin: 0;
+}
+
+.apex-comment__title {
+  margin: 0 0 var(--apex-px12);
+}
+
+.apex-comment__title a {
+  text-decoration: none;
+}
+
+.apex-comment__title a:hover,
+.apex-comment__title a:focus {
+  color: var(--r-link-hover);
+  text-decoration: underline;
+}
+
+.apex-comment__body .field {
+  margin: 0;
+}
+
+.apex-comment__body p:last-child {
+  margin-block-end: 0;
+}
+
+/* Comment Footer - stacked below body */
+.apex-comment__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--apex-px16);
+  flex-wrap: wrap;
+  padding-block-start: var(--apex-px12);
+}
+
+.apex-comment__links {
+  display: flex;
+  gap: var(--apex-px8);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.apex-comment__links ul {
+  display: flex;
+  gap: var(--apex-px8);
+  margin: 0;
+  padding: 0;
+  justify-content: start;
+  list-style: none;
+}
+
+.apex-comment__links li {
+  padding: var(--apex-px8);
+  margin: 0;
+}
+
+.apex-comment__links ul.links li:first-child {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.apex-comment__links a {
+  display: inline-block;
+  padding: var(--apex-px6) var(--apex-px12);
+  font-size: var(--apex-text-xs);
+  text-decoration: none;
+  border-radius: var(--apex-px4);
+  border: var(--apex-border-thin) solid var(--r-border);
+  transition: all var(--apex-transition);
+}
+
+/* The hover ground is the menu hover ground, so the text is its pair, the
+   menu hover text; --r-link-hover is chosen against the region ground and
+   measured below 3:1 on --r-menu-background-hover in 298 of 684 shipped
+   scheme blocks. */
+button.apex-comment__replies-toggle:hover,
+button.apex-comment__replies-toggle:focus,
+.apex-comment__links a:hover,
+.apex-comment__links a:focus {
+  color: var(--r-menu-text-hover);
+  background-color: var(--r-menu-background-hover);
+}
+
+button.apex-comment__replies-toggle:hover,
+.apex-comment__links ul.links li a:hover {
+  transform: translateY(2px);
+  border-color: var(--r-text);
+}
+
+/* Replies toggle button */
+.apex-comment__replies-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+button.apex-comment__replies-toggle {
+  transition: all var(--apex-transition);
+  line-height: 1;
+  border-radius: var(--apex-px4);
+  border: var(--apex-border-thin) solid var(--r-border);
+  cursor: pointer;
+  /* No fill, so the label sits on the region ground and takes the region
+     text: the theme's button rule would hand it the button text, which is
+     chosen for a filled button and can match the region ground. */
+  color: var(--r-text);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--apex-px8);
+}
+
+.apex-comment__replies-toggle .apex-comment__replies-text {
+  font-size: var(--apex-text-xs);
+}
+
+.apex-comment__replies-toggle svg {
+  fill: currentcolor;
+}
+
+.apex-comment__replies-toggle:hover,
+.apex-comment__replies-toggle:focus {
+  background-color: var(--r-menu-background-hover);
+  border-color: var(--r-link);
+}
+
+.apex-comment__replies-toggle:active {
+  transform: scale(0.98);
+}
+
+/* WCAG 2.5.5 AAA target size on touch devices.
+   Covers the built-in comment links array (reply/edit/delete rendered
+   from {{ content.links }}) and the threading expand/collapse button.
+   Block-axis only - these are text+icon targets, wider than tall.
+   Additive: does not modify existing padding or display.
+   `apex-has-touch` is set on <body> by apex/capabilities when
+   any-pointer:coarse matches. Admins who want AAA on every device opt
+   in via Global > Accessibility (the apex_a11y/aaa library covers
+   that case). */
+.apex-has-touch .apex-comment__links a,
+.apex-has-touch button.apex-comment__replies-toggle {
+  min-block-size: var(--apex-interactive-min-size);
+}
+
+.apex-comment__replies-icon {
+  display: inline-flex;
+  align-items: center;
+  inline-size: var(--apex-px16);
+  block-size: var(--apex-px16);
+  transition: all var(--apex-duration-normal) var(--apex-ease-out);
+}
+
+.apex-comment__replies-icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Toggle icon visibility */
+.apex-comment__replies-toggle[aria-expanded="true"] .apex-comment__replies-icon--close {
+  display: none;
+}
+
+.apex-comment__replies-toggle[aria-expanded="false"] .apex-comment__replies-icon--open {
+  display: none;
+}
+
+.apex-comment__replies-toggle[aria-expanded="false"] .apex-comment__replies-icon--close {
+  display: inline-flex;
+}
+
+/* Threaded comments indentation */
+.comment .indented {
+  margin-inline-start: var(--apex-px32);
+  padding-inline-start: var(--apex-px16);
+  border-inline-start: var(--apex-border-medium) solid var(--r-border);
+}
+
+/* Hide indented replies when is-toggled */
+.indented.hidden {
+  display: none;
+}
+
+/* Comment by node author */
+.by-node-author .apex-comment__author {
+  color: var(--r-link);
+}
+
+/* Unpublished comment */
+.comment.unpublished {
+  opacity: var(--apex-opacity-disabled);
+}
+
+/* Parent relationship (visually hidden) */
+.parent.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce) {
+  .apex-comment__permalink,
+  .apex-comment__links a,
+  .apex-comment__replies-toggle,
+  .apex-comment__replies-icon {
+    transition: none;
+  }
+
+}
+
+/* Focus visible */
+.comment a:focus-visible,
+.comment button:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+  border-radius: var(--apex-px2);
+}
+
+/* High contrast */
+@media (prefers-contrast: more) {
+  .apex-comment {
+    border-width: var(--apex-border-medium);
+  }
+
+  .comment a:focus-visible,
+  .comment button:focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* Forced colors (Windows High Contrast) */
+@media (forced-colors: active) {
+  .apex-comment-new {
+    forced-color-adjust: none;
+  }
+
+  .apex-comment__permalink svg,
+  .apex-comment__replies-toggle svg {
+    fill: currentcolor;
+  }
+}
+
+/* Print */
+@media print {
+  .apex-comment__links,
+  .apex-comment__permalink,
+  .apex-comment__replies-toggle {
+    display: none;
+  }
+
+  .apex-comment {
+    border: var(--apex-border-thin) solid var(--apex-print-border);
+    box-shadow: none;
+  }
+}

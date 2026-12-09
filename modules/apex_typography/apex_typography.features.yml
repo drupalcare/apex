@@ -1,0 +1,19 @@
+category: typography_and_fonts
+docs: 'https://docs.flashwebcenter.com/apex-theme/typography-and-fonts'
+features:
+  - id: fluid_type_scale
+    label: 'Fluid type scale'
+    description: 'Scales headings and body text smoothly with the screen, or uses a fixed base size and line height.'
+    settings: [typography__base_size_value, typography__base_size_unit, typography__line_height, typography__fluid_auto_on]
+  - id: site_name_size
+    label: 'Site name size'
+    description: 'Sets the site name size automatically or with your own small and large sizes.'
+    settings: [typography__site_name_font_size_sm, typography__site_name_font_size_lg, typography__site_name_unit, typography__site_name_auto_on]
+  - id: page_title_size
+    label: 'Page title size'
+    description: 'Sets the page title size automatically or with your own small and large sizes.'
+    settings: [typography__title_font_size_sm, typography__title_font_size_lg, typography__title_unit, typography__title_auto_on]
+  - id: node_date_format
+    label: 'Content date format'
+    description: 'Formats the submitted date shown on content.'
+    settings: [typography__date_format]

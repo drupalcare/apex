@@ -1,0 +1,19 @@
+category: motion_and_overlays
+docs: 'https://docs.flashwebcenter.com/apex-theme/search-and-login-overlays'
+features:
+  - id: search_overlay_triggers
+    label: 'Search overlay triggers'
+    description: 'Uses the header search button, your own selectors, or a custom SVG to open the overlay.'
+    settings: [overlay_search__use_default_trigger, overlay_search__custom_triggers, overlay_search__trigger_svg]
+  - id: search_overlay_animation
+    label: 'Search overlay animation and closing'
+    description: 'Sets the slide duration and whether Escape or a click outside closes it.'
+    settings: [overlay_search__animation_duration, overlay_search__close_on_escape, overlay_search__close_on_outside_click]
+  - id: search_overlay_a11y
+    label: 'Search overlay accessibility'
+    description: 'Traps focus, announces the overlay, focuses the input and returns focus on close.'
+    settings: [overlay_search__focus_trap, overlay_search__announce_to_screen_readers, overlay_search__return_focus_on_close, overlay_search__auto_focus_input]
+  - id: search_overlay_size
+    label: 'Search overlay size and layering'
+    description: 'Sets the maximum width and height, top margin, stacking order and backdrop opacity.'
+    settings: [overlay_search__content_max_width_value, overlay_search__content_max_width_unit, overlay_search__content_max_height_value, overlay_search__content_max_height_unit, overlay_search__content_margin_top_value, overlay_search__content_margin_top_unit, overlay_search__z_index, overlay_search__background_opacity]

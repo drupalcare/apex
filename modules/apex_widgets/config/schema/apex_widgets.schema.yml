@@ -1,0 +1,283 @@
+# Schema for apex_widgets.
+#
+# The module stores one settings object, apex_widgets.opening_hours (the
+# site's weekly opening hours, read by the Opening hours block); all other
+# data lives in its field types and in block configuration. Field types without storage or
+# field settings need no entry; core's field.storage_settings.* and
+# field.field_settings.* fallbacks cover them
+# (core/config/schema/core.data_types.schema.yml).
+#
+# `default_value` keys are read by ApexWidgetsDefaultsDriftTest, which
+# compares each one to ApexWidgetsDefaults.
+
+field.formatter.settings.wg_figure_default:
+  type: mapping
+  label: 'Figure formatter settings'
+  mapping:
+    arrangement:
+      type: string
+      label: 'Arrangement'
+      default_value: stacked
+      constraints:
+        Choice:
+          choices: [stacked, inline]
+
+field.value.wg_figure:
+  type: mapping
+  label: 'Default value'
+  mapping:
+    value:
+      type: string
+      label: 'Value'
+    prefix:
+      type: string
+      label: 'Text before the value'
+    unit:
+      type: string
+      label: 'Unit'
+    unit_is_word:
+      type: boolean
+      label: 'The unit is a word'
+    label:
+      type: label
+      label: 'Label'
+    source_url:
+      type: string
+      label: 'Source URL'
+    source_date:
+      type: string
+      label: 'Source date'
+
+field.value.wg_definition:
+  type: mapping
+  label: 'Default value'
+  mapping:
+    term:
+      type: label
+      label: 'Term'
+    description:
+      type: text
+      label: 'Description'
+
+block.settings.wg_on_this_page:
+  type: block_settings
+  label: 'On this page block settings'
+  mapping:
+    wg_toc_cta_title:
+      type: label
+      label: 'Call to action text'
+      default_value: ''
+    wg_toc_cta_uri:
+      type: string
+      label: 'Call to action link'
+      default_value: ''
+    wg_toc_orientation:
+      type: string
+      label: 'Layout'
+      default_value: vertical
+      constraints:
+        Choice:
+          choices: [vertical, horizontal]
+    wg_toc_sticky:
+      type: boolean
+      label: 'Keep in view while scrolling'
+      default_value: false
+    wg_toc_heading_level:
+      type: integer
+      label: 'Heading level'
+      default_value: 2
+      constraints:
+        Choice:
+          choices: [2, 3, 4, 5, 6]
+
+field.value.wg_milestone:
+  type: mapping
+  label: 'Default value'
+  mapping:
+    date:
+      type: string
+      label: 'Date'
+    text:
+      type: label
+      label: 'What happens'
+    state:
+      type: string
+      label: 'State'
+      constraints:
+        Choice:
+          choices: [open, closed, done]
+
+field.formatter.settings.wg_date_status:
+  type: mapping
+  label: 'Date status formatter settings'
+  mapping:
+    soon_days:
+      type: integer
+      label: 'Closing soon window, in days'
+      default_value: 7
+      constraints:
+        Range:
+          min: 1
+          max: 60
+
+block.settings.wg_menu_pager:
+  type: block_settings
+  label: 'Previous and next page block settings'
+  mapping:
+    wg_pager_menu:
+      type: string
+      label: 'Menu'
+      default_value: main
+    wg_pager_scope:
+      type: string
+      label: 'Step through'
+      default_value: siblings
+      constraints:
+        Choice:
+          choices: [siblings, tree]
+
+block.settings.wg_date_strip:
+  type: block_settings
+  label: 'Date strip block settings'
+  mapping:
+    wg_strip_path:
+      type: string
+      label: 'Listing page'
+      default_value: ''
+    wg_strip_param:
+      type: string
+      label: 'Query parameter'
+      default_value: date
+    wg_strip_days:
+      type: integer
+      label: 'Number of days'
+      default_value: 5
+      constraints:
+        Range:
+          min: 3
+          max: 7
+
+apex_widgets.opening_hours_day:
+  type: mapping
+  label: 'Opening hours of one day'
+  mapping:
+    closed:
+      type: boolean
+      label: 'Closed all day'
+    open:
+      type: string
+      label: 'Opens at (HH:MM, 24 hour)'
+      constraints:
+        Regex:
+          pattern: '/^(([01][0-9]|2[0-3]):[0-5][0-9])?$/'
+    close:
+      type: string
+      label: 'Closes at (HH:MM, 24 hour)'
+      constraints:
+        Regex:
+          pattern: '/^(([01][0-9]|2[0-3]):[0-5][0-9])?$/'
+
+apex_widgets.opening_hours:
+  type: config_object
+  label: 'Opening hours'
+  mapping:
+    timezone:
+      type: string
+      label: 'Timezone of the hours (empty: the site timezone)'
+    closes_soon:
+      type: integer
+      label: 'Minutes before closing that closing soon starts (0: off)'
+      default_value: 30
+      constraints:
+        Range:
+          min: 0
+          max: 240
+    notes:
+      type: text
+      label: 'Notes shown with the hours'
+    days:
+      type: mapping
+      label: 'Days'
+      mapping:
+        monday:
+          type: apex_widgets.opening_hours_day
+          label: 'Monday'
+        tuesday:
+          type: apex_widgets.opening_hours_day
+          label: 'Tuesday'
+        wednesday:
+          type: apex_widgets.opening_hours_day
+          label: 'Wednesday'
+        thursday:
+          type: apex_widgets.opening_hours_day
+          label: 'Thursday'
+        friday:
+          type: apex_widgets.opening_hours_day
+          label: 'Friday'
+        saturday:
+          type: apex_widgets.opening_hours_day
+          label: 'Saturday'
+        sunday:
+          type: apex_widgets.opening_hours_day
+          label: 'Sunday'
+
+block.settings.wg_opening_hours:
+  type: block_settings
+  label: 'Opening hours block settings'
+  mapping:
+    wg_hours_display:
+      type: string
+      label: 'Display'
+      default_value: today
+      constraints:
+        Choice:
+          choices: [today, week]
+    wg_hours_action_label:
+      type: label
+      label: 'Button label'
+      default_value: ''
+    wg_hours_action_path:
+      type: string
+      label: 'Button link'
+      default_value: ''
+
+field.value.wg_entry:
+  type: mapping
+  label: 'Default value'
+  mapping:
+    label:
+      type: label
+      label: 'Label'
+    uri:
+      type: string
+      label: 'Link'
+    note:
+      type: text
+      label: 'Note'
+    tone:
+      type: string
+      label: 'Tone'
+      constraints:
+        Choice:
+          choices: ['', '1', '2', '3', '4', '5', '6']
+
+field.widget.settings.wg_entry_default:
+  type: mapping
+  label: 'List entry widget settings'
+  mapping:
+    show_tone:
+      type: boolean
+      label: 'Show the tone choice'
+      default_value: true
+
+field.formatter.settings.wg_entry_list:
+  type: mapping
+  label: 'Link list formatter settings'
+  mapping:
+    layout:
+      type: string
+      label: 'Layout'
+      default_value: rows
+      constraints:
+        Choice:
+          choices: [rows, chips, inline, legend, az]

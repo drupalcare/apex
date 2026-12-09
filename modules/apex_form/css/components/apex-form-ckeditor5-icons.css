@@ -1,0 +1,62 @@
+/**
+ * @file
+ * APEX Form: the inline icon widget in CKEditor 5 (apex_form_icon plugin).
+ *
+ * Sizes the icon SVG to the text it sits in, the same box `.apex-wysiwyg-icon`
+ * gives it on the page (1em square, centered on the capitals), so the
+ * icon looks the same while authoring as after saving. Mirrors a directional
+ * icon in right-to-left text, as apex-form-content.css does on the page.
+ *
+ * DELIBERATELY UN-LAYERED: this loads with the editor under ANY theme,
+ * including Gin and Claro, where the apex.* layer ladder is never declared
+ * (docs/architecture/css-cascade-layers.md: admin-context CSS). A layered
+ * rule there would open a stray `apex.components` layer ahead of the
+ * ladder. Every selector is scoped to the widget class, so nothing outside
+ * the editor's icon widget is touched.
+ *
+ * @package apex_form
+ */
+
+.apex-form-icon-widget {
+  display: inline-flex;
+  vertical-align: middle;
+  vertical-align: calc((1cap - 1em) / 2);
+}
+
+.apex-form-icon-widget svg {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.apex-form-icon-widget .apex-wysiwyg-icon--flip-rtl:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   Accessibility and print
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-form-icon-widget {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-form-icon-widget svg {
+    fill: currentcolor;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-form-icon-widget svg {
+    fill: CanvasText;
+  }
+}
+
+@media print {
+  .apex-form-icon-widget {
+    break-inside: avoid;
+  }
+}

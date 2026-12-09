@@ -1,0 +1,6 @@
+name: 'APEX Form style installer test'
+type: module
+description: 'Test support: makes an editor save fail, or the icon toolbar logo URL break, on request.'
+package: Testing
+core_version_requirement: ^11.3 || ^12
+hidden: true

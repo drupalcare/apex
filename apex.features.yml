@@ -1,0 +1,33 @@
+category: foundation_and_platform
+docs: 'https://docs.flashwebcenter.com/apex-theme/module-reference'
+features:
+  - id: region_roster
+    label: 'Region roster and validation'
+    description: 'One canonical list of the theme regions, with checks that a region name is real and whether a region holds enabled blocks.'
+  - id: theme_detection
+    label: 'APEX theme detection'
+    description: 'Every APEX module can ask whether the active theme is an APEX theme and only act when it is.'
+  - id: site_breakpoint
+    label: 'One site breakpoint'
+    description: 'A single service holds the site collapse breakpoint, so every module that needs it reads the same value.'
+  - id: fluid_scale
+    label: 'Fluid type scale calculator'
+    description: 'Turns a base size and the site width into the clamp() values behind the fluid type scale.'
+  - id: css_sanitizers
+    label: 'CSS and SVG sanitizers'
+    description: 'Shared checks for colors, dimensions, keywords, URLs, class names and pasted SVG before any of them reach the page.'
+  - id: cache_manager
+    label: 'Cache management'
+    description: 'One place that clears the right caches when an APEX setting changes.'
+  - id: feature_registry
+    label: 'Feature registry'
+    description: 'Each APEX module declares itself to one registry that other modules and tools query.'
+  - id: integration_styles
+    label: 'Stylesheets for contributed modules'
+    description: 'A short list in a YAML file adds an APEX stylesheet to a contributed module, loaded only when that module and an APEX theme are present.'
+  - id: entrance_animation
+    label: 'Shared entrance animation script'
+    description: 'One script reveals the share bar and the social icons the first time they scroll into view.'
+  - id: drush_commands
+    label: 'Drush commands'
+    description: 'Commands install or remove the whole suite, copy blocks into an APEX theme and create a sub-theme.'

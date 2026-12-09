@@ -1,0 +1,101 @@
+/**
+ * @file
+ * APEX Layout - Sidebar toggle bar scroll-toggle styles.
+ *
+ * Repositions the toggle bar onto the main container's top border, sliding
+ * in on scroll up. No top padding is added to the grid container.
+ *
+ * @package Drupal\apex_layout
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC, Alaa Haddad
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.layout {
+
+/* ==========================================================================
+   Scroll Toggle - Absolute positioning on top border
+   ========================================================================== */
+
+/**
+ * Overrides the default position: above the container top border, aligned
+ * inline-end.
+ */
+.apex-page .apex-sidebar__toggle-bar--scroll {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: auto;
+  inset-inline-end: var(--apex-region-padding-inline);
+  z-index: var(--apex-z-component, 1);
+  transform: translateY(calc(-100% - var(--apex-space-2xs, 0.25rem)));
+  transition: transform var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out),
+              opacity var(--apex-duration-normal, 0.3s) var(--apex-ease-out, ease-out);
+}
+
+/**
+ * No top padding when scroll-toggle is active: the bar overlaps the border.
+ */
+.apex-page .apex-sidebar--has-controls:has(.apex-sidebar__toggle-bar--scroll) {
+  padding-block-start: 0;
+}
+
+/**
+ * Hidden state: slides back behind the top border.
+ */
+.apex-page .apex-sidebar__toggle-bar--scroll.apex-sidebar__toggle-bar--scroll-hidden {
+  transform: translateY(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .apex-sidebar__toggle-bar--scroll {
+    transition: none;
+  }
+
+  .apex-page .apex-sidebar__toggle-bar--scroll.apex-sidebar__toggle-bar--scroll-hidden {
+    visibility: hidden;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-page .apex-sidebar__toggle-bar--scroll {
+    border: var(--apex-border-thick, 2px) solid CanvasText;
+    border-radius: var(--apex-radius-full);
+    background-color: Canvas;
+    padding: var(--apex-space-3xs, 0.125rem);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-page .apex-sidebar__toggle-bar--scroll {
+    border: var(--apex-border-thick, 2px) solid ButtonText;
+    border-radius: var(--apex-radius-full);
+    background-color: ButtonFace;
+    padding: var(--apex-space-3xs, 0.125rem);
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-page .apex-sidebar__toggle-bar--scroll {
+    display: none;
+  }
+}
+
+} /* end @layer apex.layout */

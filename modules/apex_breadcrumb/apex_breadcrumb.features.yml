@@ -1,0 +1,15 @@
+category: navigation
+docs: 'https://docs.flashwebcenter.com/apex-theme/breadcrumbs'
+features:
+  - id: current_page_trail
+    label: 'Breadcrumb with the current page'
+    description: 'Builds the trail as Home plus the title of the current page.'
+    settings: [breadcrumb__current_page_on]
+  - id: parent_pages_trail
+    label: 'Breadcrumb with parent pages'
+    description: 'Adds the parent pages from the URL path between Home and the current page.'
+    settings: [breadcrumb__parents_on]
+  - id: breadcrumb_scroll
+    label: 'Horizontal scrolling breadcrumb'
+    description: 'Keeps a long trail on one line and lets it scroll sideways.'
+    settings: [breadcrumb__scroll_on]

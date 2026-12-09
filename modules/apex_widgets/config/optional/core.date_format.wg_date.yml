@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_date
+label: 'Widget date'
+locked: false
+pattern: 'j F Y'

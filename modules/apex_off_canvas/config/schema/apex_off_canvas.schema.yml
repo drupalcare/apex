@@ -1,0 +1,70 @@
+# Schema for APEX Off-Canvas module theme settings.
+# A fragment merged into apex_theme.settings by ApexHooks::configSchemaInfoAlter().
+# The unique type name avoids the ConfigSchemaDiscovery overwrite collision.
+
+apex_off_canvas.theme_settings:
+  type: mapping
+  mapping:
+    # default_value literals below MUST match OffCanvasConfigInterface
+    # constants (the single source of truth). See OffCanvasDefaultsDriftTest.
+    off_canvas__position:
+      type: string
+      label: 'Off-canvas position (left or right)'
+      default_value: 'right'
+      constraints:
+        Choice:
+          choices:
+            - 'left'
+            - 'right'
+    off_canvas__animation_speed:
+      type: integer
+      label: 'Animation speed in milliseconds'
+      default_value: 400
+      constraints:
+        Range:
+          min: 0
+          max: 2000
+    off_canvas__zindex:
+      type: integer
+      label: 'Z-index value'
+      default_value: 5001
+      constraints:
+        Range:
+          min: 100
+          max: 99999
+    off_canvas__width_sm_min:
+      type: integer
+      label: 'Minimum width on small screens (px)'
+      default_value: 288
+      constraints:
+        Range:
+          min: 100
+          max: 800
+    off_canvas__width_sm_max:
+      type: integer
+      label: 'Maximum width on small screens (px)'
+      default_value: 352
+      constraints:
+        Range:
+          min: 100
+          max: 800
+    off_canvas__width_lg_min:
+      type: integer
+      label: 'Minimum width on large screens (px)'
+      default_value: 400
+      constraints:
+        Range:
+          min: 100
+          max: 1000
+    off_canvas__width_lg_max:
+      type: integer
+      label: 'Maximum width on large screens (px)'
+      default_value: 576
+      constraints:
+        Range:
+          min: 100
+          max: 1000
+    off_canvas__trigger_svg:
+      type: string
+      label: 'Custom SVG icon for trigger button'
+      default_value: ''

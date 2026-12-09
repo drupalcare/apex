@@ -1,0 +1,18 @@
+# Gunmetal Echo -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in gunmetal-echo--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: gunmetal-echo--light-dark
+name: 'Gunmetal Echo'
+category: earthy-and-smokey-tones
+mode: mixed
+description: 'A gunmetal masthead over a bright page, cool and industrial.'
+palette:
+  primary: '#20262c'
+  secondary: '#718296'
+  accent: '#030405'
+  ink_light: '#fafafb'
+  ink_dark: '#14191c'

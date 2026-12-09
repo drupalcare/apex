@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_hero_md
+label: 'APEX Hero MD 1024x576'
+effects:
+  c83dad65-4756-4a5e-92af-b3e7b4ed203d:
+    uuid: c83dad65-4756-4a5e-92af-b3e7b4ed203d
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  59bc1f4d-829f-45bd-850b-0ef6782c2612:
+    uuid: 59bc1f4d-829f-45bd-850b-0ef6782c2612
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1024
+      height: 576
+      anchor: center-center

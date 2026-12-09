@@ -1,0 +1,24 @@
+# Startup Minimal — technology
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: startup-minimal
+name: 'Startup Minimal'
+category: technology
+description: |
+  Plum headings, blue links and a green button.
+
+curator:
+  palette:
+    primary:       '#78276b'   # plum — headings, ground tint
+    secondary:     '#3d78b2'   # blue — links
+    accent:        '#4e9a52'   # green — buttons
+    ink_light:     '#f5ebf2'   # ink on dark grounds
+    ink_dark:      '#20171e'   # ink on light grounds
+
+  tags:
+    mood: ['minimal', 'sharp']
+    style: ['modern']
+    saturation: ['vibrant']
+    use_case: ['startup', 'landing']

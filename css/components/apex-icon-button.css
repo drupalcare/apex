@@ -1,0 +1,118 @@
+/**
+ * @file
+ * APEX shared icon-only button and the copy glyph (library apex/clipboard).
+ *
+ * The one base for the small icon buttons the suite builds in JS: the copy
+ * button (js/apex-clipboard.js) and apex_toast's move button. The glyph is a
+ * Google Material file from images/icons/material/, drawn as a mask painted
+ * with currentColor, so it takes the colour of whatever holds it.
+ *
+ * A consumer picks its glyph by setting `--apex-icon-button-glyph` on its own
+ * icon element; the copy glyph is set here because copy lives in the parent.
+ * `apex-copy--done` (set by js/apex-clipboard.js) swaps copy for check.
+ *
+ * Consumers: apex_share (copy link), apex_form (inline status messages),
+ * apex_toast (copy and move). A message design styles the button box through
+ * `.messages__copy` / `.apex-toast__move`, which it lists beside
+ * `.messages__close`; this file only gives a bare button a neutral base.
+ *
+ * Every selector is scoped to the `apex-icon-button` and `apex-copy` classes,
+ * so nothing here can reach admin UI or any other element.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+  /* A bare icon button: no box of its own, so a message design or the
+     consumer decides size and ground. */
+  .apex-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .apex-icon-button:focus-visible {
+    outline: var(--apex-border-medium) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-px2);
+  }
+
+  /* Inside a status message the ring needs CanvasText, as on the close
+     button beside it (a tinted ring on a tinted panel fails WCAG 1.4.11). */
+  .messages__button > .apex-icon-button {
+    --apex-focus-ring-color: CanvasText;
+  }
+
+  .apex-icon-button__icon {
+    display: block;
+    flex: none;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 1em;
+    min-block-size: 1em;
+  }
+
+  .apex-icon-button__icon::before,
+  .apex-copy__icon::before {
+    content: "";
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background-color: currentcolor;
+    mask-image: var(--apex-icon-button-glyph);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  /* The copy glyph. `.apex-copy__icon` also stands alone (apex_share puts it
+     in its own icon box), so it draws itself without the button base. */
+  .apex-copy__icon {
+    --apex-icon-button-glyph: url("../../images/icons/material/content_copy.svg");
+
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .apex-copy--done .apex-copy__icon {
+    --apex-icon-button-glyph: url("../../images/icons/material/check.svg");
+  }
+}
+
+/* No motion in this file; the swap is instant. Kept so every APEX CSS file
+   answers all four preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-icon-button__icon::before,
+  .apex-copy__icon::before {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-icon-button:focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* Forced colours replace backgrounds, which would erase a mask painted with
+   background-color; pin the glyph to the system text colour. */
+@media (forced-colors: active) {
+  .apex-icon-button__icon::before,
+  .apex-copy__icon::before {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* An icon button does nothing on paper. */
+@media print {
+  .apex-icon-button {
+    display: none;
+  }
+}

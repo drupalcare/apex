@@ -1,0 +1,90 @@
+/**
+ * @file
+ * APEX Tab Style: Neon - Glowing borders with pulse effect.
+ *
+ * Tabs have a colored border that glows on hover with an
+ * animated pulse effect. Active tab keeps a subtle glow.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page .tabs.apex-tabs--neon > li > a {
+  color: var(--apex-tab-color);
+  border: var(--apex-border-medium) solid var(--apex-tab-color);
+  border-radius: var(--apex-radius-sm);
+  transition:
+    color var(--apex-transition),
+    box-shadow var(--apex-transition),
+    border-color var(--apex-transition);
+}
+
+.apex-page .tabs.apex-tabs--neon > li > a:hover {
+  box-shadow:
+    0 0 12px 2px var(--apex-tab-color),
+    inset 0 0 20px color-mix(in srgb, var(--apex-tab-color) 15%, transparent);
+  background-color: color-mix(in srgb, var(--apex-tab-color) 10%, transparent);
+  animation: apex-neon-pulse 1.5s ease-in-out infinite;
+}
+
+/* Active tab: subtle persistent glow */
+.apex-page .tabs.apex-tabs--neon > li.is-active > a {
+  box-shadow: 0 0 12px 2px var(--apex-tab-color);
+  background-color: color-mix(in srgb, var(--apex-tab-color) 15%, transparent);
+}
+
+@keyframes apex-neon-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ==========================================================================
+   Responsive: Mobile adjustments
+   ========================================================================== */
+
+@media (max-width: 35.9988rem) {
+  .apex-page .tabs.apex-tabs--neon > li > a {
+    border-radius: 0;
+    border-inline-start-width: var(--apex-border-heavy);
+    border-block-width: 0;
+    border-inline-end-width: 0;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: High Contrast
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs.apex-tabs--neon > li > a {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs.apex-tabs--neon > li > a {
+    border-width: var(--apex-border-heavy);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .tabs.apex-tabs--neon > li > a {
+    box-shadow: none;
+    border-color: LinkText;
+  }
+
+  .apex-page .tabs.apex-tabs--neon > li.is-active > a {
+    box-shadow: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media print {
+  .apex-page .tabs.apex-tabs--neon > li > a {
+    box-shadow: none;
+    border: var(--apex-border-thin) solid var(--apex-print-border);
+  }
+}

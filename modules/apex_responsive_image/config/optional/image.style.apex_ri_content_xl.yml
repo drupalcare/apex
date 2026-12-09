@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_content_xl
+label: 'APEX Content XL 1920x1440'
+effects:
+  4817b0a3-9e59-4d5e-b505-7bfe13dec5c6:
+    uuid: 4817b0a3-9e59-4d5e-b505-7bfe13dec5c6
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  513b3d7b-3503-47b3-bd98-3ab4c0340b72:
+    uuid: 513b3d7b-3503-47b3-bd98-3ab4c0340b72
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1920
+      height: 1440
+      anchor: center-center

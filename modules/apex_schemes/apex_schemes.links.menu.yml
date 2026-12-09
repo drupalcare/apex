@@ -1,0 +1,13 @@
+apex_schemes.color_schemes:
+  title: 'Color Schemes'
+  description: 'Create and manage color schemes for APEX theme.'
+  route_name: entity.color_scheme.collection
+  parent: apex.admin
+  weight: 8
+
+apex_schemes.color_scheme_rules:
+  title: 'Color Scheme Rules'
+  description: 'Manage conditional color scheme rules for different pages.'
+  route_name: entity.color_scheme_rule.collection
+  parent: apex.admin
+  weight: 10

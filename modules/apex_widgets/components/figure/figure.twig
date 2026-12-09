@@ -1,0 +1,44 @@
+{#
+/**
+ * @file
+ * apex_widgets:figure: one figure with its label and optional source.
+ *
+ * Markup is semantic and inert without CSS: the value and the label are
+ * paragraphs, the source a link and a <time>. The source paragraph is
+ * guarded on the union of its optional children (html-twig.md, Emptiness
+ * Guards). No font-size or line-height is set here or in the CSS: text
+ * follows the owner's typography setting (plan D6).
+ *
+ * @see figure.component.yml
+ */
+#}
+{% if styled %}
+  {{ attach_library('apex_widgets/figure') }}
+{% endif %}
+{% set classes = [
+  'apex-wg-figure',
+  'apex-wg-figure--' ~ (arrangement|default('stacked'))|clean_class,
+] %}
+<div{{ attributes.addClass(classes) }}>
+  <p class="apex-wg-figure__value">
+    {{- include('@apex_widgets/partials/figure-value.html.twig', {
+      prefix: prefix,
+      value: value,
+      unit: unit,
+      unit_is_word: unit_is_word,
+    }, false) -}}
+  </p>
+  <p class="apex-wg-figure__label">{{ label }}</p>
+  {% if source_url or source_date %}
+    <p class="apex-wg-figure__source">
+      {% if source_url %}
+        <a class="apex-wg-figure__source-link" href="{{ source_url }}">
+          {%- trans %}Source <span class="visually-hidden">for {{ label }}</span>{% endtrans -%}
+        </a>
+      {% endif %}
+      {% if source_date %}
+        <time class="apex-wg-figure__date" datetime="{{ source_date }}">{{ source_date_label ?: source_date }}</time>
+      {% endif %}
+    </p>
+  {% endif %}
+</div>

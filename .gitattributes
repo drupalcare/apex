@@ -1,0 +1,87 @@
+# What drupal.org's packager leaves OUT of the release tarball.
+#
+# `export-ignore` affects only the archive `git archive` builds from a tag; the
+# files stay in git and every local run, every CI job and every contributor
+# still sees them. Verified to work in this exact form: themes/apex_theme ships
+# 356 tracked files and its archive contains 345, with its 8 `scripts/` files
+# reduced to 0 -- so a subtree's own .gitattributes IS honored by
+# `git archive <sha>:<subtree>`, which is how this project is packaged.
+#
+# WHAT IS DELIBERATELY *NOT* HERE, because it is the expensive half of this
+# decision (Stage 4, S4-C, measured 2026-08-25):
+#
+#   tests/          373 files, 3,514,799 bytes, 19.9% of the tarball -- and it
+#                   STAYS. 3 of 3 d.o. comparables (commerce 3.0.x, webform
+#                   6.3.x, search_api 8.x-1.x) ship their tests, and so do both
+#                   in-house siblings, apex_builder and apex_theme. webform's
+#                   own attempt to exclude tests was closed `won't fix`.
+#                   Shipping them is the norm, not the exception.
+#
+#   assets/font-files/ and every *.woff2 / *.woff / *.ttf / *.otf / *.eot /
+#                   *.svg / *.txt spelling of it -- 39% of the package, and the
+#                   ONE place export-ignore must never reach. All 77
+#                   apex_font/assets/font-face/google-font-*.css files resolve
+#                   their binaries by RELATIVE url (202 references, 0 absolute),
+#                   so any exclusion breaks 77 stylesheets IN THE PACKAGE ONLY --
+#                   invisible to every local run. The same patterns delete the
+#                   79 licence files added 2026-08-24 to close S4-K, which OFL
+#                   1.1 and the Ubuntu Font Licence both REQUIRE to travel with
+#                   the binaries. `*.svg` additionally removes apex_display's 84
+#                   runtime file-type icons in a different module.
+#
+#   phpcs.xml, phpcs/, phpstan.neon, .gitlab-ci.yml -- 3 of 3 comparables ship
+#                   their lint and CI config at the project root, and
+#                   phpcs.xml:88 loads ./phpcs/Apex/ruleset.xml, so excluding
+#                   phpcs/ would silently gut the packaged ruleset.
+#
+#   README.md, CHANGELOG.md, LICENSES.md -- d.o. expects them, and LICENSES.md
+#                   is a compliance artefact.
+
+# This file has no purpose inside a tarball.
+/.gitattributes         export-ignore
+/.gitignore             export-ignore
+/.DS_Store              export-ignore
+
+# Agent and contributor briefs. AGENTS.md is 57,646 bytes -- the largest
+# Markdown file in the package -- and CLAUDE.md records it as a retired banner
+# for agents that are off the project.
+/AGENTS.md              export-ignore
+/.ai-rules.md           export-ignore
+
+# Contributor documentation: architecture decision records and onboarding.
+# Per-module README.md and CHANGELOG.md are NOT covered by this line.
+/docs                   export-ignore
+# A sub-module's own development notes, not user documentation.
+/modules/apex_preloader/docs export-ignore
+# An internal bug write-up (names a local dev host); SCENARIO-MAP.md in the
+# same folder is the test kit's user documentation and keeps shipping.
+/modules/apex_theme_test_kit/docs/FINDINGS export-ignore
+
+# Front-end lint configuration and the npm entry point. 0 of 3 comparables
+# ship any of these. CI is unaffected: drupal.org's pipeline runs from the git
+# repository, not from the tarball, and its stylelint/eslint jobs resolve their
+# binaries from Drupal core's node_modules rather than from a project
+# package.json.
+#
+# THIS DOES NOT WEAKEN CI, AND THE DISTINCTION IS EASY TO MISREAD. A GitLab
+# pipeline runs from the git checkout, never from a tarball -- measured
+# 2026-08-25, the 97KB upstream template has zero occurrences of `git
+# archive`, `.tar.gz` or `export-ignore`, and sets DRUPAL_PROJECT_FOLDER
+# from $CI_PROJECT_DIR (include.drupalci.main.yml:126). So the stylelint and
+# eslint jobs DO see these files; only someone unpacking a release tarball
+# does not, and 0 of 3 comparables ship them either.
+/.eslintrc.json         export-ignore
+/.stylelintrc.json      export-ignore
+# Ships with nothing to read it otherwise: the config above is export-ignored
+# and a tarball carries no node_modules, so an ignore file alone only puzzles
+# a reviewer. Added 2026-09-01 from the cold review's B4.
+/.stylelintignore       export-ignore
+/.twig-cs-fixer.php     export-ignore
+/package.json           export-ignore
+
+# One-off developer scripts, not shipped code.
+/scripts                        export-ignore
+/modules/apex_menu/scripts      export-ignore
+
+# Spelling-check word list: development tool, nothing reads it in a release.
+/.cspell-project-words.txt export-ignore

@@ -1,0 +1,43 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Menu pager
+description: |
+  Previous and next page links in a menu's order, as a labelled <nav>.
+  Built by MenuPagerBlock; a side that does not exist (first or last page)
+  is not printed. Its CSS is NOT co-located; the template attaches
+  apex_widgets/menu-pager only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties (conflict with rule 12b recorded as hand-off D-e).
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the <nav>.
+    previous:
+      type: object
+      title: Previous page
+      properties:
+        url:
+          type: string
+        title:
+          type: string
+    next:
+      type: object
+      title: Next page
+      properties:
+        url:
+          type: string
+        title:
+          type: string
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

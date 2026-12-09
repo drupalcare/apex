@@ -1,0 +1,26 @@
+services:
+  apex_back_to_top.theme_settings_subscriber:
+    class: Drupal\apex_back_to_top\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@string_translation'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.color_field_builder'
+    tags:
+      - { name: event_subscriber }
+
+  apex_back_to_top.decision:
+    class: Drupal\apex_back_to_top\Service\BackToTop\BackToTopDecisionService
+    arguments:
+      - '@apex.theme_detection'
+      - '@config.factory'
+      - '@current_user'
+      - '@apex.security.css_color_sanitizer'
+
+  # Interface alias for autowiring (e.g. in Hook class).
+  Drupal\apex_back_to_top\Service\BackToTop\BackToTopDecisionServiceInterface: '@apex_back_to_top.decision'
+
+  # Feature Registry provider; collected through the apex.feature_provider tag.
+  apex_back_to_top.feature_provider:
+    class: Drupal\apex_back_to_top\Feature\ApexBackToTopFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

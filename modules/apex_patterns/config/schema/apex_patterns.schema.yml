@@ -1,0 +1,4 @@
+# apex_patterns stores no configuration and no theme settings of its own.
+# The ready-made section registry is shipped data (data/patterns.json), not
+# config. This file is a documented placeholder, as in apex_blueprint.
+# @see docs/requirements/naming.md

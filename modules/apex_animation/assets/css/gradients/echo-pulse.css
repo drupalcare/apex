@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Echo Pulse gradient animation.
+ *
+ * Light blue with yellow accent.
+ */
+
+.animate-apex-echo-pulse,
+body.animate-site-echo-pulse a.site-name-link,
+body.animate-title-echo-pulse #apex-page .title-text,
+body.animate-title-echo-pulse #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #d0e4f7, #73b1e7, #e2d40b, #539fe1, #87bcea, #539fe1, #e2d40b, #73b1e7, #d0e4f7);
+}

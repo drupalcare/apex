@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.apex_ri_card_xs
+    - image.style.apex_ri_card_sm
+    - image.style.apex_ri_card_md
+    - image.style.apex_ri_card_lg
+    - image.style.apex_ri_card_xl
+    - image.style.apex_ri_card_fallback
+  enforced:
+    module:
+      - apex_responsive_image
+id: apex_card
+label: 'APEX Card (3:2)'
+mappings:
+  -
+    image_style: apex_ri_card_xs
+  -
+    image_style: apex_ri_card_sm
+  -
+    image_style: apex_ri_card_md
+  -
+    image_style: apex_ri_card_lg
+  -
+    image_style: apex_ri_card_xl
+fallback_image_style: apex_ri_card_fallback

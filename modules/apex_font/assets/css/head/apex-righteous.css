@@ -1,0 +1,20 @@
+/**
+ * @file
+ * righteous - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Righteous';
+  --apex-font-heading-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.righteous {
+  font-family: Righteous, var(--apex-font-heading-fallback, cursive);
+}
+
+} /* end @layer apex.base */

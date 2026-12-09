@@ -1,0 +1,15 @@
+# Local tasks: the tab strip above a page. A route alone renders no tabs;
+# Drupal builds the strip from local task plugins, and `base_route` groups
+# tabs onto one page (as in core's node.links.task.yml).
+
+apex_theme_test_kit.form:
+  route_name: apex_theme_test_kit.form
+  base_route: apex_theme_test_kit.form
+  title: 'Form elements'
+  weight: 0
+
+apex_theme_test_kit.form_secondary:
+  route_name: apex_theme_test_kit.form_secondary
+  base_route: apex_theme_test_kit.form
+  title: 'With errors'
+  weight: 1

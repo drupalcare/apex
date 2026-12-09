@@ -1,0 +1,256 @@
+/**
+ * @file
+ * Message design D "Classic": today's APEX message look, tidied.
+ *
+ * Built from docs/mockups/messages/messages.html, direction D (M2,
+ * 2026-10-26): the same 8% tint, type-coloured words, round icon and round
+ * close as before, with a real border, a 10px radius, a quiet shadow and one
+ * solid ring around the icon. Text is darker than before (40% of the colour
+ * + CanvasText instead of 60%): the old warning text measured 4.15:1, under
+ * AA. The 25 `!important` of the M1 copy are gone; this file sits on the
+ * shared base `apex_theme/messages` (a dependency, so it loads after it) in
+ * the same `@layer apex.components`, and wins by order and specificity.
+ *
+ * Targets only the contract classes, never `.apex-page` (the toast sits
+ * outside it) and never the region around the messages (#messages,
+ * .apex-messages, .messages-list, .messages__wrapper): that ground belongs
+ * to the region colours. Colours: only var(--apex-msg-{error,warning,
+ * status,info}) mixed with Canvas / CanvasText, so the four colour pickers
+ * drive the design and the Dark add-on (color-scheme: dark) flips it.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+.apex-message--error { --apex-msg-accent: var(--apex-msg-error); }
+.apex-message--warning { --apex-msg-accent: var(--apex-msg-warning); }
+.apex-message--status { --apex-msg-accent: var(--apex-msg-status); }
+.apex-message--info { --apex-msg-accent: var(--apex-msg-info); }
+
+.apex-message,
+.webform-message .apex-message.messages--webform {
+  padding-block: 1rem;
+  padding-inline: 1.25rem 1rem;
+  margin-block: 0;
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-normal);
+
+  --apex-msg-icon-ring: 1.5px;
+
+  color: color-mix(in srgb, var(--apex-msg-accent) 40%, CanvasText);
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 8%, Canvas);
+  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-msg-accent) 30%, Canvas);
+  border-radius: 0.625rem;
+
+  --apex-msg-shadow-1:
+    0 1px 2px color-mix(in srgb, var(--apex-msg-accent) 14%, transparent),
+    0 8px 20px -12px color-mix(in srgb, var(--apex-msg-accent) 32%, transparent);
+
+  box-shadow: var(--apex-msg-shadow-1);
+}
+
+.apex-message:not(.apex-toast) {
+  animation: apex-msg-d-in var(--apex-duration-slow) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.apex-message:not(.hidden) ~ .apex-message:not(.apex-toast) {
+  margin-block-start: 0.75rem;
+}
+
+/* A file-upload error inside a managed-file widget keeps its error edge. */
+.js-form-managed-file .apex-message {
+  margin-block-end: 1rem;
+  border-inline-start: 0.375rem solid color-mix(in srgb, var(--apex-msg-error) 70%, Canvas);
+}
+
+.apex-message .messages__container {
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* The round icon with one solid ring, on a Canvas coin. */
+.apex-message .messages__icon {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0.5rem;
+  color: color-mix(in srgb, var(--apex-msg-accent) 55%, CanvasText);
+  background-color: Canvas;
+  border: var(--apex-msg-icon-ring) solid currentcolor;
+  border-radius: 50%;
+}
+
+.apex-message .messages__content {
+  flex: 1;
+  min-inline-size: 0;
+  max-inline-size: 75ch;
+  padding-block: 0.4375rem;
+}
+
+.apex-message .messages__content a {
+  font-weight: 600;
+  text-decoration-thickness: var(--apex-border-thin);
+  text-underline-offset: 0.2em;
+}
+
+.apex-message .messages__content a:hover {
+  text-decoration-thickness: var(--apex-border-medium);
+}
+
+.apex-message .messages__button {
+  margin-inline-start: auto;
+}
+
+.apex-message .messages__button > :is(.messages__close, .apex-icon-button) {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0.625rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: color-mix(in srgb, var(--apex-msg-accent) 45%, CanvasText);
+}
+
+.apex-message .messages__button > :is(.messages__close, .apex-icon-button):hover {
+  background-color: color-mix(in srgb, var(--apex-msg-accent) 14%, transparent);
+}
+
+/* Several messages of one type: divided by hairlines. */
+.apex-message .messages__item {
+  padding-block: 0.5rem;
+}
+
+.apex-message .messages__item + .messages__item {
+  border-block-start: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-msg-accent) 22%, Canvas);
+}
+
+.apex-message .messages__item:first-child {
+  padding-block-start: 0;
+}
+
+.apex-message .messages__item:last-child {
+  padding-block-end: 0;
+}
+
+/* Toast: the same panel, compact, lifted. */
+.apex-toast.apex-message {
+  padding-block: 0.75rem;
+  padding-inline: 1rem 0.75rem;
+  overflow: hidden;
+  font-size: 0.9375em;
+
+  --apex-msg-shadow-2:
+    0 1px 2px color-mix(in srgb, CanvasText 8%, transparent),
+    0 14px 30px -14px light-dark(color-mix(in srgb, CanvasText 38%, transparent), color-mix(in srgb, Canvas 90%, transparent));
+
+  box-shadow: var(--apex-msg-shadow-2);
+}
+
+.apex-toast .messages__container {
+  gap: 0.75rem;
+}
+
+.apex-toast .messages__icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0.3125rem;
+}
+
+.apex-toast .messages__content {
+  padding-block: 0.25rem;
+}
+
+.apex-toast .messages__button > :is(.messages__close, .apex-icon-button) {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0.5rem;
+  margin-block: -0.125rem;
+}
+
+@media (max-width: 36rem) {
+  .apex-message:not(.apex-toast) {
+    padding-block: 0.875rem;
+    padding-inline: 1rem 0.75rem;
+  }
+
+  .apex-message .messages__container {
+    gap: 0.75rem;
+  }
+
+  .apex-message:not(.apex-toast) .messages__icon {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    padding: 0.4375rem;
+  }
+
+  .apex-message:not(.apex-toast) .messages__content {
+    padding-block: 0.3125rem;
+  }
+}
+
+@keyframes apex-msg-d-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-message:not(.apex-toast) {
+    animation: none;
+  }
+}
+
+/* ===== M4 (2026-10-26): toast progress shape, overflow and gap =====
+   apex-toast.css keeps these in the nested layer apex.components.toast,
+   so the rules below (directly in apex.components) win whatever the load
+   order. Reduced motion: apex-toast.css stops the countdown (unlayered);
+   the mockup also hides the bar, done here. */
+
+/* D: the bottom bar as today, full width, clipped by the panel. */
+.apex-toast .apex-toast__progress {
+  inset-block-end: 0;
+  inset-inline: 0;
+  inline-size: auto;
+  block-size: var(--apex-border-thick);
+  border-radius: 0;
+  background: var(--apex-msg-accent);
+  transform-origin: left;
+  animation: apex-msg-d-count var(--apex-toast-duration, 8s) linear forwards;
+}
+
+[dir="rtl"] .apex-toast .apex-toast__progress {
+  transform-origin: right;
+}
+
+@keyframes apex-msg-d-count {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-toast .apex-toast__progress {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Text and icon colors are strong mixes of CanvasText already. */
+}
+
+@media (forced-colors: active) {
+  /* System colors apply; the base messages.css sets the forced-colors icon and close glyph. */
+}
+
+@media print {
+  .apex-toast .apex-toast__progress {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

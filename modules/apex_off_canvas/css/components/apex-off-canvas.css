@@ -1,0 +1,282 @@
+/**
+ * @file
+ * APEX Off-Canvas - Off-canvas navigation menu styles.
+ *
+ * Provides styling for the off-canvas navigation menu (hamburger menu)
+ * including position, overlay, animations, and responsive widths.
+ */
+
+/* ==========================================================================
+   Defaults — apex.tokens, so a stored setting outranks them
+   ========================================================================== */
+
+@layer apex.tokens {
+
+/*
+ * These are defaults, so they live in apex.tokens where a stored setting can
+ * beat them. They stay on the component's own elements, not on :root.
+ *
+ * In apex.components (the layer ApexOffCanvasHooks injects the configured
+ * values into, at the same specificity) the stylesheet <link> parses after the
+ * inline <style> in head and would win every time. A value declared directly
+ * on an element beats an inherited one whatever the layer, so the defaults
+ * must lose to the injection on rank.
+ */
+#nav-offcanvas,
+.apex-offcanvas,
+.apex-offcanvas-overlay {
+  --apex-offcanvas-speed: var(--apex-duration-slow);
+  --apex-offcanvas-overlay-color: color-mix(in srgb, var(--r-text) 50%, transparent);
+  --apex-offcanvas-width-sm-min: 288px;
+  --apex-offcanvas-width-sm-max: 352px;
+  --apex-offcanvas-width-lg-min: 400px;
+  --apex-offcanvas-width-lg-max: 576px;
+}
+
+} /* end @layer apex.tokens */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Off-Canvas Navigation Container
+   ========================================================================== */
+
+#nav-offcanvas {
+  z-index: var(--apex-z-offcanvas);
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  position: fixed !important;
+  overflow: auto;
+}
+
+#nav-offcanvas h2.block__title {
+  padding: var(--apex-px16, 1rem);
+}
+
+/* ==========================================================================
+   Off-Canvas Panel
+   ========================================================================== */
+
+.apex-offcanvas {
+  inset-block-start: 0;
+  inset-inline-start: 100%;
+  visibility: hidden;
+  overflow: auto;
+  block-size: 100%;
+  transition:
+    transform var(--apex-offcanvas-speed) ease-in-out,
+    visibility var(--apex-offcanvas-speed) ease-in-out;
+}
+
+.apex-offcanvas__inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  /* Dynamic viewport height so the off-canvas drawer always fills
+     the visible area on mobile, even as the browser URL bar shows/
+     hides on scroll. */
+  block-size: 100dvh;
+}
+
+.apex-offcanvas__inner > * {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Toggled State (Open)
+   ========================================================================== */
+
+.apex-offcanvas.is-toggled {
+  visibility: visible;
+  transform: translateX(-100%);
+}
+
+/* ==========================================================================
+   RTL Support
+   ========================================================================== */
+
+[dir="rtl"] .apex-offcanvas.hs-icons-left {
+  inset-inline-end: 0;
+  transform: translateX(100%);
+  visibility: hidden;
+}
+
+[dir="rtl"] .apex-offcanvas.hs-icons-left.is-toggled {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+[dir="rtl"] .apex-offcanvas.is-toggled:not([dir="rtl"] .apex-offcanvas.hs-icons-left.is-toggled) {
+  transform: translateX(100%);
+}
+
+/* ==========================================================================
+   Slide Animations
+   ========================================================================== */
+
+.slide-out {
+  animation-duration: var(--apex-offcanvas-speed);
+  animation-name: slide-out;
+}
+
+@keyframes slide-out {
+  0% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+.slide-in {
+  animation-duration: var(--apex-offcanvas-speed);
+  animation-name: slide-in;
+}
+
+@keyframes slide-in {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Position Right (Default - Slides from Right Side)
+   ========================================================================== */
+
+#nav-offcanvas.offcanvas-position-right {
+  inset-inline-start: 100%;
+  inset-inline-end: auto;
+}
+
+#nav-offcanvas.offcanvas-position-right.is-toggled {
+  visibility: visible;
+  transform: translateX(-100%);
+}
+
+/* RTL + Position Right */
+[dir="rtl"] #nav-offcanvas.offcanvas-position-right.is-toggled {
+  transform: translateX(100%);
+}
+
+/* ==========================================================================
+   Position Left (Slides from Left Side)
+   ========================================================================== */
+
+#nav-offcanvas.offcanvas-position-left {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  transform: translateX(-100%);
+}
+
+#nav-offcanvas.offcanvas-position-left.is-toggled {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* RTL + Position Left */
+[dir="rtl"] #nav-offcanvas.offcanvas-position-left {
+  transform: translateX(100%);
+}
+
+[dir="rtl"] #nav-offcanvas.offcanvas-position-left.is-toggled {
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   Off-Canvas Overlay
+   ========================================================================== */
+
+.apex-offcanvas-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--apex-offcanvas-overlay-color);
+  z-index: calc(var(--apex-z-offcanvas) - 1);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--apex-offcanvas-speed) ease-in-out,
+    visibility var(--apex-offcanvas-speed) ease-in-out;
+}
+
+.apex-offcanvas-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   Responsive Width - Small Screens
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .apex-offcanvas {
+    min-width: var(--apex-offcanvas-width-sm-min);
+    max-width: var(--apex-offcanvas-width-sm-max);
+    inline-size: 80vw;
+  }
+}
+
+/* ==========================================================================
+   Responsive Width - Large Screens
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .apex-offcanvas {
+    min-width: var(--apex-offcanvas-width-lg-min);
+    max-width: var(--apex-offcanvas-width-lg-max);
+    inline-size: 30vw;
+  }
+}
+
+/* ==========================================================================
+   Accessibility Media Queries
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-offcanvas,
+  .apex-offcanvas-overlay {
+    transition: none;
+  }
+
+  .slide-in,
+  .slide-out {
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-offcanvas {
+    border-inline-start: var(--apex-border-thick) solid CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-offcanvas {
+    border-inline-start: var(--apex-border-thick) solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .apex-offcanvas-overlay {
+    background-color: Canvas;
+  }
+}
+
+@media print {
+  .apex-offcanvas,
+  .apex-offcanvas-overlay {
+    display: none !important;
+  }
+}
+
+
+} /* end @layer apex.components */

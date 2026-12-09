@@ -1,0 +1,205 @@
+/**
+ * @file
+ * APEX Menu Badge - item-layout integration styles.
+ *
+ * Base badge wrapper rules (`.apex-menu__badge`, type/style variants,
+ * inline-variable hooks, pulse animation, per-badge media queries) live
+ * in the apex_menu_badge:badge SDC (`components/badge/badge.css`). This
+ * file owns only the rules that integrate badges INTO menu items -
+ * classes on the `<li>` and link, badge flex ordering, menu-type
+ * adjustments, and badge+icon combos.
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Menu Item Layout Integration - All Menu Types
+   Works with: standard, mega, sidebar, basic
+   ========================================================================== */
+
+/*
+ * Link structure scenarios:
+ * 1. Text only: [text]
+ * 2. Text + Arrow: [text] .............. [arrow]
+ * 3. Text + Badge + Arrow: [text] ...... [badge][arrow]
+ * 4. Text + Icon + Badge + Arrow: [icon?][text][icon?] ... [badge][arrow]
+ *
+ * LEFT side: text, icon (before/after position varies)
+ * RIGHT side: badge, arrow (always in this order)
+ */
+
+/* Base layout for li with badge */
+.apex-menu__item--has-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Links and buttons inside badge items - flex container */
+.apex-menu__item--has-badge > a,
+.apex-menu__item--has-badge > span,
+.apex-menu__item--has-badge > button:not(.apex-menu__toggler) {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0; /* Allow text truncation */
+}
+
+/* Badge positioning - push to end of link/button */
+.apex-menu__item--has-badge .apex-menu__badge {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+/* When there's also an arrow toggler, add gap between badge and arrow */
+.apex-menu__item--has-badge.apex-menu__item--has-children .apex-menu__badge {
+  margin-inline-end: var(--apex-menu-badge-gap);
+}
+
+/* Arrow toggler in items with badge - keep at end */
+.apex-menu__item--has-badge > .apex-menu__toggler {
+  flex-shrink: 0;
+  margin-inline-start: 0; /* Badge already has end margin */
+}
+
+/* ==========================================================================
+   Menu Type Specific Adjustments
+   ========================================================================== */
+
+/* Standard/Responsive Menu */
+.apex-menu--type-standard .apex-menu__item--has-badge > a,
+.apex-menu--type-standard .apex-menu__item--has-badge > button:not(.apex-menu__toggler) {
+  gap: var(--apex-menu-badge-gap);
+}
+
+/* Mega Menu */
+.apex-menu--type-mega .apex-menu__item--has-badge > a,
+.apex-menu--type-mega .apex-menu__item--has-badge > button:not(.apex-menu__toggler) {
+  gap: var(--apex-menu-badge-gap);
+}
+
+/* Sidebar Menu - vertical layout, badge at end of row */
+.apex-menu--type-sidebar .apex-menu__item--has-badge {
+  width: 100%;
+}
+
+.apex-menu--type-sidebar .apex-menu__item--has-badge > a,
+.apex-menu--type-sidebar .apex-menu__item--has-badge > button:not(.apex-menu__toggler) {
+  width: 100%;
+  gap: var(--apex-menu-badge-gap);
+}
+
+/* Basic Menu */
+.apex-menu--type-basic .apex-menu__item--has-badge > a,
+.apex-menu--type-basic .apex-menu__item--has-badge > button:not(.apex-menu__toggler) {
+  gap: var(--apex-menu-badge-gap);
+}
+
+/* ==========================================================================
+   Combined Badge + Icon Scenarios
+   ========================================================================== */
+
+/* When both badge and icon exist, ensure proper ordering */
+.apex-menu__item--has-badge.apex-menu__item--has-icon > a,
+.apex-menu__item--has-badge.apex-menu__item--has-icon > button:not(.apex-menu__toggler) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--apex-menu-badge-gap);
+}
+
+/* Icon before: [icon][text] ... [badge][arrow] */
+/* `> * >`: only the badged item's OWN icon. A descendant selector here also
+   zeroed the icon margin of every item inside its dropdown, so a submenu
+   heading's icon touched its label (measured 2026-10-24 under "Patterns"). */
+.apex-menu__item--has-badge.apex-menu__item--icon-before > * > .apex-menu__icon {
+  order: -1;
+  margin-inline-end: 0; /* Gap handles spacing */
+}
+
+/* Icon after: [text][icon] ... [badge][arrow] */
+.apex-menu__item--has-badge.apex-menu__item--icon-after > * > .apex-menu__icon {
+  order: 0;
+  margin-inline-start: 0; /* Gap handles spacing */
+}
+
+/* Badge always comes after text/icon group */
+.apex-menu__item--has-badge.apex-menu__item--has-icon .apex-menu__badge {
+  order: 1;
+  margin-inline-start: auto;
+}
+
+/* ==========================================================================
+   RTL (Right-to-Left) Support
+   Using logical properties throughout ensures RTL works automatically.
+   These are explicit overrides for edge cases.
+   ========================================================================== */
+
+[dir="rtl"] .apex-menu__item--has-badge {
+  /* Flex direction handles RTL automatically with logical properties */
+}
+
+/* ==========================================================================
+   The badge keeps its own text colour in every state (2026-10-24).
+   apex_menu and the theme recolour every span inside a hovered or open menu
+   link (e.g. apex-menu-mega.css `... :is(a, button):is(:hover, :focus-visible)
+   span`, 0,4,3), which took the badge too: dark hover text on the badge's dark
+   ground, ~1.2:1. Every badge type and style in badge.css now sets its text
+   colour through --apex-menu-badge-fg; the tripled class (0,5,0) below keeps the badge
+   on it in every state, without !important.
+   ========================================================================== */
+
+/* 0,5,0: one class above apex-menu-mega.css's hover rule (0,4,3). */
+.apex-menu.apex-menu.apex-menu .apex-menu__item .apex-menu__badge {
+  color: var(--apex-menu-badge-fg, inherit);
+}
+
+.apex-menu.apex-menu .apex-menu__item .apex-menu__badge .apex-menu__badge__text {
+  color: inherit;
+}
+
+/* A heading with no page (a container) is ONE button that also carries the
+   toggler class, which the per-type gap rules above exclude: the badge sat
+   against the label ("page parts7"). */
+.apex-menu__item--has-badge > button.apex-menu__button {
+  gap: var(--apex-menu-badge-gap);
+}
+
+/* ==========================================================================
+   Hover Effect - item-scoped, transforms the badge inside the item.
+   ========================================================================== */
+
+.apex-menu__item--has-badge:hover .apex-menu__badge,
+.apex-menu__item--has-badge:focus-within .apex-menu__badge {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu__item--has-badge:hover .apex-menu__badge,
+  .apex-menu__item--has-badge:focus-within .apex-menu__badge {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast / Forced Colors / Print
+   No item-layout overrides needed; the badge SDC handles badge-level
+   contrast, forced-colors, and print styling.
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No item-layout adjustments; SDC handles badge border. */
+}
+
+@media (forced-colors: active) {
+  /* No item-layout adjustments; SDC handles badge border + dot fill. */
+}
+
+@media print {
+  /* No item-layout adjustments; SDC handles badge print styling. */
+}
+
+} /* end @layer apex.components */

@@ -1,0 +1,114 @@
+/**
+ * @file
+ * APEX Widgets - Definition list.
+ *
+ * Attached from definition-list.twig only under an APEX theme (rule 12b).
+ * Terms and descriptions sit in two columns from the region's own width
+ * (named container query), one column below it. No font-size and no
+ * line-height (plan D6).
+ *
+ * BEM: .apex-wg-definition-list
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-definition-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  min-inline-size: 0;
+}
+
+.apex-wg-definition-list__title,
+.apex-wg-definition-list__list,
+.apex-wg-definition-list__note {
+  margin: 0;
+}
+
+.apex-wg-definition-list__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-3xs) var(--apex-space-m);
+}
+
+/* The theme's `.apex-page dt` gives a term a block-end margin; left in place it
+   shortened the term's cell, so its line sat above the description's line.
+   Every side is set here so no theme value leaks in. */
+.apex-wg-definition-list__term {
+  margin: 0;
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-definition-list__description {
+  margin: 0;
+  padding-block-end: var(--apex-space-2xs);
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+}
+
+/* Two columns: each term/description pair is one grid row. Both cells stretch
+   to the row's height and carry the same padding and line, with no gap
+   between the columns, so the pair reads as one ruled row. */
+@container apex-region (min-width: 36rem) {
+  .apex-wg-definition-list__list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0;
+  }
+
+  .apex-wg-definition-list__term,
+  .apex-wg-definition-list__description {
+    padding-block: var(--apex-space-2xs);
+    padding-inline: 0;
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
+
+  .apex-wg-definition-list__term {
+    padding-inline-end: var(--apex-space-m);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-definition-list {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-definition-list__description,
+  .apex-wg-definition-list__term {
+    border-block-end-width: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-definition-list__description,
+  .apex-wg-definition-list__term {
+    border-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-wg-definition-list {
+    break-inside: avoid;
+  }
+}
+} /* end @layer apex.components */

@@ -1,0 +1,20 @@
+/**
+ * @file
+ * faster-one - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Faster One';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.faster-one {
+  font-family: 'Faster One', var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

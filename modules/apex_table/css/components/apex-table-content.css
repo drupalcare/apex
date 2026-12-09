@@ -1,0 +1,132 @@
+/**
+ * @file
+ * APEX Table Content Override Styles.
+ *
+ * Loaded only when content table override is enabled. Higher specificity
+ * selectors override global defaults for .apex-table-content context.
+ *
+ * Style modifiers control layout/structure only - never colors.
+ * Colors are inherited from .apex-table and overridden via <style> tag.
+ *
+ * All selectors scoped inside .apex-page to override theme base styles.
+ *
+ * @package apex_table
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   STYLE MODIFIERS
+   ========================================================================== */
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--bordered th,
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--bordered td {
+  border: var(--apex-border-thin) solid var(--r-border, CanvasText);
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--minimal th,
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--minimal td {
+  border: 0;
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--minimal th {
+  border-block-end: var(--apex-border-medium) solid var(--r-border, CanvasText);
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--separated table {
+  border-collapse: separate;
+  border-spacing: 0 var(--apex-space-2xs);
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--separated th,
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--separated td {
+  border: 0;
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--separated th {
+  border-block-end: var(--apex-border-medium) solid var(--r-border, CanvasText);
+}
+
+/* ==========================================================================
+   PADDING MODIFIERS
+   ========================================================================== */
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--compact th,
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--compact td {
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-2xs);
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--comfortable th,
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--comfortable td {
+  padding-block: var(--apex-space-s);
+  padding-inline: var(--apex-space-m);
+}
+
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--spacious th,
+.apex-page .apex-table-content:is(.field, .apex-table-content--editor).apex-table--spacious td {
+  padding-block: var(--apex-space-m);
+  padding-inline: var(--apex-space-l);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - disable hover transitions.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr {
+    transition: none;
+  }
+}
+
+/**
+ * High contrast mode - stronger borders.
+ */
+@media (prefers-contrast: more) {
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) th,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) td {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast).
+ */
+@media (forced-colors: active) {
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) table {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) th,
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) td {
+    border-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* ==========================================================================
+   PRINT - simplify tables.
+   ========================================================================== */
+
+@media print {
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) table {
+    font-size: 10pt;
+  }
+
+  .apex-page .apex-table-content:is(.field, .apex-table-content--editor) tr:hover {
+    background-color: inherit;
+  }
+}
+} /* end @layer apex.components */

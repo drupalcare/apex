@@ -1,0 +1,75 @@
+/**
+ * @file
+ * APEX Share - Bounce hover effect.
+ *
+ * Applies a bouncy scale on hover/focus using an overshoot cubic-bezier
+ * timing function. Uses transition (not @keyframes) so hover-out returns
+ * smoothly instead of snapping back.
+ *
+ * BEM: .apex-share--hover-bounce
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Bounce Hover
+   ========================================================================== */
+
+.apex-share--hover-bounce .apex-share__link {
+  transition: transform var(--apex-transition-slow),
+              opacity var(--apex-share-transition),
+              box-shadow var(--apex-share-transition);
+}
+
+.apex-share--hover-bounce .apex-share__link:hover,
+.apex-share--hover-bounce .apex-share__link:focus-visible {
+  transform: scale(1.15);
+}
+
+.apex-share--hover-bounce .apex-share__link:active {
+  transform: scale(1.02);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--hover-bounce .apex-share__link {
+    transition: none;
+  }
+
+  .apex-share--hover-bounce .apex-share__link:hover,
+  .apex-share--hover-bounce .apex-share__link:focus-visible {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--hover-bounce .apex-share__link {
+    transform: none;
+  }
+}
+} /* end @layer apex.components */

@@ -1,0 +1,18 @@
+# Ivory Whisper -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in ivory-whisper--light.css beside this file.
+#
+# Polarity is light, using APEX's own vocabulary (SchemeMode).
+id: ivory-whisper--light
+name: 'Ivory Whisper'
+category: elegant-whites-and-neutrals
+mode: light
+description: 'Pale ivory end to end, the quietest scheme in the set.'
+palette:
+  primary: '#e9e5d6'
+  secondary: '#3b351f'
+  accent: '#ddd7c0'
+  ink_light: '#efece1'
+  ink_dark: '#252113'

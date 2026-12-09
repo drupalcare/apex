@@ -1,0 +1,6 @@
+# Planted: a metric override that is a string, not a number.
+label: Planted Metric
+metric_overrides:
+  size_adjust: 100
+  ascent_override: '90%;}body{color:red'
+  descent_override: 20

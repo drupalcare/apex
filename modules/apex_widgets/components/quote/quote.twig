@@ -1,0 +1,44 @@
+{#
+/**
+ * @file
+ * apex_widgets:quote: one quotation with its byline.
+ *
+ * A figure: the words in a blockquote, then a figcaption with the picture or
+ * a monogram, the name, the role and an optional link. The monogram is
+ * decoration and is hidden from assistive technology; the name always
+ * follows it. Nothing renders without text (html-twig.md, Emptiness
+ * Guards). No font-size or line-height here or in the CSS (plan D6).
+ *
+ * @see quote.component.yml
+ */
+#}
+{% if text %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/quote') }}
+  {% endif %}
+  <figure{{ attributes.addClass('apex-wg-quote') }}>
+    <blockquote class="apex-wg-quote__text"><p>{{ text|nl2br }}</p></blockquote>
+    {% if name or role or image or monogram or (link_url and link_label) %}
+      <figcaption class="apex-wg-quote__by">
+        {% if image %}
+          <span class="apex-wg-quote__photo">{{ image }}</span>
+        {% elseif monogram %}
+          <span class="apex-wg-quote__monogram" aria-hidden="true">{{ monogram }}</span>
+        {% endif %}
+        {% if name or role or (link_url and link_label) %}
+          <span class="apex-wg-quote__who">
+            {% if name %}
+              <strong class="apex-wg-quote__name">{{ name }}</strong>
+            {% endif %}
+            {% if role %}
+              <span class="apex-wg-quote__role">{{ role }}</span>
+            {% endif %}
+            {% if link_url and link_label %}
+              <a class="apex-wg-quote__link" href="{{ link_url }}">{{ link_label }}</a>
+            {% endif %}
+          </span>
+        {% endif %}
+      </figcaption>
+    {% endif %}
+  </figure>
+{% endif %}

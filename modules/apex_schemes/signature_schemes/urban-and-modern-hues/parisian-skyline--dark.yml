@@ -1,0 +1,18 @@
+# Parisian Skyline -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in parisian-skyline--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: parisian-skyline--dark
+name: 'Parisian Skyline'
+category: urban-and-modern-hues
+mode: dark
+description: 'A dark Parisian blue-black carrying amber and gold across the skyline.'
+palette:
+  primary: '#030d16'
+  secondary: '#1873cd'
+  accent: '#13599f'
+  ink_light: '#c9e1f9'
+  ink_dark: '#010407'

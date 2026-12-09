@@ -1,0 +1,17 @@
+# APEX Overlay Search Libraries
+
+overlay:
+  css:
+    component:
+      css/overlay-search.css: {}
+  js:
+    js/overlay-search.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - core/drupal.announce
+
+# No admin library: the dimension fields come from the shared
+# apex.form.dimension_field_builder and apex/admin-settings
+# (apex-admin-dimension.js).

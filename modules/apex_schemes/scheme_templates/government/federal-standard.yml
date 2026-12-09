@@ -1,0 +1,24 @@
+# Federal Standard — government
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: federal-standard
+name: 'Federal Standard'
+category: government
+description: |
+  Deep indigo headings, teal links and a terracotta button.
+
+curator:
+  palette:
+    primary:       '#043264'   # deep indigo — headings, ground tint
+    secondary:     '#008082'   # teal — links
+    accent:        '#cb4641'   # terracotta — buttons
+    ink_light:     '#e8eff8'   # ink on dark grounds
+    ink_dark:      '#151b23'   # ink on light grounds
+
+  tags:
+    mood: ['authoritative', 'stable']
+    style: ['institutional']
+    saturation: ['muted']
+    use_case: ['government', 'federal']

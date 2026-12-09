@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * @file
+ * Uninstall function for apex_responsive_image module.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Removes image styles shipped by this module. The responsive image mode
+ * config entities are deleted automatically by Drupal since they are owned
+ * by this module's config entity type.
+ */
+function apex_responsive_image_uninstall(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('image_style');
+
+  $style_ids = [
+    // Hero (16:9).
+    'apex_ri_hero_xs',
+    'apex_ri_hero_sm',
+    'apex_ri_hero_md',
+    'apex_ri_hero_lg',
+    'apex_ri_hero_xl',
+    'apex_ri_hero_fallback',
+    // Card (3:2).
+    'apex_ri_card_xs',
+    'apex_ri_card_sm',
+    'apex_ri_card_md',
+    'apex_ri_card_lg',
+    'apex_ri_card_xl',
+    'apex_ri_card_fallback',
+    // Content (4:3).
+    'apex_ri_content_xs',
+    'apex_ri_content_sm',
+    'apex_ri_content_md',
+    'apex_ri_content_lg',
+    'apex_ri_content_xl',
+    'apex_ri_content_fallback',
+  ];
+
+  $styles = $storage->loadMultiple($style_ids);
+
+  if ($styles !== []) {
+    $storage->delete($styles);
+  }
+}

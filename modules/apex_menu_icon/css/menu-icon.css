@@ -1,0 +1,214 @@
+/**
+ * @file
+ * APEX Menu Icon - item-layout integration styles.
+ *
+ * Base icon wrapper rules (`.apex-menu__icon`, SVG sizing, position
+ * modifiers, inline-variable hooks, per-icon media queries) live in the
+ * apex_menu_icon:icon SDC (`components/icon/icon.css`). This file owns
+ * only the rules that integrate icons INTO menu items - classes on the
+ * `<li>` and link, flex ordering, title-clipping for `replace`,
+ * menu-type adjustments, and icon+badge/arrow combos.
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Menu Item Layout Integration - All Menu Types
+   Works with: standard, mega, sidebar, basic
+   ========================================================================== */
+
+/*
+ * Link structure scenarios with icons:
+ * 1. Icon before: [icon][text]
+ * 2. Icon after: [text][icon]
+ * 3. Icon replace: [icon] (text is visually hidden)
+ * 4. Icon + Badge: [icon][text] ... [badge]
+ * 5. Icon + Arrow: [icon][text] ... [arrow]
+ * 6. Icon + Badge + Arrow: [icon][text] ... [badge][arrow]
+ */
+
+/* Base layout for li with icon */
+.apex-menu__item--has-icon {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Links and buttons inside icon items - flex container */
+.apex-menu__item--has-icon > a,
+.apex-menu__item--has-icon > span,
+.apex-menu__item--has-icon > button:not(.apex-menu__toggler) {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0; /* Allow text truncation */
+}
+
+/* ==========================================================================
+   Icon Position Layout Rules
+   ========================================================================== */
+
+/* Icon before: icon comes first in flex order */
+.apex-menu .apex-menu__item--icon-before > * > .apex-menu__icon {
+  order: -1;
+}
+
+/* Icon after: icon comes after text (natural order, but before badge) */
+.apex-menu .apex-menu__item--icon-after .apex-menu__icon {
+  order: 0;
+}
+
+.apex-menu .apex-menu__item--icon-after > * > .apex-menu__url-title,
+.apex-menu .apex-menu__item--icon-after > * > .apex-menu__url-title--enabled,
+.apex-menu .apex-menu__item--icon-after > * > .apex-menu__url-title--disabled {
+  flex-grow: 0!important;
+}
+
+/* Icon replace: center the icon */
+.apex-menu__item--icon-replace > a,
+.apex-menu__item--icon-replace > button:not(.apex-menu__toggler) {
+  justify-content: center;
+}
+
+/* When icon replaces text, hide the text visually */
+.apex-menu__item--icon-replace > * > .apex-menu__url-title,
+.apex-menu__item--icon-replace > * > .apex-menu__url-title--enabled,
+.apex-menu__item--icon-replace > * > .apex-menu__url-title--disabled {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Menu Type Specific Adjustments
+   ========================================================================== */
+
+/* Standard/Responsive Menu */
+.apex-menu--type-standard .apex-menu__item--has-icon > a,
+.apex-menu--type-standard .apex-menu__item--has-icon > button:not(.apex-menu__toggler) {
+  /* Icon margin handles gaps */
+}
+
+/* Mega Menu */
+.apex-menu--type-mega .apex-menu__item--has-icon > a,
+.apex-menu--type-mega .apex-menu__item--has-icon > button:not(.apex-menu__toggler) {
+  /* Icon margin handles gaps */
+}
+
+/* Sidebar Menu - full width items */
+.apex-menu--type-sidebar .apex-menu__item--has-icon {
+  width: 100%;
+}
+
+.apex-menu--type-sidebar .apex-menu__item--has-icon > a,
+.apex-menu--type-sidebar .apex-menu__item--has-icon > button:not(.apex-menu__toggler) {
+  width: 100%;
+}
+
+/* Basic Menu */
+.apex-menu--type-basic .apex-menu__item--has-icon > a,
+.apex-menu--type-basic .apex-menu__item--has-icon > button:not(.apex-menu__toggler) {
+  /* Icon margin handles gaps */
+}
+
+/* ==========================================================================
+   Combined Icon + Badge Scenarios
+   ========================================================================== */
+
+/* When both icon and badge exist */
+.apex-menu__item--has-icon.apex-menu__item--has-badge > a,
+.apex-menu__item--has-icon.apex-menu__item--has-badge > button:not(.apex-menu__toggler) {
+  /* Badge CSS handles the layout, icon just needs proper ordering */
+}
+
+/* Icon before with badge: [icon][text] ... [badge] */
+.apex-menu__item--has-icon.apex-menu__item--has-badge.apex-menu__item--icon-before > * > .apex-menu__icon {
+  order: -1;
+  margin-inline-end: var(--apex-menu-icon-gap);
+  margin-inline-start: 0;
+}
+
+/* Icon after with badge: [text][icon] ... [badge] */
+.apex-menu__item--has-icon.apex-menu__item--has-badge.apex-menu__item--icon-after > * > .apex-menu__icon {
+  order: 0;
+  margin-inline-start: var(--apex-menu-icon-gap);
+  margin-inline-end: 0;
+}
+
+/* ==========================================================================
+   Combined Icon + Arrow (Has Children) Scenarios
+   ========================================================================== */
+
+/* Items with icon and children - arrow toggler at end */
+.apex-menu__item--has-icon.apex-menu__item--has-children > .apex-menu__toggler {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RTL (Right-to-Left) Support
+   Using logical properties throughout ensures RTL works automatically.
+   ========================================================================== */
+
+[dir="rtl"] .apex-menu__item--has-icon {
+  /* Logical properties handle RTL automatically */
+}
+
+/* ==========================================================================
+   Hover Effects
+   ========================================================================== */
+
+.apex-menu__item--has-icon:hover > * > .apex-menu__icon,
+.apex-menu__item--has-icon:focus-within > * >  .apex-menu__icon {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu__item--has-icon:hover > * > .apex-menu__icon,
+  .apex-menu__item--has-icon:focus-within > * > .apex-menu__icon {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast Mode Support
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No item-layout adjustments needed; icon SDC handles svg fill. */
+}
+
+@media (forced-colors: active) {
+  /* No item-layout adjustments needed; icon SDC handles svg fill. */
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  /* Show text when icon would replace it (icon itself is hidden by SDC print rule). */
+  .apex-menu__item--icon-replace > * > .apex-menu__url-title,
+  .apex-menu__item--icon-replace > * > .apex-menu__url-title--enabled,
+  .apex-menu__item--icon-replace > * > .apex-menu__url-title--disabled {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+
+} /* end @layer apex.components */

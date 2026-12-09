@@ -1,0 +1,145 @@
+/**
+ * @file
+ * APEX Tab Style: Whisper - Soft color transitions with underline.
+ *
+ * Dimmed tabs that smoothly reveal on hover with a soft background
+ * tint and an expanding underline accent. Active tab stays revealed.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* Transparent, the active tab included: whisper marks it with full opacity
+   and the underline, never with the theme's filled active tab. */
+.apex-page .tabs.apex-tabs--whisper > li > a {
+  position: relative;
+  background-color: transparent;
+  color: var(--apex-tab-color);
+  opacity: var(--apex-opacity-secondary);
+  border-radius: var(--apex-radius-sm);
+  transition:
+    color var(--apex-duration-slow) var(--apex-ease-out),
+    background-color var(--apex-duration-slow) var(--apex-ease-out),
+    opacity var(--apex-duration-slow) var(--apex-ease-out);
+}
+
+.apex-page .tabs.apex-tabs--whisper > li .apex-style-tabs__icon {
+  transition:
+    fill var(--apex-duration-slow) var(--apex-ease-out),
+    opacity var(--apex-duration-slow) var(--apex-ease-out);
+  opacity: var(--apex-opacity-secondary);
+}
+
+.apex-page .tabs.apex-tabs--whisper > li > a:hover {
+  opacity: 1;
+  background-color: color-mix(in srgb, var(--apex-tab-color) 12%, var(--r-background, Canvas) 88%);
+}
+
+.apex-page .tabs.apex-tabs--whisper > li:hover .apex-style-tabs__icon {
+  opacity: 1;
+}
+
+/* Expanding underline accent */
+.apex-page .tabs.apex-tabs--whisper > li > a::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  inline-size: 0;
+  block-size: var(--apex-border-medium);
+  background-color: currentcolor;
+  transition: inline-size var(--apex-transition),
+              inset-inline-start var(--apex-transition);
+}
+
+.apex-page .tabs.apex-tabs--whisper > li > a:hover::after {
+  inline-size: 100%;
+  inset-inline-start: 0;
+}
+
+/* Active tab: full opacity with underline */
+.apex-page .tabs.apex-tabs--whisper > li.is-active > a {
+  opacity: 1;
+}
+
+.apex-page .tabs.apex-tabs--whisper > li.is-active .apex-style-tabs__icon {
+  opacity: 1;
+}
+
+.apex-page .tabs.apex-tabs--whisper > li.is-active > a::after {
+  inline-size: 100%;
+  inset-inline-start: 0;
+}
+
+/* ==========================================================================
+   Responsive: Mobile adjustments
+   ========================================================================== */
+
+@media (max-width: 35.9988rem) {
+  .apex-page .tabs.apex-tabs--whisper > li > a {
+    border-radius: 0;
+  }
+
+  .apex-page .tabs.apex-tabs--whisper > li > a::after {
+    inset-inline-start: 0;
+    inset-block-end: auto;
+    inset-block-start: 0;
+    inline-size: var(--apex-border-thick);
+    block-size: 0;
+  }
+
+  .apex-page .tabs.apex-tabs--whisper > li > a:hover::after {
+    block-size: 100%;
+    inline-size: var(--apex-border-thick);
+  }
+
+  .apex-page .tabs.apex-tabs--whisper > li.is-active > a::after {
+    block-size: 100%;
+    inline-size: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs.apex-tabs--whisper > li > a,
+  .apex-page .tabs.apex-tabs--whisper > li .apex-style-tabs__icon,
+  .apex-page .tabs.apex-tabs--whisper > li > a::after {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs.apex-tabs--whisper > li > a {
+    opacity: 1;
+  }
+
+  .apex-page .tabs.apex-tabs--whisper > li.is-active > a::after {
+    background-color: CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .tabs.apex-tabs--whisper > li > a {
+    color: LinkText;
+    opacity: 1;
+  }
+
+  .apex-page .tabs.apex-tabs--whisper > li.is-active > a::after {
+    background-color: Highlight;
+  }
+}
+
+@media print {
+  .apex-page .tabs.apex-tabs--whisper > li > a {
+    opacity: 1;
+    transition: none;
+  }
+
+  .apex-page .tabs.apex-tabs--whisper > li > a::after {
+    display: none;
+  }
+}

@@ -1,0 +1,37 @@
+services:
+  apex_theme_test_kit.fixture_builder:
+    class: Drupal\apex_theme_test_kit\Service\Fixture\FixtureBuilder
+    autowire: true
+
+  Drupal\apex_theme_test_kit\Service\Fixture\FixtureBuilderInterface:
+    alias: apex_theme_test_kit.fixture_builder
+
+  apex_theme_test_kit.content_builder:
+    class: Drupal\apex_theme_test_kit\Service\Fixture\ContentBuilder
+    autowire: true
+
+  Drupal\apex_theme_test_kit\Service\Fixture\ContentBuilderInterface:
+    alias: apex_theme_test_kit.content_builder
+
+  apex_theme_test_kit.views_builder:
+    class: Drupal\apex_theme_test_kit\Service\Fixture\ViewsBuilder
+    autowire: true
+
+  Drupal\apex_theme_test_kit\Service\Fixture\ViewsBuilderInterface:
+    alias: apex_theme_test_kit.views_builder
+
+  # Explicit arguments, not autowire: with `autowire: true` this service
+  # raised "Circular reference detected for service
+  # apex_theme_test_kit.site_furniture_builder, path: itself" even though its
+  # constructor takes only core services. A container that cannot compile
+  # makes the whole module look disabled and the `tk:` Drush commands vanish.
+  apex_theme_test_kit.site_furniture_builder:
+    class: Drupal\apex_theme_test_kit\Service\Fixture\SiteFurnitureBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@module_handler'
+      - '@current_user'
+      - '@entity_display.repository'
+
+  Drupal\apex_theme_test_kit\Service\Fixture\SiteFurnitureBuilderInterface:
+    alias: apex_theme_test_kit.site_furniture_builder

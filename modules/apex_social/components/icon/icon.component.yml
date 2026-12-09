@@ -1,0 +1,112 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Social icon
+description: |
+  Single social-platform icon (link + SVG + accessible text). Rendered
+  inside the apex_social:icons container (wave 4) which provides
+  size/shape/fill/hover variants via parent classes on the <li> and
+  <ul>. The per-platform color variable (--apex-social-{platform})
+  and the custom-color override are owned by the container, not this
+  component.
+
+  Accessibility matches the production template: uses visually-hidden
+  text (not aria-label) so assistive tech picks it up reliably across
+  platforms. Text is constructed from is_email / new_tab / label.
+status: experimental
+
+props:
+  type: object
+  required:
+    - platform
+    - url
+    - label
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Wrapper attributes on the <a> element.
+
+    platform:
+      type: string
+      enum: [facebook, twitter, bluesky, pinterest, linkedin, instagram, youtube, mastodon, reddit, whatsapp, telegram, snapchat, threads, tiktok, drupal, rss, email, custom]
+      meta:enum:
+        facebook: Facebook
+        twitter: X (Twitter)
+        bluesky: Bluesky
+        pinterest: Pinterest
+        linkedin: LinkedIn
+        instagram: Instagram
+        youtube: YouTube
+        mastodon: Mastodon
+        reddit: Reddit
+        whatsapp: WhatsApp
+        telegram: Telegram
+        snapchat: Snapchat
+        threads: Threads
+        tiktok: TikTok
+        drupal: Drupal
+        rss: RSS
+        email: Email
+        custom: Custom
+      description: |
+        Platform identifier. Drives parent <li> platform classes set by
+        the container, not this component. "custom" means caller
+        supplies svg via prop.
+
+    url:
+      type: string
+      title: Link URL
+      description: |
+        Bare URL. Component adds mailto: prefix automatically when
+        is_email is true.
+
+    label:
+      type: string
+      title: Platform name
+      description: |
+        Used in the visually-hidden accessible text. The component
+        constructs the full text from is_email and new_tab:
+        - is_email: "Send email to {label}"
+        - new_tab: "{label} (opens in new tab)"
+        - otherwise: "{label}"
+
+    svg:
+      type: [string, 'null']
+      title: Raw SVG markup
+      description: |
+        Pre-sanitized SVG markup. Pass via SvgSanitizerInterface
+        before providing to this prop. For platform != 'custom', the
+        block plugin resolves it from platforms.yml. For platform == 'custom',
+        REQUIRED.
+
+    is_email:
+      type: boolean
+      default: false
+      description: |
+        When true, component emits href="mailto:{url}" and accessible
+        text "Send email to {label}".
+
+    new_tab:
+      type: boolean
+      default: false
+      description: |
+        When true, component emits target="_blank" rel="noopener noreferrer"
+        and accessible text "{label} (opens in new tab)".
+
+    style:
+      type: string
+      enum: [icon_only, icon_label, label_only]
+      default: icon_only
+      description: |
+        Icon only, icon and a visible label, or the label only.
+
+    show_tooltip:
+      type: boolean
+      default: false
+      description: |
+        When true, emits data-apex-social-tooltip="{label}". Activated
+        by the container's apex_social/tooltip feature library.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

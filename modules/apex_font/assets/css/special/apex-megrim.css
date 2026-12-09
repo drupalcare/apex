@@ -1,0 +1,20 @@
+/**
+ * @file
+ * megrim - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Megrim';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.megrim {
+  font-family: Megrim, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

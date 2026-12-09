@@ -1,0 +1,126 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Form module.
+ *
+ * Provides form styling and field display layout management for APEX theme
+ * including views exposed forms, comment forms, and field label/items
+ * positioning system.
+ *
+ * Hook implementations are in src/Hook/ApexFormHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ *
+ * Theme settings form integration uses event subscribers.
+ * See src/EventSubscriber/ThemeSettingsSubscriber.php for form alter logic.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_form\ApexFormDefaults;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Submit handler for form theme settings.
+ *
+ * Runs before the core theme-settings save (registered with array_unshift()):
+ * 1. Deletes the manual form-element values hidden behind a checked auto
+ *    toggle (CLAUDE.md rule 27a). `#states` hides the border and padding rows
+ *    while form__elements_auto_on is checked, but a hidden field still posts,
+ *    so without this an old custom value is stored and comes back when auto
+ *    mode is unticked. Each value is written as NULL and the shared
+ *    SettingsDefaultDropper, which treats NULL as every key's default,
+ *    removes it from the submission and clears what an earlier save stored.
+ *    The keys are built from ApexFormDefaults::PX_RANGES plus the border
+ *    style, so no second list of them exists. A toggle absent from the
+ *    submitted values is skipped.
+ * 2. Transforms checkbox values to a schema sequence: checkboxes return
+ *    ['key' => 'key', 'key2' => 0] but the schema expects ['key'].
+ * 3. Drops or clears non-chosen message colors; see
+ *    apex_form_drop_default_msg_colors().
+ *
+ * Procedural because it is referenced by string name in #submit.
+ *
+ * @param array<string, mixed> $form
+ *   The form array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ */
+function apex_form_theme_settings_submit(array &$form, FormStateInterface $form_state): void {
+  if ($form_state->hasValue('form__elements_auto_on')
+    && $form_state->getValue('form__elements_auto_on')) {
+    $manual_keys = ['form__border_style'];
+    foreach (array_keys(ApexFormDefaults::PX_RANGES) as $stem) {
+      $manual_keys[] = $stem . '_value';
+      $manual_keys[] = $stem . '_unit';
+    }
+    foreach ($manual_keys as $manual_key) {
+      $form_state->setValue($manual_key, NULL);
+    }
+    /** @var \Drupal\apex\Service\Form\Settings\SettingsDefaultDropperInterface $dropper */
+    $dropper = \Drupal::service('apex.form.settings_default_dropper');
+    $dropper->drop($form_state, array_fill_keys($manual_keys, NULL));
+  }
+
+  $inline_types = $form_state->getValue('form__inline_field_types_list') ?? [];
+  $cleaned_list = array_values(array_filter($inline_types));
+  $form_state->setValue('form__inline_field_types_list', $cleaned_list);
+
+  apex_form_drop_default_msg_colors($form_state);
+}
+
+/**
+ * Keeps the four message colors out of config unless the owner chose them.
+ *
+ * Unset must mean omit: MessageColorAnalyzer::buildCss() emits nothing for an
+ * unset color, so apex_theme's `@layer apex.tokens` declaration in
+ * messages.css owns the default. The pickers render `stored ?? constant` and
+ * core's ThemeSettingsForm::submitForm() saves every rendered value, so
+ * without this the constants would be persisted. The form still shows the
+ * default; it must not store it. An empty field means "use the theme
+ * default" (form__msg_* is `nullable: true` with `AtLeastOneOf: [IsNull,
+ * Regex]`). Unsetting the form value alone would leave a previously stored
+ * key, so the keys are also cleared.
+ *
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state, read before core's submit handler runs.
+ */
+function apex_form_drop_default_msg_colors(FormStateInterface $form_state): void {
+  // The analyzer owns the type => default map (getDefaults()).
+  $analyzer = \Drupal::service('apex_form.message_color_analyzer');
+
+  // Core sets this #value element in buildForm() and unsets it in its own
+  // submit handler, which runs after this one.
+  $config_name = $form_state->getValue('config_key');
+  $config = is_string($config_name) && $config_name !== ''
+    ? \Drupal::configFactory()->getEditable($config_name)
+    : NULL;
+
+  foreach ($analyzer->getDefaults() as $type => $default) {
+    $key = 'form__msg_' . $type;
+    $submitted = $form_state->getValue($key);
+
+    if (!is_string($submitted)) {
+      continue;
+    }
+
+    $normalized = mb_strtolower(trim($submitted));
+    if ($normalized !== '' && $normalized !== mb_strtolower($default)) {
+      // A real choice. Store it, and let it outrank the theme default.
+      continue;
+    }
+
+    $form_state->unsetValue($key);
+
+    // No save() here: core reaches the same PHP object. getConfigCacheKey()
+    // returns the bare name for a mutable object (ConfigFactory.php:292-298),
+    // doLoadMultiple() returns the cached instance (:150-160), and
+    // ThemeSettingsForm::submitForm():484 resolves to getEditable()
+    // (ConfigFormBaseTrait::config():49-52). onConfigSave() skips the object
+    // being saved (:353), so clear() survives to ThemeSettingsForm.php:533.
+    // A save here would add a second write and a partial-write window.
+    if ($config !== NULL && $config->get($key) !== NULL) {
+      $config->clear($key);
+    }
+  }
+}

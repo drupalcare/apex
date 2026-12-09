@@ -1,0 +1,24 @@
+# State Capital — government
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: state-capital
+name: 'State Capital'
+category: government
+description: |
+  Crimson headings, blue links and a gold button.
+
+curator:
+  palette:
+    primary:       '#751e26'   # crimson — headings, ground tint
+    secondary:     '#27709c'   # blue — links
+    accent:        '#b69d3a'   # gold — buttons
+    ink_light:     '#f8ebea'   # ink on dark grounds
+    ink_dark:      '#221717'   # ink on light grounds
+
+  tags:
+    mood: ['formal', 'historic']
+    style: ['institutional', 'classic']
+    saturation: ['muted']
+    use_case: ['government', 'state']

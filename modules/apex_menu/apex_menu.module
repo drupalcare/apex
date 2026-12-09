@@ -1,0 +1,14 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for APEX Menu module.
+ *
+ * Provides configurable menu block types for APEX theme including standard,
+ * sidebar, and mega menus with full keyboard navigation support.
+ *
+ * Hook implementations are in src/Hook/ApexMenuHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ */
+
+declare(strict_types=1);

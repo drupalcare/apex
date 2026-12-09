@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_search_chip_param
+    - paragraphs.paragraphs_type.wg_search_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_search_bundle.wg_content_search_chip_param
+field_name: wg_content_search_chip_param
+entity_type: paragraph
+bundle: wg_search_bundle
+label: 'Shortcut parameter'
+description: 'Optional. The query name the results page reads for a shortcut, for example area. Same rules as the keyword parameter.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

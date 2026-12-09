@@ -1,0 +1,56 @@
+/**
+ * @file
+ * Keyboard focus ring for every APEX Menu.
+ *
+ * A visible focus indicator on each menu link and button (WCAG 2.4.7), drawn
+ * from the theme focus ring tokens. :focus-visible, so keyboard focus is
+ * always marked and a mouse click is not.
+ */
+
+@layer apex.components {
+.apex-menu .apex-menu__inner :is(a, button):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - no motion-dependent styles in this file.
+ */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/**
+ * High contrast mode - stronger focus ring.
+ */
+@media (prefers-contrast: more) {
+  .apex-menu .apex-menu__inner :is(a, button):focus-visible {
+    outline-width: var(--apex-border-thick);
+    outline-color: CanvasText;
+  }
+}
+
+/**
+ * Forced colors mode (Windows High Contrast) - system color for focus.
+ */
+@media (forced-colors: active) {
+  .apex-menu .apex-menu__inner :is(a, button):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/**
+ * Print - hide focus styles.
+ */
+@media print {
+  .apex-menu .apex-menu__inner :is(a, button):focus-visible {
+    outline: none;
+  }
+}
+
+
+} /* end @layer apex.components */

@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.apex_ri_content_xs
+    - image.style.apex_ri_content_sm
+    - image.style.apex_ri_content_md
+    - image.style.apex_ri_content_lg
+    - image.style.apex_ri_content_xl
+    - image.style.apex_ri_content_fallback
+  enforced:
+    module:
+      - apex_responsive_image
+id: apex_content
+label: 'APEX Content (4:3)'
+mappings:
+  -
+    image_style: apex_ri_content_xs
+  -
+    image_style: apex_ri_content_sm
+  -
+    image_style: apex_ri_content_md
+  -
+    image_style: apex_ri_content_lg
+  -
+    image_style: apex_ri_content_xl
+fallback_image_style: apex_ri_content_fallback

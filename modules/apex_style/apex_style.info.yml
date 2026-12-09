@@ -1,0 +1,9 @@
+name: 'APEX Style'
+type: module
+description: 'Provides region styling features including CSS classes, borders, and rounded corners for APEX theme.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

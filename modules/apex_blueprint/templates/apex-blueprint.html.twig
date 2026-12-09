@@ -1,0 +1,148 @@
+{#
+/**
+ * @file
+ * The admin "Theme Blueprint" tab: a quiet, interactive page map.
+ *
+ * A neutral wireframe of the page on the left, with one button per region,
+ * colored by its state as on the Grouped Region Overview (Enabled, Disabled, Empty),
+ * and a details panel on the right: what the region is for, examples, its
+ * CSS classes with a copy button, and a link to place a block in it.
+ *
+ * Without JavaScript every panel shows, in page order; js/blueprint.js adds
+ * apex-blueprint--js and then shows one panel at a time.
+ *
+ * Available variables:
+ * - regions: BlueprintRenderer::getRegions(), in page order: lists of
+ *   regions (`overlays`, `singles`, `pre_content`, `content_above`,
+ *   `content_below`, `post_footer`) and containers (`top_container`,
+ *   `main_container`, `bottom_container`, `footer_container`, each with
+ *   `regions`). A region has `id`, `label`, `selectors`, `purpose`, `examples`.
+ * - states: Region id => 'enabled', 'disabled' or 'empty'.
+ * - theme_name: The theme whose settings form shows this.
+ */
+#}
+{% macro tile(region = {}, states = {}, wide = false) %}
+  {% set state = states[region.id]|default('empty') %}
+  {% set classes = ['apex-blueprint__tile', 'apex-blueprint__tile--' ~ state|clean_class] %}
+  {% if wide %}
+    {% set classes = classes|merge(['apex-blueprint__tile--wide']) %}
+  {% endif %}
+  <button type="button"{{ create_attribute().addClass(classes) }}
+    data-apex-blueprint-target="{{ region.id }}"
+    aria-controls="apex-blueprint-panel-{{ region.id|clean_class }}"
+    aria-pressed="false">{{ region.label }}</button>
+{% endmacro %}
+
+{% macro panel(region = {}, states = {}, theme_name = '', is_container = false) %}
+  {% set state = states[region.id]|default('empty') %}
+  <section class="apex-blueprint__panel" id="apex-blueprint-panel-{{ region.id|clean_class }}" data-apex-blueprint-panel="{{ region.id }}" aria-labelledby="apex-blueprint-title-{{ region.id|clean_class }}">
+    <div class="apex-blueprint__panel-head">
+      <h3 class="apex-blueprint__panel-title" id="apex-blueprint-title-{{ region.id|clean_class }}">{{ region.label }}</h3>
+      {% if not is_container %}
+        <span class="apex-blueprint__state apex-blueprint__state--{{ state|clean_class }}">
+          {% if state == 'enabled' %}{{ 'Enabled'|t }}{% elseif state == 'disabled' %}{{ 'Disabled'|t }}{% else %}{{ 'Empty'|t }}{% endif %}
+        </span>
+      {% endif %}
+    </div>
+    {% if region.purpose or region.examples %}
+      <dl class="apex-blueprint__facts">
+        {% if region.purpose %}
+          <dt>{{ 'Purpose'|t }}</dt>
+          <dd>{{ region.purpose }}</dd>
+        {% endif %}
+        {% if region.examples %}
+          <dt>{{ 'Examples'|t }}</dt>
+          <dd>{{ region.examples }}</dd>
+        {% endif %}
+      </dl>
+    {% endif %}
+    <p class="apex-blueprint__facts-label">{{ 'CSS classes'|t }}</p>
+    <ul class="apex-blueprint__selectors">
+      {% for selector in region.selectors %}
+        <li class="apex-blueprint__selector">
+          <code>{{ selector }}</code>
+          <button type="button" class="apex-blueprint__copy" data-apex-blueprint-copy="{{ selector }}">{{ 'Copy'|t }}</button>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="apex-blueprint__hint">{{ 'The first class is the region itself. The second is its inner wrapper, where padding and background belong.'|t }}</p>
+    {% if not is_container and theme_name %}
+      <a class="apex-blueprint__action" href="{{ path('block.admin_library', {theme: theme_name}, {query: {region: region.id}}) }}">{{ 'Place a block here'|t }}</a>
+    {% endif %}
+  </section>
+{% endmacro %}
+
+{% import _self as bp %}
+
+{% set containers = ['top_container', 'main_container', 'bottom_container', 'footer_container'] %}
+{# Every group the renderer emits, named here in page order. #}
+{% set rows = {
+  overlays: regions.overlays,
+  singles: regions.singles,
+  top_container: regions.top_container,
+  pre_content: regions.pre_content,
+  content_above: regions.content_above,
+  main_container: regions.main_container,
+  content_below: regions.content_below,
+  bottom_container: regions.bottom_container,
+  footer_container: regions.footer_container,
+  post_footer: regions.post_footer,
+} %}
+
+<div class="apex-blueprint" data-apex-blueprint>
+  <div class="apex-blueprint__head">
+    <p class="apex-blueprint__intro">{{ 'Select a region to see what it is for and how to style it.'|t }}</p>
+    <a class="apex-blueprint__public" href="{{ path('apex_blueprint.page') }}" target="_blank" rel="noopener">{{ 'Open the public blueprint page'|t }}</a>
+  </div>
+
+  <div class="apex-blueprint__layout">
+    <div class="apex-blueprint__map" role="group" aria-label="{{ 'Page map'|t }}">
+      {% for key, group in rows %}
+        {% if key in containers %}
+          <div class="apex-blueprint__row apex-blueprint__row--container">
+            <button type="button" class="apex-blueprint__container-label" data-apex-blueprint-target="{{ group.id }}" aria-controls="apex-blueprint-panel-{{ group.id|clean_class }}" aria-pressed="false">{{ group.label }}</button>
+            <div class="apex-blueprint__tiles">
+              {% for region in group.regions %}
+                {{ bp.tile(region, states, region.id == 'content') }}
+              {% endfor %}
+            </div>
+          </div>
+        {% elseif key == 'singles' %}
+          {% for region in group %}
+            <div class="apex-blueprint__row">{{ bp.tile(region, states, true) }}</div>
+          {% endfor %}
+        {% else %}
+          <div class="apex-blueprint__row apex-blueprint__row--{{ key|clean_class }}">
+            <div class="apex-blueprint__tiles">
+              {% for region in group %}
+                {{ bp.tile(region, states) }}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="apex-blueprint__detail" aria-live="polite">
+      <p class="apex-blueprint__empty">{{ 'Select a region on the map.'|t }}</p>
+      {% for key, group in rows %}
+        {% if key in containers %}
+          {{ bp.panel(group, states, theme_name, true) }}
+          {% for region in group.regions %}
+            {{ bp.panel(region, states, theme_name) }}
+          {% endfor %}
+        {% else %}
+          {% for region in group %}
+            {{ bp.panel(region, states, theme_name) }}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <ul class="apex-blueprint__legend">
+    <li class="apex-blueprint__key apex-blueprint__key--enabled"><strong>{{ 'Enabled'|t }}</strong> {{ 'at least one active block'|t }}</li>
+    <li class="apex-blueprint__key apex-blueprint__key--disabled"><strong>{{ 'Disabled'|t }}</strong> {{ 'has blocks, all inactive'|t }}</li>
+    <li class="apex-blueprint__key apex-blueprint__key--empty"><strong>{{ 'Empty'|t }}</strong> {{ 'no blocks'|t }}</li>
+  </ul>
+</div>

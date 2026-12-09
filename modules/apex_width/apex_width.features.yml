@@ -1,0 +1,23 @@
+category: layout_and_space
+docs: 'https://docs.flashwebcenter.com/apex-theme/width-and-spacing'
+features:
+  - id: site_width
+    label: 'Site width'
+    description: 'Sets the maximum content width and its unit.'
+    settings: [width__global_value, width__global_unit]
+  - id: region_spacing
+    label: 'Region padding and container gap'
+    description: 'Sets the padding and gap between regions automatically or with your own values.'
+    settings: [width__region_padding_block_value, width__region_padding_block_unit, width__region_padding_block_auto_on, width__region_padding_inline_value, width__region_padding_inline_unit, width__region_padding_inline_auto_on, width__container_gap_value, width__container_gap_unit, width__container_gap_auto_on]
+  - id: per_type_node_width
+    label: 'Width per content type or content item'
+    description: 'Lets a content type or a single page use its own width.'
+    settings: [width__per_type_on, width__per_node_on]
+  - id: region_full_width
+    label: 'Full width per region'
+    description: 'Lets a region or container run edge to edge.'
+    settings: [width__header_fullwidth_on, width__hero_fullwidth_on, width__highlight_fullwidth_on, width__nav_primary_fullwidth_on, width__nav_footer_fullwidth_on, width__breadcrumb_fullwidth_on, width__title_fullwidth_on, width__content_above_fullwidth_on, width__content_below_fullwidth_on, width__top_container_fullwidth_on, width__main_container_fullwidth_on, width__bottom_container_fullwidth_on, width__footer_container_fullwidth_on, width__copyright_fullwidth_on]
+  - id: region_padding_off
+    label: 'Padding and gap off per region'
+    description: 'Removes the side padding, top and bottom padding or gap of one region or column.'
+    settings: [width__header_padding_inline_off_on, width__header_padding_block_off_on, width__hero_padding_inline_off_on, width__hero_padding_block_off_on, width__highlight_padding_inline_off_on, width__highlight_padding_block_off_on, width__nav_primary_padding_inline_off_on, width__nav_primary_padding_block_off_on, width__nav_footer_padding_inline_off_on, width__nav_footer_padding_block_off_on, width__breadcrumb_padding_inline_off_on, width__breadcrumb_padding_block_off_on, width__title_padding_inline_off_on, width__title_padding_block_off_on, width__content_above_padding_inline_off_on, width__content_above_padding_block_off_on, width__content_padding_inline_off_on, width__content_padding_block_off_on, width__content_below_padding_inline_off_on, width__content_below_padding_block_off_on, width__sidebar_first_padding_inline_off_on, width__sidebar_first_padding_block_off_on, width__sidebar_second_padding_inline_off_on, width__sidebar_second_padding_block_off_on, width__top_container_padding_inline_off_on, width__top_container_padding_block_off_on, width__top_container_gap_off_on, width__top_first_padding_inline_off_on, width__top_first_padding_block_off_on, width__top_second_padding_inline_off_on, width__top_second_padding_block_off_on, width__top_third_padding_inline_off_on, width__top_third_padding_block_off_on, width__main_container_padding_inline_off_on, width__main_container_padding_block_off_on, width__main_container_gap_off_on, width__bottom_container_padding_inline_off_on, width__bottom_container_padding_block_off_on, width__bottom_container_gap_off_on, width__bottom_first_padding_inline_off_on, width__bottom_first_padding_block_off_on, width__bottom_second_padding_inline_off_on, width__bottom_second_padding_block_off_on, width__bottom_third_padding_inline_off_on, width__bottom_third_padding_block_off_on, width__bottom_fourth_padding_inline_off_on, width__bottom_fourth_padding_block_off_on, width__footer_container_padding_inline_off_on, width__footer_container_padding_block_off_on, width__footer_container_gap_off_on, width__footer_first_padding_inline_off_on, width__footer_first_padding_block_off_on, width__footer_second_padding_inline_off_on, width__footer_second_padding_block_off_on, width__footer_third_padding_inline_off_on, width__footer_third_padding_block_off_on, width__copyright_padding_inline_off_on, width__copyright_padding_block_off_on]

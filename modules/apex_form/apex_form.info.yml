@@ -1,0 +1,9 @@
+name: 'APEX Form'
+type: module
+description: 'Provides form styling for APEX theme. Handles views exposed forms, comment forms, field display layout, CKEditor 5 on APEX pages (region colors, page typography, accessibility suggestions), and a Filter links box for the side regions.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

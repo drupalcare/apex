@@ -1,0 +1,33 @@
+services:
+  # Event subscriber for theme settings form.
+  apex_toast.theme_settings_subscriber:
+    class: Drupal\apex_toast\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Toast settings builder service.
+  apex_toast.settings_builder:
+    class: Drupal\apex_toast\Service\Toast\ToastSettingsBuilder
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Interface alias for autowiring (required for OOP hooks).
+  Drupal\apex_toast\Service\Toast\ToastSettingsBuilderInterface: '@apex_toast.settings_builder'
+
+  # OOP hook implementations (autowired).
+  Drupal\apex_toast\Hook\ApexToastHooks:
+    arguments:
+      - '@apex_toast.settings_builder'
+      - '@apex.theme_detection'
+
+  # Feature Registry provider.
+  apex_toast.feature_provider:
+    class: Drupal\apex_toast\Feature\ApexToastFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

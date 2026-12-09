@@ -1,0 +1,26 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_figure_bundle.wg_content_figure
+    - paragraphs.paragraphs_type.wg_figure_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_figure_bundle.default
+targetEntityType: paragraph
+bundle: wg_figure_bundle
+mode: default
+content:
+  wg_content_figure:
+    type: wg_figure_default
+    label: hidden
+    settings:
+      arrangement: stacked
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  pb_display_css_classes: true

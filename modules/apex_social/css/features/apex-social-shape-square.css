@@ -1,0 +1,61 @@
+/**
+ * @file
+ * APEX Social - Square shape.
+ *
+ * Removes border-radius from social icons for a square appearance.
+ *
+ * BEM: .apex-social--shape-square
+ *
+ * @package Drupal\apex_social
+ */
+
+/* ==========================================================================
+   Square Shape
+   ========================================================================== */
+
+/* Two classes: outranks the default on .apex-social whatever the load order. */
+.apex-social.apex-social--shape-square {
+  --apex-social-radius: 0;
+}
+
+.apex-social--shape-square .apex-social__icon {
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-social--shape-square .apex-social__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-social--shape-square .apex-social__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-social--shape-square .apex-social__icon {
+    border-radius: 0;
+  }
+}

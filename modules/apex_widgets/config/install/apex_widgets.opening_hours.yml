@@ -1,0 +1,38 @@
+# The site's weekly opening hours, read by the Opening hours block
+# (wg_opening_hours). Every day starts closed with no times, so the block
+# renders nothing until someone with the 'administer apex widgets opening
+# hours' permission sets real hours at /admin/config/content/opening-hours.
+# Never ship invented hours: a visitor would read them as a promise.
+langcode: en
+timezone: ''
+closes_soon: 30
+notes: ''
+days:
+  monday:
+    closed: true
+    open: ''
+    close: ''
+  tuesday:
+    closed: true
+    open: ''
+    close: ''
+  wednesday:
+    closed: true
+    open: ''
+    close: ''
+  thursday:
+    closed: true
+    open: ''
+    close: ''
+  friday:
+    closed: true
+    open: ''
+    close: ''
+  saturday:
+    closed: true
+    open: ''
+    close: ''
+  sunday:
+    closed: true
+    open: ''
+    close: ''

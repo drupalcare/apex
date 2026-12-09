@@ -1,0 +1,99 @@
+/**
+ * @file
+ * Text animation base styles.
+ *
+ * Contains the keyframe animation and common properties for all text animations.
+ * Used for site name, page title, and custom element animations.
+ */
+
+/* Keyframe animation for gradient text effect. */
+@keyframes animate-site-name {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/**
+ * Common animation properties for all animated text.
+ * Uses attribute selectors to match all animation classes.
+ */
+
+/* Site name animations. */
+body[class*="animate-site-"] a.site-name-link {
+  background-size: 200% 200%;
+  animation: animate-site-name var(--apex-animation-site-name-speed, 10s) linear infinite;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* Page title animations. */
+body[class*="animate-title-"] #apex-page .title-text,
+body[class*="animate-title-"] #apex-page .title-text span {
+  background-size: 200% 200%;
+  animation: animate-site-name var(--apex-animation-title-speed, 10s) linear infinite;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* General apex animations (for custom usage). */
+[class*="animate-apex-"] {
+  background-size: 200% 200%;
+  animation: animate-site-name var(--apex-animation-speed, 10s) linear infinite;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/**
+ * Reduced motion support.
+ * Respects user preference for reduced motion.
+ */
+@media (prefers-reduced-motion: reduce) {
+  body[class*="animate-site-"] a.site-name-link,
+  body[class*="animate-title-"] #apex-page .title-text,
+  body[class*="animate-title-"] #apex-page .title-text span,
+  [class*="animate-apex-"] {
+    animation: none;
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-contrast: more) {
+  body[class*="animate-site-"] a.site-name-link,
+  body[class*="animate-title-"] #apex-page .title-text,
+  body[class*="animate-title-"] #apex-page .title-text span,
+  [class*="animate-apex-"] {
+    animation: none;
+    color: CanvasText !important;
+    background: none !important;
+    background-clip: unset;
+  }
+}
+
+@media (forced-colors: active) {
+  body[class*="animate-site-"] a.site-name-link,
+  body[class*="animate-title-"] #apex-page .title-text,
+  body[class*="animate-title-"] #apex-page .title-text span,
+  [class*="animate-apex-"] {
+    animation: none;
+    color: CanvasText !important;
+    background: none !important;
+    background-clip: unset;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  body[class*="animate-site-"] a.site-name-link,
+  body[class*="animate-title-"] #apex-page .title-text,
+  body[class*="animate-title-"] #apex-page .title-text span,
+  [class*="animate-apex-"] {
+    animation: none;
+    color: inherit !important;
+    background: none !important;
+    background-clip: unset;
+  }
+}

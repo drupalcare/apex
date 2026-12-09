@@ -1,0 +1,72 @@
+/**
+ * @file
+ * APEX Share - Pill shape.
+ *
+ * Applies a large border-radius to share button links for a pill shape.
+ * Targets the link element (not icon) since pills need the full button area.
+ *
+ * BEM: .apex-share--shape-pill
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Pill Shape
+   ========================================================================== */
+
+/* Two classes: outranks the default on .apex-share whatever the load order. */
+.apex-share.apex-share--shape-pill {
+  --apex-share-radius: var(--apex-radius-full);
+}
+
+.apex-share--shape-pill .apex-share__link {
+  border-radius: var(--apex-radius-full);
+}
+
+.apex-share--shape-pill .apex-share__icon {
+  inline-size: auto;
+  padding-inline: var(--apex-space-2xs);
+  min-inline-size: var(--apex-share-icon-size, var(--apex-space-l));
+  border-radius: var(--apex-radius-full);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--shape-pill .apex-share__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--shape-pill .apex-share__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--shape-pill .apex-share__link {
+    border-radius: var(--apex-radius-full);
+  }
+}
+} /* end @layer apex.components */

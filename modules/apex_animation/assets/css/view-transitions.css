@@ -1,0 +1,109 @@
+/**
+ * @file
+ * APEX Animation - View Transitions.
+ *
+ * Opts the page into cross-document view transitions so the browser morphs
+ * shared region containers between navigations. Each container gets a unique
+ * view-transition-name. Browsers without support navigate normally.
+ *
+ * @see https://developer.chrome.com/docs/web-platform/view-transitions
+ *
+ * @package Drupal\apex_animation
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Opt-In - Cross-Document View Transitions
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* ==========================================================================
+   Named Transition Elements - Region Containers
+
+   A view-transition-name must be unique in the document; a duplicate makes
+   the browser skip the whole transition silently.
+
+   1. Match the region container, not the bare class. A region's class is
+      also a legal BEM block name, so a module block root could duplicate
+      it. Every region container carries `apex-container` and no module
+      block root does, so the compound selector is the discriminator.
+   2. Name the job, not the class. The `apex-region-*` names cannot collide
+      with a module's BEM block name, and this stylesheet is their sole
+      writer.
+   ========================================================================== */
+
+.apex-container.apex-header {
+  view-transition-name: apex-region-header;
+}
+
+.apex-container.apex-nav-primary {
+  view-transition-name: apex-region-nav-primary;
+}
+
+.apex-container.apex-hero {
+  view-transition-name: apex-region-hero;
+}
+
+.apex-container.apex-top {
+  view-transition-name: apex-region-top;
+}
+
+.apex-container.apex-main {
+  view-transition-name: apex-region-main;
+}
+
+.apex-container.apex-bottom {
+  view-transition-name: apex-region-bottom;
+}
+
+.apex-container.apex-footer {
+  view-transition-name: apex-region-footer;
+}
+
+.apex-container.apex-copyright {
+  view-transition-name: apex-region-copyright;
+}
+
+/* ==========================================================================
+   Transition Animation Tuning
+   Design tokens keep the transition consistent with other APEX animations.
+   ========================================================================== */
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--apex-animation-view-transition-duration, 300ms);
+  animation-timing-function: var(--apex-ease-in-out);
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* View transitions do not affect contrast - no override needed. */
+}
+
+@media (forced-colors: active) {
+  /* View transitions do not affect forced colors - no override needed. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* View transitions are navigation-only - no print impact. */
+}

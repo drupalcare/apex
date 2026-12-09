@@ -1,0 +1,14 @@
+# The block and link components are SDCs; core generates their libraries
+# (core/components.apex_copyright--block and --link) from components/.
+
+# Admin JS + CSS for copyright block config.
+admin:
+  css:
+    theme:
+      css/admin/admin-copyright.css: {}
+  js:
+    js/apex-copyright-admin.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.states
+    - core/once

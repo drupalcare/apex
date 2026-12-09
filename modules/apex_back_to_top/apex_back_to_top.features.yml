@@ -1,0 +1,19 @@
+category: motion_and_overlays
+docs: 'https://docs.flashwebcenter.com/apex-theme/back-to-top-button'
+features:
+  - id: back_to_top_button
+    label: 'Back-to-top button'
+    description: 'Shows a button after the visitor scrolls and returns to the top with an eased scroll; position, shape, style, icon and sizes are settings.'
+    settings: [back_to_top__position, back_to_top__shape, back_to_top__style, back_to_top__icon, back_to_top__margin_vertical_value, back_to_top__margin_horizontal_value, back_to_top__scroll_duration_value, back_to_top__button_size_value, back_to_top__border_size_value, back_to_top__icon_size_value]
+  - id: scroll_progress
+    label: 'Scroll progress ring'
+    description: 'Draws page scroll progress around the button.'
+    settings: [back_to_top__progress_on, back_to_top__progress_size_value, back_to_top__progress_color]
+  - id: button_colors
+    label: 'Button colors'
+    description: 'Sets the background, border, icon and hover colors of the button.'
+    settings: [back_to_top__background_color, back_to_top__border_color, back_to_top__icon_color, back_to_top__hover_color]
+  - id: visibility_rules
+    label: 'Visibility rules'
+    description: 'Hides the button for signed-in users, below a screen width, or until a scroll distance is reached.'
+    settings: [back_to_top__disable_authenticated_on, back_to_top__hide_below_width_value, back_to_top__scroll_threshold_value]

@@ -1,0 +1,9 @@
+name: 'APEX Display'
+type: module
+description: 'Provides region visibility controls for grouped regions (highlight, top, hero, bottom, footer). Allows showing regions on all pages, home page only, or all pages except home.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

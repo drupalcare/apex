@@ -1,0 +1,15 @@
+services:
+  apex_social.platform.registry:
+    class: Drupal\apex_social\Service\Platform\PlatformRegistry
+    arguments:
+      - '@extension.path.resolver'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_social\Service\Platform\PlatformRegistryInterface: '@apex_social.platform.registry'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_social.feature_provider:
+    class: Drupal\apex_social\Feature\ApexSocialFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

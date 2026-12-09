@@ -1,0 +1,36 @@
+category: navigation
+docs: 'https://docs.flashwebcenter.com/apex-theme/menu-blocks'
+features:
+  - id: menu_types
+    label: 'Four menu types'
+    description: 'Place a basic, standard, sidebar or mega menu block; basic needs no JavaScript.'
+  - id: menu_interaction
+    label: 'Click or hover interaction'
+    description: 'Choose whether submenus open on click or on hover.'
+  - id: menu_breakpoint
+    label: 'Mobile breakpoint per menu'
+    description: 'Each menu block sets the width below which it becomes a hamburger with an accordion.'
+  - id: menu_levels
+    label: 'Menu levels'
+    description: 'Sets the starting level, the depth and whether every parent is expanded.'
+  - id: mega_menu_layout
+    label: 'Mega menu grid layout'
+    description: 'Lays out the mega panel in columns and can style second-level items as column headers.'
+  - id: menu_keyboard
+    label: 'Keyboard navigation'
+    description: 'Follows the W3C disclosure navigation pattern, with Tab, Enter, Space, Escape and optional arrow keys.'
+  - id: menu_first_link_image
+    label: 'First link as an image'
+    description: 'Replaces the first item with a pasted SVG, such as a logo, that keeps its link.'
+  - id: menu_hide_arrows
+    label: 'Hide dropdown arrows'
+    description: 'Removes the arrow from parent items in hover menus.'
+  - id: menu_colors
+    label: 'Menu colors per block'
+    description: 'Overrides text, background and hover colors for one menu block.'
+  - id: menu_dimensions
+    label: 'Menu font size and padding per block'
+    description: 'Overrides font size and padding for one menu block.'
+  - id: menu_debug
+    label: 'Debug mode'
+    description: 'Loads extra scripts and a debug stylesheet that report menu behavior in the console.'

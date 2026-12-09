@@ -1,0 +1,9 @@
+name: 'APEX Toast'
+type: module
+description: 'Converts status messages into auto-dismissing toast notifications. Configurable position, delay, and animation style.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

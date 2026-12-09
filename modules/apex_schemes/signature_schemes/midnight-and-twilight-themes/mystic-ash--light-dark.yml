@@ -1,0 +1,18 @@
+# Mystic Ash -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in mystic-ash--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: mystic-ash--light-dark
+name: 'Mystic Ash'
+category: midnight-and-twilight-themes
+mode: mixed
+description: 'Lavender ash at the edges of a pale, misty page.'
+palette:
+  primary: '#403f52'
+  secondary: '#292935'
+  accent: '#7f7d9c'
+  ink_light: '#f1f1f4'
+  ink_dark: '#22212c'

@@ -1,0 +1,24 @@
+# Municipal Blue — government
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: municipal-blue
+name: 'Municipal Blue'
+category: government
+description: |
+  Navy headings, sea green links and a orange button.
+
+curator:
+  palette:
+    primary:       '#00577c'   # navy — headings, ground tint
+    secondary:     '#3c8c66'   # sea green — links
+    accent:        '#de6e29'   # orange — buttons
+    ink_light:     '#e6f0f7'   # ink on dark grounds
+    ink_dark:      '#121c22'   # ink on light grounds
+
+  tags:
+    mood: ['open', 'practical']
+    style: ['institutional']
+    saturation: ['balanced']
+    use_case: ['government', 'local']

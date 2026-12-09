@@ -1,0 +1,56 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_after
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_before
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_label
+    - field.field.paragraph.wg_compare_bundle.wg_content_compare_third
+    - paragraphs.paragraphs_type.wg_compare_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_compare_bundle.default
+targetEntityType: paragraph
+bundle: wg_compare_bundle
+mode: default
+content:
+  wg_content_compare_label:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_compare_before:
+    type: wg_figure_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_compare_after:
+    type: wg_figure_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_compare_third:
+    type: wg_figure_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

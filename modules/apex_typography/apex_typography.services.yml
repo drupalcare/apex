@@ -1,0 +1,55 @@
+services:
+  # Event subscriber for theme settings form.
+  # Priority 55 ensures typography settings are added after layout.
+  # Only uses same-module services to avoid container build timing issues.
+  apex_typography.theme_settings_subscriber:
+    class: Drupal\apex_typography\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_typography.form_builder'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  apex_typography.config:
+    class: Drupal\apex_typography\Service\Typography\TypographyConfig
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.security.css_dimension_sanitizer'
+
+  apex_typography.form_builder:
+    class: Drupal\apex_typography\Service\Typography\TypographyFormBuilder
+    arguments:
+      - '@date.formatter'
+      - '@datetime.time'
+      - '@apex.form.dimension_field_builder'
+      - '@apex.security.css_dimension_sanitizer'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_typography.css_variables_builder:
+    class: Drupal\apex_typography\Service\Typography\TypographyCssVariablesBuilder
+    arguments:
+      - '@apex_typography.config'
+
+  apex_typography.inline_css_builder:
+    class: Drupal\apex_typography\Service\Typography\TypographyInlineCssBuilder
+    arguments:
+      - '@apex_typography.css_variables_builder'
+      - '@apex.site_breakpoint'
+      - '@apex.fluid_scale_calculator'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.width.resolved_width_provider'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_typography\Service\Typography\TypographyConfigInterface: '@apex_typography.config'
+  Drupal\apex_typography\Service\Typography\TypographyInlineCssBuilderInterface: '@apex_typography.inline_css_builder'
+  Drupal\Core\Datetime\DateFormatterInterface: '@date.formatter'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_typography.feature_provider:
+    class: Drupal\apex_typography\Feature\ApexTypographyFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

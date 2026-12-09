@@ -1,0 +1,24 @@
+# Executive Navy — enterprise
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: executive-navy
+name: 'Executive Navy'
+category: enterprise
+description: |
+  Deep indigo headings, teal links and a gold button.
+
+curator:
+  palette:
+    primary:       '#002d5e'   # deep indigo — headings, ground tint
+    secondary:     '#31a4af'   # teal — links
+    accent:        '#d3a23b'   # gold — buttons
+    ink_light:     '#e8eff8'   # ink on dark grounds
+    ink_dark:      '#151b23'   # ink on light grounds
+
+  tags:
+    mood: ['formal', 'confident']
+    style: ['corporate']
+    saturation: ['muted']
+    use_case: ['executive', 'finance']

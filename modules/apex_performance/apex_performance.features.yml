@@ -1,0 +1,30 @@
+category: performance_and_media
+docs: 'https://docs.flashwebcenter.com/apex-theme/performance'
+features:
+  - id: speculation_rules
+    label: 'Speculation rules'
+    description: 'Tells the browser to prefetch or prerender links so the next page is ready before the click.'
+    settings: [performance__speculation_rules_on, performance__speculation_rules_mode, performance__speculation_rules_eagerness, performance__speculation_rules_exclude]
+  - id: content_visibility
+    label: 'Content visibility'
+    description: 'Skips rendering of regions below the fold until they are close to the screen.'
+    settings: [performance__content_visibility_on]
+  - id: sizes_auto
+    label: 'sizes="auto" for lazy images'
+    description: 'Lets the browser pick the right image candidate for lazy-loaded images.'
+    settings: [performance__sizes_auto_on]
+  - id: resource_hints
+    label: 'Resource hints'
+    description: 'Adds preconnect and dns-prefetch links for the third-party origins you list.'
+    settings: [performance__resource_hints_on, performance__resource_hints_origins]
+  - id: font_metric_overrides
+    label: 'Font metric overrides'
+    description: 'Matches the fallback font to the web font so the page shifts less while fonts load.'
+    settings: [performance__font_metric_overrides_on]
+  - id: embed_facades
+    label: 'Embed facades'
+    description: 'Shows a thumbnail with a play button for YouTube and Vimeo embeds and loads the player on click.'
+    settings: [performance__embed_facades_on, performance__embed_facades_youtube_on, performance__embed_facades_vimeo_on, performance__embed_facades_custom_selector, performance__embed_facades_display, performance__embed_facades_play_style]
+  - id: lcp_preload
+    label: 'LCP image preload'
+    description: 'Marks an image style so its first image on a page is preloaded with high priority.'

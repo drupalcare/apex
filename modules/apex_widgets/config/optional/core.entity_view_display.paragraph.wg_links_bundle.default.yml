@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_links_bundle.wg_content_links_caption
+    - field.field.paragraph.wg_links_bundle.wg_content_links_items
+    - field.field.paragraph.wg_links_bundle.wg_content_links_layout
+    - field.field.paragraph.wg_links_bundle.wg_content_links_lede
+    - field.field.paragraph.wg_links_bundle.wg_content_links_title
+    - field.field.paragraph.wg_links_bundle.wg_content_links_title_link
+    - paragraphs.paragraphs_type.wg_links_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_links_bundle.default
+targetEntityType: paragraph
+bundle: wg_links_bundle
+mode: default
+content: {  }
+hidden:
+  pb_display_css_classes: true
+  wg_content_links_caption: true
+  wg_content_links_items: true
+  wg_content_links_layout: true
+  wg_content_links_lede: true
+  wg_content_links_title: true
+  wg_content_links_title_link: true

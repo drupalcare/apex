@@ -1,0 +1,24 @@
+# SaaS Platform — technology
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: saas-platform
+name: 'SaaS Platform'
+category: technology
+description: |
+  Indigo headings, sky blue links and a amber button.
+
+curator:
+  palette:
+    primary:       '#4845ca'   # indigo — headings, ground tint
+    secondary:     '#0098b7'   # sky blue — links
+    accent:        '#f09c17'   # amber — buttons
+    ink_light:     '#eceef8'   # ink on dark grounds
+    ink_dark:      '#181a23'   # ink on light grounds
+
+  tags:
+    mood: ['modern', 'energetic']
+    style: ['modern']
+    saturation: ['vibrant']
+    use_case: ['saas', 'platform']

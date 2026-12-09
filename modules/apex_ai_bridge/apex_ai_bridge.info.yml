@@ -1,0 +1,19 @@
+name: 'APEX AI Bridge'
+type: module
+description: 'Routes APEX''s AI features through the contrib AI module (drupal/ai) when a chat provider is configured there, and hands back to APEX''s own key when it is not. Install this only if you use drupal/ai; apex_ai_gateway works exactly as before without it.'
+package: 'APEX'
+
+# Not `^11.3 || ^12`: this module hard-depends on `ai:ai`, and drupal/ai 1.4.7
+# declares `^10.5 || ^11.2` (web/modules/contrib/ai/ai.info.yml:5). Claiming
+# `^12` would offer the module on Drupal 12 to fail at install. The bridge is
+# optional, so a Drupal 12 site keeps apex_ai_gateway's own key path. Widen
+# this when drupal/ai declares `^12`.
+core_version_requirement: ^11.3
+php: 8.3
+
+# Both are hard dependencies: an optional `@?ai.provider` argument inside
+# apex_ai_gateway could not tell Composer or the installer that drupal/ai is
+# required, and apex_ai_gateway must stay installable without it.
+dependencies:
+  - apex:apex_ai_gateway
+  - ai:ai

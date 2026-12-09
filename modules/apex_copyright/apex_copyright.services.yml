@@ -1,0 +1,13 @@
+services:
+  # Link type registry service.
+  apex_copyright.link_type.registry:
+    class: Drupal\apex_copyright\Service\Copyright\LinkTypeRegistry
+    arguments:
+      - '@extension.list.module'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_copyright.feature_provider:
+    class: Drupal\apex_copyright\Feature\ApexCopyrightFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

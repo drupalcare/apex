@@ -1,0 +1,20 @@
+/**
+ * @file
+ * inconsolata - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Inconsolata';
+  --apex-font-global-fallback: monospace;
+}
+
+/* Utility class for manual application */
+.inconsolata {
+  font-family: Inconsolata, var(--apex-font-global-fallback, monospace);
+}
+
+} /* end @layer apex.base */

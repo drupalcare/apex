@@ -1,0 +1,68 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Price tier
+description: |
+  One price tier: a name (the heading), a price with an optional unit, a list
+  of facts, an optional note and an optional link. A featured tier prints the
+  word "Recommended", never colour alone. Renders nothing without a name and
+  a price. Its CSS is NOT co-located; the template attaches
+  apex_widgets/tier only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties. The widget's own CSS is attached by the template.
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - name
+    - price
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    name:
+      type: string
+      title: Name
+      description: The tier name, printed as the heading at heading_level.
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Level of the heading, 2 to 6. Default 3.
+      enum: [2, 3, 4, 5, 6]
+    price:
+      type: string
+      title: Price
+      description: The price as it should read.
+    unit:
+      type: string
+      title: Price unit
+      description: Optional, for example "per month".
+    facts:
+      type: array
+      title: Facts
+      items:
+        type: string
+    note:
+      type: string
+      title: Note
+      description: Optional plain-text note after the facts.
+    link_url:
+      type: string
+      title: Link URL
+      description: Already re-checked by the URL policy; empty when none or not allowed.
+    link_label:
+      type: string
+      title: Link text
+    featured:
+      type: boolean
+      title: Featured
+      description: TRUE prints the visible word "Recommended".
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

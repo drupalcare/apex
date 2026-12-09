@@ -1,0 +1,119 @@
+{#
+/**
+ * @file
+ * APEX Menu - Mega Menu template.
+ *
+ * Grid-based mega menu with configurable columns.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link url, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *   - is_expanded: TRUE if the link has visible children within the current
+ *     menu tree.
+ *   - is_collapsed: TRUE if the link has children within the current menu tree
+ *     that are not currently visible.
+ *   - in_active_trail: TRUE if the link is in the active trail.
+ * - megamenu: CSS class for mega menu mode.
+ * - megamenu_layout: CSS class for mega menu column layout (e.g. mega-2-1).
+ * - megamenu_grid_columns: Sets --apex-mega-grid on div.apex-menu__inner; inherited by submenu grids.
+ * - sub_mega: CSS class for mega menu submenus.
+ * - sub_menu_header: CSS class for level-2 headers.
+ * - first_link_image_on: Whether to display first link as image.
+ * - first_link_svg: SVG code for the first link icon.
+ * - first_link_label: Accessibility label for first link.
+ * - first_link_external_on: Whether first link opens in new tab.
+ *
+ * @see apex_menu_preprocess_apex_menu()
+ */
+#}
+{% import _self as menus %}
+{% set menubar_id = (menu_name ~ '__menubar')|clean_unique_id %}
+{% set svg_bars %}
+  {{ include('@apex_menu/partials/svg/_svg-bars.html.twig', {}, false) }}
+{% endset %}
+{% macro svg_icon() %}
+  {{ include('@apex_menu/partials/svg/_svg-menu-arrow.html.twig', {}, false) }}
+{% endmacro %}
+<div class="apex-menu__inner"{% if megamenu_grid_columns %} style="--apex-mega-grid: {{ megamenu_grid_columns }}"{% endif %}>
+  <div class="apex-svg-button__wrapper apex-menu__mobile">
+    <button class="apex-svg-toggle mobile-menubar-toggler-button"
+            data-drupal-selector="mobile-menubar-toggler-button"
+            tabindex='0'
+            aria-label="{{ 'Toggle main menu'|t }}"
+            aria-expanded="false"
+            aria-controls="{{ menubar_id }}"
+            type="button">
+      {# |raw is safe: svg_bars is a bundled module partial, not user input. #}
+      <span aria-hidden="true">{{ svg_bars|raw }}</span>
+      <span class="visually-hidden">{{ 'Toggle main menu'|t }}</span>
+    </button>
+  </div>
+  {{ menus.menu_links(items, attributes.setAttribute('id', menubar_id), 0, menu_name, aria_id, megamenu, megamenu_layout, sub_mega, sub_menu_header, first_link_image_on, first_link_svg, first_link_label, first_link_width, first_link_height, first_link_external_on) }}
+</div>
+{% macro menu_links(items, attributes, menu_level, menu_name, aria_id, megamenu, megamenu_layout, sub_mega, sub_menu_header, first_link_image_on, first_link_svg, first_link_label, first_link_width, first_link_height, first_link_external_on) %}
+  {% import _self as macros %}
+  {% set menu_level = menu_level + 1 %}
+
+  {% set menu_classes = [
+    'apex-menu__menubar',
+    'apex-menu__responsive',
+    megamenu,
+    megamenu_layout,
+    'apex-menu__menubar--' ~ menu_name|clean_class,
+  ] %}
+
+  {% set submenu_classes = [
+    'apex-menu__submenu apex-menu__submenu--' ~ menu_name|clean_class,
+    sub_mega,
+    sub_menu_header,
+  ] %}
+
+  {# The level-1 id comes from the caller, shared with the mobile toggle. #}
+  {% set menubar_attributes = create_attribute({
+    'data-menu-level': menu_level,
+  }) %}
+
+  {# The id comes from the caller, so the toggle's aria-controls matches. #}
+  {% set submenu_attributes = create_attribute({
+    'data-menu-level': menu_level,
+  }) %}
+
+  {% if items %}
+    {% if menu_level == 1 %}
+      <ul{{ attributes.addClass(menu_classes).removeAttribute('region') }} {{ menubar_attributes }}>
+    {% else %}
+      <ul{{ attributes.removeClass(menu_classes).addClass(submenu_classes) }} {{ submenu_attributes }}>
+    {% endif %}
+
+    {% for item in items %}
+      {# First link as image - render partial instead of normal item #}
+      {% if menu_level == 1 and loop.first and first_link_image_on and first_link_svg %}
+        {{ include('@apex_menu/partials/_first-link-image.html.twig', {
+          first_item: item,
+          first_link_svg: first_link_svg,
+          first_link_label: first_link_label,
+          first_link_width: first_link_width,
+          first_link_height: first_link_height,
+          first_link_external_on: first_link_external_on,
+          menu_name: menu_name,
+        }, false) }}
+      {% else %}
+        {% set svg_icon_markup %}{{ macros.svg_icon() }}{% endset %}
+        {% set below_html %}
+          {% if item.below %}
+            {% set submenu_attributes = attributes.setAttribute('id', item.props.aria_controls) %}
+            {{ menus.menu_links(item.below, submenu_attributes, menu_level, menu_name, item.props.aria_controls, megamenu, megamenu_layout, sub_mega, sub_menu_header, false, '', '', 32, 32, false) }}
+          {% endif %}
+        {% endset %}
+        {{ include('apex_menu:item', item.props|merge({svg_icon_markup: svg_icon_markup, below_html: below_html, attributes: item.attributes}), false) }}
+      {% endif %}
+    {% endfor %}
+
+    </ul>
+  {% endif %}
+{% endmacro %}

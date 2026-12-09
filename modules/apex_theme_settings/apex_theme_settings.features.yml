@@ -1,0 +1,20 @@
+category: foundation_and_platform
+docs: 'https://docs.flashwebcenter.com/apex-theme/a-tour-of-the-theme-settings-page'
+features:
+  - id: unified_settings_form
+    label: 'One theme settings form'
+    description: 'Every APEX module adds its section to a single theme settings form.'
+  - id: settings_cleanup
+    label: 'Settings cleanup'
+    description: 'Removes a module''s stored keys when it is uninstalled and reports keys no module owns.'
+  - id: settings_writer
+    label: 'Set settings from code'
+    description: 'A service writes any APEX setting from code or a script.'
+  - id: logo_alt_text
+    label: 'Site logo alt text'
+    description: 'A setting for the alt text of the header logo.'
+    settings: [theme_settings__header_logo_alt]
+  - id: front_site_name_h1
+    label: 'Site name as the front page heading'
+    description: 'A setting that makes the site name the main heading of the front page.'
+    settings: [theme_settings__front_site_name_h1_on]

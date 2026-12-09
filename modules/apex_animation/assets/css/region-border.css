@@ -1,0 +1,199 @@
+/**
+ * @file
+ * Region border animation styles.
+ *
+ * Provides animated border effect for grouped regions (top, bottom, footer).
+ * The border traces around the region on hover using ::before and ::after
+ * pseudo-elements.
+ *
+ * CSS variables (injected per container via <style data-apex-animation> in <head>):
+ * - --apex-animated-border-width: Border width in px (default 4px)
+ * - --apex-animated-border-style: Border style (default solid)
+ * - --apex-animated-border-color: Optional custom color (omitted = var(--r-border))
+ * - --apex-animated-border-radius: Border radius in px
+ * - --apex-animated-border: Composite shorthand with CSS-native color fallback
+ *
+ * Every variable this list names must be read by a rule below: the injector
+ * emits them from theme settings, so an unread name is a control that does
+ * nothing. Pinned by AnimatedBorderVariableConsumptionTest, which reads this
+ * file.
+ */
+
+/* Border animation keyframes. */
+@keyframes apex-animation-border-left {
+  0% {
+    inline-size: 0;
+    block-size: 0;
+    border-block-start-color: var(--apex-animated-border-color, var(--r-border));
+    border-inline-end-color: transparent;
+    border-block-end-color: transparent;
+    border-inline-start-color: transparent;
+  }
+
+  50% {
+    inline-size: 100%;
+    block-size: 0;
+    border-block-start-color: var(--apex-animated-border-color, var(--r-border));
+    border-inline-end-color: var(--apex-animated-border-color, var(--r-border));
+    border-block-end-color: transparent;
+    border-inline-start-color: transparent;
+  }
+
+  99.9999% {
+    inline-size: 100%;
+    block-size: 100%;
+    border-block-start-color: var(--apex-animated-border-color, var(--r-border));
+    border-inline-end-color: var(--apex-animated-border-color, var(--r-border));
+    border-block-end-color: transparent;
+    border-inline-start-color: transparent;
+  }
+
+  100% {
+    inline-size: 0;
+    block-size: 0;
+    border-block-start-color: transparent;
+    border-inline-end-color: transparent;
+    border-block-end-color: transparent;
+    border-inline-start-color: transparent;
+  }
+}
+
+@keyframes apex-animation-border-right {
+  0% {
+    inline-size: 0;
+    block-size: 0;
+    border-block-start-color: transparent;
+    border-inline-end-color: transparent;
+    border-block-end-color: var(--apex-animated-border-color, var(--r-border));
+    border-inline-start-color: transparent;
+  }
+
+  50% {
+    inline-size: 100%;
+    block-size: 0;
+    border-block-start-color: transparent;
+    border-inline-end-color: transparent;
+    border-block-end-color: var(--apex-animated-border-color, var(--r-border));
+    border-inline-start-color: var(--apex-animated-border-color, var(--r-border));
+  }
+
+  99.9999% {
+    inline-size: 100%;
+    block-size: 100%;
+    border-block-start-color: transparent;
+    border-inline-end-color: transparent;
+    border-block-end-color: var(--apex-animated-border-color, var(--r-border));
+    border-inline-start-color: var(--apex-animated-border-color, var(--r-border));
+  }
+
+  100% {
+    inline-size: 0;
+    block-size: 0;
+    border-block-start-color: transparent;
+    border-inline-end-color: transparent;
+    border-block-end-color: transparent;
+    border-inline-start-color: transparent;
+  }
+}
+
+/* Base styles for border animation. */
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner {
+  position: relative;
+  transition: box-shadow var(--apex-duration-slow) var(--apex-ease-in-out),
+              transform var(--apex-duration-slow) var(--apex-ease-in-out);
+  overflow: hidden !important;
+}
+
+/* Subtle shadow on hover for depth effect. */
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner:hover {
+  box-shadow: var(--apex-shadow-sm);
+}
+
+/* Before pseudo-element for top-right border trace. */
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 0;
+  block-size: 0;
+  background-color: transparent;
+  border:
+    var(--apex-animated-border-width, var(--apex-px4, 4px))
+    var(--apex-animated-border-style, solid)
+    transparent;
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out);
+  opacity: 0;
+}
+
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner:hover::before {
+  animation: apex-animation-border-left 1.5s var(--apex-ease-in-out) forwards;
+  opacity: 1;
+}
+
+/* After pseudo-element for bottom-left border trace. */
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 0;
+  block-size: 0;
+  background-color: transparent;
+  border:
+    var(--apex-animated-border-width, var(--apex-px4, 4px))
+    var(--apex-animated-border-style, solid)
+    transparent;
+  transition: opacity var(--apex-duration-slow) var(--apex-ease-out);
+  opacity: 0;
+}
+
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner:hover::after {
+  animation: apex-animation-border-right 1.5s var(--apex-ease-in-out) forwards;
+  opacity: 1;
+}
+
+/* Border radius support - uses variable directly, no [style*=] hack. */
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner,
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::before,
+.apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::after {
+  border-radius: var(--apex-animated-border-radius, 0);
+}
+
+/* Reduced motion support. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::before,
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::after {
+    animation: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::before,
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::after {
+    border-color: CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::before,
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::after {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner {
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::before,
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::after {
+    display: none;
+  }
+
+  .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner {
+    box-shadow: none;
+  }
+}

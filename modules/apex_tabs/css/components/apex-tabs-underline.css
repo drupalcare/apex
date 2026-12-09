@@ -1,0 +1,70 @@
+/**
+ * @file
+ * APEX Tab Style: Underline - Bottom border indicator.
+ *
+ * Replaces the default shape with a clean bottom-border accent.
+ * Active tab shows a solid underline in the tab's type color.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page .tabs.apex-tabs--underline {
+  border-block-end: var(--apex-border-thin) solid var(--r-border, CanvasText);
+}
+
+.apex-page .tabs.apex-tabs--underline > li > a {
+  border: none;
+  background: transparent;
+  color: var(--apex-tab-color);
+  border-block-end: var(--apex-border-thick) solid transparent;
+  margin-block-end: calc(-1 * var(--apex-border-thin));
+  transition: border-color var(--apex-duration-fast) var(--apex-ease-out),
+              color var(--apex-duration-fast) var(--apex-ease-out);
+}
+
+.apex-page .tabs.apex-tabs--underline > li > a:where(:hover, :focus-visible) {
+  border-block-end-color: color-mix(in srgb, var(--apex-tab-color) 50%, transparent);
+}
+
+.apex-page .tabs.apex-tabs--underline > li.is-active > a {
+  border-block-end-color: var(--apex-tab-color);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: High Contrast
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs.apex-tabs--underline > li > a {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs.apex-tabs--underline > li.is-active > a {
+    border-block-end-width: var(--apex-border-heavy);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .tabs.apex-tabs--underline {
+    border-block-end-color: CanvasText;
+  }
+
+  .apex-page .tabs.apex-tabs--underline > li > a {
+    color: LinkText;
+  }
+
+  .apex-page .tabs.apex-tabs--underline > li.is-active > a {
+    border-block-end-color: Highlight;
+  }
+}
+
+@media print {
+  .apex-page .tabs.apex-tabs--underline > li > a {
+    transition: none;
+    border-block-end-color: var(--apex-print-border);
+  }
+}

@@ -1,0 +1,63 @@
+{#
+/**
+ * @file
+ * apex_widgets:search: a GET search form to a results page on this site.
+ *
+ * Every string is plain text and auto-escaped (no |raw). The form carries
+ * no token and no form_build_id: it stores nothing, and it reads nothing
+ * from the request, so the page stays cacheable. Every control has a real
+ * <label> (or a <legend> for the shortcut buttons); the submit is a
+ * <button> with no name, so it adds nothing to the query. Shortcut buttons
+ * are submit buttons that send their own text. Nothing renders without an
+ * action (html-twig.md, Emptiness Guards). No font-size or line-height
+ * here or in the CSS (plan D6).
+ *
+ * @see search.component.yml
+ */
+#}
+{% if action and form_id %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/search') }}
+  {% endif %}
+  {% set level = heading_level in [2, 3, 4, 5, 6] ? heading_level : 2 %}
+  {% set title_id = form_id ~ '-title' %}
+  {% set keyword_id = form_id ~ '-keys' %}
+  {% set select_id = form_id ~ '-choice' %}
+  {% set keyword_text = keyword_label ?: (placeholder ?: 'Search'|t) %}
+  <div{{ attributes.addClass('apex-wg-search') }}>
+    {% if title %}
+      <h{{ level }} id="{{ title_id }}" class="apex-wg-search__title">{{ title }}</h{{ level }}>
+    {% endif %}
+    {% if lede %}
+      <p class="apex-wg-search__lede">{{ lede|nl2br }}</p>
+    {% endif %}
+    <form id="{{ form_id }}" class="apex-wg-search__form" action="{{ action }}" method="get" role="search"{% if title %} aria-labelledby="{{ title_id }}"{% else %} aria-label="{{ keyword_text }}"{% endif %}>
+      <div class="apex-wg-search__field apex-wg-search__field--keys">
+        <label{{ create_attribute({class: ['apex-wg-search__label', keyword_label ? null : 'visually-hidden'], for: keyword_id}) }}>{{ keyword_text }}</label>
+        <input class="apex-wg-search__input" id="{{ keyword_id }}" name="{{ keyword_name ?: 'keys' }}" type="search" autocomplete="off"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}>
+      </div>
+      {% if select_name and select_label and options %}
+        <div class="apex-wg-search__field apex-wg-search__field--choice">
+          <label class="apex-wg-search__label" for="{{ select_id }}">{{ select_label }}</label>
+          <select class="apex-wg-search__select" id="{{ select_id }}" name="{{ select_name }}">
+            <option value="">{{ 'Any'|t }}</option>
+            {% for option in options %}
+              <option value="{{ option.value }}">{{ option.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+      <button class="apex-wg-search__submit" type="submit">{{ button ?: 'Search'|t }}</button>
+      {% if chip_name and chip_legend and chips %}
+        <fieldset class="apex-wg-search__chips">
+          <legend class="apex-wg-search__legend">{{ chip_legend }}</legend>
+          <ul class="apex-wg-search__chip-list" role="list">
+            {% for chip in chips %}
+              <li class="apex-wg-search__chip-item"><button class="apex-wg-search__chip" type="submit" name="{{ chip_name }}" value="{{ chip }}">{{ chip }}</button></li>
+            {% endfor %}
+          </ul>
+        </fieldset>
+      {% endif %}
+    </form>
+  </div>
+{% endif %}

@@ -1,0 +1,16 @@
+# APEX Region Backgrounds — generated CSS file.
+#
+# The actual file URL is injected at runtime via
+# hook_library_info_alter() in ApexRegionBackgroundsHooks so we can
+# cache-bust via a hash query string. The placeholder below keeps
+# the library definition valid when nothing is configured yet.
+#
+# Weight 1000 loads this file AFTER apex_color's region-colors.css
+# (weight 999) so per-region background overrides win the cascade.
+
+region-backgrounds:
+  css:
+    theme:
+      css/region-backgrounds-placeholder.css: { weight: 1000 }
+  dependencies:
+    - apex_theme/global

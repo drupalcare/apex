@@ -1,0 +1,459 @@
+/**
+ * @file
+ * APEX Blueprint - the admin page map.
+ *
+ * A quiet wireframe of the page beside one region's details. Every color is
+ * the Grouped Region Overview's palette (--apex-status-*), which
+ * apex/css/admin/apex-admin-status-message.css declares on both
+ * .apex-admin-status and .apex-blueprint, with Gin's dark mode overriding it
+ * once; no rule here needs a dark twin. The three states (Enabled solid,
+ * Disabled striped, Empty dashed) are the Overview's, so state never relies
+ * on color alone.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Frame
+   ========================================================================== */
+
+/* What covers the top of the screen, counted only while it is there. With
+   the admin toolbar (#toolbar-administration), core's displace.js publishes
+   the height of everything marked to displace the page: the toolbar, plus
+   Gin's sticky title bar ONLY while it is stuck (.region-sticky--is-sticky).
+   Measured 2026-10-04 on Gin's horizontal toolbar: 53px, then 113px once the
+   title bar sticks. Adding --gin-height-sticky as well would count the bar
+   twice. Without a toolbar (or on Claro) it stays 0. */
+.apex-blueprint {
+  --apex-blueprint-offset-top: 0px;
+}
+
+body:has(#toolbar-administration) .apex-blueprint {
+  --apex-blueprint-offset-top: var(--drupal-displace-offset-top, 0px);
+}
+
+.apex-blueprint {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--apex-status-text);
+}
+
+.apex-blueprint__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.apex-blueprint__intro {
+  margin: 0;
+  color: var(--apex-status-muted);
+  font-size: 0.875rem;
+}
+
+.apex-blueprint__public {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.apex-blueprint__layout {
+  display: grid;
+  /* Map and details side by side when each gets 20rem, else stacked. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Page map
+   ========================================================================== */
+
+.apex-blueprint__map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-admin-space-xs, 0.5rem);
+  padding: 0.875rem;
+  border: var(--apex-admin-border-thin) solid var(--apex-status-line);
+  border-radius: var(--apex-admin-radius-lg);
+  background-color: color-mix(in srgb, var(--apex-status-text) 3%, transparent);
+}
+
+.apex-blueprint__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.apex-blueprint__row--container {
+  padding: 0.5rem;
+  border: var(--apex-admin-border-thin) dashed var(--apex-status-line);
+  border-radius: var(--apex-admin-radius-md);
+}
+
+.apex-blueprint__tiles {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.apex-blueprint__row--overlays .apex-blueprint__tiles {
+  justify-content: flex-end;
+}
+
+/* Tiles and container labels: real buttons, quiet until chosen. */
+.apex-blueprint__tile,
+.apex-blueprint__container-label {
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: 0.5rem;
+  padding-inline: 0.625rem;
+  overflow: hidden;
+  border: var(--apex-admin-border-thin) solid transparent;
+  border-radius: var(--apex-admin-radius-md);
+  background: transparent;
+  color: var(--apex-status-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--apex-admin-duration-fast, 0.15s) ease,
+    box-shadow var(--apex-admin-duration-fast, 0.15s) ease,
+    transform var(--apex-admin-duration-fast, 0.15s) ease;
+}
+
+.apex-blueprint__tile {
+  flex: 1 1 0;
+}
+
+.apex-blueprint__tile--wide {
+  flex-grow: 2;
+}
+
+/* A region alone on its row sits in the row's column, where a zero basis
+   would collapse its height; it takes its natural size. */
+.apex-blueprint__row > .apex-blueprint__tile {
+  flex: none;
+}
+
+.apex-blueprint__container-label {
+  align-self: flex-start;
+  padding-inline: 0.25rem;
+  color: var(--apex-status-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.apex-blueprint__tile--enabled {
+  border-color: var(--apex-status-ok);
+  background-color: color-mix(in srgb, var(--apex-status-ok) 18%, transparent);
+}
+
+.apex-blueprint__tile--disabled {
+  border-color: var(--apex-status-disabled);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--apex-status-disabled) 22%, transparent) 0 0.25rem,
+    transparent 0.25rem 0.5rem
+  );
+}
+
+.apex-blueprint__tile--empty {
+  border-style: dashed;
+  border-color: var(--apex-status-empty);
+}
+
+.apex-blueprint__tile:hover,
+.apex-blueprint__container-label:hover {
+  background-color: var(--apex-status-hover);
+}
+
+/* A tile answers the pointer: it lifts, so the map invites a click. */
+.apex-blueprint__tile:hover {
+  box-shadow: 0 0.375rem 0.875rem color-mix(in srgb, var(--apex-admin-brand-navy) 16%, transparent);
+  transform: translateY(calc(-1 * var(--apex-admin-border-thin)));
+}
+
+/* The chosen tile also wears the APEX blue and teal ring, on top of the
+   outline below, which keeps the state readable without the color. */
+.apex-blueprint__tile[aria-pressed="true"] {
+  box-shadow: 0 0 0 var(--apex-admin-border-heavy) color-mix(in srgb, var(--apex-admin-brand-teal) 35%, transparent);
+}
+
+/* Chosen: an outline, never a fill, so it never hides the state. */
+.apex-blueprint__tile[aria-pressed="true"],
+.apex-blueprint__container-label[aria-pressed="true"],
+.apex-blueprint__tile:focus-visible,
+.apex-blueprint__container-label:focus-visible,
+.apex-blueprint__copy:focus-visible {
+  outline: 2px solid var(--apex-admin-focus);
+  outline-offset: 2px;
+}
+
+.gin--dark-mode .apex-blueprint__tile[aria-pressed="true"],
+.gin--dark-mode .apex-blueprint__container-label[aria-pressed="true"],
+.gin--dark-mode .apex-blueprint__tile:focus-visible,
+.gin--dark-mode .apex-blueprint__container-label:focus-visible,
+.gin--dark-mode .apex-blueprint__copy:focus-visible {
+  outline-color: var(--apex-admin-focus-dark);
+}
+
+/* ==========================================================================
+   Details panel
+   ========================================================================== */
+
+.apex-blueprint__detail {
+  position: sticky;
+  /* Below whatever is fixed to the top RIGHT NOW (rules below). */
+  inset-block-start: calc(var(--apex-blueprint-offset-top) + 1rem);
+  padding: 1rem;
+  border: var(--apex-admin-border-thin) solid var(--apex-status-line);
+  border-radius: var(--apex-admin-radius-lg);
+}
+
+.apex-blueprint__empty {
+  margin: 0;
+  color: var(--apex-status-muted);
+  font-size: 0.875rem;
+}
+
+/* Without the script every panel shows, one after another. */
+.apex-blueprint__panel + .apex-blueprint__panel {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.25rem;
+  border-block-start: var(--apex-admin-border-thin) solid var(--apex-status-line);
+}
+
+.apex-blueprint--js .apex-blueprint__panel + .apex-blueprint__panel {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.apex-blueprint__panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.75rem;
+}
+
+.apex-blueprint__panel-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.apex-blueprint__state {
+  flex: none;
+  padding-block: 0.125rem;
+  padding-inline: 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.apex-blueprint__state--enabled {
+  background-color: color-mix(in srgb, var(--apex-status-ok) 16%, transparent);
+  color: var(--apex-status-ok);
+}
+
+.apex-blueprint__state--disabled {
+  background-color: color-mix(in srgb, var(--apex-status-disabled) 16%, transparent);
+  color: var(--apex-status-disabled);
+}
+
+.apex-blueprint__state--empty {
+  background-color: color-mix(in srgb, var(--apex-status-empty) 14%, transparent);
+  color: var(--apex-status-empty);
+}
+
+.apex-blueprint__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.apex-blueprint__facts dt,
+.apex-blueprint__facts-label {
+  color: var(--apex-status-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.apex-blueprint__facts dd {
+  margin: 0;
+}
+
+.apex-blueprint__facts-label {
+  margin: 0 0 0.375rem;
+}
+
+.apex-blueprint__selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-blueprint__selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.apex-blueprint__selector code {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
+
+.apex-blueprint__copy {
+  flex: none;
+  padding-block: 0.125rem;
+  padding-inline: 0.5rem;
+  border: var(--apex-admin-border-thin) solid var(--apex-status-border);
+  border-radius: var(--apex-admin-radius-sm);
+  background: transparent;
+  color: var(--apex-status-text);
+  font: inherit;
+  font-size: 0.6875rem;
+  cursor: pointer;
+}
+
+.apex-blueprint__copy:hover {
+  background-color: var(--apex-status-hover);
+}
+
+.apex-blueprint__hint {
+  margin-block: 0.5rem 0.75rem;
+  color: var(--apex-status-muted);
+  font-size: 0.75rem;
+}
+
+.apex-blueprint__action {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Legend - the Overview's three states
+   ========================================================================== */
+
+.apex-blueprint__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.apex-blueprint__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.apex-blueprint__key::before {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 0.75rem;
+  border: var(--apex-admin-border-thin) solid transparent;
+  border-radius: var(--apex-admin-radius-sm);
+}
+
+.apex-blueprint__key--enabled::before {
+  border-color: var(--apex-status-ok);
+  background-color: color-mix(in srgb, var(--apex-status-ok) 18%, transparent);
+}
+
+.apex-blueprint__key--disabled::before {
+  border-color: var(--apex-status-disabled);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--apex-status-disabled) 22%, transparent) 0 0.1875rem,
+    transparent 0.1875rem 0.375rem
+  );
+}
+
+.apex-blueprint__key--empty::before {
+  border-style: dashed;
+  border-color: var(--apex-status-empty);
+}
+
+/* ==========================================================================
+   Narrow: map above details
+   ========================================================================== */
+
+@media (max-width: 56rem) {
+  .apex-blueprint__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .apex-blueprint__detail {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-blueprint__tile,
+  .apex-blueprint__container-label {
+    transition: none;
+  }
+
+  .apex-blueprint__tile:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-blueprint__map,
+  .apex-blueprint__detail,
+  .apex-blueprint__tile,
+  .apex-blueprint__copy {
+    border-width: var(--apex-admin-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-blueprint__tile,
+  .apex-blueprint__container-label,
+  .apex-blueprint__copy {
+    border-color: ButtonText;
+  }
+
+  .apex-blueprint__tile[aria-pressed="true"],
+  .apex-blueprint__container-label[aria-pressed="true"] {
+    outline-color: Highlight;
+  }
+}
+
+@media print {
+  .apex-blueprint__copy,
+  .apex-blueprint__action,
+  .apex-blueprint__public {
+    display: none;
+  }
+
+  .apex-blueprint__detail {
+    position: static;
+  }
+}

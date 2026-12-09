@@ -1,0 +1,78 @@
+/**
+ * @file
+ * APEX Share - Separator between link groups.
+ *
+ * Renders a visual divider between platform share links and utility buttons.
+ *
+ * BEM: .apex-share__separator
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Separator
+   ========================================================================== */
+
+.apex-share__separator {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-share__separator::before {
+  content: '';
+  display: block;
+  inline-size: var(--apex-border-thin);
+  block-size: var(--apex-share-icon-size, var(--apex-space-l));
+  background: color-mix(in srgb, var(--r-text, CanvasText), var(--r-background, Canvas) 70%);
+}
+
+/* Horizontal separator for vertical layouts (float positions). */
+.apex-share--position-float-left .apex-share__separator::before,
+.apex-share--position-float-right .apex-share__separator::before {
+  inline-size: var(--apex-share-icon-size, var(--apex-space-l));
+  block-size: var(--apex-border-thin);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share__separator::before {
+    background: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share__separator::before {
+    background: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share__separator {
+    display: none;
+  }
+}
+} /* end @layer apex.components */

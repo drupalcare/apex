@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Quantum Leap gradient animation.
+ *
+ * Pink to yellow warm gradient.
+ */
+
+.animate-apex-quantum-leap,
+body.animate-site-quantum-leap a.site-name-link,
+body.animate-title-quantum-leap #apex-page .title-text,
+body.animate-title-quantum-leap #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #ffb5ba, #be0032, #f38400, #f3c300, #f3c300, #f38400, #be0032, #ffb5ba);
+}

@@ -1,0 +1,7 @@
+apex_menu_icon.settings:
+  path: '/admin/config/user-interface/apex-menu-icon'
+  defaults:
+    _form: '\Drupal\apex_menu_icon\Form\SettingsForm'
+    _title: 'APEX Menu Icon Settings'
+  requirements:
+    _permission: 'administer themes'

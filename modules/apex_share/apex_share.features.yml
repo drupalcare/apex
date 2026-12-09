@@ -1,0 +1,23 @@
+category: sharing_and_social
+docs: 'https://docs.flashwebcenter.com/apex-theme/share-buttons'
+features:
+  - id: share_platforms
+    label: 'Share platforms and content types'
+    description: 'Choose which networks appear and on which content types.'
+    settings: [share__platforms_list, share__content_types_list, share__new_window_on]
+  - id: share_style
+    label: 'Share button style'
+    description: 'Sets style, size, shape, fill, color mode and heading.'
+    settings: [share__style, share__size, share__color_mode, share__custom_color, share__heading, share__shape, share__fill]
+  - id: share_position
+    label: 'Share bar position'
+    description: 'Places the bar inline, floating or at the bottom, with a limit on visible buttons and a breakpoint.'
+    settings: [share__position, share__float_visible_count, share__float_breakpoint_value, share__float_breakpoint_on]
+  - id: share_utilities
+    label: 'Copy link, Web Share, print and QR code'
+    description: 'Adds buttons to copy the link, use the device share sheet, print, or show a QR code.'
+    settings: [share__copy_link_on, share__web_share_on, share__separator_on, share__print_on, share__qrcode_on]
+  - id: share_effects
+    label: 'Share bar effects'
+    description: 'Sets the entrance animation, hover effect, tooltips and hiding on scroll down.'
+    settings: [share__tooltip_on, share__entrance, share__hover, share__scroll_toggle_on]

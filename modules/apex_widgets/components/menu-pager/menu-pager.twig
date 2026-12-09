@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * apex_widgets:menu-pager: previous and next page in a menu's order.
+ *
+ * A <nav> named "Previous and next page", with rel="prev"/"next" links.
+ * Each link says its direction in words ("Previous", "Next") before the
+ * page title; the arrows are cleaned Google Material SVGs (rule 39),
+ * hidden from assistive technology and mirrored for right-to-left by CSS.
+ * The wrapper renders only when a side exists (Emptiness Guards). No
+ * font-size or line-height (plan D6).
+ *
+ * @see menu-pager.component.yml
+ */
+#}
+{% if previous.url is not empty or next.url is not empty %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/menu-pager') }}
+  {% endif %}
+  <nav{{ attributes.addClass('apex-wg-menu-pager').setAttribute('aria-label', 'Previous and next page'|t) }}>
+    <ul class="apex-wg-menu-pager__list">
+      {% if previous.url is not empty %}
+        <li class="apex-wg-menu-pager__item apex-wg-menu-pager__item--previous">
+          <a class="apex-wg-menu-pager__link" href="{{ previous.url }}" rel="prev">
+            <svg class="apex-icon apex-wg-menu-pager__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"/></svg>
+            <span class="apex-wg-menu-pager__direction">{{ 'Previous'|t }}</span>
+            <span class="apex-wg-menu-pager__title">{{ previous.title }}</span>
+          </a>
+        </li>
+      {% endif %}
+      {% if next.url is not empty %}
+        <li class="apex-wg-menu-pager__item apex-wg-menu-pager__item--next">
+          <a class="apex-wg-menu-pager__link" href="{{ next.url }}" rel="next">
+            <span class="apex-wg-menu-pager__direction">{{ 'Next'|t }}</span>
+            <span class="apex-wg-menu-pager__title">{{ next.title }}</span>
+            <svg class="apex-icon apex-wg-menu-pager__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg>
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

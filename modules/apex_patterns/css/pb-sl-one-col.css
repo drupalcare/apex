@@ -1,0 +1,21 @@
+/**
+ * @file
+ * pb-sl-one-col -- the one-column family (pbp.one-column.stack).
+ */
+
+:where(.paragraphs-bundles.pb-sl-one-col--stack .pb-one-column > .paragraph + .paragraph) {
+  margin-block-start: var(--apex-space-m);
+}
+
+:where(.paragraphs-bundles.pb-sl-one-col--stack .pb-content__title) {
+  margin-block: 0 var(--apex-space-s);
+}
+
+:where(.paragraphs-bundles.pb-sl-one-col--stack[class*="pb-sl-ground--"]) {
+  padding: var(--apex-space-l);
+  margin-block-end: var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-one-col--stack .pb-content__title {
+  color: var(--pb-sl-ground-heading, var(--r-heading));
+}

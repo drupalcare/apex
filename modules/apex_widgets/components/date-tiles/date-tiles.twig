@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * apex_widgets:date-tiles: a date or range as day tiles.
+ *
+ * The month and year, then an ordered list of days, each a number and a
+ * weekday inside a <time>, then an optional place. The month line is plain text, so
+ * the dates read in full without the tiles' look. A long range shows its
+ * first and last day; the last one is announced "to". Nothing renders
+ * without a tile (html-twig.md, Emptiness Guards). No font-size or
+ * line-height here or in the CSS (plan D6).
+ *
+ * @see date-tiles.component.yml
+ */
+#}
+{% if tiles %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/date-tiles') }}
+  {% endif %}
+  <div{{ attributes.addClass('apex-wg-date-tiles') }}>
+    {% if month %}
+      <p class="apex-wg-date-tiles__month">{{ month }}</p>
+    {% endif %}
+    <ol class="apex-wg-date-tiles__days" role="list">
+      {% for tile in tiles %}
+        <li class="apex-wg-date-tiles__day">
+          {% if tile.joined %}
+            <span class="visually-hidden">{{ 'to'|t }}</span>
+          {% endif %}
+          <time class="apex-wg-date-tiles__time" datetime="{{ tile.datetime }}">
+            <span class="apex-wg-date-tiles__number">{{ tile.day }}</span>
+            <span class="apex-wg-date-tiles__weekday">{{ tile.weekday }}</span>
+          </time>
+        </li>
+      {% endfor %}
+    </ol>
+    {% if place %}
+      <p class="apex-wg-date-tiles__place">{{ place }}</p>
+    {% endif %}
+  </div>
+{% endif %}

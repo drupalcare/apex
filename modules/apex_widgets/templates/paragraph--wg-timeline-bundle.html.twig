@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * The wg_timeline_bundle paragraph: dated milestones.
+ *
+ * The milestones are rendered by their field formatter (wg_timeline)
+ * through the apex_widgets:timeline component, which owns the markup and
+ * attaches the CSS under an APEX theme only. This template adds no layout
+ * CSS of its own.
+ *
+ * Available variables: see paragraph.html.twig in the paragraphs module.
+ *
+ * Layout: the widget sits inside PB's `.pb-content__full` wrapper, the one
+ * paragraph--simple-bundle.html.twig prints, so the width and centring PB's
+ * layout CSS gives `.pb-content__full` line this widget up with the PB
+ * sections around it. Without it the widget ran the full width of the
+ * column while its neighbours were inset. PB's `.pb-ui-inner` is NOT
+ * printed: it brings PB's text and link colour contract
+ * (`.paragraphs-bundles .pb-ui-inner :where(h2, a)`), which would repaint
+ * the widget's own headings and links.
+ */
+#}
+{% set classes = [
+  'paragraph',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+] %}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% block content %}
+      <div class="pb-content__full">
+        {{ content }}
+      </div>
+    {% endblock %}
+  </div>
+{% endblock paragraph %}

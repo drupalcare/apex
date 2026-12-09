@@ -1,0 +1,125 @@
+/**
+ * @file
+ * APEX Share - More toggle for float positions.
+ *
+ * Caps visible buttons at a configurable count and adds a "+" toggle
+ * button that expands/collapses the overflow items. Follows the
+ * commercial share widget pattern (AddToAny, ShareThis).
+ *
+ * Expand animation: overflow items fade in and slide from the toggle
+ * direction (vertical for float sidebar, horizontal for bottom bar).
+ * Collapse snaps instantly (standard commercial pattern).
+ *
+ * BEM: .apex-share__more-toggle, .apex-share__item--overflow
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Expand Animation Keyframes
+   ========================================================================== */
+
+@keyframes apex-share-overflow-in-vertical {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--apex-space-2xs)));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apex-share-overflow-in-horizontal {
+  from {
+    opacity: 0;
+    transform: scale(var(--apex-opacity-tertiary));
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Overflow Items (hidden by default)
+   ========================================================================== */
+
+.apex-share .apex-share__item--overflow {
+  --apex-share-stagger-step: calc(var(--apex-duration-fast) * 0.4);
+
+  display: none;
+}
+
+.apex-share[data-apex-share-expanded] .apex-share__item--overflow {
+  display: flex;
+  animation: apex-share-overflow-in-vertical var(--apex-duration-fast) var(--apex-ease-out) both;
+  animation-delay: calc(var(--apex-share-overflow-i, 0) * var(--apex-share-stagger-step));
+}
+
+/* Bottom bar and horizontal layouts use scale animation. */
+.apex-share--position-bottom-bar[data-apex-share-expanded] .apex-share__item--overflow {
+  animation-name: apex-share-overflow-in-horizontal;
+}
+
+/* ==========================================================================
+   More Toggle Button
+   ========================================================================== */
+
+.apex-share__more-toggle__icon {
+  transition: transform var(--apex-transition-fast);
+}
+
+[data-apex-share-expanded] .apex-share__more-toggle__icon {
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share__more-toggle__icon {
+    transition: none;
+  }
+
+  .apex-share[data-apex-share-expanded] .apex-share__item--overflow {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-specific overrides needed. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-colors overrides needed. */
+}
+
+/* ==========================================================================
+   Print: Hide toggle, show all items
+   ========================================================================== */
+
+@media print {
+  .apex-share .apex-share__item--more {
+    display: none;
+  }
+
+  .apex-share .apex-share__item--overflow {
+    display: flex;
+    animation: none;
+  }
+}
+} /* end @layer apex.components */

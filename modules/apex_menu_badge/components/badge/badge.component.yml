@@ -1,0 +1,120 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Menu badge
+description: |
+  Unified menu-item badge. Replaces both the apex_menu inline partial
+  (_badge.html.twig) and the apex_menu_badge theme hook
+  (menu-badge.html.twig). Renders a <span class="apex-menu__badge
+  apex-menu__badge--{type} apex-menu__badge--style-{style}"
+  aria-label="Badge: {text}"> containing an inner
+  <span class="apex-menu__badge__text"> (hidden when style=dot).
+
+  Two caller patterns:
+    - Menu-item inline (preprocess-driven): caller passes `css_class`
+      pre-computed by MenuBadgeManager / AutoBadgeService, which may
+      include extra modifiers beyond type+style
+      (e.g. `apex-menu__badge--auto`). When `css_class` is provided the
+      SDC uses it verbatim as the full class set (caller contract:
+      pass NONE or FULL, never partial).
+    - Standalone programmatic (#type => component): caller passes
+      only `type` + `style`; the SDC derives the base class list
+      `apex-menu__badge apex-menu__badge--{type} apex-menu__badge--style-{style}`.
+
+  `aria-label` preserves production i18n via `'Badge: @text'|t` and is
+  set unconditionally (both legacy templates emit it on every style,
+  including dot).
+status: experimental
+
+props:
+  type: object
+  required:
+    - type
+    - style
+    - text
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Wrapper attributes on the <span>.
+
+    type:
+      type: string
+      enum: [new, updated, sale, hot, popular, beta, coming_soon, limited, featured, custom]
+      meta:enum:
+        new: New
+        updated: Updated
+        sale: Sale
+        hot: Hot
+        popular: Popular
+        beta: Beta
+        coming_soon: Coming soon
+        limited: Limited
+        featured: Featured
+        custom: Custom
+      description: |
+        Badge type. Source of truth: MenuBadgeManager::getAvailableBadgeTypes().
+        When `css_class` is null, drives the BEM modifier
+        apex-menu__badge--{type}.
+
+    style:
+      type: string
+      enum: [default, pill, square, outline, dot]
+      meta:enum:
+        default: Default
+        pill: Pill
+        square: Square
+        outline: Outline
+        dot: Dot (text hidden)
+      default: default
+      description: |
+        Visual shape. Source of truth:
+        MenuBadgeManager::getAvailableBadgeStyles(). style=dot hides
+        the inner text span but KEEPS aria-label for screen readers.
+
+    text:
+      type: string
+      title: Badge text
+      description: |
+        Display text (e.g. "New", "Sale"). Always required — used in
+        aria-label for screen-reader announcements even when
+        style=dot hides it visually. Pass empty string for the
+        standalone style=dot edge case (aria-label becomes just
+        "Badge: ").
+
+    css_class:
+      type: [string, 'null']
+      title: Pre-computed class list (escape hatch)
+      description: |
+        Optional. Space-separated class string from MenuBadgeManager
+        or AutoBadgeService for the inline menu-item use case — the
+        service pre-computes the FULL class set including server-side
+        modifiers that type+style alone cannot derive
+        (e.g. `apex-menu__badge--auto` from AutoBadgeService). When
+        provided, the SDC uses it verbatim. When null, the SDC
+        derives the class from type + style. Caller contract: pass
+        NONE or FULL, never partial.
+
+    text_size:
+      type: [integer, 'null']
+      title: Custom text size (px)
+      description: |
+        Optional. Sets --apex-menu-badge-font-size inline on the
+        <span>. Null inherits from CSS :root default (~11px).
+
+    bg_color:
+      type: [string, 'null']
+      title: Custom background color (hex)
+      description: |
+        Optional. Sets --apex-menu-badge-bg inline. Typically only
+        set for type=custom.
+
+    text_color:
+      type: [string, 'null']
+      title: Custom text color (hex)
+      description: |
+        Optional. Sets --apex-menu-badge-color inline. Typically only
+        set for type=custom.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

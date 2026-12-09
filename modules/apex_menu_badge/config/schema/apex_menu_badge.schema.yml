@@ -1,0 +1,25 @@
+apex_menu_badge.settings:
+  type: config_object
+  label: 'APEX Menu Badge settings'
+  mapping:
+    enable_auto_badges:
+      type: boolean
+      label: 'Enable automatic badges'
+    new_content_days:
+      type: integer
+      label: 'Days content is considered new'
+    updated_content_days:
+      type: integer
+      label: 'Days content is considered updated'
+    auto_badge_priority:
+      type: string
+      label: 'Badge priority'
+    default_style:
+      type: string
+      label: 'Default badge style'
+    enabled_menus:
+      type: sequence
+      label: 'Enabled menus'
+      sequence:
+        type: string
+        label: 'Menu name'

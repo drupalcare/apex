@@ -1,0 +1,26 @@
+{#
+  @file
+  APEX Color Editor button SDC.
+
+  Single-instance trigger button for the Live Region Color Editor
+  panel. Preserves the DOM contract required by live-editor.js:
+  id="apex-color-button", .apex-color-button__icon, .apex-color-button__text,
+  .apex-color-button--active class toggled by JS.
+
+  @see button.component.yml for prop schema.
+  @see modules/apex/modules/apex_color_editor/js/live-editor.js for JS behavior.
+#}
+
+<button type="button"
+  {{ attributes
+    .setAttribute('id', 'apex-color-button')
+    .setAttribute('aria-controls', 'apex-color-panel')
+    .setAttribute('aria-expanded', 'false')
+    .setAttribute('aria-label', (aria_label|default('Open Color Editor'))|t) }}>
+  <span class="apex-color-button__icon" aria-hidden="true">
+    <svg class="apex-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+      <path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-527q0 108-63 170.5T650-294h-75q-18 0-31 14t-13 31q0 20 14.5 38t14.5 43q0 26-24.5 57T480-80ZM240-400q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm240 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Z"/>
+    </svg>
+  </span>
+  <span class="apex-color-button__text">{{ (label|default('Color Editor'))|t }}</span>
+</button>

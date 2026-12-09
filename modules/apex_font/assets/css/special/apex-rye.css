@@ -1,0 +1,20 @@
+/**
+ * @file
+ * rye - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Rye';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.rye {
+  font-family: Rye, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

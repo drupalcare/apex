@@ -1,0 +1,44 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Date status
+description: |
+  One short status sentence about a date ("Opens in 23 days", "Closing
+  soon", "Ended"), wrapping a <time> with the moment it counts towards.
+  Built by ApexDateStatusFormatter, which owns the wording and its cache
+  max-age. Its CSS is NOT co-located; the template attaches
+  apex_widgets/date-status only when `styled` is TRUE (rule 12b).
+status: experimental
+
+# docs/architecture/sdc-conventions.md: every APEX component depends on
+# apex/region-properties (conflict with rule 12b recorded as hand-off D-e).
+libraryOverrides:
+  dependencies:
+    - apex/region-properties
+
+props:
+  type: object
+  required:
+    - state
+    - label
+    - datetime
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Attributes on the root element.
+    state:
+      type: string
+      title: State
+      enum: [upcoming, open, due, closing, ended]
+    label:
+      type: string
+      title: Label
+      description: The translated sentence.
+    datetime:
+      type: string
+      title: Datetime
+      description: The moment the sentence counts towards, ISO 8601 UTC.
+    styled:
+      type: boolean
+      title: Styled
+      description: TRUE only under an APEX theme; attaches the widget CSS.

@@ -1,0 +1,10 @@
+id: fixture-scheme
+name: 'Fixture Scheme'
+category: test-category
+description: 'A fixture used only by SignatureSchemeProviderTest.'
+palette:
+  primary: '#3d0060'
+  secondary: '#12001c'
+  accent: '#eac6ff'
+  ink_light: '#fdf9ff'
+  ink_dark: '#07000b'

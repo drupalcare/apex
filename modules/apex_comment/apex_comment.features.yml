@@ -1,0 +1,15 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/comments'
+features:
+  - id: comment_layout
+    label: 'Comment layout and order'
+    description: 'Places the comment form before or after the comments, puts the author first, and sets the title tag.'
+    settings: [comment__author_first_on, comment__form_position, comment__title_tag]
+  - id: comment_elements
+    label: 'Comment elements'
+    description: 'Shows or removes the author, date, picture, permalink and new indicator in each comment.'
+    settings: [comment__show_author_on, comment__show_date_on, comment__show_picture_on, comment__show_permalink_on, comment__show_new_indicator_on]
+  - id: comment_date_format
+    label: 'Comment date format'
+    description: 'Formats the date with any date format, including a relative "2 hours ago" style.'
+    settings: [comment__date_format]

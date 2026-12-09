@@ -1,0 +1,12 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_widgets
+id: wg_timeline_bundle
+label: 'Timeline'
+icon_uuid: null
+icon_default: null
+description: 'Dated milestones in order, each with an optional state (open, closed, done). For deadlines, on-sale dates and project history.'
+behavior_plugins: {  }

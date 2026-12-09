@@ -1,0 +1,15 @@
+category: foundation_and_platform
+docs: 'https://docs.flashwebcenter.com/apex-theme/ai-features'
+features:
+  - id: drupal_ai_routing
+    label: 'Route APEX AI through the AI module'
+    description: 'Answers APEX AI requests from the contributed AI module when a chat provider is set up there, and falls back to the APEX gateway key when it is not.'
+  - id: ai_agent_tools
+    label: 'APEX tools for AI agents'
+    description: 'Lets an AI agent read the theme, regions, schemes and settings, and change schemes, settings and region colors, with every change reported.'
+  - id: undo_last_change
+    label: 'Undo for AI changes'
+    description: 'Keeps a short history of what the AI tools changed so the latest change can be reverted.'
+  - id: chat_surface
+    label: 'Chatbot on APEX themes'
+    description: 'Shows the AI module chatbot on every APEX-based theme without placing a block per theme.'

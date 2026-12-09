@@ -1,0 +1,247 @@
+# Schema for apex_preloader theme settings (stored in apex_theme.settings).
+# Config keys follow naming: preloader__{feature}[_{type}]
+# @see docs/requirements/naming.md
+
+apex_apex_preloader.theme_settings:
+  type: mapping
+  mapping:
+    # The master switch. It ships off, so the overlay is a choice rather than
+    # a surprise on a fresh install.
+    preloader__on:
+      type: boolean
+      label: 'Enable the preloader'
+      default_value: false
+
+    preloader__hide_below_width_value:
+      type: integer
+      label: 'Hide below viewport width (px)'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+    preloader__disable_authenticated_on:
+      type: boolean
+      label: 'Hide for authenticated users'
+      default_value: false
+    preloader__style:
+      type: string
+      label: 'Preloader style'
+      default_value: 'spinner'
+      constraints:
+        Choice:
+          choices:
+            - 'spinner'
+            - 'text'
+            - 'logo'
+            - 'logo_text'
+    preloader__min_display_time_value:
+      type: integer
+      label: 'Minimum display time (ms)'
+      default_value: 300
+      constraints:
+        Range:
+          min: 0
+          max: 10000
+    preloader__max_display_time_value:
+      type: integer
+      label: 'Maximum display time (ms)'
+      default_value: 5000
+      constraints:
+        Range:
+          min: 500
+          max: 60000
+    # These four patterns are strict on purpose, unlike apex_back_to_top's,
+    # which permit empty: this module's colors always paint something, so
+    # there is no "unset means inherit" case.
+    #
+    # `Length: 7` ('#' plus six digits) lets the shared color field builder
+    # derive `#maxlength` instead of the subscriber typing 7 four times.
+    preloader__background_color:
+      type: string
+      label: 'Background color'
+      default_value: '#ffffff'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    preloader__spinner_color:
+      type: string
+      label: 'Spinner color'
+      default_value: '#1f2029'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    # Phase 2: Visibility & where to show.
+    preloader__visibility:
+      type: string
+      label: 'Where to show preloader'
+      default_value: 'entire_site'
+      constraints:
+        Choice:
+          choices:
+            - 'entire_site'
+            - 'front_only'
+            - 'except_front'
+    preloader__path_rules:
+      type: string
+      label: 'Path rules (one per line; -/ = exclude)'
+      default_value: ''
+    # Phase 2: Animation & appearance.
+    preloader__animation:
+      type: string
+      label: 'Animation type'
+      default_value: 'spinner'
+      constraints:
+        Choice:
+          choices:
+            - 'spinner'
+            - 'pulse'
+            - 'bar'
+            - 'fade_scale'
+    preloader__transition:
+      type: string
+      label: 'Exit transition'
+      default_value: 'fade'
+      constraints:
+        Choice:
+          choices:
+            - 'fade'
+            - 'slide_up'
+            - 'slide_down'
+            - 'slide_left'
+            - 'slide_right'
+            - 'zoom_out'
+            - 'blur'
+    preloader__hide_on:
+      type: string
+      label: 'Hide preloader when'
+      default_value: 'load'
+      constraints:
+        Choice:
+          choices:
+            - 'load'
+            - 'dom_ready'
+    preloader__text_text:
+      type: label
+      label: 'Preloader text (when style is text)'
+      default_value: ''
+    preloader__text_font_size_value:
+      type: integer
+      label: 'Text font size (px, 1-124)'
+      default_value: 24
+      constraints:
+        Range:
+          min: 1
+          max: 124
+    preloader__logo_use_default_on:
+      type: boolean
+      label: 'Use the logo supplied by the theme'
+      default_value: true
+    preloader__logo_url:
+      type: string
+      label: 'Path to custom logo (when not using theme logo)'
+      default_value: ''
+    preloader__logo_width_value:
+      type: integer
+      label: 'Logo width (px)'
+      default_value: 160
+      constraints:
+        Range:
+          min: 1
+          max: 512
+    preloader__logo_height_value:
+      type: integer
+      label: 'Logo height (px)'
+      default_value: 80
+      constraints:
+        Range:
+          min: 1
+          max: 512
+    preloader__logo_opacity_value:
+      type: integer
+      label: 'Logo opacity (0-100)'
+      default_value: 100
+      constraints:
+        Range:
+          min: 0
+          max: 100
+    # Phase 2: Progress & message.
+    preloader__progress:
+      type: string
+      label: 'Progress display'
+      default_value: 'none'
+      constraints:
+        Choice:
+          choices:
+            - 'none'
+            - 'bar'
+            - 'percentage'
+            - 'both'
+    preloader__progress_position:
+      type: string
+      label: 'Progress position'
+      default_value: 'below'
+      constraints:
+        Choice:
+          choices:
+            - 'above'
+            - 'below'
+    preloader__message:
+      type: text
+      label: 'Welcome message (Filtered HTML)'
+      default_value: ''
+    preloader__message_format:
+      type: string
+      label: 'Welcome message format'
+      default_value: 'basic_html'
+    # Phase 2: Background options.
+    preloader__background_type:
+      type: string
+      label: 'Background type'
+      default_value: 'solid'
+      constraints:
+        Choice:
+          choices:
+            - 'solid'
+            - 'gradient'
+            - 'transparent'
+            - 'image'
+    preloader__background_opacity_value:
+      type: integer
+      label: 'Background opacity (0-100)'
+      default_value: 100
+      constraints:
+        Range:
+          min: 0
+          max: 100
+    preloader__background_image_url:
+      type: string
+      label: 'Background image URL'
+      nullable: true
+      default_value: ~
+    preloader__background_gradient_from:
+      type: string
+      label: 'Gradient start color'
+      default_value: '#ffffff'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    preloader__background_gradient_to:
+      type: string
+      label: 'Gradient end color'
+      default_value: '#e0e0e0'
+      constraints:
+        Regex:
+          pattern: '/^#[0-9a-fA-F]{6}$/'
+        Length:
+          max: 7
+    # Phase 2: Testing.
+    preloader__force_show_30s_on:
+      type: boolean
+      label: 'Force show for 30s (testing)'
+      default_value: false

@@ -1,0 +1,100 @@
+services:
+  # Feature Registry provider; collected through the apex.feature_provider tag.
+  apex_widgets.feature_provider:
+    class: Drupal\apex_widgets\Feature\ApexWidgetsFeatureProvider
+    tags:
+      - { name: apex.feature_provider }
+
+  apex_widgets.url_policy:
+    class: Drupal\apex_widgets\Service\Url\UrlPolicy
+
+  Drupal\apex_widgets\Service\Url\UrlPolicyInterface: '@apex_widgets.url_policy'
+
+  apex_widgets.widget_element_builder:
+    class: Drupal\apex_widgets\Service\Paragraph\WidgetElementBuilder
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex_widgets.figure_props_builder'
+      - '@apex_widgets.entry_props_builder'
+      - '@apex_widgets.url_policy'
+      - '@apex_widgets.date_tiles_builder'
+      # Optional: without paragraphs_bundles no Pattern names a picture style.
+      - '@?paragraphs_bundles.picture_binder'
+
+  Drupal\apex_widgets\Service\Paragraph\WidgetElementBuilderInterface: '@apex_widgets.widget_element_builder'
+
+  # The slugger is optional: without paragraphs_bundles there are no section
+  # ids to link to, and the source returns no sections.
+  apex_widgets.toc_section_source:
+    class: Drupal\apex_widgets\Service\Toc\TocSectionSource
+    arguments:
+      - '@entity.repository'
+      - '@entity_type.manager'
+      - '@apex_widgets.section_bundles'
+      - '@?paragraphs_bundles.bundle_slugger'
+
+  Drupal\apex_widgets\Service\Toc\TocSectionSourceInterface: '@apex_widgets.toc_section_source'
+
+  apex_widgets.figure_props_builder:
+    class: Drupal\apex_widgets\Service\Figure\FigurePropsBuilder
+    arguments:
+      - '@apex_widgets.url_policy'
+      - '@apex_widgets.widget_date'
+
+  Drupal\apex_widgets\Service\Figure\FigurePropsBuilderInterface: '@apex_widgets.figure_props_builder'
+
+  apex_widgets.section_bundles:
+    class: Drupal\apex_widgets\Service\Toc\PbSectionBundles
+    arguments:
+      - '@module_handler'
+
+  Drupal\apex_widgets\Service\Toc\SectionBundlesInterface: '@apex_widgets.section_bundles'
+
+  apex_widgets.widget_date:
+    class: Drupal\apex_widgets\Service\Date\WidgetDate
+    arguments:
+      - '@date.formatter'
+
+  Drupal\apex_widgets\Service\Date\WidgetDateInterface: '@apex_widgets.widget_date'
+
+  apex_widgets.date_status_calculator:
+    class: Drupal\apex_widgets\Service\DateStatus\DateStatusCalculator
+
+  Drupal\apex_widgets\Service\DateStatus\DateStatusCalculatorInterface: '@apex_widgets.date_status_calculator'
+
+  apex_widgets.date_tiles_builder:
+    class: Drupal\apex_widgets\Service\DateTiles\DateTilesBuilder
+    arguments:
+      - '@date.formatter'
+
+  Drupal\apex_widgets\Service\DateTiles\DateTilesBuilderInterface: '@apex_widgets.date_tiles_builder'
+
+  apex_widgets.menu_pager_source:
+    class: Drupal\apex_widgets\Service\Pager\MenuPagerSource
+    arguments:
+      - '@menu.link_tree'
+      - '@menu.active_trail'
+
+  Drupal\apex_widgets\Service\Pager\MenuPagerSourceInterface: '@apex_widgets.menu_pager_source'
+
+  apex_widgets.entry_props_builder:
+    class: Drupal\apex_widgets\Service\Entry\EntryPropsBuilder
+    arguments:
+      - '@apex_widgets.url_policy'
+
+  Drupal\apex_widgets\Service\Entry\EntryPropsBuilderInterface: '@apex_widgets.entry_props_builder'
+
+  logger.channel.apex_widgets:
+    parent: logger.channel_base
+    arguments: ['apex_widgets']
+
+  apex_widgets.optional_config_importer:
+    class: Drupal\apex_widgets\Service\Config\OptionalConfigImporter
+    arguments:
+      - '@config.factory'
+      - '@config.manager'
+      - '@entity_type.manager'
+      - '@extension.list.module'
+      - '@logger.channel.apex_widgets'
+
+  Drupal\apex_widgets\Service\Config\OptionalConfigImporterInterface: '@apex_widgets.optional_config_importer'

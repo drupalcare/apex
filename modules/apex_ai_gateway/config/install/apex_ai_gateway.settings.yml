@@ -1,0 +1,5 @@
+ai_provider: 'claude'
+claude_api_key: ''
+openai_api_key: ''
+claude_model: 'claude-haiku-4-5'
+openai_model: 'gpt-5.6-luna'

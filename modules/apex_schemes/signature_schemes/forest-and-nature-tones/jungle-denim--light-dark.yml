@@ -1,0 +1,18 @@
+# Jungle Denim -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in jungle-denim--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: jungle-denim--light-dark
+name: 'Jungle Denim'
+category: forest-and-nature-tones
+mode: mixed
+description: 'Deep jungle green meeting denim blue across the chrome.'
+palette:
+  primary: '#3b7a57'
+  secondary: '#639c7c'
+  accent: '#469167'
+  ink_light: '#fbfdfc'
+  ink_dark: '#0f1e16'

@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * apex_widgets:tier: one price tier.
+ *
+ * The name is the heading; the price is a paragraph, the facts a list. A
+ * featured tier prints the word "Recommended" (translatable), so the
+ * emphasis never rests on color alone. Nothing renders without a name and
+ * a price (html-twig.md, Emptiness Guards). No font-size or line-height here
+ * or in the CSS (plan D6). The heading level is a prop (default 3).
+ *
+ * @see tier.component.yml
+ */
+#}
+{% if name and price %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/tier') }}
+  {% endif %}
+  {% set level = heading_level in [2, 3, 4, 5, 6] ? heading_level : 3 %}
+  {% set classes = ['apex-wg-tier', featured ? 'apex-wg-tier--featured'] %}
+  <div{{ attributes.addClass(classes) }}>
+    {% if featured %}
+      <p class="apex-wg-tier__badge">{{ 'Recommended'|t }}</p>
+    {% endif %}
+    <h{{ level }} class="apex-wg-tier__name">{{ name }}</h{{ level }}>
+    <p class="apex-wg-tier__price">
+      <span class="apex-wg-tier__amount">{{ price }}</span>
+      {% if unit %}
+        <span class="apex-wg-tier__unit">{{ unit }}</span>
+      {% endif %}
+    </p>
+    {% if facts %}
+      <ul class="apex-wg-tier__facts" role="list">
+        {% for fact in facts %}
+          <li class="apex-wg-tier__fact">{{ fact }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if note %}
+      <p class="apex-wg-tier__note">{{ note|nl2br }}</p>
+    {% endif %}
+    {% if link_url and link_label %}
+      <p class="apex-wg-tier__action"><a class="apex-wg-tier__link" href="{{ link_url }}">{{ link_label }}</a></p>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,18 @@
+# Raspberry Nightfall -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in raspberry-nightfall--dark.css beside this file.
+#
+# Polarity is dark, using APEX's own vocabulary (SchemeMode).
+id: raspberry-nightfall--dark
+name: 'Raspberry Nightfall'
+category: berry-and-fruit-tones
+mode: dark
+description: 'Wine-dark from masthead to footer, with a raspberry header lifting the near-black bands beneath it.'
+palette:
+  primary: '#1e0409'
+  secondary: '#f9d2da'
+  accent: '#4c0917'
+  ink_light: '#fdf0f2'
+  ink_dark: '#0f0205'

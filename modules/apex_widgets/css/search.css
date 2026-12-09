@@ -1,0 +1,204 @@
+/**
+ * @file
+ * APEX Widgets - Search form.
+ *
+ * Attached from search.twig only under an APEX theme (rule 12b). The form
+ * wraps: the keyword box grows, the choice list and the button sit beside
+ * it when there is room and below it when there is not (flex-wrap, no
+ * breakpoint). The shortcut buttons are a wrapping row of chips. Colours
+ * are region roles only. No font-size and no line-height (plan D6). Every
+ * side a rule depends on is set.
+ *
+ * BEM: .apex-wg-search
+ *
+ * @package Drupal\apex_widgets
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+.apex-wg-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  min-inline-size: 0;
+}
+
+.apex-wg-search__title,
+.apex-wg-search__lede {
+  margin: 0;
+}
+
+.apex-wg-search__title {
+  color: var(--r-heading);
+}
+
+.apex-wg-search__lede {
+  color: var(--r-text);
+}
+
+.apex-wg-search__form {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-end;
+  gap: var(--apex-space-s);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-search__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  min-inline-size: 0;
+}
+
+.apex-wg-search__field--keys {
+  flex: 1 1 16rem;
+}
+
+.apex-wg-search__field--choice {
+  flex: 0 1 12rem;
+}
+
+.apex-wg-search__label,
+.apex-wg-search__legend {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-search__input,
+.apex-wg-search__select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  color: var(--r-text);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+  font: inherit;
+}
+
+.apex-wg-search__submit,
+.apex-wg-search__chip {
+  box-sizing: border-box;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--apex-transition-fast), background-color var(--apex-transition-fast), border-color var(--apex-transition-fast);
+}
+
+.apex-wg-search__submit {
+  flex: 0 0 auto;
+  padding: var(--apex-space-2xs) var(--apex-space-m);
+  color: var(--r-background);
+  background-color: var(--r-link);
+  border: var(--apex-border-thin) solid var(--r-link);
+  border-radius: var(--apex-radius-md);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-search__submit:hover {
+  color: var(--r-background);
+  background-color: var(--r-link-hover);
+  border-color: var(--r-link-hover);
+}
+
+.apex-wg-search__chips {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.apex-wg-search__legend {
+  display: block;
+  inline-size: 100%;
+  margin: 0 0 var(--apex-space-2xs) 0;
+  padding: 0;
+}
+
+.apex-wg-search__chip-list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--apex-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-wg-search__chip-item {
+  margin: 0;
+  padding: 0;
+}
+
+.apex-wg-search__chip {
+  padding: var(--apex-space-3xs) var(--apex-space-s);
+  color: var(--r-link);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+  text-align: start;
+}
+
+.apex-wg-search__chip:hover {
+  color: var(--r-link-hover);
+  background-color: var(--r-background);
+  border-color: var(--r-link-hover);
+}
+
+.apex-wg-search__input:focus-visible,
+.apex-wg-search__select:focus-visible,
+.apex-wg-search__submit:focus-visible,
+.apex-wg-search__chip:focus-visible {
+  outline: var(--apex-border-medium) solid var(--r-heading);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-search__submit,
+  .apex-wg-search__chip {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-wg-search__input,
+  .apex-wg-search__select,
+  .apex-wg-search__chip {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-wg-search__input,
+  .apex-wg-search__select,
+  .apex-wg-search__chip,
+  .apex-wg-search__submit {
+    border-color: ButtonText;
+  }
+
+  .apex-wg-search__input:focus-visible,
+  .apex-wg-search__select:focus-visible,
+  .apex-wg-search__submit:focus-visible,
+  .apex-wg-search__chip:focus-visible {
+    outline-color: Highlight;
+  }
+}
+} /* end @layer apex.components */

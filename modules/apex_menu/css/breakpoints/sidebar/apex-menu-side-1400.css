@@ -1,0 +1,89 @@
+/**
+ * @file
+ * APEX Menu - Sidebar Hover Styles (1400px / 87.5rem).
+ *
+ * Enables CSS hover behavior for sidebar menus at XL breakpoint.
+ * Load this file only when breakpoint is configured to 1400.
+ *
+ * Note: Arrow rotation is handled via JS setting aria-expanded, which triggers
+ * the base CSS rule in apex-menu-side-base.css. No :hover arrow rotation needed.
+ *
+ * @see apex-menu-side-base.css for shared styles
+ */
+
+@layer apex.components {
+@media (min-width: 87.5rem) {
+  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-1400 .apex-menu__toggler {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-1400 .apex-menu__sidebar li:hover > ul.apex-menu__submenu {
+    display: block !important;
+  }
+
+  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-1400 .apex-menu__sidebar li.apex-menu__item--has-children > a:hover,
+  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-1400 .apex-menu__sidebar li.apex-menu__item--has-children > button:hover {
+    color: inherit;
+    background-color: inherit;
+  }
+
+  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-1400 .apex-menu__sidebar li.apex-menu__item--has-children:hover > a,
+  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-1400 .apex-menu__sidebar li.apex-menu__item--has-children:hover > button {
+    color: var(--r-menu-text-hover, var(--r-text));
+    background-color: var(--r-menu-background-hover, var(--r-background));
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  /* No print-specific styles in this file. */
+}
+
+
+/* ==========================================================================
+   Fold on small screens (menu__sidebar_fold_on), 1400px
+   Below the breakpoint the list is closed until the fold button opens it;
+   from the breakpoint up the button is not shown and the list is open.
+   ========================================================================== */
+
+@media (max-width: 87.49875rem) {
+  html.js .apex-menu--type-sidebar.apex-menu--sidebar-fold.apex-menu--bp-1400:not(.is-unfolded) .apex-menu__fold {
+    display: none;
+  }
+}
+
+@media (min-width: 87.5rem) {
+  .apex-menu--type-sidebar.apex-menu--sidebar-fold.apex-menu--bp-1400 .apex-menu__fold-toggle {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

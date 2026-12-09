@@ -1,0 +1,27 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/global-settings-blocks-forms-interface-accessibility'
+features:
+  - id: form_element_dimensions
+    label: 'Form element dimensions'
+    description: 'Sets border width, style, radius and padding for inputs, or leaves them automatic.'
+    settings: [form__elements_auto_on, form__border_width_value, form__border_width_unit, form__border_style, form__border_radius_value, form__border_radius_unit, form__padding_inline_value, form__padding_inline_unit, form__padding_block_value, form__padding_block_unit]
+  - id: floating_labels
+    label: 'Floating labels'
+    description: 'Moves a field label into the field and floats it above once the field has focus or a value.'
+    settings: [form__float_label_on]
+  - id: region_filter
+    label: 'Filter links box'
+    description: 'Adds a box at the top of the off-canvas navigation or a sidebar that narrows the region to the links whose text matches what is typed.'
+    settings: [form__filter_nav_offcanvas_on, form__filter_sidebar_first_on, form__filter_sidebar_second_on]
+  - id: inline_multivalue_fields
+    label: 'Inline multi-value fields'
+    description: 'Lays out the values of chosen multi-value field types in a row.'
+    settings: [form__inline_field_types_list]
+  - id: message_colors
+    label: 'Message colors'
+    description: 'Sets the base color of error, warning, status and info messages.'
+    settings: [form__msg_error, form__msg_warning, form__msg_status, form__msg_info]
+  - id: message_design
+    label: 'Message design'
+    description: 'Picks one of the message designs and a dark variant.'
+    settings: [form__msg_design_value, form__msg_dark_on]

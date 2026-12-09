@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_frame_record
+    - paragraphs.paragraphs_type.wg_frame_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_frame_bundle.wg_content_frame_record
+field_name: wg_content_frame_record
+entity_type: paragraph
+bundle: wg_frame_bundle
+label: 'Record'
+description: 'Required. Each row is a name and its value, shown as the frame''s record.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: wg_definition

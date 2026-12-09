@@ -1,0 +1,64 @@
+# Schema for apex_search theme settings.
+#
+# Every default_value here must equal its ApexSearchDefaults constant. YAML
+# cannot read a PHP constant, so this copy cannot be deleted; it is pinned by
+# SearchDefaultsDriftTest, since drift makes the form report a value the site
+# never rendered.
+
+apex_apex_search.theme_settings:
+  type: mapping
+  mapping:
+    # Whether facet presentation is styled at all.
+    search__facets_on:
+      type: boolean
+      label: 'Style search facets'
+      default_value: true
+
+    # How facet values are presented.
+    search__facet_style:
+      type: string
+      label: 'Facet style'
+      default_value: chips
+      constraints:
+        Choice:
+          choices:
+            - chips
+            - list
+            - dropdown
+
+    # Whether facet result counts are shown.
+    search__facet_counts:
+      type: boolean
+      label: 'Show facet result counts'
+      default_value: true
+
+    # Whether matched terms in a result excerpt are highlighted.
+    search__highlight_on:
+      type: boolean
+      label: 'Highlight matched terms in results'
+      default_value: true
+
+    # Whether the result summary line is shown.
+    search__summary_on:
+      type: boolean
+      label: 'Show the result summary line'
+      default_value: true
+
+    # Whether the zero-results state offers suggestions.
+    search__empty_suggestions:
+      type: boolean
+      label: 'Offer suggestions when a search finds nothing'
+      default_value: true
+
+# Without this entry the block's config cannot validate: a placement falls back
+# to the wildcard `block.settings.*`, under which core's four keys (id, label,
+# label_display, provider) are reported as unknown, 4 violations per placed
+# block. `block.block.apex_theme_searchoverlay` ships in apex_theme's
+# config/optional, so it is placed on every APEX site. The sibling modules that
+# ship a block (apex_copyright, apex_menu, apex_overlay_login, apex_social)
+# declare theirs.
+block.settings.apex_search_form:
+  type: block_settings
+  label: 'APEX search form block'
+  # The search overlay form exposes no block settings of its own (it is
+  # configured through the theme settings), so only core's standard keys.

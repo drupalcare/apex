@@ -1,0 +1,40 @@
+apex_responsive_image.responsive_image_mode.*:
+  type: config_entity
+  label: 'APEX Responsive Image Mode'
+  mapping:
+    id:
+      type: string
+      label: 'Machine name'
+    label:
+      type: label
+      label: 'Label'
+    uuid:
+      type: string
+      label: 'UUID'
+    mappings:
+      type: sequence
+      label: 'Image style mappings'
+      sequence:
+        type: mapping
+        mapping:
+          image_style:
+            type: string
+            label: 'Image style machine name'
+    fallback_image_style:
+      type: string
+      label: 'Fallback image style machine name'
+
+# Settings for the ApexResponsiveImageFormatter field formatter. Without this,
+# any entity view display that uses the formatter is untyped config: it cannot
+# be validated, translated, or safely exported. The keys mirror
+# ApexResponsiveImageFormatter::defaultSettings() exactly.
+field.formatter.settings.apex_responsive_image:
+  type: mapping
+  label: 'APEX Responsive Image formatter settings'
+  mapping:
+    apex_responsive_image_mode:
+      type: string
+      label: 'APEX responsive image mode machine name'
+    image_link:
+      type: string
+      label: 'Link image to'

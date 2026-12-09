@@ -1,0 +1,4 @@
+view apex blueprint:
+  title: 'View the theme blueprint page'
+  description: 'See the public page at /apex/blueprint that maps the regions of the active APEX theme.'
+  restrict access: false

@@ -1,0 +1,18 @@
+# Porcelain Brilliance -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in porcelain-brilliance--light.css beside this file.
+#
+# Polarity is light, using APEX's own vocabulary (SchemeMode).
+id: porcelain-brilliance--light
+name: 'Porcelain Brilliance'
+category: elegant-whites-and-neutrals
+mode: light
+description: 'Bright porcelain white with green accents and plenty of air.'
+palette:
+  primary: '#e5e7dc'
+  secondary: '#172d00'
+  accent: '#a9b18a'
+  ink_light: '#f4f5f0'
+  ink_dark: '#222418'

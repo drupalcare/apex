@@ -1,0 +1,74 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Menu icon
+description: |
+  Menu-item icon. Renders a <span class="apex-menu__icon
+  apex-menu__icon--{position}"> wrapping pre-sanitized SVG markup, with
+  optional inline CSS variables for per-icon width, height, and color.
+
+  Position controls WHERE the icon sits relative to the menu title.
+  Title visibility (hidden when position=replace) is owned by the
+  apex_menu item template, not this SDC — this component only emits
+  the icon span.
+
+  SVG markup is assumed already sanitized by SvgSanitizerInterface
+  upstream (MenuIconManager); the component renders it via |raw and
+  does not re-sanitize.
+status: experimental
+
+props:
+  type: object
+  required:
+    - svg
+    - position
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Wrapper attributes on the <span>.
+
+    svg:
+      type: string
+      title: Pre-sanitized SVG markup
+      description: |
+        Rendered via |raw. MUST be sanitized upstream by
+        SvgSanitizerInterface; this SDC does not re-sanitize.
+
+    position:
+      type: string
+      enum: [before, after, replace]
+      meta:enum:
+        before: Before title
+        after: After title
+        replace: Replace title
+      default: before
+      description: |
+        Icon placement relative to the title. Emits the
+        `.apex-menu__icon--{position}` BEM modifier class. Matches
+        MenuIconManager::getAvailablePositions().
+
+    width:
+      type: [integer, 'null']
+      title: Width override (px)
+      description: |
+        Optional. Sets `--apex-menu-icon-width` inline on the span.
+        When null, inherits from :root `--apex-menu-icon-size` (16px).
+
+    height:
+      type: [integer, 'null']
+      title: Height override (px)
+      description: |
+        Optional. Sets `--apex-menu-icon-height` inline on the span.
+        When null, inherits from :root `--apex-menu-icon-size` (16px).
+
+    color:
+      type: [string, 'null']
+      title: Color override (hex)
+      description: |
+        Optional. Sets `--apex-menu-icon-color` inline on the span and
+        applies to SVG fill/stroke. When null, SVG inherits
+        `currentcolor` from the surrounding link text.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

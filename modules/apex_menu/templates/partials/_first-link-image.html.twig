@@ -1,0 +1,60 @@
+{#
+/**
+ * @file
+ * APEX Menu - First link as image partial.
+ *
+ * Renders the first menu item as an SVG icon link instead of text.
+ *
+ * Available variables:
+ * - first_item: The first menu item object containing:
+ *   - url: The menu link URL
+ *   - title: The original menu link title
+ *   - in_active_trail: TRUE if the link is in the active trail
+ * - first_link_svg: The SVG code for the icon
+ * - first_link_label: Custom accessibility label (optional)
+ * - first_link_width: Width in pixels for the icon
+ * - first_link_height: Height in pixels for the icon
+ * - first_link_external_on: Whether to open in new tab
+ * - menu_name: The machine name of the menu
+ *
+ * @see apex_menu_theme()
+ */
+#}
+{{ attach_library('apex_menu/first-image') }}
+{% set system_path = first_item.url.isRouted() ? first_item.url.getInternalPath() : first_item.url.toString() %}
+{% if system_path == '' %}
+  {% set system_path = '<front>' %}
+{% endif %}
+
+{# Use custom label if provided, otherwise fall back to original title #}
+{% set accessible_label = first_link_label|default(first_item.title) %}
+
+{# Build inline style for CSS variables #}
+{% set icon_style = '--apex-first-image-width: ' ~ (first_link_width|default(32)) ~ 'px; --apex-first-image-height: ' ~ (first_link_height|default(32)) ~ 'px;' %}
+
+{# Build link classes #}
+{% set link_classes = [
+  'apex-menu__link',
+  'apex-menu__link--' ~ menu_name|clean_class,
+  'apex-menu__first-image-link',
+  'apex-menu__control',
+] %}
+
+{# Check if link is in active trail #}
+{% set is_current = first_item.in_active_trail and first_item.url and first_item.url.toString() == path('<current>') %}
+
+{% set item_classes = ['apex-menu__item', 'apex-menu__item-' ~ menu_name|clean_class, 'apex-menu__item--menubar', 'apex-menu__item--first-image'] %}
+{% if first_item.in_active_trail %}{% set item_classes = item_classes|merge(['is-active']) %}{% endif %}
+<li{{ create_attribute().addClass(item_classes) }}>
+  <a href="{{ first_item.url }}"
+     class="{{ link_classes|join(' ') }}"
+     data-drupal-link-system-path="{{ system_path }}"
+     {%- if is_current %} aria-current="page"{% endif -%}
+     {%- if first_link_external_on %} target="_blank" rel="noopener noreferrer"{% endif -%}>
+    <span class="apex-menu__first-image-icon" aria-hidden="true" style="{{ icon_style }}">
+      {# |raw is safe: SVG is sanitized via SvgSanitizerInterface in ApexMenuBlock. #}
+      {{ first_link_svg|raw }}
+    </span>
+    <span class="visually-hidden">{{ accessible_label }}{% if first_link_external_on %} {{ '(opens in new tab)'|t }}{% endif %}</span>
+  </a>
+</li>

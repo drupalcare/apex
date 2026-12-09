@@ -1,0 +1,246 @@
+services:
+  # The shipped registry of ready-made sections (data/patterns.json).
+  apex_patterns.registry:
+    class: Drupal\apex_patterns\Service\Registry\PatternRegistry
+    arguments:
+      - '@cache.discovery'
+  Drupal\apex_patterns\Service\Registry\PatternRegistryInterface: '@apex_patterns.registry'
+
+  # Which module ships each paragraph type, read from the files on disk.
+  apex_patterns.bundle_module_resolver:
+    class: Drupal\apex_patterns\Service\Availability\BundleModuleResolver
+    arguments:
+      - '@extension.list.module'
+      - '%app.root%'
+      - '@cache.discovery'
+  Drupal\apex_patterns\Service\Availability\BundleModuleResolverInterface: '@apex_patterns.bundle_module_resolver'
+
+  # Whether this site has the paragraph types and modules a section needs.
+  apex_patterns.availability:
+    class: Drupal\apex_patterns\Service\Availability\PatternAvailability
+    arguments:
+      - '@entity_type.manager'
+      - '@apex_patterns.bundle_module_resolver'
+      - '@module_handler'
+  Drupal\apex_patterns\Service\Availability\PatternAvailabilityInterface: '@apex_patterns.availability'
+
+  # Draws a section as a wireframe, derived from its own tree.
+  apex_patterns.wireframe_builder:
+    class: Drupal\apex_patterns\Service\Wireframe\WireframeBuilder
+  Drupal\apex_patterns\Service\Wireframe\WireframeBuilderInterface: '@apex_patterns.wireframe_builder'
+
+  # The registry's words as literal t() calls (generated), and the lookup that
+  # turns a registry string into the visitor's language.
+  apex_patterns.strings:
+    class: Drupal\apex_patterns\Service\Translation\PatternStrings
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+  Drupal\apex_patterns\Service\Translation\PatternStringsInterface: '@apex_patterns.strings'
+
+  apex_patterns.translator:
+    class: Drupal\apex_patterns\Service\Translation\PatternTranslator
+    arguments:
+      - '@apex_patterns.strings'
+  Drupal\apex_patterns\Service\Translation\PatternTranslatorInterface: '@apex_patterns.translator'
+
+  # Joins the four above into the model the book page prints.
+  apex_patterns.book_builder:
+    class: Drupal\apex_patterns\Service\Book\PatternBookBuilder
+    arguments:
+      - '@apex_patterns.registry'
+      - '@apex_patterns.availability'
+      - '@apex_patterns.wireframe_builder'
+      - '@apex_patterns.translator'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+  Drupal\apex_patterns\Service\Book\PatternBookBuilderInterface: '@apex_patterns.book_builder'
+
+  # The sample words (generated t() literals) and their lookup.
+  apex_patterns.sample_strings:
+    class: Drupal\apex_patterns\Service\Translation\SampleStrings
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_patterns.sample_translator:
+    class: Drupal\apex_patterns\Service\Translation\PatternTranslator
+    arguments:
+      - '@apex_patterns.sample_strings'
+
+  # Neutral sample words and the installed sample images.
+  apex_patterns.sample_content:
+    class: Drupal\apex_patterns\Service\Sample\SampleContent
+    arguments:
+      - '@entity_type.manager'
+      - '@apex_patterns.sample_translator'
+      - null
+      - '@string_translation'
+  Drupal\apex_patterns\Service\Sample\SampleContentInterface: '@apex_patterns.sample_content'
+
+  # The ONE page-wide counter of temporary sample paragraph ids. A container
+  # service lives for one response, which is the scope the ids must be unique in.
+  apex_patterns.sample_id_sequence:
+    class: Drupal\apex_patterns\Service\Sample\SampleIdSequence
+  Drupal\apex_patterns\Service\Sample\SampleIdSequence: '@apex_patterns.sample_id_sequence'
+
+  # The ONE walk: registry pattern -> paragraph tree, Preview or Persist.
+  apex_patterns.tree_builder:
+    class: Drupal\apex_patterns\Service\Tree\PatternTreeBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@apex_patterns.sample_id_sequence'
+      - '@logger.channel.apex_patterns'
+  Drupal\apex_patterns\Service\Tree\PatternTreeBuilderInterface: '@apex_patterns.tree_builder'
+
+  # The library's content: sample words, installed images, unsaved media.
+  apex_patterns.sample_content_source:
+    class: Drupal\apex_patterns\Service\Tree\SampleContentSource
+    arguments:
+      - '@entity_type.manager'
+      - '@apex_patterns.sample_content'
+  Drupal\apex_patterns\Service\Tree\SampleContentSource: '@apex_patterns.sample_content_source'
+
+  # Saved, reused media for the shipped sample images (decision D3).
+  apex_patterns.sample_media_provider:
+    class: Drupal\apex_patterns\Service\Tree\SampleMediaProvider
+    arguments:
+      - '@entity_type.manager'
+  Drupal\apex_patterns\Service\Tree\SampleMediaProviderInterface: '@apex_patterns.sample_media_provider'
+
+  # An editor's insert: sample words in the entity's language, saved media.
+  apex_patterns.insert_content_source:
+    class: Drupal\apex_patterns\Service\Tree\InsertContentSource
+    arguments:
+      - '@apex_patterns.sample_content_source'
+      - '@apex_patterns.sample_content'
+      - '@apex_patterns.sample_media_provider'
+      - '@current_user'
+      - '@string_translation'
+  Drupal\apex_patterns\Service\Tree\InsertContentSource: '@apex_patterns.insert_content_source'
+
+  # Registry pattern -> unsaved, sample-filled paragraph tree (library).
+  apex_patterns.sample_tree_builder:
+    class: Drupal\apex_patterns\Service\Sample\SampleTreeBuilder
+    arguments:
+      - '@apex_patterns.tree_builder'
+      - '@apex_patterns.sample_content_source'
+  Drupal\apex_patterns\Service\Sample\SampleTreeBuilderInterface: '@apex_patterns.sample_tree_builder'
+
+  # Samples of bundle, element and tag components for the library page.
+  apex_patterns.component_sample_builder:
+    class: Drupal\apex_patterns\Service\Library\ComponentSampleBuilder
+    arguments:
+      - '@apex_patterns.registry'
+      - '@apex_patterns.sample_tree_builder'
+      - '@apex_patterns.sample_content'
+      - '@apex_patterns.translator'
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+      - '@date.formatter'
+      - '@datetime.time'
+      - '@apex_patterns.availability'
+      - '@module_handler'
+      - '@plugin.manager.block'
+      - '@?plugin.manager.core.layout'
+      - '@plugin.manager.sdc'
+      - '@current_user'
+      - '@pager.manager'
+      - '@plugin.manager.element_info'
+      - '@theme_handler'
+  Drupal\apex_patterns\Service\Library\ComponentSampleBuilderInterface: '@apex_patterns.component_sample_builder'
+
+  # The scheme's own text-on-ground pairs with measured ratios. Every service is
+  # optional: apex_patterns does not require apex_schemes or apex_color.
+  apex_patterns.contrast_pairs_builder:
+    class: Drupal\apex_patterns\Service\Library\ContrastPairsBuilder
+    arguments:
+      - '@?apex_schemes.scheme_generator'
+      - '@?apex_schemes.active_scheme_colors'
+      - '@?apex_color.utility'
+  Drupal\apex_patterns\Service\Library\ContrastPairsBuilderInterface: '@apex_patterns.contrast_pairs_builder'
+
+  # Samples of the design tokens (foundations) for the library page.
+  apex_patterns.foundation_sample_builder:
+    class: Drupal\apex_patterns\Service\Library\FoundationSampleBuilder
+    arguments:
+      - '@apex.regions_provider'
+      - '@apex_patterns.contrast_pairs_builder'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+  Drupal\apex_patterns\Service\Library\FoundationSampleBuilderInterface: '@apex_patterns.foundation_sample_builder'
+
+  # Joins the registry, availability and sample trees into the library page's model.
+  apex_patterns.library_builder:
+    class: Drupal\apex_patterns\Service\Library\PatternLibraryBuilder
+    arguments:
+      - '@apex_patterns.registry'
+      - '@apex_patterns.availability'
+      - '@apex_patterns.sample_tree_builder'
+      - '@entity_type.manager'
+      - '@apex_patterns.translator'
+      - '@apex_patterns.component_sample_builder'
+      - '@apex_patterns.foundation_sample_builder'
+      - '@logger.channel.apex_patterns'
+  Drupal\apex_patterns\Service\Library\PatternLibraryBuilderInterface: '@apex_patterns.library_builder'
+
+  # The module's log channel (a library sample that throws is logged here).
+  logger.channel.apex_patterns:
+    parent: logger.channel_base
+    arguments: ['apex_patterns']
+
+  # Which regions the library page offers as bands, with their wrapper classes.
+  apex_patterns.region_band_resolver:
+    class: Drupal\apex_patterns\Service\Library\RegionBandResolver
+    arguments:
+      - '@apex.regions_provider'
+      - '@?apex_schemes.active_scheme_colors'
+      - '@?apex_color.utility'
+  Drupal\apex_patterns\Service\Library\RegionBandResolverInterface: '@apex_patterns.region_band_resolver'
+
+  # The node form's "Add pattern": which patterns a field may take, and the build.
+  apex_patterns.inserter:
+    class: Drupal\apex_patterns\Service\Insert\PatternInserter
+    arguments:
+      - '@apex_patterns.registry'
+      - '@apex_patterns.availability'
+      - '@apex_patterns.tree_builder'
+      - '@apex_patterns.insert_content_source'
+      - '@plugin.manager.entity_reference_selection'
+      - '@entity_type.manager'
+  Drupal\apex_patterns\Service\Insert\PatternInserterInterface: '@apex_patterns.inserter'
+
+  # The pictures an inserted section has, and the size each needs.
+  apex_patterns.picture_sizes:
+    class: Drupal\apex_patterns\Service\Insert\PictureSizes
+    arguments:
+      - '@entity_type.manager'
+  Drupal\apex_patterns\Service\Insert\PictureSizesInterface: '@apex_patterns.picture_sizes'
+
+  # The "Insert pattern" button's callbacks, named on the button as
+  # "apex_patterns.insert_form:<method>" (core's CallableResolver).
+  apex_patterns.insert_form:
+    class: Drupal\apex_patterns\Service\Insert\PatternInsertForm
+    arguments:
+      - '@apex_patterns.inserter'
+      - '@current_user'
+      - '@messenger'
+      - '@renderer'
+      - '@logger.channel.apex_patterns'
+      - '@string_translation'
+      - '@apex_patterns.picture_sizes'
+
+  # Hands each pattern's `pictures` (data/patterns.json) to the Paragraphs
+  # Bundles picture binder, which draws a patterned section's media with them.
+  apex_patterns.picture_map_provider:
+    class: Drupal\apex_patterns\Service\Picture\PatternPictureMapProvider
+    arguments:
+      - '@apex_patterns.registry'
+      - '@cache.discovery'
+      - '@logger.channel.apex_patterns'
+    tags:
+      - { name: paragraphs_bundles.picture_map_provider }
+
+  # Feature Registry provider: declares this module to the APEX parent registry.
+  apex_patterns.feature_provider:
+    class: Drupal\apex_patterns\Feature\ApexPatternsFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

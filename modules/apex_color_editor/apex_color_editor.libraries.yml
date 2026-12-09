@@ -1,0 +1,17 @@
+# Live editor panel styles + JS + drupalSettings payload.
+# The toggle button CSS lives in the SDC at components/button/. The SDC
+# is rendered server-side by ApexColorEditorHooks::pageBottom(), which
+# attaches its own library — but this library declares the dependency
+# too, so the button's CSS is guaranteed to load in the same request as
+# the panel CSS that positions the layout around it.
+live-editor:
+  css:
+    theme:
+      css/live-editor.css: {}
+  js:
+    js/live-editor.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - core/components.apex_color_editor--button

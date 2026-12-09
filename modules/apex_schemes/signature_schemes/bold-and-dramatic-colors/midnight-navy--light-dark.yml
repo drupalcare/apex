@@ -1,0 +1,18 @@
+# Midnight Navy -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in midnight-navy--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: midnight-navy--light-dark
+name: 'Midnight Navy'
+category: bold-and-dramatic-colors
+mode: mixed
+description: 'Deep navy at both ends and a clean white page between them.'
+palette:
+  primary: '#002d62'
+  secondary: '#2e75cc'
+  accent: '#00162f'
+  ink_light: '#eef2fb'
+  ink_dark: '#060c18'

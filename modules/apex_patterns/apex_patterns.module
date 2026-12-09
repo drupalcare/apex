@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * @file
+ * APEX Patterns module.
+ *
+ * A library of ready-made sections (patterns) built from Paragraphs Bundles.
+ *
+ * Hook implementations are in src/Hook/ApexPatternsHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ */
+
+declare(strict_types=1);

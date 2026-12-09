@@ -1,0 +1,18 @@
+# Porpoise Dream -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in porpoise-dream--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: porpoise-dream--light-dark
+name: 'Porpoise Dream'
+category: earthy-and-smokey-tones
+mode: mixed
+description: 'Muted slate-purple bands around a soft white page.'
+palette:
+  primary: '#757395'
+  secondary: '#9290ab'
+  accent: '#4d4c5c'
+  ink_light: '#f6f5f7'
+  ink_dark: '#231f24'

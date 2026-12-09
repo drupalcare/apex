@@ -1,0 +1,50 @@
+/**
+ * @file
+ * Keeps the scroll fade from hiding the page while the color panel is open.
+ *
+ * While `#apex-color-panel` is open, apex_color_editor's open() hands the
+ * page scroll to `.apex-color-preview` (live-editor.js), so window.scrollY
+ * collapses and the fade, driven by window scroll events, writes `opacity: 0`
+ * on every region with no way to recover.
+ *
+ * `!important` is load-bearing: scroll-opacity.js sets `element.style.opacity`
+ * inline, which only `!important` in a stylesheet beats. A JS listener proved
+ * inert against Drupal's behavior lifecycle.
+ *
+ * Deliberately not in a cascade layer: layered rules lose to un-layered ones
+ * before specificity is considered.
+ *
+ * @see modules/apex_color_editor/js/live-editor.js
+ */
+
+/*
+ * `:has()` is evergreen-only, which docs/APEX-BROWSER-POLICY.md permits. A
+ * browser without it simply keeps today's behavior rather than breaking.
+ */
+body:has(.apex-color-container--open) .apex-fade {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.apex-color-container--open) .apex-fade {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  body:has(.apex-color-container--open) .apex-fade {
+    opacity: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  body:has(.apex-color-container--open) .apex-fade {
+    opacity: 1 !important;
+  }
+}
+
+@media print {
+  body:has(.apex-color-container--open) .apex-fade {
+    opacity: 1 !important;
+  }
+}

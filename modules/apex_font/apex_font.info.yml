@@ -1,0 +1,10 @@
+name: 'APEX Font'
+type: module
+description: 'Provides font management services for APEX theme including Google Fonts, Font Awesome, and custom font imports.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

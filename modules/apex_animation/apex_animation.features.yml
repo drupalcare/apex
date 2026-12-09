@@ -1,0 +1,27 @@
+category: motion_and_overlays
+docs: 'https://docs.flashwebcenter.com/apex-theme/loading-and-transitions'
+features:
+  - id: page_load_fade
+    label: 'Page-load fade-in'
+    description: 'Fades the whole page in on every load, with a duration you set.'
+    settings: [animation__page_load_on, animation__page_load_duration_value]
+  - id: scroll_fade
+    label: 'Scroll fade-in'
+    description: 'Fades each region in as it scrolls into view, with fade-in, fade-out and zone settings.'
+    settings: [animation__scroll_opacity_on, animation__scroll_opacity_fade_in_value, animation__scroll_opacity_fade_out_value, animation__scroll_opacity_zone_value]
+  - id: view_transitions
+    label: 'View transitions between pages'
+    description: 'Morphs the header, navigation, hero, content and footer between pages instead of a hard cut.'
+    settings: [animation__view_transitions_on, animation__view_transitions_duration_value]
+  - id: title_gradient
+    label: 'Animated gradient on site name and page title'
+    description: 'Animates the site name and page title text with a gradient you choose, at a speed you set.'
+    settings: [animation__site_name, animation__title, animation__site_name_speed, animation__title_speed]
+  - id: animated_region_border
+    label: 'Animated region border'
+    description: 'Traces a border around the top, bottom or footer region content on hover.'
+    settings: [animation__region_top_border_on, animation__region_top_border_width, animation__region_top_border_style, animation__region_top_border_color, animation__region_top_border_radius, animation__region_bottom_border_on, animation__region_bottom_border_width, animation__region_bottom_border_style, animation__region_bottom_border_color, animation__region_bottom_border_radius, animation__region_footer_border_on, animation__region_footer_border_width, animation__region_footer_border_style, animation__region_footer_border_color, animation__region_footer_border_radius]
+  - id: region_hover_scale
+    label: 'Region hover scale'
+    description: 'Slightly enlarges the content of the top, bottom or footer region on hover.'
+    settings: [animation__region_top_hover_on, animation__region_bottom_hover_on, animation__region_footer_hover_on]

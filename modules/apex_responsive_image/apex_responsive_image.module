@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * @file
+ * APEX Responsive Image module.
+ *
+ * Provides layout-aware responsive image sizing for the APEX theme.
+ *
+ * Hook implementations are in src/Hook/ApexResponsiveImageHooks.php using
+ * Drupal 11.1+ OOP hooks with #[Hook] attributes.
+ */
+
+declare(strict_types=1);

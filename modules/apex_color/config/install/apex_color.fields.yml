@@ -1,0 +1,83 @@
+# APEX color field definitions.
+#
+# Canonical source of truth for the 15 per-region color attributes, read by
+# ColorFieldDefinitionProvider and ColorAttributeProvider.
+#
+# Edits need `drush cim` (or re-enabling the module on a dev site) because the
+# service reads the imported active config; the provider falls back to this
+# file when active config is stale.
+
+# All color attribute keys with their UI labels, in display order.
+langcode: en
+fields:
+  background: Background
+  text: Text
+  heading: 'Headings and site name'
+  border: Borders
+  form_background: 'Form Input Background'
+  link: 'Link Text'
+  link_hover: 'Link Text (Hover)'
+  menu_link_text: 'Menu Link Text'
+  menu_link_text_hover: 'Menu Link Text (Hover)'
+  menu_link_bg: 'Menu Link Background'
+  menu_link_bg_hover: 'Menu Link BG (Hover)'
+  button_text: 'Button Text'
+  button_text_hover: 'Button Text (Hover)'
+  button_bg: 'Button Background'
+  button_bg_hover: 'Button BG (Hover)'
+
+# There is deliberately no `defaults:` block. Unset means omit: writing a
+# default for an unset attribute would make the theme's declaration
+# unreachable and give the fact two owners. `ColorOptimizer::collectColors()`
+# already skips empty values (`ColorOptimizer.php:85-87`) and omits regions
+# with nothing set (`:95-97`).
+#
+# When this module writes nothing, the visible value comes from:
+# - the two seeds, `--r-background` and `--r-text`, emitted per region by
+#   `apex_schemes`' `SchemeColorGenerator`;
+# - the other thirteen, derived from those two in
+#   `apex_theme/css/base/apex-variables-regions.css:80-102`.
+#
+# `DefaultsAbsenceDriftTest` fails if defaults return.
+
+# Fields grouped by UI category. Determines the accordion layout in
+# the Live Editor and theme settings form.
+#
+# Ids only: each label is declared once, in `fields:` above, and that is the
+# copy a site builder reads (through apex_schemes' RegionColorFormBuilder).
+# Both readers take keys only; FieldLabelDriftTest fails if a label reappears.
+fields_by_category:
+  background:
+    - background
+    - text
+    - heading
+    - border
+    - form_background
+  links:
+    - link
+    - link_hover
+  menu:
+    - menu_link_text
+    - menu_link_text_hover
+    - menu_link_bg
+    - menu_link_bg_hover
+  buttons:
+    - button_text
+    - button_text_hover
+    - button_bg
+    - button_bg_hover
+
+# Category legend: human label + swatch color for the legend row.
+category_legend:
+  background:
+    label: 'Background & Text'
+    color: '#2271b1'
+  links:
+    label: Links
+    color: '#00a32a'
+  menu:
+    label: 'Menu Links'
+    color: '#dba617'
+  buttons:
+    label: Buttons
+    color: '#d63638'

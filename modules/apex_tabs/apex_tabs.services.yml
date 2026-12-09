@@ -1,0 +1,19 @@
+services:
+  # Event subscriber for theme settings form.
+  apex_tabs.theme_settings_subscriber:
+    class: Drupal\apex_tabs\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Interface alias for autowiring.
+  Drupal\Core\StringTranslation\TranslationInterface: '@string_translation'
+
+  # Feature Registry provider.
+  apex_tabs.feature_provider:
+    class: Drupal\apex_tabs\Feature\ApexTabsFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.wg_content_frame_chips
+    - paragraphs.paragraphs_type.wg_frame_bundle
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_frame_bundle.wg_content_frame_chips
+field_name: wg_content_frame_chips
+entity_type: paragraph
+bundle: wg_frame_bundle
+label: 'Chips'
+description: 'Optional, up to 6. One short word or phrase each, shown as a chip next to the search bar. Not clickable.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,64 @@
+/**
+ * @file
+ * APEX Share - Square shape.
+ *
+ * Removes border-radius from share button icons for a square appearance.
+ *
+ * BEM: .apex-share--shape-square
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+
+/* ==========================================================================
+   Square Shape
+   ========================================================================== */
+
+/* Two classes: outranks the default on .apex-share whatever the load order. */
+.apex-share.apex-share--shape-square {
+  --apex-share-radius: 0;
+}
+
+.apex-share--shape-square .apex-share__icon {
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion properties in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--shape-square .apex-share__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--shape-square .apex-share__icon {
+    outline: var(--apex-border-thin) solid CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--shape-square .apex-share__icon {
+    border-radius: 0;
+  }
+}
+} /* end @layer apex.components */

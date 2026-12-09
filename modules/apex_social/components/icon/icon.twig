@@ -1,0 +1,48 @@
+{#
+  @file
+  APEX social icon SDC: single platform link.
+
+  Renders an <a> with visually-hidden accessible text and an inline SVG
+  icon. The per-platform color class + CSS variables live on the parent
+  <li> (container). The SVG markup is passed in as a sanitized prop
+  from the block plugin.
+
+  Accessibility intentionally uses visually-hidden text (not aria-label
+  on the <a>) so assistive tech picks it up reliably across platforms.
+
+  @see icon.component.yml for prop schema.
+#}
+
+{% set _is_email = is_email|default(false) %}
+{% set _new_tab = new_tab|default(false) %}
+{% set _show_tooltip = show_tooltip|default(false) %}
+{% set _href = _is_email ? 'mailto:' ~ url : url %}
+
+{% set _style = style|default('icon_only') %}
+{% if _is_email %}
+  {% set _accessible_text = 'Send email to @label'|t({'@label': label}) %}
+{% elseif _new_tab %}
+  {% set _accessible_text = '@label (opens in new tab)'|t({'@label': label}) %}
+{% else %}
+  {% set _accessible_text = label %}
+{% endif %}
+
+<a
+  {{ attributes
+    .addClass('apex-social__link')
+    .setAttribute('href', _href) }}
+  {%- if _new_tab %} target="_blank" rel="noopener noreferrer"{% endif -%}
+  {%- if _show_tooltip %} data-apex-social-tooltip="{{ label }}"{% endif -%}>
+  {% if _style != 'label_only' %}
+    <span class="apex-social__icon" aria-hidden="true">
+      {# svg pre-sanitized via SvgSanitizerInterface by the block plugin. #}
+      {{ svg|raw }}
+    </span>
+  {% endif %}
+  {# The visible label is hidden from assistive tech: the visually-hidden
+     text below already says it, with the new-tab or email context. #}
+  {% if _style != 'icon_only' %}
+    <span class="apex-social__label" aria-hidden="true">{{ label }}</span>
+  {% endif %}
+  <span class="visually-hidden">{{ _accessible_text }}</span>
+</a>

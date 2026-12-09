@@ -1,0 +1,73 @@
+/**
+ * @file
+ * APEX Tab Style: Pills - Rounded filled buttons.
+ *
+ * Full border-radius capsule shape with per-tab-type color coding.
+ * Active tab fills with the tab color.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page .tabs.apex-tabs--pills > li > a {
+  border-radius: var(--apex-radius-full);
+  background: transparent;
+  color: var(--apex-tab-color);
+  border: var(--apex-border-thin) solid transparent;
+  transition: background-color var(--apex-duration-fast) var(--apex-ease-out),
+              color var(--apex-duration-fast) var(--apex-ease-out);
+}
+
+.apex-page .tabs.apex-tabs--pills > li > a:where(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--apex-tab-color) 10%, var(--r-background, Canvas) 90%);
+}
+
+.apex-page .tabs.apex-tabs--pills > li.is-active > a {
+  background: var(--apex-tab-color);
+  color: var(--r-background, Canvas);
+  border-color: var(--apex-tab-color);
+}
+
+.apex-page .tabs.apex-tabs--pills > li.is-active .apex-style-tabs__icon {
+  fill: var(--r-background, Canvas);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: High Contrast
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs.apex-tabs--pills > li > a {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs.apex-tabs--pills > li.is-active > a {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .tabs.apex-tabs--pills > li > a {
+    border-color: LinkText;
+  }
+
+  .apex-page .tabs.apex-tabs--pills > li.is-active > a {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .apex-page .tabs.apex-tabs--pills > li.is-active .apex-style-tabs__icon {
+    fill: HighlightText;
+  }
+}
+
+@media print {
+  .apex-page .tabs.apex-tabs--pills > li > a {
+    transition: none;
+    border: var(--apex-border-thin) solid var(--apex-print-border);
+  }
+}

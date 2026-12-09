@@ -1,0 +1,4 @@
+administer apex widgets opening hours:
+  title: 'Administer opening hours'
+  description: 'Set the weekly opening hours, the closing soon time and the notes that the Opening hours block shows to every visitor.'
+  restrict access: true

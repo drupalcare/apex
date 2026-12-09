@@ -1,0 +1,404 @@
+/**
+ * @file
+ * The look every APEX standalone page shares.
+ *
+ * Moved into the APEX parent from apex_blueprint (css/blueprint-page.css) so
+ * that /apex/blueprint, /apex/patterns and /apex/features all link one file.
+ * The `bp-*` class names are kept so no page's markup changes. Each page is a
+ * document of its own (StandaloneDocument): no theme stylesheet is on it.
+ *
+ * The palette is declared on the page's own root element, body.bp (rule 35:
+ * on the component, never on :root). Sizes come from apex_theme's tokens
+ * (apex-tokens.css, apex-variables.css), colors from the active scheme's
+ * palette (--apex-scheme-*, SchemePaletteRootCss),
+ * which the page links before this file. A dark scheme gives a dark page;
+ * a light or mixed one a light page. System colors are the fallbacks when no
+ * scheme is installed.
+ *
+ * On the blueprint page the per-container breakpoints are written by its
+ * template from each container's real setting; this file is mobile first
+ * (one column).
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/* ==========================================================================
+   Palette - from the site's scheme
+   ========================================================================== */
+
+.bp {
+  --apex-blueprint-dark: var(--apex-scheme-dark, 0);
+  --apex-blueprint-ground: color-mix(in srgb, var(--apex-scheme-ink-dark, CanvasText) calc(var(--apex-blueprint-dark) * 100%), var(--apex-scheme-ink-light, Canvas));
+  --apex-blueprint-ink: color-mix(in srgb, var(--apex-scheme-ink-light, Canvas) calc(var(--apex-blueprint-dark) * 100%), var(--apex-scheme-ink-dark, CanvasText));
+  --apex-blueprint-accent: var(--apex-scheme-primary, LinkText);
+  --apex-blueprint-accent-2: var(--apex-scheme-secondary, var(--apex-blueprint-accent));
+  --apex-blueprint-muted: color-mix(in srgb, var(--apex-blueprint-ink) 68%, var(--apex-blueprint-ground));
+  --apex-blueprint-surface: color-mix(in srgb, var(--apex-blueprint-ink) 4%, var(--apex-blueprint-ground));
+  --apex-blueprint-line: color-mix(in srgb, var(--apex-blueprint-ink) 16%, var(--apex-blueprint-ground));
+  --apex-shadow-color: color-mix(in srgb, var(--apex-blueprint-ink) 40%, transparent);
+
+  color-scheme: light dark;
+}
+
+/* ==========================================================================
+   Document
+   ========================================================================== */
+
+.bp {
+  margin: 0;
+  color: var(--apex-blueprint-ink);
+  background-color: var(--apex-blueprint-ground);
+  background-image: radial-gradient(circle at top, color-mix(in srgb, var(--apex-blueprint-accent) 18%, transparent), transparent 60%);
+  background-repeat: no-repeat;
+  font-family: var(--apex-font-global, var(--apex-font-system));
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-normal);
+  padding-block: var(--apex-space-xl) var(--apex-space-2xl);
+  padding-inline: var(--apex-space-m);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.bp-hero {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  margin-block-end: var(--apex-space-xl);
+  text-align: center;
+}
+
+.bp-hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 var(--apex-space-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apex-blueprint-ink);
+  border-radius: var(--apex-radius-full);
+  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 16%, transparent);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-s);
+}
+
+.bp-hero__title {
+  margin: 0 0 var(--apex-space-xs);
+  text-wrap: balance;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-4xl);
+  line-height: var(--apex-leading-tight);
+}
+
+.bp-hero__lead {
+  margin: 0;
+  text-wrap: pretty;
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-lg);
+}
+
+/* Features every region shares, listed once under the title. */
+.bp-shared {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--apex-space-2xs);
+  margin-block-start: var(--apex-space-m);
+}
+
+.bp-shared__label {
+  margin: 0;
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+}
+
+.bp-chips--shared {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Window frame - the page drawn in a browser window
+   ========================================================================== */
+
+.bp-window {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border: var(--apex-border-thin) solid var(--apex-blueprint-line);
+  border-radius: var(--apex-radius-xl);
+  background-color: var(--apex-blueprint-ground);
+  box-shadow: var(--apex-shadow-lg);
+}
+
+.bp-window__bar {
+  display: flex;
+  gap: var(--apex-space-2xs);
+  padding-block: var(--apex-space-xs);
+  padding-inline: var(--apex-space-s);
+  border-block-end: var(--apex-border-thin) solid var(--apex-blueprint-line);
+  background-color: var(--apex-blueprint-surface);
+}
+
+.bp-window__dot {
+  inline-size: var(--apex-space-xs);
+  block-size: var(--apex-space-xs);
+  border-radius: var(--apex-radius-full);
+  background-color: var(--apex-blueprint-line);
+}
+
+.bp-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-s);
+  padding: var(--apex-space-m);
+}
+
+/* ==========================================================================
+   Overlays - small floating tags
+   ========================================================================== */
+
+/* The overlays share one row, 50/50, and stack on a phone. */
+.bp-overlays {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--apex-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp-overlay {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--apex-space-2xs);
+  padding-inline: var(--apex-space-s);
+  border: var(--apex-border-thin) dashed color-mix(in srgb, var(--apex-blueprint-accent-2) 60%, var(--apex-blueprint-line));
+  border-radius: var(--apex-radius-lg);
+  background-color: color-mix(in srgb, var(--apex-blueprint-accent-2) 8%, var(--apex-blueprint-ground));
+  font-size: var(--apex-text-xs);
+}
+
+.bp-overlay__label {
+  font-weight: var(--apex-font-semibold);
+}
+
+.bp-overlay__purpose {
+  color: var(--apex-blueprint-muted);
+}
+
+/* ==========================================================================
+   Region boxes
+   ========================================================================== */
+
+.bp-box {
+  display: flex;
+  flex-direction: column;
+  padding: var(--apex-space-s);
+  transition:
+    border-color var(--apex-duration-fast) var(--apex-ease-out),
+    box-shadow var(--apex-duration-fast) var(--apex-ease-out);
+  border: var(--apex-border-thin) solid var(--apex-blueprint-line);
+  border-radius: var(--apex-radius-lg);
+  background-color: var(--apex-blueprint-surface);
+  gap: var(--apex-space-2xs);
+  min-inline-size: 0;
+}
+
+.bp-box:hover {
+  border-color: color-mix(in srgb, var(--apex-blueprint-accent) 55%, var(--apex-blueprint-line));
+  box-shadow: var(--apex-shadow-sm);
+}
+
+.bp-box__label {
+  margin: 0;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-snug);
+}
+
+.bp-box__purpose {
+  margin: 0;
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+}
+
+.bp-box__examples {
+  margin: 0;
+  font-size: var(--apex-text-xs);
+}
+
+.bp-box__examples-label {
+  font-weight: var(--apex-font-semibold);
+}
+
+/* ==========================================================================
+   Feature chips
+   ========================================================================== */
+
+.bp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp-chip {
+  padding-block: var(--apex-space-3xs);
+  padding-inline: var(--apex-space-xs);
+  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-blueprint-accent) 35%, transparent);
+  border-radius: var(--apex-radius-full);
+  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 12%, transparent);
+  font-size: var(--apex-text-2xs);
+  line-height: var(--apex-leading-snug);
+}
+
+/* ==========================================================================
+   Containers - a dashed frame holding its regions side by side
+   ========================================================================== */
+
+.bp-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-xs);
+  padding: var(--apex-space-s);
+  border: var(--apex-border-medium) dashed color-mix(in srgb, var(--apex-blueprint-accent) 45%, var(--apex-blueprint-line));
+  border-radius: var(--apex-radius-xl);
+  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 5%, var(--apex-blueprint-ground));
+}
+
+.bp-container__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--apex-space-2xs);
+}
+
+.bp-container__label {
+  margin: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-bold);
+}
+
+.bp-container__breakpoint {
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+}
+
+/* Mobile first: one column. The template's per-container query sets the
+   real split (--apex-blueprint-columns) from that container's own breakpoint up. */
+.bp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-xs);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.bp-foot {
+  margin-block-start: var(--apex-space-l);
+  text-align: center;
+  color: var(--apex-blueprint-muted);
+  font-size: var(--apex-text-xs);
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+
+.bp-foot__credit a {
+  color: inherit;
+  font-weight: var(--apex-font-semibold);
+  text-underline-offset: 0.2em;
+}
+
+.bp-foot__credit a:focus-visible {
+  outline: var(--apex-focus-ring-width, var(--apex-border-medium)) solid var(--apex-blueprint-accent);
+  outline-offset: var(--apex-focus-ring-offset, var(--apex-border-medium));
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+/* Skip link: the first element in body on every standalone page. Hidden the
+   way features-page.css hides text (.apex-features__visually-hidden), shown
+   at the top start of the page while it has focus. */
+.bp-skip-link {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  inline-size: var(--apex-border-thin);
+  block-size: var(--apex-border-thin);
+  word-wrap: normal;
+}
+
+.bp-skip-link:focus {
+  z-index: var(--apex-z-skip-link);
+  overflow: visible;
+  color: var(--apex-blueprint-ink);
+  border-radius: var(--apex-radius-lg);
+  outline: var(--apex-focus-ring-width, var(--apex-border-medium)) solid var(--apex-blueprint-accent);
+  outline-offset: var(--apex-focus-ring-offset, var(--apex-border-medium));
+  background-color: var(--apex-blueprint-ground);
+  font-weight: var(--apex-font-semibold);
+  inset-block-start: var(--apex-space-s);
+  inset-inline-start: var(--apex-space-s);
+  clip-path: none;
+  inline-size: auto;
+  block-size: auto;
+  padding-block: var(--apex-space-xs);
+  padding-inline: var(--apex-space-s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-box {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .bp {
+    --apex-blueprint-line: var(--apex-blueprint-ink);
+    --apex-blueprint-muted: var(--apex-blueprint-ink);
+  }
+
+  .bp-box,
+  .bp-chip,
+  .bp-window {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .bp-box,
+  .bp-chip,
+  .bp-container,
+  .bp-overlay,
+  .bp-window {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .bp {
+    background-image: none;
+  }
+
+  .bp-window {
+    box-shadow: none;
+  }
+
+  .bp-window__bar {
+    display: none;
+  }
+
+  .bp-box {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,6 @@
+apex_menu_icon.settings:
+  title: 'APEX Menu Icon'
+  description: 'Configure menu icon settings and display options.'
+  route_name: apex_menu_icon.settings
+  parent: system.admin_config_ui
+  weight: 11

@@ -1,0 +1,24 @@
+# Liberal Arts — higher-education
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: liberal-arts
+name: 'Liberal Arts'
+category: higher-education
+description: |
+  Plum headings, green links and a gold button.
+
+curator:
+  palette:
+    primary:       '#623265'   # plum — headings, ground tint
+    secondary:     '#7a975c'   # green — links
+    accent:        '#d3a23b'   # gold — buttons
+    ink_light:     '#f4ebf4'   # ink on dark grounds
+    ink_dark:      '#1f181f'   # ink on light grounds
+
+  tags:
+    mood: ['thoughtful', 'warm']
+    style: ['classic']
+    saturation: ['balanced']
+    use_case: ['liberal-arts', 'humanities']

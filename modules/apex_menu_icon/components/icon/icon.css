@@ -1,0 +1,116 @@
+/**
+ * @file
+ * apex_menu_icon:icon SDC styles.
+ *
+ * Self-contained rules for the <span class="apex-menu__icon"> wrapper:
+ *   - base sizing & flex centering
+ *   - SVG sizing & currentcolor fill
+ *   - position BEM modifiers (--before, --after, --replace)
+ *   - per-icon inline CSS variable hooks
+ *
+ * Item-layout integration (`.apex-menu__item--has-icon`, menu-type
+ * adjustments, icon+badge combos, replace-title clipping) lives in
+ * `apex_menu_icon/icon-front` (`css/menu-icon.css`).
+ */
+
+/*
+ * Component defaults. Scoped to `.apex-menu__icon`, not `:root`, since only
+ * icon spans read them. Declared in `apex.tokens`, which loses to
+ * `apex.components`, so the changed value that
+ * ApexMenuIconHooks::pageAttachments() injects there outranks the default by
+ * layer, not stylesheet order. The module emits nothing at the default, so
+ * this block is its single runtime owner.
+ */
+@layer apex.tokens {
+.apex-menu__icon {
+  --apex-menu-icon-size: var(--apex-px16);
+  --apex-menu-icon-gap: var(--apex-px6);
+  --apex-menu-icon-transition: all var(--apex-duration-normal) var(--apex-ease-out);
+}
+} /* end @layer apex.tokens */
+
+@layer apex.components {
+.apex-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--apex-menu-icon-size);
+  height: var(--apex-menu-icon-size);
+  line-height: 0;
+  transition: var(--apex-menu-icon-transition);
+}
+
+.apex-menu__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentcolor;
+}
+
+/* Position modifiers - margin between icon and sibling title text. */
+.apex-menu__icon--before {
+  margin-inline-end: var(--apex-menu-icon-gap);
+}
+
+.apex-menu__icon--after {
+  margin-inline-start: var(--apex-menu-icon-gap);
+}
+
+.apex-menu__icon--replace {
+  margin: 0;
+}
+
+/*
+ * Per-icon inline variable hooks.
+ * Callers set --apex-menu-icon-width / --apex-menu-icon-height /
+ * --apex-menu-icon-color via the inline `style` attribute on the span.
+ */
+.apex-menu__icon[style*="--apex-menu-icon-width"] {
+  width: var(--apex-menu-icon-width);
+}
+
+.apex-menu__icon[style*="--apex-menu-icon-height"] {
+  height: var(--apex-menu-icon-height);
+}
+
+.apex-menu__icon[style*="--apex-menu-icon-width"] svg,
+.apex-menu__icon[style*="--apex-menu-icon-height"] svg {
+  width: 100%;
+  height: 100%;
+}
+
+.apex-menu__icon[style*="--apex-menu-icon-color"] svg {
+  fill: var(--apex-menu-icon-color);
+}
+
+.apex-menu__icon[style*="--apex-menu-icon-color"] svg[stroke] {
+  stroke: var(--apex-menu-icon-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-menu__icon {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-menu__icon svg {
+    fill: currentcolor;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-menu__icon svg {
+    fill: currentcolor;
+    forced-color-adjust: auto;
+  }
+}
+
+@media print {
+  .apex-menu__icon {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

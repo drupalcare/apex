@@ -1,0 +1,76 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Copyright link
+description: |
+  Single legal link row inside apex_copyright:block. Renders as <li>
+  containing an optional separator span + an <a>. Platform-specific
+  BEM modifier class apex-copyright-block__links-item--{link_type} comes
+  from the link_type prop. Icon is pre-sanitized SVG markup from
+  LinkTypeRegistry.
+
+  Separator is rendered INSIDE the <li> before the <a> when is_first
+  is false and separator is neither null nor 'none'. This matches
+  production markup and keeps the <ul> structure valid.
+
+  Prop named link_type (not "type") to avoid ambiguity with JSON
+  Schema's type keyword.
+status: experimental
+
+props:
+  type: object
+  required:
+    - link_type
+    - url
+    - label
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Wrapper attributes on the <li>.
+
+    link_type:
+      type: string
+      description: |
+        Link type machine name (e.g. privacy, terms, cookies). Drives
+        the BEM modifier class apex-copyright-block__links-item--<link_type>.
+        Not enum-constrained — config schema has no choice list;
+        types are open-ended and sanitized via |clean_class.
+
+    url:
+      type: string
+      title: Link URL
+
+    label:
+      type: string
+      title: Link label
+
+    icon:
+      type: [string, 'null']
+      title: Pre-sanitized SVG markup
+      description: |
+        Optional. SVG from LinkTypeRegistry, rendered via |raw. Null
+        when icons are disabled or the type has no registered icon.
+
+    new_tab:
+      type: boolean
+      default: false
+      description: |
+        When true, emits target="_blank" rel="noopener noreferrer".
+
+    is_first:
+      type: boolean
+      default: false
+      description: |
+        When true, the separator is NOT rendered. Caller passes
+        loop.first from the parent links loop.
+
+    separator:
+      type: [string, 'null']
+      description: |
+        Separator character (e.g. "|", "•"). When is_first is false
+        and separator is neither null nor 'none', emits a separator
+        span before the <a>. When null or 'none', no separator.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

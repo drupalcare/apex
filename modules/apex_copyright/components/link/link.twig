@@ -1,0 +1,29 @@
+{#
+  @file
+  APEX copyright link SDC.
+
+  Renders a single legal link <li> with an optional separator span inside it,
+  before the <a>.
+
+  @see link.component.yml for prop schema.
+#}
+
+<li{{ attributes
+  .addClass('apex-copyright-block__links-item')
+  .addClass('apex-copyright-block__links-item--' ~ link_type|clean_class) }}>
+  {% if not (is_first|default(false)) and separator and separator != 'none' %}
+    <span class="apex-copyright-block__separator" aria-hidden="true">{{ separator }}</span>
+  {% endif %}
+  <a href="{{ url }}"
+    class="apex-copyright-block__link"
+    {%- if new_tab|default(false) %} target="_blank" rel="noopener noreferrer"{% endif -%}>
+    {% if icon %}
+      {# icon is pre-sanitized SVG markup from LinkTypeRegistry. #}
+      <span class="apex-copyright-block__link-icon">{{ icon|raw }}</span>
+    {% endif %}
+    <span class="apex-copyright-block__link-label">{{ label }}</span>
+    {% if new_tab|default(false) %}
+      <span class="visually-hidden">{{ '(opens in new tab)'|t }}</span>
+    {% endif %}
+  </a>
+</li>

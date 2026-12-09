@@ -1,0 +1,33 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_timeline_bundle.wg_content_timeline_items
+    - paragraphs.paragraphs_type.wg_timeline_bundle
+  module:
+    - apex_widgets
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_timeline_bundle.default
+targetEntityType: paragraph
+bundle: wg_timeline_bundle
+mode: default
+content:
+  wg_content_timeline_items:
+    type: wg_milestone_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,35 @@
+/**
+ * @file
+ * Message Dark add-on: every design, always dark (form__msg_dark_on).
+ *
+ * `color-scheme: dark` on the message box makes Canvas and CanvasText (and
+ * light-dark()) resolve dark inside the box only. The toast carries
+ * `.apex-message` too. Attached after the design library.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.components {
+  .apex-message {
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion properties in this file. */
+  }
+
+  @media (prefers-contrast: more) {
+    /* Contrast comes from the design file; dark only flips the scheme. */
+  }
+
+  @media (forced-colors: active) {
+    /* System colors replace the scheme. */
+  }
+
+  @media print {
+    /* Print light: a dark box wastes ink and prints poorly. */
+    .apex-message {
+      color-scheme: light;
+    }
+  }
+}

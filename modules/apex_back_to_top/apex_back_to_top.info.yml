@@ -1,0 +1,10 @@
+name: 'APEX Back to Top'
+type: module
+description: 'Adds an accessible back-to-top button with optional scroll progress indicator. Configurable position, shape, colors, and visibility.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings

@@ -1,0 +1,139 @@
+# Schema for apex_typography theme settings.
+
+apex_apex_typography.theme_settings:
+  type: mapping
+  mapping:
+    # Base font size value (8-32).
+    typography__base_size_value:
+      type: float
+      label: 'Base font size value'
+      default_value: 16.0
+      # The range spans both units: the companion `typography__base_size_unit`
+      # allows px or rem, so one flat Range must admit every legal value.
+      # min 0.5 = MIN_BASE_FONT_SIZE (8px) / ROOT_FONT_SIZE (16), the rem side
+      # (DimensionFieldRange::fromPx()); max 32 = MAX_BASE_FONT_SIZE, the px
+      # side. Pinned by BaseSizeRangeSpansBothUnitsTest.
+      constraints:
+        Range:
+          min: 0.5
+          max: 32
+
+    # Base font size unit (px or rem).
+    typography__base_size_unit:
+      type: string
+      label: 'Base font size unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Global line height (unitless, e.g. 1.5).
+    typography__line_height:
+      type: float
+      label: 'Global line height'
+      default_value: 1.5
+      constraints:
+        Range:
+          min: 1.0
+          max: 3.0
+
+    # Site name font size - small screen.
+    typography__site_name_font_size_sm:
+      type: float
+      label: 'Site name font size - small screen'
+      default_value: 24.0
+      constraints:
+        Range:
+          # Spans both units (see typography__base_size_value): min 0.5 is
+          # MIN_DISPLAY_FONT_SIZE (8px) / ROOT_FONT_SIZE (16), the smallest
+          # rem value; max 200 is MAX_DISPLAY_FONT_SIZE in px.
+          min: 0.5
+          max: 200
+
+    # Site name font size - large screen.
+    typography__site_name_font_size_lg:
+      type: float
+      label: 'Site name font size - large screen'
+      default_value: 36.0
+      constraints:
+        Range:
+          # Spans both units (see typography__base_size_value): min 0.5 is
+          # MIN_DISPLAY_FONT_SIZE (8px) / ROOT_FONT_SIZE (16), the smallest
+          # rem value; max 200 is MAX_DISPLAY_FONT_SIZE in px.
+          min: 0.5
+          max: 200
+
+    # Site name font size unit (px or rem).
+    typography__site_name_unit:
+      type: string
+      label: 'Site name font size unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Page title font size - small screen.
+    typography__title_font_size_sm:
+      type: float
+      label: 'Page title font size - small screen'
+      default_value: 24.0
+      constraints:
+        Range:
+          # Spans both units (see typography__base_size_value): min 0.5 is
+          # MIN_DISPLAY_FONT_SIZE (8px) / ROOT_FONT_SIZE (16), the smallest
+          # rem value; max 200 is MAX_DISPLAY_FONT_SIZE in px.
+          min: 0.5
+          max: 200
+
+    # Page title font size - large screen.
+    typography__title_font_size_lg:
+      type: float
+      label: 'Page title font size - large screen'
+      default_value: 36.0
+      constraints:
+        Range:
+          # Spans both units (see typography__base_size_value): min 0.5 is
+          # MIN_DISPLAY_FONT_SIZE (8px) / ROOT_FONT_SIZE (16), the smallest
+          # rem value; max 200 is MAX_DISPLAY_FONT_SIZE in px.
+          min: 0.5
+          max: 200
+
+    # Page title font size unit (px or rem).
+    typography__title_unit:
+      type: string
+      label: 'Page title font size unit'
+      default_value: 'px'
+      constraints:
+        Choice:
+          choices:
+            - 'px'
+            - 'rem'
+
+    # Fluid scale auto mode for global typography (h1-h6, spacing).
+    typography__fluid_auto_on:
+      type: boolean
+      label: 'Auto-derive typography from fluid scale'
+      default_value: true
+
+    # Fluid auto mode for site name font size.
+    typography__site_name_auto_on:
+      type: boolean
+      label: 'Auto-derive site name font size from fluid scale'
+      default_value: true
+
+    # Fluid auto mode for page title font size.
+    typography__title_auto_on:
+      type: boolean
+      label: 'Auto-derive page title font size from fluid scale'
+      default_value: true
+
+    # Node date format.
+    # Dynamic: validated against installed date format entities.
+    typography__date_format:
+      type: string
+      label: 'Node date format'
+      default_value: 'apex_date_l'

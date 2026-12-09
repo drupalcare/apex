@@ -1,0 +1,56 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for apex_schemes module.
+ *
+ * There is no hook_install(): every style sheet is written on demand
+ * (YamlColorSchemeProvider for the predefined schemes,
+ * CustomSchemeCssGenerator for the custom ones).
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Deletes the generated style sheets this module owns, matched the way they
+ * are written.
+ *
+ * `public://apex/` itself is not removed: it is shared with the rest of the
+ * suite (region-colors.css and friends). Only the subdirectory this module
+ * owns, and the custom- prefix it owns by name, are deleted.
+ */
+function apex_schemes_uninstall(): void {
+  /** @var \Drupal\Core\File\FileSystemInterface $fileSystem */
+  $fileSystem = \Drupal::service('file_system');
+
+  // Predefined schemes: YamlColorSchemeProvider::CSS_OUTPUT_DIR is this
+  // module's alone, so the whole directory goes. deleteRecursive() returns
+  // TRUE for a path that does not exist, so no is_dir() guard is needed.
+  $fileSystem->deleteRecursive('public://apex/schemes');
+
+  // Custom schemes: ColorScheme::getCssUri() writes
+  // `public://apex/custom-{id}--{mode}--{ground}.css` beside other modules'
+  // files, so these are matched by name (the pattern CustomSchemeCssGenerator
+  // prunes with). scanDirectory() throws NotRegularDirectoryException on a
+  // missing directory (FileSystem.php:664), hence the guard.
+  if (is_dir('public://apex')) {
+    $found = $fileSystem->scanDirectory(
+      'public://apex',
+      '/^custom-.*\.css$/',
+      ['recurse' => FALSE],
+    );
+    foreach (array_keys($found) as $uri) {
+      $fileSystem->delete($uri);
+    }
+  }
+
+  // The AI image upload directory, created by core on first upload
+  // (ManagedFile::valueCallback prepares #upload_location).
+  $fileSystem->deleteRecursive('public://apex_scheme_ai');
+
+  // The garbage collector's record of unused style sheets
+  // (SchemeFileGarbageCollector::STATE_KEY); its files are gone above.
+  \Drupal::state()->delete('apex_schemes.unused_stylesheets');
+}

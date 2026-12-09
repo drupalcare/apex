@@ -1,0 +1,18 @@
+# Midnight Garden -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in midnight-garden--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: midnight-garden--light-dark
+name: 'Midnight Garden'
+category: midnight-and-twilight-themes
+mode: mixed
+description: 'A light garden page with midnight blue chrome and green highlights.'
+palette:
+  primary: '#3164ca'
+  secondary: '#50a440'
+  accent: '#1d3b78'
+  ink_light: '#fcfdfe'
+  ink_dark: '#060c18'

@@ -1,0 +1,162 @@
+/**
+ * @file
+ * apex_social:icons SDC styles.
+ *
+ * Container, platform-token and list rules. Per-icon link / SVG rules live
+ * in components/icon/icon.css; feature variants live in css/features/ as
+ * separate libraries attached from SocialIconsBlock::build().
+ *
+ * Color system, scoped to the icons' own wrapper:
+ *   - Each SVG path uses var(--apex-social-{platform}); custom icons use
+ *     var(--apex-social-custom).
+ *   - Per-platform defaults sit on the wrapper's brand-mode class, not
+ *     :root.
+ *   - .apex-social--custom-color (color_mode=custom) overrides every icon in
+ *     the same wrapper, so two blocks on one page can differ.
+ *   - The selector names both consumers: apex_share reuses this palette via
+ *     a library dependency and its wrapper carries `apex-share--brand`.
+ */
+
+@layer apex.components {
+
+/* Brand-mode defaults, on the wrapper of each consumer. */
+.apex-social--brand-colors,
+.apex-share--brand {
+  --apex-social-facebook: #1877f2;
+  /* X, Threads and TikTok are black brands, which vanish on a dark region.
+     Their guidelines allow the inverse (white) logo there, so they take the
+     region's own text color: near black on a light region, light on a dark
+     one, and always contrast-fitted to that region's ground by the scheme.
+     The SVGs are unchanged. */
+  --apex-social-twitter: var(--r-text);
+  --apex-social-bluesky: #0085ff;
+  --apex-social-pinterest: #bd081c;
+  --apex-social-linkedin: #0a66c2;
+  --apex-social-instagram: #c32aa3;
+  --apex-social-youtube: #f00;
+  --apex-social-mastodon: #6364ff;
+  --apex-social-reddit: #ff4500;
+  --apex-social-whatsapp: #25d366;
+  --apex-social-telegram: #24a1de;
+  --apex-social-snapchat: #fffc00;
+  --apex-social-threads: var(--r-text);
+  --apex-social-tiktok: var(--r-text);
+  --apex-social-drupal: #0678be;
+  --apex-social-rss: #f4b459;
+  --apex-social-email: #0678be;
+
+  /* Custom icon default; can be overridden per-icon via inline --apex-social-custom. */
+  --apex-social-custom: #1877f2;
+
+  /*
+   * Knock-out color for the `solid` fill, where the tile carries the brand
+   * color. Black or white per platform, chosen by WCAG relative luminance of
+   * its brand color; the ratios below are the result (worst case 4.73:1).
+   */
+  --apex-social-facebook-glyph: #000;      /* 4.96:1 */
+  /* The knock-out is the region ground, the pair the scheme fits. */
+  --apex-social-twitter-glyph: var(--r-background);
+  --apex-social-bluesky-glyph: #000;       /* 5.80:1 */
+  --apex-social-pinterest-glyph: #fff;     /* 6.53:1 */
+  --apex-social-linkedin-glyph: #fff;      /* 5.69:1 */
+  --apex-social-instagram-glyph: #fff;     /* 5.02:1 */
+  --apex-social-youtube-glyph: #000;       /* 5.25:1 */
+  --apex-social-mastodon-glyph: #000;      /* 4.80:1 */
+  --apex-social-reddit-glyph: #000;        /* 6.10:1 */
+  --apex-social-whatsapp-glyph: #000;      /* 10.59:1 */
+  --apex-social-telegram-glyph: #000;      /* 7.23:1 */
+  --apex-social-snapchat-glyph: #000;      /* 19.18:1 */
+  --apex-social-threads-glyph: var(--r-background);
+  --apex-social-tiktok-glyph: var(--r-background);
+  --apex-social-drupal-glyph: #fff;        /* 4.73:1 */
+  --apex-social-rss-glyph: #000;           /* 11.52:1 */
+  --apex-social-email-glyph: #fff;         /* 4.73:1 */
+  --apex-social-custom-glyph: #000;        /* 4.96:1 */
+}
+
+/*
+ * Custom-color mode: when color_mode=custom, ALL platform variables
+ * resolve to the single --apex-social-override value set inline on the
+ * <ul>. Individual SVG paths continue to reference
+ * var(--apex-social-{platform}) unchanged; this cascade re-points them.
+ */
+.apex-social--custom-color {
+  --apex-social-facebook: var(--apex-social-override, currentcolor);
+  --apex-social-twitter: var(--apex-social-override, currentcolor);
+  --apex-social-bluesky: var(--apex-social-override, currentcolor);
+  --apex-social-pinterest: var(--apex-social-override, currentcolor);
+  --apex-social-linkedin: var(--apex-social-override, currentcolor);
+  --apex-social-instagram: var(--apex-social-override, currentcolor);
+  --apex-social-youtube: var(--apex-social-override, currentcolor);
+  --apex-social-mastodon: var(--apex-social-override, currentcolor);
+  --apex-social-reddit: var(--apex-social-override, currentcolor);
+  --apex-social-whatsapp: var(--apex-social-override, currentcolor);
+  --apex-social-telegram: var(--apex-social-override, currentcolor);
+  --apex-social-snapchat: var(--apex-social-override, currentcolor);
+  --apex-social-threads: var(--apex-social-override, currentcolor);
+  --apex-social-tiktok: var(--apex-social-override, currentcolor);
+  --apex-social-drupal: var(--apex-social-override, currentcolor);
+  --apex-social-rss: var(--apex-social-override, currentcolor);
+  --apex-social-email: var(--apex-social-override, currentcolor);
+  --apex-social-custom: var(--apex-social-override, currentcolor);
+}
+
+/*
+ * Container - the <ul> carries both .apex-social (container token scope)
+ * and .apex-social__list (flex list). Inline custom properties come from
+ * the SDC Twig: --apex-social-icon-size, --apex-social-gap,
+ * [--apex-social-override].
+ */
+.apex-social {
+  --apex-social-transition: var(--apex-transition);
+  /* The icon shape, read by the icon and (when it is the whole button) the
+     link, so a glow and focus ring take the icon's shape. Circle by
+     default; each apex-social-shape-*.css sets its own. */
+  --apex-social-radius: 50%;
+  /* How far the chosen hover effect paints beyond an icon; each
+     apex-social-hover-*.css sets its own. The list keeps that much room so no
+     effect is cut off at an edge. The default covers scale and bounce
+     (scale 1.15 with an overshoot, about 6px per side at the large size). */
+  --apex-social-hover-reach: var(--apex-space-2xs);
+  --apex-social-focus-ring: var(--apex-focus-ring-width) solid var(--r-text, CanvasText);
+  --apex-social-focus-offset: var(--apex-focus-ring-offset);
+
+  display: block;
+}
+
+.apex-social__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apex-social-gap, 0.75rem);
+  margin: 0;
+  padding: var(--apex-social-hover-reach);
+  list-style: none;
+}
+
+.apex-social__item {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Per-icon link transitions handled in components/icon/icon.css. */
+}
+
+@media (prefers-contrast: more) {
+  /* Per-icon link focus outline handled in components/icon/icon.css. */
+}
+
+@media (forced-colors: active) {
+  /* Per-icon link rules handled in components/icon/icon.css. */
+}
+
+@media print {
+  .apex-social {
+    display: none;
+  }
+}
+
+} /* end @layer apex.components */

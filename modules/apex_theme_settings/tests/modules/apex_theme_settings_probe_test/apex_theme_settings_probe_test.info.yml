@@ -1,0 +1,8 @@
+name: 'APEX Theme Settings probe keys (test)'
+type: module
+description: 'Test-only. Declares schema for the probe keys ThemeSettingsFormPipelineTest plants in apex_theme.settings, so strict config schema can stay on.'
+package: 'APEX Testing'
+hidden: true
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - apex:apex_theme_settings

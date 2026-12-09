@@ -1,0 +1,67 @@
+# Schema for apex_display theme settings.
+
+apex_apex_display.theme_settings:
+  type: mapping
+  mapping:
+    # Region visibility: Top container.
+    # 0 = always show, 1 = homepage only, 2 = all pages except home.
+    display__top_visibility:
+      type: integer
+      label: 'Top container visibility'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 2
+
+    # Region visibility: Bottom container.
+    display__bottom_visibility:
+      type: integer
+      label: 'Bottom container visibility'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 2
+
+    # Region visibility: Footer container.
+    display__footer_visibility:
+      type: integer
+      label: 'Footer container visibility'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 2
+
+    # Region visibility: Highlight region.
+    display__highlight_visibility:
+      type: integer
+      label: 'Highlight region visibility'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 2
+
+    # Region visibility: Hero region.
+    display__hero_visibility:
+      type: integer
+      label: 'Hero region visibility'
+      default_value: 0
+      constraints:
+        Range:
+          min: 0
+          max: 2
+
+    # Feature: File extension classes.
+    display__file_extensions_on:
+      type: boolean
+      label: 'Enable file extension CSS classes'
+      default_value: false
+
+    # Feature: Clickable image detection.
+    display__clickable_images_on:
+      type: boolean
+      label: 'Enable clickable image detection'
+      default_value: false

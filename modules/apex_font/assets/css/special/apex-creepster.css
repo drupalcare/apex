@@ -1,0 +1,20 @@
+/**
+ * @file
+ * creepster - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Creepster';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.creepster {
+  font-family: Creepster, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

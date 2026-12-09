@@ -1,0 +1,62 @@
+{#
+/**
+ * @file
+ * apex_widgets:frame: a text picture of a software screen.
+ *
+ * One <figure>. The title bar is decoration (aria-hidden) and its three dots
+ * are CSS, not markup. The search text, chips, buttons and status are plain
+ * text: they picture a product, so none is a link, a button or a form
+ * control, and none is focusable. The record is a real <dl>; the caption is
+ * the figcaption and names the figure. Nothing renders without record rows
+ * (Emptiness Guards). No font-size or line-height (plan D6).
+ *
+ * @see frame.component.yml
+ */
+#}
+{% if record is not empty %}
+  {% if styled %}
+    {{ attach_library('apex_widgets/frame') }}
+  {% endif %}
+  <figure{{ attributes.addClass('apex-wg-frame') }}>
+    {% if label %}
+      <div class="apex-wg-frame__chrome" aria-hidden="true">{{ label }}</div>
+    {% endif %}
+    <div class="apex-wg-frame__ui">
+      {% if query or chips or actions %}
+        <div class="apex-wg-frame__bar">
+          {% if query %}
+            <span class="apex-wg-frame__query">{{ query }}</span>
+          {% endif %}
+          {% if chips %}
+            <ul class="apex-wg-frame__chips">
+              {% for chip in chips %}
+                <li class="apex-wg-frame__chip">{{ chip }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if actions %}
+            <ul class="apex-wg-frame__actions">
+              {% for action in actions %}
+                <li class="apex-wg-frame__action">{{ action }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+      <div class="apex-wg-frame__run">
+        {% if status %}
+          <p class="apex-wg-frame__status">{{ status }}</p>
+        {% endif %}
+        <dl class="apex-wg-frame__record">
+          {% for row in record %}
+            <dt class="apex-wg-frame__term">{{ row.term }}</dt>
+            <dd class="apex-wg-frame__value">{{ row.description|nl2br }}</dd>
+          {% endfor %}
+        </dl>
+      </div>
+    </div>
+    {% if caption %}
+      <figcaption class="apex-wg-frame__caption">{{ caption|nl2br }}</figcaption>
+    {% endif %}
+  </figure>
+{% endif %}

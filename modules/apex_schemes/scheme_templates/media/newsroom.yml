@@ -1,0 +1,24 @@
+# Newsroom — media
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: newsroom
+name: 'Newsroom'
+category: media
+description: |
+  Russet headings, blue links and a gold button.
+
+curator:
+  palette:
+    primary:       '#901117'   # russet — headings, ground tint
+    secondary:     '#286cab'   # blue — links
+    accent:        '#bd9121'   # gold — buttons
+    ink_light:     '#f8ebea'   # ink on dark grounds
+    ink_dark:      '#221716'   # ink on light grounds
+
+  tags:
+    mood: ['urgent', 'plain']
+    style: ['editorial']
+    saturation: ['vibrant']
+    use_case: ['news', 'daily']

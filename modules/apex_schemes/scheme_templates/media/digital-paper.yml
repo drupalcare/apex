@@ -1,0 +1,24 @@
+# Digital Paper — media
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: digital-paper
+name: 'Digital Paper'
+category: media
+description: |
+  Deep indigo headings, teal links and a terracotta button.
+
+curator:
+  palette:
+    primary:       '#1c3c6b'   # deep indigo — headings, ground tint
+    secondary:     '#009496'   # teal — links
+    accent:        '#d73431'   # terracotta — buttons
+    ink_light:     '#e9eff8'   # ink on dark grounds
+    ink_dark:      '#151b23'   # ink on light grounds
+
+  tags:
+    mood: ['crisp', 'readable']
+    style: ['editorial']
+    saturation: ['balanced']
+    use_case: ['digital-news', 'wire']

@@ -1,0 +1,20 @@
+/**
+ * @file
+ * berkshire-swash - Site Name Font.
+ *
+ * Overrides --apex-font-site-name variable.
+ * Applied to site branding text.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-site-name: 'Berkshire Swash';
+  --apex-font-site-name-fallback: serif;
+}
+
+/* Utility class for manual application */
+.berkshire-swash {
+  font-family: 'Berkshire Swash', var(--apex-font-site-name-fallback, serif);
+}
+
+} /* end @layer apex.base */

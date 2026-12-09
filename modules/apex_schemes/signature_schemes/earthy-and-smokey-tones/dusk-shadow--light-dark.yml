@@ -1,0 +1,18 @@
+# Dusk Shadow -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in dusk-shadow--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: dusk-shadow--light-dark
+name: 'Dusk Shadow'
+category: earthy-and-smokey-tones
+mode: mixed
+description: 'Warm taupe shadows bracketing a light page, dusk at the top and bottom.'
+palette:
+  primary: '#616161'
+  secondary: '#363635'
+  accent: '#b6b6b4'
+  ink_light: '#f6f6f6'
+  ink_dark: '#2b2b2b'

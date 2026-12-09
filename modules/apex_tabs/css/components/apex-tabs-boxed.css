@@ -1,0 +1,74 @@
+/**
+ * @file
+ * APEX Tab Style: Boxed - Bordered box with connected active tab.
+ *
+ * Traditional browser-tab appearance. Active tab connects to the
+ * content area by hiding the bottom border.
+ *
+ * @package apex_tabs
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.apex-page .tabs.apex-tabs--boxed {
+  border-block-end: var(--apex-border-thin) solid var(--r-border, CanvasText);
+}
+
+.apex-page .tabs.apex-tabs--boxed > li > a {
+  border: var(--apex-border-thin) solid transparent;
+  border-block-end: none;
+  border-radius: var(--apex-tabs-border-radius) var(--apex-tabs-border-radius) 0 0;
+  background: transparent;
+  color: var(--apex-tab-color);
+  margin-block-end: calc(-1 * var(--apex-border-thin));
+  transition: background-color var(--apex-duration-fast) var(--apex-ease-out);
+}
+
+.apex-page .tabs.apex-tabs--boxed > li > a:where(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--apex-tab-color) 8%, var(--r-background, Canvas) 92%);
+}
+
+.apex-page .tabs.apex-tabs--boxed > li.is-active > a {
+  background: var(--r-background, Canvas);
+  border-color: var(--apex-tab-color);
+  border-block-end-color: var(--r-background, Canvas);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: High Contrast
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .tabs.apex-tabs--boxed > li > a {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page .tabs.apex-tabs--boxed > li.is-active > a {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page .tabs.apex-tabs--boxed {
+    border-block-end-color: CanvasText;
+  }
+
+  .apex-page .tabs.apex-tabs--boxed > li > a {
+    color: LinkText;
+  }
+
+  .apex-page .tabs.apex-tabs--boxed > li.is-active > a {
+    background: Canvas;
+    border-color: CanvasText;
+    border-block-end-color: Canvas;
+  }
+}
+
+@media print {
+  .apex-page .tabs.apex-tabs--boxed > li > a {
+    transition: none;
+    border-color: var(--apex-print-border);
+  }
+}

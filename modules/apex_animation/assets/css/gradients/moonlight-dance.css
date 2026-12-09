@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Moonlight Dance gradient animation.
+ *
+ * Green nature palette.
+ */
+
+.animate-apex-moonlight-dance,
+body.animate-site-moonlight-dance a.site-name-link,
+body.animate-title-moonlight-dance #apex-page .title-text,
+body.animate-title-moonlight-dance #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #8db600, #6bc026, #27a64c, #009688, #0085a1, #0077b3, #0085a1, #009688, #27a64c, #6bc026, #8db600);
+}

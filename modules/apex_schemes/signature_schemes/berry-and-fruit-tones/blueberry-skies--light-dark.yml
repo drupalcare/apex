@@ -1,0 +1,18 @@
+# Blueberry Skies -- a signature scheme.
+#
+# Ported by hand from the maintainer's Solo design of the same name. The
+# palette below is what the picker draws its five swatches from; the design
+# itself lives in blueberry-skies--light-dark.css beside this file.
+#
+# Polarity is mixed, using APEX's own vocabulary (SchemeMode).
+id: blueberry-skies--light-dark
+name: 'Blueberry Skies'
+category: berry-and-fruit-tones
+mode: mixed
+description: 'A bright Bayern-blue masthead over a near-white page, closing on an almost-black footer.'
+palette:
+  primary: '#0066b2'
+  secondary: '#85725f'
+  accent: '#008df6'
+  ink_light: '#f6fbff'
+  ink_dark: '#2c261f'

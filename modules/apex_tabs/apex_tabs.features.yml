@@ -1,0 +1,14 @@
+category: components_and_content_styling
+docs: 'https://docs.flashwebcenter.com/apex-theme/menus-blocks-and-components'
+features:
+  - id: tab_styles
+    label: 'Tab styles'
+    description: 'Choose a visual style for the primary and secondary local task tabs.'
+    settings: [tabs__style_value, tabs__secondary_style_value]
+  - id: tab_alignment
+    label: 'Tab alignment'
+    description: 'Aligns the tab list to the start, center or end.'
+    settings: [tabs__align_value]
+  - id: tab_type_icons
+    label: 'Per-tab-type icons and colors'
+    description: 'Gives each kind of tab, such as View or Edit, its own icon and color.'

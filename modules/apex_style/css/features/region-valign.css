@@ -1,0 +1,61 @@
+/**
+ * @file
+ * Region vertical alignment feature.
+ *
+ * Provides center and end (bottom) vertical alignment options for region slots
+ * within grouped containers. Uses align-self on the grid child (.apex-region-slot)
+ * so the region positions itself within the CSS Grid row.
+ * Loaded only when a non-default vertical alignment is configured. No
+ * breakpoint: align-self has no effect once the grid collapses to one column.
+ *
+ * BEM: .apex-style-region-valign--[center|end]
+ * Applied to: .apex-region-slot elements (outer grid child) via preprocess variables.
+ *
+ * @package Drupal\apex_style
+ */
+
+/* ==========================================================================
+   APEX Style: Region Vertical Alignment
+   Pattern: .apex-style-region-valign--[modifier]
+   ========================================================================== */
+
+/* Center vertical alignment. */
+#apex-page .apex-region-slot.apex-style-region-valign--center {
+  align-self: center;
+}
+
+/* End (bottom) vertical alignment. */
+#apex-page .apex-region-slot.apex-style-region-valign--end {
+  align-self: end;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: High contrast.
+   -------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  /* No contrast-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Forced colors (Windows High Contrast).
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  /* No color-dependent styles in this file. */
+}
+
+/* --------------------------------------------------------------------------
+   Print: Reset vertical alignment to stretch - regions stack naturally.
+   -------------------------------------------------------------------------- */
+@media print {
+  #apex-page .apex-region-slot.apex-style-region-valign--center,
+  #apex-page .apex-region-slot.apex-style-region-valign--end {
+    align-self: stretch;
+  }
+}

@@ -1,0 +1,126 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Scheme picker
+description: |
+  Theme-settings color-scheme picker. Renders a radio grid of predefined
+  color schemes grouped by category, with a single text search above the
+  list.
+
+  Entry point: rendered by SchemePicker FormElement plugin via
+  ColorSchemeFormBuilder::buildColorSchemesSection(). The plugin's
+  processElement() callback wraps this SDC in a Form API render child
+  with `#theme_wrappers => ['form_element']` so the picker still
+  participates in valueCallback + form submission.
+
+  Page mode and Region backgrounds are NOT props of this component and
+  are not built by it: they are Form API selects built by the shared
+  services (apex_schemes.mode_options, apex_schemes.ground_set_options)
+  so the scheme create form renders the identical pair. They arrive
+  rendered by SchemePicker as SIBLINGS of this component, above it, so
+  they sit at the top of the section instead of below fifty schemes.
+
+  They cannot be passed in as a slot, and the reason is worth writing
+  down: ComponentElement turns every child of a component element into a
+  slot, and FormBuilder::doBuildForm() walks Element::children() only --
+  which skips every '#'-prefixed key. A form element reached through
+  #slots therefore never gets a #name and never has its value
+  extracted, so it renders and silently does not submit.
+
+  Page mode previously lived here as a pill row that both filtered the
+  list and wrote the schemes__mode setting -- one control with two
+  meanings, which is the thing not to go back to.
+
+  Client-side JS (picker.js, bundled via libraryOverrides) handles the
+  search only.
+status: experimental
+
+props:
+  type: object
+  required:
+    - grouped_schemes
+    - selected
+    - picker_name
+    - picker_id
+    - list_id
+    - search_input_id
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Extra attributes on the root <div>.
+
+    grouped_schemes:
+      type: array
+      title: Schemes grouped by category
+      description: |
+        Array of `{label, schemes: [...], is_signature}` from
+        ColorSchemeFormBuilder::groupSchemesForPicker(). Each scheme
+        entry has {id, name, category, kind, palette, description_line,
+        color_tags, contrast_level, polarity, curator_tags,
+        search_text, swatches}.
+
+        `is_signature` marks the one group holding the hand-made schemes.
+        It is not an eleventh category: those schemes are finished
+        stylesheets, and Page mode and Region backgrounds -- which decide
+        how a GENERATED scheme is rendered -- do not apply to them. The
+        template uses it for a modifier class and an explanatory note, and
+        it is why that group is pinned first in CATEGORY_ORDER.
+
+        `kind` is the scheme's type -- `predefined`, `custom` or
+        `signature` -- carried per row so picker.js can gray those two
+        selects the moment a signature is chosen, without asking the
+        server. The real enforcement is server-side: a disabled select is
+        a courtesy, not a boundary.
+
+    selected:
+      type: string
+      title: Currently selected scheme id
+      description: |
+        Machine name of the active scheme (matches schemes__active
+        theme setting). Controls which radio is checked initially.
+
+    picker_name:
+      type: string
+      title: Form element name for the radio group
+      default: schemes__active
+
+    picker_id:
+      type: string
+      title: DOM id for the <div> root
+      description: |
+        Unique id from Html::getUniqueId('apex-scheme-picker'),
+        generated in SchemePicker::processElement().
+
+    list_id:
+      type: string
+      title: DOM id for the scheme list
+      description: |
+        Unique id for <div role="radiogroup"> referenced by the
+        search input's aria-controls attribute.
+
+    allow_clear:
+      type: boolean
+      title: Offer "Clear Scheme selection"
+      default: true
+      description: |
+        The way back to no scheme, and the note that explains it. Off where
+        a scheme is required (the color scheme rule form), from the
+        SchemePicker element's `#allow_clear`.
+
+    search_input_id:
+      type: string
+      title: DOM id for the search input
+      description: |
+        Unique id for the <input type="search"> referenced by its
+        <label for="...">.
+
+libraryOverrides:
+  js:
+    picker.js: {}
+  dependencies:
+    - apex/region-properties
+    - core/drupal
+    - core/once
+    # Reads --apex-admin-border/-danger/-accent/-border-*/-radius-*/-duration-*
+    # (pre-existing gap, B7-E).
+    - apex/admin-tokens

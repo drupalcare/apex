@@ -1,0 +1,20 @@
+/**
+ * @file
+ * exo-2 - Global Site Font.
+ *
+ * Overrides --apex-font-global variable.
+ * Applied to body, inherits to all elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-global: 'Exo 2';
+  --apex-font-global-fallback: sans-serif;
+}
+
+/* Utility class for manual application */
+.exo-2 {
+  font-family: 'Exo 2', var(--apex-font-global-fallback, sans-serif);
+}
+
+} /* end @layer apex.base */

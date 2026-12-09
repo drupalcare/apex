@@ -1,0 +1,78 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_caption
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_head_label
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_head_value
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_items
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_layout
+    - field.field.paragraph.wg_bars_bundle.wg_content_bars_source
+    - paragraphs.paragraphs_type.wg_bars_bundle
+  module:
+    - apex_widgets
+    - options
+    - text
+  enforced:
+    module:
+      - apex_widgets
+id: paragraph.wg_bars_bundle.default
+targetEntityType: paragraph
+bundle: wg_bars_bundle
+mode: default
+content:
+  wg_content_bars_caption:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_bars_layout:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_bars_head_label:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 30
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_bars_head_value:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 30
+      placeholder: ''
+    third_party_settings: {  }
+  wg_content_bars_items:
+    type: wg_figure_default
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  wg_content_bars_source:
+    type: text_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

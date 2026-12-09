@@ -1,0 +1,88 @@
+/**
+ * @file
+ * APEX Share - Lift hover effect.
+ *
+ * Translates the button upward and adds a shadow on hover/focus.
+ *
+ * BEM: .apex-share--hover-lift
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+/* The lift distance plus its small shadow. */
+/* Two classes: outranks the default on .apex-share whatever the load order. */
+.apex-share.apex-share--hover-lift {
+  --apex-share-hover-reach: var(--apex-space-2xs);
+}
+
+
+/* ==========================================================================
+   Lift Hover
+   ========================================================================== */
+
+.apex-share--hover-lift .apex-share__link {
+  transition: transform var(--apex-transition-slow),
+              opacity var(--apex-share-transition),
+              box-shadow var(--apex-transition-slow);
+}
+
+.apex-share--hover-lift .apex-share__link:hover,
+.apex-share--hover-lift .apex-share__link:focus-visible {
+  transform: translateY(calc(-1 * var(--apex-space-3xs)));
+  box-shadow: var(--apex-shadow-sm);
+}
+
+.apex-share--hover-lift .apex-share__link:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--hover-lift .apex-share__link {
+    transition: none;
+  }
+
+  .apex-share--hover-lift .apex-share__link:hover,
+  .apex-share--hover-lift .apex-share__link:focus-visible {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--hover-lift .apex-share__link:hover,
+  .apex-share--hover-lift .apex-share__link:focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--hover-lift .apex-share__link:hover,
+  .apex-share--hover-lift .apex-share__link:focus-visible {
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--hover-lift .apex-share__link {
+    transform: none;
+    box-shadow: none;
+  }
+}
+} /* end @layer apex.components */

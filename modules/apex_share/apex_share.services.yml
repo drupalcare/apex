@@ -1,0 +1,75 @@
+services:
+  apex_share.share.link_builder:
+    class: Drupal\apex_share\Service\Share\ShareLinkBuilder
+    arguments:
+      - '@apex_social.platform.registry'
+      - '@theme.manager'
+      - '@extension.path.resolver'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Interface alias for autowiring (required for OOP hooks).
+  Drupal\apex_share\Service\Share\ShareLinkBuilderInterface: '@apex_share.share.link_builder'
+
+  apex_share.share.feature_library_builder:
+    class: Drupal\apex_share\Service\Share\ShareFeatureLibraryBuilder
+
+  # Interface alias for autowiring.
+  Drupal\apex_share\Service\Share\ShareFeatureLibraryBuilderInterface: '@apex_share.share.feature_library_builder'
+
+  # Page-level CSS a fixed bar needs; attached by ShareRenderer with the bar.
+  apex_share.share.fixed_layout_css:
+    class: Drupal\apex_share\Service\Share\ShareFixedLayoutCss
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Interface alias for autowiring.
+  Drupal\apex_share\Service\Share\ShareFixedLayoutCssInterface: '@apex_share.share.fixed_layout_css'
+
+  # Builds the apex_share:bar render array for the pseudo-field and block.
+  apex_share.renderer:
+    class: Drupal\apex_share\Service\Share\ShareRenderer
+    arguments:
+      - '@apex_share.share.link_builder'
+      - '@apex_share.share.feature_library_builder'
+      - '@theme.manager'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.security.css_color_sanitizer'
+      - '@apex_share.share.fixed_layout_css'
+      - '@apex.css.inline_injector'
+
+  # Interface alias for autowiring.
+  Drupal\apex_share\Service\Share\ShareRendererInterface: '@apex_share.renderer'
+
+  # Resolves (url, title, cacheTags) for the current route; skips admin and
+  # non-HTML routes.
+  apex_share.context_resolver:
+    class: Drupal\apex_share\Service\Share\ShareContextResolver
+    arguments:
+      - '@current_route_match'
+      - '@request_stack'
+      - '@title_resolver'
+
+  # Interface alias for autowiring.
+  Drupal\apex_share\Service\Share\ShareContextResolverInterface: '@apex_share.context_resolver'
+
+  # Theme settings form subscriber — adds share button options to the form.
+  apex_share.theme_settings_subscriber:
+    class: Drupal\apex_share\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_share.share.link_builder'
+      - '@entity_type.manager'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.schema_bound_resolver'
+      - '@apex.form.color_field_builder'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Feature Registry provider; collected through the apex.feature_provider tag.
+  apex_share.feature_provider:
+    class: Drupal\apex_share\Feature\ApexShareFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

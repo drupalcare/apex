@@ -1,0 +1,20 @@
+/**
+ * @file
+ * prosto-one - Heading Font.
+ *
+ * Overrides --apex-font-heading variable.
+ * Applied to h1, h2, h3 elements.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-heading: 'Prosto One';
+  --apex-font-heading-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.prosto-one {
+  font-family: 'Prosto One', var(--apex-font-heading-fallback, cursive);
+}
+
+} /* end @layer apex.base */

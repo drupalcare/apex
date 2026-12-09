@@ -1,0 +1,13 @@
+name: 'APEX Schemes'
+type: module
+description: 'Provides conditional color scheme rules for APEX theme. Apply different color schemes based on content type, taxonomy, path, and other conditions.'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+package: APEX
+dependencies:
+  - apex:apex
+  - apex:apex_color
+  - apex:apex_theme_settings
+  - drupal:file
+
+configure: entity.color_scheme_rule.collection

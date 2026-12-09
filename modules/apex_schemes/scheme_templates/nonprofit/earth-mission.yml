@@ -1,0 +1,24 @@
+# Earth Mission — nonprofit
+# Five colors only; the two dropdowns decide the 32 region backgrounds.
+# Ink lightness is a resting value; the engine solves it per region ground.
+
+schema_version: 3
+id: earth-mission
+name: 'Earth Mission'
+category: nonprofit
+description: |
+  Forest green headings, amber links and a coral button.
+
+curator:
+  palette:
+    primary:       '#29612d'   # forest green — headings, ground tint
+    secondary:     '#d18e46'   # amber — links
+    accent:        '#ce514d'   # coral — buttons
+    ink_light:     '#e9f1e9'   # ink on dark grounds
+    ink_dark:      '#151d15'   # ink on light grounds
+
+  tags:
+    mood: ['grounded', 'hopeful']
+    style: ['natural']
+    saturation: ['balanced']
+    use_case: ['environment', 'conservation']

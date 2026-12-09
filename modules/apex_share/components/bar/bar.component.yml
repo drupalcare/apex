@@ -1,0 +1,155 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Share bar
+description: |
+  Node-level share bar. Renders <nav class="apex-share apex-share--
+  {size} apex-share--{style} apex-share--position-{position} …"
+  data-apex-share-*> containing: an optional heading, a <ul> of
+  platform buttons (apex_share:button SDC) + optional inline utility
+  buttons (more-toggle, separator, copy-link, web-share, print,
+  qrcode), and an optional QR dialog.
+
+  Utility buttons and the QR dialog stay INLINE in this SDC's Twig
+  (not nested SDCs). They have unique JS bindings and icon markup
+  that doesn't justify component overhead — see post-review decision
+  in docs/architecture/sdc-migration/apex_share_bar.md.
+
+  Feature libraries (18 total variants across position/shape/fill/
+  hover/entrance/tooltip/separator/scroll-toggle/more-toggle/print/
+  qrcode) are attached via `#attached['library']` by
+  ShareNodeRenderer — NOT via a component prop. The base
+  `apex_share/share` library (which carries apex-share.js for the
+  copy + web-share behaviors) is part of the same attached list.
+
+  Per-platform button rendering is delegated to apex_share:button SDC
+  (wave 3). aria-label is composed in-loop from link.is_email /
+  link.new_tab / link.label.
+status: experimental
+
+props:
+  type: object
+  required:
+    - links
+    - size
+    - style
+    - position
+    - shape
+    - fill
+    - hover
+    - entrance
+  properties:
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: Extra wrapper attributes on the <nav>.
+
+    links:
+      type: array
+      title: Platform link data
+      description: |
+        Array from ShareLinkBuilder::buildShareLinks(). Each entry:
+        {platform, url, label, svg, color, is_email, new_tab}. SVGs
+        pre-sanitized upstream.
+
+    size:
+      type: string
+      enum: [small, medium, large]
+      default: medium
+
+    style:
+      type: string
+      enum: [icon_only, icon_label, label_only]
+      default: icon_only
+
+    color_mode:
+      type: string
+      enum: [brand, custom]
+      default: brand
+
+    custom_color:
+      type: [string, 'null']
+      description: |
+        Hex color; overrides all platform vars when color_mode=custom
+        via --apex-social-override. Null in brand mode.
+
+    heading:
+      type: [string, 'null']
+      description: Optional heading rendered as <span class="apex-share__heading"> above the list.
+
+    position:
+      type: string
+      enum: [inline, float_left, float_right, bottom_bar]
+      default: inline
+
+    shape:
+      type: string
+      enum: [circle, rounded, square, pill]
+      default: circle
+
+    fill:
+      type: string
+      enum: [none, solid, outline]
+      default: none
+
+    hover:
+      type: string
+      enum: [scale, bounce, lift, glow]
+      default: scale
+
+    entrance:
+      type: string
+      enum: [none, fade, slide]
+      default: none
+
+    tooltip:
+      type: boolean
+      default: false
+
+    separator:
+      type: boolean
+      default: false
+
+    copy_link:
+      type: boolean
+      default: true
+
+    web_share:
+      type: boolean
+      default: true
+
+    print:
+      type: boolean
+      default: false
+
+    qrcode:
+      type: boolean
+      default: false
+
+    scroll_toggle:
+      type: boolean
+      default: false
+
+    more_toggle:
+      type: boolean
+      default: false
+      description: Auto-true for float positions; false for inline/bottom-bar.
+
+    visible_count:
+      type: integer
+      default: 5
+      description: |
+        Max visible platform buttons before more-toggle overflow kicks
+        in. Only applies when more_toggle=true AND links|length >
+        visible_count.
+
+    page_url:
+      type: [string, 'null']
+      description: Canonical URL used by copy-link, web-share, qrcode.
+
+    page_title:
+      type: [string, 'null']
+      description: Title used by web-share.
+
+libraryOverrides:
+  dependencies:
+    - apex/region-properties

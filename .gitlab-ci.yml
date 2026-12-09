@@ -1,0 +1,99 @@
+################################################################################
+# GitLab CI for the APEX Design System on drupal.org.
+#
+# The gates must run for someone who is not on this machine, without the
+# harness's vendor/, rulesets and PHPStan baseline.
+#
+# The shape follows commerce 3.0.x, webform 6.3.x and search_api 8.x-1.x: the
+# same three upstream includes, no literal template ref, no PHP or core
+# version, and no phpcs or phpstan command override (the upstream jobs find
+# phpcs.xml and phpstan.neon at the project root, and this project ships both).
+# https://www.drupal.org/docs/develop/git/using-gitlab-to-contribute-to-drupal/gitlab-ci
+################################################################################
+
+include:
+  - project: $_GITLAB_TEMPLATES_REPO
+    ref: $_GITLAB_TEMPLATES_REF
+    file:
+      - '/includes/include.drupalci.main.yml'
+      - '/includes/include.drupalci.variables.yml'
+      - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  # Both ends of `core_version_requirement: ^11.3 || ^12` get exercised. The
+  # template resolves the versions from its own central variables, so none
+  # appears here.
+  #
+  # Two switches are needed per variant: `OPT_IN_TEST_*` decides whether the
+  # job is created, `_AUTORUN_*` whether it runs by itself.
+  # include.drupalci.variables.yml defaults _AUTORUN_PREVIOUS_MINOR,
+  # _PREVIOUS_MAJOR, _NEXT_MINOR, _NEXT_MAJOR and _MAX_PHP to 'none' (only
+  # _AUTORUN_CURRENT is 'all'), and include.drupalci.main.yml:460-484 gates each
+  # variant's automatic run on its own value. Valid values (main.yml:1912):
+  # 'push', 'push-and-mr', 'push-and-schedule', 'all', 'none'. The maintainer's
+  # `cloudflare_purge`, which runs green on drupal.org, sets both switches.
+  #
+  # `REGEX_ALL`, which main.yml compares these values against, is defined in
+  # none of the three included files, so the exact matching is unresolved:
+  # needs checking against the first real pipeline.
+  OPT_IN_TEST_PREVIOUS_MINOR: 1
+  _AUTORUN_PREVIOUS_MINOR: 'all'
+  OPT_IN_TEST_NEXT_MINOR: 1
+  _AUTORUN_NEXT_MINOR: 'all'
+  OPT_IN_TEST_NEXT_MAJOR: 1
+  _AUTORUN_NEXT_MAJOR: 'all'
+  OPT_IN_TEST_MAX_PHP: 1
+  _AUTORUN_MAX_PHP: 'all'
+  _PHPUNIT_CONCURRENT: '1'
+
+  # twig-cs-fixer is skipped upstream by default and cannot run yet: the job
+  # requires core/.twig-cs-fixer.php, which exists only in Drupal 11.5+.
+  # Revisit when 11.5 is stable.
+  SKIP_TWIG_CS_FIXER: '1'
+
+  # cspell does not check vendored third-party assets (see
+  # _CSPELL_IGNORE_PATHS below): the Font Awesome and Material Symbols
+  # style sheets, and `assets/font-files/**`, whose license texts are pinned by
+  # a SHA-256 manifest and asserted by `BundledFontLicenceDriftTest`.
+  # Everything APEX authors, `data/fonts/**` included, stays checked.
+  #
+  # stylelint cannot load this project's config without the next line (exit 78,
+  # ConfigurationError, before any file is read). The job leaves
+  # STYLELINT_CONFIG empty so stylelint discovers .stylelintrc.json, which does
+  # `"extends": ["stylelint-config-standard"]`; stylelint looks for that
+  # package in the config's directory, cwd and global node_modules
+  # (lib/utils/getModulePath.mjs:14-31), and the project has no node_modules.
+  # --config-basedir is the supported answer and also relocates `ignoreFiles`,
+  # which is why that list lives in .stylelintignore.
+  _STYLELINT_EXTRA: '--config-basedir $CI_PROJECT_DIR/$_WEB_ROOT/core'
+
+  _CSPELL_IGNORE_PATHS: 'modules/apex_font/assets/font-awesome-7.0.1.css, modules/apex_font/assets/material-symbols-*.css, modules/apex_font/assets/font-files/**'
+
+  ################################################################################
+  # FAILURE POLICY
+  #
+  # Every upstream lint job ends `allow_failure: true`, so a red job would
+  # still yield a green pipeline.
+  #
+  # Binding: phpcs and phpstan, both green against the configs that ship
+  # (phpcs.xml, phpstan.neon).
+  #
+  # Advisory until a first real pipeline is green: stylelint, eslint and cspell
+  # have not run against drupal.org's toolchain. A pipeline runs from the git
+  # checkout, never a tarball (include.drupalci.main.yml:126), so the reasons
+  # below are about the repository, including files export-ignored from the
+  # tarball by modules/apex/.gitattributes.
+  #   - stylelint runs from core's node_modules, which pins
+  #     stylelint-config-standard ^38 while modules/apex/package.json pins ^36.
+  #   - the eslint job symlinks core's .eslintrc.passing.json one directory
+  #     above the project, and modules/apex/.eslintrc.json does not set
+  #     `root`, so core's config cascades in and this project adds only the
+  #     APEX globals, the jQuery ban and its documented deviations.
+  #   - cspell was reproduced locally (the template's assets/.cspell.json and
+  #     scripts/prepare-cspell.php, cspell 9.8.0, Drupal 11.4.5 dictionaries)
+  #     and exits 0 with .cspell-project-words.txt, but prepare-cspell.php
+  #     derives words from $CI_PROJECT_NAME and the real runner may differ.
+  # Tighten each to '0' as its first green pipeline lands.
+  ################################################################################
+  _PHPCS_ALLOW_FAILURE: '0'
+  _PHPSTAN_ALLOW_FAILURE: '0'

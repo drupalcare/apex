@@ -1,0 +1,11 @@
+name: 'APEX Menu Icon'
+type: module
+description: 'Adds customizable SVG icons to menu items with position and size options. Config-inert on install — enable icons per menu on the menu edit page.'
+package: APEX
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - apex:apex_menu
+  - drupal:menu_link_content
+
+configure: apex_menu_icon.settings

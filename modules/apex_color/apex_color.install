@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the APEX Color module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Removes the generated region-colors style sheet. The service that writes it
+ * owns its path; the parent must not name a sub-module's files.
+ */
+function apex_color_uninstall(): void {
+  /** @var \Drupal\apex_color\Service\Color\RegionColorCssServiceInterface $css */
+  $css = \Drupal::service('apex_color.css_generator');
+  $css->delete();
+}

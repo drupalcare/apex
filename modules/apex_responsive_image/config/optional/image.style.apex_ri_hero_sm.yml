@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_hero_sm
+label: 'APEX Hero SM 768x432'
+effects:
+  c1b78de2-6c8f-4241-b0bc-15c4f522d0ab:
+    uuid: c1b78de2-6c8f-4241-b0bc-15c4f522d0ab
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  5ea8d00c-5bd1-4c0d-84e0-b27836e00edd:
+    uuid: 5ea8d00c-5bd1-4c0d-84e0-b27836e00edd
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 768
+      height: 432
+      anchor: center-center

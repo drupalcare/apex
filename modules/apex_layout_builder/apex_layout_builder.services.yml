@@ -1,0 +1,25 @@
+services:
+  # Event subscriber for theme settings form.
+  apex_layout_builder.theme_settings_subscriber:
+    class: Drupal\apex_layout_builder\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Interface alias for autowiring.
+  Drupal\Core\StringTranslation\TranslationInterface: '@string_translation'
+
+  # OOP hook implementations (autowired).
+  Drupal\apex_layout_builder\Hook\ApexLayoutBuilderHooks:
+    arguments:
+      - '@current_route_match'
+      - '@apex.theme_detection'
+
+  # Feature Registry provider.
+  apex_layout_builder.feature_provider:
+    class: Drupal\apex_layout_builder\Feature\ApexLayoutBuilderFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

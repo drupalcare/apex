@@ -1,0 +1,7 @@
+# APEX admin menu links.
+apex.admin:
+  title: 'APEX'
+  description: 'Configure APEX design system settings, color schemes, and AI features.'
+  route_name: apex.admin
+  parent: system.admin_config
+  weight: -5

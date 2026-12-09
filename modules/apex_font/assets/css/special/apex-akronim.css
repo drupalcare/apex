@@ -1,0 +1,20 @@
+/**
+ * @file
+ * akronim - Special Font.
+ *
+ * Overrides --apex-font-special variable.
+ * Not auto-applied - use utility class to apply.
+ */
+
+@layer apex.base {
+:root {
+  --apex-font-special: 'Akronim';
+  --apex-font-special-fallback: cursive;
+}
+
+/* Utility class for manual application */
+.akronim {
+  font-family: Akronim, var(--apex-font-special-fallback, cursive);
+}
+
+} /* end @layer apex.base */

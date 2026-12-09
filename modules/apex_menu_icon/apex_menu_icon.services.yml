@@ -1,0 +1,19 @@
+services:
+  apex_menu_icon.manager:
+    class: Drupal\apex_menu_icon\MenuIconManager
+    arguments:
+      - '@config.factory'
+      - '@apex.security.svg_sanitizer'
+      - '@apex.security.css_color_sanitizer'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_menu_icon\MenuIconManagerInterface: '@apex_menu_icon.manager'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_menu_icon.feature_provider:
+    class: Drupal\apex_menu_icon\Feature\ApexMenuIconFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

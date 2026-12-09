@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Template for APEX responsive image formatter.
+ *
+ * Renders an image with optional link wrapping.
+ *
+ * Available variables:
+ * - image: The image render array.
+ * - url: Optional URL object to wrap the image in a link.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+#}
+{% if url %}
+  {{ link(image, url) }}
+{% else %}
+  {{ image }}
+{% endif %}

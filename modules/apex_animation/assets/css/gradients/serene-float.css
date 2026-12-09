@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Serene Float gradient animation.
+ *
+ * Full color wheel.
+ */
+
+.animate-apex-serene-float,
+body.animate-site-serene-float a.site-name-link,
+body.animate-title-serene-float #apex-page .title-text,
+body.animate-title-serene-float #apex-page .title-text span {
+  background-image: linear-gradient(45deg, #bd1e24, #e97600, #f6c700, #007256, #0067a7, #964f8e, #964f8e, #0067a7, #007256, #f6c700, #e97600, #bd1e24);
+}

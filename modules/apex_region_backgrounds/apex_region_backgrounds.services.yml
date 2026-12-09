@@ -1,0 +1,81 @@
+services:
+  # Settings loader — reads per-region background config from the
+  # active theme's settings and returns typed value objects.
+  apex_region_backgrounds.settings_loader:
+    class: Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundSettingsLoader
+    arguments:
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+
+  # Image-style URL resolver — given a file URI, returns four
+  # responsive image-style URLs (mobile, tablet, desktop, hd).
+  apex_region_backgrounds.image_style_resolver:
+    class: Drupal\apex_region_backgrounds\Service\RegionBackground\ImageStyleUrlResolver
+    arguments:
+      - '@entity_type.manager'
+      - '@logger.channel.apex_region_backgrounds'
+
+  # CSS generator — walks the 19 regions with shell_outer, composes
+  # the background-image layer stack per region, and writes
+  # public://apex/region-backgrounds.css via apex.css.file_manager.
+  apex_region_backgrounds.css_generator:
+    class: Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundCssService
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex.regions_provider'
+      - '@apex_region_backgrounds.settings_loader'
+      - '@apex_region_backgrounds.image_style_resolver'
+      - '@library.discovery'
+      - '@apex.css.file_manager'
+      - '@apex.security.css_url_escaper'
+
+  # Form builder — renders the per-region Backgrounds tab fields
+  # (file upload, color, gradient toggle, positioning).
+  apex_region_backgrounds.form_builder:
+    class: Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundFormBuilder
+    arguments:
+      - '@string_translation'
+      - '@file_system'
+      - '@transliteration'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.color_field_builder'
+      # Derives this form's bounds from the config schema that owns them, so a
+      # form bound cannot end up stricter than the schema. See
+      # docs/planning/FORM-SCHEMA-BOUND-DRIFT-PLAN.md.
+      - '@apex.form.schema_bound_resolver'
+
+  # Event subscriber — appends the "Backgrounds" vertical tab
+  # into each of the 19 region accordions.
+  apex_region_backgrounds.theme_settings_subscriber:
+    class: Drupal\apex_region_backgrounds\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex_region_backgrounds.form_builder'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+      - [setThemeSettingsProvider, ['@Drupal\Core\Extension\ThemeSettingsProvider']]
+    tags:
+      - { name: event_subscriber }
+
+  # Feature provider — registers this submodule with the APEX
+  # feature registry.
+  apex_region_backgrounds.feature_provider:
+    class: Drupal\apex_region_backgrounds\Feature\ApexRegionBackgroundsFeatureProvider
+    tags:
+      - { name: apex.feature_provider }
+
+  # Logger channel.
+  logger.channel.apex_region_backgrounds:
+    parent: logger.channel_base
+    arguments: ['apex_region_backgrounds']
+
+  # Interface aliases for autowiring.
+  Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundSettingsLoaderInterface: '@apex_region_backgrounds.settings_loader'
+  Drupal\apex_region_backgrounds\Service\RegionBackground\ImageStyleUrlResolverInterface: '@apex_region_backgrounds.image_style_resolver'
+  Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundCssServiceInterface: '@apex_region_backgrounds.css_generator'
+  Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundFormBuilderInterface: '@apex_region_backgrounds.form_builder'
+
+  # OOP hook implementations (autowired).
+  Drupal\apex_region_backgrounds\Hook\ApexRegionBackgroundsHooks:
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex_region_backgrounds.css_generator'
+      - '@apex.css.file_manager'

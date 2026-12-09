@@ -1,0 +1,444 @@
+services:
+  # Color Scheme Form Builder Service.
+  apex_schemes.form_builder:
+    class: Drupal\apex_schemes\Service\ColorScheme\ColorSchemeFormBuilder
+    arguments:
+      - '@apex_schemes.registry'
+      - '@apex.feature_registry'
+      - '@string_translation'
+      - '@extension.list.module'
+      - '@apex_color.utility'
+      - '@apex_schemes.negotiator'
+      - '@apex_schemes.mode_options'
+      - '@apex_schemes.ground_set_options'
+
+  # Event subscriber for theme settings form.
+  # Priority 90 ensures color schemes are processed early (fundamental settings).
+  apex_schemes.theme_settings_subscriber:
+    class: Drupal\apex_schemes\EventSubscriber\ThemeSettingsSubscriber
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex_schemes.form_builder'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+    tags:
+      - { name: event_subscriber }
+
+  # Event subscriber for theme settings form.
+  # Priority 20 puts its submit handler last — the custom scheme's style sheet
+  # must be written before library discovery is cleared.
+  apex_schemes.custom_scheme_theme_settings_subscriber:
+    class: Drupal\apex_schemes\EventSubscriber\CustomSchemeThemeSettingsSubscriber
+    arguments:
+      - '@apex.theme_detection'
+      - '@entity_type.manager'
+    tags:
+      - { name: event_subscriber }
+
+  # Clears library discovery when an APEX theme's schemes__* settings change,
+  # however they were saved (form, ThemeSettingsWriter, drush).
+  apex_schemes.scheme_settings_library_subscriber:
+    class: Drupal\apex_schemes\EventSubscriber\SchemeSettingsLibrarySubscriber
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex_schemes.library_invalidator'
+    tags:
+      - { name: event_subscriber }
+
+  # The style sheet behind each scheme selection, generated only when used.
+  apex_schemes.stylesheets:
+    class: Drupal\apex_schemes\Service\ColorScheme\SchemeStylesheets
+    arguments:
+      - '@apex_schemes.registry'
+      - '@apex_schemes.negotiator'
+      - '@apex_schemes.yaml_provider'
+      - '@apex_schemes.custom_scheme_css_generator'
+      - '@entity_type.manager'
+      - '@logger.channel.apex_schemes'
+
+  # The active scheme's region colors, for server-side contrast reporting.
+  apex_schemes.active_scheme_colors:
+    class: Drupal\apex_schemes\Service\ColorScheme\ActiveSchemeColorsResolver
+    arguments:
+      - '@apex_schemes.negotiator'
+      - '@apex_schemes.registry'
+      - '@apex_schemes.yaml_provider'
+      - '@entity_type.manager'
+      - '@apex.color.hex'
+
+  # Deletes unused generated style sheets on cron, after core's
+  # aggregate_gc_threshold (owner ruling Q1).
+  apex_schemes.file_garbage_collector:
+    class: Drupal\apex_schemes\Service\ColorScheme\SchemeFileGarbageCollector
+    arguments:
+      - '@apex_schemes.stylesheets'
+      - '@file_system'
+      - '@state'
+
+  # Clears library discovery and the negotiator's per-request results
+  # together; every change to what a page negotiates calls it.
+  apex_schemes.library_invalidator:
+    class: Drupal\apex_schemes\Service\ColorScheme\SchemeLibraryInvalidator
+    arguments:
+      - '@library.discovery'
+      - '@apex_schemes.negotiator'
+
+  # Derives the 5-role picker palette from a custom scheme's stored region
+  # colors. Custom schemes have no template YAML to read seeds from, whatever
+  # generated them (JavaScript harmony, AI, or the engine).
+  apex_schemes.palette_deriver:
+    class: Drupal\apex_schemes\Service\ColorScheme\SchemePaletteDeriver
+    arguments:
+      - '@apex_color.utility'
+
+  # Logger channel for color schemes module.
+  logger.channel.apex_schemes:
+    parent: logger.channel_base
+    arguments: ['apex_schemes']
+
+  # Custom (entity-backed) color schemes. None of them talks to an AI
+  # provider, so they live here rather than in apex_ai_gateway.
+
+  # Color harmony generator — color-theory palettes, no AI, no network.
+  # Delegates to apex_color for color manipulation and generation.
+  apex_schemes.color_harmony_generator:
+    class: Drupal\apex_schemes\Service\ColorScheme\ColorHarmonyGenerator
+    arguments:
+      - '@apex_color.utility'
+      - '@apex_color.generator'
+
+  # Custom scheme CSS generator. Uses the shared region-variable CSS
+  # renderer (parent module) so custom schemes emit the same selector
+  # shape, grouping, and @layer wrap as predefined schemes and
+  # per-region overrides.
+  apex_schemes.custom_scheme_css_generator:
+    class: Drupal\apex_schemes\Service\ColorScheme\CustomSchemeCssGenerator
+    arguments:
+      - '@entity_type.manager'
+      - '@apex.theme_detection'
+      - '@apex.css.region_variable_renderer'
+      - '@logger.channel.apex_schemes'
+      - '@apex.css.file_manager'
+      - '@apex.security.css_color_sanitizer'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex_schemes.scheme_gradient_css'
+      - '@apex_schemes.selectify_bridge_css'
+
+  # Selectify bridge — writes Selectify's color variables into every
+  # generated scheme's style sheet from that scheme's own region variables.
+  # Returns an empty string when Selectify is not installed. Signature
+  # schemes ship finished style sheets with their own block and never call it.
+  apex_schemes.selectify_bridge_css:
+    class: Drupal\apex_schemes\Service\SchemeEngine\SelectifyBridgeCssService
+    arguments:
+      - '@module_handler'
+      - '@config.factory'
+
+  # Custom scheme provider — tagged provider for the scheme registry.
+  apex_schemes.custom_scheme_provider:
+    class: Drupal\apex_schemes\Service\ColorScheme\CustomColorSchemeProvider
+    arguments:
+      - '@entity_type.manager'
+      - '@apex_schemes.palette_deriver'
+      - '@logger.channel.apex_schemes'
+      - '@apex.color.hex'
+    tags:
+      - { name: apex_schemes.scheme_provider }
+
+  # AI-assisted generation, optional at the container level: this module
+  # declares no dependency on apex_ai_gateway, so `@?apex_ai_gateway.gateway`
+  # is NULL without it, AiColorService reports unavailable, and the scheme
+  # form omits its AI option.
+
+  apex_schemes.ai_prompt_builder:
+    class: Drupal\apex_schemes\Service\Ai\SchemePromptBuilder
+    arguments:
+      - '@apex.regions_provider'
+
+  apex_schemes.ai_response_parser:
+    class: Drupal\apex_schemes\Service\Ai\SchemeResponseParser
+    arguments:
+      - '@apex_schemes.accessibility_validator'
+      - '@apex.security.css_color_sanitizer'
+      - '@apex_schemes.scheme_generator'
+
+  apex_schemes.ai_color_service:
+    class: Drupal\apex_schemes\Service\Ai\AiColorService
+    arguments:
+      - '@apex_schemes.ai_prompt_builder'
+      - '@apex_schemes.ai_response_parser'
+      - '@logger.channel.apex_schemes'
+      - '@?apex_ai_gateway.gateway'
+    # getUnavailabilityReason() is rendered on the scheme form when the AI
+    # option cannot run, so its one locally-written sentence is translated.
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # Region color form builder — reusable accordion grid for
+  # 32 regions x 15 color fields.
+  apex_schemes.region_color_form_builder:
+    class: Drupal\apex_schemes\Service\Form\RegionColorFormBuilder
+    arguments:
+      - '@apex_color.field_definition_provider'
+      - '@apex.regions_provider'
+      - '@apex.form.color_field_builder'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  # YAML Color Scheme Provider — predefined schemes from templates.
+  # Scans scheme_templates/, generates CSS via the engine,
+  # caches output in public://apex/schemes/.
+  apex_schemes.yaml_provider:
+    class: Drupal\apex_schemes\Service\ColorScheme\YamlColorSchemeProvider
+    arguments:
+      - '%app.root%'
+      - '@module_handler'
+      - '@apex_schemes.scheme_generator'
+      - '@apex.css.region_variable_renderer'
+      - '@apex.css.file_manager'
+      - '@logger.channel.apex_schemes'
+      - '@apex_schemes.scheme_gradient_css'
+      - '@apex_schemes.selectify_bridge_css'
+    tags:
+      - { name: apex_schemes.scheme_provider }
+
+  # Signature schemes — the hand-authored Solo ports in signature_schemes/.
+  # The registry collects every tagged provider, so consumers need no edit.
+  # They are not generated: the shipped style sheet is the design, so no page
+  # mode or ground set applies.
+  apex_schemes.signature_scheme_provider:
+    class: Drupal\apex_schemes\Service\ColorScheme\SignatureSchemeProvider
+    arguments:
+      - '@extension.path.resolver'
+      - '@logger.channel.apex_schemes'
+      - '@apex.color.hex'
+    tags:
+      - { name: apex_schemes.scheme_provider }
+
+  # Color Scheme Registry - Single source of truth for all schemes.
+  apex_schemes.registry:
+    class: Drupal\apex_schemes\Service\ColorScheme\ColorSchemeRegistry
+    arguments:
+      - !tagged_iterator apex_schemes.scheme_provider
+      - '@cache.default'
+      - '@logger.channel.apex_schemes'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
+  apex_schemes.negotiator:
+    class: Drupal\apex_schemes\Service\ColorScheme\ColorSchemeNegotiator
+    arguments:
+      - '@entity_type.manager'
+      - '@context.handler'
+      - '@context.repository'
+      - '@apex.theme_detection'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex_schemes.registry'
+      - '@theme_handler'
+      - '@config.factory'
+
+  # The active scheme's palette on APEX standalone pages (/apex/features and
+  # the blueprint page), through the parent's contributor contract.
+  apex_schemes.standalone_stylesheets:
+    class: Drupal\apex_schemes\Service\ColorScheme\SchemeStandaloneStylesheets
+    arguments:
+      - '@apex_schemes.negotiator'
+      - '@apex_schemes.registry'
+      - '@library.discovery'
+      - '@apex.theme_detection'
+    tags:
+      - { name: apex.standalone_stylesheet_contributor }
+
+  apex_schemes.access_check:
+    class: Drupal\apex_schemes\Access\ColorSchemeRuleAccessCheck
+    arguments:
+      - '@apex.theme_detection'
+      - '@config.factory'
+    tags:
+      - { name: access_check, applies: 'apex_schemes.access_check' }
+
+  # Color Scheme Accessibility Validator. The WCAG arithmetic is its own; "which
+  # color is this value" is the parent's, because a stored region color may be
+  # a gradient or an rgba().
+  apex_schemes.accessibility_validator:
+    class: Drupal\apex_schemes\Service\ColorScheme\ColorSchemeAccessibilityValidator
+    arguments:
+      - '@apex.color.hex'
+      - '@apex_color.utility'
+
+  # Color Scheme Metadata Provider.
+  # The page-mode select, shared by the scheme create/edit form and the
+  # theme-settings picker so the two cannot drift apart again.
+  apex_schemes.mode_options:
+    class: Drupal\apex_schemes\Service\ColorScheme\SchemeModeOptions
+    arguments:
+      - '@string_translation'
+
+  Drupal\apex_schemes\Service\ColorScheme\SchemeModeOptionsInterface: '@apex_schemes.mode_options'
+
+  # The Region backgrounds select, shared by the same two forms and for the
+  # same reason: picking a predefined scheme and typing five colors into the
+  # engine form are the same act, so they must ask the same two questions.
+  apex_schemes.ground_set_options:
+    class: Drupal\apex_schemes\Service\ColorScheme\GroundSetOptions
+    arguments:
+      - '@string_translation'
+
+  Drupal\apex_schemes\Service\ColorScheme\GroundSetOptionsInterface: '@apex_schemes.ground_set_options'
+
+  # ==========================================================================
+  # Scheme Generation Engine
+  # ==========================================================================
+
+  # OKLCH conversion — hex ↔ OKLCH, hue/chroma/lightness adjustments.
+  apex_schemes.oklch_converter:
+    class: Drupal\apex_schemes\Service\SchemeEngine\OklchConverter
+
+  # OKLCH tonal ramp builder — 1 hex → 22-step lightness ramp (T0..T100).
+  apex_schemes.oklch_tonal_ramp_builder:
+    class: Drupal\apex_schemes\Service\SchemeEngine\OklchTonalRampBuilder
+    arguments:
+      - '@apex_schemes.oklch_converter'
+
+  # Role/tone YAML → 15 color fields per region role (light/dark).
+  apex_schemes.role_tone_mapper:
+    class: Drupal\apex_schemes\Service\SchemeEngine\RoleToneMapper
+    factory: ['Drupal\apex_schemes\Service\SchemeEngine\RoleToneMapper', 'create']
+    arguments:
+      - '@apex_color.field_definition_provider'
+      - '%app.root%'
+      - '@extension.list.module'
+
+  # Template parser — validates and normalizes v3 YAML scheme templates.
+  apex_schemes.template_parser:
+    class: Drupal\apex_schemes\Service\SchemeEngine\SchemeTemplateParser
+
+  # Style rules validator — enforces the APEX style rules (count owned by
+  # data/style_rules.yml). Operates on the resolved scheme only; needs no
+  # region metadata.
+  apex_schemes.style_rules_validator:
+    class: Drupal\apex_schemes\Service\SchemeEngine\SchemeStyleRulesValidator
+    arguments:
+      - '@apex_color.utility'
+
+  # Background-first field deriver — produces the 14 foreground
+  # fields per region against a real (curator-pinned) background.
+  apex_schemes.bg_first_field_deriver:
+    class: Drupal\apex_schemes\Service\SchemeEngine\BackgroundFirstFieldDeriver
+    arguments:
+      - '@apex_schemes.oklch_converter'
+      - '@apex_color.utility'
+
+  # The one source of the 32 grounds and their borders, for every creation
+  # path. Serves the neutral set from data/ (shipped, not tests/fixtures/,
+  # which is export-ignored out of the release tarball) and computes the
+  # tinted one from the scheme's own primary hue.
+  apex_schemes.ground_set_provider:
+    class: Drupal\apex_schemes\Service\SchemeEngine\GroundSetProvider
+    arguments:
+      - '@extension.path.resolver'
+      - '@apex_schemes.oklch_converter'
+      - '@apex_color.utility'
+
+  # Paints each region's own ground as a fade, for GroundSet::Gradient.
+  # Separate from the ground set provider on purpose: that answers WHAT
+  # COLOR a ground is, this answers HOW IT IS PAINTED — which is why
+  # `gradient` can reuse the neutral grounds exactly instead of becoming a
+  # fifth opinion about the color.
+  apex_schemes.scheme_gradient_css:
+    class: Drupal\apex_schemes\Service\SchemeEngine\SchemeGradientCssService
+    arguments:
+      - '@apex.regions_provider'
+      - '@apex_schemes.oklch_converter'
+      - '@apex_color.utility'
+      - '@apex.color.hex'
+
+  # Color generator — full pipeline: v3 template + mode → resolved scheme.
+  apex_schemes.scheme_generator:
+    class: Drupal\apex_schemes\Service\SchemeEngine\SchemeColorGenerator
+    arguments:
+      - '@apex_schemes.template_parser'
+      - '@apex.regions_provider'
+      - '@apex_color.utility'
+      - '@apex_schemes.oklch_tonal_ramp_builder'
+      - '@apex_schemes.role_tone_mapper'
+      - '@apex_schemes.style_rules_validator'
+      - '@apex_schemes.bg_first_field_deriver'
+      - '@apex_schemes.ground_set_provider'
+      # Asked one question only: will this region be painted as a fade? The
+      # deriver sees one stop and cannot answer it.
+      - '@apex_schemes.scheme_gradient_css'
+
+  # Interface aliases for autowiring (required for OOP hooks).
+  Drupal\apex_schemes\Service\SchemeEngine\BackgroundFirstFieldDeriverInterface: '@apex_schemes.bg_first_field_deriver'
+  Drupal\apex_schemes\Service\SchemeEngine\OklchConverterInterface: '@apex_schemes.oklch_converter'
+  Drupal\apex_schemes\Service\SchemeEngine\OklchTonalRampBuilderInterface: '@apex_schemes.oklch_tonal_ramp_builder'
+  Drupal\apex_schemes\Service\SchemeEngine\RoleToneMapperInterface: '@apex_schemes.role_tone_mapper'
+  Drupal\apex_schemes\Service\SchemeEngine\SchemeTemplateParserInterface: '@apex_schemes.template_parser'
+  Drupal\apex_schemes\Service\SchemeEngine\SchemeStyleRulesValidatorInterface: '@apex_schemes.style_rules_validator'
+  Drupal\apex_schemes\Service\SchemeEngine\SchemeColorGeneratorInterface: '@apex_schemes.scheme_generator'
+  Drupal\apex_schemes\Service\SchemeEngine\GroundSetProviderInterface: '@apex_schemes.ground_set_provider'
+  Drupal\apex_schemes\Service\SchemeEngine\SchemeGradientCssServiceInterface: '@apex_schemes.scheme_gradient_css'
+  Drupal\apex_schemes\Service\ColorScheme\ColorSchemeRegistryInterface: '@apex_schemes.registry'
+  Drupal\apex_schemes\Service\ColorScheme\ColorSchemeNegotiatorInterface: '@apex_schemes.negotiator'
+  Drupal\apex_schemes\Service\ColorScheme\ColorSchemeFormBuilderInterface: '@apex_schemes.form_builder'
+  Drupal\apex_schemes\Service\ColorScheme\SchemePaletteDeriverInterface: '@apex_schemes.palette_deriver'
+  Drupal\apex_schemes\Service\ColorScheme\ColorSchemeAccessibilityValidatorInterface: '@apex_schemes.accessibility_validator'
+  Drupal\apex_schemes\Service\ColorScheme\YamlColorSchemeProvider: '@apex_schemes.yaml_provider'
+  Drupal\apex_schemes\Service\ColorScheme\ColorHarmonyGeneratorInterface: '@apex_schemes.color_harmony_generator'
+  Drupal\apex_schemes\Service\ColorScheme\CustomSchemeCssGeneratorInterface: '@apex_schemes.custom_scheme_css_generator'
+  Drupal\apex_schemes\Service\Form\RegionColorFormBuilderInterface: '@apex_schemes.region_color_form_builder'
+  Drupal\apex_schemes\Service\Ai\AiColorServiceInterface: '@apex_schemes.ai_color_service'
+  Drupal\apex_schemes\Service\Ai\SchemePromptBuilderInterface: '@apex_schemes.ai_prompt_builder'
+  Drupal\apex_schemes\Service\Ai\SchemeResponseParserInterface: '@apex_schemes.ai_response_parser'
+  Drupal\Core\Cache\CacheTagsInvalidatorInterface: '@cache_tags.invalidator'
+  Drupal\Core\Asset\LibraryDiscoveryCollector: '@library.discovery'
+  Drupal\apex_schemes\Service\ColorScheme\PredefinedSchemeCssInterface: '@apex_schemes.yaml_provider'
+  Drupal\apex_schemes\Service\ColorScheme\PredefinedSchemeColorsInterface: '@apex_schemes.yaml_provider'
+  Drupal\apex_schemes\Service\ColorScheme\ActiveSchemeColorsResolverInterface: '@apex_schemes.active_scheme_colors'
+  Drupal\apex_schemes\Service\ColorScheme\SchemeLibraryInvalidatorInterface: '@apex_schemes.library_invalidator'
+  Drupal\apex_schemes\Service\ColorScheme\SchemeStylesheetsInterface: '@apex_schemes.stylesheets'
+  Drupal\apex_schemes\Service\ColorScheme\SchemeFileGarbageCollectorInterface: '@apex_schemes.file_garbage_collector'
+
+  # Suite-wide scheme hooks.
+  #
+  # Registered explicitly: it needs this module's own logger channel, which
+  # the autowirer cannot resolve. Its warning is the only signal that
+  # Selectify's style sheet has moved.
+  Drupal\apex_schemes\Hook\ApexSchemesHooks:
+    class: Drupal\apex_schemes\Hook\ApexSchemesHooks
+    arguments:
+      - '@apex.theme_detection'
+      - '@apex_schemes.registry'
+      - '@apex_schemes.negotiator'
+      - '@module_handler'
+      - '@cache_tags.invalidator'
+      - '@apex_schemes.library_invalidator'
+      - '@string_translation'
+      - '@apex_schemes.stylesheets'
+      - '@apex_schemes.selectify_bridge_css'
+      - '@logger.channel.apex_schemes'
+
+  # Custom-scheme CSS lifetime hooks.
+  #
+  # Registered explicitly with the FQCN as the service id, to pass this
+  # module's own logger channel. A bare `Psr\Log\LoggerInterface $logger`
+  # alias is global and another module's alias could silently overwrite it.
+  Drupal\apex_schemes\Hook\CustomSchemeHooks:
+    class: Drupal\apex_schemes\Hook\CustomSchemeHooks
+    arguments:
+      - '@apex_schemes.custom_scheme_css_generator'
+      - '@apex.theme_detection'
+      - '@logger.channel.apex_schemes'
+      - '@cache_tags.invalidator'
+      - '@apex_schemes.registry'
+      - '@apex_schemes.library_invalidator'
+      - '@config.installer'
+      - '@apex.css.file_manager'
+
+  # Feature Registry provider — declares this module to the APEX parent registry.
+  # Tagged with apex.feature_provider so ApexFeatureRegistry collects it automatically.
+  apex_schemes.feature_provider:
+    class: Drupal\apex_schemes\Feature\ApexSchemesFeatureProvider
+    tags:
+      - { name: apex.feature_provider }

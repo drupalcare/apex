@@ -1,0 +1,11 @@
+name: 'APEX Color Editor'
+type: module
+description: 'Provides the live region color editor UI for administrators.'
+package: 'APEX'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+dependencies:
+  - apex:apex
+  - apex:apex_theme_settings
+  - apex:apex_color

@@ -1,0 +1,14 @@
+# Who may read the theme's shape through a tool. Declared here, beside the
+# four tools that check it, so the key and the checks are installed and
+# removed together.
+#
+# A view permission, not `administer themes`: the `apex_developer` agent
+# exists to explain APEX to someone who does not administer the theme
+# (ApexDeveloperAgentTest asserts this), as ExplainActiveScheme, ValidateScheme
+# and ListSchemeRules already do with their own view permissions.
+#
+# `restrict access` is absent (FALSE): it grants no write; every write tool
+# checks `administer themes` itself.
+view apex theme information:
+  title: 'View APEX theme information'
+  description: 'Read what this site looks like through the AI tools — the active theme and color scheme, the region roster, the page structure, and which APEX modules are installed. Grants no ability to change any of it.'

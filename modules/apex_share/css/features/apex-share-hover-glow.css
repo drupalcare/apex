@@ -1,0 +1,87 @@
+/**
+ * @file
+ * APEX Share - Glow hover effect.
+ *
+ * Adds a glowing box-shadow using the current color on hover/focus.
+ *
+ * BEM: .apex-share--hover-glow
+ *
+ * @package Drupal\apex_share
+ */
+
+@layer apex.components {
+/* The glow's blur plus spread, as in its box-shadow below. */
+/* Two classes: outranks the default on .apex-share whatever the load order. */
+.apex-share.apex-share--hover-glow {
+  --apex-share-hover-reach: calc(var(--apex-space-s) + var(--apex-space-3xs));
+}
+
+
+/* ==========================================================================
+   Glow Hover
+   ========================================================================== */
+
+.apex-share--hover-glow .apex-share__link {
+  transition: transform var(--apex-transition-slow),
+              opacity var(--apex-share-transition),
+              box-shadow var(--apex-transition-slow);
+}
+
+.apex-share--hover-glow .apex-share__link:hover,
+.apex-share--hover-glow .apex-share__link:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 0 var(--apex-space-s) var(--apex-space-3xs) color-mix(in srgb, var(--r-text, CanvasText), transparent 40%);
+}
+
+.apex-share--hover-glow .apex-share__link:active {
+  transform: scale(1);
+  box-shadow: 0 0 var(--apex-space-3xs) 0 color-mix(in srgb, var(--r-text, CanvasText), transparent 60%);
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-share--hover-glow .apex-share__link {
+    transition: none;
+  }
+
+  .apex-share--hover-glow .apex-share__link:hover,
+  .apex-share--hover-glow .apex-share__link:focus-visible {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-share--hover-glow .apex-share__link:hover,
+  .apex-share--hover-glow .apex-share__link:focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-share--hover-glow .apex-share__link:hover,
+  .apex-share--hover-glow .apex-share__link:focus-visible {
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-share--hover-glow .apex-share__link {
+    box-shadow: none;
+  }
+}
+} /* end @layer apex.components */
