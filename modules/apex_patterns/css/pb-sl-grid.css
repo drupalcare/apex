@@ -271,7 +271,7 @@
     text-align: start;
     pointer-events: none;
     color: var(--r-heading);
-    background: color-mix(in srgb, var(--r-background) 92%, transparent) !important;
+    background: color-mix(in sRGB, var(--r-background) 92%, transparent) !important;
     font-size: max(0.9375rem, var(--apex-text-base));
     font-weight: var(--apex-font-bold, 700);
     inset-inline: 0;
@@ -381,7 +381,7 @@
     color: var(--r-heading);
     border: var(--apex-border-thin, 1px) solid var(--pb-sl-card-edge);
     border-radius: var(--apex-radius-sm);
-    background: color-mix(in srgb, var(--r-heading) 6%, var(--r-background));
+    background: color-mix(in sRGB, var(--r-heading) 6%, var(--r-background));
     font-family: var(--apex-font-mono, monospace);
     font-size: var(--apex-text-xs);
   }
@@ -473,7 +473,7 @@
     margin: 0;
     padding: var(--apex-space-xs) var(--apex-space-s);
     color: var(--r-heading);
-    background: color-mix(in srgb, var(--r-background) 92%, transparent) !important;
+    background: color-mix(in sRGB, var(--r-background) 92%, transparent) !important;
     font-size: max(0.9375rem, var(--apex-text-base));
     font-weight: var(--apex-font-bold, 700);
     inset-inline: 0;
@@ -659,7 +659,10 @@
 
 :where(.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows) {
   margin-block-end: var(--apex-space-l);
-  padding: var(--apex-space-3xl) var(--apex-space-xl);
+  /* Top and bottom only, as in the matrix pattern: the section's content box (.pb-content__full) already carries
+     the page gutter, so side padding moved the grid off the page frame (website rule CSS-84; measured 48px in at
+     1440 on a demo site, 2026-12-10). */
+  padding-block: var(--apex-space-3xl);
 }
 
 .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid {
@@ -683,15 +686,21 @@
     counter-increment: pb-sl-gr;
     background-image: linear-gradient(var(--r-heading), var(--r-heading));
     background-repeat: no-repeat;
-    background-position: 0 2.25rem;
-    background-size: 100% 2px;
+    /* The rule starts at the disc's centre, so it runs only under the disc and never shows on its far side
+       (owner 2026-12-10: a stub of line stuck out left of the circle). */
+    background-position: 2.25rem 2.25rem;
+    background-size: calc(100% - 2.25rem) 2px;
+  }
+
+  .pb-grid__wrapper > .paragraph:dir(rtl) {
+    background-position: right 2.25rem top 2.25rem;
   }
 
   .pb-grid__wrapper > .paragraph::after {
     position: absolute;
     content: counter(pb-sl-gr, decimal-leading-zero) / "";
     letter-spacing: var(--pb-sl-tracking-display);
-    color: color-mix(in srgb, var(--r-text) 35%, var(--r-background));
+    color: color-mix(in sRGB, var(--r-text) 35%, var(--r-background));
     font-size: var(--apex-text-3xl);
     font-weight: var(--apex-font-light);
     line-height: var(--apex-leading-none);
@@ -710,9 +719,12 @@
     min-block-size: 44px;
   }
 
+  /* The disc sits at the top of the row, so its centre is always on the rule (2.25rem). With the row's
+     align-items: end, a title taller than the disc pushed the disc down and the rule cut it off centre. */
   .pb-icon__header :is(.field--name-pb-content-image-icon, .icon-wrapper) {
     grid-row: 1;
     grid-column: 1;
+    align-self: start;
   }
 
   .pb-icon__header .field--name-pb-content-image-icon img {
@@ -793,7 +805,7 @@
   --gm-mono: var(--apex-font-mono, var(--apex-font-global));
 
   counter-reset: pb-sl-gm;
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--pb-sl-ground-heading, var(--r-heading)) 22%, transparent) 1.1px, transparent 1.6px);
+  background-image: radial-gradient(circle, color-mix(in sRGB, var(--pb-sl-ground-heading, var(--r-heading)) 22%, transparent) 1.1px, transparent 1.6px);
   background-position: 0 0;
   background-size: 22px 22px;
 
@@ -847,7 +859,7 @@
 
   .pb-grid__wrapper > .paragraph:hover,
   .pb-grid__wrapper > .paragraph:focus-within {
-    background: color-mix(in srgb, var(--r-link) 6%, var(--r-background));
+    background: color-mix(in sRGB, var(--r-link) 6%, var(--r-background));
   }
 
   .pb-grid__wrapper > .paragraph:hover::before,
@@ -1094,6 +1106,48 @@
   padding-block-start: var(--apex-space-3xl);
 }
 
+/* Grid rows: cards on phones (below 36rem, owner 2026-12-10). The desktop row (disc column, title beside it,
+   body indented under it) squeezed the title and body into a narrow column. Each item becomes a card: a light
+   border, the disc and the title on one row, the number in the top corner, the body full width. The long rule
+   is dropped; the card edge does its job. */
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph {
+    padding: var(--apex-space-m);
+    border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--r-heading) 22%, var(--r-background));
+    background-image: none;
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph::after {
+    font-size: var(--apex-text-xl);
+    inset-block-start: var(--apex-space-m);
+    inset-inline-end: var(--apex-space-m);
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header :is(.pb-ui-link, a),
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header:not(:has(> :is(.pb-ui-link, a))) {
+    grid-template-columns: 3.25rem 1fr;
+    align-items: center;
+    gap: var(--apex-space-s);
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header .field--name-pb-content-image-icon img,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header .icon-wrapper {
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper .pb-content__title {
+    align-self: center;
+    padding-block-start: 0;
+    padding-inline-end: var(--apex-space-xl);
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper .field--name-pb-content-body {
+    max-inline-size: none;
+    margin: var(--apex-space-s) 0 0;
+  }
+}
+
 .paragraphs-bundles.pb-sl.pb-sl-grid.pb-grid.pb-sl-grid--matrix {
   padding-block-start: var(--apex-space-3xl);
 }
@@ -1114,9 +1168,9 @@
 
 :where(.paragraphs-bundles.pb-sl-grid--text-cards .pb-simple__inner) {
   padding: var(--apex-space-m) var(--apex-space-m) var(--apex-space-m) var(--apex-space-l);
-  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in srgb, var(--r-text) 18%, var(--r-background)));
+  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in sRGB, var(--r-text) 18%, var(--r-background)));
   border-radius: var(--pb-sl-card-radius, var(--apex-radius-md));
-  background-color: color-mix(in srgb, var(--r-heading) 3%, var(--r-background));
+  background-color: color-mix(in sRGB, var(--r-heading) 3%, var(--r-background));
 }
 
 .paragraphs-bundles.pb-sl-grid--text-cards .pb-simple__inner {
@@ -1156,7 +1210,7 @@
 
 .paragraphs-bundles.pb-sl-grid--text-cards .pb-simple__inner:is(.pb-sl-tone--warn, .pb-sl-tone--urgent),
 .paragraphs-bundles.pb-sl-grid--text-cards :is(.pb-sl-tone--warn, .pb-sl-tone--urgent) > .pb-simple__inner {
-  background-color: color-mix(in srgb, var(--r-heading) 7%, var(--r-background));
+  background-color: color-mix(in sRGB, var(--r-heading) 7%, var(--r-background));
 }
 
 .paragraphs-bundles.pb-sl-grid--text-cards :is(.pb-sl-tone--warn, .pb-sl-tone--urgent) {
@@ -1178,9 +1232,9 @@
 :where(.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph) {
   position: relative;
   padding: var(--apex-space-m) var(--apex-space-m) var(--apex-space-m) var(--apex-space-l);
-  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in srgb, var(--r-text) 18%, var(--r-background)));
+  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in sRGB, var(--r-text) 18%, var(--r-background)));
   border-radius: var(--pb-sl-card-radius, var(--apex-radius-md));
-  background-color: color-mix(in srgb, var(--r-heading) 3%, var(--r-background));
+  background-color: color-mix(in sRGB, var(--r-heading) 3%, var(--r-background));
 }
 
 .paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph {
