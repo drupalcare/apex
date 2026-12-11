@@ -8,6 +8,7 @@ use Drupal\apex_color_editor\Controller\RegionColorController;
 use Drupal\Core\Url;
 use Drupal\Tests\apex\Functional\ApexThemeBrowserTestBase;
 use Drupal\user\UserInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Psr\Http\Message\ResponseInterface;
@@ -176,7 +177,7 @@ final class ColorEditorApiContractTest extends ApexThemeBrowserTestBase {
    * permitted user, with a valid session, posting without the X-CSRF-Token
    * header, must be refused.
    */
-  public function testEveryMutatingRouteRequiresACsrfHeader(): void {
+  public function testEveryMutatingRouteRequiresCsrfHeader(): void {
     $this->loginAsAdministrator();
     $token = $this->sessionToken();
     $mutating = 0;
@@ -313,52 +314,67 @@ final class ColorEditorApiContractTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * A non-string theme name in a JSON body is not handled, only crashed on.
+   * A theme value in a JSON body that is not a string is answered with 400.
    *
-   * The query-string endpoint is safe by construction: Symfony's InputBag
-   * refuses a non-scalar and answers 400 before the controller runs. The two
-   * body-reading endpoints have no such floor — `$data['theme'] ?? NULL` comes
-   * straight out of json_decode() and is handed to a `?string` parameter under
-   * strict_types, outside the try block, so an array there is a TypeError and
-   * not an \Exception the catch can see.
+   * The save and wipe-all endpoints read the theme name out of the decoded JSON
+   * body, where any JSON type can arrive. Each non-string value (an array, an
+   * integer, a boolean) must get the same 400 an unknown theme name gets, and
+   * must not reach the config store. A body without a theme still means the
+   * default theme and answers 200. The query-string endpoint is checked for
+   * contrast: core refuses a non-scalar there before the controller runs.
    *
-   * This pins today's behavior rather than the intent, because the fix is a
-   * runtime change that owes a live run: widen validateThemeName() to accept
-   * mixed and return NULL for anything that is not a string, which turns the
-   * 500s below into the 400 the other two branches already produce. That is
-   * the acceptance test.
-   *
-   * Severity is low and stated plainly: reaching this needs 'administer
-   * themes', and the guard itself never lets a bad name through — it is the
-   * response that is wrong, not the boundary.
+   * @param string $label
+   *   The JSON type under test, for the failure message.
+   * @param array<string, mixed> $theme
+   *   One body fragment: the theme key set to a value of the type under test,
+   *   or empty when the key is omitted.
+   * @param int $expected
+   *   The HTTP status both endpoints must answer.
    */
-  public function testANonStringThemeNameInABodyIsUnhandled(): void {
+  #[DataProvider('nonStringThemeProvider')]
+  public function testNonStringThemeInBodyIsRefusedWith400(string $label, array $theme, int $expected): void {
     $this->loginAsAdministrator();
     $token = $this->sessionToken();
     $region = $this->firstRegion();
 
     $bodies = [
-      'admin/api/apex/region-colors/save' => [
-        'theme' => ['apex_theme'],
+      'admin/api/apex/region-colors/save' => $theme + [
         'regions' => [$region => ['background' => '#123456']],
       ],
-      'admin/api/apex/region-colors/wipe-all' => [
-        'theme' => ['apex_theme'],
-      ],
+      'admin/api/apex/region-colors/wipe-all' => $theme,
     ];
 
-    foreach (array_keys($bodies) as $path) {
+    foreach ($bodies as $path => $body) {
       $this->assertSame(
-        500,
-        $this->postJson((string) $path, $bodies[$path], $token)
-          ->getStatusCode(),
-        sprintf('%s no longer crashes on a non-string theme name — good; '
-          . 'this assertion is the one that should now read 400.', $path),
+        $expected,
+        $this->postJson((string) $path, $body, $token)->getStatusCode(),
+        sprintf('%s with a theme of type "%s" did not answer %d.', $path, $label, $expected),
       );
     }
+  }
 
-    // The query-string half of the same guard, for contrast: core refuses the
-    // request before the controller is ever reached.
+  /**
+   * Theme values in a body: each non-string type is refused, omitted is fine.
+   *
+   * @return array<string, array{0: string, 1: array<string, mixed>, 2: int}>
+   *   Label, body fragment, expected status.
+   */
+  public static function nonStringThemeProvider(): array {
+    return [
+      'array' => ['array', ['theme' => ['apex_theme']], 400],
+      'integer' => ['integer', ['theme' => 7], 400],
+      'boolean true' => ['boolean', ['theme' => TRUE], 400],
+      'boolean false' => ['boolean', ['theme' => FALSE], 400],
+      'omitted' => ['omitted', [], 200],
+    ];
+  }
+
+  /**
+   * The query-string endpoint refuses a non-scalar theme before the controller.
+   */
+  public function testNonScalarThemeInTheQueryStringIsRefusedWith400(): void {
+    $this->loginAsAdministrator();
+
     $this->assertSame(
       400,
       $this->getJson(Url::fromRoute(
@@ -380,7 +396,7 @@ final class ColorEditorApiContractTest extends ApexThemeBrowserTestBase {
    * <link> against; a save that regenerated no CSS would hand the browser a
    * NULL there and leave the page painted with the old colors.
    */
-  public function testASavedColorRoundTripsThroughLoadAll(): void {
+  public function testSavedColorRoundTripsThroughLoadAll(): void {
     $this->loginAsAdministrator();
     $region = $this->firstRegion();
 
@@ -413,7 +429,7 @@ final class ColorEditorApiContractTest extends ApexThemeBrowserTestBase {
    * of the same request is still saved, which is the control that the save
    * itself worked.
    */
-  public function testARejectedColorIsReportedNotCalledSaved(): void {
+  public function testRejectedColorIsReportedNotCalledSaved(): void {
     $this->loginAsAdministrator();
     $region = $this->firstRegion();
 

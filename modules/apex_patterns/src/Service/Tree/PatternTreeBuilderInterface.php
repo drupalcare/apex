@@ -39,8 +39,8 @@ interface PatternTreeBuilderInterface {
    * 2026-11-07). The order of the keys is also the library's order: open
    * before boxed, and dark, accent, tint, light inside each. Grounds are the
    * four pb-sl-ground--* classes in css/pb-sl-base.css, built from the
-   * region's own colour roles (never a literal colour): navy is "dark"
-   * (inverted: the heading colour as the ground), teal is "accent", light is
+   * region's own color roles (never a literal color): navy is "dark"
+   * (inverted: the heading color as the ground), teal is "accent", light is
    * "tint", paper is "light". An open ground reaches both screen edges; a
    * boxed one adds pb-sl-stage--boxed and stays a panel in the column. Boxed
    * on a light ground adds nothing: that is the section as it always was.
@@ -82,16 +82,18 @@ interface PatternTreeBuilderInterface {
   /**
    * The form groups whose fields a pattern never sets: the GLOBAL look.
    *
-   * Owner decision 2026-10-25, verbatim: "in each bundle under global is
-   * good, the additioinal and the advance you should leave them and dont ban
-   * them". Every Paragraphs Bundles bundle files its display fields in the
-   * same groups on its default form display: these four hold the 16 global
-   * style fields (colors, border and radius, spacing, size and effects);
-   * "Additional" (group_pb_display_extra: breakpoints, columns, gaps,
-   * behavior) and "Advanced" (group_pb_display_advanced: the class field)
-   * are the pattern's to set. Read from the bundle's own form, so a field a
-   * bundle files under Additional (the 3D carousel's width) is not banned
-   * there, and a new PB global field is banned without a list to update.
+   * Owner decision 2026-10-25: only the fields under the Global groups are
+   * off limits to a pattern. The Additional and Advanced groups are left
+   * alone and are not banned. Every Paragraphs Bundles bundle files its display
+   * fields in the same groups on its default form display: these four hold the
+   * 16 global style fields (colors, border and radius, spacing, size and
+   * effects); "Additional" (group_pb_display_extra: breakpoints, columns, gaps,
+   * behavior) and "Advanced" (group_pb_display_advanced: the class field) are
+   * the pattern's to set. Read from the bundle's own form, so a new PB global
+   * field is banned without a list to update; the 16 style fields
+   * (SampleTreeBuilderInterface::STYLE_FIELDS) are banned on every bundle as
+   * well, even where PB files one under Additional (the 3D carousel's width),
+   * per PB-NO-STYLE-FIELDS.
    */
   public const GLOBAL_GROUPS = [
     'group_pb_display_colors',
@@ -128,9 +130,9 @@ interface PatternTreeBuilderInterface {
    *
    * @return bool
    *   TRUE when the bundle's default form files the field in one of
-   *   GLOBAL_GROUPS (a bundle with no such form falls back to
-   *   SampleTreeBuilderInterface::STYLE_FIELDS); FALSE for CLASS_FIELD and
-   *   every Additional or Advanced field.
+   *   GLOBAL_GROUPS, or the field is one of
+   *   SampleTreeBuilderInterface::STYLE_FIELDS; FALSE for CLASS_FIELD and
+   *   every other Additional or Advanced field.
    */
   public function isBanned(string $bundle, string $field): bool;
 

@@ -19,6 +19,7 @@ namespace Drupal\Tests\apex\Traits;
 trait NoUpdateHooksBeforeReleaseTrait {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Lists every update-path hook under a directory.
@@ -34,14 +35,12 @@ trait NoUpdateHooksBeforeReleaseTrait {
       . '|\w+_removed_post_updates|\w+_post_update_\w+)\s*\(/m';
     $found = [];
 
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveCallbackFilterIterator(
-        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-        static fn (\SplFileInfo $file): bool => !in_array(
-          $file->getFilename(),
-          ['node_modules', 'vendor', '.git'],
-          TRUE,
-        ),
+    $iterator = self::sourceTreeWalker(
+      $root,
+      static fn (\SplFileInfo $file): bool => !in_array(
+        $file->getFilename(),
+        ['node_modules', 'vendor', '.git'],
+        TRUE,
       ),
     );
 
@@ -101,9 +100,7 @@ trait NoUpdateHooksBeforeReleaseTrait {
     }
 
     $scanned = 0;
-    $files = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $files = self::sourceTreeWalker($root);
     foreach ($files as $file) {
       if ($file instanceof \SplFileInfo
         && preg_match('/\.(install|module|php)$/', $file->getFilename())) {

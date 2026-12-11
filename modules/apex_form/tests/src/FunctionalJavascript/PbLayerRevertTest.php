@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Inside a paragraphs_bundles paragraph, APEX buttons and textareas keep their look.
+ * Inside a paragraphs_bundles paragraph, APEX buttons keep their look.
  *
  * The CSS of paragraphs_bundles and of core is un-layered, so it beats every
  * `@layer apex.*` rule. apex_form hands `color` and `background-color` (on

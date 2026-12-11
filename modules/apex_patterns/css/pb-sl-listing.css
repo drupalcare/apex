@@ -7,9 +7,9 @@
 
 .paragraphs-bundles.pb-sl-listing .pb-content__title {
   margin-block-end: var(--apex-space-m);
+  color: var(--r-heading);
   font-size: var(--apex-text-2xl);
   font-weight: var(--apex-font-bold, 700);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl-listing .view-content:has(> .views-row) {
@@ -24,8 +24,8 @@
 }
 
 .paragraphs-bundles.pb-sl-listing .more-link a {
-  color: var(--r-link);
   text-decoration: underline;
+  color: var(--r-link);
 }
 
 .paragraphs-bundles.pb-sl-listing .more-link a:hover {
@@ -53,28 +53,28 @@
 }
 
 :where(.paragraphs-bundles.pb-sl-listing[class*="pb-sl-ground--"]) {
-  padding: var(--apex-space-l);
   margin-block-end: var(--apex-space-l);
+  padding: var(--apex-space-l);
 }
 
 .paragraphs-bundles.pb-sl-listing--gazette {
-  --pb-sl-gz-rule: color-mix(in srgb, var(--r-heading) 70%, var(--r-background));
-  --pb-sl-gz-hair: color-mix(in srgb, var(--r-text) 28%, var(--r-background));
+  --pb-sl-gz-rule: color-mix(in sRGB, var(--r-heading) 70%, var(--r-background));
+  --pb-sl-gz-hair: color-mix(in sRGB, var(--r-text) 28%, var(--r-background));
   --pb-sl-gz-muted: var(--r-text);
-  --gz-head: var(--apex-font-heading, var(--apex-font-global));
-  --gz-east: var(--pb-sl-icon-east);
+  --apex-patterns-gz-head: var(--apex-font-heading, var(--apex-font-global));
+  --apex-patterns-gz-east: var(--pb-sl-icon-east);
 
   .pb-content__title {
-    margin-block: 0 var(--apex-space-l);
-    padding-block: var(--apex-space-s);
-    border-block-start: 5px double var(--pb-sl-gz-rule);
-    border-block-end: var(--apex-border-thin) solid var(--pb-sl-gz-rule);
-    font-family: var(--gz-head);
-    font-size: var(--apex-display-md);
-    font-weight: var(--apex-font-semibold, 600);
-    line-height: var(--apex-leading-none);
     letter-spacing: var(--apex-tracking-tight);
     color: var(--r-heading);
+    border-block-start: var(--pb-px5) double var(--pb-sl-gz-rule);
+    border-block-end: var(--apex-border-thin) solid var(--pb-sl-gz-rule);
+    font-family: var(--apex-patterns-gz-head);
+    font-size: var(--apex-display-md);
+    font-weight: var(--apex-font-semibold, 600);
+    line-height: var(--apex-h1-line-height);
+    margin-block: 0 var(--apex-space-l);
+    padding-block: var(--apex-space-s);
   }
 
   .pb-content__title,
@@ -112,34 +112,34 @@
 
   .views-field-apex-announcement-type {
     order: -1;
-    font-size: max(0.9375rem, var(--apex-text-base));
-    font-variant: small-caps;
     letter-spacing: var(--pb-sl-tracking-eyebrow);
     text-transform: lowercase;
     color: var(--pb-sl-gz-muted);
+    font-size: var(--apex-text-base);
+    font-variant: small-caps;
   }
 
   .views-field-title {
-    font-family: var(--gz-head);
+    letter-spacing: var(--pb-sl-tracking-snug);
+    font-family: var(--apex-patterns-gz-head);
     font-size: var(--apex-text-lg);
     font-weight: var(--apex-font-semibold, 600);
-    line-height: var(--apex-leading-4xl);
-    letter-spacing: var(--pb-sl-tracking-snug);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
   }
 
   .views-field-title a {
-    color: var(--r-heading);
-    text-decoration: none;
-    background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px no-repeat;
     transition:
       background-size var(--pb-sl-fast) var(--pb-sl-ease),
       color var(--pb-sl-fast) var(--pb-sl-ease);
+    text-decoration: none;
+    color: var(--r-heading);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--pb-px1) no-repeat;
   }
 
   .views-field-title a:hover,
   .views-field-title a:focus-visible {
-    background-size: 100% 1px;
     color: var(--r-link);
+    background-size: 100% var(--pb-px1);
   }
 
   .views-field-title a:focus-visible {
@@ -148,15 +148,15 @@
   }
 
   .views-field-apex-published-date {
-    font-size: max(0.9375rem, var(--apex-text-base));
-    font-style: italic;
     color: var(--pb-sl-gz-muted);
+    font-size: var(--apex-text-base);
+    font-style: italic;
   }
 
   .views-field-apex-summary {
-    font-size: max(0.9375rem, var(--apex-text-base));
-    line-height: var(--apex-leading-xs);
     color: var(--r-text);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
   }
 
   .views-row:first-child .views-field-apex-featured-image {
@@ -179,17 +179,17 @@
 
   .views-row:first-child .views-field-apex-published-date {
     margin-block-start: var(--apex-space-2xs);
-    font-size: max(0.9375rem, var(--apex-text-base));
-    font-style: normal;
-    font-variant: small-caps;
     letter-spacing: var(--pb-sl-tracking-eyebrow);
     text-transform: lowercase;
     color: var(--pb-sl-gz-muted);
+    font-size: var(--apex-text-base);
+    font-style: normal;
+    font-variant: small-caps;
   }
 
   .views-row:first-child .views-field-apex-summary {
     max-inline-size: 40rem;
-    font-family: var(--gz-head);
+    font-family: var(--apex-patterns-gz-head);
     font-size: var(--apex-text-lg);
     font-style: italic;
     line-height: var(--apex-leading-normal);
@@ -202,34 +202,34 @@
   .more-link {
     margin-block-start: var(--apex-space-m);
     padding-block-start: var(--apex-space-s);
-    border-block-start: var(--apex-border-thick) double var(--pb-sl-gz-rule);
     text-align: end;
+    border-block-start: var(--apex-border-thick) double var(--pb-sl-gz-rule);
   }
 
   .more-link a {
     display: inline-flex;
     align-items: center;
-    gap: var(--apex-space-2xs);
-    min-block-size: 44px;
-    font-size: var(--apex-text-lg);
-    font-variant: small-caps;
+    text-decoration: none;
     letter-spacing: var(--pb-sl-tracking-eyebrow);
     text-transform: lowercase;
-    text-decoration: none;
     color: var(--r-heading);
+    font-size: var(--apex-text-lg);
+    font-variant: small-caps;
+    gap: var(--apex-space-2xs);
+    min-block-size: var(--apex-interactive-min-size);
   }
 
   .more-link a::after {
     content: "";
+    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    background: currentColor;
     inline-size: 1.1em;
     block-size: 1.1em;
-    background: currentcolor;
-    mask: var(--gz-east) center / contain no-repeat;
-    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    mask: var(--apex-patterns-gz-east) center / contain no-repeat;
   }
 
   .more-link a:hover::after {
-    translate: 4px 0;
+    translate: var(--pb-px4) 0;
   }
 
   .more-link a:focus-visible {
@@ -255,8 +255,8 @@
   }
 
   .paragraphs-bundles.pb-sl-listing--gazette .views-row:first-child {
-    grid-column: 1;
     grid-row: span 2;
+    grid-column: 1;
     padding-block-start: 0;
     border-block-end: 0;
   }
@@ -281,14 +281,14 @@
 
 .paragraphs-bundles.pb-sl-listing--changelog {
   --pb-sl-cl-muted: var(--r-text);
-  --pb-sl-cl-line: color-mix(in srgb, var(--r-link) 22%, var(--r-background));
-  --cl-mono: var(--apex-font-mono);
-  --cl-campaign: var(--pb-sl-icon-campaign);
-  --cl-schedule: var(--pb-sl-icon-schedule);
-  --cl-info: var(--pb-sl-icon-info);
-  --cl-rocket: var(--pb-sl-icon-rocket-launch);
-  --cl-flag: var(--pb-sl-icon-flag);
-  --cl-forward: var(--pb-sl-icon-arrow-forward);
+  --pb-sl-cl-line: color-mix(in sRGB, var(--r-link) 22%, var(--r-background));
+  --apex-patterns-cl-mono: var(--apex-font-mono);
+  --apex-patterns-cl-campaign: var(--pb-sl-icon-campaign);
+  --apex-patterns-cl-schedule: var(--pb-sl-icon-schedule);
+  --apex-patterns-cl-info: var(--pb-sl-icon-info);
+  --apex-patterns-cl-rocket: var(--pb-sl-icon-rocket-launch);
+  --apex-patterns-cl-flag: var(--pb-sl-icon-flag);
+  --apex-patterns-cl-forward: var(--pb-sl-icon-arrow-forward);
 
   .pb-content__full {
     display: grid;
@@ -298,35 +298,35 @@
 
   .pb-content__title {
     position: relative;
-    margin-block: 0;
+    letter-spacing: var(--pb-sl-tracking-display);
+    color: var(--r-heading);
     font-size: var(--apex-text-4xl);
     font-weight: var(--apex-font-bold, 700);
     line-height: var(--pb-sl-leading-tight);
-    letter-spacing: var(--pb-sl-tracking-display);
-    color: var(--r-heading);
+    margin-block: 0;
   }
 
   .pb-content__title::before {
-    content: "";
     display: block;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
     margin-block-end: var(--apex-space-m);
+    content: "";
     border-radius: var(--pb-sl-radius-panel);
     background: var(--r-button-background);
-    box-shadow: 0 calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-blur) * 3) calc(var(--apex-shadow-sm-blur) * -3) color-mix(in srgb, var(--r-button-background) 70%, transparent);
+    box-shadow: 0 calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-blur) * 3) calc(var(--apex-shadow-sm-blur) * -3) color-mix(in sRGB, var(--r-button-background) 70%, transparent);
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
   }
 
   .pb-content__title::after {
-    content: "";
     position: absolute;
+    content: "";
+    pointer-events: none;
+    background: var(--r-button-text);
     inset-block-start: 0.625rem;
     inset-inline-start: 0.625rem;
     inline-size: 1.5rem;
     block-size: 1.5rem;
-    background: var(--r-button-text);
-    mask: var(--cl-campaign) center / contain no-repeat;
-    pointer-events: none;
+    mask: var(--apex-patterns-cl-campaign) center / contain no-repeat;
   }
 
   .view-content {
@@ -338,49 +338,49 @@
   }
 
   .view-content::before {
-    content: "";
     position: absolute;
-    inset-block: 0.75rem;
-    inset-inline-start: 0.4375rem;
-    inline-size: 2px;
+    content: "";
     border-radius: var(--apex-radius-sm);
     background: var(--pb-sl-cl-line);
+    inset-block: 0.75rem;
+    inset-inline-start: 0.4375rem;
+    inline-size: var(--pb-px2);
   }
 
   .views-row {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 5rem;
     grid-template-areas:
       "date thumb"
       "type thumb"
       "title thumb"
       "body body";
-    gap: 0.35rem var(--apex-space-m);
+    grid-template-columns: minmax(0, 1fr) 5rem;
     padding: var(--apex-space-m);
-    border: var(--apex-border-thin) solid transparent;
-    border-radius: var(--pb-sl-radius-wide);
     transition:
       background-color var(--pb-sl-fast) var(--pb-sl-ease),
       border-color var(--pb-sl-fast) var(--pb-sl-ease),
       box-shadow var(--pb-sl-fast) var(--pb-sl-ease),
       translate var(--pb-sl-fast) var(--pb-sl-ease);
+    border: var(--apex-border-thin) solid transparent;
+    border-radius: var(--pb-sl-radius-wide);
+    gap: 0.35rem var(--apex-space-m);
   }
 
   .views-row::before {
-    content: "";
     position: absolute;
+    content: "";
+    border: var(--apex-border-thick) solid var(--r-button-background);
+    border-radius: 50%;
+    background: var(--r-background);
     inset-block-start: 1.6rem;
     inset-inline-start: calc(-1.75rem + 0.0625rem);
     inline-size: 0.875rem;
     block-size: 0.875rem;
-    border: var(--apex-border-thick) solid var(--r-button-background);
-    border-radius: 50%;
-    background: var(--r-background);
   }
 
   .views-row:first-child::before {
-    box-shadow: 0 0 0 calc(var(--apex-shadow-sm-blur) * 1.5) color-mix(in srgb, var(--r-button-background) 20%, transparent);
+    box-shadow: 0 0 0 calc(var(--apex-shadow-sm-blur) * 1.5) color-mix(in sRGB, var(--r-button-background) 20%, transparent);
   }
 
   .views-row.pb-row--product-launch::before {
@@ -397,61 +397,61 @@
   }
 
   .pb-row--company-update .views-field-apex-announcement-type::before {
-    mask-image: var(--cl-info);
+    mask-image: var(--apex-patterns-cl-info);
   }
 
   .pb-row--product-launch .views-field-apex-announcement-type::before {
-    mask-image: var(--cl-rocket);
+    mask-image: var(--apex-patterns-cl-rocket);
   }
 
   .pb-row--event-announcement .views-field-apex-announcement-type::before {
-    mask-image: var(--cl-flag);
+    mask-image: var(--apex-patterns-cl-flag);
   }
 
   .views-row:hover,
   .views-row:focus-within {
-    border-color: color-mix(in srgb, var(--r-link) 20%, var(--r-background));
+    border-color: color-mix(in sRGB, var(--r-link) 20%, var(--r-background));
     background: var(--r-background);
     box-shadow:
-      0 var(--apex-shadow-sm-y) 2px color-mix(in srgb, var(--pb-sl-shadow-ink) 8%, transparent),
-      0 calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-blur) * 5) calc(var(--apex-shadow-md-blur) * -3) color-mix(in srgb, var(--pb-sl-shadow-ink) 45%, transparent);
+      0 var(--apex-shadow-sm-y) var(--pb-px2) color-mix(in sRGB, var(--pb-sl-shadow-ink) 8%, transparent),
+      0 calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-blur) * 5) calc(var(--apex-shadow-md-blur) * -3) color-mix(in sRGB, var(--pb-sl-shadow-ink) 45%, transparent);
     translate: 0 var(--pb-sl-lift);
   }
 
   .views-field-apex-published-date {
-    grid-area: date;
     display: inline-flex;
+    grid-area: date;
     align-items: center;
-    gap: var(--apex-space-2xs);
-    font-family: var(--cl-mono);
-    font-size: var(--apex-text-2xs);
-    font-weight: var(--apex-font-medium, 500);
-    line-height: var(--apex-leading-4xl);
     letter-spacing: var(--apex-tracking-wide);
     color: var(--pb-sl-cl-muted);
+    font-family: var(--apex-patterns-cl-mono);
+    font-size: var(--apex-text-2xs);
+    font-weight: var(--apex-font-medium, 500);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+    gap: var(--apex-space-2xs);
   }
 
   .views-field-apex-published-date::before {
     content: "";
     inline-size: 1rem;
     block-size: 1rem;
-    background: currentcolor;
-    mask: var(--cl-schedule) center / contain no-repeat;
+    background: currentColor;
+    mask: var(--apex-patterns-cl-schedule) center / contain no-repeat;
   }
 
   .views-field-apex-announcement-type {
-    grid-area: type;
-    justify-self: start;
     display: inline-flex;
+    grid-area: type;
     align-items: center;
-    gap: 0.35rem;
+    justify-self: start;
     padding: var(--apex-space-3xs) var(--apex-space-2xs) var(--apex-space-3xs) var(--apex-space-2xs);
-    border-radius: var(--apex-radius-full);
-    background: color-mix(in srgb, var(--r-button-background) 12%, var(--r-background));
-    font-size: var(--apex-text-2xs);
-    font-weight: var(--apex-font-semibold, 600);
     letter-spacing: var(--apex-tracking-wide);
     color: var(--r-heading);
+    border-radius: var(--apex-radius-full);
+    background: color-mix(in sRGB, var(--r-button-background) 12%, var(--r-background));
+    font-size: var(--apex-text-2xs);
+    font-weight: var(--apex-font-semibold, 600);
+    gap: 0.35rem;
   }
 
   .views-field-apex-announcement-type::before {
@@ -459,15 +459,15 @@
     inline-size: 0.95rem;
     block-size: 0.95rem;
     background: var(--r-button-background);
-    mask: var(--cl-campaign) center / contain no-repeat;
+    mask: var(--apex-patterns-cl-campaign) center / contain no-repeat;
   }
 
   .views-field-title {
     grid-area: title;
+    letter-spacing: var(--pb-sl-tracking-snug);
     font-size: var(--apex-text-lg);
     font-weight: var(--apex-font-semibold, 600);
-    line-height: var(--apex-leading-2xl);
-    letter-spacing: var(--pb-sl-tracking-snug);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
   }
 
   .views-field-title a {
@@ -479,16 +479,16 @@
   }
 
   .views-field-title a::after {
-    content: "";
     position: absolute;
-    inset: 0;
+    content: "";
     border-radius: var(--pb-sl-radius-wide);
+    inset: 0;
   }
 
   .views-row:hover .views-field-title a,
   .views-field-title a:focus-visible {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: var(--pb-px3);
     color: var(--r-link);
   }
 
@@ -503,9 +503,9 @@
 
   .views-field-apex-summary {
     grid-area: body;
-    font-size: max(0.9375rem, var(--apex-text-base));
-    line-height: var(--apex-leading-xs);
     color: var(--pb-sl-cl-muted);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
   }
 
   .views-field-apex-summary p {
@@ -524,35 +524,37 @@
   }
 
   .more-link a {
+    --apex-focus-ring-color: var(--r-text);
+
     display: inline-flex;
     align-items: center;
-    gap: var(--apex-space-2xs);
-    min-block-size: 44px;
     margin-inline-start: var(--apex-space-l);
-    padding-inline: var(--apex-space-m);
+    text-decoration: none;
+    color: var(--r-button-text);
     border-radius: var(--apex-radius-full);
     background: var(--r-button-background);
     font-weight: var(--apex-font-semibold, 600);
-    text-decoration: none;
-    color: var(--r-button-text);
+    gap: var(--apex-space-2xs);
+    min-block-size: var(--apex-interactive-min-size);
+    padding-inline: var(--apex-space-m);
   }
 
   .more-link a::after {
     content: "";
+    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    background: currentColor;
     inline-size: 1.1rem;
     block-size: 1.1rem;
-    background: currentcolor;
-    mask: var(--cl-forward) center / contain no-repeat;
-    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    mask: var(--apex-patterns-cl-forward) center / contain no-repeat;
   }
 
   .more-link a:hover {
-    background: var(--r-button-background-hover);
     color: var(--r-button-text-hover);
+    background: var(--r-button-background-hover);
   }
 
   .more-link a:hover::after {
-    translate: 3px 0;
+    translate: var(--pb-px3) 0;
   }
 
   .more-link a:focus-visible {
@@ -579,11 +581,11 @@
   }
 
   .paragraphs-bundles.pb-sl-listing--changelog .views-row {
-    grid-template-columns: 8.5rem minmax(0, 1fr) 7.5rem;
     grid-template-areas:
       "date type thumb"
       "date title thumb"
       "date body thumb";
+    grid-template-columns: 8.5rem minmax(0, 1fr) 7.5rem;
     padding: var(--apex-space-l) var(--apex-space-l) var(--apex-space-l) var(--apex-space-m);
   }
 
@@ -610,27 +612,27 @@
 .paragraphs-bundles.pb-sl-listing--depth {
   --pb-sl-dp-ground: var(--pb-sl-ground-bg, var(--r-heading));
   --pb-sl-dp-ink: var(--pb-sl-ground-ink, var(--r-background));
-  --pb-sl-dp-glass: color-mix(in srgb, var(--pb-sl-dp-ink) 9%, transparent);
-  --pb-sl-dp-edge: color-mix(in srgb, var(--pb-sl-dp-ink) 24%, transparent);
+  --pb-sl-dp-glass: color-mix(in sRGB, var(--pb-sl-dp-ink) 9%, transparent);
+  --pb-sl-dp-edge: color-mix(in sRGB, var(--pb-sl-dp-ink) 24%, transparent);
   --pb-sl-dp-soft: var(--pb-sl-dp-ink);
-  --dp-mono: var(--apex-font-mono);
-  --dp-north-east: var(--pb-sl-icon-north-east);
-  --dp-east: var(--pb-sl-icon-east);
+  --apex-patterns-dp-mono: var(--apex-font-mono);
+  --apex-patterns-dp-north-east: var(--pb-sl-icon-north-east);
+  --apex-patterns-dp-east: var(--pb-sl-icon-east);
   --pb-tx: var(--pb-sl-dp-ink);
   --pb-lk: var(--pb-sl-dp-ink);
 
-  background-color: var(--pb-sl-dp-ground);
-  background-image: radial-gradient(60% 50% at 85% 0%, color-mix(in srgb, var(--pb-sl-ground-button-bg, var(--r-button-background)) 55%, transparent), transparent 70%);
-  color: var(--pb-sl-dp-ink);
   counter-reset: pb-sl-dp;
+  color: var(--pb-sl-dp-ink);
+  background-color: var(--pb-sl-dp-ground);
+  background-image: radial-gradient(60% 50% at 85% 0%, color-mix(in sRGB, var(--pb-sl-ground-button-bg, var(--r-button-background)) 55%, transparent), transparent 70%);
 
   .pb-content__title {
-    margin-block: 0 var(--apex-space-xl);
+    letter-spacing: var(--pb-sl-tracking-display);
+    color: var(--pb-sl-dp-ink);
     font-size: var(--apex-display-lg);
     font-weight: var(--apex-font-bold, 700);
     line-height: var(--pb-sl-leading-display);
-    letter-spacing: var(--pb-sl-tracking-display);
-    color: var(--pb-sl-dp-ink);
+    margin-block: 0 var(--apex-space-xl);
   }
 
   .view-content {
@@ -640,18 +642,18 @@
   }
 
   .views-row {
-    counter-increment: pb-sl-dp;
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--apex-space-s);
     padding: var(--apex-space-l);
+    counter-increment: pb-sl-dp;
     border: var(--apex-border-thin) solid var(--pb-sl-dp-edge);
     border-radius: calc(var(--apex-border-radius, 0.25rem) * 7);
     background: var(--pb-sl-dp-glass);
     box-shadow:
-      inset 0 var(--apex-shadow-sm-y) 0 color-mix(in srgb, var(--pb-sl-dp-ink) 30%, transparent),
-      0 calc(var(--apex-shadow-lg-y) * 3) calc(var(--apex-shadow-lg-blur) * 4) calc(var(--apex-shadow-lg-blur) * -2) color-mix(in srgb, var(--pb-sl-dp-ground) 90%, transparent);
+      inset 0 var(--apex-shadow-sm-y) 0 color-mix(in sRGB, var(--pb-sl-dp-ink) 30%, transparent),
+      0 calc(var(--apex-shadow-lg-y) * 3) calc(var(--apex-shadow-lg-blur) * 4) calc(var(--apex-shadow-lg-blur) * -2) color-mix(in sRGB, var(--pb-sl-dp-ground) 90%, transparent);
+    gap: var(--apex-space-s);
     /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
     -webkit-backdrop-filter: var(--pb-sl-glass);
     backdrop-filter: var(--pb-sl-glass);
@@ -659,22 +661,22 @@
 
   .views-row::before {
     content: counter(pb-sl-dp, decimal-leading-zero) / "";
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    letter-spacing: var(--pb-sl-tracking-display);
+    color: color-mix(in sRGB, var(--pb-sl-dp-ink) 42%, transparent);
     font-size: var(--apex-display-xl);
     font-weight: var(--apex-font-extralight);
     line-height: var(--pb-sl-leading-glyph);
-    letter-spacing: var(--pb-sl-tracking-display);
-    color: color-mix(in srgb, var(--pb-sl-dp-ink) 42%, transparent);
+    font-variant-numeric: tabular-nums;
   }
 
   .views-field-apex-published-date {
-    font-family: var(--dp-mono);
-    font-size: var(--apex-text-2xs);
-    line-height: var(--apex-leading-none);
     letter-spacing: var(--pb-sl-tracking-eyebrow);
     text-transform: uppercase;
     color: var(--pb-sl-dp-soft);
+    font-family: var(--apex-patterns-dp-mono);
+    font-size: var(--apex-text-2xs);
+    line-height: var(--apex-leading-none);
   }
 
   .views-field-apex-announcement-type {
@@ -682,10 +684,10 @@
   }
 
   .views-field-title {
+    letter-spacing: var(--apex-tracking-tight);
     font-size: var(--apex-text-3xl);
     font-weight: var(--apex-font-semibold, 600);
     line-height: var(--pb-sl-leading-snug);
-    letter-spacing: var(--apex-tracking-tight);
   }
 
   .views-field-title a {
@@ -694,15 +696,15 @@
   }
 
   .views-field-title a::after {
-    content: "";
     display: inline-block;
+    margin-inline-start: 0.3em;
+    content: "";
+    transition: rotate var(--pb-sl-slow) var(--pb-sl-ease);
+    vertical-align: -0.05em;
+    background: currentColor;
     inline-size: 0.8em;
     block-size: 0.8em;
-    margin-inline-start: 0.3em;
-    vertical-align: -0.05em;
-    background: currentcolor;
-    mask: var(--dp-north-east) center / contain no-repeat;
-    transition: rotate var(--pb-sl-slow) var(--pb-sl-ease);
+    mask: var(--apex-patterns-dp-north-east) center / contain no-repeat;
   }
 
   .views-field-title a:hover::after,
@@ -712,8 +714,8 @@
 
   .views-field-title a:hover {
     text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    text-decoration-thickness: var(--pb-px2);
+    text-underline-offset: var(--pb-px6);
   }
 
   .views-field-title a:focus-visible {
@@ -744,15 +746,15 @@
   .more-link a {
     display: inline-flex;
     align-items: center;
-    gap: var(--apex-space-2xs);
-    min-block-size: 52px;
-    padding-inline: var(--apex-space-m);
+    text-decoration: none;
+    color: var(--pb-sl-dp-ink);
     border: var(--apex-border-thin) solid var(--pb-sl-dp-edge);
     border-radius: var(--apex-radius-full);
     background: var(--pb-sl-dp-glass);
     font-weight: var(--apex-font-semibold, 600);
-    text-decoration: none;
-    color: var(--pb-sl-dp-ink);
+    gap: var(--apex-space-2xs);
+    min-block-size: var(--pb-sl-target-size-lg);
+    padding-inline: var(--apex-space-m);
     /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
     -webkit-backdrop-filter: var(--pb-sl-glass);
     backdrop-filter: var(--pb-sl-glass);
@@ -762,13 +764,13 @@
     content: "";
     inline-size: 1.1rem;
     block-size: 1.1rem;
-    background: currentcolor;
-    mask: var(--dp-east) center / contain no-repeat;
+    background: currentColor;
+    mask: var(--apex-patterns-dp-east) center / contain no-repeat;
   }
 
   .more-link a:hover {
-    background: var(--pb-sl-dp-ink);
     color: var(--pb-sl-dp-ground);
+    background: var(--pb-sl-dp-ink);
   }
 
   .more-link a:focus-visible {
@@ -783,17 +785,17 @@
 }
 
 :where(.paragraphs-bundles.pb-sl-listing--depth) {
-  padding: var(--apex-space-2xl) var(--apex-space-xl);
   margin-block-end: var(--apex-space-l);
+  padding: var(--apex-space-2xl) var(--apex-space-xl);
 }
 
 @media (min-width: 62rem) {
   .paragraphs-bundles.pb-sl-listing--depth .views-row {
-    grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr) minmax(0, 0.9fr);
     grid-template-areas:
       "num date img"
       "num title img"
       "num body img";
+    grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr) minmax(0, 0.9fr);
     align-content: start;
     column-gap: var(--apex-space-l);
   }
@@ -827,25 +829,25 @@
 
   .paragraphs-bundles.pb-sl-listing--depth .views-row {
     position: sticky;
-    min-block-size: 22rem;
     padding: var(--apex-space-xl);
+    color: var(--pb-sl-dp-ink);
     background: var(--pb-sl-dp-pane, color-mix(in srgb, var(--r-heading) 94%, var(--r-background)));
+    min-block-size: 22rem;
     /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    color: var(--pb-sl-dp-ink);
   }
 
   .paragraphs-bundles.pb-sl-listing--depth .views-row:nth-child(2) {
-    --pb-sl-dp-pane: color-mix(in srgb, var(--r-heading) 91%, var(--r-background));
+    --pb-sl-dp-pane: color-mix(in sRGB, var(--r-heading) 91%, var(--r-background));
   }
 
   .paragraphs-bundles.pb-sl-listing--depth .views-row:nth-child(3) {
-    --pb-sl-dp-pane: color-mix(in srgb, var(--r-heading) 88%, var(--r-background));
+    --pb-sl-dp-pane: color-mix(in sRGB, var(--r-heading) 88%, var(--r-background));
   }
 
   .paragraphs-bundles.pb-sl-listing--depth .views-row:nth-child(n + 4) {
-    --pb-sl-dp-pane: color-mix(in srgb, var(--r-heading) 85%, var(--r-background));
+    --pb-sl-dp-pane: color-mix(in sRGB, var(--r-heading) 85%, var(--r-background));
   }
 
   .paragraphs-bundles.pb-sl-listing--depth .views-row:nth-child(1) {
@@ -924,11 +926,11 @@
 .paragraphs-bundles.pb-sl-listing--latest .views-row {
   display: grid;
   grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-  column-gap: var(--apex-space-m);
-  row-gap: var(--apex-space-2xs);
   align-items: baseline;
   padding: var(--apex-space-s) 0 var(--apex-space-s) 0;
+  column-gap: var(--apex-space-m);
   border-block-end: var(--apex-border-thin, 1px) solid var(--pb-sl-line);
+  row-gap: var(--apex-space-2xs);
 }
 
 .paragraphs-bundles.pb-sl-listing--latest .view-content > .views-row:first-child {
@@ -941,28 +943,28 @@
 }
 
 .paragraphs-bundles.pb-sl-listing--latest .views-row > .views-field-apex-published-date {
-  grid-column: 1;
   grid-row: 1 / span 3;
+  grid-column: 1;
+  color: var(--r-text);
   font-size: var(--apex-text-xs);
   font-variant-numeric: tabular-nums;
-  color: var(--r-text);
 }
 
 .paragraphs-bundles.pb-sl-listing--latest .views-field-title {
+  color: var(--r-heading);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-bold, 700);
-  line-height: var(--apex-leading-2xl);
-  color: var(--r-heading);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-sl-listing--latest .views-field-title a {
-  color: inherit;
   text-decoration: none;
+  color: inherit;
 }
 
 .paragraphs-bundles.pb-sl-listing--latest .views-field-title a:hover {
-  color: var(--r-link-hover);
   text-decoration: underline;
+  color: var(--r-link-hover);
   text-underline-offset: 0.2em;
 }
 
@@ -972,9 +974,9 @@
 }
 
 .paragraphs-bundles.pb-sl-listing--latest .views-field-apex-summary {
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-xs);
   color: var(--r-text);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
   max-inline-size: 68ch;
 }
 
@@ -1013,12 +1015,66 @@
 :where(.paragraphs-bundles.pb-sl-listing .more-link a) {
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
+  min-block-size: var(--apex-interactive-min-size);
 }
 
 @media (max-width: 47.99875rem) {
   .paragraphs-bundles.pb-sl-listing--changelog :is(.views-field-apex-published-date, .views-field-apex-announcement-type),
   .paragraphs-bundles.pb-sl-listing--depth .views-field-apex-published-date {
     font-size: var(--apex-text-2xs);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+/* Repeated .pb-sl-listing keeps this above the variant and hover rules. The
+   row marker (::before) is a shape with no text, so only the row edge is
+   changed. */
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing .views-row {
+    border-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* Sticky parts print in place, rows and their markers lose shadow and
+   filter, and the depth variant (light ink on a dark ground) prints dark on
+   paper. */
+@media print {
+  .paragraphs-bundles.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing :is(.pb-content__title, .views-row) {
+    position: static;
+  }
+
+  .paragraphs-bundles.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing .views-row {
+    filter: none;
+    background-image: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    break-inside: avoid;
+  }
+
+  .paragraphs-bundles.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing :is(.views-row, .pb-content__title)::before {
+    filter: none;
+    box-shadow: none;
+  }
+
+  .paragraphs-bundles.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing .views-field-title a {
+    background-image: none;
+  }
+
+  .paragraphs-bundles.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing.pb-sl-listing .views-field-apex-featured-image img {
+    filter: none;
+  }
+
+  .paragraphs-bundles.pb-sl-listing.pb-sl-listing--depth.pb-sl-listing--depth.pb-sl-listing--depth {
+    --pb-sl-dp-ground: Canvas;
+    --pb-sl-dp-ink: CanvasText;
+
+    background: none;
   }
 }

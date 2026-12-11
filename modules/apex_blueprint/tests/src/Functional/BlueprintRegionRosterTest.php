@@ -49,7 +49,7 @@ final class BlueprintRegionRosterTest extends ApexThemeBrowserTestBase {
   private const DRAWN_AS_THE_PAGE_FRAME = 'apex_page';
 
   /**
-   * Every region it documents is a canonical region, and only the frame is missing.
+   * Every region it documents is canonical; only the frame is missing.
    *
    * Both directions fail silently: a blueprint naming a region the theme
    * lacks, or a canonical region missing from the screen that lists them.

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex_schemes\ApexSchemesDefaults;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
@@ -32,6 +33,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class SchemesCategoryRetirementDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The retired key.
@@ -148,9 +150,7 @@ final class SchemesCategoryRetirementDriftTest extends UnitTestCase {
     $tree = $root . '/modules/apex';
     $hits = [];
 
-    $files = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($tree, \FilesystemIterator::SKIP_DOTS),
-    );
+    $files = self::sourceTreeWalker($tree);
 
     foreach ($files as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {

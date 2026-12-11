@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -21,11 +22,12 @@ use PHPUnit\Framework\TestCase;
  * Four things in this tree match `<svg` and are not text-flow icons:
  *
  * - `SvgSanitizer.php:327` is a regex.
- * - `ThemeSettingsSubscriber.php:249` is `['%tag' => '<svg>']`, a placeholder
+ * - `ThemeSettingsSubscriber.php:282` is `['%tag' => '<svg>']`, a placeholder
  *   inside a `t()` help string, and the only attribute-less `<svg` in the
  *   tree, which makes "no attributes at all" a precise exclusion.
- * - `_svg-bars.html.twig` is the 60x40 animated hamburger; its geometry is
- *   the animation.
+ * - `_svg-bars.html.twig` is the animated menu toggle, sized by
+ *   `apex_theme/css/base/apex-svg-toggle.css` (inline-size plus
+ *   aspect-ratio), not by 1em text sizing.
  * - the three `apex_performance` facade play buttons are sized by
  *   `.apex-performance-facade__play svg`
  *   (`apex-performance-embed-facade.css:124`).
@@ -37,6 +39,8 @@ use PHPUnit\Framework\TestCase;
 #[Group('apex')]
 final class InlineSvgIconClassTest extends TestCase {
 
+  use SourceTreeWalkerTrait;
+
   /**
    * Substrings identifying a tag that is deliberately not an icon.
    *
@@ -45,7 +49,7 @@ final class InlineSvgIconClassTest extends TestCase {
    */
   private const NOT_AN_ICON = [
     '<svg\b[^>' => 'a regex in SvgSanitizer, not markup',
-    'width="60" height="40"' => 'the animated hamburger; geometry is the effect',
+    'viewBox="8 5 44 30"' => 'the animated menu toggle; sized by apex-svg-toggle.css, not 1em text sizing',
     'viewBox="0 0 68 48"' => 'YouTube facade play button, sized by its own CSS',
     'viewBox="0 0 64 64"' => 'Vimeo/minimal facade play button, sized by its CSS',
   ];
@@ -211,9 +215,7 @@ final class InlineSvgIconClassTest extends TestCase {
     $root = dirname(__DIR__, 3);
     $found = [];
 
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {
         continue;

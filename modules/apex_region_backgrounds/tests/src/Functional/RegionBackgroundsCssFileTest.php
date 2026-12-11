@@ -15,9 +15,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * The paint half: the file on disk, and how a page comes to link it.
  *
- * This module writes a real stylesheet to `public://apex/region-backgrounds.css`
- * and swaps it into its own library at runtime, so the file is the unit of
- * behavior.
+ * This module writes a real stylesheet to
+ * `public://apex/region-backgrounds.css` and swaps it into its own library at
+ * runtime, so the file is the unit of behavior.
  *
  * The file is a build artefact, not a view of config: only
  * `ThemeSettingsSubscriber::handleSubmit()` and the lazy rebuild inside
@@ -424,9 +424,10 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
   /**
    * Losing one image style leaves the region painting nothing.
    *
-   * This is the open defect in the class docblock. `resolve()` is all-or-nothing across the four styles, but `hasImage()` asks
-   * only whether a URI is stored, so the scheme color is cleared with
-   * `background-color: transparent` and no image layer replaces it.
+   * This is the open defect in the class docblock. `resolve()` is
+   * all-or-nothing across the four styles, but `hasImage()` asks only whether a
+   * URI is stored, so the scheme color is cleared with `background-color:
+   * transparent` and no image layer replaces it.
    */
   public function testALostImageStyleLeavesTheRegionTransparent(): void {
     $this->setBackgroundSettings([

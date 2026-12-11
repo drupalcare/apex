@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * The 13 themes ship the same stylelint ruleset as `modules/apex`, and can load it.
+ * The 13 themes ship the same stylelint ruleset as `modules/apex`.
  *
  * Each theme is its own drupal.org project whose pipeline checks out that
  * project alone, so `themes/apex_saas/.stylelintrc.json` cannot extend or
@@ -133,7 +133,7 @@ final class ThemeStylelintConfigDriftTest extends TestCase {
   }
 
   /**
-   * Every theme's CI passes `--config-basedir`, or its shipped config cannot load.
+   * Every theme's CI passes `--config-basedir`, so its config loads.
    */
   public function testEveryThemeCiCanResolveTheSharedConfig(): void {
     $missing = [];

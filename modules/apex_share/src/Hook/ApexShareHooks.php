@@ -6,11 +6,11 @@ namespace Drupal\apex_share\Hook;
 
 use Drupal\apex_share\Service\Share\ShareLinkBuilderInterface;
 use Drupal\apex_share\Service\Share\ShareRendererInterface;
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\ContentEntityTypeInterface;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
-use Drupal\Core\Render\Markup;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\node\NodeInterface;
@@ -207,7 +207,8 @@ final class ApexShareHooks {
   public function help(string $route_name, RouteMatchInterface $route_match): string {
     if ($route_name === 'help.page.apex_share') {
       $text = $this->t("Adds social share buttons to content. Enable platforms and content types under Appearance > Settings. Position the Share Buttons field in each content type's Manage Display.");
-      return Markup::create('<p>' . $text . '</p>')->__toString();
+      // Escaped: the translation is text, never markup.
+      return '<p>' . Html::escape((string) $text) . '</p>';
     }
 
     return '';

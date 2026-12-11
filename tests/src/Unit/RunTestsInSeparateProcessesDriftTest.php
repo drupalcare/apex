@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -18,17 +19,16 @@ use PHPUnit\Framework\Attributes\Group;
  */
 #[Group('apex')]
 final class RunTestsInSeparateProcessesDriftTest extends UnitTestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * No concrete Kernel/Functional/FunctionalJavascript test lacks it.
    */
   public function testEveryProcessIsolatedTestCarriesTheAttribute(): void {
     $root = dirname(__DIR__, 3);
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveCallbackFilterIterator(
-        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-        static fn (\SplFileInfo $file): bool => $file->getFilename() !== 'node_modules',
-      ),
+    $iterator = self::sourceTreeWalker(
+      $root,
+      static fn (\SplFileInfo $file): bool => $file->getFilename() !== 'node_modules',
     );
 
     $checked = 0;

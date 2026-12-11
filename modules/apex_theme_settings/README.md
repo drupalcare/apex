@@ -77,7 +77,7 @@ present, is reachable from the same path or from `/admin/config/apex/*`. See
 module source for the full list of theme-settings keys this module owns.
 
 <!-- APEX-DERIVED: settings -->
-This module declares **1 setting** under `apex_theme.settings`. The full list with types, labels and defaults is `config/schema/apex_theme_settings.schema.yml` — that file ships with the module and is the one source of truth for them.
+This module declares **2 settings** under `apex_theme.settings`. The full list with types, labels and defaults is `config/schema/apex_theme_settings.schema.yml` — that file ships with the module and is the one source of truth for them.
 <!-- /APEX-DERIVED -->
 
 

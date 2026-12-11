@@ -140,8 +140,8 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * Twelve settings have no field until an unrelated block is placed.
    *
-   * The absence is asserted first, then two of the twelve appear once a block is
-   * placed in the hero region, which shows this is region wiring rather than
+   * The absence is asserted first, then two of the twelve appear once a block
+   * is placed in the hero region, which shows this is region wiring rather than
    * a missing form section.
    */
   public function testTwelveSettingsAreUnreachableUntilARegionIsUsed(): void {

@@ -10,11 +10,13 @@ use PHPUnit\Framework\TestCase;
 /**
  * The Apex patterns page borrows the blueprint's look; this pins the loan.
  *
- * The page uses apex_blueprint's `bp-*` classes (its stylesheet, its head
- * partial, its document service). If a class is renamed or removed there, the
- * patterns page would lose its styling while still rendering, so the classes
- * this module's template uses must all be defined in the blueprint stylesheet,
- * and the module must declare the dependency.
+ * The page uses the shared `bp-*` classes, which moved from apex_blueprint
+ * into the apex parent (css/standalone/standalone-page.css, the standalone
+ * head partial, the document service). If a class is renamed or removed
+ * there, the patterns page would lose its styling while still rendering, so
+ * the classes this module's template uses must all be defined in that
+ * stylesheet, and the module must still declare its dependency on
+ * apex_blueprint.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -26,7 +28,7 @@ final class BlueprintLookDriftTest extends TestCase {
    */
   public function testEveryBlueprintClassTheTemplateUsesIsDefined(): void {
     $template = (string) file_get_contents(dirname(__DIR__, 3) . '/templates/apex-patterns-book.html.twig');
-    $css = (string) file_get_contents($this->blueprint() . '/css/blueprint-page.css');
+    $css = (string) file_get_contents($this->apex() . '/css/standalone/standalone-page.css');
 
     preg_match_all('/\bbp-[a-z0-9_-]+/', $template, $used);
     $used = array_values(array_unique($used[0]));
@@ -44,12 +46,12 @@ final class BlueprintLookDriftTest extends TestCase {
     self::assertSame(
       [],
       $missing,
-      'The template uses blueprint classes that blueprint-page.css has no standalone rule for (a selector that starts with the class).'
+      'The template uses blueprint classes that standalone-page.css has no standalone rule for (a selector that starts with the class).'
     );
   }
 
   /**
-   * Whether the sheet has a top-level rule whose selector starts with the class.
+   * Whether the sheet has a top-level rule starting with the class.
    *
    * At-rule blocks (`@media`, `@supports`, ...) are removed first, so a class
    * styled only inside a media query does not count as having a base rule. The
@@ -70,9 +72,9 @@ final class BlueprintLookDriftTest extends TestCase {
   public function testTheSharedPartsExist(): void {
     $template = (string) file_get_contents(dirname(__DIR__, 3) . '/templates/apex-patterns-book.html.twig');
 
-    self::assertStringContainsString("'@apex_blueprint/apex-blueprint-head.html.twig'", $template);
-    self::assertFileExists($this->blueprint() . '/templates/apex-blueprint-head.html.twig');
-    self::assertFileExists($this->blueprint() . '/src/Service/Document/StandaloneDocumentInterface.php');
+    self::assertStringContainsString("'@apex/apex-standalone-head.html.twig'", $template);
+    self::assertFileExists($this->apex() . '/templates/apex-standalone-head.html.twig');
+    self::assertFileExists($this->apex() . '/src/Service/Document/StandaloneDocumentInterface.php');
   }
 
   /**
@@ -85,10 +87,10 @@ final class BlueprintLookDriftTest extends TestCase {
   }
 
   /**
-   * The apex_blueprint module directory (a sibling in the monorepo).
+   * The apex parent module directory (modules/apex_patterns/../..).
    */
-  private function blueprint(): string {
-    return dirname(__DIR__, 4) . '/apex_blueprint';
+  private function apex(): string {
+    return dirname(__DIR__, 5);
   }
 
 }

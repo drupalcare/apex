@@ -4,21 +4,23 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
  * A README never points a stranger at a file the release tarball leaves out.
  *
- * The drupal.org packager builds the tarball with `git archive`, which honors the
- * `export-ignore` lines in modules/apex/.gitattributes. A relative link to
- * `docs/` or `scripts/` works in the git repository and is dead on a site.
- * Two checks: every relative Markdown link resolves to a file that exists
- * and is not export-ignored, and every README that names the repo-root
+ * The drupal.org packager builds the tarball with `git archive`, which honors
+ * the `export-ignore` lines in modules/apex/.gitattributes. A relative link to
+ * `docs/` or `scripts/` works in the git repository and is dead on a site. Two
+ * checks: every relative Markdown link resolves to a file that exists and is
+ * not export-ignored, and every README that names the repo-root
  * `docs/architecture/` says in the same paragraph that it is not shipped.
  */
 #[Group('apex')]
 final class ReadmeLinksSurviveTheTarballDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * Every relative README link resolves and is shipped.
@@ -44,7 +46,8 @@ final class ReadmeLinksSurviveTheTarballDriftTest extends TestCase {
       }
     }
 
-    // Control: the scan must find READMEs and links, or "no bad link" is vacuous.
+    // Control: the scan must find READMEs and links, or "no bad link" is
+    // vacuous.
     $this->assertGreaterThanOrEqual(30, count($readmes));
     $this->assertGreaterThanOrEqual(30, $links);
     $this->assertSame([], $bad);
@@ -82,6 +85,7 @@ final class ReadmeLinksSurviveTheTarballDriftTest extends TestCase {
     $this->assertTrue($this->isIgnored('docs/x.md', $ignores));
     $this->assertTrue($this->isIgnored('modules/m/scripts', $ignores));
     $this->assertFalse($this->isIgnored('modules/m/README.md', $ignores));
+    // cspell:ignore docsx
     $this->assertFalse($this->isIgnored('docsx/y.md', $ignores));
 
     $this->assertCount(1, $this->unshippedMentions("Use `docs/architecture/a.md` for details.\n\nOther text."));
@@ -189,7 +193,7 @@ final class ReadmeLinksSurviveTheTarballDriftTest extends TestCase {
   private function readmes(string $root): array {
     $out = [];
     $ignores = $this->exportIgnores((string) file_get_contents($root . '/.gitattributes'));
-    $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+    $it = self::sourceTreeWalker($root);
     foreach ($it as $file) {
       $path = $file->getPathname();
       if ($file->getFilename() !== 'README.md' || str_contains($path, '/node_modules/')) {

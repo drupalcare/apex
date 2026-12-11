@@ -397,7 +397,7 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * one theme name.
    */
   public function testALesserAdminSaveOfASecondThemeCopiesNoCode(): void {
-    $this->container->get('theme_installer')->install(['apex_corporate']);
+    $this->installApexSubTheme('apex_corporate');
 
     $this->drupalLogin($this->drupalCreateUser([
       'administer themes',
@@ -442,7 +442,7 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * flags still pointed at it.
    */
   public function testASecondThemeDoesNotOverwriteTheFirstsStoredCode(): void {
-    $this->container->get('theme_installer')->install(['apex_corporate']);
+    $this->installApexSubTheme('apex_corporate');
 
     $this->drupalLogin($this->drupalCreateUser([
       'administer themes',

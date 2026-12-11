@@ -14,10 +14,9 @@ use Drupal\Core\Hook\Attribute\Hook;
  * Hook implementations for the apex_region_backgrounds module.
  *
  * Wires three OOP hooks:
- * - `hook_config_schema_info_alter` adds one flat key per region and property to
- *   `apex_theme.settings` so new per-region background overrides
- *   pass Drupal's config schema validation without shipping a
- *   static schema YAML.
+ * - `hook_config_schema_info_alter` adds one flat key per region and property
+ *   to `apex_theme.settings` so new per-region background overrides pass
+ *   Drupal's config schema validation without shipping a static schema YAML.
  * - `hook_library_info_alter` swaps the placeholder CSS library
  *   file for the generated `region-backgrounds.css` once it exists.
  * - `hook_page_attachments_alter` attaches the library and applies

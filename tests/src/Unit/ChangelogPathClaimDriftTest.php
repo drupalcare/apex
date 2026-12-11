@@ -205,14 +205,14 @@ final class ChangelogPathClaimDriftTest extends TestCase {
   /**
    * No CHANGELOG names a path that cannot be resolved.
    */
-  public function testNoChangelogClaimsAFileThatDoesNotExist(): void {
+  public function testNoChangelogClaimsFileThatDoesNotExist(): void {
     $projects = self::projects();
     $this->assertNotEmpty($projects, 'No projects with a CHANGELOG were found.');
 
     $bad = [];
     $seen = 0;
 
-    foreach ($projects as $name => $project) {
+    foreach ($projects as $project) {
       $file = self::repoRoot() . "/$project/CHANGELOG.md";
       foreach (self::claims($file) as $claim) {
         $seen++;
@@ -228,9 +228,14 @@ final class ChangelogPathClaimDriftTest extends TestCase {
     }
 
     // Control: a broken regex yields an empty token set, which makes the
-    // assertion below pass vacuously.
+    // assertion below pass vacuously. The floor is 20 because, measured on
+    // 2026-12-10, 32 tokens parse from the three CHANGELOGs that still name
+    // paths (apex 7, apex_builder 7, apex_theme 21). It was 50 when the twelve
+    // sub-theme CHANGELOGs held about a hundred; they were cut to one-line
+    // stubs on 2026-12-06..08 and now name no path. A matcher that is broken
+    // yields 0, so 20 still fails it.
     $this->assertGreaterThan(
-      50,
+      20,
       $seen,
       sprintf(
         'Only %d path-shaped tokens were parsed from %d CHANGELOGs. The '

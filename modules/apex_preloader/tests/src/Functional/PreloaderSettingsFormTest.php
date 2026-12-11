@@ -14,12 +14,13 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * The form half: what a site builder can reach, and what a submit stores.
  *
- * Unlike `apex_animation`, `apex_typography` and `apex_region_backgrounds`, this
- * module's controls do not split into a reachable population and an unreachable
- * one. `ThemeSettingsBuilder::buildPreloaderSettings()` builds the Preloader
- * accordion unconditionally — no region, no container and no placed block is
- * involved — so all 28 settings are reachable on a stock install. That is worth
- * asserting rather than assuming, because it is the exception in this suite.
+ * Unlike `apex_animation`, `apex_typography` and `apex_region_backgrounds`,
+ * this module's controls do not split into a reachable population and an
+ * unreachable one. `ThemeSettingsBuilder::buildPreloaderSettings()` builds the
+ * Preloader accordion unconditionally — no region, no container and no placed
+ * block is involved — so all 28 settings are reachable on a stock install. That
+ * is worth asserting rather than assuming, because it is the exception in this
+ * suite.
  *
  * What is unusual here instead is the **write path**, and it is where the
  * module's largest defect lived.
@@ -28,13 +29,14 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * broken behavior and are now inverted, which is the whole record of what
  * changed. **Two of the module's three submit handlers never ran.**
  * `revertUnusedPreloaderValuesSubmit()` and `flattenPreloaderToConfigSubmit()`
- * both began by reading `$form_state->getValue(['apex_settings', 'preloader'])`.
- * The APEX theme-settings containers are **not `#tree`**, so a child's
- * `#parents` is its own key alone (`FormBuilder.php:1117`), every value lands
- * flat, and that nested path was always NULL. Nothing looked broken, because
- * core's `ThemeSettingsForm::submitForm()` writes every flat value to the theme
- * config on its own (`core/includes/theme.inc:249-251`) — so the config-flatten
- * handler was redundant as well as dead, and it is deleted rather than revived.
+ * both began by reading `$form_state->getValue(['apex_settings',
+ * 'preloader'])`. The APEX theme-settings containers are **not `#tree`**, so a
+ * child's `#parents` is its own key alone (`FormBuilder.php:1117`), every value
+ * lands flat, and that nested path was always NULL. Nothing looked broken,
+ * because core's `ThemeSettingsForm::submitForm()` writes every flat value to
+ * the theme config on its own (`core/includes/theme.inc:249-251`) — so the
+ * config-flatten handler was redundant as well as dead, and it is deleted
+ * rather than revived.
  *
  * **The revert handler is the one that was actually missed.** It is this
  * module's entire implementation of rule 27a, and none of it happened:
@@ -72,14 +74,14 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * FINDING (f): **every numeric bound in this module is declared three times and
  * nothing ties the three together.** The schema `Range`, the form `#min`/`#max`
  * and the decision service's clamp each state the same limits independently —
- * the service holds four of them as private constants and hard-codes the rest as
- * literals (1/124 for text size, 1/512 for logo width and height, 0/100 for both
- * opacities). They all agree today, and `PreloaderDefaultsDriftTest` cannot see
- * it: that test pins *default values* only, and `PreloaderDefaults` declares no
- * ranges at all. The values a page actually paints come from the clamp, so a
- * schema or form bound edited alone would be silently ignored. Rule 29 solves
- * exactly this for px/rem dimension fields by making one object own the numbers;
- * these are plain number fields and have no such owner.
+ * the service holds four of them as private constants and hard-codes the rest
+ * as literals (1/124 for text size, 1/512 for logo width and height, 0/100 for
+ * both opacities). They all agree today, and `PreloaderDefaultsDriftTest`
+ * cannot see it: that test pins *default values* only, and `PreloaderDefaults`
+ * declares no ranges at all. The values a page actually paints come from the
+ * clamp, so a schema or form bound edited alone would be silently ignored. Rule
+ * 29 solves exactly this for px/rem dimension fields by making one object own
+ * the numbers; these are plain number fields and have no such owner.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -297,8 +299,9 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * Without the flatten handler the `{value, format}` array reaches
    * `Config::save()` against a schema that says string, and the save throws.
    * The unit test proves the handler transforms a FormState; this proves it is
-   * registered early enough to run before core writes — and, unlike the module's
-   * other two handlers, that it reads a path the form actually produces.
+   * registered early enough to run before core writes — and, unlike the
+   * module's other two handlers, that it reads a path the form actually
+   * produces.
    *
    * The stored format is set to `plain_text` first. The widget takes its
    * `#format` from config and falls back to `basic_html`, which the testing

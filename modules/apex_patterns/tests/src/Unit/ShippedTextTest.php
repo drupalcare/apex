@@ -38,14 +38,14 @@ final class ShippedTextTest extends TestCase {
     self::assertGreaterThan(1000, count($strings));
     $bad = [];
     foreach ($strings as $path => $text) {
-      if (preg_match(self::INTERNAL, $text) === 1) {
+      if (!$this->isSiteTypeWord($path, $text) && preg_match(self::INTERNAL, $text) === 1) {
         $bad[] = $path . ': ' . substr($text, 0, 80);
       }
     }
     self::assertSame([], $bad, "Project-internal text in the shipped registry:\n" . implode("\n", $bad));
     self::assertArrayNotHasKey('home_page_rules', $registry['conventions']);
     foreach ($registry['patterns'] as $pattern) {
-      self::assertArrayNotHasKey('stylesheet', $pattern['authoring'], $pattern['id']);
+      self::assertArrayNotHasKey('stylesheet', $pattern['authoring'] ?? [], $pattern['id']);
       self::assertArrayNotHasKey('dropped', $pattern, $pattern['id']);
     }
   }
@@ -110,6 +110,25 @@ final class ShippedTextTest extends TestCase {
       $text = (string) file_get_contents($module . $file);
       self::assertDoesNotMatchRegularExpression('/(for example|e\.g\.|such as)[^.\n]{0,20}anonymous/i', $text, $file);
     }
+  }
+
+  /**
+   * Whether a string is a site type the product itself names.
+   *
+   * A pattern's `serves` list and the label map name the site types a pattern
+   * suits (owner rule 12): they are product vocabulary, not project text. Only
+   * a bare site type word in those two places is let through; the same word in
+   * prose still goes red.
+   *
+   * @param string $path
+   *   The string's path in the registry.
+   * @param string $text
+   *   The string.
+   */
+  private function isSiteTypeWord(string $path, string $text): bool {
+    $where = preg_match('#^/patterns/\d+/serves/\d+$#', $path) === 1
+      || preg_match('#^/labels/[a-z-]+$#', $path) === 1;
+    return $where && preg_match('/^(associations|nonprofit|saas|healthcare)$/i', $text) === 1;
   }
 
   /**

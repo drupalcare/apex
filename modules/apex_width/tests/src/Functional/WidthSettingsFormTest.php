@@ -41,7 +41,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * read the bound for the unit the number was *entered in*. Measuring a rem
  * value against a px ceiling is the classic failure — 200 in rem is 3200px and
  * would sail through — so ::testARemSpacingIsMeasuredAgainstTheRemCeiling is
- * the assertion that would catch a `maxPx` read where a `maxFor($unit)` belongs.
+ * the assertion that would catch a `maxPx` read where a `maxFor($unit)`
+ * belongs.
  *
  * **An unbounded field must stay unbounded.** `PX_RANGES['width']` declares
  * `max: NULL` on purpose, and the builder answers that by omitting `#max` and
@@ -445,7 +446,7 @@ final class WidthSettingsFormTest extends ApexThemeBrowserTestBase {
     $this->assertSession()->pageTextContains(
       'This cannot be turned off while 1 node uses a custom width',
     );
-    $this->assertSession()->linkExists('Review node widths');
+    $this->assertSession()->linkExists('Review content widths');
   }
 
   /**
@@ -490,7 +491,7 @@ final class WidthSettingsFormTest extends ApexThemeBrowserTestBase {
       'input[name="width__per_node_on"]',
       'disabled',
     );
-    $this->assertSession()->linkNotExists('Review node widths');
+    $this->assertSession()->linkNotExists('Review content widths');
   }
 
   /**
@@ -508,7 +509,7 @@ final class WidthSettingsFormTest extends ApexThemeBrowserTestBase {
 
     $this->assertSession()->pageTextContains('Listed node');
     $this->assertSession()->pageTextContains('60rem');
-    $this->assertSession()->linkExists('Clear all node widths');
+    $this->assertSession()->linkExists('Clear all content widths');
   }
 
   /**
@@ -521,9 +522,9 @@ final class WidthSettingsFormTest extends ApexThemeBrowserTestBase {
     $this->loginAsWidthAdmin();
     $this->drupalGet(self::NODE_WIDTHS_LISTING);
 
-    $this->assertSession()->linkNotExists('Clear all node widths');
+    $this->assertSession()->linkNotExists('Clear all content widths');
     $this->assertSession()->pageTextContains(
-      'No node currently overrides the site width.',
+      'No content item currently overrides the site width.',
     );
   }
 
@@ -546,7 +547,7 @@ final class WidthSettingsFormTest extends ApexThemeBrowserTestBase {
     $this->assertSession()->pageTextContains(
       'Clear the custom widths on 2 nodes?',
     );
-    $this->submitForm([], 'Clear all node widths');
+    $this->submitForm([], 'Clear all content widths');
 
     $this->assertSession()->pageTextContains(
       'Cleared the custom widths on 2 nodes.',

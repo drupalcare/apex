@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex\Unit\Service\FluidScale;
 
 use Drupal\apex\Service\Breakpoint\SiteBreakpointServiceInterface;
 use Drupal\apex\Service\FluidScale\FluidScaleCalculatorInterface;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
 #[Group('apex')]
 #[CoversClass(FluidScaleCalculatorInterface::class)]
 final class PxPerRemHasOneOwnerTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * Constant names that mean "this is px-per-rem".
@@ -125,7 +127,7 @@ final class PxPerRemHasOneOwnerTest extends TestCase {
    * The positive control: a pattern that matched nothing would make the test
    * above pass while checking nothing.
    */
-  public function testTheScannerCanFindAKnownDeclaration(): void {
+  public function testTheScannerCanFindKnownDeclaration(): void {
     $names = implode('|', self::PX_PER_REM_NAMES);
     $src = (string) file_get_contents($this->apexRoot() . '/' . self::OWNER);
 
@@ -159,9 +161,7 @@ final class PxPerRemHasOneOwnerTest extends TestCase {
    */
   private function phpFiles(string $root): array {
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
 
     foreach ($iterator as $file) {
       $path = (string) $file;

@@ -581,39 +581,6 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   }
 
   /**
-   * A condition plugin id this site actually has.
-   *
-   * Chosen at runtime, since a hardcoded id fails when the build ships a
-   * different condition set.
-   *
-   * @return string
-   *   An available condition plugin id.
-   */
-  private function anAvailableCondition(): string {
-    $manager = $this->container->get('plugin.manager.condition');
-    $ids = array_keys($manager->getDefinitions());
-    $ids = array_values(array_filter($ids, 'is_string'));
-    sort($ids);
-
-    self::assertNotSame([], $ids, 'Control: the site has condition plugins at all.');
-
-    // Listed is not usable: `current_theme` is listed here and throws when a
-    // config entity instantiates it.
-    foreach ($ids as $candidate) {
-      try {
-        $manager->createInstance($candidate, []);
-
-        return $candidate;
-      }
-      catch (\Throwable) {
-        continue;
-      }
-    }
-
-    self::fail('No condition plugin in this site can be instantiated: ' . implode(', ', $ids));
-  }
-
-  /**
    * A plugin exception's text never reaches the model.
    *
    * The test module throws a PluginNotFoundException carrying a recognizable

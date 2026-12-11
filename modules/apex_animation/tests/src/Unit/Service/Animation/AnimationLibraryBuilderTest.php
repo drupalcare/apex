@@ -192,12 +192,13 @@ final class AnimationLibraryBuilderTest extends UnitTestCase {
    * means editing two places, which is precisely the shape that drifts.
    *
    * IT ALSO SUBSUMES A FUNCTIONAL TEST, and that is why one was removed in
-   * the same commit. `AnimationPageOutputTest::testEveryDeclaredGradientHasAStylesheet()`
-   * asserted the constant-to-file direction from inside a full site install
-   * — 6.5 minutes of gate for a filesystem fact that costs microseconds
-   * here, which is exactly what STAGE-2-CHECKLIST.md § S2-D4 forbids. The
-   * `assertSame()` below is strictly stronger: it covers that direction and
-   * the file-to-constant one the Functional test could not see.
+   * the same commit.
+   * `AnimationPageOutputTest::testEveryDeclaredGradientHasAStylesheet()`
+   * asserted the constant-to-file direction from inside a full site install —
+   * 6.5 minutes of gate for a filesystem fact that costs microseconds here,
+   * which is exactly what STAGE-2-CHECKLIST.md § S2-D4 forbids. The
+   * `assertSame()` below is strictly stronger: it covers that direction and the
+   * file-to-constant one the Functional test could not see.
    */
   public function testEveryGradientStylesheetIsRegistered(): void {
     $dir = __DIR__ . '/../../../../../assets/css/gradients';

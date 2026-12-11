@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_color\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex_color\ColorSettingKey;
 use Drupal\apex_theme_settings\Service\Settings\SettingsKeyPrefix;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -23,6 +24,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(ColorSettingKey::class)]
 #[Group('apex_color')]
 final class ColorSettingKeyTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The composed key is prefix + region + separator + attribute.
@@ -70,12 +73,7 @@ final class ColorSettingKeyTest extends TestCase {
     self::assertDirectoryExists($srcDir);
 
     $offenders = [];
-    $files = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $srcDir,
-        \RecursiveDirectoryIterator::SKIP_DOTS,
-      ),
-    );
+    $files = self::sourceTreeWalker($srcDir);
     foreach ($files as $file) {
       if ($file->getExtension() !== 'php') {
         continue;

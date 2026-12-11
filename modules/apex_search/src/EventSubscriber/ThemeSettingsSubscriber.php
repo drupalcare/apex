@@ -17,9 +17,10 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 /**
  * Builds the Search Presentation accordion on the theme settings form.
  *
- * Builds the form for the six search settings; ApexSearchHooks::preprocessHtml()
- * reads them. `ThemeSettingsBuilder` creates only the shared sections, so this
- * module-specific accordion is created here in full.
+ * Builds the form for the six search settings;
+ * ApexSearchHooks::preprocessHtml() reads them. `ThemeSettingsBuilder` creates
+ * only the shared sections, so this module-specific accordion is created here
+ * in full.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

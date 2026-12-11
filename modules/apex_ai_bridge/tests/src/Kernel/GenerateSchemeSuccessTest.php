@@ -165,7 +165,8 @@ final class GenerateSchemeSuccessTest extends KernelTestBase {
     self::assertNull($provider, 'The site default provider is used.');
     self::assertSame(GroundSet::Tinted, $groundSet);
 
-    // Assigned first: reset() takes a reference, and the suite fails on notices.
+    // Assigned first: reset() takes a reference, and the suite fails on
+    // notices.
     $schemes = $this->container->get('entity_type.manager')
       ->getStorage('color_scheme')
       ->loadMultiple();

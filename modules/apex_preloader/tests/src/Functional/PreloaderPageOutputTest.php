@@ -15,29 +15,30 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * The output half: what reaches the page, and when it does not.
  *
  * The structural fact that shapes every test here is that **this module has no
- * off switch**. `PreloaderDecisionService::getDecision()` returns `show => TRUE`
- * for any APEX-themed request that clears four gates — not a Layout Builder
- * route, not an authenticated user when "Hide for authenticated users" is set,
- * inside the chosen visibility scope, and matching the path rules — and there is
- * no `preloader__on` key anywhere. The parent's `ThemeSettingsResetService` even
- * documents the convention this module does not follow ("Modules without this
- * key are always-active; no reset applies"). So enabling the module *is* the
- * switch: a stock install covers every page, for every visitor, with a
- * full-viewport overlay. The four gates are therefore the whole of the module's
- * visibility contract, and each is pinned below in both directions.
+ * off switch**. `PreloaderDecisionService::getDecision()` returns `show =>
+ * TRUE` for any APEX-themed request that clears four gates — not a Layout
+ * Builder route, not an authenticated user when "Hide for authenticated users"
+ * is set, inside the chosen visibility scope, and matching the path rules — and
+ * there is no `preloader__on` key anywhere. The parent's
+ * `ThemeSettingsResetService` even documents the convention this module does
+ * not follow ("Modules without this key are always-active; no reset applies").
+ * So enabling the module *is* the switch: a stock install covers every page,
+ * for every visitor, with a full-viewport overlay. The four gates are therefore
+ * the whole of the module's visibility contract, and each is pinned below in
+ * both directions.
  *
  * The second fact is that the module paints twice through different mechanisms
  * and only one of them is conditional. The critical `<style>` block is
  * unconditional on any page that shows the overlay; the hide-below-width block
- * is emitted only for a positive width. Both go through `ApexInlineCssInjector`,
- * so both are wrapped in the full cascade-layer ladder — which is why every
- * assertion goes through the trait's ::criticalDeclarations() rather than
- * matching the tag body.
+ * is emitted only for a positive width. Both go through
+ * `ApexInlineCssInjector`, so both are wrapped in the full cascade-layer ladder
+ * — which is why every assertion goes through the trait's
+ * ::criticalDeclarations() rather than matching the tag body.
  *
  * NO FIX. Findings are filed, not fixed — the maintainer's call:
  *
- * FINDING (a): **the critical CSS puts the overlay at the wrong z-index token.**
- * `ApexPreloaderHooks::buildCriticalCss()` emits
+ * FINDING (a): **the critical CSS puts the overlay at the wrong z-index
+ * token.** `ApexPreloaderHooks::buildCriticalCss()` emits
  * `z-index:var(--apex-z-overlay,420)` while `overlay.css` — the component
  * stylesheet, at higher specificity and loading later — uses
  * `var(--apex-z-preloader)`, and `apex-variables.css` gives those tokens
@@ -54,8 +55,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * because the theme embeds the component with `{% embed 'apex_preloader:
  * overlay' with {…} only %}` and Twig's `only` replaces the context for
  * everything inside that embed, block bodies included — so
- * `preloader_message_html`, which `ApexPreloaderHooks::preprocessHtml()` sets on
- * the *html* template's variables, was undefined there and the slot's
+ * `preloader_message_html`, which `ApexPreloaderHooks::preprocessHtml()` sets
+ * on the *html* template's variables, was undefined there and the slot's
  * condition was always false. The module side was correct end to end the whole
  * time. The theme lane took the handoff in `8f3f1c396` and added
  * `preloader_message_html: preloader_message_html` to the `with` hash
@@ -93,9 +94,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * `generateAbsoluteString('public://' . $s)`. A site builder who types the
  * root-relative path their file actually has — `modules/custom/x/logo.svg`,
  * `sites/default/files/logo.svg`, `libraries/brand/logo.svg` — gets a URL under
- * `sites/default/files/` with that path appended, which resolves to nothing. The
- * field's own description only ever shows a `themes/` example, so the shape that
- * works is discoverable but the shape that silently fails is not rejected.
+ * `sites/default/files/` with that path appended, which resolves to nothing.
+ * The field's own description only ever shows a `themes/` example, so the shape
+ * that works is discoverable but the shape that silently fails is not rejected.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -495,7 +496,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * FINDING (a): the critical CSS uses the overlay token, not the preloader one.
+   * FINDING (a): the critical CSS uses the overlay token, not preloader.
    *
    * Pinned as it stands so the disagreement is visible rather than latent. When
    * the maintainer decides which token is canonical, this assertion is the one

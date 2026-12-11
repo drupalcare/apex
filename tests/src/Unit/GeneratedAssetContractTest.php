@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Drupal\Tests\UnitTestCase;
@@ -31,6 +32,7 @@ use Drupal\Tests\UnitTestCase;
 final class GeneratedAssetContractTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Modules that generate an asset and register it.
@@ -96,7 +98,7 @@ final class GeneratedAssetContractTest extends UnitTestCase {
    *   The module to scan.
    */
   #[DataProvider('generatorModules')]
-  public function testNoGeneratedAssetCarriesAQueryString(string $module): void {
+  public function testNoGeneratedAssetCarriesQueryString(string $module): void {
     $offenders = [];
 
     foreach ($this->phpFilesIn($this->moduleDir($module)) as $file) {
@@ -415,12 +417,7 @@ final class GeneratedAssetContractTest extends UnitTestCase {
     }
 
     $files = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $directory,
-        \FilesystemIterator::SKIP_DOTS,
-      ),
-    );
+    $iterator = self::sourceTreeWalker($directory);
     foreach ($iterator as $file) {
       if ($file instanceof \SplFileInfo && $file->getExtension() === 'php') {
         $files[] = $file->getPathname();

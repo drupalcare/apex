@@ -184,7 +184,7 @@
   .field--name-pb-nf-body {
     margin-block-start: var(--apex-space-xs);
     color: var(--r-text);
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-size: var(--apex-text-base);
   }
 
   .field--name-pb-nf-body a {
@@ -272,7 +272,7 @@
     pointer-events: none;
     color: var(--r-heading);
     background: color-mix(in sRGB, var(--r-background) 92%, transparent) !important;
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-size: var(--apex-text-base);
     font-weight: var(--apex-font-bold, 700);
     inset-inline: 0;
     inset-block-end: 0;
@@ -355,7 +355,7 @@
     color: var(--r-heading);
     font-size: var(--apex-text-lg);
     font-weight: var(--apex-font-bold, 700);
-    line-height: var(--apex-leading-4xl);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
     margin-block: 0;
   }
 
@@ -364,7 +364,7 @@
     padding: var(--apex-space-2xs) var(--apex-space-m) var(--apex-space-m);
     text-align: start;
     color: var(--r-text);
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-size: var(--apex-text-base);
   }
 
   .pb-image__desc p {
@@ -474,7 +474,7 @@
     padding: var(--apex-space-xs) var(--apex-space-s);
     color: var(--r-heading);
     background: color-mix(in sRGB, var(--r-background) 92%, transparent) !important;
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-size: var(--apex-text-base);
     font-weight: var(--apex-font-bold, 700);
     inset-inline: 0;
     inset-block-end: 0;
@@ -493,7 +493,7 @@
 
   .pb-3d-flip-box__back :is(p, .field, .pb-content__title) {
     color: var(--r-background);
-    line-height: var(--apex-leading-xs);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
   }
 
   .pb-3d-flip-box__back a {
@@ -536,7 +536,7 @@
   background: color-mix(in oklab, var(--r-heading) 70%, var(--r-text));
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-semibold, 600);
-  line-height: var(--apex-leading-lg);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
   inset-block-start: 0.5rem;
   inset-inline-start: 0.5rem;
   font-variant-numeric: tabular-nums;
@@ -577,7 +577,7 @@
 }
 
 .paragraphs-bundles.pb-sl-grid.pb-sl-grid--index.pb-grid {
-  --gi-head: var(--apex-font-heading, var(--apex-font-global));
+  --apex-patterns-gi-head: var(--apex-font-heading, var(--apex-font-global));
 
   counter-reset: pb-sl-gi;
   color: var(--r-text);
@@ -586,7 +586,7 @@
   & > .pb-ui-inner > .pb-content__full > .pb-content__title {
     letter-spacing: var(--apex-tracking-tight);
     color: var(--r-heading);
-    font-family: var(--gi-head);
+    font-family: var(--apex-patterns-gi-head);
     font-size: var(--apex-display-sm);
     font-weight: var(--apex-font-semibold, 600);
     line-height: var(--pb-sl-leading-tight);
@@ -610,34 +610,34 @@
     letter-spacing: var(--pb-sl-tracking-eyebrow);
     text-transform: uppercase;
     color: var(--r-heading);
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-size: var(--apex-text-base);
     font-weight: var(--apex-font-semibold, 600);
-    line-height: var(--apex-leading-2xl);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
     gap: var(--apex-space-s);
     margin-block: 0 var(--apex-space-2xs);
   }
 
   .pb-grid__wrapper .pb-content__title::after {
-    content: "§" counter(pb-sl-gi) / "";
+    content: "\00A7" counter(pb-sl-gi) / "";
     letter-spacing: var(--apex-tracking-normal);
     text-transform: none;
     color: var(--r-link);
-    font-family: var(--gi-head);
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-family: var(--apex-patterns-gi-head);
+    font-size: var(--apex-text-base);
     font-weight: var(--apex-font-normal, 400);
     font-style: italic;
   }
 
   .pb-grid__wrapper p {
     margin: 0;
-    font-size: max(0.9375rem, var(--apex-text-base));
-    line-height: var(--apex-leading-2xs);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xs) / var(--apex-leading-base));
   }
 
   .pb-grid__wrapper p a {
     color: var(--r-heading);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration-thickness: var(--pb-px1);
+    text-underline-offset: var(--pb-px3);
   }
 
   .pb-grid__wrapper p a:hover {
@@ -689,7 +689,7 @@
     /* The rule starts at the disc's centre, so it runs only under the disc and never shows on its far side
        (owner 2026-12-10: a stub of line stuck out left of the circle). */
     background-position: 2.25rem 2.25rem;
-    background-size: calc(100% - 2.25rem) 2px;
+    background-size: calc(100% - 2.25rem) var(--pb-px2);
   }
 
   .pb-grid__wrapper > .paragraph:dir(rtl) {
@@ -716,7 +716,7 @@
     text-decoration: none;
     color: var(--r-heading);
     gap: var(--apex-space-m);
-    min-block-size: 44px;
+    min-block-size: var(--apex-interactive-min-size);
   }
 
   /* The disc sits at the top of the row, so its centre is always on the rule (2.25rem). With the row's
@@ -764,7 +764,7 @@
     color: inherit;
     font-size: var(--apex-text-lg);
     font-weight: var(--apex-font-bold, 700);
-    line-height: var(--apex-leading-3xl);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-3xl) / var(--apex-leading-base));
     margin-block: 0;
   }
 
@@ -790,7 +790,7 @@
 
   .pb-ui-link:focus-visible {
     outline: var(--apex-focus-ring-width) solid var(--r-link);
-    outline-offset: 6px;
+    outline-offset: var(--pb-px6);
   }
 }
 
@@ -802,12 +802,12 @@
 }
 
 .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid {
-  --gm-mono: var(--apex-font-mono, var(--apex-font-global));
+  --apex-patterns-gm-mono: var(--apex-font-mono, var(--apex-font-global));
 
   counter-reset: pb-sl-gm;
-  background-image: radial-gradient(circle, color-mix(in sRGB, var(--pb-sl-ground-heading, var(--r-heading)) 22%, transparent) 1.1px, transparent 1.6px);
+  background-image: radial-gradient(circle, color-mix(in sRGB, var(--pb-sl-ground-heading, var(--r-heading)) 22%, transparent) var(--pb-sl-size-1-1), transparent var(--pb-sl-size-1-6));
   background-position: 0 0;
-  background-size: 22px 22px;
+  background-size: var(--pb-px22) var(--pb-px22);
 
   & > .pb-ui-inner > .pb-content__full > .pb-content__title {
     display: table;
@@ -816,7 +816,7 @@
     text-transform: uppercase;
     color: var(--r-heading);
     background: var(--r-background);
-    font-family: var(--gm-mono);
+    font-family: var(--apex-patterns-gm-mono);
     font-size: var(--apex-display-sm);
     font-weight: var(--apex-font-bold, 700);
     line-height: var(--pb-sl-leading-tight);
@@ -843,8 +843,8 @@
     transition: opacity var(--pb-sl-fast) var(--pb-sl-ease);
     opacity: 0;
     border: 0 solid var(--r-link);
-    inline-size: 18px;
-    block-size: 18px;
+    inline-size: var(--pb-px18);
+    block-size: var(--pb-px18);
   }
 
   .pb-grid__wrapper > .paragraph::before {
@@ -912,10 +912,10 @@
     letter-spacing: var(--apex-tracking-tight);
     text-transform: uppercase;
     color: inherit;
-    font-family: var(--gm-mono);
+    font-family: var(--apex-patterns-gm-mono);
     font-size: var(--apex-text-lg);
     font-weight: var(--apex-font-bold, 700);
-    line-height: var(--apex-leading-4xl);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
     margin-block: 0;
   }
 
@@ -937,7 +937,7 @@
   .pb-grid__wrapper .field--name-pb-content-body {
     margin: var(--apex-space-2xs) 0 0;
     color: var(--r-text);
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-size: var(--apex-text-base);
   }
 
   .pb-grid__wrapper .field--name-pb-content-body p {
@@ -1023,8 +1023,8 @@
 
   .pb-grid__wrapper .field--name-pb-content-body {
     margin-block-start: var(--apex-space-2xs);
-    font-size: max(0.9375rem, var(--apex-text-base));
-    line-height: var(--apex-leading-xs);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
   }
 
   .pb-grid__wrapper .field--name-pb-content-body p {
@@ -1046,8 +1046,8 @@
   }
 
   .pb-grid__wrapper .field--name-pb-content-body {
-    font-size: max(0.9375rem, var(--apex-text-base));
-    line-height: var(--apex-leading-xs);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
   }
 
   .pb-grid__wrapper .field--name-pb-content-body p {
@@ -1056,16 +1056,16 @@
 }
 
 .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid {
-  --gr-end: clamp(1rem, 5vw, 4.5rem);
+  --apex-patterns-gr-end: clamp(1rem, 5vw, 4.5rem);
 
   .pb-grid__wrapper > .paragraph {
-    padding-inline: 0 var(--gr-end);
+    padding-inline: 0 var(--apex-patterns-gr-end);
     background-clip: content-box;
     background-origin: content-box;
   }
 
   .pb-grid__wrapper > .paragraph::after {
-    inset-inline-end: var(--gr-end);
+    inset-inline-end: var(--apex-patterns-gr-end);
   }
 }
 
@@ -1086,7 +1086,7 @@
 
 @media (max-width: 61.99875rem) {
   .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid {
-    --gr-end: 0px;
+    --apex-patterns-gr-end: 0px;
   }
 }
 
@@ -1168,7 +1168,7 @@
 
 :where(.paragraphs-bundles.pb-sl-grid--text-cards .pb-simple__inner) {
   padding: var(--apex-space-m) var(--apex-space-m) var(--apex-space-m) var(--apex-space-l);
-  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in sRGB, var(--r-text) 18%, var(--r-background)));
+  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in srgb, var(--r-text) 18%, var(--r-background)));
   border-radius: var(--pb-sl-card-radius, var(--apex-radius-md));
   background-color: color-mix(in sRGB, var(--r-heading) 3%, var(--r-background));
 }
@@ -1182,13 +1182,13 @@
   color: var(--r-heading);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-bold, 700);
-  line-height: var(--apex-leading-4xl);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
   margin-block: 0 var(--apex-space-xs);
 }
 
 .paragraphs-bundles.pb-sl-grid--text-cards :is(.field--name-pb-content-body, .field--name-pb-content-body p) {
   color: var(--r-text);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   line-height: var(--apex-leading-normal);
   margin-block: 0 var(--apex-space-xs);
 }
@@ -1232,7 +1232,7 @@
 :where(.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph) {
   position: relative;
   padding: var(--apex-space-m) var(--apex-space-m) var(--apex-space-m) var(--apex-space-l);
-  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in sRGB, var(--r-text) 18%, var(--r-background)));
+  border: var(--pb-sl-card-border, var(--apex-border-thin) solid color-mix(in srgb, var(--r-text) 18%, var(--r-background)));
   border-radius: var(--pb-sl-card-radius, var(--apex-radius-md));
   background-color: color-mix(in sRGB, var(--r-heading) 3%, var(--r-background));
 }
@@ -1250,7 +1250,7 @@
   content: counter(pb-sl-project, decimal-leading-zero) / "";
   letter-spacing: var(--pb-sl-tracking-snug);
   color: var(--r-text);
-  font-size: var(--apex-text-sm);
+  font-size: var(--apex-text-xs);
   font-weight: var(--apex-font-semibold, 600);
 }
 
@@ -1269,19 +1269,19 @@
   color: var(--r-heading);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-bold, 700);
-  line-height: var(--apex-leading-4xl);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
   margin-block: 0 var(--apex-space-xs);
 }
 
 .paragraphs-bundles.pb-sl-grid--project-cards .field--name-pb-content-body p {
   color: var(--r-text);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   line-height: var(--apex-leading-normal);
   margin-block: 0 var(--apex-space-xs);
 }
 
 .paragraphs-bundles.pb-sl-grid--project-cards .field--name-pb-content-body p:last-child {
-  font-size: var(--apex-text-sm);
+  font-size: var(--apex-text-xs);
 }
 
 .paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph a {
@@ -1348,8 +1348,8 @@
 
 .paragraphs-bundles.pb-sl-grid--figures .pb-grid__wrapper :is(.field--name-pb-content-body, .field--name-pb-content-body p) {
   color: var(--r-text);
-  font-size: max(0.9375rem, var(--apex-text-xs));
-  line-height: var(--apex-leading-lg);
+  font-size: max(calc(var(--apex-text-base) * 0.9375), var(--apex-text-xs));
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
   margin-block: 0;
 }
 
@@ -1372,14 +1372,14 @@
   color: var(--r-heading);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-bold, 700);
-  line-height: var(--apex-leading-4xl);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
   margin-block: 0 var(--apex-space-2xs);
 }
 
 .paragraphs-bundles.pb-sl-grid--entries .pb-grid__wrapper :is(.field--name-pb-content-body, .field--name-pb-content-body p) {
   text-align: start;
   color: var(--r-text);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   line-height: var(--apex-leading-normal);
   margin-block: 0 var(--apex-space-2xs);
 }
@@ -1419,14 +1419,14 @@
   color: var(--r-heading);
   font-size: var(--apex-text-lg);
   font-style: italic;
-  line-height: var(--apex-leading-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-base) / var(--apex-leading-base));
   margin-block: 0 var(--apex-space-xs);
 }
 
 .paragraphs-bundles.pb-sl-grid--quotes .pb-simple__inner .field--name-pb-content-body p:last-child {
   margin-block-end: 0;
   color: var(--r-text);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   font-weight: var(--apex-font-semibold, 600);
   font-style: normal;
 }
@@ -1470,14 +1470,14 @@
     color: var(--r-heading);
     font-size: var(--apex-text-lg);
     font-weight: var(--apex-font-bold, 700);
-    line-height: var(--apex-leading-4xl);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
     margin-block: 0;
   }
 
   .field--name-pb-content-body {
     text-align: start;
     color: var(--r-text);
-    font-size: max(0.9375rem, var(--apex-text-base));
+    font-size: var(--apex-text-base);
     line-height: var(--apex-leading-normal);
     margin-block: var(--apex-space-xs) 0;
   }
@@ -1618,4 +1618,81 @@
 
 .paragraphs-bundles.pb-sl-grid:is(.pb-sl-grid--text-cards, .pb-sl-grid--project-cards, .pb-sl-grid--icon-cards, .pb-sl-grid--entries, .pb-sl-grid--quotes, .pb-sl-grid--media-cards, .pb-sl-grid--featured) .pb-grid__wrapper {
   align-items: stretch;
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--index.pb-grid .pb-grid__wrapper > .paragraph,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper > .paragraph {
+    border-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph::after {
+    color: var(--r-text);
+  }
+
+  .paragraphs-bundles.pb-sl-grid--text-cards .pb-simple__inner {
+    border-block-color: currentColor;
+    border-inline-end-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph {
+    border-block-color: currentColor;
+    border-inline-end-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-grid--entries .pb-grid__wrapper > .paragraph {
+    border-block-start-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-grid--bento .pb-image__inner,
+  .paragraphs-bundles.pb-sl-grid--media-cards .pb-image__inner,
+  .paragraphs-bundles.pb-sl-grid--flip .pb-3d-flip-box__scene {
+    border-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-grid--media-cards .pb-image__desc code {
+    border-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner,
+  .paragraphs-bundles.pb-sl-grid--stats .pb-icon__inner,
+  .paragraphs-bundles.pb-sl-grid--icon-cards .pb-icon__inner {
+    border-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner:has(a[href])::after {
+    background-color: LinkText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph {
+    background-image: none;
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid {
+    background-image: none;
+  }
+
+  .paragraphs-bundles.pb-sl-grid .pb-grid__wrapper > .paragraph,
+  .paragraphs-bundles.pb-sl-grid .pb-icon__inner,
+  .paragraphs-bundles.pb-sl-grid .pb-image__inner,
+  .paragraphs-bundles.pb-sl-grid .pb-simple__inner {
+    break-inside: avoid;
+  }
 }

@@ -103,8 +103,8 @@ interface BlockTitleVisibilityMigratorInterface {
    *
    * Only theme settings appear here. The per-block `block__title_visibility`
    * and `block__title_tag` values (third-party settings on each block) are
-   * per-entity configuration and are left alone; `label_display` stays truthful (LABEL_DISPLAY_BY_VISIBILITY), so
-   * switching the feature off is lossless.
+   * per-entity configuration and are left alone; `label_display` stays truthful
+   * (LABEL_DISPLAY_BY_VISIBILITY), so switching the feature off is lossless.
    *
    * @var array<string, array<string, string>>
    */

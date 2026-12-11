@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex_schemes\SchemeMode;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -23,6 +24,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(SchemeMode::class)]
 #[Group('apex_schemes')]
 final class SchemeModeOwnershipTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * Source trees that must not re-declare the vocabulary.
@@ -46,9 +49,7 @@ final class SchemeModeOwnershipTest extends TestCase {
         continue;
       }
 
-      $files = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($root),
-      );
+      $files = self::sourceTreeWalker($root);
 
       foreach ($files as $file) {
         if (!$file instanceof \SplFileInfo || $file->getExtension() !== 'php') {

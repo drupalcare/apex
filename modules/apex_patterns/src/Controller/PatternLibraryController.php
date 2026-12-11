@@ -24,7 +24,8 @@ use Symfony\Component\HttpFoundation\Request;
  * inputs are the group id, checked against the registry's groups, the
  * optional `?region=`, checked against the regions the resolver offers, and
  * the optional `?item=`, which shows one item of the group on its own page
- * and must be one of the group's items (an unknown one of any is a 404). Nothing is written, so there is no CSRF surface.
+ * and must be one of the group's items (an unknown one of any is a 404).
+ * Nothing is written, so there is no CSRF surface.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

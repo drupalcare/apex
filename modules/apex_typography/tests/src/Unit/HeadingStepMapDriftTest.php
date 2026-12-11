@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_typography\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex\Hook\ApexTokenHooks;
 use Drupal\apex\Service\FluidScale\FluidScaleCalculator;
 use Drupal\apex\Service\FluidScale\FluidScaleCalculatorInterface;
@@ -35,6 +36,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class HeadingStepMapDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The owner of the heading map, relative to the repository root.
@@ -75,7 +77,7 @@ final class HeadingStepMapDriftTest extends UnitTestCase {
   /**
    * The reader sees a changed map: the negative control for the test above.
    */
-  public function testTheReaderSeesADriftedMap(): void {
+  public function testTheReaderSeesDriftedMap(): void {
     $css = (string) file_get_contents($this->root() . '/' . self::OWNER);
     $drifted = str_replace('--apex-h1-font-size: var(--apex-text-4xl)', '--apex-h1-font-size: var(--apex-text-3xl)', $css);
     $this->assertNotSame($css, $drifted, 'The control could not plant the drift.');
@@ -87,7 +89,7 @@ final class HeadingStepMapDriftTest extends UnitTestCase {
   /**
    * Every mapped step is a step of the scale and has a leading ratio.
    */
-  public function testEveryStepIsAScaleStep(): void {
+  public function testEveryStepIsScaleStep(): void {
     $labels = (new \ReflectionClassConstant(FluidScaleCalculator::class, 'TYPE_LABELS_ABOVE'))->getValue();
     $this->assertIsArray($labels);
 
@@ -128,11 +130,11 @@ final class HeadingStepMapDriftTest extends UnitTestCase {
    *
    * Control: the same scan finds the heading margin, which PHP still writes.
    */
-  public function testNoPhpWritesAHeadingVariable(): void {
+  public function testNoPhpWritesHeadingVariable(): void {
     $writers = [];
     $margin = 0;
     $base = $this->root() . '/modules/apex';
-    $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS));
+    $files = self::sourceTreeWalker($base);
     foreach ($files as $file) {
       if (!$file instanceof \SplFileInfo || $file->getExtension() !== 'php' || str_contains($file->getPathname(), '/tests/')) {
         continue;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\SchemeEngine;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex\Service\Color\HexColor;
 use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\apex_color\Service\Color\ColorFieldDefinitionProvider;
@@ -49,6 +50,8 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex_schemes')]
 class SchemeFullGridIntegrationTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The generator under test.
@@ -165,12 +168,7 @@ class SchemeFullGridIntegrationTest extends TestCase {
     if (!is_dir($root)) {
       return;
     }
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $root,
-        \FilesystemIterator::SKIP_DOTS,
-      ),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo) {
         continue;

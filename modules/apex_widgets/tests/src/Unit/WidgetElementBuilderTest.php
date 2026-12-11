@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_widgets\Unit;
 
 use Drupal\apex\Service\ThemeDetectionServiceInterface;
+use Drupal\apex_widgets\Service\DateTiles\DateTilesBuilderInterface;
+use Drupal\apex_widgets\Service\Entry\EntryPropsBuilderInterface;
 use Drupal\apex_widgets\Service\Figure\FigurePropsBuilderInterface;
 use Drupal\apex_widgets\Service\Paragraph\WidgetElementBuilder;
+use Drupal\apex_widgets\Service\Url\UrlPolicyInterface;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Cache\Context\CacheContextsManager;
 use Drupal\Core\DependencyInjection\ContainerBuilder;
@@ -75,6 +78,9 @@ final class WidgetElementBuilderTest extends UnitTestCase {
     return new WidgetElementBuilder(
       $this->createMock(ThemeDetectionServiceInterface::class),
       $this->createMock(FigurePropsBuilderInterface::class),
+      $this->createMock(EntryPropsBuilderInterface::class),
+      $this->createMock(UrlPolicyInterface::class),
+      $this->createMock(DateTilesBuilderInterface::class),
     );
   }
 

@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
  * (apex-base.css, BUTTONS): padding, border, fill, radius, hover colors, a
  * press transform. Carousel and slider controls (VVJ, Paragraphs Bundles)
  * carry `control-btn` so they keep their own module design (owner,
- * 2026-10-07; ~/Sites/git/apex_tut/reviews/CONTROL-BTN.md section 1A). A new
+ * 2026-10-07; the tutorial repository's CONTROL-BTN review, section 1A). A new
  * button rule, or a `:hover`/`:focus-visible`/`:active`/`:disabled` sibling,
  * that forgets the exclusion repaints those controls again, so every
  * page-scoped button selector in the file must exclude `.control-btn`.

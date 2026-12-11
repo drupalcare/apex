@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
 use Drupal\Tests\UnitTestCase;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -24,6 +25,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class LibraryVersionKeyDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -35,7 +37,7 @@ final class LibraryVersionKeyDriftTest extends UnitTestCase {
   /**
    * No `version:` line in any libraries.yml, except under a remote library.
    */
-  public function testNoLibraryYamlDeclaresAVersion(): void {
+  public function testNoLibraryYamlDeclaresVersion(): void {
     $files = 0;
     $bad = [];
     foreach ($this->files('.libraries.yml') as $path => $relative) {
@@ -102,12 +104,7 @@ final class LibraryVersionKeyDriftTest extends UnitTestCase {
     $root = self::requireMonorepoRoot();
     $found = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveCallbackFilterIterator(
-          new \RecursiveDirectoryIterator($root . '/' . $tree, \FilesystemIterator::SKIP_DOTS),
-          static fn (\SplFileInfo $file): bool => $file->getFilename() !== 'node_modules',
-        ),
-      );
+      $iterator = self::sourceTreeWalker($root . '/' . $tree, static fn (\SplFileInfo $file): bool => $file->getFilename() !== 'node_modules');
       foreach ($iterator as $file) {
         if (str_ends_with($file->getFilename(), $suffix)) {
           $found[$file->getPathname()] = substr($file->getPathname(), strlen($root) + 1);

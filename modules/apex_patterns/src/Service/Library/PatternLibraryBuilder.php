@@ -20,8 +20,9 @@ use Psr\Log\LoggerInterface;
  *
  * Sections render through the sample tree builder (unsaved paragraphs, never
  * saved) and the paragraph view builder, so they wear their own markup and
- * the theme's styles. Bundle, element and tag components get their sample from the component
- * sample builder; foundations get theirs from the foundation sample builder; the rest still show a placeholder.
+ * the theme's styles. Bundle, element and tag components get their sample from
+ * the component sample builder; foundations get theirs from the foundation
+ * sample builder; the rest still show a placeholder.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

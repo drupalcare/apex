@@ -213,11 +213,11 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
    * Until 2026-10-07 apex_theme painted `color: var(--r-text)` straight onto
    * p/span/div/li/td/th/small and `.field/.views-field/.block`, and this test
    * pinned the `.ck-content` exclusion on that rule. The rule is gone: each
-   * region now paints `color` on its own boundary (RegionTextColorContractTrait)
-   * and text inherits, so inside the editor `.ck-content`'s own color (fed by
-   * apex_form) is what the editor's text inherits. A returning element rule
-   * would paint the region's text over the editor again, whatever its
-   * background, so it fails here.
+   * region now paints `color` on its own boundary
+   * (RegionTextColorContractTrait) and text inherits, so inside the editor
+   * `.ck-content`'s own color (fed by apex_form) is what the editor's text
+   * inherits. A returning element rule would paint the region's text over the
+   * editor again, whatever its background, so it fails here.
    */
   public function testNoElementTextRuleReachesTheEditor(): void {
     $css = $this->stripComments($this->readTheme());
@@ -247,7 +247,7 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
   }
 
   /**
-   * Returns the selectors in a list that name a text element the removed rule colored.
+   * Returns the selectors in a list that name a text element colored.
    *
    * @param string $selectorList
    *   A selector list.

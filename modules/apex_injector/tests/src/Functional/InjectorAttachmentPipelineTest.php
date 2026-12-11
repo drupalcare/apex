@@ -267,7 +267,7 @@ final class InjectorAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * testASecondThemeDoesNotOverwriteTheFirstsStoredCode()`.
    */
   public function testTwoApexThemesEachRenderTheirOwnInjectedCss(): void {
-    $this->container->get('theme_installer')->install(['apex_corporate']);
+    $this->installApexSubTheme('apex_corporate');
 
     $this->writeFile(
       $this->themeUri('inline.css', 'apex_theme'),

@@ -20,7 +20,8 @@ interface OptionalConfigImporterInterface {
    * Imports one named config item from config/optional if it is missing.
    *
    * @param string $configName
-   *   The config name, for example `paragraphs.paragraphs_type.wg_links_bundle`.
+   *   The config name, for example
+   *   `paragraphs.paragraphs_type.wg_links_bundle`.
    *
    * @return bool
    *   TRUE when the item was created, FALSE when it already existed or could

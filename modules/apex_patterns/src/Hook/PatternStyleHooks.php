@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\apex_patterns\Hook;
 
+use Drupal\apex\Service\ThemeDetectionServiceInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\paragraphs\ParagraphInterface;
@@ -96,19 +97,31 @@ final class PatternStyleHooks {
    *
    * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
    *   Used to attach the icon font only where its module is installed.
+   * @param \Drupal\apex\Service\ThemeDetectionServiceInterface $themeDetection
+   *   Tells whether the active theme is an APEX theme.
    */
   public function __construct(
     private readonly ModuleHandlerInterface $moduleHandler,
+    private readonly ThemeDetectionServiceInterface $themeDetection,
   ) {}
 
   /**
    * Implements hook_preprocess_paragraph().
+   *
+   * Acts only under an APEX theme: the pattern style sheets spend APEX's
+   * `--r-*` and `--apex-*` tokens, which no other theme defines, so under
+   * Olivero or Claro they would load unstyled-looking rules for nothing. The
+   * answer varies by active theme, so the paragraph carries the theme context.
    *
    * @param array<string, mixed> $variables
    *   The paragraph template variables, by reference.
    */
   #[Hook('preprocess_paragraph')]
   public function preprocessParagraph(array &$variables): void {
+    $variables['#cache']['contexts'][] = 'theme';
+    if (!$this->themeDetection->isApexTheme()) {
+      return;
+    }
     $paragraph = $variables['paragraph'] ?? NULL;
     if (!is_object($paragraph)
       || !method_exists($paragraph, 'hasField')) {

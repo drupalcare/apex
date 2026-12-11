@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * The patterns reach the Paragraphs Bundles AI bar only when apex_patterns is on.
+ * The patterns reach the Paragraphs Bundles AI bar only when enabled.
  *
  * Owner, 2026-10-25: "if you disable patterns, you should not see the list".
  * The source is registered by ApexPatternsServiceProvider, not by a services

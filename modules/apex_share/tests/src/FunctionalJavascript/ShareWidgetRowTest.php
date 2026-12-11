@@ -20,9 +20,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * So the invariant worth pinning is **independence**: acting on one widget must
  * not touch its neighbors. A row where state leaks between widgets still
  * *works* — the click still copies — and looks entirely normal, which is why no
- * other tier catches it. `showCopiedFeedback()` takes the button from the event,
- * so a refactor to a shared or container-level lookup would break exactly this
- * and nothing else.
+ * other tier catches it. `showCopiedFeedback()` takes the button from the
+ * event, so a refactor to a shared or container-level lookup would break
+ * exactly this and nothing else.
  *
  * WHAT IS ALREADY COVERED, so this does not duplicate it. `ShareBarRenderTest`
  * (Functional) pins the server half thoroughly — which platforms render, their

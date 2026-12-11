@@ -24,8 +24,9 @@ use Symfony\Component\Yaml\Yaml;
  * services, and wiring is what a static read settles. Behavior is covered by
  * `SelectifyBridgeCssServiceTest`.
  *
- * Not asserted: that the file exists on a given site (`::selectifyStyleLibrary()`
- * fails soft and logs), nor the CSS itself, which is Selectify's.
+ * Not asserted: that the file exists on a given site
+ * (`::selectifyStyleLibrary()` fails soft and logs), nor the CSS itself, which
+ * is Selectify's.
  *
  * @group apex_schemes
  *

@@ -141,7 +141,8 @@ final class RefusedWriteLeavesNoUndoStepTest extends KernelTestBase {
       'settings' => sprintf('{"%s":"not-a-real-icon"}', self::KEY),
     ]);
 
-    // The refusal is the precondition; otherwise this measures an accepted write.
+    // The refusal is the precondition; otherwise this measures an accepted
+    // write.
     self::assertStringContainsString('Not applied', $output, 'The value was NOT refused, so this test is no longer exercising a refused write.');
     self::assertSame(self::START, $this->settingValue(), 'A refused write changed the value.');
 

@@ -14,7 +14,7 @@ use Drupal\apex_ai_gateway\Service\Limit\AiCallLimiterInterface;
 use Drupal\Core\Logger\LoggerChannelInterface;
 
 /**
- * Answers APEX's AI gateway from drupal/ai, or hands back to apex_ai_gateway's own key.
+ * Answers APEX's AI gateway from drupal/ai, else hands back.
  *
  * A decorator over `apex_ai_gateway.gateway` (same pattern as
  * `CascadingResolvedWidthProvider` in apex_width): it routes to drupal/ai when

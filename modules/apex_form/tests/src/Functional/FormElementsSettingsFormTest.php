@@ -90,6 +90,9 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * The eight field types the inline-fields checkboxes offer.
    *
+   * `telephone` is absent: the option is gated on moduleExists('telephone'),
+   * a core module that is optional on D11 and removed in D12.
+   *
    * @var list<string>
    */
   private const INLINE_TYPES = [
@@ -101,9 +104,6 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
     'email',
     'string',
   ];
-
-  // `telephone` is absent: the option is gated on moduleExists('telephone'),
-  // a core module that is optional on D11 and removed in D12.
 
   /**
    * All three fieldsets and every field they build render.
@@ -403,7 +403,7 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * The module's own submit handler stores a clean sequence, not a checkbox map.
+   * The module's submit handler stores a clean sequence, not a map.
    *
    * A `checkboxes` element posts `['link' => 'link', 'email' => 0]` while the
    * schema types the setting as a `sequence` of strings, so

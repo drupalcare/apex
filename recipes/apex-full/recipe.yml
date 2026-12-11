@@ -58,6 +58,8 @@ install:
   - apex_share
   # ── AI ──────────────────────────────────────────────────────
   - apex_ai_gateway
+  # ── Sub-theme support ───────────────────────────────────────
+  - apex_subtheme_helper
   # ── Theme ───────────────────────────────────────────────────
   # Installed here because the config action below makes it the default.
   - apex_theme

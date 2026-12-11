@@ -33,7 +33,7 @@ final class ApexTabsWiringDriftTest extends TestCase {
     . 'menu-local-tasks.html.twig';
 
   /**
-   * The template calls .addClass() on each Attribute variable the hook gives it.
+   * The template calls .addClass() on each Attribute variable it gets.
    *
    * That folds its structural classes (`apex-ul`, `tabs`, `primary`/
    * `secondary`) in with the module's modifiers. `.addClass(` alone would

@@ -101,8 +101,9 @@ final class OverlayLoginRenderTest extends ApexThemeBrowserTestBase {
    *
    * Two login forms on one page break autofill. The route list is core's:
    * `UserLoginBlock::blockAccess()` forbids itself on `user.login` and
-   * `user.logout` (core/modules/user/src/Plugin/Block/UserLoginBlock.php:71-78).
-   * Both halves are asserted, so switching the feature off everywhere fails.
+   * `user.logout`
+   * (core/modules/user/src/Plugin/Block/UserLoginBlock.php:71-78). Both halves
+   * are asserted, so switching the feature off everywhere fails.
    */
   public function testTheOverlayStandsDownWhereALoginFormAlreadyExists(): void {
     // On the login route: exactly one login form, and it is not ours.

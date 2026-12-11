@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -21,7 +22,7 @@ use PHPUnit\Framework\TestCase;
  * in a way that enables it is the defect. The scan therefore looks only where
  * Drupal reads an install instruction: `recipes/`, install profiles, config
  * with a module list, and the `dependencies:` of every other extension.
- * ::testMentioningItInProseIsNotAViolation pins that prose is not scanned.
+ * ::testMentioningItInProseIsNotViolation pins that prose is not scanned.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
 final class TestKitIsNeverAutoInstalledDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The module that must never be pulled in by something else.
@@ -131,7 +133,7 @@ final class TestKitIsNeverAutoInstalledDriftTest extends TestCase {
    * would fail on its own documentation. It must flag a recipe line and
    * ignore a sentence.
    */
-  public function testMentioningItInProseIsNotAViolation(): void {
+  public function testMentioningItInProseIsNotViolation(): void {
     $recipeLine = "install:\n  - apex_theme_test_kit\n";
     $this->assertTrue(
       str_contains($recipeLine, self::MODULE),
@@ -166,9 +168,7 @@ final class TestKitIsNeverAutoInstalledDriftTest extends TestCase {
       if (!is_dir($path)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($path);
       foreach ($iterator as $file) {
         $candidate = (string) $file;
         if (str_ends_with($candidate, '.yml')) {
@@ -195,9 +195,7 @@ final class TestKitIsNeverAutoInstalledDriftTest extends TestCase {
       if (!is_dir($path)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($path);
       foreach ($iterator as $file) {
         $candidate = (string) $file;
         if (str_ends_with($candidate, '.info.yml')) {

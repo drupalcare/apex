@@ -40,8 +40,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * attached library.
  *
  * The accordion title is the coordinator's:
- * `ThemeSettingsBuilder::buildBlueprintSettings()` (ThemeSettingsBuilder.php:334,
- * called at :83) creates it before the event, and the subscriber only fills it.
+ * `ThemeSettingsBuilder::buildBlueprintSettings()`
+ * (ThemeSettingsBuilder.php:334, called at :83) creates it before the event,
+ * and the subscriber only fills it.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

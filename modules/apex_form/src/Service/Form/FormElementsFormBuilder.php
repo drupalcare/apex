@@ -485,8 +485,9 @@ final class FormElementsFormBuilder implements FormElementsFormBuilderInterface 
       // the `#element_validate` hex check; a theme-settings save never runs
       // schema constraints, so that check is the guard. `#maxlength` derives
       // from the schema's `Length: max: 7` so form and schema cannot disagree.
-      // The key is hoisted out of the call for Apex.Arrays.RecursiveDomainGuard:
-      // $defaults is a local literal keyed by four string constants.
+      // The key is hoisted out of the call for
+      // Apex.Arrays.RecursiveDomainGuard: $defaults is a local literal keyed by
+      // four string constants.
       $variantClass = 'apex-color-field__wrapper--msg-' . $type;
 
       $fieldset['colors_grid'][$settingKey] = $this->colorFieldBuilder->build(

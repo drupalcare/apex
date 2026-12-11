@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -25,6 +26,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class ServiceIdShapeDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -42,11 +44,9 @@ final class ServiceIdShapeDriftTest extends UnitTestCase {
     $ids = 0;
     $bad = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveCallbackFilterIterator(
-          new \RecursiveDirectoryIterator($root . '/' . $tree, \FilesystemIterator::SKIP_DOTS),
-          static fn (\SplFileInfo $file): bool => !in_array($file->getFilename(), ['node_modules', 'tests'], TRUE),
-        ),
+      $iterator = self::sourceTreeWalker(
+        $root . '/' . $tree,
+        static fn (\SplFileInfo $file): bool => !in_array($file->getFilename(), ['node_modules', 'tests'], TRUE),
       );
       foreach ($iterator as $file) {
         $name = $file->getFilename();

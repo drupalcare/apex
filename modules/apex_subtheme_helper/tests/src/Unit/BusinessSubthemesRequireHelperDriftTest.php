@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_subtheme_helper\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -22,6 +23,7 @@ use Symfony\Component\Yaml\Yaml;
 final class BusinessSubthemesRequireHelperDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The info.yml dependency that makes a theme require this module.
@@ -78,7 +80,7 @@ final class BusinessSubthemesRequireHelperDriftTest extends TestCase {
    */
   private function shippedThemeInfos(string $themes_dir): array {
     $infos = [];
-    $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($themes_dir, \FilesystemIterator::SKIP_DOTS));
+    $files = self::sourceTreeWalker($themes_dir);
     foreach ($files as $file) {
       $path = $file->getPathname();
       if (!str_ends_with($path, '.info.yml') || str_contains($path, '/tests/') || str_contains($path, '/node_modules/')) {

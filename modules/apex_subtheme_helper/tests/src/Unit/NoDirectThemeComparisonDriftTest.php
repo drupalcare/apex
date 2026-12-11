@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_subtheme_helper\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -33,6 +34,7 @@ use PHPUnit\Framework\TestCase;
 final class NoDirectThemeComparisonDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The one file allowed to read the active theme and name themes.
@@ -217,9 +219,7 @@ final class NoDirectThemeComparisonDriftTest extends TestCase {
    */
   private function moduleFiles(string $module): array {
     $files = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($module, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($module);
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {
         continue;

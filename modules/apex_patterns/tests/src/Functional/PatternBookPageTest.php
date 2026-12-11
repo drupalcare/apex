@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_patterns\Functional;
 
+use Drupal\apex\Service\Document\StandaloneStylesheets;
+use Drupal\apex_patterns\Service\Availability\PatternAvailabilityInterface;
 use Drupal\apex_patterns\Service\Registry\PatternRegistryInterface;
 use Drupal\Tests\apex\Functional\ApexThemeBrowserTestBase;
 use PHPUnit\Framework\Attributes\Group;
@@ -56,11 +58,12 @@ final class PatternBookPageTest extends ApexThemeBrowserTestBase {
     $assert = $this->assertSession();
     $assert->statusCodeEquals(200);
 
-    $patterns = $this->container->get(PatternRegistryInterface::class)->patterns();
+    $patterns = $this->visiblePatterns();
     $families = $this->container->get(PatternRegistryInterface::class)->families();
     self::assertGreaterThanOrEqual(56, count($patterns));
 
-    // One card per pattern, found by its id, and one h2 per family and shapes.
+    // One card per listed pattern, found by its id, and one h2 per family and
+    // shapes. A pattern that requires a module the site lacks is left out.
     $assert->elementsCount('css', 'article.apex-patterns-card', count($patterns));
     foreach (array_keys($patterns) as $id) {
       $assert->pageTextContains($id);
@@ -125,22 +128,35 @@ final class PatternBookPageTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * A site with only the Paragraphs Bundles parent is told what each needs.
+   * A site is told what each pattern needs that it has not installed.
    *
-   * The test site installs the parent module, which ships `simple_bundle` and
-   * nothing else. So exactly one section, `pbp.simple.intro` (built from that
-   * one paragraph type), can be used, and every other card names the module
-   * to enable.
+   * A pattern can be used when every paragraph type in its tree is installed
+   * on the test site. The installed types are read from the paragraphs_type
+   * entity storage, not hard-coded, and the usable count is worked out from
+   * them and each pattern's own bundles, not from the availability check under
+   * test. Every other listed card names the module to enable, and
+   * `pbp.simple.intro`, built only from `simple_bundle`, is usable.
    */
   public function testEverySectionButOneNamesWhatToEnable(): void {
     $this->drupalLogin($this->drupalCreateUser([self::PERMISSION]));
     $this->drupalGet(self::PATH);
     $assert = $this->assertSession();
 
-    $total = count($this->container->get(PatternRegistryInterface::class)->patterns());
-    $assert->elementsCount('css', '.apex-patterns-card--missing', $total - 1);
-    $assert->elementsCount('css', '.apex-patterns-card__missing', $total - 1);
-    $assert->elementsCount('css', '.apex-patterns-card__badge--available', 1);
+    $availability = $this->container->get(PatternAvailabilityInterface::class);
+    $installed = array_keys($this->container->get('entity_type.manager')->getStorage('paragraphs_type')->loadMultiple());
+    $usable = 0;
+    foreach ($this->visiblePatterns() as $pattern) {
+      if (array_diff($availability->bundlesOf($pattern), $installed) === []) {
+        $usable++;
+      }
+    }
+    $listed = count($this->visiblePatterns());
+    self::assertGreaterThanOrEqual(1, $usable);
+    self::assertLessThan($listed, $usable);
+
+    $assert->elementsCount('css', '.apex-patterns-card--missing', $listed - $usable);
+    $assert->elementsCount('css', '.apex-patterns-card__missing', $listed - $usable);
+    $assert->elementsCount('css', '.apex-patterns-card__badge--available', $usable);
     $assert->elementExists('css', '#pattern-pbp-simple-intro:not(.apex-patterns-card--missing) .apex-patterns-card__badge--available');
     $assert->pageTextContains('Enable paragraph_bundle_alert');
   }
@@ -163,13 +179,30 @@ final class PatternBookPageTest extends ApexThemeBrowserTestBase {
     self::assertStringContainsString('languages', $contexts);
     self::assertStringContainsString('theme', $contexts);
 
-    // The blueprint's look first, then the page's own wireframes.
+    // The shared standalone look (APEX parent) first, then the page's own
+    // wireframes.
     $content = $this->getSession()->getPage()->getContent();
-    $blueprint = strpos($content, 'apex_blueprint/css/blueprint-page.css');
+    $blueprint = strpos($content, StandaloneStylesheets::SHARED_STYLESHEET);
     $own = strpos($content, 'apex_patterns/css/patterns-book.css');
     self::assertNotFalse($blueprint);
     self::assertNotFalse($own);
     self::assertLessThan($own, $blueprint);
+  }
+
+  /**
+   * The patterns the page lists: those whose required modules are enabled.
+   *
+   * `/apex/patterns` leaves a pattern out until the modules in its
+   * `requires.modules` are enabled (CHANGELOG), so the price tiers pattern,
+   * which requires apex_widgets, is not on a site without it.
+   *
+   * @return array<string, array<string, mixed>>
+   *   The registry's patterns, keyed by id, without the hidden ones.
+   */
+  private function visiblePatterns(): array {
+    $availability = $this->container->get(PatternAvailabilityInterface::class);
+    $patterns = $this->container->get(PatternRegistryInterface::class)->patterns();
+    return array_filter($patterns, static fn (array $pattern): bool => !$availability->hidden($pattern));
   }
 
 }

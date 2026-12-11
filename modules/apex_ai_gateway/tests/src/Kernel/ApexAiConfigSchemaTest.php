@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Verifies apex_ai_gateway's settings config object validates against config schema.
+ * Verifies apex_ai_gateway's settings config validates against schema.
  *
  * The module list is `system`, `apex` and this module only, which asserts the
  * parent is the sole dependency. KernelTestBase enables strict config-schema
@@ -32,7 +32,7 @@ final class ApexAiConfigSchemaTest extends KernelTestBase {
   ];
 
   /**
-   * The shipped apex_ai_gateway.settings config validates against schema on install.
+   * The shipped apex_ai_gateway.settings config validates on install.
    */
   public function testConfigKeysHaveSchema(): void {
     $this->installConfig(['apex_ai_gateway']);

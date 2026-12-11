@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\UnitTestCase;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -19,6 +20,8 @@ use PHPUnit\Framework\Attributes\Group;
 #[Group('apex')]
 final class LuminanceFormulaSingleHomeDriftTest extends UnitTestCase {
 
+  use SourceTreeWalkerTrait;
+
   /**
    * Only ColorUtility.php may carry the luminance coefficients.
    */
@@ -27,9 +30,7 @@ final class LuminanceFormulaSingleHomeDriftTest extends UnitTestCase {
     $owner = 'modules/apex_color/src/Service/Color/ColorUtility.php';
     $found = [];
     $scanned = 0;
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       $path = str_replace($root . '/', '', $file->getPathname());
       if (

@@ -110,29 +110,23 @@ final class BreadcrumbRenderTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * The taxonomy branch cannot run while taxonomy is installed.
+   * A term page ends with the term's name, appended by the alter hook.
    *
-   * This builder is at priority 100, core's `TermBreadcrumbBuilder` at 1002,
-   * and `BreadcrumbManager` stops at the first builder whose `applies()` is
-   * TRUE, so this module is never consulted on
-   * `entity.taxonomy_term.canonical`. The dead pieces are that route's
-   * entry in `ENTITY_ROUTES`, `getTaxonomyTitle()` and its arm in
-   * `addEntityCacheTags()`; they stay because whether APEX should outrank
-   * core's term trail (replacing the vocabulary hierarchy with a flat
-   * Home / Term) is an open product decision.
-   * BreadcrumbSettingsFormTest::testTheHelpTextDoesNotPromiseTaxonomyTerms
-   * keeps the help text honest.
+   * This builder is at priority 1, core's `TermBreadcrumbBuilder` at 1002, and
+   * `BreadcrumbManager` stops at the first builder whose `applies()` is TRUE,
+   * so this builder is never consulted on `entity.taxonomy_term.canonical`.
+   * The name comes from `ApexBreadcrumbHooks::systemBreadcrumbAlter()`, which
+   * appends it to core's trail under the same setting (CHANGELOG, "Term pages
+   * show their name"; kernel coverage: TermBreadcrumbAlterTest).
    */
-  public function testTheTaxonomyBranchIsUnreachable(): void {
+  public function testATermPageEndsWithTheTermName(): void {
     $term = $this->breadcrumbTerm('Fixture term');
     $this->loginAsBreadcrumbAdmin();
     $this->drupalGet($term->toUrl());
 
-    $this->assertNotContains(
-      'Fixture term',
-      $this->breadcrumbTexts(),
-      'Core TermBreadcrumbBuilder (1002) outranks this one (100).',
-    );
+    $texts = $this->breadcrumbTexts();
+    $this->assertSame('Home', $texts[0]);
+    $this->assertSame('Fixture term', end($texts));
   }
 
   /**

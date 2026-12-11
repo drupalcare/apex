@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_width\Unit;
 
 use Drupal\Tests\UnitTestCase;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -28,6 +29,8 @@ use PHPUnit\Framework\Attributes\Group;
 #[Group('apex_width')]
 final class HelpTextDefaultsDriftTest extends UnitTestCase {
 
+  use SourceTreeWalkerTrait;
+
   /**
    * A default followed by a number, in any of the usual wordings.
    */
@@ -41,7 +44,7 @@ final class HelpTextDefaultsDriftTest extends UnitTestCase {
   /**
    * No PHP file under src/ hand-types a default.
    */
-  public function testNoHelpTextHandTypesADefault(): void {
+  public function testNoHelpTextHandTypesDefault(): void {
     $src = dirname(__DIR__, 3) . '/src';
     // Control: the scan reaches the subscriber that renders the texts.
     $this->assertFileExists($src . '/EventSubscriber/ThemeSettingsSubscriber.php');
@@ -99,9 +102,7 @@ final class HelpTextDefaultsDriftTest extends UnitTestCase {
    *   "file:line" for each offending line.
    */
   public static function findOffenders(string $dir): array {
-    $files = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-    );
+    $files = self::sourceTreeWalker($dir);
 
     $offenders = [];
     foreach ($files as $file) {

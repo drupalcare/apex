@@ -228,6 +228,9 @@ class SchemeReadmeContractTest extends TestCase {
   /**
    * Returns the backticked keys documented under a drift marker.
    *
+   * The list is the bullet right after the marker, including its indented
+   * continuation lines, so a list the README wraps is read whole.
+   *
    * @param string $marker
    *   The marker name, e.g. 'top_level'.
    *
@@ -236,7 +239,7 @@ class SchemeReadmeContractTest extends TestCase {
    */
   private function documentedKeys(string $marker): array {
     $pattern = sprintf(
-      '/<!-- APEX-DRIFT: %s -->\n(.*)$/m',
+      '/<!-- APEX-DRIFT: %s -->\n(- .*(?:\n[ ]+\S.*)*)/',
       preg_quote($marker, '/'),
     );
     self::assertSame(

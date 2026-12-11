@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
  *
  * - (a) The file is un-layered and its head comment says why.
  * - (b) Every declaration in it is `revert-layer` (rules 31 and 34).
- * - (c) It reverts exactly `min-height`, on `.apex-page textarea.resize-vertical`
- *   (rule 12b: nothing outside an APEX page).
+ * - (c) It reverts exactly `min-height`, on `.apex-page
+ *   textarea.resize-vertical` (rule 12b: nothing outside an APEX page).
  * - (d) Core still declares `min-height` on `.resize-vertical`, and the theme
  *   still declares the layered floor the revert rolls back to.
  *

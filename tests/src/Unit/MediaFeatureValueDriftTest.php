@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -31,6 +32,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class MediaFeatureValueDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * The values each media feature the suite uses actually accepts.
@@ -155,9 +157,7 @@ final class MediaFeatureValueDriftTest extends TestCase {
     $root = dirname(__DIR__, 3);
     $found = [];
 
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {
         continue;

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_patterns\Unit;
 
+use Drupal\apex\Service\ThemeDetectionServiceInterface;
 use Drupal\apex_patterns\Hook\PatternStyleHooks;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -15,14 +17,14 @@ use PHPUnit\Framework\Attributes\Group;
  * whole design layer, and this hook attached it on the first `pb-sl` token it
  * saw. A page carrying nothing but a two-column widget therefore downloaded
  * the carousel, the slideshow, the 3D ring, fifteen shapes and the accordion.
- * The hook had no test at all, which is why the behaviour could be rewritten
+ * The hook had no test at all, which is why the behavior could be rewritten
  * without anything going red.
  *
  * ⚠ THE FAILURE MODE IS SILENT IN BOTH DIRECTIONS. Drupal does not throw on an
  * undefined library -- it logs and renders on -- so attaching
- * `apex_patterns/pb-sl-two-col`, which does not exist, produces an unstyled page
- * and no error a visitor or a gate would notice. And forgetting to attach a
- * family that DOES exist produces exactly the same unstyled page. Neither is
+ * `apex_patterns/pb-sl-two-col`, which does not exist, produces an unstyled
+ * page and no error a visitor or a gate would notice. And forgetting to attach
+ * a family that DOES exist produces exactly the same unstyled page. Neither is
  * visible without a test that names the expected libraries.
  */
 #[Group('apex_patterns')]
@@ -34,7 +36,7 @@ final class PatternStyleHooksTest extends UnitTestCase {
    * @return string[]
    *   The libraries the hook attached, in order.
    */
-  private function attached(?string $classes): array {
+  private function attached(?string $classes, bool $apexTheme = TRUE): array {
     $paragraph = new class($classes) {
 
       /**
@@ -72,8 +74,24 @@ final class PatternStyleHooksTest extends UnitTestCase {
 
     };
     $variables = ['paragraph' => $paragraph];
-    (new PatternStyleHooks())->preprocessParagraph($variables);
+    $themeDetection = $this->createStub(ThemeDetectionServiceInterface::class);
+    $themeDetection->method('isApexTheme')->willReturn($apexTheme);
+    (new PatternStyleHooks(
+      $this->createStub(ModuleHandlerInterface::class),
+      $themeDetection,
+    ))->preprocessParagraph($variables);
     return $variables['#attached']['library'] ?? [];
+  }
+
+  /**
+   * Under a non-APEX theme the hook attaches nothing (rule 12b).
+   *
+   * Positive control: the same class string attaches libraries under an APEX
+   * theme, so the empty answer can only come from the theme switch.
+   */
+  public function testUnderNonApexThemeNothingIsAttached(): void {
+    $this->assertNotSame([], $this->attached('pb-sl pb-sl-split'));
+    $this->assertSame([], $this->attached('pb-sl pb-sl-split', FALSE));
   }
 
   /**
@@ -109,9 +127,9 @@ final class PatternStyleHooksTest extends UnitTestCase {
     $this->assertContains('apex_patterns/pb-sl-shape',
       $this->attached('pb-sl pb-sl-grid--shaped pb-sl-shape--circle'));
     // `carousel-3d` is ONE family whose name carries a hyphen: splitting on the
-    // first `-` would ask for `apex_patterns/pb-sl-carousel`, a different family
-    // that really exists -- so this would load the wrong stylesheet rather
-    // than none, which is the harder kind to notice.
+    // first `-` would ask for `apex_patterns/pb-sl-carousel`, a different
+    // family that really exists -- so this would load the wrong stylesheet
+    // rather than none, which is the harder kind to notice.
     $this->assertContains('apex_patterns/pb-sl-carousel-3d',
       $this->attached('pb-sl pb-sl-carousel-3d'));
     $this->assertNotContains('apex_patterns/pb-sl-carousel',
@@ -139,18 +157,17 @@ final class PatternStyleHooksTest extends UnitTestCase {
    * re-aimed at a family that is still genuinely unstyled -- rather than a
    * deletion, because the guarantee it protects has not gone anywhere.
    *
-   * `alert` is the new subject: measured the same day, 8 of the registry's 19
-   * families still ship no stylesheet (alert, image-background, image-grid,
-   * image-overlay, link, modal, parallax, views). When `alert` gains CSS, move
-   * this to the next one on that list rather than removing the method.
+   * `alert` was the subject until it gained a stylesheet; the subject is now
+   * `empty-state`, a class token the registry uses (data/patterns.json) that
+   * has no css/pb-sl-empty-state.css. When it gains CSS, move this to another
+   * registry class with no stylesheet rather than removing the method.
    *
    * 📐 And note the class, not the family id: the hook reads the CLASS token,
    * and for five families the two differ (`image-grid` wears `pb-sl-gallery`,
-   * `views` wears `pb-sl-listing`). `alert` is one where they agree, which is
-   * why it is the least confusing subject available.
+   * `views` wears `pb-sl-listing`). `empty-state` is one where they agree.
    */
-  public function testAFamilyWithoutCssDoesNotAttachAMissingLibrary(): void {
-    $got = $this->attached('pb-sl pb-sl-alert pb-sl-alert--notice');
+  public function testFamilyWithoutCssDoesNotAttachMissingLibrary(): void {
+    $got = $this->attached('pb-sl pb-sl-empty-state pb-sl-empty-state--wide');
     $this->assertSame(['apex_patterns/pb-sl-base'], $got,
       'An undefined library is logged and ignored by Drupal, so asking for one '
       . 'renders an unstyled page with nothing saying why.');
@@ -166,7 +183,7 @@ final class PatternStyleHooksTest extends UnitTestCase {
   /**
    * A class that merely looks like the namespace attaches nothing.
    */
-  public function testALookalikeClassAttachesNothing(): void {
+  public function testLookalikeClassAttachesNothing(): void {
     $this->assertSame([], $this->attached('not-pb-sl-widget'));
     $this->assertSame([], $this->attached('pb-slideshow__stage'));
     $this->assertSame([], $this->attached(''));

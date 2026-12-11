@@ -33,18 +33,19 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * FINDING (a), FIXED: **saving a block through the altered form nulled core's
  * `label_display`.** The alter unsets the element; core's
  * `BlockPluginTrait::submitConfigurationForm()` then still ran
- * `$this->configuration['label_display'] = $form_state->getValue('label_display')`
- * unconditionally, and a value for an element that no longer exists is NULL.
- * NULL is blank and outside core's own `'0'`/`'visible'` Choice constraint. It
- * rendered correctly under `apex_theme`, whose `block-title.html.twig` reads
- * `configuration.label`, but core's `BlockHooks::preprocessBlock()` sets
- * `$variables['label'] = ''` for an empty `label_display` — so under any
- * template that renders `{{ label }}`, **including this module's own fallback
- * path once the gate is switched off**, that block's title was gone. Measured
- * on `dd.local`: a block set to "Visible" rendered no title at all after the
- * feature was turned off. The note here used to say "the fix is one line in
- * the entity builder"; it is not, because core overwrites the entity builder's
- * write afterwards — see ApexBlockHooks::syncLabelDisplayValidate().
+ * `$this->configuration['label_display'] =
+ * $form_state->getValue('label_display')` unconditionally, and a value for an
+ * element that no longer exists is NULL. NULL is blank and outside core's own
+ * `'0'`/`'visible'` Choice constraint. It rendered correctly under
+ * `apex_theme`, whose `block-title.html.twig` reads `configuration.label`, but
+ * core's `BlockHooks::preprocessBlock()` sets `$variables['label'] = ''` for an
+ * empty `label_display` — so under any template that renders `{{ label }}`,
+ * **including this module's own fallback path once the gate is switched off**,
+ * that block's title was gone. Measured on `dd.local`: a block set to "Visible"
+ * rendered no title at all after the feature was turned off. The note here used
+ * to say "the fix is one line in the entity builder"; it is not, because core
+ * overwrites the entity builder's write afterwards — see
+ * ApexBlockHooks::syncLabelDisplayValidate().
  *
  * FINDING (b), FIXED: **the alter ignored the block's own theme; the migrator
  * did not.** `isFeatureEnabled()` asks whether the *default* theme is
@@ -371,12 +372,13 @@ final class BlockTitleSettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * The site-wide TAG select offers exactly the canonical allowlist.
    *
-   * **The other diagonal.** `testTheTagSelectOffersExactlyTheCanonicalAllowlist()`
-   * pins the tag list on the **per-block** form, and mutation-probing proved
-   * it: removing `'h4'` from `ApexBlockHooks.php` turns it red, while removing
-   * `'h4'` from `ThemeSettingsSubscriber.php` leaves it **green**. Two forms
-   * build two independent `#options` arrays from the same constant, and only
-   * one of the four cells was covered.
+   * **The other diagonal.**
+   * `testTheTagSelectOffersExactlyTheCanonicalAllowlist()` pins the tag list on
+   * the **per-block** form, and mutation-probing proved it: removing `'h4'`
+   * from `ApexBlockHooks.php` turns it red, while removing `'h4'` from
+   * `ThemeSettingsSubscriber.php` leaves it **green**. Two forms build two
+   * independent `#options` arrays from the same constant, and only one of the
+   * four cells was covered.
    */
   public function testTheDefaultTagSelectOffersExactlyTheCanonicalAllowlist(): void {
     $this->enableTitleVisibility();
@@ -575,7 +577,7 @@ final class BlockTitleSettingsFormTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * FINDING (b), FIXED: the alter asks the block's own theme, like the migrator.
+   * FINDING (b), FIXED: the alter asks the block's own theme.
    *
    * `isFeatureEnabled()` is a question about the *default* theme. The alter
    * used to ask nothing else, so a block belonging to a theme with no APEX in

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\apex_breadcrumb\Hook;
 
 use Drupal\apex\Service\ThemeDetectionServiceInterface;
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Breadcrumb\Breadcrumb;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityRepositoryInterface;
@@ -12,7 +13,6 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Link;
 use Drupal\Core\Routing\RouteMatchInterface;
-use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\taxonomy\TermBreadcrumbBuilder;
 use Drupal\taxonomy\TermInterface;
@@ -158,7 +158,8 @@ final class ApexBreadcrumbHooks {
   public function help(string $route_name, RouteMatchInterface $route_match): string {
     if ($route_name === 'help.page.apex_breadcrumb') {
       $text = $this->t('Breadcrumb display options for the APEX theme: current page title and horizontal scroll. Configure under Appearance > Settings.');
-      return (string) Markup::create('<p>' . $text . '</p>');
+      // Escaped: the translation is text, never markup.
+      return '<p>' . Html::escape((string) $text) . '</p>';
     }
     return '';
   }

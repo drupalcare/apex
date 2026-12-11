@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex\Unit\Service\Form\Dimension;
 
 use Drupal\apex\Service\Form\Dimension\DimensionFieldBuilder;
 use Drupal\apex\Service\Form\Dimension\DimensionFieldRange;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -27,6 +28,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(DimensionFieldBuilder::class)]
 #[Group('apex')]
 final class DimensionMechanismOwnershipTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * The one JS behavior allowed to implement the unit mechanism.
@@ -153,12 +155,7 @@ final class DimensionMechanismOwnershipTest extends TestCase {
    *   Absolute paths, sorted for a stable failure order.
    */
   private function filesWithExtension(string $extension): array {
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $this->apexRoot(),
-        \FilesystemIterator::SKIP_DOTS,
-      ),
-    );
+    $iterator = self::sourceTreeWalker($this->apexRoot());
 
     $paths = [];
     foreach ($iterator as $file) {

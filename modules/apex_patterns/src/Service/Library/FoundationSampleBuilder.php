@@ -40,8 +40,8 @@ final class FoundationSampleBuilder implements FoundationSampleBuilderInterface 
   /**
    * Text-on-ground pairs of the color roles: [foreground key, ground key].
    *
-   * Keys are the keys of `color_attributes` in apex.regions.yml. FoundationSampleBuilderTest
-   * fails when a key stops existing there.
+   * Keys are the keys of `color_attributes` in apex.regions.yml.
+   * FoundationSampleBuilderTest fails when a key stops existing there.
    */
   public const COLOUR_PAIRS = [
     ['text', 'background'],

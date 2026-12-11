@@ -503,7 +503,8 @@ final class ThemeSettingsBuilder implements ThemeSettingsBuilderInterface {
       'menu_info'
     );
 
-    // Accessibility Tab, populated by the apex module's ThemeSettingsSubscriber.
+    // Accessibility Tab, populated by the apex module's
+    // ThemeSettingsSubscriber.
     $form['apex_settings']['global']['accessibility'] = [
       '#type' => 'details',
       '#title' => $this->t('Accessibility'),
@@ -512,8 +513,8 @@ final class ThemeSettingsBuilder implements ThemeSettingsBuilderInterface {
       '#weight' => 0,
     ];
 
-    // System Tabs tab. Keyed 'system_tabs', not 'tabs': paneId('global', 'tabs')
-    // equals the id core derives for the 'global_tabs' container
+    // System Tabs tab. Keyed 'system_tabs', not 'tabs': paneId('global',
+    // 'tabs') equals the id core derives for the 'global_tabs' container
     // (FormBuilder.php:1043, HTML::getId()), and an explicit '#id' bypasses
     // HTML::getUniqueId().
     $form['apex_settings']['global']['system_tabs'] = [

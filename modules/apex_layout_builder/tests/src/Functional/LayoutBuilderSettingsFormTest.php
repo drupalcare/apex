@@ -20,9 +20,10 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * coupling fails silently (`ApexFormLocation::exists()` returns FALSE), so
  * a missing field leaves no trace.
  *
- * Nothing renders from the three settings. `ApexLayoutBase::getDefaultBreakpoint()`
- * reads them once to seed `collapse_breakpoint` of a new section, so their
- * effect is only visible in the "Configure section" form.
+ * Nothing renders from the three settings.
+ * `ApexLayoutBase::getDefaultBreakpoint()` reads them once to seed
+ * `collapse_breakpoint` of a new section, so their effect is only visible in
+ * the "Configure section" form.
  *
  * That form is `_admin_route: TRUE` in `layout_builder.routing.yml`, so the
  * setting must be read from the default theme, not the active (admin) one;

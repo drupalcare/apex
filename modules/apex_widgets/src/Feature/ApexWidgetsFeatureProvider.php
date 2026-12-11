@@ -69,6 +69,17 @@ final class ApexWidgetsFeatureProvider implements ApexFeatureProviderInterface {
       'apex_widgets/timeline',
       'apex_widgets/date-status',
       'apex_widgets/menu-pager',
+      'apex_widgets/tones',
+      'apex_widgets/links',
+      'apex_widgets/steps',
+      'apex_widgets/tier',
+      'apex_widgets/bars',
+      'apex_widgets/search',
+      'apex_widgets/frame',
+      'apex_widgets/date-strip',
+      'apex_widgets/quote',
+      'apex_widgets/date-tiles',
+      'apex_widgets/opening-hours',
     ];
   }
 

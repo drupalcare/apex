@@ -20,7 +20,11 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * theme_registry_alter moves that string to the end, which keeps the run
  * position the old procedural callables had: after apex_theme's preprocess.
  * Checked on the base entry `page` and on the `page__front` suggestion entry
- * that apex_government's page--front.html.twig adds.
+ * that the test theme's page--front.html.twig adds.
+ *
+ * The test theme is a fixture under tests/themes: it extends apex_theme and
+ * ships page--front.html.twig, so the check does not depend on any shipped
+ * sub-theme carrying a front page template.
  *
  * The themes are registered through core.extension, not installed, so the
  * container is not rebuilt with apex_theme's module dependencies; the
@@ -49,7 +53,7 @@ final class PreprocessOrderTest extends KernelTestBase {
   /**
    * The sub-theme whose registry is built.
    */
-  private const THEME = 'apex_government';
+  private const THEME = 'apex_subtheme_helper_test_theme';
 
   /**
    * The string core registers for the helper's OOP preprocess_page.
@@ -63,7 +67,7 @@ final class PreprocessOrderTest extends KernelTestBase {
     parent::setUp();
     $this->skipUnlessApexThemeAvailable();
     if (!$this->container->get('extension.list.theme')->exists(self::THEME)) {
-      $this->markTestSkipped('The apex_government theme is not available in this installation.');
+      $this->markTestSkipped('The apex_subtheme_helper_test_theme fixture theme is not discovered in this installation.');
     }
     $this->installConfig(['system']);
     $this->config('core.extension')
@@ -86,7 +90,7 @@ final class PreprocessOrderTest extends KernelTestBase {
     $registry = $this->container->get('theme.registry')->get();
 
     // Control: the suggestion entry exists, so the check below can fail on it.
-    $this->assertArrayHasKey('page__front', $registry, 'apex_government ships page--front.html.twig.');
+    $this->assertArrayHasKey('page__front', $registry, 'The test theme ships page--front.html.twig.');
 
     foreach (['page', 'page__front'] as $hook) {
       $functions = $registry[$hook]['preprocess functions'] ?? [];

@@ -112,7 +112,8 @@ final class ApexThemeSettingsFormAlterHooksTest extends UnitTestCase {
       ],
       $event->getSectionOrderMap(),
     );
-    // Weight = registry index * 100 + sub index; unregistered = count * 100 + 50.
+    // Weight = registry index * 100 + sub index; unregistered = count * 100 +
+    // 50.
     $this->assertSame(0, $form['apex_settings']['global']['#weight']);
     $this->assertSame(1, $form['apex_settings']['hero']['#weight']);
     $this->assertSame(103, $form['apex_settings']['animation']['#weight']);

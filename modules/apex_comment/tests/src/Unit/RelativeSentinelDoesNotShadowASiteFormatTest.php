@@ -20,10 +20,11 @@ use PHPUnit\Framework\Attributes\Group;
  * Exactly one format id is synthetic; every other id reaches core's formatter.
  *
  * `comment__date_format` holds a core `date_format` config-entity id, which a
- * site builder may name freely at `/admin/config/regional/date-time/formats/add`;
- * core ships no `relative` format and reserves no machine name. A bare
- * `'relative'` branch in `formatDate()` would seize that name, so a site's own
- * `relative` format would render "3 hours ago" instead of its pattern.
+ * site builder may name freely at
+ * `/admin/config/regional/date-time/formats/add`; core ships no `relative`
+ * format and reserves no machine name. A bare `'relative'` branch in
+ * `formatDate()` would seize that name, so a site's own `relative` format would
+ * render "3 hours ago" instead of its pattern.
  *
  * Only an id that a site invented can tell the two worlds apart; the existing
  * date tests pass `'medium'`, `'short'` or `'apex_relative'`.

@@ -36,7 +36,9 @@
   z-index: var(--apex-z-toast);
   display: flex;
   flex-direction: column;
-  max-inline-size: min(28rem, calc(100vw - var(--apex-space-m) * 2));
+  /* 40rem gives a long warning or error room to read; a short message still
+     shrinks to its text, because the container has no fixed width. */
+  max-inline-size: min(40rem, calc(100vw - var(--apex-space-m) * 2));
   /* Dynamic viewport height keeps the toast stack from exceeding
      the visible area on mobile as the URL bar collapses. */
   max-block-size: calc(100dvh - var(--apex-space-m) * 2);

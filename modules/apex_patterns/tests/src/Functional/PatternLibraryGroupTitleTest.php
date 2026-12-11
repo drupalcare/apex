@@ -25,7 +25,7 @@ final class PatternLibraryGroupTitleTest extends ApexThemeBrowserTestBase {
   protected static $modules = ['apex_patterns', 'toolbar'];
 
   /**
-   * Every group's page title is its own name, and the index keeps the generic one.
+   * Every group's page title is its own name; the index stays generic.
    */
   public function testGroupPagesAreTitledWithTheirGroupName(): void {
     $this->drupalLogin($this->drupalCreateUser(['view apex pattern library', 'view media']));

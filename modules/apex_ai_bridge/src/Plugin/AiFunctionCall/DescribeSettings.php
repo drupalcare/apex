@@ -16,7 +16,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Tells a model which settings exist, what they accept, and their current value.
+ * Tells a model which settings exist, what they accept, and their value.
  *
  * Setting names and constrained values are not guessable, so apex_set_settings
  * depends on this. It reads the Feature Registry for ownership and the config

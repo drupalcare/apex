@@ -346,28 +346,4 @@ JS;
     );
   }
 
-  /**
-   * Closes the overlay with Escape from inside it, and waits for it to settle.
-   *
-   * The key event goes to an element inside the panel: the handler is bound
-   * to the overlay, not `document`.
-   */
-  private function closeOverlayWithEscape(): void {
-    $this->getSession()->evaluateScript(
-      "(function () { var p = document.getElementById('overlay-search');"
-      . " var t = p.querySelector('input, button') || p;"
-      . " t.dispatchEvent(new KeyboardEvent('keydown',"
-      . " { key: 'Escape', bubbles: true, cancelable: true })); })()",
-    );
-
-    $this->assertJsCondition(
-      "(function () { var p = document.getElementById('overlay-search');"
-      . ' return p && !p.classList.contains("is-toggled")'
-      . ' && p.getBoundingClientRect().height === 0; })()',
-      10000,
-      'The overlay did not close on Escape, so the focus assertion that '
-      . 'follows would be measuring a still-open overlay.',
-    );
-  }
-
 }

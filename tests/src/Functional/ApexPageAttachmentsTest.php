@@ -79,11 +79,12 @@ final class ApexPageAttachmentsTest extends ApexThemeBrowserTestBase {
    * APEX stylesheet URLs never carry the SDC `core/../` prefix.
    *
    * Drupal's SDC plugin manager prepends `core/../` to every generated
-   * component library path (ComponentPluginManager::makePathRelativeToLibraryRoot).
-   * The browser normalizes it away, but it shows up raw in DevTools and
-   * view-source, so ApexHooks::cssAlter() strips it. Asserted over every APEX
-   * stylesheet rather than one known component, so a new component directory
-   * cannot reintroduce it unnoticed.
+   * component library path
+   * (ComponentPluginManager::makePathRelativeToLibraryRoot). The browser
+   * normalizes it away, but it shows up raw in DevTools and view-source, so
+   * ApexHooks::cssAlter() strips it. Asserted over every APEX stylesheet rather
+   * than one known component, so a new component directory cannot reintroduce
+   * it unnoticed.
    */
   public function testApexStylesheetPathsHaveNoRelativePrefix(): void {
     $this->drupalGet('user/login');

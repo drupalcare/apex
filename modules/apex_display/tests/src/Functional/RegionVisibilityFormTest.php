@@ -138,8 +138,9 @@ final class RegionVisibilityFormTest extends ApexThemeBrowserTestBase {
    * decision — `ThemeSettingsBuilder` builds a container accordion only for a
    * container whose regions have enabled blocks, and `addField()` returns FALSE
    * silently when its target is missing. So on a stock APEX install, where the
-   * theme places no block in any grouped region, three of the four controls this
-   * module ships are simply not on the page, with nothing logged to say so.
+   * theme places no block in any grouped region, three of the four controls
+   * this module ships are simply not on the page, with nothing logged to say
+   * so.
    */
   public function testAVisibilitySelectAppearsOnlyOnceItsGroupHasContent(): void {
     $this->loginAsThemeAdmin();
@@ -162,8 +163,8 @@ final class RegionVisibilityFormTest extends ApexThemeBrowserTestBase {
    * The two feature checkboxes render on a tab that is always present.
    *
    * The counterpart to the test above: these go into
-   * `GLOBAL_INTERFACE_BEHAVIOR`, a global tab with no region dependency, so they
-   * are the only two of this module's seven settings reachable on a stock
+   * `GLOBAL_INTERFACE_BEHAVIOR`, a global tab with no region dependency, so
+   * they are the only two of this module's seven settings reachable on a stock
    * install.
    */
   public function testTheFeatureCheckboxesRenderWithoutAnyBlocksPlaced(): void {
@@ -204,8 +205,8 @@ final class RegionVisibilityFormTest extends ApexThemeBrowserTestBase {
    * Every select the subscriber builds is tagged with the module that built it.
    *
    * `data-module` is what the settings page's own admin JavaScript filters on,
-   * so a select that loses the attribute disappears from the module filter while
-   * still rendering — a failure no other assertion here would see.
+   * so a select that loses the attribute disappears from the module filter
+   * while still rendering — a failure no other assertion here would see.
    */
   public function testEverySelectIsTaggedWithTheModuleThatBuiltIt(): void {
     $this->populateEveryGroup();

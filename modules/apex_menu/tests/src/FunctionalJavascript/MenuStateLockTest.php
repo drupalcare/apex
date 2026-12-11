@@ -89,7 +89,7 @@ final class MenuStateLockTest extends ApexThemeWebDriverTestBase {
   }
 
   /**
-   * Case (a): Escape straight after opening closes the panel, and Escape survives.
+   * Case (a): Escape straight after opening closes the panel.
    */
   public function testEscapeRightAfterOpenCloses(): void {
     $this->openSidebarPage();
@@ -115,7 +115,7 @@ final class MenuStateLockTest extends ApexThemeWebDriverTestBase {
   }
 
   /**
-   * Case (b): close then open at once never leaves a focus trap on a closed panel.
+   * Case (b): close then open at once leaves no focus trap.
    *
    * TrapFocus() cancels Tab on the document, so a cancelled Tab is the trap.
    * The trap must be on exactly when the panel is open.

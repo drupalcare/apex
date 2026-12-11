@@ -124,9 +124,10 @@ final class TypographyFormBuilder implements TypographyFormBuilderInterface {
       '#max' => ApexTypographyDefaults::LINE_HEIGHT_MAX,
       // "any", like every APEX dimension field: a 0.1 grid refuses an ordinary
       // 1.75 and an invalid number blocks the whole form (see
-      // DimensionFieldBuilder and the STEP CONTRACT in apex-admin-dimension.js).
-      // Arrow keys therefore step by 1; LINE_HEIGHT_STEP keeps 0.1 but has no
-      // consumer until the shared JS gains a unitless mode.
+      // DimensionFieldBuilder and the STEP CONTRACT in
+      // apex-admin-dimension.js). Arrow keys therefore step by 1;
+      // LINE_HEIGHT_STEP keeps 0.1 but has no consumer until the shared JS
+      // gains a unitless mode.
       '#step' => 'any',
       '#default_value' => $lineHeight,
       // No DimensionFieldRange here, so the parent's validateDimensionValue

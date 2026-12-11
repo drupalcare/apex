@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex_form\Unit;
 
 use Drupal\Tests\apex\Traits\CssRuleReaderTrait;
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -36,6 +37,7 @@ final class FormControlBorderConsumerDriftTest extends TestCase {
 
   use CssRuleReaderTrait;
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The token.
@@ -230,7 +232,7 @@ final class FormControlBorderConsumerDriftTest extends TestCase {
       if (!is_dir($root . '/' . $tree)) {
         continue;
       }
-      $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root . '/' . $tree, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS));
+      $files = self::sourceTreeWalker($root . '/' . $tree);
       foreach ($files as $file) {
         if ($file->getExtension() !== 'css' || str_contains($file->getPathname(), '/node_modules/')) {
           continue;
@@ -238,8 +240,10 @@ final class FormControlBorderConsumerDriftTest extends TestCase {
         $sheets[substr($file->getPathname(), strlen($root) + 1)] = (string) file_get_contents($file->getPathname());
       }
     }
-    // Control: apex_form's own stylesheets must be among them.
-    $this->assertArrayHasKey(substr($this->moduleRoot(), strlen($root) + 1) . self::ELEMENTS, $sheets);
+    // Control: apex_form's own stylesheets must be among them. The key is
+    // built under the monorepo root, not from the resolved module path (the
+    // module is a symlink into the d.o. checkout, so it is not under $root).
+    $this->assertArrayHasKey('modules/apex/modules/apex_form' . self::ELEMENTS, $sheets);
     return $sheets;
   }
 

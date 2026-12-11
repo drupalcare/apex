@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -26,7 +27,7 @@ use PHPUnit\Framework\TestCase;
  * description matches the grant. `apex_color.permissions.yml` legitimately
  * declares nothing (a tombstone), so an empty file is not a finding.
  *
- * The red-proof is ::testTheScannerCanSeeAKnownPositiveAndNegative(): it
+ * The red-proof is ::testTheScannerCanSeeKnownPositiveAndNegative(): it
  * plants an unchecked permission and requires exactly that one be reported.
  * See `docs/planning/SECURITY-ADVISORY-WATCH.md`.
  */
@@ -34,6 +35,7 @@ use PHPUnit\Framework\TestCase;
 final class PermissionIsEnforcedDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded. `themes/**` declares no permissions, so it is not scanned.
@@ -105,7 +107,7 @@ final class PermissionIsEnforcedDriftTest extends TestCase {
    * Both directions: a scanner that never reports would pass the test above
    * forever, and one that fails everything would be useless.
    */
-  public function testTheScannerCanSeeAKnownPositiveAndNegative(): void {
+  public function testTheScannerCanSeeKnownPositiveAndNegative(): void {
     // Weak half: the search can return NULL.
     self::assertNull(
       $this->enforcementSite('administer a permission nobody checks', ''),
@@ -236,9 +238,7 @@ final class PermissionIsEnforcedDriftTest extends TestCase {
         continue;
       }
 
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

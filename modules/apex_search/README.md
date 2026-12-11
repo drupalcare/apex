@@ -20,7 +20,7 @@ highlighting, a designed empty state, and a result summary line.
 ## Overview
 
 APEX Search is part of the [APEX design
-system](https://www.drupal.org/project/apex), a Drupal design system
+system](https://www.drupal.org/project/apex), a Drupal 11.3+ design system
 providing region-aware tokens, runtime color schemes, accessibility, and
 editorial controls.
 

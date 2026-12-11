@@ -140,7 +140,8 @@ final class GatedSettingsResetTest extends TestCase {
    *
    * The tests above hand the handler a bare `#submit` and never run the form
    * alter, so a move to an append would leave them green while the reset ran
-   * after core stored the values. Order must be reset, drop, core: reset is unshifted last.
+   * after core stored the values. Order must be reset, drop, core: reset is
+   * unshifted last.
    */
   public function testResetHandlerIsUnshiftedNotAppended(): void {
     $source = (string) file_get_contents(

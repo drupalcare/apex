@@ -51,9 +51,12 @@ final class PatternRegistryTest extends TestCase {
     self::assertSame('pbp.alert.countdown', array_key_first($registry->patterns()));
     self::assertSame('alert', array_key_first($registry->families()));
     self::assertSame('Timed alert', $registry->pattern('pbp.alert.countdown')['name']);
-    self::assertSame(['pbp.alert.countdown'], array_keys($registry->patternsOfFamily('alert')));
+    self::assertSame(
+      ['pbp.alert.countdown', 'pbp.alert.bulletin', 'pbp.alert.strip', 'pbp.alert.console', 'pbp.alert.standing'],
+      array_keys($registry->patternsOfFamily('alert'))
+    );
     self::assertNotSame([], $registry->shapes());
-    self::assertSame('0.3.0', $registry->meta()['version']);
+    self::assertSame('0.4.0', $registry->meta()['version']);
     self::assertArrayHasKey('classes', $registry->conventions());
   }
 
@@ -70,7 +73,8 @@ final class PatternRegistryTest extends TestCase {
     self::assertSame('pbp.button.primary', $registry->libraryGroups()['actions']['items'][0]);
     self::assertContains('pbp.button-group', $registry->libraryGroups()['actions']['items']);
     self::assertArrayHasKey('pbp.breadcrumb', $registry->components());
-    self::assertSame('Region colour roles', $registry->foundation('pbp.foundation.colour-roles')['name']);
+    // cspell:ignore colour
+    self::assertSame('Region color roles', $registry->foundation('pbp.foundation.colour-roles')['name']);
     self::assertCount(14, $registry->foundations());
     self::assertNull($registry->foundation('pbp.foundation.none'));
     self::assertSame('block', $registry->component('pbp.breadcrumb')['source']);
@@ -95,7 +99,7 @@ final class PatternRegistryTest extends TestCase {
   /**
    * A registry without library groups or components is refused.
    */
-  public function testAMissingLibraryFailsLoudly(): void {
+  public function testMissingLibraryFailsLoudly(): void {
     $noLibrary = $this->goodRegistry();
     unset($noLibrary['library']);
     try {
@@ -126,7 +130,7 @@ final class PatternRegistryTest extends TestCase {
   /**
    * A missing file is a loud failure, not an empty registry.
    */
-  public function testAMissingFileFailsLoudly(): void {
+  public function testMissingFileFailsLoudly(): void {
     $registry = new PatternRegistry($this->cache(), '/no/such/patterns.json');
 
     $this->expectException(\RuntimeException::class);
@@ -137,7 +141,7 @@ final class PatternRegistryTest extends TestCase {
   /**
    * A file that is not JSON, or lacks a section, is refused.
    */
-  public function testABrokenFileFailsLoudly(): void {
+  public function testBrokenFileFailsLoudly(): void {
     $notJson = $this->temporaryFile('not json');
     try {
       (new PatternRegistry($this->cache(), $notJson))->patterns();
@@ -173,10 +177,10 @@ final class PatternRegistryTest extends TestCase {
   /**
    * A changed file is read again even when the old parse is cached.
    *
-   * The cache id carries the file's modification time, so a deployed update
-   * shows without a cache rebuild, and an unchanged file is parsed once.
+   * The cache id carries the file's modification time and size, so a deployed
+   * update shows without a cache rebuild, and an unchanged file is parsed once.
    */
-  public function testAChangedFileIsReadAgain(): void {
+  public function testChangedFileIsReadAgain(): void {
     $cache = $this->cache();
     $file = $this->temporaryFile((string) json_encode($this->goodRegistry('First name')));
     touch($file, 1000000000);
@@ -187,8 +191,10 @@ final class PatternRegistryTest extends TestCase {
     self::assertSame('Second name', (new PatternRegistry($cache, $file))->pattern('pbp.a.b')['name']);
 
     // And the unchanged file really is served from the cache: rewrite the
-    // bytes but restore the old time, and the cached parse wins.
-    file_put_contents($file, (string) json_encode($this->goodRegistry('Thirdd name')));
+    // bytes at the same length ('Fourth name' is as long as 'Second name',
+    // since the cache id carries the size too) but restore the old time, and
+    // the cached parse wins.
+    file_put_contents($file, (string) json_encode($this->goodRegistry('Fourth name')));
     touch($file, 1000000100);
     self::assertSame('Second name', (new PatternRegistry($cache, $file))->pattern('pbp.a.b')['name']);
   }

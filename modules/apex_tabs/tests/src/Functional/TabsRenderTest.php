@@ -175,7 +175,8 @@ final class TabsRenderTest extends ApexThemeBrowserTestBase {
     $this->assertStyleSheetNotLoaded('apex-tabs-neon.css');
 
     // The state a site builder reaches: primary changed, secondary left at
-    // `default`, which must not load a second stylesheet on a primary-only page.
+    // `default`, which must not load a second stylesheet on a primary-only
+    // page.
     $this->setTabsSettings([['tabs__secondary_style_value', 'default']]);
     $this->drupalGet(self::TABBED_PATH);
     $this->assertStyleSheetLoaded('apex-tabs-pills.css');

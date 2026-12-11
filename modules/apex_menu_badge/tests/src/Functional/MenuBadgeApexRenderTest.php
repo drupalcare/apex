@@ -78,9 +78,10 @@ final class MenuBadgeApexRenderTest extends ApexThemeBrowserTestBase {
    * A badge on an opted-in menu reaches the page, with its classes.
    *
    * `menu-badge.css` scopes its item-layout rules to
-   * `.apex-menu__item--has-badge`, and the wrapper class (`apex-menu--has-badges`)
-   * comes from a second pass, `MenuItemProcessor::scanForFeatures()`, called
-   * from the block preprocess; both are asserted.
+   * `.apex-menu__item--has-badge`, and the wrapper class
+   * (`apex-menu--has-badges`) comes from a second pass,
+   * `MenuItemProcessor::scanForFeatures()`, called from the block preprocess;
+   * both are asserted.
    */
   public function testBadgeRendersOnAnOptedInMenu(): void {
     $this->enableBadgesOn('main');

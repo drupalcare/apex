@@ -14,9 +14,9 @@ use Drupal\Core\File\FileUrlGeneratorInterface;
  *
  * Moved into the APEX parent from apex_blueprint (BlueprintStylesheets), so
  * the parent's own standalone page can use it without depending on a
- * sub-module. Each page is a document of its own: no Drupal theme, region, block, menu,
- * toolbar or script is in it. It still wears the site's design by linking
- * three style sheets that hold only design facts:
+ * sub-module. Each page is a document of its own: no Drupal theme, region,
+ * block, menu, toolbar or script is in it. It still wears the site's design by
+ * linking three style sheets that hold only design facts:
  *
  * - apex_theme's token files (`css/base/apex-tokens.css`,
  *   `css/base/apex-variables.css`): custom properties on :root only, no

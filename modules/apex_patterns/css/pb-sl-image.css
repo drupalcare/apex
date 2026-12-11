@@ -8,17 +8,17 @@
 }
 
 .paragraphs-bundles.pb-sl-image .pb-image__desc {
-  font-size: max(0.9375rem, var(--apex-text-xs));
-  line-height: var(--apex-leading-base);
   color: var(--r-text);
+  font-size: max(calc(var(--apex-text-base) * 0.9375), var(--apex-text-xs));
+  line-height: var(--apex-body-line-height);
 }
 
 .paragraphs-bundles.pb-sl-image .pb-image__desc a {
-  color: var(--r-link);
-  text-decoration: underline;
   transition:
     color var(--pb-sl-fast) var(--pb-sl-ease),
     text-decoration-thickness var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  color: var(--r-link);
 }
 
 .paragraphs-bundles.pb-sl-image .pb-image__desc a:is(:hover, :focus-visible) {
@@ -27,8 +27,8 @@
 }
 
 .paragraphs-bundles.pb-sl-image .pb-content__title {
-  font-weight: var(--apex-font-bold, 700);
   color: var(--r-heading);
+  font-weight: var(--apex-font-bold, 700);
 }
 
 :where(.paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper, .paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper img) {
@@ -40,9 +40,9 @@
 }
 
 .paragraphs-bundles.pb-sl-image--wide .pb-content__title {
+  letter-spacing: var(--pb-sl-tracking-snug);
   font-size: var(--apex-text-xl);
   line-height: var(--pb-sl-leading-snug);
-  letter-spacing: var(--pb-sl-tracking-snug);
 }
 
 .paragraphs-bundles.pb-sl-image--wide .pb-image__desc {
@@ -52,5 +52,37 @@
 @media (prefers-reduced-motion: reduce) {
   .paragraphs-bundles.pb-sl-image .pb-image__desc a {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper img {
+    border-width: var(--apex-border-medium);
+  }
+
+  .paragraphs-bundles.pb-sl-image .pb-image__desc a {
+    text-decoration-thickness: var(--apex-border-medium);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* The plate edge is a border; the browser forces its color. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-image .pb-image__wrapper {
+    break-inside: avoid;
   }
 }

@@ -475,9 +475,9 @@ final class MenuIconRenderTest extends ApexThemeBrowserTestBase {
   /**
    * At their defaults the display settings emit nothing at all.
    *
-   * Unset means omit, not "emit the default": writing `--apex-menu-icon-gap:6px`
-   * would make the stylesheet's own declaration unreachable and give one fact
-   * two owners.
+   * Unset means omit, not "emit the default": writing
+   * `--apex-menu-icon-gap:6px` would make the stylesheet's own declaration
+   * unreachable and give one fact two owners.
    *
    * ::injectedDisplayCss() returns the sentinel '(no tag)' so an empty string
    * cannot pass merely because the tag was never found.

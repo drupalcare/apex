@@ -64,7 +64,7 @@ trait LayoutBuilderSectionTrait {
   ];
 
   /**
-   * Creates the fixture content type and switches its display to Layout Builder.
+   * Creates the fixture content type and enables Layout Builder.
    */
   protected function enableLayoutOverrides(): void {
     $this->drupalCreateContentType([

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -27,6 +28,8 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class AdminTokensDependencyDriftTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The library every consumer must depend on.
@@ -80,7 +83,7 @@ final class AdminTokensDependencyDriftTest extends TestCase {
    *
    * An empty list must mean clean, never "found nothing".
    */
-  public function testScanFindsAKnownConsumer(): void {
+  public function testScanFindsKnownConsumer(): void {
     $found = array_filter(
       $this->cssFilesReadingAdminTokens(),
       fn (string $file): bool => str_ends_with($file, self::KNOWN_CONSUMER_SUFFIX),
@@ -100,7 +103,7 @@ final class AdminTokensDependencyDriftTest extends TestCase {
    * It declares the tokens, it does not consume them, and it has no library
    * to depend on itself.
    */
-  public function testTheDefinerFileIsNotTreatedAsAConsumer(): void {
+  public function testTheDefinerFileIsNotTreatedAsConsumer(): void {
     $found = array_filter(
       $this->cssFilesReadingAdminTokens(),
       fn (string $file): bool => str_ends_with($file, self::TOKENS_FILE_SUFFIX),
@@ -117,7 +120,7 @@ final class AdminTokensDependencyDriftTest extends TestCase {
   /**
    * The YAML-light parser finds a real dependency in a real fixture.
    */
-  public function testDependencyParserReadsARealFile(): void {
+  public function testDependencyParserReadsRealFile(): void {
     $deps = $this->dependenciesFor(
       $this->suiteRoot() . '/modules/apex_social/css/admin/admin-social.css',
     );
@@ -329,12 +332,7 @@ final class AdminTokensDependencyDriftTest extends TestCase {
    */
   private function scanSuite(callable $accept): array {
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $this->suiteRoot(),
-        \FilesystemIterator::SKIP_DOTS,
-      ),
-    );
+    $iterator = self::sourceTreeWalker($this->suiteRoot());
 
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {

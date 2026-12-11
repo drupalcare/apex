@@ -69,15 +69,17 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  *
  * **FINDING (b) — FIXED 2026-08-11.** The form bounds and the schema bounds had
  * disagreed on two of the five border fields: `#min` on width was 1 while the
- * schema `Range` allowed 0, and `#max` on radius was 50 while the schema allowed
+ * schema `Range` allowed 0, and `#max` on radius was 50 while the schema
+ * allowed
  * 100. Rule 29's "all four layers must agree" is written for the px/rem
  * dimension builder, but the reason generalizes: the form is the only
- * enforcement, so the schema's extra headroom was reachable by config import and
- * by `drush cset` and nothing rejected it, and both ends still rendered — width
- * 0 painting an invisible border, radius 100 clamped by nothing — so the
- * disagreement was silent. The maintainer settled it in **opposite directions**:
- * the form won on width (a 0 px animated border has nothing to draw), the schema
- * won on radius (100 px on a full-width container is a legitimate look).
+ * enforcement, so the schema's extra headroom was reachable by config import
+ * and by `drush cset` and nothing rejected it, and both ends still rendered —
+ * width 0 painting an invisible border, radius 100 clamped by nothing — so the
+ * disagreement was silent. The maintainer settled it in **opposite
+ * directions**: the form won on width (a 0 px animated border has nothing to
+ * draw), the schema won on radius (100 px on a full-width container is a
+ * legitimate look).
  *
  * **FINDING (c) — FIXED 2026-08-11.** The gradient roster had been declared
  * twice: `AnimationOptionsProviderInterface::ANIMATION_TYPES` is what

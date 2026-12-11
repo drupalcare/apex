@@ -235,7 +235,12 @@
       const name = radio.labels?.[0]?.textContent.trim() ?? radio.value;
       const strong = document.createElement('strong');
       strong.textContent = name;
-      status.replaceChildren(`${Drupal.t('Selected:')} `, strong);
+      // Text nodes only: the translation is never parsed as markup.
+      status.replaceChildren(
+        document.createTextNode(Drupal.t('Selected:')),
+        ' ',
+        strong,
+      );
       submit.removeAttribute('aria-disabled');
     };
     const checked = root.querySelector(`.${PREFIX}__radio:checked`);

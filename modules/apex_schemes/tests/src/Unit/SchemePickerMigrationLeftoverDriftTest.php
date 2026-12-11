@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex_schemes\Unit;
 
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Tests\UnitTestCase;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -27,6 +28,8 @@ use PHPUnit\Framework\Attributes\Group;
  */
 #[Group('apex_schemes')]
 final class SchemePickerMigrationLeftoverDriftTest extends UnitTestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * A class the form builder demonstrably emits — the positive control.
@@ -220,9 +223,7 @@ final class SchemePickerMigrationLeftoverDriftTest extends UnitTestCase {
    *   Absolute paths.
    */
   private function filesUnder(string $root, array $extensions): array {
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
 
     $files = [];
     foreach ($iterator as $item) {

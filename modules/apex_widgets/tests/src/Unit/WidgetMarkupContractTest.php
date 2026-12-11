@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_widgets\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -22,6 +23,8 @@ use PHPUnit\Framework\TestCase;
 #[Group('apex_widgets')]
 #[Group('apex')]
 final class WidgetMarkupContractTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * Patterns no template or component may contain, with the rule each breaks.
@@ -112,9 +115,7 @@ final class WidgetMarkupContractTest extends TestCase {
       if (!is_dir($root . '/' . $dir)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($root . '/' . $dir, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($root . '/' . $dir);
       foreach ($iterator as $file) {
         if ($file instanceof \SplFileInfo && preg_match($pattern, $file->getFilename()) === 1) {
           $found[] = $file->getPathname();

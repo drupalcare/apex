@@ -50,8 +50,8 @@ final class PerformanceFormBuilder implements PerformanceFormBuilderInterface {
       '#default_tab' => self::tabElementId(ApexFormLocation::PERFORMANCE_RENDERING),
     ];
 
-    // Each key is the enum case's last path segment (ApexFormLocation::getTab()),
-    // the canonical owner of these names.
+    // Each key is the enum case's last path segment
+    // (ApexFormLocation::getTab()), the canonical owner of these names.
     $element[self::tabKey(ApexFormLocation::PERFORMANCE_RENDERING)] = [
       '#type' => 'details',
       '#title' => $this->t('Rendering'),

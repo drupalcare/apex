@@ -1,0 +1,102 @@
+/* stylelint-disable declaration-empty-line-before -- deliberately un-layered test data, never loaded by any page; Each rule below must be flagged by TypographyFollowsSettingDriftTest. */
+p {
+  line-height: 1.7;
+}
+
+.intro {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.body {
+  line-height: var(--apex-body-line-height, 1.5);
+}
+
+.meta {
+  font-size: var(--apex-px14);
+}
+
+/* (1) A custom property graded by value, whatever its name says. */
+.lead {
+  --apex-fx-lead-line-height: 1.6;
+  line-height: var(--apex-fx-lead-line-height);
+}
+
+/* (1) A literal length reached through a second custom property. */
+:root {
+  --apex-fx-size: 18px;
+  --apex-fx-card: var(--apex-fx-size);
+}
+.card {
+  font-size: var(--apex-fx-card);
+}
+
+/* (1) A name that does not say "line height" is graded all the same. */
+.gap {
+  --apex-fx-gap: 1.8;
+  line-height: var(--apex-fx-gap);
+}
+
+/* (2) A per-step leading token is a fixed number (apex-tokens.css). */
+.mega {
+  line-height: var(--apex-leading-lg);
+}
+
+/* (2) A module token that re-exports a fixed step token. */
+.menu {
+  --apex-fx-menu-lh: var(--apex-leading-base);
+  line-height: var(--apex-fx-menu-lh);
+}
+
+/* (2) --apex-leading-none is fixed 1: literal on reading text. */
+.lede {
+  line-height: var(--apex-leading-none);
+}
+
+/* (1) A token the setting writes, overridden with a literal. */
+.override {
+  --apex-text-base: 1.0625rem;
+}
+
+/* (3) A setting token neutralized by a literal term. */
+.zeroed {
+  font-size: calc(var(--apex-text-base) * 0 + 18px);
+}
+
+.added {
+  line-height: calc(var(--apex-body-line-height) + 0.2);
+}
+
+.bounded {
+  font-size: max(var(--apex-text-xs), 15px);
+}
+
+/* (4) The font shorthand's size and line height. */
+.short {
+  font: 400 var(--apex-text-base)/1.7 var(--apex-font-global);
+}
+
+.short-size {
+  font: 700 1.125rem / var(--apex-body-line-height) sans-serif;
+}
+
+.short-bare {
+  font: italic 18px serif;
+}
+
+/* (5) A per-step leading ratio scales the setting; alone, or added, it is
+   still a fixed number. */
+.ratio-alone {
+  line-height: calc(var(--apex-leading-4xl) / var(--apex-leading-base));
+}
+
+.ratio-added {
+  line-height: calc(var(--apex-body-line-height) + var(--apex-leading-lg));
+}
+
+.ratio-cancelled {
+  line-height: calc(var(--apex-body-line-height) / var(--apex-body-line-height) * var(--apex-leading-4xl));
+}
+
+.ratio-in-max {
+  line-height: max(var(--apex-body-line-height), 1 * var(--apex-leading-base));
+}

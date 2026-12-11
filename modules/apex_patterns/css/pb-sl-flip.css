@@ -11,3 +11,43 @@
 :where(.paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__front, .paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__back) {
   border-radius: var(--pb-sl-radius);
 }
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__scene {
+    outline: var(--apex-border-thin) solid currentColor;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__scene {
+    outline: var(--apex-border-thin) solid CanvasText;
+    outline-offset: calc(-1 * var(--apex-border-thin));
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-flip .pb-3d-flip-box__scene {
+    box-shadow: none;
+  }
+}

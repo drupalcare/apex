@@ -13,10 +13,10 @@ use PHPUnit\Framework\Attributes\Group;
 /**
  * Guards the single-source-of-truth contract for AI provider/model defaults.
  *
- * The installed config YAML (config/install/apex_ai_gateway.settings.yml) is the
- * effective default on install and cannot reference PHP, so this test asserts
- * every installed value equals the matching AiDefaults constant. If any copy
- * drifts (installed config, form, provider, or service all derive from the
+ * The installed config YAML (config/install/apex_ai_gateway.settings.yml) is
+ * the effective default on install and cannot reference PHP, so this test
+ * asserts every installed value equals the matching AiDefaults constant. If any
+ * copy drifts (installed config, form, provider, or service all derive from the
  * constant), this fails.
  *
  * @package Drupal\apex_ai_gateway

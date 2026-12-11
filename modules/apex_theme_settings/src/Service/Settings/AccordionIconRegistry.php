@@ -174,7 +174,8 @@ final class AccordionIconRegistry {
    *   The icon file name without .svg.
    *
    * @return string
-   *   A decorative <svg> that uses the sprite symbol, or '' for a bad name.
+   *   A decorative inline SVG that uses the sprite symbol, or '' for a bad
+   *   name.
    */
   public static function useIcon(string $iconName): string {
     if (preg_match('/^[a-z0-9_]+$/', $iconName) !== 1) {

@@ -4,92 +4,86 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_blueprint\Unit;
 
-use Drupal\apex\Service\ThemeDetectionServiceInterface;
+use Drupal\apex\Service\Document\StandaloneDocumentInterface as ApexStandaloneDocumentInterface;
 use Drupal\apex_blueprint\Service\Document\StandaloneDocument;
 use Drupal\Core\Cache\CacheableMetadata;
-use Drupal\Core\Cache\Context\CacheContextsManager;
-use Drupal\Core\Config\Config;
-use Drupal\Core\Config\ConfigFactoryInterface;
-use Drupal\Core\DependencyInjection\ContainerBuilder;
-use Drupal\Core\Extension\ThemeSettingsProvider;
-use Drupal\Core\File\FileUrlGeneratorInterface;
-use Drupal\Core\Language\LanguageManagerInterface;
-use Drupal\Core\Render\RendererInterface;
-use Drupal\Core\Routing\UrlGeneratorInterface;
+use Drupal\Core\Cache\CacheableResponse;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 
 /**
- * The document head depends on the host and on the active theme's settings.
+ * The deprecated blueprint document service hands every call to the parent.
  *
- * The canonical, home and ItemList URLs are absolute and the logo and favicon
- * come from the active theme, so a page that prints the head must be cached
- * per site URL and be invalidated when those settings change.
+ * The head, context and response logic, and the cacheability it contributes,
+ * live in the parent's apex.standalone_document service and are tested there
+ * (Drupal\Tests\apex\Unit\StandaloneDocumentCacheabilityTest). This forwarder
+ * must pass each argument through and return the parent's result unchanged,
+ * including the optional cacheability, or a caller on the old service would
+ * lose the cache metadata.
+ *
+ * The forwarder's constructor logs its own deprecation on purpose.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(StandaloneDocument::class)]
 #[Group('apex_blueprint')]
+#[IgnoreDeprecations]
 final class StandaloneDocumentCacheabilityTest extends UnitTestCase {
 
   /**
-   * The head contributes url.site and the global and active-theme tags.
+   * The head call reaches the parent with the same cacheability object.
    */
-  public function testHeadContributesHostAndThemeSettingsCacheability(): void {
+  public function testHeadForwardsTheCacheabilityToTheParent(): void {
     $cacheability = new CacheableMetadata();
-    $head = $this->document()->head('apex_blueprint.page', 'Name', 'Description', 'WebPage', [], $cacheability);
+    $inner = $this->createMock(ApexStandaloneDocumentInterface::class);
+    $inner->expects(self::once())
+      ->method('head')
+      ->with('apex_blueprint.page', 'Name', 'Description', 'WebPage', ['k' => 'v'], $cacheability)
+      ->willReturn(['canonical' => 'https://example.test/route']);
 
-    // Control: the head itself was built, so the call really ran.
-    self::assertSame('https://example.test/route', $head['canonical']);
-    self::assertContains('url.site', $cacheability->getCacheContexts());
-    self::assertContains('config:system.theme.global', $cacheability->getCacheTags());
-    self::assertContains('config:apex_test_theme.settings', $cacheability->getCacheTags());
+    $head = $this->document($inner)->head('apex_blueprint.page', 'Name', 'Description', 'WebPage', ['k' => 'v'], $cacheability);
+
+    // Control: the parent's own return value came back untouched.
+    self::assertSame(['canonical' => 'https://example.test/route'], $head);
   }
 
   /**
-   * Omitting the metadata is still allowed and changes nothing in the head.
+   * Omitting the metadata is still allowed and is forwarded as NULL.
    */
-  public function testHeadIsTheSameWithoutCacheability(): void {
-    $document = $this->document();
-    $with = $document->head('apex_blueprint.page', 'Name', 'Description', 'WebPage', [], new CacheableMetadata());
-    $without = $document->head('apex_blueprint.page', 'Name', 'Description');
+  public function testHeadWithoutCacheabilityForwardsNull(): void {
+    $inner = $this->createMock(ApexStandaloneDocumentInterface::class);
+    $inner->expects(self::once())
+      ->method('head')
+      ->with('apex_blueprint.page', 'Name', 'Description', 'WebPage', [], NULL)
+      ->willReturn([]);
 
-    self::assertEquals($with, $without);
+    self::assertSame([], $this->document($inner)->head('apex_blueprint.page', 'Name', 'Description'));
   }
 
   /**
-   * Builds the service with just enough collaborators for head().
+   * Context and response are forwarded and return the parent's result.
    */
-  private function document(?RendererInterface $renderer = NULL): StandaloneDocument {
-    $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
-    $urlGenerator->method('generateFromRoute')->willReturnCallback(
-      static fn (string $route): string => $route === '<front>' ? 'https://example.test/' : 'https://example.test/route',
-    );
-    $container = new ContainerBuilder();
-    $container->set('url_generator', $urlGenerator);
-    $contexts = $this->createMock(CacheContextsManager::class);
-    $contexts->method('assertValidTokens')->willReturn(TRUE);
-    $container->set('cache_contexts_manager', $contexts);
-    \Drupal::setContainer($container);
+  public function testContextAndRespondForwardToTheParent(): void {
+    $cacheability = new CacheableMetadata();
+    $response = new CacheableResponse('x');
+    $inner = $this->createMock(ApexStandaloneDocumentInterface::class);
+    $inner->expects(self::once())->method('context')->with($cacheability)->willReturn(['a' => 1]);
+    $inner->expects(self::once())->method('respond')->with('theme_hook', ['v' => 1], $cacheability)->willReturn($response);
+    $inner->expects(self::once())->method('assertApexTheme');
 
-    $theme = $this->createMock(ThemeDetectionServiceInterface::class);
-    $theme->method('getActiveThemeName')->willReturn('apex_test_theme');
-    $site = $this->createMock(Config::class);
-    $site->method('get')->willReturn('Site');
-    $config = $this->createMock(ConfigFactoryInterface::class);
-    $config->method('get')->willReturn($site);
-    $settings = $this->createMock(ThemeSettingsProvider::class);
-    $settings->method('getSetting')->willReturn('');
+    $document = $this->document($inner);
+    $document->assertApexTheme();
+    self::assertSame(['a' => 1], $document->context($cacheability));
+    self::assertSame($response, $document->respond('theme_hook', ['v' => 1], $cacheability));
+  }
 
-    return new StandaloneDocument(
-      $theme,
-      $renderer ?? $this->createMock(RendererInterface::class),
-      $config,
-      $this->createMock(LanguageManagerInterface::class),
-      $settings,
-      $this->createMock(FileUrlGeneratorInterface::class),
-    );
+  /**
+   * Builds the forwarder.
+   */
+  private function document(ApexStandaloneDocumentInterface $inner): StandaloneDocument {
+    return new StandaloneDocument($inner);
   }
 
 }

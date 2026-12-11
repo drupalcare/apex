@@ -58,8 +58,9 @@ final class LayoutCssGenerator implements LayoutCssGeneratorInterface {
   /**
    * The `apex_style` setting this generator reacts to.
    *
-   * A constant so a drift test can reach it (`HeaderLayoutSettingKeyDriftTest`);
-   * `apex_style` is not a declared dependency (see `ApexStyleHooks.php:246-249`).
+   * A constant so a drift test can reach it
+   * (`HeaderLayoutSettingKeyDriftTest`); `apex_style` is not a declared
+   * dependency (see `ApexStyleHooks.php:246-249`).
    */
   private const HEADER_LAYOUT_SETTING = 'style__header_layout';
 

@@ -24,7 +24,7 @@ paragraph types, fields and blocks it owns.
 ## Overview
 
 APEX Widgets is part of the
-[APEX design system](https://www.drupal.org/project/apex), a Drupal
+[APEX design system](https://www.drupal.org/project/apex), a Drupal 11.3+
 design system providing region-aware tokens, runtime color schemes,
 accessibility and editorial controls.
 
@@ -49,6 +49,8 @@ behaviors start with `apexWg`. `WgPrefixDriftTest` enforces it.
 - `drupal:link`
 - `drupal:options`
 - `drupal:text`
+- `drupal:image`
+- `drupal:datetime_range`
 <!-- /APEX-DERIVED -->
 
 
@@ -63,7 +65,7 @@ drush en apex_widgets
 ## Configuration
 
 <!-- APEX-DERIVED: settings -->
-This module declares **21 settings** under `field.formatter.settings.wg_figure_default`. The full list with types, labels and defaults is `config/schema/apex_widgets.schema.yml` — that file ships with the module and is the one source of truth for them.
+This module declares **39 settings** under `field.formatter.settings.wg_figure_default`. The full list with types, labels and defaults is `config/schema/apex_widgets.schema.yml` — that file ships with the module and is the one source of truth for them.
 <!-- /APEX-DERIVED -->
 
 That count is the keys of every mapping in the schema file together: the

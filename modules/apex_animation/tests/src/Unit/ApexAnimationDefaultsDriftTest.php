@@ -256,11 +256,11 @@ final class ApexAnimationDefaultsDriftTest extends UnitTestCase {
    * makes this the rule's own remedy — "the one copy you cannot delete gets a
    * drift test".
    *
-   * The drift is genuinely silent today. `ApexAnimationHooks::pageAttachments()`
-   * emits the speed block on every apex-themed page, so the fallbacks never
-   * apply; a value that drifted from the constant would paint nothing wrong
-   * until the day the emission is gated, and then it would paint the wrong
-   * number with every gate green.
+   * The drift is genuinely silent today.
+   * `ApexAnimationHooks::pageAttachments()` emits the speed block on every
+   * apex-themed page, so the fallbacks never apply; a value that drifted from
+   * the constant would paint nothing wrong until the day the emission is gated,
+   * and then it would paint the wrong number with every gate green.
    *
    * `--apex-animation-speed` is included even though nothing emits it. It is
    * the `[class*="animate-apex-"]` extension point (see

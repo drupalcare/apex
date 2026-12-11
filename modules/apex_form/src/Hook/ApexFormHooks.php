@@ -259,10 +259,10 @@ final class ApexFormHooks {
 
     // Message color CSS variables — always injected (not gated by auto mode).
     //
-    // Layered: the theme's default in apex-variables.css opens `@layer apex.tokens`,
-    // and `apex.components` outranks it, so a stored setting still wins
-    // without leaving the ladder. An un-layered block would beat every
-    // layered rule.
+    // Layered: the theme's default in apex-variables.css opens `@layer
+    // apex.tokens`, and `apex.components` outranks it, so a stored setting
+    // still wins without leaving the ladder. An un-layered block would beat
+    // every layered rule.
     $messageCss = $this->messageColorAnalyzer->buildCss($themeName);
     if ($messageCss !== '') {
       $this->inlineCssInjector->inject($attachments, $messageCss, 'apex_form', 'msg-colors', 'components');

@@ -4,7 +4,7 @@
  *
  * Attached from date-tiles.twig only under an APEX theme (rule 12b). A row of
  * day tiles, each a number over a weekday, then the month line and the
- * place. Colours are region roles only, so the tiles follow the ground they
+ * place. Colors are region roles only, so the tiles follow the ground they
  * sit on (a dark band changes the roles, not this file). No font-size and no
  * line-height (plan D6). Every side a rule depends on is set.
  *
@@ -16,97 +16,105 @@
  */
 
 @layer apex.components {
-.apex-wg-date-tiles {
-  display: flex;
-  flex-direction: column;
-  gap: var(--apex-space-s);
-  box-sizing: border-box;
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  color: var(--r-text);
-}
+  .apex-wg-date-tiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--apex-space-s);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--r-text);
+  }
 
-/* Equal tiles: one grid track each, at least 6rem (the longest weekday with
+  /* Equal tiles: one grid track each, at least 6rem (the longest weekday with
    its padding); a day that wraps keeps the same width as the row above. */
-.apex-wg-date-tiles__days {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
-  gap: var(--apex-space-2xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  .apex-wg-date-tiles__days {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: var(--apex-space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.apex-wg-date-tiles__day {
-  display: flex;
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-}
+  .apex-wg-date-tiles__day {
+    display: flex;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+  }
 
-.apex-wg-date-tiles__time {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--apex-space-3xs);
-  box-sizing: border-box;
-  inline-size: 100%;
-  min-inline-size: 4.5rem;
-  margin: 0;
-  padding: var(--apex-space-xs) var(--apex-space-2xs);
-  color: var(--r-heading);
-  background-color: var(--r-background);
-  border: var(--apex-border-thin) solid var(--r-border);
-  border-radius: var(--apex-radius-md);
-}
+  .apex-wg-date-tiles__time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--apex-space-xs) var(--apex-space-2xs);
+    color: var(--r-heading);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-radius-md);
+    background-color: var(--r-background);
+    gap: var(--apex-space-3xs);
+    inline-size: 100%;
+    min-inline-size: 4.5rem;
+  }
 
-.apex-wg-date-tiles__number {
-  font-weight: var(--apex-font-semibold);
-}
+  .apex-wg-date-tiles__number {
+    font-weight: var(--apex-font-semibold);
+  }
 
-.apex-wg-date-tiles__weekday {
-  color: var(--r-text);
-}
+  .apex-wg-date-tiles__weekday {
+    color: var(--r-text);
+  }
 
-.apex-wg-date-tiles__month,
-.apex-wg-date-tiles__place {
-  margin: 0;
-  padding: 0;
-}
+  .apex-wg-date-tiles__month,
+  .apex-wg-date-tiles__place {
+    margin: 0;
+    padding: 0;
+  }
 
-.apex-wg-date-tiles__month {
-  color: var(--r-heading);
-  font-weight: var(--apex-font-semibold);
-}
+  .apex-wg-date-tiles__month {
+    color: var(--r-heading);
+    font-weight: var(--apex-font-semibold);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion-dependent styles in this file. */
+  }
+
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-wg-date-tiles__time {
-    border-color: var(--r-heading);
+  @media (prefers-contrast: more) {
+    .apex-wg-date-tiles__time {
+      border-color: var(--r-heading);
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-wg-date-tiles__time {
-    border-color: CanvasText;
+  @media (forced-colors: active) {
+    .apex-wg-date-tiles__time {
+      border-color: CanvasText;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  .apex-wg-date-tiles {
-    break-inside: avoid;
+  @media print {
+    .apex-wg-date-tiles {
+      break-inside: avoid;
+    }
   }
-}
 } /* end @layer apex.components */

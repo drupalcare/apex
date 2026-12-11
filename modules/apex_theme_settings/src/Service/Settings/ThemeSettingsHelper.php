@@ -108,8 +108,9 @@ final class ThemeSettingsHelper implements ThemeSettingsHelperInterface {
     // One card per container: its regions in page order, each with its
     // state, so the card is a small map of the container rather than a bare
     // number. The three state names and colors match the Solo theme's own
-    // region message (Enabled green, Disabled blue, Empty red). `apex.regions.yml` owns membership; regions the theme does not
-    // declare are skipped.
+    // region message (Enabled green, Disabled blue, Empty red).
+    // `apex.regions.yml` owns membership; regions the theme does not declare
+    // are skipped.
     $cards = [];
     foreach ($this->regionsProvider->getContainerRegions() as $group => $regionIds) {
       if (!isset($containerLabels[$group])) {
@@ -200,10 +201,10 @@ final class ThemeSettingsHelper implements ThemeSettingsHelperInterface {
    * {@inheritdoc}
    */
   public function getThemeRegions(string $themeName): array {
-    // Replaces the deprecated `system_region_list($themeName, REGIONS_VISIBLE)`,
-    // which delegated to this method (`core/modules/system/system.module:348`).
-    // The catch is needed: system_region_list() caught
-    // `UnknownExtensionException` and returned `[]`
+    // Replaces the deprecated `system_region_list($themeName,
+    // REGIONS_VISIBLE)`, which delegated to this method
+    // (`core/modules/system/system.module:348`). The catch is needed:
+    // system_region_list() caught `UnknownExtensionException` and returned `[]`
     // (`core/modules/system/system.module:343-346`), while `getTheme()` throws.
     try {
       return $this->themeHandler->getTheme($themeName)->listVisibleRegions();

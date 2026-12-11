@@ -41,7 +41,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class RegionRosterDriftTest extends UnitTestCase {
 
   /**
-   * Container labels hand-written in ThemeSettingsHelper::getOrganizedRegions().
+   * Container labels hand-written in getOrganizedRegions().
    *
    * Kept in sync by testEveryContainerGroupHasALabel() below.
    */

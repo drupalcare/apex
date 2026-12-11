@@ -42,8 +42,8 @@
   .apex-form-filter__status {
     margin: 0;
     padding: 0;
+    color: color-mix(in sRGB, var(--r-text) 80%, var(--r-background));
     font-size: 0.875em;
-    color: color-mix(in srgb, var(--r-text) 80%, var(--r-background));
   }
 
   .apex-form-filter__status:not(:empty) {
@@ -59,7 +59,7 @@
   .apex-form-filter__result {
     margin: 0;
     padding: 0.375rem 0;
-    border-block-end: 1px solid color-mix(in srgb, var(--r-border, var(--r-text)) 40%, transparent);
+    border-block-end: var(--pb-px1, 1px) solid color-mix(in sRGB, var(--r-border, var(--r-text)) 40%, transparent);
   }
 
   .apex-form-filter__result:last-child {
@@ -79,15 +79,61 @@
   .apex-form-filter__path {
     display: block;
     margin: 0.125rem 0 0;
+    color: color-mix(in sRGB, var(--r-text) 75%, var(--r-background));
     font-size: 0.8125em;
-    color: color-mix(in srgb, var(--r-text) 75%, var(--r-background));
   }
 
   /* The match inside a result's label. */
   .apex-form-filter__match {
     padding: 0;
-    background: none;
     color: inherit;
+    background: none;
     font-weight: 700;
+  }
+
+  /* ==========================================================================
+     Accessibility: Reduced Motion
+     ========================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion-dependent styles in this file. */
+  }
+
+  /* ==========================================================================
+     Accessibility: High Contrast
+     ========================================================================== */
+
+  @media (prefers-contrast: more) {
+    .apex-form-filter__result {
+      border-block-end-color: currentColor;
+    }
+
+    .apex-form-filter__status,
+    .apex-form-filter__path {
+      color: var(--r-text);
+    }
+  }
+
+  /* ==========================================================================
+     Accessibility: Forced Colors
+     ========================================================================== */
+
+  /* The match is bold on screen; bold alone is weak when colors are forced,
+     so it is underlined. */
+  @media (forced-colors: active) {
+    .apex-form-filter__match {
+      text-decoration: underline;
+    }
+  }
+
+  /* ==========================================================================
+     Print
+     ========================================================================== */
+
+  /* An interactive search box in a side region: nothing to use on paper. */
+  @media print {
+    .apex-form-filter {
+      display: none;
+    }
   }
 }

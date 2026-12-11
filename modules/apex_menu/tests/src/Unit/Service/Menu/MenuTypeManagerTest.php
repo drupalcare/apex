@@ -125,7 +125,7 @@ final class MenuTypeManagerTest extends UnitTestCase {
   }
 
   /**
-   * GetLibraryName and getTemplateName resolve per type, defaulting to standard.
+   * GetLibraryName and getTemplateName resolve per type with a default.
    */
   public function testLibraryAndTemplateResolution(): void {
     $manager = new MenuTypeManager();

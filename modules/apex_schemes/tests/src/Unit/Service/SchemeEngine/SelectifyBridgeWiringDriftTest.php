@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\SchemeEngine;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -33,6 +34,8 @@ use Symfony\Component\Yaml\Yaml;
  */
 #[Group('apex_schemes')]
 final class SelectifyBridgeWiringDriftTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The service every scheme-stylesheet generator must be given.
@@ -98,7 +101,7 @@ final class SelectifyBridgeWiringDriftTest extends TestCase {
    *
    * The negative control.
    */
-  public function testANonGeneratorIsNotFedTheBridge(): void {
+  public function testNonGeneratorIsNotFedTheBridge(): void {
     $arguments = $this->serviceArgumentsByClass();
     $match = NULL;
     foreach ($arguments as $class => $args) {
@@ -131,9 +134,7 @@ final class SelectifyBridgeWiringDriftTest extends TestCase {
   private function generatorClasses(): array {
     $found = [];
     $src = $this->moduleRoot() . '/src';
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($src, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($src);
 
     foreach ($iterator as $file) {
       $path = (string) $file;

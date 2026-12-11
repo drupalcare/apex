@@ -51,18 +51,19 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * `testTheMigratorAndThePreprocessAgreeOnANulledLabelDisplay()` puts both
  * answers side by side on one block.
  *
- * FINDING (e), STILL OPEN: **the gate does not reset what it gates.** Rule 27a says a
- * feature toggle deletes the values it gated when it is unchecked. Unticking
- * `block__title_visibility_on` leaves every `block__title_visibility` and
- * `block__title_tag` in place; only *uninstalling* the module clears them.
+ * FINDING (e), STILL OPEN: **the gate does not reset what it gates.** Rule 27a
+ * says a feature toggle deletes the values it gated when it is unchecked.
+ * Unticking `block__title_visibility_on` leaves every `block__title_visibility`
+ * and `block__title_tag` in place; only *uninstalling* the module clears them.
  * They are the block's third-party settings, so core strips them
- * (`ConfigEntityBase::onDependencyRemoval()`). This is arguably the rule's lock exception — block
- * settings are editor-entered placement config, and re-deriving them is
- * impossible — but the exception requires the toggle be *locked* while data
- * exists, with a count and an explicit clear, and none of that is implemented.
+ * (`ConfigEntityBase::onDependencyRemoval()`). This is arguably the rule's lock
+ * exception — block settings are editor-entered placement config, and
+ * re-deriving them is impossible — but the exception requires the toggle be
+ * *locked* while data exists, with a count and an explicit clear, and none of
+ * that is implemented.
  * `testUncheckingTheGateLeavesEveryStoredBlockValueInPlace()` pins today's
- * behavior, and `testUninstallingTheModuleClearsEveryBlock()` pins the one
- * path that does clear.
+ * behavior, and `testUninstallingTheModuleClearsEveryBlock()` pins the one path
+ * that does clear.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

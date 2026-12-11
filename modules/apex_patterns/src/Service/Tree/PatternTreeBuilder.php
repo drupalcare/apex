@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\apex_patterns\Service\Tree;
 
-use Drupal\apex_patterns\Service\Sample\SampleIdSequence;
+use Drupal\apex_patterns\Service\Sample\SampleIdSequenceInterface;
 use Drupal\apex_patterns\Service\Sample\SampleTreeBuilderInterface;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -35,14 +35,14 @@ final class PatternTreeBuilder implements PatternTreeBuilderInterface {
    *
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
    *   Creates the paragraphs and checks their types exist.
-   * @param \Drupal\apex_patterns\Service\Sample\SampleIdSequence $ids
+   * @param \Drupal\apex_patterns\Service\Sample\SampleIdSequenceInterface $ids
    *   The page-wide temporary id counter (Preview mode).
    * @param \Psr\Log\LoggerInterface $logger
    *   The apex_patterns channel; a refused key is logged in Persist mode.
    */
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly SampleIdSequence $ids,
+    private readonly SampleIdSequenceInterface $ids,
     private readonly LoggerInterface $logger,
   ) {}
 
@@ -84,9 +84,12 @@ final class PatternTreeBuilder implements PatternTreeBuilderInterface {
           $banned[] = (string) $child;
         }
       }
-      // No PB form groups (a bundle another module ships): the 16 global
-      // fields are still the look.
-      $this->bannedByBundle[$bundle] = $groups === [] ? SampleTreeBuilderInterface::STYLE_FIELDS : $banned;
+      // The 16 style fields are the look on every bundle, wherever PB files
+      // them on its form (the 3D carousel files the width under Additional):
+      // the fields in the form groups, plus the 16, so the builder and the
+      // style-field tests are one rule (PB-NO-STYLE-FIELDS).
+      $all = [...$banned, ...SampleTreeBuilderInterface::STYLE_FIELDS];
+      $this->bannedByBundle[$bundle] = array_values(array_unique($all));
     }
     return in_array($field, $this->bannedByBundle[$bundle], TRUE);
   }

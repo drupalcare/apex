@@ -4,7 +4,7 @@
  *
  * Attached from steps.twig only under an APEX theme (rule 12b). The number
  * is a CSS counter on a real <ol>. The connected layout adds a decorative
- * arrow between steps (pseudo-element, no meaning). Colours are region
+ * arrow between steps (pseudo-element, no meaning). Colors are region
  * roles only. No font-size and no line-height (plan D6). Every side a rule
  * depends on is set.
  *
@@ -16,157 +16,165 @@
  */
 
 @layer apex.components {
-.apex-wg-steps {
-  display: flex;
-  flex-direction: column;
-  gap: var(--apex-space-s);
-  min-inline-size: 0;
-}
+  .apex-wg-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--apex-space-s);
+    min-inline-size: 0;
+  }
 
-.apex-wg-steps__title,
-.apex-wg-steps__note,
-.apex-wg-steps__caption {
-  margin: 0;
-}
+  .apex-wg-steps__title,
+  .apex-wg-steps__note,
+  .apex-wg-steps__caption {
+    margin: 0;
+  }
 
-.apex-wg-steps__title {
-  color: var(--r-heading);
-}
+  .apex-wg-steps__title {
+    color: var(--r-heading);
+  }
 
-.apex-wg-steps__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--apex-space-s);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: apex-wg-step;
-}
+  .apex-wg-steps__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--apex-space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: apex-wg-step;
+  }
 
-.apex-wg-steps__step {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--apex-space-s);
-  row-gap: var(--apex-space-3xs);
-  align-items: baseline;
-  margin: 0;
-  padding: 0;
-  counter-increment: apex-wg-step;
-}
+  .apex-wg-steps__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    margin: 0;
+    padding: 0;
+    column-gap: var(--apex-space-s);
+    counter-increment: apex-wg-step;
+    row-gap: var(--apex-space-3xs);
+  }
 
-.apex-wg-steps__step::before {
-  grid-row: 1 / span 2;
-  display: grid;
-  place-items: center;
-  box-sizing: content-box;
-  inline-size: 2em;
-  block-size: 2em;
-  margin: 0;
-  padding: 0;
-  color: var(--r-background);
-  background-color: var(--r-heading);
-  border: 0;
-  border-radius: 50%;
-  content: counter(apex-wg-step);
-}
+  .apex-wg-steps__step::before {
+    display: grid;
+    grid-row: 1 / span 2;
+    place-items: center;
+    box-sizing: content-box;
+    margin: 0;
+    padding: 0;
+    content: counter(apex-wg-step);
+    color: var(--r-background);
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--r-heading);
+    inline-size: 2em;
+    block-size: 2em;
+  }
 
-.apex-wg-steps__label {
-  grid-column: 2;
-  color: var(--r-heading);
-  font-weight: var(--apex-font-semibold);
-}
+  .apex-wg-steps__label {
+    grid-column: 2;
+    color: var(--r-heading);
+    font-weight: var(--apex-font-semibold);
+  }
 
-a.apex-wg-steps__label {
-  color: var(--r-link);
-}
+  a.apex-wg-steps__label {
+    color: var(--r-link);
+  }
 
-a.apex-wg-steps__label:hover {
-  color: var(--r-link-hover);
-}
+  a.apex-wg-steps__label:hover {
+    color: var(--r-link-hover);
+  }
 
-a.apex-wg-steps__label:focus-visible {
-  outline: var(--apex-border-medium) solid currentcolor;
-  outline-offset: var(--apex-focus-ring-offset);
-}
+  a.apex-wg-steps__label:focus-visible {
+    outline: var(--apex-border-medium) solid currentColor;
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-.apex-wg-steps__note {
-  grid-column: 2;
-  color: var(--r-text);
-}
+  .apex-wg-steps__note {
+    grid-column: 2;
+    color: var(--r-text);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Layout: connected
    ========================================================================== */
 
-@container apex-region (min-width: 48rem) {
-  .apex-wg-steps--connected .apex-wg-steps__list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--apex-space-m);
+  @container apex-region (min-width: 48rem) {
+    .apex-wg-steps--connected .apex-wg-steps__list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--apex-space-m);
+    }
+
+    .apex-wg-steps--connected .apex-wg-steps__step {
+      flex: 1 1 12rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .apex-wg-steps--connected .apex-wg-steps__step::before {
+      grid-row: auto;
+    }
+
+    .apex-wg-steps--connected .apex-wg-steps__label,
+    .apex-wg-steps--connected .apex-wg-steps__note {
+      grid-column: 1;
+    }
+
+    .apex-wg-steps--connected .apex-wg-steps__step:not(:last-child)::after {
+      position: absolute;
+      margin: 0;
+      padding: 0;
+      content: "";
+      border: 0;
+      border-block-start: var(--apex-border-medium) dashed var(--r-border);
+      inset-block-start: 1em;
+      inset-inline: 2.5em auto;
+      inline-size: calc(100% - 2.5em);
+      block-size: 0;
+    }
   }
 
-  .apex-wg-steps--connected .apex-wg-steps__step {
-    flex: 1 1 12rem;
-    grid-template-columns: minmax(0, 1fr);
+  /* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion-dependent styles in this file. */
   }
 
-  .apex-wg-steps--connected .apex-wg-steps__step::before {
-    grid-row: auto;
-  }
-
-  .apex-wg-steps--connected .apex-wg-steps__label,
-  .apex-wg-steps--connected .apex-wg-steps__note {
-    grid-column: 1;
-  }
-
-  .apex-wg-steps--connected .apex-wg-steps__step:not(:last-child)::after {
-    position: absolute;
-    inset-block-start: 1em;
-    inset-inline: 2.5em auto;
-    inline-size: calc(100% - 2.5em);
-    block-size: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-block-start: var(--apex-border-medium) dashed var(--r-border);
-    content: "";
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-wg-steps__step::before {
-    border: var(--apex-border-medium) solid var(--r-heading);
+  @media (prefers-contrast: more) {
+    .apex-wg-steps__step::before {
+      border: var(--apex-border-medium) solid var(--r-heading);
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-wg-steps__step::before {
-    color: CanvasText;
-    background-color: Canvas;
-    border: var(--apex-border-medium) solid CanvasText;
+  @media (forced-colors: active) {
+    .apex-wg-steps__step::before {
+      color: CanvasText;
+      border: var(--apex-border-medium) solid CanvasText;
+      background-color: Canvas;
+    }
+
+    .apex-wg-steps--connected .apex-wg-steps__step:not(:last-child)::after {
+      border-color: CanvasText;
+    }
   }
 
-  .apex-wg-steps--connected .apex-wg-steps__step:not(:last-child)::after {
-    border-color: CanvasText;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  .apex-wg-steps__step {
-    break-inside: avoid;
+  @media print {
+    .apex-wg-steps__step {
+      break-inside: avoid;
+    }
   }
-}
 } /* end @layer apex.components */

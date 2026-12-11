@@ -6,7 +6,7 @@
  * text first (a real table, or a legend that prints every value); the bars
  * are an extra and aria-hidden. A bar's length is data, so it arrives as a
  * step class (`--p0` to `--p100`, steps of 5), one rule each below; never a
- * style attribute. Colours are region roles only. No font-size and no
+ * style attribute. Colors are region roles only. No font-size and no
  * line-height (plan D6). Every side a rule depends on is set.
  *
  * BEM: .apex-wg-bars
@@ -17,331 +17,339 @@
  */
 
 @layer apex.components {
-:where(.apex-wg-bars) {
-  --apex-wg-bars-c1: var(--r-link);
-  --apex-wg-bars-c2: var(--r-heading);
-  --apex-wg-bars-c3: color-mix(in srgb, var(--r-link) 60%, var(--r-heading));
-  --apex-wg-bars-c4: color-mix(in srgb, var(--r-link) 60%, var(--r-background));
-  --apex-wg-bars-c5: color-mix(in srgb, var(--r-heading) 60%, var(--r-background));
-  --apex-wg-bars-c6: color-mix(in srgb, var(--r-text) 50%, var(--r-border));
-}
+  :where(.apex-wg-bars) {
+    --apex-wg-bars-c1: var(--r-link);
+    --apex-wg-bars-c2: var(--r-heading);
+    --apex-wg-bars-c3: color-mix(in sRGB, var(--r-link) 60%, var(--r-heading));
+    --apex-wg-bars-c4: color-mix(in sRGB, var(--r-link) 60%, var(--r-background));
+    --apex-wg-bars-c5: color-mix(in sRGB, var(--r-heading) 60%, var(--r-background));
+    --apex-wg-bars-c6: color-mix(in sRGB, var(--r-text) 50%, var(--r-border));
+  }
 
-.apex-wg-bars {
-  display: flex;
-  flex-direction: column;
-  gap: var(--apex-space-s);
-  box-sizing: border-box;
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  color: var(--r-text);
-}
+  .apex-wg-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--apex-space-s);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--r-text);
+  }
 
-.apex-wg-bars__caption {
-  margin: 0;
-  padding: 0;
-  color: var(--r-heading);
-  font-weight: var(--apex-font-semibold);
-  text-align: start;
-}
+  .apex-wg-bars__caption {
+    margin: 0;
+    padding: 0;
+    text-align: start;
+    color: var(--r-heading);
+    font-weight: var(--apex-font-semibold);
+  }
 
-.apex-wg-bars__source {
-  margin: 0;
-  padding: 0;
-}
+  .apex-wg-bars__source {
+    margin: 0;
+    padding: 0;
+  }
 
-/* --- Table layout ------------------------------------------------------- */
+  /* --- Table layout ------------------------------------------------------- */
 
-.apex-wg-bars__table {
-  inline-size: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-collapse: collapse;
-}
+  .apex-wg-bars__table {
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-collapse: collapse;
+  }
 
-.apex-wg-bars__head {
-  margin: 0;
-  padding: var(--apex-space-2xs) var(--apex-space-s);
-  border: 0;
-  border-block-end: var(--apex-border-thin) solid var(--r-border);
-  color: var(--r-heading);
-  font-weight: var(--apex-font-semibold);
-  text-align: start;
-}
+  .apex-wg-bars__head {
+    margin: 0;
+    padding: var(--apex-space-2xs) var(--apex-space-s);
+    text-align: start;
+    color: var(--r-heading);
+    border: 0;
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+    font-weight: var(--apex-font-semibold);
+  }
 
-.apex-wg-bars__table .apex-wg-bars__label {
-  margin: 0;
-  padding: var(--apex-space-2xs) var(--apex-space-s);
-  border: 0;
-  border-block-end: var(--apex-border-thin) solid var(--r-border);
-  background-color: transparent;
-  color: var(--r-text);
-  font-weight: normal;
-  text-align: start;
-  vertical-align: middle;
-  inline-size: 30%;
-}
+  .apex-wg-bars__table .apex-wg-bars__label {
+    margin: 0;
+    padding: var(--apex-space-2xs) var(--apex-space-s);
+    text-align: start;
+    vertical-align: middle;
+    color: var(--r-text);
+    border: 0;
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+    background-color: transparent;
+    font-weight: normal;
+    inline-size: 30%;
+  }
 
-.apex-wg-bars__cell {
-  display: table-cell;
-  margin: 0;
-  padding: var(--apex-space-2xs) var(--apex-space-s);
-  border: 0;
-  border-block-end: var(--apex-border-thin) solid var(--r-border);
-  text-align: start;
-  vertical-align: middle;
-}
+  .apex-wg-bars__cell {
+    display: table-cell;
+    margin: 0;
+    padding: var(--apex-space-2xs) var(--apex-space-s);
+    text-align: start;
+    vertical-align: middle;
+    border: 0;
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
 
-.apex-wg-bars__table .apex-wg-bars__value {
-  display: block;
-  margin: 0 0 var(--apex-space-3xs);
-  padding: 0;
-  color: var(--r-heading);
-  font-weight: var(--apex-font-semibold);
-}
+  .apex-wg-bars__table .apex-wg-bars__value {
+    display: block;
+    margin: 0 0 var(--apex-space-3xs);
+    padding: 0;
+    color: var(--r-heading);
+    font-weight: var(--apex-font-semibold);
+  }
 
-.apex-wg-bars__track {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: var(--apex-space-xs);
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: color-mix(in srgb, var(--r-border) 40%, var(--r-background));
-  border: 0;
-  border-radius: var(--apex-radius-md);
-}
+  .apex-wg-bars__track {
+    display: block;
+    overflow: hidden;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--apex-radius-md);
+    background-color: color-mix(in sRGB, var(--r-border) 40%, var(--r-background));
+    inline-size: 100%;
+    block-size: var(--apex-space-xs);
+  }
 
-.apex-wg-bars__fill {
-  display: block;
-  block-size: 100%;
-  margin: 0;
-  padding: 0;
-  background-color: var(--apex-wg-bars-c1);
-  border: 0;
-  border-radius: var(--apex-radius-md);
-}
+  .apex-wg-bars__fill {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--apex-radius-md);
+    background-color: var(--apex-wg-bars-c1);
+    block-size: 100%;
+  }
 
-/* --- Proportion layout -------------------------------------------------- */
+  /* --- Proportion layout -------------------------------------------------- */
 
-.apex-wg-bars__stack {
-  display: flex;
-  flex-wrap: nowrap;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: var(--apex-space-m);
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: color-mix(in srgb, var(--r-border) 40%, var(--r-background));
-  border: 0;
-  border-radius: var(--apex-radius-md);
-}
+  .apex-wg-bars__stack {
+    display: flex;
+    overflow: hidden;
+    flex-wrap: nowrap;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--apex-radius-md);
+    background-color: color-mix(in sRGB, var(--r-border) 40%, var(--r-background));
+    inline-size: 100%;
+    block-size: var(--apex-space-m);
+  }
 
-.apex-wg-bars__segment {
-  display: block;
-  flex: none;
-  block-size: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
+  .apex-wg-bars__segment {
+    display: block;
+    flex: none;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
 
-.apex-wg-bars__segment--c1 {
-  background-color: var(--apex-wg-bars-c1);
-}
+  .apex-wg-bars__segment--c1 {
+    background-color: var(--apex-wg-bars-c1);
+  }
 
-.apex-wg-bars__segment--c2 {
-  background-color: var(--apex-wg-bars-c2);
-}
+  .apex-wg-bars__segment--c2 {
+    background-color: var(--apex-wg-bars-c2);
+  }
 
-.apex-wg-bars__segment--c3 {
-  background-color: var(--apex-wg-bars-c3);
-}
+  .apex-wg-bars__segment--c3 {
+    background-color: var(--apex-wg-bars-c3);
+  }
 
-.apex-wg-bars__segment--c4 {
-  background-color: var(--apex-wg-bars-c4);
-}
+  .apex-wg-bars__segment--c4 {
+    background-color: var(--apex-wg-bars-c4);
+  }
 
-.apex-wg-bars__segment--c5 {
-  background-color: var(--apex-wg-bars-c5);
-}
+  .apex-wg-bars__segment--c5 {
+    background-color: var(--apex-wg-bars-c5);
+  }
 
-.apex-wg-bars__segment--c6 {
-  background-color: var(--apex-wg-bars-c6);
-}
+  .apex-wg-bars__segment--c6 {
+    background-color: var(--apex-wg-bars-c6);
+  }
 
-.apex-wg-bars__legend {
-  display: flex;
-  flex-direction: column;
-  gap: var(--apex-space-2xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  .apex-wg-bars__legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--apex-space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.apex-wg-bars__item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--apex-space-3xs) var(--apex-space-xs);
-  margin: 0;
-  padding: 0;
-}
+  .apex-wg-bars__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--apex-space-3xs) var(--apex-space-xs);
+    margin: 0;
+    padding: 0;
+  }
 
-.apex-wg-bars__swatch {
-  display: inline-block;
-  flex: none;
-  box-sizing: border-box;
-  inline-size: var(--apex-space-xs);
-  block-size: var(--apex-space-xs);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--apex-radius-md);
-}
+  .apex-wg-bars__swatch {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--apex-space-xs);
+    block-size: var(--apex-space-xs);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--apex-radius-md);
+  }
 
-.apex-wg-bars__item .apex-wg-bars__value {
-  margin: 0;
-  padding: 0;
-  color: var(--r-heading);
-  font-weight: var(--apex-font-semibold);
-}
+  .apex-wg-bars__item .apex-wg-bars__value {
+    margin: 0;
+    padding: 0;
+    color: var(--r-heading);
+    font-weight: var(--apex-font-semibold);
+  }
 
-/* --- Bar lengths: one rule per step ------------------------------------- */
+  /* --- Bar lengths: one rule per step ------------------------------------- */
 
-.apex-wg-bars__bar--p0 {
-  inline-size: 0%;
-}
+  .apex-wg-bars__bar--p0 {
+    inline-size: 0%;
+  }
 
-.apex-wg-bars__bar--p5 {
-  inline-size: 5%;
-}
+  .apex-wg-bars__bar--p5 {
+    inline-size: 5%;
+  }
 
-.apex-wg-bars__bar--p10 {
-  inline-size: 10%;
-}
+  .apex-wg-bars__bar--p10 {
+    inline-size: 10%;
+  }
 
-.apex-wg-bars__bar--p15 {
-  inline-size: 15%;
-}
+  .apex-wg-bars__bar--p15 {
+    inline-size: 15%;
+  }
 
-.apex-wg-bars__bar--p20 {
-  inline-size: 20%;
-}
+  .apex-wg-bars__bar--p20 {
+    inline-size: 20%;
+  }
 
-.apex-wg-bars__bar--p25 {
-  inline-size: 25%;
-}
+  .apex-wg-bars__bar--p25 {
+    inline-size: 25%;
+  }
 
-.apex-wg-bars__bar--p30 {
-  inline-size: 30%;
-}
+  .apex-wg-bars__bar--p30 {
+    inline-size: 30%;
+  }
 
-.apex-wg-bars__bar--p35 {
-  inline-size: 35%;
-}
+  .apex-wg-bars__bar--p35 {
+    inline-size: 35%;
+  }
 
-.apex-wg-bars__bar--p40 {
-  inline-size: 40%;
-}
+  .apex-wg-bars__bar--p40 {
+    inline-size: 40%;
+  }
 
-.apex-wg-bars__bar--p45 {
-  inline-size: 45%;
-}
+  .apex-wg-bars__bar--p45 {
+    inline-size: 45%;
+  }
 
-.apex-wg-bars__bar--p50 {
-  inline-size: 50%;
-}
+  .apex-wg-bars__bar--p50 {
+    inline-size: 50%;
+  }
 
-.apex-wg-bars__bar--p55 {
-  inline-size: 55%;
-}
+  .apex-wg-bars__bar--p55 {
+    inline-size: 55%;
+  }
 
-.apex-wg-bars__bar--p60 {
-  inline-size: 60%;
-}
+  .apex-wg-bars__bar--p60 {
+    inline-size: 60%;
+  }
 
-.apex-wg-bars__bar--p65 {
-  inline-size: 65%;
-}
+  .apex-wg-bars__bar--p65 {
+    inline-size: 65%;
+  }
 
-.apex-wg-bars__bar--p70 {
-  inline-size: 70%;
-}
+  .apex-wg-bars__bar--p70 {
+    inline-size: 70%;
+  }
 
-.apex-wg-bars__bar--p75 {
-  inline-size: 75%;
-}
+  .apex-wg-bars__bar--p75 {
+    inline-size: 75%;
+  }
 
-.apex-wg-bars__bar--p80 {
-  inline-size: 80%;
-}
+  .apex-wg-bars__bar--p80 {
+    inline-size: 80%;
+  }
 
-.apex-wg-bars__bar--p85 {
-  inline-size: 85%;
-}
+  .apex-wg-bars__bar--p85 {
+    inline-size: 85%;
+  }
 
-.apex-wg-bars__bar--p90 {
-  inline-size: 90%;
-}
+  .apex-wg-bars__bar--p90 {
+    inline-size: 90%;
+  }
 
-.apex-wg-bars__bar--p95 {
-  inline-size: 95%;
-}
+  .apex-wg-bars__bar--p95 {
+    inline-size: 95%;
+  }
 
-.apex-wg-bars__bar--p100 {
-  inline-size: 100%;
-}
+  .apex-wg-bars__bar--p100 {
+    inline-size: 100%;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion-dependent styles in this file. */
+  }
+
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-wg-bars__track,
-  .apex-wg-bars__stack {
-    border: var(--apex-border-thin) solid var(--r-heading);
+  @media (prefers-contrast: more) {
+    .apex-wg-bars__track,
+    .apex-wg-bars__stack {
+      border: var(--apex-border-thin) solid var(--r-heading);
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-wg-bars__track,
-  .apex-wg-bars__stack {
-    border: var(--apex-border-thin) solid CanvasText;
+  @media (forced-colors: active) {
+    .apex-wg-bars__track,
+    .apex-wg-bars__stack {
+      border: var(--apex-border-thin) solid CanvasText;
+    }
+
+    .apex-wg-bars__fill,
+    .apex-wg-bars__segment,
+    .apex-wg-bars__swatch {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .apex-wg-bars__segment + .apex-wg-bars__segment {
+      border-inline-start: var(--apex-border-thin) solid Canvas;
+    }
   }
 
-  .apex-wg-bars__fill,
-  .apex-wg-bars__segment,
-  .apex-wg-bars__swatch {
-    forced-color-adjust: none;
-    background-color: CanvasText;
-  }
-
-  .apex-wg-bars__segment + .apex-wg-bars__segment {
-    border-inline-start: var(--apex-border-thin) solid Canvas;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  .apex-wg-bars {
-    break-inside: avoid;
-  }
+  @media print {
+    .apex-wg-bars {
+      break-inside: avoid;
+    }
 
-  .apex-wg-bars__fill,
-  .apex-wg-bars__segment,
-  .apex-wg-bars__swatch {
-    print-color-adjust: exact;
+    .apex-wg-bars__fill,
+    .apex-wg-bars__segment,
+    .apex-wg-bars__swatch {
+      print-color-adjust: exact;
+    }
   }
-}
 } /* end @layer apex.components */

@@ -49,7 +49,8 @@ final class AnimationFormBuilder implements AnimationFormBuilderInterface {
         ],
         // A flat `strong`, not a `p` wrapping one: HtmlTag passes a non-string
         // `#value` to `Xss::filterAdmin()`, where strlen() on a render array
-        // is a TypeError (core/lib/Drupal/Core/Component/Utility/Unicode.php:401).
+        // is a TypeError
+        // (core/lib/Drupal/Core/Component/Utility/Unicode.php:401).
         'headings' => [
           '#type' => 'html_tag',
           '#tag' => 'strong',

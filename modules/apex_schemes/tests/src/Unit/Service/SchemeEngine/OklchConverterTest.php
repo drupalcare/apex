@@ -35,9 +35,7 @@ class OklchConverterTest extends TestCase {
     $this->converter = new OklchConverter();
   }
 
-  // =========================================================
-  // Hex → OKLCH conversion.
-  // =========================================================
+  /* Hex → OKLCH conversion */
 
   /**
    * Tests black conversion.
@@ -119,9 +117,7 @@ class OklchConverterTest extends TestCase {
     self::assertLessThan(270, $oklch['h']);
   }
 
-  // =========================================================
-  // OKLCH → Hex roundtrip.
-  // =========================================================
+  /* OKLCH → Hex roundtrip */
 
   /**
    * Tests black roundtrip.
@@ -204,9 +200,7 @@ class OklchConverterTest extends TestCase {
     ];
   }
 
-  // =========================================================
-  // Lightness adjustment.
-  // =========================================================
+  /* Lightness adjustment */
 
   /**
    * Tests adjusting lightness to dark.
@@ -248,9 +242,7 @@ class OklchConverterTest extends TestCase {
     self::assertEqualsWithDelta(1.0, $oklch['l'], 0.02);
   }
 
-  // =========================================================
-  // Hue shifting.
-  // =========================================================
+  /* Hue shifting */
 
   /**
    * Tests complementary hue shift (180 degrees).
@@ -295,7 +287,6 @@ class OklchConverterTest extends TestCase {
    */
   public function testHueShiftWraps(): void {
     // Color near 350° shifted by +30° should wrap to ~20°.
-    $original = $this->converter->hexToOklch('#ff0000');
     // Red is ~29°; shifting by 340 should get us near 9°.
     $shifted = $this->converter->shiftHue('#ff0000', 340);
     $shiftedOklch = $this->converter->hexToOklch($shifted);
@@ -305,9 +296,7 @@ class OklchConverterTest extends TestCase {
     self::assertLessThan(360, $shiftedOklch['h']);
   }
 
-  // =========================================================
-  // Chroma scaling.
-  // =========================================================
+  /* Chroma scaling */
 
   /**
    * Tests reducing chroma (muting).
@@ -345,9 +334,7 @@ class OklchConverterTest extends TestCase {
     self::assertLessThan(0.01, $grayOklch['c']);
   }
 
-  // =========================================================
-  // Edge cases.
-  // =========================================================
+  /* Edge cases */
 
   /**
    * Tests 3-digit hex input.

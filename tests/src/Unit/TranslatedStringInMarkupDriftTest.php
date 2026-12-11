@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -26,14 +27,15 @@ use PHPUnit\Framework\TestCase;
  * line, and a `Drupal.t(...)` concatenated with `+` against a quoted string
  * holding a `<` on the same line, in any of the three quote types, even when
  * the literal also holds the other quote (`'<b>' + Drupal.t(...)`,
- * `'<a title="' + Drupal.t(...)`, `Drupal.t(...) + '"></a>'`). It does NOT catch a concatenation whose markup
- * sits on another line, or a result stored in a variable first. The classifier
- * test proves each pattern can fail.
+ * `'<a title="' + Drupal.t(...)`, `Drupal.t(...) + '"></a>'`). It does NOT
+ * catch a concatenation whose markup sits on another line, or a result stored
+ * in a variable first. The classifier test proves each pattern can fail.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[Group('apex')]
 final class TranslatedStringInMarkupDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * Lines that interpolate a raw Drupal.t() result into a template literal.
@@ -60,9 +62,7 @@ final class TranslatedStringInMarkupDriftTest extends TestCase {
   public function testNoRawTranslatedInterpolationInShippedScripts(): void {
     $root = dirname(__DIR__, 3);
     $files = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       $path = $file->getPathname();
       if (!str_ends_with($path, '.js')

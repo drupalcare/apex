@@ -45,17 +45,9 @@ use Psr\Log\LoggerInterface;
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
-final class PatternInsertForm {
+final class PatternInsertForm implements PatternInsertFormInterface {
 
   use StringTranslationTrait;
-
-  /**
-   * Where the submit leaves the inserted delta and pattern id.
-   *
-   * Read by the Ajax callback (the delta, for focus) and by
-   * PatternInsertHooks (the pattern id, for the "Added ..." line).
-   */
-  public const INSERTED_KEY = ['apex_patterns', 'inserted'];
 
   /**
    * Constructs the form callbacks.
@@ -88,12 +80,7 @@ final class PatternInsertForm {
   }
 
   /**
-   * Validates the chosen pattern, the field and the editor's access.
-   *
-   * @param array<string, mixed> $form
-   *   The complete form.
-   * @param \Drupal\Core\Form\FormStateInterface $form_state
-   *   The form state.
+   * {@inheritdoc}
    */
   public function validate(array &$form, FormStateInterface $form_state): void {
     $button = $form_state->getTriggeringElement() ?? [];
@@ -130,12 +117,7 @@ final class PatternInsertForm {
   }
 
   /**
-   * Builds the pattern into the widget state and rebuilds the form.
-   *
-   * @param array<string, mixed> $form
-   *   The complete form.
-   * @param \Drupal\Core\Form\FormStateInterface $form_state
-   *   The form state.
+   * {@inheritdoc}
    */
   public function submit(array &$form, FormStateInterface $form_state): void {
     $form_state->setRebuild();
@@ -211,20 +193,7 @@ final class PatternInsertForm {
   }
 
   /**
-   * Replaces the widget, then moves focus into the inserted section.
-   *
-   * Mirrors AjaxRenderer::renderResponse() (the widget, then the status
-   * messages), and adds core's FocusFirstCommand: focus goes to the first
-   * field of the new paragraph and Drupal's Ajax skips its own refocus of
-   * the button. No module JavaScript is needed.
-   *
-   * @param array<string, mixed> $form
-   *   The complete, rebuilt form.
-   * @param \Drupal\Core\Form\FormStateInterface $form_state
-   *   The form state.
-   *
-   * @return \Drupal\Core\Ajax\AjaxResponse
-   *   The commands.
+   * {@inheritdoc}
    */
   public function ajax(array &$form, FormStateInterface $form_state): AjaxResponse {
     $button = $form_state->getTriggeringElement() ?? [];

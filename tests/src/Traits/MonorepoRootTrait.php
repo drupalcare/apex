@@ -37,9 +37,12 @@ trait MonorepoRootTrait {
   /**
    * Returns the APEX monorepo root, or NULL outside the monorepo.
    *
-   * The candidate is two levels above the module (`<root>/modules/apex`). It
-   * counts as the monorepo only when its `modules/apex` IS this module and
-   * its `composer.json` is the monorepo's own manifest (package name
+   * Candidates, in order: the APEX_MONOREPO_ROOT environment variable, the
+   * two levels above the module (`<root>/modules/apex`), then the working
+   * directory and each parent (in the monorepo `modules/apex` is a symlink and
+   * __DIR__ is already resolved, so only the first and third can find it). A
+   * candidate counts as the monorepo only when its `modules/apex` IS this
+   * module and its `composer.json` is the monorepo's own manifest (package name
    * `drupalcare/apex`), so a Drupal root that merely has a `modules/`
    * directory, or even a `docs/` or `themes/apex_theme` of its own, is not
    * mistaken for it.
@@ -64,23 +67,55 @@ trait MonorepoRootTrait {
 
     // tests/src/Traits -> tests/src -> tests -> the apex module.
     $module = dirname(__DIR__, 3);
-    $root = dirname($module, 2);
     $cached = NULL;
 
-    if (realpath($root . '/modules/apex') !== realpath($module)) {
-      return NULL;
-    }
-    $manifest = $root . '/composer.json';
-    if (!is_file($manifest)) {
-      return NULL;
-    }
-    $package = json_decode((string) file_get_contents($manifest), TRUE);
-    if (!is_array($package) || ($package['name'] ?? NULL) !== 'drupalcare/apex') {
-      return NULL;
+    foreach (self::monorepoRootCandidates($module) as $candidate) {
+      if (realpath($candidate . '/modules/apex') !== realpath($module)) {
+        continue;
+      }
+      $manifest = $candidate . '/composer.json';
+      if (!is_file($manifest)) {
+        continue;
+      }
+      $package = json_decode((string) file_get_contents($manifest), TRUE);
+      if (!is_array($package) || ($package['name'] ?? NULL) !== 'drupalcare/apex') {
+        continue;
+      }
+      return $cached = rtrim($candidate, '/');
     }
 
-    $cached = $root;
-    return $root;
+    return NULL;
+  }
+
+  /**
+   * Lists the directories that may be the monorepo root, most specific first.
+   *
+   * In the monorepo `modules/apex` is a symlink to the module's own checkout,
+   * and PHP resolves __DIR__ through symlinks, so the two-levels-up guess
+   * lands in the checkout's parent and misses the monorepo. The environment
+   * variable APEX_MONOREPO_ROOT, then the working directory and each of its
+   * parents, name it instead. Every candidate is still judged by the checks in
+   * ::monorepoRoot(), so a wrong one is never accepted.
+   *
+   * @param string $module
+   *   The module directory.
+   *
+   * @return list<string>
+   *   Candidate directories.
+   */
+  private static function monorepoRootCandidates(string $module): array {
+    $candidates = [];
+    $env = getenv('APEX_MONOREPO_ROOT');
+    if (is_string($env) && $env !== '') {
+      $candidates[] = $env;
+    }
+    $candidates[] = dirname($module, 2);
+    $dir = getcwd();
+    while (is_string($dir) && $dir !== '' && $dir !== dirname($dir)) {
+      $candidates[] = $dir;
+      $dir = dirname($dir);
+    }
+    return $candidates;
   }
 
   /**

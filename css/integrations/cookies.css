@@ -25,11 +25,11 @@
 
 #cookiesjsr {
   /* Polarity: 1 picks the dark ink as the surface, 0 the light ink. */
-  --apex-cookies-surface: color-mix(in srgb, var(--apex-scheme-ink-dark) calc(var(--apex-scheme-dark) * 100%), var(--apex-scheme-ink-light));
-  --apex-cookies-ink: color-mix(in srgb, var(--apex-scheme-ink-light) calc(var(--apex-scheme-dark) * 100%), var(--apex-scheme-ink-dark));
-  --apex-cookies-chrome: color-mix(in srgb, var(--apex-scheme-primary) 12%, var(--apex-cookies-surface));
-  --apex-cookies-chrome-soft: color-mix(in srgb, var(--apex-scheme-primary) 6%, var(--apex-cookies-surface));
-  --apex-cookies-line: color-mix(in srgb, var(--apex-cookies-ink) 20%, var(--apex-cookies-surface));
+  --apex-cookies-surface: color-mix(in sRGB, var(--apex-scheme-ink-dark) calc(var(--apex-scheme-dark) * 100%), var(--apex-scheme-ink-light));
+  --apex-cookies-ink: color-mix(in sRGB, var(--apex-scheme-ink-light) calc(var(--apex-scheme-dark) * 100%), var(--apex-scheme-ink-dark));
+  --apex-cookies-chrome: color-mix(in sRGB, var(--apex-scheme-primary) 12%, var(--apex-cookies-surface));
+  --apex-cookies-chrome-soft: color-mix(in sRGB, var(--apex-scheme-primary) 6%, var(--apex-cookies-surface));
+  --apex-cookies-line: color-mix(in sRGB, var(--apex-cookies-ink) 20%, var(--apex-cookies-surface));
 
   /* Banner. */
   --banner-bg-color: var(--apex-cookies-surface);
@@ -74,6 +74,24 @@
   --switch-border-color: var(--apex-cookies-line);
   --switch-always-on-bg-color: var(--apex-cookies-chrome);
   --switch-always-on-font-color: var(--apex-cookies-ink);
+}
+
+/* A quiet banner: smaller, tighter type and less padding than the module's
+   defaults, so the notice reads as a note and does not cover the page. The
+   ID selector matches site themes that style the banner, so the type is set
+   here once for every APEX site. The module's 1em padding follows the
+   smaller type, so the box shrinks with it. */
+#cookiesjsr .cookiesjsr-banner {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+#cookiesjsr .cookiesjsr-banner__info {
+  margin-block-end: 0.75rem;
+}
+
+#cookiesjsr .cookiesjsr-banner .cookiesjsr-btn {
+  margin: 0.25rem 0.5rem;
 }
 
 /* Above the menu system (header, primary nav, off-canvas, overlays). The

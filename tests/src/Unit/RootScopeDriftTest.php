@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -27,6 +28,7 @@ use PHPUnit\Framework\TestCase;
 final class RootScopeDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -212,6 +214,7 @@ final class RootScopeDriftTest extends TestCase {
    */
   private function allowedBy(string $relative): ?string {
     foreach (array_keys(self::ALLOWED) as $pattern) {
+      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- Test-only glob match; core has no equivalent.
       if (fnmatch($pattern, $relative)) {
         return $pattern;
       }
@@ -284,9 +287,7 @@ final class RootScopeDriftTest extends TestCase {
       if (!is_dir($dir)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * The per-menu opt-in: the toggle that writes it, and what it changes on a page.
+ * The per-menu opt-in: the toggle that writes it, and what it changes.
  *
  * Not a feature toggle: turning a menu off hides its badges without deleting
  * them, because a badge is per-link editor content that no config export can

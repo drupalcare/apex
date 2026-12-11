@@ -133,9 +133,9 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
   /**
    * The message colors are not shipped when none is set.
    *
-   * The theme's `@layer apex.tokens` declaration in `apex-variables.css` applies.
-   * The constants survive only for the settings form, pinned against the
-   * theme's CSS by `MessageColorThemeDefaultsDriftTest`.
+   * The theme's `@layer apex.tokens` declaration in `apex-variables.css`
+   * applies. The constants survive only for the settings form, pinned against
+   * the theme's CSS by `MessageColorThemeDefaultsDriftTest`.
    */
   public function testTheMessageColorsAreNotShippedWhenNoneIsSet(): void {
     $this->drupalGet('<front>');
@@ -174,9 +174,9 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
   /**
    * The message colors sit in a layer that outranks the theme default.
    *
-   * The theme's default in `apex-variables.css` opens `@layer apex.tokens`, so the
-   * site builder's values in `apex.components` win. A default left un-layered
-   * would beat every layered value and make the color pickers inert.
+   * The theme's default in `apex-variables.css` opens `@layer apex.tokens`, so
+   * the site builder's values in `apex.components` win. A default left
+   * un-layered would beat every layered value and make the color pickers inert.
    */
   public function testTheMessageColorsAreLayeredAndStillOutrankTheThemeDefault(): void {
     // A color must actually be SET now, or nothing is emitted at all.

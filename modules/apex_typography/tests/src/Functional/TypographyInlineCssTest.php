@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_typography\Functional;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex_typography\ApexTypographyDefaults;
 use Drupal\Tests\apex\Functional\ApexThemeBrowserTestBase;
 use Drupal\Tests\apex\Traits\LadderParseOrderTrait;
@@ -26,7 +27,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * `clamp()` tokens or from static values; `typography__site_name_auto_on` and
  * `typography__title_auto_on` decide the same for their one element each. They
  * compose freely, and the tests exercise them separately for that reason. All
- * three read NULL as ON, so a site that never opened the settings form is fluid.
+ * three read NULL as ON, so a site that never opened the settings form is
+ * fluid.
  *
  * **In auto mode this module emits a `var()` reference to a token it does not
  * own.** `font-size:var(--apex-site-name-lg)` is written here; the custom
@@ -42,8 +44,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * "fourth copy of the defaults" problem already measured in
  * `docs/planning/DEFAULTS-FOURTH-COPY-SWEEP.md` § 5 and still awaiting the
  * maintainer's choice of fix. `testTheStoredValueIsWhatReachesThePage()` states
- * the invariant in terms of the stored value rather than the number, so it stays
- * true whichever way that decision goes.
+ * the invariant in terms of the stored value rather than the number, so it
+ * stays true whichever way that decision goes.
  *
  * FINDINGS (c), (d) and (f) are FIXED — 2026-08-17, one dead-output pass. Each
  * was a NEGATIVE claim, so each was re-proved before anything was deleted, at
@@ -96,6 +98,7 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
 
   use ApexTypographyFixtureTrait;
   use LadderParseOrderTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * {@inheritdoc}
@@ -132,7 +135,7 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
    * being enabled is not enough — this is what keeps it from styling an admin
    * theme or a site that has switched away.
    */
-  public function testNoStyleTagIsEmittedUnderANonApexTheme(): void {
+  public function testNoStyleTagIsEmittedUnderNonApexTheme(): void {
     $this->goManual();
     $this->drupalGet('<front>');
     $this->assertNotSame('', $this->typographyCss());
@@ -148,9 +151,9 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
    * The ladder is declared before this module's layered block, and only it.
    *
    * Rule 28's parse-order contract. Drupal renders `html_head` items before the
-   * CSS `<link>` tags, so an inline `@layer apex.base{…}` parsed on its own would
-   * fix the wrong nested order — `apex-layers.css` would arrive too late to
-   * define it. Going through `ApexInlineCssInjector` is what declares the
+   * CSS `<link>` tags, so an inline `@layer apex.base{…}` parsed on its own
+   * would fix the wrong nested order — `apex-layers.css` would arrive too late
+   * to define it. Going through `ApexInlineCssInjector` is what declares the
    * ladder; hand-rolling the `html_head` entry is the bug this pins.
    *
    * The expected prelude is obtained from the injector rather than written out
@@ -204,9 +207,9 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
    * With fluid auto on, the module defers to the token and emits no variables.
    *
    * The default state of every install. `.apex-page` gets `font-size` and
-   * `line-height` pointing at tokens `ApexTokenHooks` owns, and this module adds
-   * nothing else — no `--apex-typography-*` block and no heading scale, because
-   * in fluid mode those belong to the parent.
+   * `line-height` pointing at tokens `ApexTokenHooks` owns, and this module
+   * adds nothing else — no `--apex-typography-*` block and no heading scale,
+   * because in fluid mode those belong to the parent.
    */
   public function testFluidAutoOnDefersToTheTokenAndEmitsNoVariables(): void {
     $this->drupalGet('<front>');
@@ -380,9 +383,9 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
    * install no key is absent — `apex_theme`'s `config/install` seeds all
    * thirteen, and three of its numbers disagree with the constants (the
    * fourth-copy problem measured in DEFAULTS-FOURTH-COPY-SWEEP.md § 5). Stating
-   * the invariant in terms of the stored value keeps this test correct whichever
-   * way that decision goes, and it still catches a render path that started
-   * preferring its own constant.
+   * the invariant in terms of the stored value keeps this test correct
+   * whichever way that decision goes, and it still catches a render path that
+   * started preferring its own constant.
    */
   public function testTheStoredValueIsWhatReachesThePage(): void {
     $this->goManual();
@@ -401,8 +404,8 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
    * The clamp measures against the bound for the unit the value is stored in.
    *
    * The module's central design argument, and the reason it does not carry one
-   * unit-blind pair of bounds: 999 is absurd in px and equally absurd in rem, but
-   * the ceilings that catch them are 32 and 2, which are the same ceiling
+   * unit-blind pair of bounds: 999 is absurd in px and equally absurd in rem,
+   * but the ceilings that catch them are 32 and 2, which are the same ceiling
    * expressed twice. A single shared number would either reject valid px values
    * or wave through a rem value worth sixteen times its px twin.
    */
@@ -433,13 +436,13 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
   /**
    * A unit outside the allowlist never reaches the style tag.
    *
-   * The schema's `Choice` constraint guards config *import*; it does not guard a
-   * value written by any other route, and the sanitizer is what stands between
-   * stored config and a style block. `vw` is a perfectly valid CSS unit and
-   * still rejected — the allowlist is px/rem because those are the two units the
-   * form, the clamp and the px-to-rem conversion all understand.
+   * The schema's `Choice` constraint guards config *import*; it does not guard
+   * a value written by any other route, and the sanitizer is what stands
+   * between stored config and a style block. `vw` is a perfectly valid CSS unit
+   * and still rejected — the allowlist is px/rem because those are the two
+   * units the form, the clamp and the px-to-rem conversion all understand.
    */
-  public function testAUnitOutsideTheAllowlistNeverReachesTheStyleTag(): void {
+  public function testUnitOutsideTheAllowlistNeverReachesTheStyleTag(): void {
     $this->setTypographySettings([
       ['typography__fluid_auto_on', FALSE],
       ['typography__base_size_value', 20.0],
@@ -632,7 +635,7 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
    * 'none' — the empty check is there because loading a date format entity with
    * an empty ID raises an AssertionError on a fresh install.
    */
-  public function testTheConfiguredDateFormatIsWhatANodeRendersWith(): void {
+  public function testTheConfiguredDateFormatIsWhatNodeRendersWith(): void {
     $this->drupalCreateContentType([
       'type' => 'typography_fixture',
       'name' => 'Typography fixture',
@@ -680,10 +683,10 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
   /**
    * Files in the APEX module and theme trees containing a needle.
    *
-   * Source-level rather than runtime on purpose: "nothing reads this" is a claim
-   * about the whole codebase, and the only honest way to assert it is to look at
-   * the whole codebase. Test directories are skipped so a test naming the thing
-   * it documents does not answer its own question.
+   * Source-level rather than runtime on purpose: "nothing reads this" is a
+   * claim about the whole codebase, and the only honest way to assert it is to
+   * look at the whole codebase. Test directories are skipped so a test naming
+   * the thing it documents does not answer its own question.
    *
    * @param string $needle
    *   The literal string to look for.
@@ -702,9 +705,7 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
         continue;
       }
 
-      $files = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($root, \RecursiveDirectoryIterator::SKIP_DOTS)
-      );
+      $files = self::sourceTreeWalker($root);
       foreach ($files as $file) {
         $path = $file->getPathname();
         if (str_contains($path, '/tests/') || !in_array($file->getExtension(), $extensions, TRUE)) {

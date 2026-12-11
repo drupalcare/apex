@@ -219,10 +219,11 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * Every select offers exactly the values its schema Choice constraint allows.
    *
-   * The two lists are hand-copied — `#options` keys in `PerformanceFormBuilder`,
-   * `choices` in the schema YAML — so an option added to one and not the other
-   * produces a select that either offers a value config validation rejects, or
-   * hides a value a config import can set. Both directions are asserted.
+   * The two lists are hand-copied — `#options` keys in
+   * `PerformanceFormBuilder`, `choices` in the schema YAML — so an option added
+   * to one and not the other produces a select that either offers a value
+   * config validation rejects, or hides a value a config import can set. Both
+   * directions are asserted.
    */
   public function testEverySelectOffersExactlyItsSchemaChoices(): void {
     $this->loginAsThemeAdmin();
@@ -382,7 +383,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * The five tabs render under the keys ApexFormLocation owns. FINDING (a), fixed.
+   * The five tabs render under the keys ApexFormLocation owns.
    *
    * The duplication is gone: `PerformanceFormBuilder` now keys every `details`
    * element with `ApexFormLocation::getTab()` off the matching enum case, so

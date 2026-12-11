@@ -123,7 +123,8 @@ final class ChatSurfaceTest extends KernelTestBase {
   /**
    * On a theme that is not APEX-based, nothing is placed.
    *
-   * On another theme its answers would be about settings that page does not use.
+   * On another theme its answers would be about settings that page does not
+   * use.
    */
   public function testOnANonApexThemeThereIsNoSurface(): void {
     $this->enableChatbot();

@@ -21,12 +21,12 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * **Only four of the nine are unconditional.** The base font size, the line
  * height and the date format go into `GLOBAL_TYPOGRAPHY_CONTENT`, a global tab
  * with no region dependency, as does the fluid-auto checkbox. The other five —
- * the site-name pair with its unit and auto toggle, and the page-title pair with
- * its unit and auto toggle — go into the **header** and **title** region
+ * the site-name pair with its unit and auto toggle, and the page-title pair
+ * with its unit and auto toggle — go into the **header** and **title** region
  * accordions, and `ThemeSettingsHelper::getOrganizedRegions()` only lists a
- * region as a "single" once `regionHasEnabledBlocks()` is TRUE for it. Empty the
- * header of blocks and the site-name control is gone from the form while the
- * stored value keeps driving the emitted CSS — a control can disappear here
+ * region as a "single" once `regionHasEnabledBlocks()` is TRUE for it. Empty
+ * the header of blocks and the site-name control is gone from the form while
+ * the stored value keeps driving the emitted CSS — a control can disappear here
  * without its effect disappearing, which is the opposite of `apex_display`,
  * where the region and the control vanish together.
  *
@@ -41,30 +41,31 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  *
  * FINDING (b) is **FIXED** (row 38 OPEN 3). It was: **the custom
  * `#element_validate` replaces core's number validation.**
- * `FormBuilder::doBuildForm()` merges element defaults with `$element += $info`,
- * so an element that already declares `#element_validate` never receives
- * `Number::getInfo()`'s `validateNumber` callback — the only thing that enforces
- * `#min`, `#max` and `#step` server-side. All five of this module's number
- * elements passed their own callback, so all five advertised a ceiling nothing
- * checked, and nothing rendered wrong because the render path clamps on the way
- * out — the symptom was config that disagreed with the page. The three
- * dimension fields now carry the parent's `DimensionValueValidator`, which is
- * unit-aware where core's callback is not. **The unitless line height still has
- * browser-side bounds only**, because it has no `DimensionFieldRange` to
- * measure against; that residue is filed on row 37.
+ * `FormBuilder::doBuildForm()` merges element defaults with `$element +=
+ * $info`, so an element that already declares `#element_validate` never
+ * receives `Number::getInfo()`'s `validateNumber` callback — the only thing
+ * that enforces `#min`, `#max` and `#step` server-side. All five of this
+ * module's number elements passed their own callback, so all five advertised a
+ * ceiling nothing checked, and nothing rendered wrong because the render path
+ * clamps on the way out — the symptom was config that disagreed with the page.
+ * The three dimension fields now carry the parent's `DimensionValueValidator`,
+ * which is unit-aware where core's callback is not. **The unitless line height
+ * still has browser-side bounds only**, because it has no `DimensionFieldRange`
+ * to measure against; that residue is filed on row 37.
  *
  * NO FIX. One finding, filed not fixed — the maintainer's call:
  *
  * FINDING (a): **an Auto toggle never resets the values it gates.** This module
  * ships no submit handler at all. Re-checking "Site Name Size — Auto" leaves
- * `typography__site_name_font_size_sm`/`_lg` exactly as they were, so unchecking
- * it later silently restores numbers the site builder last saw an unknown time
- * ago — the shape rule 27a exists to prevent, and the rule's stated remedy
- * ("derive the checkbox from the stored values") cannot apply here, because
- * there is no font size that means "auto". The gated data is config, not
- * unrecoverable editor content, so the `apex_width` lock exception does not
- * apply either. `testReCheckingAnAutoToggleLeavesTheManualSizesStored()` pins
- * today's behavior so a decision either way shows up as a failing test.
+ * `typography__site_name_font_size_sm`/`_lg` exactly as they were, so
+ * unchecking it later silently restores numbers the site builder last saw an
+ * unknown time ago — the shape rule 27a exists to prevent, and the rule's
+ * stated remedy ("derive the checkbox from the stored values") cannot apply
+ * here, because there is no font size that means "auto". The gated data is
+ * config, not unrecoverable editor content, so the `apex_width` lock exception
+ * does not apply either.
+ * `testReCheckingAnAutoToggleLeavesTheManualSizesStored()` pins today's
+ * behavior so a decision either way shows up as a failing test.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -133,8 +134,8 @@ final class TypographySettingsFormTest extends ApexThemeBrowserTestBase {
    * decision: `getOrganizedRegions()` builds a single-region accordion only for
    * a region with enabled blocks, and `ApexFormLocation::addField()` returns
    * FALSE silently when its target is missing. The second half of the assertion
-   * is the part that matters — the global controls are untouched, so this is the
-   * region gate and not a form that failed to build.
+   * is the part that matters — the global controls are untouched, so this is
+   * the region gate and not a form that failed to build.
    */
   public function testTheRegionControlsDisappearWithTheirRegionsBlocks(): void {
     $this->loginAsThemeAdmin();
@@ -207,8 +208,8 @@ final class TypographySettingsFormTest extends ApexThemeBrowserTestBase {
    * The base size is the root every other size derives from, so it stays in
    * readable-body territory; a site name or page title is display type that may
    * legitimately be very large. The ceilings must therefore differ — a future
-   * "tidy-up" that collapses PX_RANGES to one shared pair would silently allow a
-   * 200px body font, and this is the test that would stop it.
+   * "tidy-up" that collapses PX_RANGES to one shared pair would silently allow
+   * a 200px body font, and this is the test that would stop it.
    */
   public function testBodyTextAndDisplayTextKeepSeparateCeilings(): void {
     $base = ApexTypographyDefaults::PX_RANGES['base'];
@@ -240,9 +241,9 @@ final class TypographySettingsFormTest extends ApexThemeBrowserTestBase {
    * range. Emitting it verbatim makes the element invalid, which blocks
    * submission of the whole theme settings form — and because `#states` hides
    * the field while fluid auto is on, the browser cannot focus it to say why.
-   * `TypographyFormBuilder::buildLineHeightField()` clamps for exactly this, and
-   * the clamp is honest as well as defensive: `getLineHeight()` already renders
-   * 10 as 3, so the form was showing a number the page never used.
+   * `TypographyFormBuilder::buildLineHeightField()` clamps for exactly this,
+   * and the clamp is honest as well as defensive: `getLineHeight()` already
+   * renders 10 as 3, so the form was showing a number the page never used.
    */
   public function testAStoredLineHeightAboveTheCeilingRendersClamped(): void {
     $this->setTypographySettings([
@@ -261,9 +262,9 @@ final class TypographySettingsFormTest extends ApexThemeBrowserTestBase {
    * The line height is hidden by #states while fluid auto is on.
    *
    * The pairing is deliberate: line height is a unitless multiplier, so it is
-   * NOT part of the base font size dimension field — inside it, it would inherit
-   * that field's px/rem bounds and be clamped to them on every unit change.
-   * Being its own element is what makes this `#states` entry necessary.
+   * NOT part of the base font size dimension field — inside it, it would
+   * inherit that field's px/rem bounds and be clamped to them on every unit
+   * change. Being its own element is what makes this `#states` entry necessary.
    */
   public function testTheLineHeightIsHiddenByStatesWhileFluidAutoIsOn(): void {
     $this->loginAsThemeAdmin();
@@ -283,12 +284,13 @@ final class TypographySettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * A submitted decimal survives as a decimal.
    *
-   * `DimensionValueValidator::preserveFloatValue()` exists because Drupal's form
-   * processing can hand back a value that stores as an integer; the schema types
-   * these keys as `float`, and a base size that arrives as 17 instead of 17.5 is
-   * a silently wrong page. Both a whole-number-with-fraction and the unitless
-   * line height are covered, since they take different paths to storage — the
-   * line height carries only that one callback, having no range to measure.
+   * `DimensionValueValidator::preserveFloatValue()` exists because Drupal's
+   * form processing can hand back a value that stores as an integer; the schema
+   * types these keys as `float`, and a base size that arrives as 17 instead of
+   * 17.5 is a silently wrong page. Both a whole-number-with-fraction and the
+   * unitless line height are covered, since they take different paths to
+   * storage — the line height carries only that one callback, having no range
+   * to measure.
    */
   public function testASubmittedDecimalIsStoredAsADecimal(): void {
     $this->loginAsThemeAdmin();
@@ -306,19 +308,20 @@ final class TypographySettingsFormTest extends ApexThemeBrowserTestBase {
    * FINDING (b), NOW FIXED: an out-of-range size is refused server-side.
    *
    * This test used to pin the defect. `#max` was advertised on the element, in
-   * the `data-apex-dim-*` attributes and in the schema `Range`, and a posted 999
-   * sailed through all of them. The cause is one line of core:
+   * the `data-apex-dim-*` attributes and in the schema `Range`, and a posted
+   * 999 sailed through all of them. The cause is one line of core:
    * `FormBuilder::doBuildForm()` does `$element += $info`, so a render array
    * that already declares `#element_validate` keeps its own and never receives
-   * `Number::getInfo()`'s `[[Number::class, 'validateNumber']]` — the only thing
-   * that enforces `#min`/`#max` server-side. Every field here declares one, so
-   * every field lost the check, and the symptom was invisible: the render path
-   * clamped 999 to 32 on the way to the style tag, so config said one thing and
-   * the page said another.
+   * `Number::getInfo()`'s `[[Number::class, 'validateNumber']]` — the only
+   * thing that enforces `#min`/`#max` server-side. Every field here declares
+   * one, so every field lost the check, and the symptom was invisible: the
+   * render path clamped 999 to 32 on the way to the style tag, so config said
+   * one thing and the page said another.
    *
-   * The fix is the parent's `DimensionValueValidator::validateDimensionValue()`,
-   * not core's callback — core compares against the `#min`/`#max` built for the
-   * STORED unit, which rejects a legitimate rem value (see the rem test below).
+   * The fix is the parent's
+   * `DimensionValueValidator::validateDimensionValue()`, not core's callback —
+   * core compares against the `#min`/`#max` built for the STORED unit, which
+   * rejects a legitimate rem value (see the rem test below).
    *
    * The assertions walk the whole way: refused with an error, and the value
    * seeded beforehand still standing. Seeding is what makes the last assertion

@@ -6,15 +6,15 @@
 /* cspell:ignore nums oldstyle */
 
 :where(.paragraphs-bundles.pb-sl-alert) {
-  padding: var(--apex-space-s) var(--apex-space-m);
   margin-block-end: var(--apex-space-s);
+  padding: var(--apex-space-s) var(--apex-space-m);
   border-radius: var(--apex-radius-md);
 }
 
 .paragraphs-bundles.pb-sl-alert {
-  background: color-mix(in srgb, var(--r-link) 10%, var(--r-background));
-  border: var(--apex-border-thin, 1px) solid var(--pb-sl-card-edge);
   color: var(--r-text);
+  border: var(--apex-border-thin, 1px) solid var(--pb-sl-card-edge);
+  background: color-mix(in sRGB, var(--r-link) 10%, var(--r-background));
 }
 
 .paragraphs-bundles.pb-sl-alert > .pb-ui-inner {
@@ -22,20 +22,20 @@
 }
 
 .paragraphs-bundles.pb-sl-alert .pb-content__title {
-  margin-block: 0;
-  font-size: max(0.9375rem, var(--apex-text-base));
-  font-weight: var(--apex-font-bold, 700);
   color: color-mix(in oklab, var(--r-heading) 70%, var(--r-text));
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-bold, 700);
+  margin-block: 0;
 }
 
 .paragraphs-bundles.pb-sl-alert .pb-alert__content :is(.field--name-pb-content-body, .pb-simple__inner) {
-  font-size: max(0.9375rem, var(--apex-text-xs));
   color: var(--r-text);
+  font-size: var(--apex-text-xs);
 }
 
 .paragraphs-bundles.pb-sl-alert .pb-alert__content a {
-  color: color-mix(in oklab, var(--r-link) 60%, var(--r-text));
   text-decoration: underline;
+  color: color-mix(in oklab, var(--r-link) 60%, var(--r-text));
 }
 
 .paragraphs-bundles.pb-sl-alert .pb-alert__content a:hover {
@@ -43,38 +43,38 @@
 }
 
 .paragraphs-bundles.pb-sl-alert .pb-alert__countdown {
+  opacity: 1;
+  color: var(--r-text);
+  border: 0;
+  border-radius: var(--apex-radius-full);
+  background: color-mix(in sRGB, var(--r-text) 7%, transparent);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-normal, 400);
   gap: var(--apex-space-xs);
   padding-block: calc(var(--apex-space-3xs) * 0.5);
   padding-inline: var(--apex-space-xs) calc(var(--apex-space-3xs) * 0.5);
-  border: 0;
-  border-radius: var(--apex-radius-full);
-  background: color-mix(in srgb, var(--r-text) 7%, transparent);
-  opacity: 1;
-  font-size: var(--apex-text-xs);
-  font-weight: var(--apex-font-normal, 400);
-  color: var(--r-text);
 }
 
 .paragraphs-bundles.pb-sl-alert .pb-alert__digits {
+  color: var(--r-heading);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-weight: var(--apex-font-semibold, 600);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl-alert .pb-alert__countdown-unit {
-  font-weight: inherit;
   opacity: 1;
+  font-weight: inherit;
 }
 
 .paragraphs-bundles.pb-sl-alert.pb-alert :is(button.pb-alert__countdown-pause, button.pb-alert__close) {
   display: inline-grid;
   place-items: center;
+  cursor: pointer;
+  transform: none;
+  color: var(--r-text);
   border: 0;
   border-radius: 50%;
   background: none;
-  color: var(--r-text);
-  cursor: pointer;
-  transform: none;
 }
 
 .paragraphs-bundles.pb-sl-alert.pb-alert button.pb-alert__countdown-pause {
@@ -99,9 +99,9 @@
 }
 
 .paragraphs-bundles.pb-sl-alert.pb-alert :is(button.pb-alert__countdown-pause, button.pb-alert__close):hover {
-  background: color-mix(in srgb, var(--r-text) 12%, transparent);
-  color: var(--r-heading);
   transform: none;
+  color: var(--r-heading);
+  background: color-mix(in sRGB, var(--r-text) 12%, transparent);
 }
 
 .paragraphs-bundles.pb-sl-alert.pb-alert :is(button.pb-alert__countdown-pause, button.pb-alert__close):focus-visible {
@@ -135,9 +135,9 @@
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin {
   --pb-sl-alert-state: var(--pb-alert-state-color, var(--r-link));
 
+  color: var(--r-text);
   border: 0;
   background: transparent;
-  color: var(--r-text);
 }
 
 :where(.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin) {
@@ -146,17 +146,17 @@
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner {
-  border-inline-start: 0;
-  border-block-start: var(--apex-border-thick, 3px) solid var(--pb-sl-alert-state);
-  border-block-end: var(--apex-border-thin, 1px) solid var(--r-border);
-  padding-inline-start: var(--apex-space-m);
-  background: var(--r-background);
-  color: var(--r-text);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-auto-columns: auto;
-  column-gap: var(--apex-space-xs);
   align-items: start;
+  padding-inline-start: var(--apex-space-m);
+  column-gap: var(--apex-space-xs);
+  color: var(--r-text);
+  border-block-start: var(--apex-border-thick, 3px) solid var(--pb-sl-alert-state);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--r-border);
+  border-inline-start: 0;
+  background: var(--r-background);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert--top {
@@ -190,31 +190,31 @@
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin .pb-alert__content > .pb-content__title {
-  margin-block: 0 calc(var(--apex-space-3xs) * 1.5);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-medium);
-  line-height: var(--apex-leading-3xl);
-  color: var(--r-heading);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-3xl) / var(--apex-leading-base));
+  margin-block: 0 calc(var(--apex-space-3xs) * 1.5);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin .pb-alert__content p {
   margin: 0;
-  font-size: max(0.9375rem, var(--apex-text-base));
-  font-weight: var(--apex-font-normal);
-  line-height: var(--apex-leading-2xs);
   color: var(--r-text);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-normal);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xs) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin .pb-alert__countdown {
-  padding-inline: 0;
+  color: var(--r-text);
   background: transparent;
   font-family: var(--apex-font-heading, inherit);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  font-style: italic;
+  font-size: var(--apex-text-base);
   font-weight: var(--apex-font-normal);
+  font-style: italic;
+  padding-inline: 0;
   font-variant-numeric: oldstyle-nums tabular-nums;
-  color: var(--r-text);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin :is(button.pb-alert__close, button.pb-alert__countdown-pause) {
@@ -262,8 +262,8 @@
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin :is(button.pb-alert__close, button.pb-alert__countdown-pause):hover {
-  background: var(--r-form-background);
   color: var(--r-heading);
+  background: var(--r-form-background);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin :is(button.pb-alert__close, button.pb-alert__countdown-pause):focus-visible {
@@ -274,14 +274,14 @@
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert__content > .pb-alert__state-label {
   display: flex;
   align-items: center;
-  min-block-size: 1.375rem;
   margin: 0 0 var(--apex-space-3xs);
-  font-size: var(--apex-text-2xs);
-  font-weight: var(--apex-font-bold);
-  line-height: var(--apex-leading-none);
   letter-spacing: var(--pb-sl-tracking-eyebrow);
   text-transform: uppercase;
   color: color-mix(in oklab, var(--pb-sl-alert-state) 55%, var(--r-text));
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--apex-leading-none);
+  min-block-size: 1.375rem;
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip {
@@ -299,21 +299,21 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding: 0;
-  border: var(--apex-border-thin, 1px) solid color-mix(in srgb, var(--pb-sl-alert-state) 35%, var(--r-border));
+  color: var(--r-text);
+  border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-alert-state) 35%, var(--r-border));
   border-radius: calc(var(--apex-border-radius, 0.25rem) * 3.5);
   background: var(--pb-sl-card-bg, var(--r-background));
-  box-shadow: 0 var(--apex-shadow-sm-y) 2px color-mix(in srgb, var(--pb-sl-shadow-ink) 8%, transparent);
-  color: var(--r-text);
+  box-shadow: 0 var(--apex-shadow-sm-y) var(--pb-px2) color-mix(in sRGB, var(--pb-sl-shadow-ink) 8%, transparent);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip .pb-alert--top {
   grid-area: 1 / 1;
   padding: calc(var(--apex-space-3xs) * 1.5) calc(var(--apex-space-3xs) * 1.5) calc(var(--apex-space-3xs) * 1.5) var(--apex-space-s);
+  color: var(--r-heading);
+  border-block-end: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-alert-state) 28%, var(--r-background));
+  background: color-mix(in sRGB, var(--pb-sl-alert-state) 12%, var(--r-background));
   border-start-start-radius: calc(0.875rem - var(--apex-border-thin, 1px));
   border-start-end-radius: calc(0.875rem - var(--apex-border-thin, 1px));
-  background: color-mix(in srgb, var(--pb-sl-alert-state) 12%, var(--r-background));
-  border-block-end: var(--apex-border-thin, 1px) solid color-mix(in srgb, var(--pb-sl-alert-state) 28%, var(--r-background));
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip[data-alert-state] > .pb-ui-inner > .pb-alert--top > .pb-alert__state-icon svg {
@@ -322,26 +322,26 @@
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip .pb-alert__countdown {
-  gap: var(--apex-space-3xs);
-  padding-inline: 0;
+  color: var(--r-heading);
   background: transparent;
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-3xs);
+  padding-inline: 0;
   font-variant-numeric: tabular-nums;
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip .pb-alert__countdown-unit {
-  font-weight: var(--apex-font-medium);
   color: var(--r-text);
+  font-weight: var(--apex-font-medium);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip :is(button.pb-alert__close, button.pb-alert__countdown-pause) {
+  margin-inline-end: 0;
+  color: var(--r-heading);
+  border-radius: calc(var(--apex-border-radius, 0.25rem) * 2.5);
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  margin-inline-end: 0;
-  border-radius: calc(var(--apex-border-radius, 0.25rem) * 2.5);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip button.pb-alert__countdown-pause svg {
@@ -352,13 +352,13 @@
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip button.pb-alert__close svg {
   inline-size: 1.375rem;
   block-size: 1.375rem;
-  fill: currentcolor;
+  fill: currentColor;
   opacity: 1;
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip :is(button.pb-alert__close, button.pb-alert__countdown-pause):hover {
-  background: color-mix(in srgb, var(--pb-sl-alert-state) 18%, var(--r-background));
   color: var(--r-heading);
+  background: color-mix(in sRGB, var(--pb-sl-alert-state) 18%, var(--r-background));
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip :is(button.pb-alert__close, button.pb-alert__countdown-pause):focus-visible {
@@ -391,13 +391,13 @@
   grid-area: 1 / 1;
   align-self: center;
   margin: 0;
+  pointer-events: none;
+  color: var(--r-heading);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xl) / var(--apex-leading-base));
   padding-block: var(--apex-space-3xs);
   padding-inline: var(--apex-space-xl) var(--apex-space-2xl);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  font-weight: var(--apex-font-semibold);
-  line-height: var(--apex-leading-xl);
-  color: var(--r-heading);
-  pointer-events: none;
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip > .pb-ui-inner:has(.pb-alert__countdown) .pb-alert__content > .pb-content__title {
@@ -406,14 +406,14 @@
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip .pb-alert__content p {
   margin: 0;
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-normal);
   color: var(--r-text);
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-normal);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console {
   --pb-sl-alert-state: var(--pb-alert-state-color, var(--r-link));
-  --pb-sl-alert-tint: color-mix(in srgb, var(--pb-sl-alert-state) 45%, var(--r-background));
+  --pb-sl-alert-tint: color-mix(in sRGB, var(--pb-sl-alert-state) 45%, var(--r-background));
 
   border: 0;
 }
@@ -425,16 +425,16 @@
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner {
   --pb-sl-console-ink: var(--pb-sl-ground-ink, var(--r-background));
-  --pb-sl-console-bg: color-mix(in srgb, var(--pb-sl-ground-bg, var(--r-heading)) 90%, var(--pb-sl-console-ink));
+  --pb-sl-console-bg: color-mix(in sRGB, var(--pb-sl-ground-bg, var(--r-heading)) 90%, var(--pb-sl-console-ink));
   --pb-tx: var(--pb-sl-console-ink);
 
-  border: var(--apex-border-thin, 1px) solid color-mix(in srgb, var(--pb-sl-alert-tint) 45%, transparent);
-  border-radius: calc(var(--apex-border-radius, 0.25rem) * 5.5);
-  background: radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--pb-sl-alert-state) 30%, transparent), transparent 70%), color-mix(in srgb, var(--pb-sl-console-bg) 94%, var(--pb-sl-alert-state));
-  box-shadow:
-    inset 0 var(--apex-shadow-sm-y) 0 color-mix(in srgb, var(--pb-sl-console-ink) 14%, transparent),
-    0 calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-blur) * 5) color-mix(in srgb, var(--pb-sl-ground-bg, var(--r-heading)) 30%, transparent);
   color: var(--pb-sl-console-ink);
+  border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-alert-tint) 45%, transparent);
+  border-radius: calc(var(--apex-border-radius, 0.25rem) * 5.5);
+  background: radial-gradient(70% 120% at 0% 0%, color-mix(in sRGB, var(--pb-sl-alert-state) 30%, transparent), transparent 70%), color-mix(in sRGB, var(--pb-sl-console-bg) 94%, var(--pb-sl-alert-state));
+  box-shadow:
+    inset 0 var(--apex-shadow-sm-y) 0 color-mix(in sRGB, var(--pb-sl-console-ink) 14%, transparent),
+    0 calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-blur) * 5) color-mix(in sRGB, var(--pb-sl-ground-bg, var(--r-heading)) 30%, transparent);
 }
 
 :where(.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner) {
@@ -446,46 +446,46 @@
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console[data-alert-state] > .pb-ui-inner > .pb-alert--top > .pb-alert__state-icon {
+  justify-content: center;
+  color: var(--pb-sl-alert-tint);
+  border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-alert-tint) 55%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--apex-shadow-lg-blur) * 1.5) color-mix(in sRGB, var(--pb-sl-alert-state) 55%, transparent);
   inline-size: 3rem;
   block-size: 3rem;
-  justify-content: center;
-  border: var(--apex-border-thin, 1px) solid color-mix(in srgb, var(--pb-sl-alert-tint) 55%, transparent);
-  border-radius: 50%;
-  box-shadow: 0 0 calc(var(--apex-shadow-lg-blur) * 1.5) color-mix(in srgb, var(--pb-sl-alert-state) 55%, transparent);
-  color: var(--pb-sl-alert-tint);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__countdown {
-  gap: var(--apex-space-xs);
   padding: var(--apex-space-3xs) var(--apex-space-3xs) var(--apex-space-3xs) var(--apex-space-s);
-  border: var(--apex-border-thin, 1px) solid color-mix(in srgb, var(--pb-sl-console-ink) 14%, transparent);
-  border-radius: var(--pb-sl-radius-wide);
-  background: color-mix(in srgb, var(--pb-sl-console-ink) 7%, transparent);
   color: var(--pb-sl-console-ink);
+  border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-console-ink) 14%, transparent);
+  border-radius: var(--pb-sl-radius-wide);
+  background: color-mix(in sRGB, var(--pb-sl-console-ink) 7%, transparent);
+  gap: var(--apex-space-xs);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__countdown :is(.pb-digits, [data-pb-countdown-label]) {
+  letter-spacing: var(--apex-tracking-tight);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-2xl);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-none);
-  letter-spacing: var(--apex-tracking-tight);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__countdown-unit {
-  font-size: var(--apex-text-2xs);
   letter-spacing: var(--pb-sl-tracking-eyebrow);
   text-transform: uppercase;
   color: var(--pb-sl-console-ink);
+  font-size: var(--apex-text-2xs);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console :is(button.pb-alert__close, button.pb-alert__countdown-pause) {
+  margin-inline-end: 0;
+  color: var(--pb-sl-console-ink);
+  border-radius: var(--pb-sl-radius-panel);
+  background: color-mix(in sRGB, var(--pb-sl-console-ink) 8%, transparent);
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  margin-inline-end: 0;
-  border-radius: var(--pb-sl-radius-panel);
-  background: color-mix(in srgb, var(--pb-sl-console-ink) 8%, transparent);
-  color: var(--pb-sl-console-ink);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner {
@@ -514,13 +514,13 @@
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console button.pb-alert__close svg {
   inline-size: 1.625rem;
   block-size: 1.625rem;
-  fill: currentcolor;
+  fill: currentColor;
   opacity: 1;
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console :is(button.pb-alert__close, button.pb-alert__countdown-pause):hover {
-  background: color-mix(in srgb, var(--pb-sl-console-ink) 16%, transparent);
   color: var(--pb-sl-console-ink);
+  background: color-mix(in sRGB, var(--pb-sl-console-ink) 16%, transparent);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console :is(button.pb-alert__close, button.pb-alert__countdown-pause):focus-visible {
@@ -529,24 +529,24 @@
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console button.pb-alert__close:focus-visible {
-  box-shadow: 0 0 calc(var(--apex-shadow-md-blur) * 2) color-mix(in srgb, var(--pb-sl-alert-state) 60%, transparent);
+  box-shadow: 0 0 calc(var(--apex-shadow-md-blur) * 2) color-mix(in sRGB, var(--pb-sl-alert-state) 60%, transparent);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__content > .pb-content__title {
-  margin-block: 0 calc(var(--apex-space-3xs) * 1.5);
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--pb-sl-console-ink);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-semibold);
-  line-height: var(--apex-leading-4xl);
-  letter-spacing: var(--apex-tracking-tight);
-  color: var(--pb-sl-console-ink);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+  margin-block: 0 calc(var(--apex-space-3xs) * 1.5);
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__content p {
   margin: 0;
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-xs);
   color: var(--pb-sl-console-ink);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__content a {
@@ -556,13 +556,13 @@
 .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner > .pb-alert__content > .pb-alert__state-label {
   display: block;
   margin: 0 0 calc(var(--apex-space-3xs) * 1.5);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--pb-sl-alert-tint);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-none);
-  letter-spacing: var(--pb-sl-tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--pb-sl-alert-tint);
 }
 
 @media (forced-colors: active) {
@@ -572,8 +572,8 @@
 }
 
 :where(.paragraphs-bundles.pb-sl-alert--standing) {
-  padding: var(--apex-space-m);
   margin-block-end: var(--apex-space-m);
+  padding: var(--apex-space-m);
 }
 
 .paragraphs-bundles.pb-sl-alert.pb-sl-alert--standing {
@@ -585,13 +585,13 @@
 }
 
 .paragraphs-bundles.pb-sl-alert.pb-sl-alert--standing .pb-alert__content :is(.field--name-pb-content-body, .pb-simple__inner) {
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-xs);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-sl-alert.pb-sl-alert--standing .pb-alert__content a {
-  font-weight: var(--apex-font-bold, 700);
   color: var(--r-link);
+  font-weight: var(--apex-font-bold, 700);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -643,11 +643,11 @@
   .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--strip > .pb-ui-inner:has(.pb-alert__countdown) .pb-alert__content > .pb-content__title {
     grid-area: 2 / 1;
     align-self: start;
+    pointer-events: auto;
+    font-size: var(--apex-text-base);
     padding-block: var(--apex-space-xs) 0;
     padding-inline: var(--apex-space-s);
-    font-size: max(0.9375rem, var(--apex-text-base));
     overflow-wrap: anywhere;
-    pointer-events: auto;
   }
 }
 
@@ -694,5 +694,52 @@
     inset-block: auto 0.75rem;
     inset-inline: 0.75rem auto;
     margin: 0;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+/* The root classes repeat .pb-sl-alert so these outrank the variant rules
+   (a media rule adds no specificity). The console variant sets its own light
+   ink on a dark ground, so its text is left alone. */
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert:not(.pb-sl-alert--console) :is(.pb-content__title, .pb-alert__content, .pb-alert__state-label) {
+    color: var(--r-text);
+  }
+
+  .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert :is(.pb-ui-inner, .pb-alert__countdown) {
+    border-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* Pause and close do nothing on paper. The alert keeps its border; shadows,
+   filters and the gradient wash go. The console variant is light ink on a
+   dark panel, so it prints as dark ink on paper. */
+@media print {
+  .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert :is(button.pb-alert__countdown-pause, button.pb-alert__close) {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert :is(.pb-ui-inner, .pb-alert__state-icon) {
+    filter: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert .pb-ui-inner {
+    background-image: none;
+  }
+
+  .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner {
+    --pb-sl-console-ink: CanvasText;
+
+    color: CanvasText;
+    background: none;
   }
 }

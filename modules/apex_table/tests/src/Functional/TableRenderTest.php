@@ -21,9 +21,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * System and Views classes land on the `<table>`; content classes land on the
  * field wrapper `<div>` (no preprocess hook exists for a CKEditor table), so
  * `buildClasses()` omits the shared `apex-table` base class for content and
- * the CSS uses `.apex-table-content:is(.field, .apex-table-content--editor) table`
- * (TableStyleBuilderInterface::CONTENT_SCOPE; the editor half is the field
- * widget's wrapper).
+ * the CSS uses `.apex-table-content:is(.field, .apex-table-content--editor)
+ * table` (TableStyleBuilderInterface::CONTENT_SCOPE; the editor half is the
+ * field widget's wrapper).
  *
  * Views tables never override (`isOverrideEnabled()` is FALSE), making them
  * the control case in every override test. Nothing is seeded: `apex_theme`'s

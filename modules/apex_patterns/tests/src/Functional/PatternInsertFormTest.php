@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * The node form's "Add pattern" control, without JavaScript.
+ * The node form's "APEX Patterns" control, without JavaScript.
  *
  * Goes RED when: the control shows without the permission; the non-JS
  * submit stops appending the tree to the Paragraphs widget state (its keys
@@ -101,7 +101,7 @@ final class PatternInsertFormTest extends BrowserTestBase {
     $this->drupalGet($node->toUrl('edit-form'));
     $this->assertSession()->statusCodeEquals(200);
     $this->assertSession()->buttonNotExists('Insert pattern');
-    $this->assertSession()->pageTextNotContains('Add pattern');
+    $this->assertSession()->pageTextNotContains('APEX Patterns');
   }
 
   /**
@@ -114,7 +114,8 @@ final class PatternInsertFormTest extends BrowserTestBase {
       'insert apex patterns',
     ]));
     $this->drupalGet($node->toUrl('edit-form'));
-    $this->assertSession()->pageTextContains('Add pattern');
+    // The closed picker's summary carries the module's own name.
+    $this->assertSession()->pageTextContains('APEX Patterns');
     $this->assertSession()->buttonExists('Insert pattern');
     $choice = 'apex_patterns_insert[' . self::FIELD . '][pattern]';
 

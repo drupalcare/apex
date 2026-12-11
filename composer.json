@@ -8,8 +8,10 @@
     },
     "require-dev": {
         "drupal/ai": "^1.4",
+        "drupal/apex_theme": "1.0.x-dev",
         "drupal/coder": "^8.3",
         "drupal/entity_reference_revisions": "^1.10",
+        "drupal/link_attributes": "^2.1",
         "drupal/paragraphs": "^1.18",
         "drupal/paragraphs_bundles": "^2.0",
         "mglaman/phpstan-drupal": "^2.0",

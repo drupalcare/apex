@@ -102,7 +102,8 @@ final class SchemeAiEndpointTest extends BrowserTestBase {
 
     $this->drupalLogin($this->drupalCreateUser(['use ai color generation']));
     $token = $this->sessionToken();
-    // 400, not 403: the route is open and the controller's input check answered.
+    // 400, not 403: the route is open and the controller's input check
+    // answered.
     $this->assertSame(
       400,
       $this->postJson(self::GENERATE, [], $token)->getStatusCode(),

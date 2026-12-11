@@ -521,7 +521,8 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * site depends on `BodyClassBuilder::isEnabled()` falling back to
    * `ApexStyleDefaults::SCHEMA_DEFAULTS`.
    *
-   * Adds what `BodyClassBuilderTest::testUnstoredSettingsFallBackToTheOwnerConstants()`
+   * Adds what
+   * `BodyClassBuilderTest::testUnstoredSettingsFallBackToTheOwnerConstants()`
    * cannot: that test mocks the provider, so only a real request proves the
    * real provider returns NULL for an unseeded key.
    *

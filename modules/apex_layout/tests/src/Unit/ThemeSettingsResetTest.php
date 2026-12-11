@@ -314,7 +314,7 @@ final class ThemeSettingsResetTest extends UnitTestCase {
   }
 
   /**
-   * Builds a submission where every toggle is on and every value is non-default.
+   * Builds a submission where every toggle is on and non-default.
    *
    * @return array<string, mixed>
    *   Submitted form values.

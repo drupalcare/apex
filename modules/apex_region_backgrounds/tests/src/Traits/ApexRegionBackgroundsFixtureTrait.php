@@ -7,10 +7,11 @@ namespace Drupal\Tests\apex_region_backgrounds\Traits;
 /**
  * Shared fixture helpers for the two apex_region_backgrounds Functional halves.
  *
- * Both halves need the same four things: theme settings written the way a config
- * import writes them, a block placed in a named APEX region so that region's
- * accordion exists at all, the theme settings form opened as an administrator,
- * and — for the file half — the generated stylesheet read back off disk.
+ * Both halves need the same four things: theme settings written the way a
+ * config import writes them, a block placed in a named APEX region so that
+ * region's accordion exists at all, the theme settings form opened as an
+ * administrator, and — for the file half — the generated stylesheet read back
+ * off disk.
  *
  * The block helper exists because `ThemeSettingsSubscriber` skips any region
  * whose accordion is not already in the form, and under `apex_theme` that

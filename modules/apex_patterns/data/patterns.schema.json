@@ -245,8 +245,24 @@
             "enum": [
               "hero",
               "alert",
-              "image-overlay"
+              "image-overlay",
+              "parallax",
+              "backdrop"
             ]
+          }
+        },
+        "requires": {
+          "description": "Modules the pattern needs; the library greys the pattern out when one is not enabled.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "modules": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
+            }
           }
         },
         "summary": {

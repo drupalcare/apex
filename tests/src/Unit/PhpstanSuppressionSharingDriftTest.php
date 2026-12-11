@@ -172,6 +172,7 @@ final class PhpstanSuppressionSharingDriftTest extends UnitTestCase {
     if ($normalized === $file) {
       return TRUE;
     }
+    // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- Test-only glob match; core has no equivalent.
     return fnmatch($normalized, $file) || fnmatch($normalized, '/' . $file);
   }
 
