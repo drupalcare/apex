@@ -1108,9 +1108,16 @@
   inset: 0;
 }
 
+/* Wide screens: the text column sets the row height and the pictures fill it. A fixed 4:5 picture was taller than
+   short text and left an empty band under it. */
 @media (min-width: 62rem) {
   .paragraphs-bundles.pb-sl-three-col:is(.pb-sl-three-col--image-text-image, .pb-sl-three-col--text-image-image) .pb-image__wrapper {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: auto;
+    min-block-size: var(--pb-px320);
+  }
+
+  .paragraphs-bundles.pb-sl-three-col:is(.pb-sl-three-col--image-text-image, .pb-sl-three-col--text-image-image) .pb-image__wrapper :is(.apex-field, .media, .field__item, picture) {
+    block-size: 100%;
   }
 }
 

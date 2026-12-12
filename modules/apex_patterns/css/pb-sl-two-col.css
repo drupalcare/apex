@@ -1121,9 +1121,18 @@
   border-radius: var(--pb-sl-card-radius);
 }
 
+/* Wide screens: the text sets the row height and the picture fills it, so a
+   short text never sits beside a tall picture (same method as faq-photo). */
 @media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-two-col--picture-text :is(.pb-image__inner, .pb-image__wrapper) {
+    block-size: 100%;
+  }
+
   .paragraphs-bundles.pb-sl-two-col--picture-text .pb-image__wrapper {
+    position: relative;
+    overflow: clip;
     flex: 1 1 auto;
+    min-block-size: var(--pb-px320);
   }
 
   .paragraphs-bundles.pb-sl-two-col--picture-text .pb-image__wrapper :is(.apex-field, .media, .field__item, picture, div) {
@@ -1131,9 +1140,15 @@
   }
 
   .paragraphs-bundles.pb-sl-two-col--picture-text .pb-image__wrapper img {
+    position: absolute;
+    inset: 0;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--picture-text .pb-col-right :is(.pb-simple__inner, .pb-content__full) {
+    justify-content: center;
   }
 }
 
@@ -1429,6 +1444,15 @@
   margin-block-end: 0;
 }
 
+/* Sign-up, wide screens: the offer sits in the middle of its box, so a long form beside it (a full contact form with a
+   captcha) leaves even space above and below the offer instead of one empty block under it (apex.test
+   /patterns/two-columns/signup, 2026-12-12: 62px of offer at the top of a 606px box). */
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-two-col--signup .pb-col-left .pb-simple__inner > .pb-content__full {
+    justify-content: center;
+  }
+}
+
 /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
@@ -1518,5 +1542,31 @@
 
   .paragraphs-bundles.pb-sl-two-col .pb-simple__inner {
     break-inside: avoid;
+  }
+}
+
+/* Media row, wide screens: the text sets the row height and the picture fills it, so a short text never sits beside a
+   tall picture (same method as picture-text and faq-photo). */
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-two-col--media-row :is(.pb-image, .pb-image__inner, .pb-image__wrapper) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--media-row .pb-image__wrapper {
+    position: relative;
+    overflow: clip;
+    min-block-size: var(--pb-px320);
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--media-row .pb-image__wrapper :is(.apex-field, .media, .field__item, picture) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--media-row .pb-image__wrapper img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
   }
 }

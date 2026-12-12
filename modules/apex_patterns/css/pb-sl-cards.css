@@ -1707,3 +1707,30 @@
     background: none;
   }
 }
+
+/* Pair, feature-wide, spotlight and spread, wide screens: the card text sets the height and the picture fills it,
+   so a short text never sits beside a tall picture. The text is centred against the picture. */
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-cards:is(.pb-sl-cards--pair, .pb-sl-cards--feature-wide, .pb-sl-cards--spotlight, .pb-sl-cards--spread) .pb-card-image-section .pb-card__image :is(a.pb-ui-link, .apex-field--items-stacked) {
+    flex: 1 1 auto;
+  }
+
+  .paragraphs-bundles.pb-sl-cards:is(.pb-sl-cards--pair, .pb-sl-cards--feature-wide, .pb-sl-cards--spotlight, .pb-sl-cards--spread) .pb-card-image-section .pb-card__image .media {
+    position: relative;
+    overflow: clip;
+    block-size: 100%;
+    min-block-size: var(--pb-px320);
+  }
+
+  .paragraphs-bundles.pb-sl-cards:is(.pb-sl-cards--pair, .pb-sl-cards--feature-wide, .pb-sl-cards--spotlight, .pb-sl-cards--spread) .pb-card-image-section .pb-card__image .media img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .paragraphs-bundles.pb-sl-cards:is(.pb-sl-cards--pair, .pb-sl-cards--feature-wide, .pb-sl-cards--spotlight, .pb-sl-cards--spread) .pb-card-text-section > .pb-ui-inner {
+    justify-content: center;
+  }
+}

@@ -1177,9 +1177,20 @@
   }
 }
 
+/* Wide screens: a lower picture and the words centred against it, so a short slide text does not sit at the top of a
+   tall 4:3 picture with an empty band under it (apex.test /patterns/slideshow/slide-index, 2026-12-12: picture 665px
+   beside 337px of text, now 574px with the text centred). */
 @media (min-width: 62rem) {
   .paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-slideshow__slide-inner .pb-col-left {
     align-self: center;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-slideshow__slide img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-slideshow__slide-inner .pb-col-left .pb-content__full {
+    justify-content: center;
   }
 }
 

@@ -271,6 +271,20 @@
   .paragraphs-bundles.pb-sl-listing--gazette .views-row:nth-child(3) {
     padding-block-start: 0;
   }
+
+  /* Beside a lead story two rows tall, a side story with only its date and title left most of its cell empty
+     (apex.test /patterns/views/gazette, 2026-12-12: 303px cells holding 96px). Each side story shows its first
+     lines of summary, and the lead picture is lower. */
+  .paragraphs-bundles.pb-sl-listing--gazette .views-row:not(:first-child) .views-field-apex-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+  }
+
+  .paragraphs-bundles.pb-sl-listing--gazette .views-row:first-child .views-field-apex-featured-image img {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

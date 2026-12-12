@@ -1746,3 +1746,29 @@
     display: none;
   }
 }
+
+/* Picture tabs and contents tabs, wide screens: the panel text sets the height and the picture fills it, so a short
+   panel never sits beside a tall picture. */
+@media (min-width: 62rem) {
+  .paragraphs-bundles:is(.pb-sl-tabs--image, .pb-sl-tabs--contents) :is(.pb-image, .pb-image__inner, .pb-image__wrapper) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles:is(.pb-sl-tabs--image, .pb-sl-tabs--contents) .pb-image__wrapper {
+    position: relative;
+    overflow: clip;
+    min-block-size: var(--pb-px320);
+  }
+
+  .paragraphs-bundles:is(.pb-sl-tabs--image, .pb-sl-tabs--contents) .pb-image__wrapper :is(.apex-field, .media, .field__item, picture) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles:is(.pb-sl-tabs--image, .pb-sl-tabs--contents) .pb-image__wrapper img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
