@@ -92,6 +92,11 @@ final class WidthReadsRenderedThemeTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->skipUnlessApexThemeAvailable();
+    // The rendered theme is an APEX sub-theme, a separate project the
+    // pipeline does not install; without its schema the test cannot run.
+    if (!$this->container->get('extension.list.theme')->exists(self::RENDERED_THEME)) {
+      $this->markTestSkipped(self::RENDERED_THEME . ' is not available on this site.');
+    }
     $this->installEntitySchema('user');
     $this->installEntitySchema('node');
     $this->installEntitySchema('apex_node_width');

@@ -216,14 +216,13 @@ trait ApexTableFixtureTrait {
         'name' => 'APEX table raw',
         'filters' => [],
       ])->save();
-      user_role_grant_permissions(
-        'anonymous',
-        ['use text format ' . self::RAW_FORMAT],
-      );
-      user_role_grant_permissions(
-        'authenticated',
-        ['use text format ' . self::RAW_FORMAT],
-      );
+      foreach (['anonymous', 'authenticated'] as $role_id) {
+        $this->container->get('entity_type.manager')
+          ->getStorage('user_role')
+          ->load($role_id)
+          ->grantPermission('use text format ' . self::RAW_FORMAT)
+          ->save();
+      }
     }
 
     return self::RAW_FORMAT;

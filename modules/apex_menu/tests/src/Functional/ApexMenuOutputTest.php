@@ -799,7 +799,10 @@ final class ApexMenuOutputTest extends ApexThemeBrowserTestBase {
     self::assertStringNotContainsString('Sibling one', $text);
 
     // Not <front>: in this fixture it is /user/login, the 'Level one' link.
-    $this->drupalGet('filter/tips');
+    // A path with no route: it sits outside every branch of the fixture tree
+    // (core's /filter/tips was used before; its controller is deprecated).
+    $this->drupalGet('apex-menu-outside-the-branch');
+    $this->assertSession()->statusCodeEquals(404);
     self::assertFalse($this->menuBlockIsPresent(), 'A level-2 menu rendered on a page outside its branch.');
   }
 

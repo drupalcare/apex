@@ -9,6 +9,7 @@ use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\Core\Extension\Exception\UnknownExtensionException;
 use Drupal\Core\Extension\ThemeHandlerInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 
 /**
@@ -207,11 +208,30 @@ final class ThemeSettingsHelper implements ThemeSettingsHelperInterface {
     // system_region_list() caught `UnknownExtensionException` and returned `[]`
     // (`core/modules/system/system.module:343-346`), while `getTheme()` throws.
     try {
-      return $this->themeHandler->getTheme($themeName)->listVisibleRegions();
+      $extension = $this->themeHandler->getTheme($themeName);
     }
     catch (UnknownExtensionException) {
       return [];
     }
+    // Drupal 11.4+ returns a Theme, which lists its own regions.
+    // @phpstan-ignore function.alreadyNarrowedType (true on 11.4+, not 11.3)
+    if (is_callable([$extension, 'listVisibleRegions'])) {
+      return $extension->listVisibleRegions();
+    }
+    // Drupal 11.3 returns a plain Extension and has no Theme class. Same
+    // result as 11.3's system_region_list($themeName, REGIONS_VISIBLE)
+    // (11.3.x core/modules/system/system.module:309-328). Keep in step with
+    // RegionBlockStatusService::listVisibleRegions() in the apex module.
+    // @phpstan-ignore deadCode.unreachable (reached on Drupal 11.3)
+    $hidden = array_flip($extension->info['regions_hidden'] ?? []);
+    $regions = [];
+    foreach ($extension->info['regions'] ?? [] as $name => $label) {
+      if (!isset($hidden[$name])) {
+        // phpcs:ignore Drupal.Semantics.FunctionT.NotLiteralString
+        $regions[$name] = new TranslatableMarkup($label);
+      }
+    }
+    return $regions;
   }
 
   /**

@@ -20,6 +20,9 @@ namespace Drupal\Tests\apex\Traits;
  * construction. The flag is harmless on a tree that holds no symlink, so it
  * is applied everywhere and never decided per scanner.
  *
+ * It also never enters a Drupal root or a Composer vendor directory found
+ * inside the walked tree: drupal.org CI builds both inside the checkout.
+ *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 trait SourceTreeWalkerTrait {
@@ -47,8 +50,19 @@ trait SourceTreeWalkerTrait {
       \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS,
     );
 
+    // drupal.org CI builds the site inside the project checkout: `web/`
+    // (a Drupal root, holding a second copy of this project under
+    // modules/custom) and `vendor/`. Neither is this project's source, so a
+    // scanner never descends into them, whatever filter it passes.
+    $own = static function (\SplFileInfo $file, string $key, \RecursiveDirectoryIterator $iterator) use ($filter): bool {
+      if ($file->isDir() && (is_file($file->getPathname() . '/core/lib/Drupal.php') || is_file($file->getPathname() . '/autoload.php'))) {
+        return FALSE;
+      }
+      return $filter === NULL || $filter($file, $key, $iterator);
+    };
+
     return new \RecursiveIteratorIterator(
-      $filter === NULL ? $directories : new \RecursiveCallbackFilterIterator($directories, $filter),
+      new \RecursiveCallbackFilterIterator($directories, $own),
       $mode,
     );
   }

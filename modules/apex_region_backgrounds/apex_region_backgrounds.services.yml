@@ -42,6 +42,9 @@ services:
       # form bound cannot end up stricter than the schema. See
       # docs/planning/FORM-SCHEMA-BOUND-DRIFT-PLAN.md.
       - '@apex.form.schema_bound_resolver'
+      # Core 11.5 and later only; null on 11.3 and 11.4, which keep the
+      # legacy upload function.
+      - '@?Drupal\file\Upload\ManagedFileElementHelper'
 
   # Event subscriber — appends the "Backgrounds" vertical tab
   # into each of the 19 region accordions.

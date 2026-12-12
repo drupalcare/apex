@@ -29,3 +29,42 @@
 
 # search_api: its own deprecated classes, loaded by its own code.
 %is deprecated in search_api:8\.x-1\.%
+
+# ai: its function-call plugins do not yet declare execute(?object $object).
+%The "Drupal\\ai\\Plugin\\AiFunctionCall\\[A-Za-z]+::execute\(\)" method will require a new "object\|null \$object" argument%
+%^ai_assistant_api_requirements without a #\[LegacyRequirementsHook\] attribute%
+%Using @Block annotation for plugin with ID ai_deepchat_block%
+
+# field_group: drupal_static() in its own field info.
+%Calling drupal_static\(\) with "field_group_field_info_max_weight"%
+
+# metatag and schema_metatag: annotation discovery and requirements hook.
+%Using @MetatagTag annotation for plugin with ID schema_%
+%Not supporting attribute discovery in Drupal\\schema_metatag\\%
+%^metatag_requirements without a #\[LegacyRequirementsHook\] attribute%
+
+# ai: the chatbot block still uses the @Block annotation.
+%Using @Block annotation for plugin with ID ai_chatbot_block%
+
+# link_attributes: its widget still uses the @FieldWidget annotation.
+%Using @FieldWidget annotation for plugin with ID link_attributes%
+
+# paragraphs: its own summary template uses the spaceless filter.
+%Twig Filter "spaceless" is deprecated in [^ ]*/modules/contrib/paragraphs/templates/%
+
+# paragraphs_bundles: its libraries still set weights on CSS files. This
+# project's own libraries carry none (apex.libraries.yml); load order here goes
+# through `apex_weight`, which ApexHooks::cssAlter() applies.
+%Setting a custom weight for CSS files is deprecated%
+
+# Core 11.5 marks these themes and modules deprecated (node/3223395); the
+# tests install them as the admin theme or for its toolbar and search, the
+# setups APEX must keep working with until core removes them.
+%^The (theme|module) '(claro|olivero|toolbar|search|history)' is deprecated\.%
+
+# Core and contributed code, not this project (no call in apex): the text
+# format element's tips, and transaction commits in paragraphs_bundles and
+# search_api_db.
+%_filter_tips\(\) is deprecated in drupal:11\.4\.0%
+%The \$long argument to _filter_tips\(\) is deprecated%
+%Database commit by letting a Transaction object go out of scope is deprecated%

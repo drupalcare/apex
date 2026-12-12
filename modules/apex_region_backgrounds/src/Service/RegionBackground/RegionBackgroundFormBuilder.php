@@ -15,6 +15,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\StringTranslation\TranslationInterface;
+use Drupal\file\Upload\ManagedFileElementHelper;
 
 /**
  * Builds the per-region Backgrounds tab form fields.
@@ -79,6 +80,9 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
    *   Derives this form's bounds from the config schema that owns them, so a
    *   form bound cannot end up stricter than the schema. Nullable so a builder
    *   constructed without the container still works; that path gets no bound.
+   * @param \Drupal\file\Upload\ManagedFileElementHelper|null $managedFileElementHelper
+   *   Core 11.5's upload saver; NULL on 11.3 and 11.4, where it does not exist
+   *   and the legacy function is called instead.
    */
   public function __construct(
     TranslationInterface $stringTranslation,
@@ -87,6 +91,7 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
     private readonly ThemeSettingsProvider $themeSettingsProvider,
     private readonly ColorFieldBuilderInterface $colorFieldBuilder,
     private readonly ?SchemaBoundResolverInterface $schemaBoundResolver = NULL,
+    private readonly ?ManagedFileElementHelper $managedFileElementHelper = NULL,
   ) {
     $this->setStringTranslation($stringTranslation);
   }
@@ -407,16 +412,26 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
           . 'x' . self::MAX_IMAGE_DIMENSION,
       ],
     ];
-    // Core 11.5 moved this to a service and deprecated the function, which is
-    // removed in 13.0 (https://www.drupal.org/node/3382414). This module
-    // supports ^11.3, where ManagedFileElementHelper does not exist, so the
-    // plain call stays until the 11.3 and 11.4 support is dropped. Its
-    // deprecation is ignored in phpstan-ignores.neon (unmatched before 11.5).
-    $file = _file_save_upload_from_form(
-      $element,
-      $formState,
-      0,
-    );
+    // Core 11.5 moved this to the ManagedFileElementHelper service and
+    // deprecated the function, which is removed in 13.0
+    // (https://www.drupal.org/node/3382414). This module supports ^11.3,
+    // where that service does not exist, so the function stays as the
+    // fallback until 11.3 and 11.4 support is dropped. Its deprecation is
+    // ignored in phpstan-ignores.neon (unmatched before 11.5).
+    if ($this->managedFileElementHelper !== NULL) {
+      $file = $this->managedFileElementHelper->saveFileUploads(
+        $element,
+        $formState,
+        0,
+      );
+    }
+    else {
+      $file = _file_save_upload_from_form(
+        $element,
+        $formState,
+        0,
+      );
+    }
     if (!$file) {
       return;
     }

@@ -22,7 +22,7 @@ final class PatternLibraryGroupTitleTest extends ApexThemeBrowserTestBase {
    *
    * @var list<string>
    */
-  protected static $modules = ['apex_patterns', 'toolbar'];
+  protected static $modules = ['apex_patterns'];
 
   /**
    * Every group's page title is its own name; the index stays generic.

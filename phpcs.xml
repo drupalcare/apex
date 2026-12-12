@@ -204,6 +204,8 @@
 
   <!-- Exclude common directories -->
   <exclude-pattern>*/vendor/*</exclude-pattern>
+  <!-- drupal.org CI builds the Drupal site in web/ inside the checkout; it is not this project's source. Relative to this ruleset, so a module installed under a site's web/ is unaffected. -->
+  <exclude-pattern type="relative">^web/</exclude-pattern>
   <exclude-pattern>*/node_modules/*</exclude-pattern>
   <exclude-pattern>*/.git/*</exclude-pattern>
   <exclude-pattern>*.min.js</exclude-pattern>

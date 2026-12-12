@@ -268,7 +268,10 @@ final class NoStaticServiceCallSniffTest extends UnitTestCase {
     // report.
     $command = sprintf(
       'cd %s && %s --standard=%s '
-      . '--sniffs=Apex.Objects.NoStaticServiceCall --report=csv --no-colors %s',
+      . '--sniffs=Apex.Objects.NoStaticServiceCall --report=csv --no-colors '
+      // drupal.org CI builds web/ and vendor/ inside the checkout; neither is
+      // this project's code.
+      . '--ignore=*/web/*,*/vendor/*,*/node_modules/* %s',
       escapeshellarg($runner['cwd']),
       escapeshellarg($runner['binary']),
       escapeshellarg($ruleset),
