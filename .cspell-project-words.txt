@@ -500,3 +500,5 @@ wght
 wordmark
 xxlg
 ymid
+expando
+worktree
