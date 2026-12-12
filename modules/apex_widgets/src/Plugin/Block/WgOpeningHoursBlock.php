@@ -365,7 +365,7 @@ final class WgOpeningHoursBlock extends BlockBase implements ContainerFactoryPlu
   }
 
   /**
-   * The week as rows of days and hours, equal neighbouring days joined.
+   * The week as rows of days and hours, equal neighboring days joined.
    *
    * @param \Drupal\apex_widgets\OpeningHours\WeeklySchedule $schedule
    *   The schedule.

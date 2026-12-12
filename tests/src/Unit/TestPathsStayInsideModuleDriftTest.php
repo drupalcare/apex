@@ -157,15 +157,15 @@ final class TestPathsStayInsideModuleDriftTest extends TestCase {
       'dirname of a method returning the module' => [
         $sub,
         '<?php class P {'
-        . ' private function moduleRoot(): string { return dirname(__DIR__, 3); }'
-        . ' private function root(): string { return dirname($this->moduleRoot(), 4); } }',
+          . ' private function moduleRoot(): string { return dirname(__DIR__, 3); }'
+          . ' private function root(): string { return dirname($this->moduleRoot(), 4); } }',
         1,
       ],
       'dirname of a static method returning the module' => [
         $unit,
         '<?php class P {'
-        . ' private static function m(): string { return dirname(__DIR__, 3); }'
-        . ' public function t(): void { $a = dirname(self::m(), 2); } }',
+          . ' private static function m(): string { return dirname(__DIR__, 3); }'
+          . ' public function t(): void { $a = dirname(self::m(), 2); } }',
         1,
       ],
       'dirname of an unknown path is not graded' => [$unit, '<?php $a = dirname($file, 9);', 0],

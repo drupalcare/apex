@@ -68,7 +68,7 @@ final class ApexThreeColumnLayout extends ApexLayoutBase {
       '#title' => $this->t('Column widths'),
       '#description' => $this->t('Choose the column widths for this layout.'),
       '#default_value' => $configuration['column_widths']
-      ?? self::DEFAULT_WIDTH,
+        ?? self::DEFAULT_WIDTH,
       '#options' => self::WIDTH_OPTIONS,
       '#weight' => 5,
     ];

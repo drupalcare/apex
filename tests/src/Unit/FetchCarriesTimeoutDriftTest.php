@@ -109,15 +109,15 @@ final class FetchCarriesTimeoutDriftTest extends TestCase {
   public function testDetectorSeparatesTimedFromUntimedSignals(): void {
     $planted = [
       'bare controller signal' => "const controller = new AbortController();\n"
-      . "fetch(url, { signal: controller.signal });",
+        . "fetch(url, { signal: controller.signal });",
       'controller signal beside a timed helper' => "function make(){const c = new "
-      . "AbortController();return {c, signal: AbortSignal.any([c.signal, "
-      . "AbortSignal.timeout(MS)])};}\nconst { c, signal } = make();\n"
-      . "fetch(u, { signal: c.signal });",
+        . "AbortController();return {c, signal: AbortSignal.any([c.signal, "
+        . "AbortSignal.timeout(MS)])};}\nconst { c, signal } = make();\n"
+        . "fetch(u, { signal: c.signal });",
       'no signal at all' => "fetch(url, { credentials: 'same-origin' });",
       'no options' => 'fetch(url);',
       'untimed helper' => "const make = () => new AbortController().signal;\n"
-      . "fetch(url, {\n  signal: make(),\n});",
+        . "fetch(url, {\n  signal: make(),\n});",
     ];
     foreach ($planted as $label => $source) {
       self::assertNotSame(
@@ -129,13 +129,13 @@ final class FetchCarriesTimeoutDriftTest extends TestCase {
 
     $correct = [
       'inline any + timeout' => "fetch(url, {\n  signal: AbortSignal.any([c.signal, "
-      . "AbortSignal.timeout(MS)]),\n});",
+        . "AbortSignal.timeout(MS)]),\n});",
       'helper call' => "const withTimeout = (s) =>\n  AbortSignal.any([s, "
-      . "AbortSignal.timeout(MS)]);\nfetch(url, { signal: withTimeout(p.signal) });",
+        . "AbortSignal.timeout(MS)]);\nfetch(url, { signal: withTimeout(p.signal) });",
       'destructured from a helper' => "function make() {\n  const c = new "
-      . "AbortController();\n  return { c, signal: AbortSignal.any([c.signal, "
-      . "AbortSignal.timeout(MS)]) };\n}\nconst { c, signal } = make();\n"
-      . "fetch(url, {\n  method: 'GET',\n  signal,\n});",
+        . "AbortController();\n  return { c, signal: AbortSignal.any([c.signal, "
+        . "AbortSignal.timeout(MS)]) };\n}\nconst { c, signal } = make();\n"
+        . "fetch(url, {\n  method: 'GET',\n  signal,\n});",
       'commented fetch' => "// fetch(url) in a comment.\n * fetch(url) in a docblock.",
     ];
     foreach ($correct as $label => $source) {

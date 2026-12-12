@@ -554,13 +554,13 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
     $assert = $this->assertSession();
     $expected = [
       'form__border_width_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_BORDER_WIDTH,
+        FormElementsFormBuilderInterface::DEFAULT_BORDER_WIDTH,
       'form__border_radius_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_BORDER_RADIUS,
+        FormElementsFormBuilderInterface::DEFAULT_BORDER_RADIUS,
       'form__padding_inline_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_PADDING_X,
+        FormElementsFormBuilderInterface::DEFAULT_PADDING_X,
       'form__padding_block_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_PADDING_Y,
+        FormElementsFormBuilderInterface::DEFAULT_PADDING_Y,
     ];
 
     foreach ($expected as $field => $constant) {

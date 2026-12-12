@@ -158,9 +158,9 @@ final class PatternAvailabilityTest extends TestCase {
                   'min' => 1,
                   'max' => 2,
                   'sequence' => [
-                  ['bundle' => 'image_bundle'],
-                  ['bundle' => 'simple_bundle'],
-                  ['bundle' => 'image_bundle'],
+                    ['bundle' => 'image_bundle'],
+                    ['bundle' => 'simple_bundle'],
+                    ['bundle' => 'image_bundle'],
                   ],
                 ],
               ],

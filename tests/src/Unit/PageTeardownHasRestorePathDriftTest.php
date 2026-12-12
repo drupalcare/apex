@@ -121,10 +121,10 @@ final class PageTeardownHasRestorePathDriftTest extends TestCase {
       'pagehide alone' => "window.addEventListener('pagehide', () => { s.cleanup(); });",
       'pagehide, pageshow without persisted' => "window.addEventListener('pagehide', a);\nwindow.addEventListener('pageshow', b);",
       'the C6 code as it was' => "if (window.addEventListener) {\n"
-      . "  window.addEventListener('beforeunload', () => {\n"
-      . "    Drupal.apexMenu.menuState.cleanup();\n  });\n"
-      . "  window.addEventListener('pagehide', () => {\n"
-      . "    Drupal.apexMenu.menuState.cleanup();\n  });\n}",
+        . "  window.addEventListener('beforeunload', () => {\n"
+        . "    Drupal.apexMenu.menuState.cleanup();\n  });\n"
+        . "  window.addEventListener('pagehide', () => {\n"
+        . "    Drupal.apexMenu.menuState.cleanup();\n  });\n}",
     ];
     foreach ($planted as $label => $source) {
       self::assertNotSame(
@@ -136,7 +136,7 @@ final class PageTeardownHasRestorePathDriftTest extends TestCase {
 
     $correct = [
       'pagehide with persisted pageshow' => "window.addEventListener('pagehide', a);\n"
-      . "window.addEventListener(\n  'pageshow',\n  (event) => { if (event.persisted) { reset(); } },\n);",
+        . "window.addEventListener(\n  'pageshow',\n  (event) => { if (event.persisted) { reset(); } },\n);",
       'pageshow only' => "window.addEventListener('pageshow', (event) => { if (event.persisted) { r(); } });",
       'commented out' => "// window.addEventListener('beforeunload', cleanup);",
       'docblock' => " * Calls window.addEventListener('pagehide', cleanup) on unload.",

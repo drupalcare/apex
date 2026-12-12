@@ -53,7 +53,7 @@ final class ProjectIdentityDriftTest extends TestCase {
    */
   private const NOT_A_SUPPORT_FLOOR = [
     'All module hooks use Drupal 11.1+' =>
-    'core history: OOP hooks arrived in 11.1 and stay arrived in 11.3',
+      'core history: OOP hooks arrived in 11.1 and stay arrived in 11.3',
   ];
 
   /**

@@ -111,7 +111,7 @@ final class NoGlobalStyleFieldTest extends TestCase {
    * @param list<array<string, mixed>> $shapes
    *   The shapes.
    * @param list<string> $found
-   *   One line per offence.
+   *   One line per offense.
    */
   private function walkShapes(array $shapes, array &$found): void {
     foreach ($shapes as $shape) {
@@ -131,7 +131,7 @@ final class NoGlobalStyleFieldTest extends TestCase {
    * @param string $id
    *   The pattern id.
    * @param list<string> $found
-   *   One line per offence.
+   *   One line per offense.
    */
   private function walk(array $node, string $id, array &$found): void {
     foreach (array_keys($node['set'] ?? []) as $key) {

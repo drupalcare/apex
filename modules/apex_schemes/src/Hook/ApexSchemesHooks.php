@@ -232,7 +232,7 @@ final class ApexSchemesHooks {
     $libraries[substr($qualifiedName, strlen('apex_schemes/'))] = [
       'css' => [
         'theme' => [
-          $cssUri => ['weight' => 998],
+          $cssUri => ['apex_weight' => 998],
         ],
       ],
       'dependencies' => ['apex_theme/global'],

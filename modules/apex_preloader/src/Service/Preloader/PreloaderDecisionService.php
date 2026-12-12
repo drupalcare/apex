@@ -192,7 +192,7 @@ final class PreloaderDecisionService implements PreloaderDecisionServiceInterfac
       // requires, so a forgotten setting cannot hold every visitor behind a
       // 30s overlay.
       'force_show_30s_on' => (bool) $settings->get('preloader__force_show_30s_on')
-      && $this->currentUser->hasPermission('administer themes'),
+        && $this->currentUser->hasPermission('administer themes'),
       'hide_on' => $this->sanitizeHideOn($settings->get('preloader__hide_on')),
     ];
 

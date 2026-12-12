@@ -47,7 +47,7 @@ final class OverlayLoginBlockFormTest extends ApexThemeBrowserTestBase {
   /**
    * The theme file that re-declares this plugin's defaults.
    */
-  private const THEME_BLOCK_FILE = 'themes/apex_theme/config/optional/block.block.apex_theme_loginoverlay.yml';
+  private const THEME_BLOCK_FILE = 'config/optional/block.block.apex_theme_loginoverlay.yml';
 
   /**
    * Every configurable setting, paired with the vertical tab it belongs to.
@@ -131,7 +131,7 @@ final class OverlayLoginBlockFormTest extends ApexThemeBrowserTestBase {
    */
   public function testTheThemeShipsASecondCopyOfEveryBlockDefault(): void {
     $shipped = Yaml::decode(
-      (string) file_get_contents($this->root . '/' . self::THEME_BLOCK_FILE),
+      (string) file_get_contents($this->root . '/' . $this->container->get('extension.list.theme')->getPath('apex_theme') . '/' . self::THEME_BLOCK_FILE),
     )['settings'] ?? [];
 
     $defaults = $this->pluginDefaults();
@@ -332,8 +332,9 @@ final class OverlayLoginBlockFormTest extends ApexThemeBrowserTestBase {
    */
   public function testTheSchemaDeclaresTheSameBoundsAsTheForm(): void {
     $schema = Yaml::decode((string) file_get_contents(
-      $this->root
-      . '/modules/apex/modules/apex_overlay_login/config/schema/apex_overlay_login.schema.yml',
+      $this->root . '/'
+      . $this->container->get('extension.list.module')->getPath('apex_overlay_login')
+      . '/config/schema/apex_overlay_login.schema.yml',
     ));
     $mapping = $schema['block.settings.apex_overlay_login']['mapping'];
 
@@ -342,7 +343,7 @@ final class OverlayLoginBlockFormTest extends ApexThemeBrowserTestBase {
     // Pairs rather than a keyed map, for the reason FIELDS gives.
     $bounded = [
       ['animation_duration', 'behavior_settings'],
-        ['overlay_opacity', 'advanced_settings'],
+      ['overlay_opacity', 'advanced_settings'],
       ['panel_max_width', 'advanced_settings'],
     ];
 

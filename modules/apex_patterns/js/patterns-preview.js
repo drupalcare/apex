@@ -239,7 +239,8 @@
         if (Math.abs(step) < 2) {
           return;
         }
-        sameSteps = step > 0 && Math.abs(step - lastStep) < 2 ? sameSteps + 1 : 0;
+        sameSteps =
+          step > 0 && Math.abs(step - lastStep) < 2 ? sameSteps + 1 : 0;
         lastStep = step;
         if (sameSteps >= SAME_STEP_LIMIT) {
           stopHeight();

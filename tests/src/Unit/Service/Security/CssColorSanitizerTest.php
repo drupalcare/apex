@@ -494,7 +494,7 @@ class CssColorSanitizerTest extends TestCase {
   }
 
   /**
-   * Tests each blocked pattern is rejected inside a whitelisted shape.
+   * Tests each blocked pattern is rejected inside an allowed-list shape.
    *
    * Every value here is a balanced call to an allowed color function, so the
    * format check alone would accept it; only the one pattern or character

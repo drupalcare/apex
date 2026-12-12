@@ -91,7 +91,7 @@ final class LayoutFormBuilder implements LayoutFormBuilderInterface {
       '#title' => $this->t('Mobile Layout Order'),
       '#description' => $this->t('Choose how the main content and sidebars should be ordered on mobile devices.'),
       '#default_value' => $defaultValue
-      ?? LayoutOptionsProviderInterface::DEFAULT_MOBILE_ORDER,
+        ?? LayoutOptionsProviderInterface::DEFAULT_MOBILE_ORDER,
       '#options' => $this->optionsProvider->getMobileLayoutOptions(),
     ];
   }

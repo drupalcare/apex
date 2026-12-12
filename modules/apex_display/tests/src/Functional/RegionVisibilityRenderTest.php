@@ -454,8 +454,10 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
 
     $this->setDisplaySettings([['display__file_extensions_on', TRUE]]);
     $this->drupalGet($this->otherPage);
+    // The install path differs by site (modules/apex or modules/contrib/apex),
+    // so the expectation comes from the extension list.
     $this->assertSame(
-      '/modules/apex/modules/apex_display',
+      '/' . $this->container->get('extension.list.module')->getPath('apex_display'),
       $this->getDrupalSettings()['apex_display']['modulePath'],
     );
   }

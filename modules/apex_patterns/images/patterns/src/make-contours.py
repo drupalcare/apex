@@ -52,7 +52,7 @@ def height(x: float, y: float) -> float:
     wobble = 1 + 0.16 * math.sin(3 * angle + phase) + 0.08 * math.sin(5 * angle + 2 * phase)
     d = math.hypot(x - cx, y - cy) / (reach * wobble)
     h += a * max(0.0, 1 - d)
-  # A gentle ripple so no two neighbouring lines are exact copies.
+  # A gentle ripple so no two neighboring lines are exact copies.
   h += 0.02 * math.sin(x / 53.0 + y / 97.0) * math.cos(y / 41.0)
   return h
 

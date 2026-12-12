@@ -117,7 +117,6 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
       $library['css']['base'][$fontData['google_url']] = [
         'type' => 'external',
         'minified' => TRUE,
-        'weight' => -200,
         'attributes' => [
           'crossorigin' => 'anonymous',
         ],
@@ -126,9 +125,7 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
     else {
       // Local loading: font-face CSS.
       $fontFaceCss = $assetsPath . '/font-face/google-font-' . $fontId . '.css';
-      $library['css']['base'][$fontFaceCss] = [
-        'weight' => -200,
-      ];
+      $library['css']['base'][$fontFaceCss] = [];
     }
 
     // The page title ships no application CSS: reusing the site-name files
@@ -141,7 +138,7 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
     // Application CSS loads in 'theme' category with weight 999 to load LAST.
     $applicationCss = $assetsPath . '/css/' . $cssSubfolder . '/apex-' . $fontId . '.css';
     $library['css']['theme'][$applicationCss] = [
-      'weight' => 999,
+      'apex_weight' => 999,
     ];
 
     return $library;
@@ -160,9 +157,7 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
       return [
         'css' => [
           'base' => [
-            $this->getAssetsPath() . '/' . $versionData['local_css'] => [
-              'weight' => -200,
-            ],
+            $this->getAssetsPath() . '/' . $versionData['local_css'] => [],
           ],
         ],
       ];
@@ -178,7 +173,6 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
           $versionData['cdn_css'] => [
             'type' => 'external',
             'minified' => TRUE,
-            'weight' => -200,
             'attributes' => $attributes,
           ],
         ],
@@ -199,9 +193,7 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
       return [
         'css' => [
           'base' => [
-            $this->getAssetsPath() . '/' . $styleData['local_css'] => [
-              'weight' => -200,
-            ],
+            $this->getAssetsPath() . '/' . $styleData['local_css'] => [],
           ],
         ],
       ];
@@ -216,7 +208,6 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
           $styleData['cdn_css'] => [
             'type' => 'external',
             'minified' => TRUE,
-            'weight' => -200,
             'attributes' => ['crossorigin' => 'anonymous'],
           ],
         ],

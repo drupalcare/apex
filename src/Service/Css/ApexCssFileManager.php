@@ -131,7 +131,7 @@ final class ApexCssFileManager implements ApexCssFileManagerInterface {
     }
 
     unset($libraries[$library]['css']['theme'][$placeholder]);
-    $libraries[$library]['css']['theme'][$uri] = ['weight' => $weight];
+    $libraries[$library]['css']['theme'][$uri] = ['apex_weight' => $weight];
   }
 
   /**

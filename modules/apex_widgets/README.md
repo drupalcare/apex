@@ -228,7 +228,7 @@ a display:
   and a path on this site starting with `/`. The block expires at the next
   change of state or the next midnight, whichever is first.
 - *Week*: the hours as a description list in the order of the site's first
-  day of the week, neighbouring days with the same hours joined ("Tuesday
+  day of the week, neighboring days with the same hours joined ("Tuesday
   to Thursday"), then the notes. Cached until the hours change.
 Both displays read the same settings, so they cannot disagree. The block's
 title is its heading. A block has no CSS Classes field: give the wrapper a

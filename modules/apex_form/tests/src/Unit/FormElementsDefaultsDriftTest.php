@@ -44,23 +44,23 @@ final class FormElementsDefaultsDriftTest extends UnitTestCase {
   private static function canonicalDefaults(): array {
     return [
       'form__border_width_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_BORDER_WIDTH,
+        FormElementsFormBuilderInterface::DEFAULT_BORDER_WIDTH,
       'form__border_width_unit' =>
-      FormElementsFormBuilderInterface::DEFAULT_BORDER_WIDTH_UNIT,
+        FormElementsFormBuilderInterface::DEFAULT_BORDER_WIDTH_UNIT,
       'form__border_style' =>
-      FormElementsFormBuilderInterface::DEFAULT_BORDER_STYLE,
+        FormElementsFormBuilderInterface::DEFAULT_BORDER_STYLE,
       'form__border_radius_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_BORDER_RADIUS,
+        FormElementsFormBuilderInterface::DEFAULT_BORDER_RADIUS,
       'form__border_radius_unit' =>
-      FormElementsFormBuilderInterface::DEFAULT_BORDER_RADIUS_UNIT,
+        FormElementsFormBuilderInterface::DEFAULT_BORDER_RADIUS_UNIT,
       'form__padding_inline_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_PADDING_X,
+        FormElementsFormBuilderInterface::DEFAULT_PADDING_X,
       'form__padding_inline_unit' =>
-      FormElementsFormBuilderInterface::DEFAULT_PADDING_X_UNIT,
+        FormElementsFormBuilderInterface::DEFAULT_PADDING_X_UNIT,
       'form__padding_block_value' =>
-      FormElementsFormBuilderInterface::DEFAULT_PADDING_Y,
+        FormElementsFormBuilderInterface::DEFAULT_PADDING_Y,
       'form__padding_block_unit' =>
-      FormElementsFormBuilderInterface::DEFAULT_PADDING_Y_UNIT,
+        FormElementsFormBuilderInterface::DEFAULT_PADDING_Y_UNIT,
     ];
   }
 

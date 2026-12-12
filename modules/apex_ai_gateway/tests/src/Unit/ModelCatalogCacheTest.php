@@ -11,7 +11,8 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Logger\LoggerChannelInterface;
 use Drupal\Tests\UnitTestCase;
 use GuzzleHttp\ClientInterface;
-use GuzzleHttp\Exception\TransferException;
+use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Psr7\Request;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use Psr\Http\Message\ResponseInterface;
@@ -211,7 +212,7 @@ final class ModelCatalogCacheTest extends UnitTestCase {
   public function testATransportFailureStillFallsBack(): void {
     $client = $this->createMock(ClientInterface::class);
     $client->method('request')
-      ->willThrowException(new TransferException('Connection refused'));
+      ->willThrowException(new ConnectException('Connection refused', new Request('GET', 'https://api.anthropic.com/v1/models')));
 
     $recorded = [];
     $options = $this->catalog($client, 'sk-real-key', $recorded)

@@ -253,7 +253,7 @@ final class WgPrefixDriftTest extends TestCase {
       'css with a consumed class and a decimal' => [
         'css/x.css',
         "@layer apex.components {\n/* .not-a-selector */\n"
-        . ".apex-wg-x .apex-icon { opacity: 0.5; }\n}\n",
+          . ".apex-wg-x .apex-icon { opacity: 0.5; }\n}\n",
       ],
     ];
   }

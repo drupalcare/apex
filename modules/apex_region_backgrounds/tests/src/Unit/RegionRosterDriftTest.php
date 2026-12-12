@@ -42,11 +42,11 @@ final class RegionRosterDriftTest extends UnitTestCase {
    */
   private const FORMER_ROSTER_COPIES = [
     'Drupal\apex_region_backgrounds\EventSubscriber\ThemeSettingsSubscriber'
-    => 'REGION_IDS',
+      => 'REGION_IDS',
     'Drupal\apex_region_backgrounds\Feature\ApexRegionBackgroundsFeatureProvider'
-    => 'REGION_IDS',
+      => 'REGION_IDS',
     'Drupal\apex_region_backgrounds\Hook\ApexRegionBackgroundsConfigSchema'
-    => 'REGION_IDS',
+      => 'REGION_IDS',
   ];
 
   /**

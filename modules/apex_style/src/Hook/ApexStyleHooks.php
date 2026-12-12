@@ -105,8 +105,8 @@ final class ApexStyleHooks {
           // Move to 'theme' category with weight 900 for proper override.
           unset($libraries[$libraryName]['css'][$category][$file]);
           $libraries[$libraryName]['css']['theme'][$file] = is_array($options)
-            ? array_merge($options, ['weight' => 900])
-            : ['weight' => 900];
+            ? array_merge(array_diff_key($options, ['weight' => TRUE]), ['apex_weight' => 900])
+            : ['apex_weight' => 900];
         }
 
         // Remove empty category.
@@ -139,7 +139,7 @@ final class ApexStyleHooks {
       $libraries['header-layout-' . $name] = [
         'css' => [
           'theme' => [
-            'css/header/layout-' . $name . '.css' => ['weight' => 950],
+            'css/header/layout-' . $name . '.css' => ['apex_weight' => 950],
           ],
         ],
       ];

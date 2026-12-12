@@ -140,7 +140,7 @@
 
 /* ==========================================================================
    The badge keeps its own text colour in every state (2026-10-24).
-   apex_menu and the theme recolour every span inside a hovered or open menu
+   apex_menu and the theme recolor every span inside a hovered or open menu
    link (e.g. apex-menu-mega.css `... :is(a, button):is(:hover, :focus-visible)
    span`, 0,4,3), which took the badge too: dark hover text on the badge's dark
    ground, ~1.2:1. Every badge type and style in badge.css now sets its text

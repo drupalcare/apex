@@ -20,6 +20,9 @@ include:
       - '/includes/include.drupalci.workflows.yml'
 
 variables:
+  # Deprecations raised by contributed modules the tests install are listed
+  # in .deprecation-ignore.txt; our own still fail the job.
+  SYMFONY_DEPRECATIONS_HELPER: 'ignoreFile=$CI_PROJECT_DIR/.deprecation-ignore.txt'
   # Both ends of `core_version_requirement: ^11.3 || ^12` get exercised. The
   # template resolves the versions from its own central variables, so none
   # appears here.
@@ -100,3 +103,15 @@ variables:
   ################################################################################
   _PHPCS_ALLOW_FAILURE: '0'
   _PHPSTAN_ALLOW_FAILURE: '0'
+
+################################################################################
+# PHPUnit runs in four parallel jobs. One job ran past the 30-minute limit
+# (pipeline 1094711: 168 of about 770 test classes finished). Core's
+# run-tests.sh splits the classes across the jobs itself (WorkAllocator,
+# 1-based index, as GitLab's CI_NODE_INDEX). The "max PHP version", "previous
+# minor" and "next minor" variants extend this job, so they split the same way.
+################################################################################
+phpunit:
+  parallel: 4
+  variables:
+    _RUNTESTS_EXTRA: '--ci-parallel-node-total ${CI_NODE_TOTAL} --ci-parallel-node-index ${CI_NODE_INDEX}'

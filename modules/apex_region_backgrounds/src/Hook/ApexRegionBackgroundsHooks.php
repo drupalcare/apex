@@ -108,7 +108,7 @@ final class ApexRegionBackgroundsHooks {
     $cacheMetadata = new CacheableMetadata();
     $cacheMetadata->addCacheTags([
       'config:' . $this->themeDetection->getActiveThemeName()
-      . '.settings',
+        . '.settings',
     ]);
     $cacheMetadata->addCacheContexts(['theme']);
     CacheableMetadata::createFromRenderArray($attachments)

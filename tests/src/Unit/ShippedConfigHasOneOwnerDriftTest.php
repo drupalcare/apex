@@ -59,14 +59,14 @@ final class ShippedConfigHasOneOwnerDriftTest extends TestCase {
     'apex.regions.yml' => 'modules/apex/config/install/apex.regions.yml',
     // A sub-module.
     'apex_ai_gateway.settings.yml' =>
-    'modules/apex/modules/apex_ai_gateway/config/install/apex_ai_gateway.settings.yml',
+      'modules/apex/modules/apex_ai_gateway/config/install/apex_ai_gateway.settings.yml',
     // A theme.
     'block.block.apex_theme_content.yml' =>
-    'themes/apex_theme/config/optional/block.block.apex_theme_content.yml',
+      'themes/apex_theme/config/optional/block.block.apex_theme_content.yml',
     // The starter subtheme nested inside apex_theme.
     'apex_theme_subtheme.settings.yml' =>
-    'themes/apex_theme/apex_theme_subtheme/config/install/'
-    . 'apex_theme_subtheme.settings.yml',
+      'themes/apex_theme/apex_theme_subtheme/config/install/'
+        . 'apex_theme_subtheme.settings.yml',
   ];
 
   /**

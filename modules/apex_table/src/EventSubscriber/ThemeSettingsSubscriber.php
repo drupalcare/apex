@@ -272,7 +272,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       ),
       '#options' => $this->getStyleOptions(),
       '#default_value' => $this->setting('table__style_value', $themeName)
-      ?? ApexTableDefaults::STYLE,
+        ?? ApexTableDefaults::STYLE,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
     $container['style_padding_row']['table__padding_value'] = [
@@ -289,7 +289,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       ),
       '#options' => $this->getPaddingOptions(),
       '#default_value' => $this->setting('table__padding_value', $themeName)
-      ?? ApexTableDefaults::PADDING,
+        ?? ApexTableDefaults::PADDING,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
 
@@ -333,7 +333,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#title' => $this->t('Responsive horizontal scroll'),
       '#description' => $this->t('Wraps tables in a scrollable container so wide tables can be scrolled horizontally on small screens instead of breaking the page layout. Applies to Views and system tables only — content tables (CKEditor HTML) cannot be wrapped because their markup is raw HTML inside text fields.'),
       '#default_value' => $this->setting('table__responsive_on', $themeName)
-      ?? ApexTableDefaults::RESPONSIVE,
+        ?? ApexTableDefaults::RESPONSIVE,
       '#weight' => 7,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
@@ -363,7 +363,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#title' => $this->t('Override global style for system tables'),
       '#description' => $this->t('When enabled, system tables use their own style, padding, and color settings instead of global. Values are copied from global on first enable. Unchecking and saving resets all overrides.'),
       '#default_value' => $this->setting('table__system_override_on', $themeName)
-      ?? ApexTableDefaults::OVERRIDE,
+        ?? ApexTableDefaults::OVERRIDE,
       '#weight' => 0,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
@@ -471,7 +471,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#title' => $this->t('Override global style for content tables'),
       '#description' => $this->t('When enabled, tables inside text fields (CKEditor content) use their own style, padding, and color settings instead of global. Values are copied from global on first enable. Unchecking and saving resets all overrides. Responsive scroll is not available for content tables because their markup is raw HTML inside text fields.'),
       '#default_value' => $this->setting('table__content_override_on', $themeName)
-      ?? ApexTableDefaults::OVERRIDE,
+        ?? ApexTableDefaults::OVERRIDE,
       '#weight' => 0,
       '#attributes' => ['data-module' => 'apex_table'],
     ];

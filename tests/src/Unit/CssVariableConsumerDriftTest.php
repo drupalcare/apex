@@ -87,7 +87,7 @@ final class CssVariableConsumerDriftTest extends TestCase {
    */
   private const EXEMPT = [
     '--apex-region-border' => 'RegionStyle.php:211 appends it '
-    . 'unconditionally, and its value carries a nested var() fallback.',
+      . 'unconditionally, and its value carries a nested var() fallback.',
     '--base-border-radius' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
     '--color-absolutezero' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
     '--color-focus' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',

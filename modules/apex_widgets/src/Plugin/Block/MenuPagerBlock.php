@@ -39,7 +39,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class MenuPagerBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
   /**
-   * Finds the neighbouring links.
+   * Finds the neighboring links.
    *
    * Plugin service properties are protected and writable, never readonly
    * (DependencySerializationTrait, docs/requirements/php.md).

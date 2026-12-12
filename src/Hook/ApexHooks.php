@@ -158,6 +158,18 @@ final class ApexHooks {
    */
   #[Hook('css_alter')]
   public function cssAlter(array &$css): void {
+    // Libraries APEX builds in code (hook_library_info_build()) give a load
+    // order as `apex_weight` rather than `weight`: core deprecates file
+    // weights in library definitions (Drupal 11.5, node/3467489) but still
+    // sorts by the weight an asset carries here. Added on top of the CSS
+    // category weight, as core did; negative values are ignored, as in 11.5.
+    foreach ($css as $key => $item) {
+      if (isset($item['apex_weight']) && is_numeric($item['apex_weight'])) {
+        $css[$key]['weight'] = ($item['weight'] ?? 0) + max(0, (int) $item['apex_weight']);
+        unset($css[$key]['apex_weight']);
+      }
+    }
+
     if (!$this->themeDetection->isApexTheme()) {
       return;
     }

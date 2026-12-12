@@ -342,7 +342,7 @@ final class OverlaySearchSettingsFormTest extends ApexThemeBrowserTestBase {
 
     $this->submitForm([
       'overlay_search__trigger_svg' =>
-      '<svg onload="alert(1)"><script>alert(2)</script></svg>',
+        '<svg onload="alert(1)"><script>alert(2)</script></svg>',
     ], 'Save configuration');
 
     $this->assertSame(

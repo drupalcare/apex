@@ -38,9 +38,9 @@ final class ContainerQueryNameDriftTest extends TestCase {
    */
   private const ALLOWED = [
     'themes/apex_theme/css/base/contrib-overrides.css' => 'The Views grid '
-    . 'collapse queries the nearest container of any name, so a grid placed '
-    . 'outside every APEX container still collapses; the reason is written '
-    . 'above the two rules.',
+      . 'collapse queries the nearest container of any name, so a grid placed '
+      . 'outside every APEX container still collapses; the reason is written '
+      . 'above the two rules.',
   ];
 
   /**

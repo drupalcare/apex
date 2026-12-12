@@ -12,7 +12,7 @@ field_name: wg_content_quote_role
 entity_type: paragraph
 bundle: wg_quote_bundle
 label: Role
-description: 'Optional. Their job and organisation.'
+description: 'Optional. Their job and organization.'
 required: false
 translatable: true
 default_value: {  }

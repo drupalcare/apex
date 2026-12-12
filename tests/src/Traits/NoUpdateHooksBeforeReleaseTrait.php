@@ -35,9 +35,12 @@ trait NoUpdateHooksBeforeReleaseTrait {
       . '|\w+_removed_post_updates|\w+_post_update_\w+)\s*\(/m';
     $found = [];
 
+    // On drupal.org CI the site is built inside the project directory
+    // (<project>/web, with core and contrib), so that tree is skipped too.
+    $site = $root . DIRECTORY_SEPARATOR . 'web';
     $iterator = self::sourceTreeWalker(
       $root,
-      static fn (\SplFileInfo $file): bool => !in_array(
+      static fn (\SplFileInfo $file): bool => $file->getPathname() !== $site && !in_array(
         $file->getFilename(),
         ['node_modules', 'vendor', '.git'],
         TRUE,

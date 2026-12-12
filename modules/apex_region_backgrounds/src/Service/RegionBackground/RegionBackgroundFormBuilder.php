@@ -404,7 +404,7 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
       'FileIsImage' => [],
       'FileImageDimensions' => [
         'maxDimensions' => self::MAX_IMAGE_DIMENSION
-        . 'x' . self::MAX_IMAGE_DIMENSION,
+          . 'x' . self::MAX_IMAGE_DIMENSION,
       ],
     ];
     // Core 11.5 moved this to a service and deprecated the function, which is

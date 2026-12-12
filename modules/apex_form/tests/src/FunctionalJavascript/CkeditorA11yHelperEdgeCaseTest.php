@@ -241,7 +241,7 @@ final class CkeditorA11yHelperEdgeCaseTest extends ApexThemeWebDriverTestBase {
     $this->putData(1, $notes);
     $sentBody = (string) $this->getSession()->evaluateScript($this->editorExpr(0) . '.getData()');
     $sentNotes = (string) $this->getSession()->evaluateScript($this->editorExpr(1) . '.getData()');
-    $this->assertSame($body, $sentBody, 'The editor normalised the typed body (control for the byte comparison).');
+    $this->assertSame($body, $sentBody, 'The editor normalized the typed body (control for the byte comparison).');
     $this->assertSame($notes, $sentNotes);
     $this->waitForCount(0, 3);
     $this->waitForCount(1, 1);
@@ -293,7 +293,7 @@ final class CkeditorA11yHelperEdgeCaseTest extends ApexThemeWebDriverTestBase {
   }
 
   /**
-   * Waits for a number of initialised editors.
+   * Waits for a number of initialized editors.
    */
   private function waitForEditors(int $count): void {
     $this->assertTrue($this->getSession()->wait(10000, "document.querySelectorAll('.ck-editor__main > .ck-editor__editable').length === $count && Array.from(document.querySelectorAll('.ck-editor__main > .ck-editor__editable')).every((e) => e.ckeditorInstance && e.ckeditorInstance.state === 'ready')"), "Expected $count ready editors.");

@@ -75,7 +75,9 @@
               return;
             }
             const line = Math.min(window.innerHeight * 0.3, 160);
-            const tops = pairs.map((pair) => pair.target.getBoundingClientRect().top);
+            const tops = pairs.map(
+              (pair) => pair.target.getBoundingClientRect().top,
+            );
             let index = -1;
             tops.forEach((top, i) => {
               if (top <= line) {
@@ -89,7 +91,8 @@
               index = pairs.length - 1;
             }
             pairs.forEach((pair, i) => {
-              const current = index >= 0 && Math.abs(tops[i] - tops[index]) <= 8;
+              const current =
+                index >= 0 && Math.abs(tops[i] - tops[index]) <= 8;
               if (current) {
                 pair.link.setAttribute('aria-current', 'location');
               } else {

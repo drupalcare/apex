@@ -236,7 +236,7 @@ final class DimensionValueValidatorTest extends TestCase {
       '#parents' => ['panel_value'],
       '#title' => 'Value',
       DimensionValueValidator::RANGE_PROPERTY => $range
-      ?? DimensionFieldRange::fromPx(self::MIN_PX, self::MAX_PX),
+        ?? DimensionFieldRange::fromPx(self::MIN_PX, self::MAX_PX),
       DimensionValueValidator::UNIT_KEY_PROPERTY => 'panel_unit',
     ];
     if ($allowZero) {

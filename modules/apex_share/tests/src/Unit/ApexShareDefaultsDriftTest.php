@@ -56,7 +56,7 @@ final class ApexShareDefaultsDriftTest extends UnitTestCase {
       'share__scroll_toggle_on' => ApexShareDefaults::SCROLL_TOGGLE_ON,
       'share__float_visible_count' => ApexShareDefaults::FLOAT_VISIBLE_COUNT,
       'share__float_breakpoint_value'
-      => ApexShareDefaults::FLOAT_BREAKPOINT_VALUE,
+        => ApexShareDefaults::FLOAT_BREAKPOINT_VALUE,
       'share__float_breakpoint_on' => ApexShareDefaults::FLOAT_BREAKPOINT_ON,
     ];
 

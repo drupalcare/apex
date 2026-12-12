@@ -99,8 +99,8 @@ final class ApexTableHooks {
         foreach ($libraries[$libraryName]['css'][$category] as $file => $options) {
           unset($libraries[$libraryName]['css'][$category][$file]);
           $libraries[$libraryName]['css']['theme'][$file] = is_array($options)
-            ? array_merge($options, ['weight' => 900])
-            : ['weight' => 900];
+            ? array_merge(array_diff_key($options, ['weight' => TRUE]), ['apex_weight' => 900])
+            : ['apex_weight' => 900];
         }
 
         if (empty($libraries[$libraryName]['css'][$category])) {

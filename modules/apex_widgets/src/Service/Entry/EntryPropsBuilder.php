@@ -13,7 +13,7 @@ use Drupal\Core\Url;
 /**
  * Re-checks each entry's link at render time and groups entries by letter.
  *
- * Defence at the trust boundary that matters, the `href`: the save-time
+ * Defense at the trust boundary that matters, the `href`: the save-time
  * constraint (wg_entry_link) is skipped by any save that does not call
  * validate(), so the URL policy is applied again here and a failing link
  * renders as plain text. Site paths and content references go through

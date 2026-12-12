@@ -78,9 +78,9 @@ final class ParentNamesNoSubModuleDriftTest extends TestCase {
     'modules/apex/src/Event/ApexThemeSettingsEvents.php' => [
       'apex_theme_settings',
       'Event NAMES in a contract the parent owns. The strings are namespaced '
-      . 'to the sub-module that dispatches them '
-      . '(ApexThemeSettingsFormAlterHooks), and the parent neither loads nor '
-      . 'calls anything from it -- rule 24 puts contracts in the parent.',
+        . 'to the sub-module that dispatches them '
+        . '(ApexThemeSettingsFormAlterHooks), and the parent neither loads nor '
+        . 'calls anything from it -- rule 24 puts contracts in the parent.',
     ],
   ];
 

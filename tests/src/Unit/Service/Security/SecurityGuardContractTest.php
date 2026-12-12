@@ -94,22 +94,16 @@ final class SecurityGuardContractTest extends UnitTestCase {
    */
   private function invokers(): array {
     $log = new NullLogger();
+    $units = ['px', 'rem'];
+    $styles = ['solid', 'dashed'];
 
     return [
-      'CssClassValidator' => static fn (mixed $v): string
-      => (new CssClassValidator($log))->sanitize((string) $v),
-      'CssColorSanitizer' => static fn (mixed $v): string
-      => (string) ((new CssColorSanitizer())->sanitize((string) $v) ?? ''),
-      'CssDimensionSanitizer' => static fn (mixed $v): string
-      => (new CssDimensionSanitizer($log))
-        ->sanitizeLength($v, ['px', 'rem'], 0.0, 100.0, '1px'),
-      'CssKeywordSanitizer' => static fn (mixed $v): string
-      => (new CssKeywordSanitizer())
-        ->sanitize($v, ['solid', 'dashed'], 'solid'),
-      'CssUrlEscaper' => static fn (mixed $v): string
-      => (new CssUrlEscaper())->escape((string) $v),
-      'SvgSanitizer' => static fn (mixed $v): string
-      => (new SvgSanitizer($log))->sanitize((string) $v),
+      'CssClassValidator' => static fn (mixed $v): string => (new CssClassValidator($log))->sanitize((string) $v),
+      'CssColorSanitizer' => static fn (mixed $v): string => (string) ((new CssColorSanitizer())->sanitize((string) $v) ?? ''),
+      'CssDimensionSanitizer' => static fn (mixed $v): string => (new CssDimensionSanitizer($log))->sanitizeLength($v, $units, 0.0, 100.0, '1px'),
+      'CssKeywordSanitizer' => static fn (mixed $v): string => (new CssKeywordSanitizer())->sanitize($v, $styles, 'solid'),
+      'CssUrlEscaper' => static fn (mixed $v): string => (new CssUrlEscaper())->escape((string) $v),
+      'SvgSanitizer' => static fn (mixed $v): string => (new SvgSanitizer($log))->sanitize((string) $v),
     ];
   }
 
@@ -241,7 +235,7 @@ final class SecurityGuardContractTest extends UnitTestCase {
       'svg' => [
         'SvgSanitizer',
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
-        . '<path d="M4 4h16v16H4z"/></svg>',
+          . '<path d="M4 4h16v16H4z"/></svg>',
       ],
     ];
   }

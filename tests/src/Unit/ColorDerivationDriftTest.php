@@ -55,10 +55,10 @@ final class ColorDerivationDriftTest extends TestCase {
    */
   private const ALLOWED = [
     'themes/apex_theme/css/base/apex-variables-regions.css' => 'Duo mode '
-    . 'darkens each shell with oklch(from ...) by a fixed 4% lightness, so the '
-    . 'outer layer is the same perceptual step darker on any hue; '
-    . 'color-mix(in srgb, ..., black) cannot do that. The reason is written '
-    . 'above the rule.',
+      . 'darkens each shell with oklch(from ...) by a fixed 4% lightness, so the '
+      . 'outer layer is the same perceptual step darker on any hue; '
+      . 'color-mix(in srgb, ..., black) cannot do that. The reason is written '
+      . 'above the rule.',
   ];
 
   /**

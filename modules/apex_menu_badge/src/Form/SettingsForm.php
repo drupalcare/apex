@@ -91,7 +91,7 @@ final class SettingsForm extends ConfigFormBase {
       '#title' => $this->t('Enable automatic badges'),
       '#description' => $this->t('Automatically show "New" or "Updated" badges on menu items that link to recent content.'),
       '#default_value' => $config->get('enable_auto_badges')
-      ?? MenuBadgeDefaults::ENABLE_AUTO_BADGES,
+        ?? MenuBadgeDefaults::ENABLE_AUTO_BADGES,
     ];
 
     $form['auto_badges']['new_content_days'] = [
@@ -99,7 +99,7 @@ final class SettingsForm extends ConfigFormBase {
       '#title' => $this->t('Days content is considered "New"'),
       '#description' => $this->t('Content created within this many days will show a "New" badge.'),
       '#default_value' => $config->get('new_content_days')
-      ?? MenuBadgeDefaults::NEW_CONTENT_DAYS,
+        ?? MenuBadgeDefaults::NEW_CONTENT_DAYS,
       '#min' => 1,
       '#max' => 90,
       '#states' => [
@@ -114,7 +114,7 @@ final class SettingsForm extends ConfigFormBase {
       '#title' => $this->t('Days content is considered "Updated"'),
       '#description' => $this->t('Content updated within this many days will show an "Updated" badge (if not already showing "New").'),
       '#default_value' => $config->get('updated_content_days')
-      ?? MenuBadgeDefaults::UPDATED_CONTENT_DAYS,
+        ?? MenuBadgeDefaults::UPDATED_CONTENT_DAYS,
       '#min' => 1,
       '#max' => 30,
       '#states' => [
@@ -133,7 +133,7 @@ final class SettingsForm extends ConfigFormBase {
         'auto' => $this->t('Automatic badges override manual'),
       ],
       '#default_value' => $config->get('auto_badge_priority')
-      ?? MenuBadgeDefaults::AUTO_BADGE_PRIORITY,
+        ?? MenuBadgeDefaults::AUTO_BADGE_PRIORITY,
       '#states' => [
         'visible' => [
           self::TOGGLE_SELECTOR => ['checked' => TRUE],

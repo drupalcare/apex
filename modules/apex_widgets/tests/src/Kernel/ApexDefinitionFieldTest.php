@@ -69,12 +69,12 @@ final class ApexDefinitionFieldTest extends KernelTestBase {
   public function testMainPropertyIsTheTerm(): void {
     EntityTest::create([
       'wg_test_rows' => [
-      ['term' => 'Founded', 'description' => '1998'],
+        ['term' => 'Founded', 'description' => '1998'],
       ],
     ])->save();
     EntityTest::create([
       'wg_test_rows' => [
-      ['term' => 'Offices', 'description' => '14'],
+        ['term' => 'Offices', 'description' => '14'],
       ],
     ])->save();
 
@@ -93,9 +93,9 @@ final class ApexDefinitionFieldTest extends KernelTestBase {
   public function testBothHalvesAreRequired(): void {
     $entity = EntityTest::create([
       'wg_test_rows' => [
-      ['term' => 'Founded'],
-      ['description' => 'Orphan'],
-      ['term' => 'Offices', 'description' => '14'],
+        ['term' => 'Founded'],
+        ['description' => 'Orphan'],
+        ['term' => 'Offices', 'description' => '14'],
       ],
     ]);
     $paths = [];
@@ -144,8 +144,8 @@ final class ApexDefinitionFieldTest extends KernelTestBase {
 
     $entity = EntityTest::create([
       'wg_test_rows' => [
-      ['term' => 'Founded', 'description' => '1998'],
-      ['term' => 'Offices', 'description' => '14'],
+        ['term' => 'Founded', 'description' => '1998'],
+        ['term' => 'Offices', 'description' => '14'],
       ],
     ]);
     $build = $entity->get('wg_test_rows')->view([

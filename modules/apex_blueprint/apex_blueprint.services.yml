@@ -30,23 +30,6 @@ services:
       - [setStringTranslation, ['@string_translation']]
   Drupal\apex_blueprint\Service\Blueprint\RegionFeaturesInterface: '@apex_blueprint.region_features'
 
-  # Deprecated: the standalone-page plumbing moved to the APEX parent
-  # (apex.standalone_stylesheets, apex.standalone_document). These old ids
-  # forward to it for callers outside APEX; removed in the next major version.
-  apex_blueprint.stylesheets:
-    class: Drupal\apex_blueprint\Service\Blueprint\BlueprintStylesheets
-    arguments:
-      - '@apex.standalone_stylesheets'
-    deprecated: 'The "%service_id%" service is deprecated in apex:1.0.0 and is removed from apex:2.0.0. Use "apex.standalone_stylesheets" instead. See https://www.drupal.org/project/apex'
-  Drupal\apex_blueprint\Service\Blueprint\BlueprintStylesheetsInterface: '@apex_blueprint.stylesheets'
-
-  apex_blueprint.standalone_document:
-    class: Drupal\apex_blueprint\Service\Document\StandaloneDocument
-    arguments:
-      - '@apex.standalone_document'
-    deprecated: 'The "%service_id%" service is deprecated in apex:1.0.0 and is removed from apex:2.0.0. Use "apex.standalone_document" instead. See https://www.drupal.org/project/apex'
-  Drupal\apex_blueprint\Service\Document\StandaloneDocumentInterface: '@apex_blueprint.standalone_document'
-
   # The data behind the public blueprint page (/apex/blueprint). The layout
   # generator is optional: without apex_layout the site-wide breakpoint is used.
   apex_blueprint.model:

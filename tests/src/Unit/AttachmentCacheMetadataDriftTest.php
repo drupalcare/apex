@@ -84,17 +84,17 @@ final class AttachmentCacheMetadataDriftTest extends TestCase {
     // response is not cached render output.
     'Service/Insert/PatternInsertForm.php' => 'Ajax callback, copies attachments of a built form',
     'Hook/ApexBuilderCtHooks.php'
-    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+      => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
     'apex_builder_person/src/Hook/ApexBuilderPersonCtHooks.php'
-    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+      => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
     'apex_builder_case_study/src/Hook/ApexBuilderCaseStudyCtHooks.php'
-    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+      => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
     'apex_builder_service/src/Hook/ApexBuilderServiceCtHooks.php'
-    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+      => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
     'apex_builder_page/src/Hook/ApexBuilderPageCtHooks.php'
-    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+      => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
     'apex_builder_testimonial/src/Hook/ApexBuilderTestimonialCtHooks.php'
-    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+      => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
     // Plumbing: the caller applies metadata (call sites in the class
     // docblock table).
     'Service/Animation/AnimationAttacher.php' => 'caller applies metadata',
@@ -102,7 +102,7 @@ final class AttachmentCacheMetadataDriftTest extends TestCase {
     'Service/Injector/InjectorAttacher.php' => 'caller applies metadata',
     'Service/Color/RegionColorCssService.php' => 'caller applies metadata',
     'Service/RegionBackground/RegionBackgroundCssService.php'
-    => 'caller applies metadata',
+      => 'caller applies metadata',
     'Service/Css/ApexInlineCssInjector.php' => 'shared html_head helper',
     // Attach from something other than config, so there is no config to tag.
     'Hook/ApexHooks.php' => 'gates on active theme only, reads no config',

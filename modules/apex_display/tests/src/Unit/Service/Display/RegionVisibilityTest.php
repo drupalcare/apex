@@ -104,11 +104,11 @@ final class RegionVisibilityTest extends UnitTestCase {
   public function testMultipleGroupsHidden(): void {
     $this->settings = [
       'display__top_visibility'
-      => RegionVisibilityInterface::VISIBLE_HOME_ONLY,
+        => RegionVisibilityInterface::VISIBLE_HOME_ONLY,
       'display__footer_visibility'
-      => RegionVisibilityInterface::VISIBLE_HOME_ONLY,
+        => RegionVisibilityInterface::VISIBLE_HOME_ONLY,
       'display__highlight_visibility'
-      => RegionVisibilityInterface::VISIBLE_HOME_ONLY,
+        => RegionVisibilityInterface::VISIBLE_HOME_ONLY,
     ];
 
     $this->assertSame(

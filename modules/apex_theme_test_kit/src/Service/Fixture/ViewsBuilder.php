@@ -445,7 +445,7 @@ final class ViewsBuilder implements ViewsBuilderInterface {
                 'plugin_id' => 'text_custom',
                 'empty' => TRUE,
                 'content' => 'No results. This message is a theme scenario: '
-                . 'filter to something impossible to see it styled.',
+                  . 'filter to something impossible to see it styled.',
               ],
             ],
           ],

@@ -58,32 +58,32 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
     '--selectify-' => [
       'modules/apex/modules/apex_schemes/signature_schemes/*',
       'Signature schemes theme the maintainer\'s selectify contrib by '
-      . 'feeding the properties it reads.',
+        . 'feeding the properties it reads.',
     ],
     '--banner-' => [
       'modules/apex/css/integrations/cookies.css',
       'The Cookies module (cookiesjsr) reads its own variables; the '
-      . 'integration feeds them from the scheme.',
+        . 'integration feeds them from the scheme.',
     ],
     '--btn-' => [
       'modules/apex/css/integrations/cookies.css',
       'The Cookies module (cookiesjsr) reads its own variables; the '
-      . 'integration feeds them from the scheme.',
+        . 'integration feeds them from the scheme.',
     ],
     '--layer-' => [
       'modules/apex/css/integrations/cookies.css',
       'The Cookies module (cookiesjsr) reads its own variables; the '
-      . 'integration feeds them from the scheme.',
+        . 'integration feeds them from the scheme.',
     ],
     '--link-list-' => [
       'modules/apex/css/integrations/cookies.css',
       'The Cookies module (cookiesjsr) reads its own variables; the '
-      . 'integration feeds them from the scheme.',
+        . 'integration feeds them from the scheme.',
     ],
     '--switch-' => [
       'modules/apex/css/integrations/cookies.css',
       'The Cookies module (cookiesjsr) reads its own variables; the '
-      . 'integration feeds them from the scheme.',
+        . 'integration feeds them from the scheme.',
     ],
     '--pb-' => [
       [
@@ -91,13 +91,13 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
         'themes/*/css/pb/*.css',
       ],
       'Paragraphs Bundles\' channel, owned by that module and never renamed '
-      . 'here (CLAUDE.md rule 31). The pattern library restyles it in '
-      . 'apex_patterns and each sub-theme sets it in css/pb/.',
+        . 'here (CLAUDE.md rule 31). The pattern library restyles it in '
+        . 'apex_patterns and each sub-theme sets it in css/pb/.',
     ],
     '--ck-' => [
       'modules/apex/modules/apex_form/css/components/apex-form-ckeditor5.css',
       'CKEditor 5 reads its own public theming variables; apex_form feeds '
-      . 'them from the region tokens (CkeditorRegionPaletteDriftTest).',
+        . 'them from the region tokens (CkeditorRegionPaletteDriftTest).',
     ],
   ];
 

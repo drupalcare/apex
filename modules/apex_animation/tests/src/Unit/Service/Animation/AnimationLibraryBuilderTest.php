@@ -43,7 +43,7 @@ final class AnimationLibraryBuilderTest extends UnitTestCase {
       [
         'css' => [
           'component' => [
-            'assets/css/gradients/aurora-wave.css' => ['weight' => 101],
+            'assets/css/gradients/aurora-wave.css' => ['apex_weight' => 101],
           ],
         ],
         'dependencies' => ['apex_animation/text-animation-base'],
@@ -60,7 +60,7 @@ final class AnimationLibraryBuilderTest extends UnitTestCase {
       [
         'css' => [
           'component' => [
-            'assets/css/text-animation-base.css' => ['weight' => 100],
+            'assets/css/text-animation-base.css' => ['apex_weight' => 100],
           ],
         ],
       ],
@@ -76,7 +76,7 @@ final class AnimationLibraryBuilderTest extends UnitTestCase {
       [
         'css' => [
           'theme' => [
-            'assets/css/page-load.css' => ['weight' => 900],
+            'assets/css/page-load.css' => ['apex_weight' => 900],
           ],
         ],
       ],
@@ -98,7 +98,7 @@ final class AnimationLibraryBuilderTest extends UnitTestCase {
       [
         'css' => [
           'component' => [
-            'assets/css/region-border.css' => ['weight' => 100],
+            'assets/css/region-border.css' => ['apex_weight' => 100],
           ],
         ],
         'dependencies' => [

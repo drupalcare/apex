@@ -8,7 +8,7 @@
  * build injects them, e.g. core/assets/vendor/ckeditor5/block-quote/
  * block-quote.js; Drupal 12: ckeditor5.css). Un-layered author rules beat
  * every `@layer apex.*` rule at any specificity (CSS Cascade 5, "Cascade
- * Layers"), so inside the editor CKEditor's grey quote bar, bordered table,
+ * Layers"), so inside the editor CKEditor's gray quote bar, bordered table,
  * 4px hr and #353535 code block replaced apex_theme's styling, light
  * on dark on a dark scheme. A layered rule here
  * could never win; only an un-layered one can.

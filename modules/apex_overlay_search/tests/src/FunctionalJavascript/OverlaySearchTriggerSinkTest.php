@@ -97,9 +97,9 @@ final class OverlaySearchTriggerSinkTest extends ApexThemeWebDriverTestBase {
       [
         'overlay_search__trigger_svg',
         '<svg viewBox="0 0 13 13">'
-        . '<rect x="1" y="1" width="4" height="4" '
-        . 'onload="window.__apexPwned = true"></rect>'
-        . '<script>window.__apexPwned = true;</script></svg>',
+          . '<rect x="1" y="1" width="4" height="4" '
+          . 'onload="window.__apexPwned = true"></rect>'
+          . '<script>window.__apexPwned = true;</script></svg>',
       ],
     ]);
 

@@ -40,7 +40,7 @@ final class ApexCommentDefaultsDriftTest extends UnitTestCase {
       'comment__show_picture_on' => ApexCommentDefaults::SHOW_PICTURE_ON,
       'comment__show_permalink_on' => ApexCommentDefaults::SHOW_PERMALINK_ON,
       'comment__show_new_indicator_on'
-      => ApexCommentDefaults::SHOW_NEW_INDICATOR_ON,
+        => ApexCommentDefaults::SHOW_NEW_INDICATOR_ON,
       'comment__date_format' => ApexCommentDefaults::DATE_FORMAT,
       'comment__title_tag' => ApexCommentDefaults::TITLE_TAG,
     ];

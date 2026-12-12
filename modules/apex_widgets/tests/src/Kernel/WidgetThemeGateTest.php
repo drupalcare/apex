@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * under TRUE the library must be attached. Both renders must vary by the
  * `theme` cache context.
  *
- * The answer is stubbed: whether ThemeDetectionService recognises
+ * The answer is stubbed: whether ThemeDetectionService recognizes
  * apex_theme and its descendants is apex's own contract, tested there. What
  * this test owns is that the widget obeys the answer.
  *

@@ -102,7 +102,7 @@ final class ApexCssFileManagerRegistrationTest extends UnitTestCase {
     );
 
     $this->assertSame(
-      ['public://apex/region-colors.css' => ['weight' => 999]],
+      ['public://apex/region-colors.css' => ['apex_weight' => 999]],
       $libraries['region-colors']['css']['theme'],
     );
   }

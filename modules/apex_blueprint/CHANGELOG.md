@@ -12,11 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The selector Copy button uses the parent's shared copy routine
   (`apex/clipboard`) instead of its own copy.
 
-### Deprecated
+### Removed
 
 - `apex_blueprint.standalone_document` and `apex_blueprint.stylesheets` (and
-  their interfaces) forward to the APEX parent's `apex.standalone_document` and
-  `apex.standalone_stylesheets`; they are removed in the next major version.
+  their interfaces). Use the APEX parent's `apex.standalone_document` and
+  `apex.standalone_stylesheets`. No release ever shipped them as stable.
 
 _Pre-release alpha. Six runtime commits landed between the alpha tag and
 2026-08-23 without being logged._

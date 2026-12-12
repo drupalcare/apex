@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex_share\Functional;
 
 use Drupal\block\Entity\Block;
 use Drupal\Tests\apex\Functional\ApexThemeBrowserTestBase;
+use Drupal\views\Entity\View;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -85,6 +86,13 @@ final class ShareBarRenderTest extends ApexThemeBrowserTestBase {
     // call under test — an expectation must not be produced by the code it
     // checks.
     $this->nodeUrl = $this->baseUrl . '/node/' . $node->id();
+
+    // The /node listing: `frontpage` up to Drupal 11.4, `promoted_content`
+    // from 11.5, which ships it disabled.
+    foreach (['frontpage', 'promoted_content'] as $id) {
+      View::load($id)?->enable()->save();
+    }
+    \Drupal::service('router.builder')->rebuild();
 
     $this->block = $this->drupalPlaceBlock(
       'apex_share_bar',

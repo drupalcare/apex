@@ -441,7 +441,7 @@ final class LayoutSettingsFormTest extends ApexThemeBrowserTestBase {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       'layout__main_collapse_breakpoint'
-      => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 1,
+        => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 1,
     ], 'Save configuration');
 
     $this->assertSession()->statusMessageNotContains(

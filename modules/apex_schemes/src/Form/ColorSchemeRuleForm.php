@@ -242,7 +242,7 @@ final class ColorSchemeRuleForm extends EntityForm {
             '#type' => 'select',
             '#title' => $this->t('Theme'),
             '#options' => ['' => $this->t('- Any APEX theme -')]
-            + $this->getApexThemes(),
+              + $this->getApexThemes(),
             '#default_value' => $conditionPlugin->getConfiguration()['theme'] ?? '',
             '#description' => $this->t('Restrict this rule to one theme from the APEX theme family, or leave it on "Any APEX theme" to apply it to all of them.'),
           ];

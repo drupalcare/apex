@@ -399,11 +399,11 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_platform]' => 'custom',
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]'
-      => 'Our forum',
+        => 'Our forum',
       'settings[links_section][add_link][custom_settings][new_icon]'
-      => '<svg viewBox="0 0 10 10"><circle r="5"/></svg>',
+        => '<svg viewBox="0 0 10 10"><circle r="5"/></svg>',
       'settings[links_section][add_link][custom_settings][new_color]'
-      => '#abcdef',
+        => '#abcdef',
     ], 'Add Link');
 
     $rows = $this->getSession()->getPage()->findAll(
@@ -458,9 +458,9 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_platform]' => 'custom',
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]'
-      => 'Our forum',
+        => 'Our forum',
       'settings[links_section][add_link][custom_settings][new_color]'
-      => 'rebeccapurple',
+        => 'rebeccapurple',
     ];
     $this->submitForm($add, 'Add Link');
     $assert->pageTextContains('must be a six-digit hex color');
@@ -611,7 +611,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]' => 'Bad',
       'settings[links_section][add_link][custom_settings][new_icon]'
-      => '<svg onload="alert(1)"><script>alert(1)</script></svg>',
+        => '<svg onload="alert(1)"><script>alert(1)</script></svg>',
     ], 'Add Link');
 
     $this->submitForm([], 'Save block');
@@ -631,7 +631,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_platform]' => 'custom',
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]'
-      => 'Bob & Co',
+        => 'Bob & Co',
     ], 'Add Link');
     $this->submitForm([], 'Save block');
 
@@ -660,7 +660,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]' => 'Forum',
       'settings[links_section][add_link][custom_settings][new_icon]'
-      => '<svg viewBox="0 0 8 8" data-foo="1"><circle r="4"/></svg>',
+        => '<svg viewBox="0 0 8 8" data-foo="1"><circle r="4"/></svg>',
     ], 'Add Link');
     $this->submitForm([], 'Save block');
 

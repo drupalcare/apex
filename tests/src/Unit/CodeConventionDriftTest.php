@@ -49,19 +49,19 @@ final class CodeConventionDriftTest extends TestCase {
    */
   private const PROCEDURAL = [
     'apex_schemes_cache_flush' => 'hook_cache_flush wrapper needed during '
-    . 'cache-rebuild bootstrap (its docblock says so)',
+      . 'cache-rebuild bootstrap (its docblock says so)',
     'apex_color_cache_flush' => 'hook_cache_flush wrapper needed during '
-    . 'cache-rebuild bootstrap, guarded against a stale container',
+      . 'cache-rebuild bootstrap, guarded against a stale container',
     'apex_menu_icon_pending_data' => 'static storage shared by a submit '
-    . 'handler and a presave hook',
+      . 'handler and a presave hook',
     'apex_menu_badge_pending_data' => 'static storage shared by a submit '
-    . 'handler and a presave hook',
+      . 'handler and a presave hook',
     'apex_form_drop_default_msg_colors' => 'a submit callback (rule 34: '
-    . 'unset means omit) named for what it does',
+      . 'unset means omit) named for what it does',
     '_apex_block_form_entity_builder' => 'a block form #entity_builders '
-    . 'callback, the entity-builder form of a submit handler',
+      . 'callback, the entity-builder form of a submit handler',
     '_apex_schemes_clear_scheme_caches' => 'a helper called by a submit '
-    . 'handler that must itself stay procedural',
+      . 'handler that must itself stay procedural',
   ];
 
   /**

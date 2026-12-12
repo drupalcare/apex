@@ -1351,11 +1351,7 @@
       }
 
       // Second confirmation.
-      if (
-        !window.confirm(
-          Drupal.t('Confirm again: Wipe all region colors?'),
-        )
-      ) {
+      if (!window.confirm(Drupal.t('Confirm again: Wipe all region colors?'))) {
         return;
       }
 

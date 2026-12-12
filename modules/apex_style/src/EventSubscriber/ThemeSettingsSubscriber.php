@@ -527,7 +527,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         ],
       ],
       '#default_value' => $this->setting('style__duo_mode', $theme)
-      ?? ApexStyleDefaults::DUO_MODE,
+        ?? ApexStyleDefaults::DUO_MODE,
       '#weight' => 14,
       '#attributes' => ['data-module' => 'apex_style'],
     ]);

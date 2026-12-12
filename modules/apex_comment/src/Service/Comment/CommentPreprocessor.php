@@ -187,7 +187,7 @@ final class CommentPreprocessor implements CommentPreprocessorInterface {
       // would render permanently hidden, so emit nothing.
       'show_new_indicator' => $this->moduleHandler
         ->moduleExists(ApexCommentDefaults::NEW_INDICATOR_MODULE)
-      && $this->getBoolSetting(
+        && $this->getBoolSetting(
         'comment__show_new_indicator_on',
         $theme,
         ApexCommentDefaults::SHOW_NEW_INDICATOR_ON,

@@ -29,7 +29,7 @@ final class FontDataProvider implements FontDataProviderInterface {
    * FontTypographyBuilder writes the label into a CSS string
    * (`--apex-font-*:'<label>'`) without escaping, so a quote, brace or
    * semicolon would end the string or the rule. Labels come from the shipped
-   * YAML only, so this is hygiene at load time rather than a defence against
+   * YAML only, so this is hygiene at load time rather than a defense against
    * a user. FontLabelAllowlistDriftTest grades every shipped label against
    * it.
    */

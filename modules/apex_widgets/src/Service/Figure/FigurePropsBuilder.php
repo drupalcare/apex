@@ -11,7 +11,7 @@ use Drupal\apex_widgets\Service\Url\UrlPolicyInterface;
 /**
  * Re-checks a figure's source at render time and formats its date.
  *
- * Defence at the trust boundary that matters, the `href`: the save-time
+ * Defense at the trust boundary that matters, the `href`: the save-time
  * constraint (wg_figure_source) is skipped by any save that does not call
  * validate(), so the URL policy is applied again here and a failing URL
  * renders no link. The date is checked and shown by WidgetDate.

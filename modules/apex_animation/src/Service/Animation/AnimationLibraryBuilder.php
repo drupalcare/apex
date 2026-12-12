@@ -48,7 +48,7 @@ final class AnimationLibraryBuilder implements AnimationLibraryBuilderInterface 
       'css' => [
         'component' => [
           $assetsPath . '/css/gradients/' . $gradientId . '.css' => [
-            'weight' => 101,
+            'apex_weight' => 101,
           ],
         ],
       ],
@@ -68,7 +68,7 @@ final class AnimationLibraryBuilder implements AnimationLibraryBuilderInterface 
       'css' => [
         'component' => [
           $assetsPath . '/css/text-animation-base.css' => [
-            'weight' => 100,
+            'apex_weight' => 100,
           ],
         ],
       ],
@@ -85,7 +85,7 @@ final class AnimationLibraryBuilder implements AnimationLibraryBuilderInterface 
       'css' => [
         'component' => [
           $assetsPath . '/css/region-border.css' => [
-            'weight' => 100,
+            'apex_weight' => 100,
           ],
         ],
       ],
@@ -107,7 +107,7 @@ final class AnimationLibraryBuilder implements AnimationLibraryBuilderInterface 
       'css' => [
         'component' => [
           $assetsPath . '/css/region-hover.css' => [
-            'weight' => 100,
+            'apex_weight' => 100,
           ],
         ],
       ],
@@ -124,7 +124,7 @@ final class AnimationLibraryBuilder implements AnimationLibraryBuilderInterface 
       'css' => [
         'theme' => [
           $assetsPath . '/css/page-load.css' => [
-            'weight' => 900,
+            'apex_weight' => 900,
           ],
         ],
       ],
@@ -167,7 +167,7 @@ final class AnimationLibraryBuilder implements AnimationLibraryBuilderInterface 
       'css' => [
         'component' => [
           $assetsPath . '/css/view-transitions.css' => [
-            'weight' => 100,
+            'apex_weight' => 100,
           ],
         ],
       ],

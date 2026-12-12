@@ -256,7 +256,7 @@ final class LayoutRenderTest extends ApexThemeBrowserTestBase {
 
     $this->setValues([
       'layout__main_collapse_breakpoint'
-      => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 5000,
+        => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 5000,
     ]);
     $this->drupalGet($this->page);
     $this->assertSession()->elementAttributeContains(

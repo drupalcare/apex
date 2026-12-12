@@ -230,9 +230,9 @@ final class DetachRespectsFragmentContextDriftTest extends TestCase {
   public function testPlantedViolationsAreCaught(): void {
     $planted = [
       'unguarded abort' => "if (trigger === 'unload') {\n"
-      . "  once.remove('x', '.x', context);\n  controller.abort();\n}",
+        . "  once.remove('x', '.x', context);\n  controller.abort();\n}",
       'document listener' => "if (trigger !== 'unload') { return; }\n"
-      . "document.removeEventListener('keydown', onKey);",
+        . "document.removeEventListener('keydown', onKey);",
       'window listener' => "window.removeEventListener('resize', fn);",
       'unregister' => "Drupal.apexMenu.menuState.unregisterComponent('x');",
       'clear' => "inFlight.forEach((c) => c.abort());\ninFlight.clear();",
@@ -240,55 +240,55 @@ final class DetachRespectsFragmentContextDriftTest extends TestCase {
       'frame' => 'cancelAnimationFrame(frameId);',
       'weakmap' => 'handlers = new WeakMap();',
       'document inequality is not containment' => "if (trigger !== 'unload'"
-      . " || context !== document) {\n  return;\n}\n"
-      . "document.removeEventListener('keydown', onKey);",
+        . " || context !== document) {\n  return;\n}\n"
+        . "document.removeEventListener('keydown', onKey);",
       'unused once.remove result' => "once.remove('x', '.x', context);\n"
-      . "window.removeEventListener('resize', fn);",
+        . "window.removeEventListener('resize', fn);",
       'once.remove on document' => "once.remove('x', 'body', document);",
       'once.filter on document.body' => "once.filter('x', '.x', document.body);",
       'context-less once.filter' => "once.filter('x', '.menu button');",
       'context-less constant selector' => 'once.remove(\'x\', SELECTORS.ALL);',
       'document.body fallback root' => "const root = context.querySelector('.x')"
-      . "\n  ? context\n  : document.body;\nonce.remove('x', '.x', root);",
+        . "\n  ? context\n  : document.body;\nonce.remove('x', '.x', root);",
       'document fallback root' => 'const root = context || document;',
       'document.body ternary branch' => "const root = isPage ? document.body"
-      . " : context;\nonce.remove('x', '.x', root);",
+        . " : context;\nonce.remove('x', '.x', root);",
       'early return inside a closed sibling callback' => "items.forEach((i)"
-      . " => {\n  if (!context.contains(i)) {\n    return;\n  }\n  i.x();\n"
-      . "});\ncontroller.abort();",
+        . " => {\n  if (!context.contains(i)) {\n    return;\n  }\n  i.x();\n"
+        . "});\ncontroller.abort();",
       'negated containment header' => "if (!context.contains(el)) {\n"
-      . "  controller.abort();\n}",
+        . "  controller.abort();\n}",
       'negated containment group' => "if (!(context === el || context"
-      . ".contains(el))) {\n  controller.abort();\n}",
+        . ".contains(el))) {\n  controller.abort();\n}",
       'inverted containment early return' => "if (context.contains(el)) {\n"
-      . "  return;\n}\ncontroller.abort();",
+        . "  return;\n}\ncontroller.abort();",
       'empty once.remove result admits' => "const removed = once.remove('x',"
-      . " '.x', context);\nif (removed.length === 0) {\n"
-      . "  controller.abort();\n}",
+        . " '.x', context);\nif (removed.length === 0) {\n"
+        . "  controller.abort();\n}",
       'negated once.remove result admits' => "const removed = once.remove('x',"
-      . " '.x', context);\nif (!removed.length) {\n  controller.abort();\n}",
+        . " '.x', context);\nif (!removed.length) {\n  controller.abort();\n}",
       'non-empty once.remove result exits' => "const removed = once.remove("
-      . "'x', '.x', context);\nif (removed.length) {\n  return;\n}\n"
-      . 'controller.abort();',
+        . "'x', '.x', context);\nif (removed.length) {\n  return;\n}\n"
+        . 'controller.abort();',
       'unrelated empty length' => "if (errors.length === 0) {\n"
-      . "  window.removeEventListener('resize', fn);\n}",
+        . "  window.removeEventListener('resize', fn);\n}",
       'observer disconnect' => 'observer.disconnect();',
       'timeout' => 'clearTimeout(timer);',
       'document.body listener' => "document.body.removeEventListener('click',"
-      . ' fn);',
+        . ' fn);',
       'aliased document listener' => "const doc = document;\n"
-      . "doc.removeEventListener('keydown', fn);",
+        . "doc.removeEventListener('keydown', fn);",
       'negated chained once.remove length' => "if (!once.remove('x', '.x',"
-      . " context).length) {\n  controller.abort();\n}",
+        . " context).length) {\n  controller.abort();\n}",
       'empty chained once.remove length' => "if (once.remove('x', '.x',"
-      . " context).length === 0) {\n  controller.abort();\n}",
+        . " context).length === 0) {\n  controller.abort();\n}",
       'Yoda empty once.remove result admits' => "const removed = once.remove("
-      . "'x', '.x', context);\nif (0 === removed.length) {\n"
-      . "  controller.abort();\n}",
+        . "'x', '.x', context);\nif (0 === removed.length) {\n"
+        . "  controller.abort();\n}",
       'containment compared to false' => "if (context.contains(el) === false)"
-      . " {\n  controller.abort();\n}",
+        . " {\n  controller.abort();\n}",
       'conditional return inside the exit block' => "if (!context.contains("
-      . "el)) {\n  if (ready) return;\n}\ncontroller.abort();",
+        . "el)) {\n  if (ready) return;\n}\ncontroller.abort();",
     ];
 
     foreach ($planted as $label => $body) {
@@ -330,53 +330,53 @@ final class DetachRespectsFragmentContextDriftTest extends TestCase {
   public function testAcceptedGuardsClassifyCompliant(): void {
     $compliant = [
       'assigned once.remove length' => "const removed = once.remove('x', 'body',"
-      . " context);\nif (removed.length > 0) {\n  controller.abort();\n}",
+        . " context);\nif (removed.length > 0) {\n  controller.abort();\n}",
       'chained once.remove forEach' => "once.remove('x', '.x', context)"
-      . ".forEach((el) => {\n  el.state.controller.abort();\n"
-      . "  window.removeEventListener('scroll', el.handler);\n});",
+        . ".forEach((el) => {\n  el.state.controller.abort();\n"
+        . "  window.removeEventListener('scroll', el.handler);\n});",
       'assigned once.remove forEach' => "const bars = once.remove('x', '.x',"
-      . " context);\nbars.forEach((bar) => {\n"
-      . "  window.removeEventListener('scroll', bar.handler);\n});",
+        . " context);\nbars.forEach((bar) => {\n"
+        . "  window.removeEventListener('scroll', bar.handler);\n});",
       'containment header' => "if (context === el || context.contains(el)) {\n"
-      . "  window.removeEventListener('resize', fn);\n}",
+        . "  window.removeEventListener('resize', fn);\n}",
       'containment early return' => "handlers.forEach((h) => {\n"
-      . "  if (!h.elements.every((e) => context.contains(e))) {\n"
-      . "    return;\n  }\n  window.removeEventListener('scroll', h.fn);\n});",
+        . "  if (!h.elements.every((e) => context.contains(e))) {\n"
+        . "    return;\n  }\n  window.removeEventListener('scroll', h.fn);\n});",
       'last one out' => "registry.delete(el);\nif (registry.size === 0) {\n"
-      . "  window.removeEventListener('resize', fn);\n}",
+        . "  window.removeEventListener('resize', fn);\n}",
       'last one out by once.filter' => "once.remove('x', '.x', context);\n"
-      . "if (!once.filter('x', document.querySelectorAll('.x')).length) {\n"
-      . "  window.removeEventListener('resize', fn);\n}",
+        . "if (!once.filter('x', document.querySelectorAll('.x')).length) {\n"
+        . "  window.removeEventListener('resize', fn);\n}",
       'negated containment early return' => "if (!context.contains(el)) {\n"
-      . "  return;\n}\ncontroller.abort();",
+        . "  return;\n}\ncontroller.abort();",
       'empty once.remove result exits' => "const removed = once.remove('x',"
-      . " '.x', context);\nif (removed.length === 0) {\n  return;\n}\n"
-      . 'controller.abort();',
+        . " '.x', context);\nif (removed.length === 0) {\n  return;\n}\n"
+        . 'controller.abort();',
       'guarded observer and timeout' => "once.remove('x', '.x', context)"
-      . ".forEach((el) => {\n  el.observer.disconnect();\n"
-      . "  clearTimeout(el.timer);\n});",
+        . ".forEach((el) => {\n  el.observer.disconnect();\n"
+        . "  clearTimeout(el.timer);\n});",
       'containment beside another test' => "if (ready && context.contains(el)"
-      . ") {\n  controller.abort();\n}",
+        . ") {\n  controller.abort();\n}",
       'non-empty chained once.remove length' => "if (once.remove('x', '.x',"
-      . " context).length > 0) {\n  controller.abort();\n}",
+        . " context).length > 0) {\n  controller.abort();\n}",
       'Yoda empty once.remove result exits' => "const removed = once.remove("
-      . "'x', '.x', context);\nif (0 === removed.length) {\n  return;\n}\n"
-      . 'controller.abort();',
+        . "'x', '.x', context);\nif (0 === removed.length) {\n  return;\n}\n"
+        . 'controller.abort();',
       'containment false exits' => "if (context.contains(el) === false) {\n"
-      . "  return;\n}\ncontroller.abort();",
+        . "  return;\n}\ncontroller.abort();",
       'statements before the early return' => "if (!context.contains(el)) {\n"
-      . "  log();\n  return;\n}\ncontroller.abort();",
+        . "  log();\n  return;\n}\ncontroller.abort();",
       'for...of over once.remove result' => "const removed = once.remove('x',"
-      . " '.x', context);\nfor (const el of removed) {\n"
-      . "  el.controller.abort();\n}",
+        . " '.x', context);\nfor (const el of removed) {\n"
+        . "  el.controller.abort();\n}",
       'observer root property' => "io = new IntersectionObserver(cb, { root:"
-      . " document });",
+        . " document });",
       'element-collection once.filter' => "const c = context.querySelectorAll"
-      . "('.x');\nonce.remove('x', once.filter('x', c));",
+        . "('.x');\nonce.remove('x', once.filter('x', c));",
       'element listener' => "el.removeEventListener('click', fn);",
       'comment mentioning document' => "// once.remove('x', 'body', document)"
-      . "\n/* document.removeEventListener('x', y); */\n"
-      . "once.remove('x', '.x', context);",
+        . "\n/* document.removeEventListener('x', y); */\n"
+        . "once.remove('x', '.x', context);",
       'string mentioning abort' => "const msg = 'controller.abort() later';",
     ];
 

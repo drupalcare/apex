@@ -222,16 +222,16 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
     $this->assertSame(
       [
         '--apex-offcanvas-speed' => $defaults['off_canvas__animation_speed']
-        . 'ms',
+          . 'ms',
         '--apex-z-offcanvas' => (string) $defaults['off_canvas__zindex'],
         '--apex-offcanvas-width-sm-min' => $defaults['off_canvas__width_sm_min']
-        . 'px',
+          . 'px',
         '--apex-offcanvas-width-sm-max' => $defaults['off_canvas__width_sm_max']
-        . 'px',
+          . 'px',
         '--apex-offcanvas-width-lg-min' => $defaults['off_canvas__width_lg_min']
-        . 'px',
+          . 'px',
         '--apex-offcanvas-width-lg-max' => $defaults['off_canvas__width_lg_max']
-        . 'px',
+          . 'px',
       ],
       $this->declarations(),
       'The emitted CSS variables and the schema defaults have drifted.',
@@ -272,7 +272,7 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
   public function testAConfiguredTriggerSvgReplacesTheDefaultIcon(): void {
     $this->setValues([
       'off_canvas__trigger_svg' =>
-      '<svg viewBox="0 0 10 10" class="apex-test-icon"><path d="M0 0"/></svg>',
+        '<svg viewBox="0 0 10 10" class="apex-test-icon"><path d="M0 0"/></svg>',
     ]);
     $this->drupalGet('<front>');
 
@@ -294,7 +294,7 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
   public function testAHostileTriggerSvgFallsBackToTheDefaultIcon(): void {
     $this->setValues([
       'off_canvas__trigger_svg' =>
-      '<svg><script>alert(1)</script><a href="//evil.test">x</a></svg>',
+        '<svg><script>alert(1)</script><a href="//evil.test">x</a></svg>',
     ]);
     $this->drupalGet('<front>');
 

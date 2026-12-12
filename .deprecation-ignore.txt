@@ -1,0 +1,28 @@
+# Deprecations raised by contributed modules this project's tests install
+# (field_group, paragraphs, entity_reference_revisions, ai). They are not this
+# project's to fix; each pattern names the module so our own deprecations still
+# fail the job. drupal.org CI appends core's ignore file to this one.
+# See https://www.drupal.org/node/3285162
+
+# field_group
+%Not supporting attribute discovery in Drupal\\field_group\\%
+%Providing a file for theme hook (field_group_html_element|horizontal_tabs) is deprecated%
+%Providing template_preprocess_(field_group_html_element|horizontal_tabs)\(\) is deprecated%
+%^field_group_module_implements_alter without a #\[LegacyModuleImplementsAlter\] attribute%
+%Setting a custom weight for JavaScript files is deprecated%
+
+# paragraphs (paragraphs.install calls module_set_weight())
+%^paragraphs_module_implements_alter without a #\[LegacyModuleImplementsAlter\] attribute%
+%^module_set_weight\(\) is deprecated in drupal:11\.5\.0%
+
+# entity_reference_revisions
+%Autoloading hooks in the file \(modules/contrib/entity_reference_revisions/%
+
+# ai
+%Using @EntityType annotation for plugin with ID ai_%
+%^ai_requirements without a #\[LegacyRequirementsHook\] attribute%
+
+# The pipeline passes this file through SYMFONY_DEPRECATIONS_HELPER, the one
+# way drupal.org's run-tests.sh job can take a project ignore file; Drupal
+# 11.5 deprecates that variable, so its own notice is ignored too.
+%Using the SYMFONY_DEPRECATIONS_HELPER environment variable to configure test runs is deprecated%
