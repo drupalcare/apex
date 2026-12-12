@@ -1,6 +1,6 @@
 name: 'APEX'
 type: module
-description: 'Core services and functionality for APEX theme and its sub-themes. Provides theme detection, region management, color schemes, and layout services.'
+description: 'Core services and functionality for APEX theme and its sub-themes. Provides theme detection, region management, color schemes, and layout services. <a href="https://docs.flashwebcenter.com/apex">Documentation</a>, <a href="https://apex.flashwebcenter.com/demos">Live demo</a>'
 package: 'APEX'
 core_version_requirement: ^11.3 || ^12
 php: 8.3
