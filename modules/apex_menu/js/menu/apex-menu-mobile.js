@@ -78,13 +78,15 @@
   /**
    * Opens the mobile menu with coordinated state
    * @param {string} navTagId - The navigation element ID
+   * @return {boolean} FALSE when nothing was opened: wrong width, or
+   *   another component's hold kept the menu shut.
    */
   const openMobileMenu = (navTagId) => {
     const currentWidth = getCurrentWidth();
 
     // Only proceed if on mobile screen
     if (currentWidth > brNum) {
-      return;
+      return false;
     }
 
     const navigationMenubarClass =
@@ -92,19 +94,24 @@
     const subMenuClasses = Drupal.apexMenu.getSubMenuClasses(navTagId);
     const menuElement = document.getElementById(navTagId);
 
+    // Use state manager for coordinated open if available. A skipped open
+    // must not slide the menubar down (slideDown() adds is-toggled itself).
+    if (
+      Drupal.apexMenu.menuState &&
+      navigationMenubarClass &&
+      !Drupal.apexMenu.menuState.coordinateMenuOperation(
+        'open',
+        navigationMenubarClass,
+        COMPONENT_NAME,
+      )
+    ) {
+      return false;
+    }
+
     subMenuClasses?.forEach((subMenu) => {
       Drupal.apexMenu.hideSubMenus(subMenu, COMPONENT_NAME);
       Drupal.apexMenu.revertIcons(navTagId);
     });
-
-    // Use state manager for coordinated open if available
-    if (Drupal.apexMenu.menuState && navigationMenubarClass) {
-      Drupal.apexMenu.menuState.coordinateMenuOperation(
-        'open',
-        navigationMenubarClass,
-        COMPONENT_NAME,
-      );
-    }
 
     // Calculate duration based on menu items (always small screen for mobile).
     const duration = Drupal.apexMenu.calculateDuration
@@ -134,24 +141,42 @@
         updateFirstLevelTabindex(menuElement, '0');
       }
     });
+
+    return true;
   };
 
   /**
    * Closes the mobile menu with coordinated state
    * @param {string} navTagId - The navigation element ID
+   * @return {boolean} FALSE when nothing was closed: wrong width, or
+   *   another component's hold kept the menu open.
    */
   const closeMobileMenu = (navTagId) => {
     const currentWidth = getCurrentWidth();
 
     // Only proceed if on mobile screen
     if (currentWidth > brNum) {
-      return;
+      return false;
     }
 
     const navigationMenubarClass =
       Drupal.apexMenu.getNavigationMenubarClass(navTagId);
     const subMenuClasses = Drupal.apexMenu.getSubMenuClasses(navTagId);
     const menuElement = document.getElementById(navTagId);
+
+    // Use state manager for coordinated close if available. A skipped close
+    // must not blur focus, hide submenus or slide up a menu still open.
+    if (
+      Drupal.apexMenu.menuState &&
+      navigationMenubarClass &&
+      !Drupal.apexMenu.menuState.coordinateMenuOperation(
+        'close',
+        navigationMenubarClass,
+        COMPONENT_NAME,
+      )
+    ) {
+      return false;
+    }
 
     // Remove focus from any element inside the menu before hiding it.
     if (
@@ -182,15 +207,6 @@
       Drupal.apexMenu.setInert(subMenu, true);
     });
 
-    // Use state manager for coordinated close if available
-    if (Drupal.apexMenu.menuState && navigationMenubarClass) {
-      Drupal.apexMenu.menuState.coordinateMenuOperation(
-        'close',
-        navigationMenubarClass,
-        COMPONENT_NAME,
-      );
-    }
-
     // Calculate duration based on menu items (always small screen for mobile).
     const duration = Drupal.apexMenu.calculateDuration
       ? Drupal.apexMenu.calculateDuration(navigationMenubarClass, false)
@@ -212,6 +228,8 @@
       // Don't touch nav element - hamburger is inside it!
       updateFirstLevelTabindex(menuElement, '-1');
     }
+
+    return true;
   };
 
   /**
@@ -285,8 +303,12 @@
       isOpen = navigationMenubar.classList.contains('is-toggled');
     }
 
+    // The button follows the menu: when another component's hold skipped the
+    // operation, the button keeps announcing the state the menu still has.
     if (!isOpen) {
-      // Update button state using state manager if available
+      if (!openMobileMenu(navTagId)) {
+        return;
+      }
       if (hamburgerIconChild) {
         Drupal.apexMenu.menuState.setExpanded(
           hamburgerIconChild,
@@ -295,9 +317,10 @@
         );
       }
       hamburgerIcon.classList.add('is-toggled');
-      openMobileMenu(navTagId);
     } else {
-      // Update button state using state manager if available
+      if (!closeMobileMenu(navTagId)) {
+        return;
+      }
       if (hamburgerIconChild) {
         Drupal.apexMenu.menuState.setExpanded(
           hamburgerIconChild,
@@ -306,7 +329,6 @@
         );
       }
       hamburgerIcon.classList.remove('is-toggled');
-      closeMobileMenu(navTagId);
     }
   };
 
@@ -529,6 +551,47 @@
   const cleanupObservers = new Set();
 
   /**
+   * Closes an open hamburger panel on an Escape no menu answered.
+   *
+   * apex-menu.js closeMobileOnEscape() answers Escape inside the <nav> and
+   * stops it there. An Escape pressed with focus outside the menu (the page
+   * body, the content) reaches the document, where nothing closed the open
+   * panel. Bound while a hamburger is wired and removed with the last one,
+   * the pattern of apex-menu-basic.js.
+   *
+   * @param {KeyboardEvent} event - The keydown.
+   */
+  const onDocumentEscape = (event) => {
+    if (
+      event.key !== 'Escape' ||
+      event.defaultPrevented ||
+      getCurrentWidth() > brNum
+    ) {
+      return;
+    }
+
+    let closed = null;
+    hamburgers.forEach((hamburgerIcon) => {
+      if (
+        hamburgerIcon.isConnected &&
+        hamburgerIcon.getAttribute('aria-expanded') === 'true'
+      ) {
+        Drupal.apexMenu.closeMobilePanel(hamburgerIcon);
+        // A hold from another component can keep the panel open; focus moves
+        // only to a hamburger whose panel actually closed.
+        if (hamburgerIcon.getAttribute('aria-expanded') !== 'true') {
+          closed = hamburgerIcon;
+        }
+      }
+    });
+
+    if (closed) {
+      event.preventDefault();
+      closed.focus();
+    }
+  };
+
+  /**
    * Initializes hamburger menu functionality
    * @param {NodeList|Array} hamburgerIcons - Collection of hamburger icons
    */
@@ -544,6 +607,12 @@
       hamburgerIcon.addEventListener('click', handler);
       hamburgers.add(hamburgerIcon);
     });
+
+    // One document Escape listener serves every hamburger; detach() removes
+    // it with the last one, so a re-attach binds it again here.
+    if (once('apex-hamburger-escape', document.documentElement).length) {
+      document.addEventListener('keydown', onDocumentEscape);
+    }
 
     // Initial setup
     updateMenuStates(hamburgerIcons);
@@ -664,6 +733,13 @@
       if (released.length > 0 && hamburgers.size === 0) {
         cleanupObservers.forEach((observer) => observer.disconnect());
         cleanupObservers.clear();
+
+        if (
+          once.remove('apex-hamburger-escape', document.documentElement)
+            .length > 0
+        ) {
+          document.removeEventListener('keydown', onDocumentEscape);
+        }
 
         if (Drupal.apexMenu._mobileResizeHandler) {
           window.removeEventListener(

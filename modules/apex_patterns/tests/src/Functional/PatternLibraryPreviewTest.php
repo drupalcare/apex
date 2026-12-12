@@ -42,7 +42,6 @@ final class PatternLibraryPreviewTest extends ApexThemeBrowserTestBase {
     $this->container->get('entity_type.manager')->getStorage('user_role')
       ->loadOverrideFree(RoleInterface::AUTHENTICATED_ID)
       ->revokePermission('view media')
-      ->trustData()
       ->save();
     $this->drupalLogin($this->drupalCreateUser(['view apex pattern library']));
     $this->drupalGet(self::PATH);

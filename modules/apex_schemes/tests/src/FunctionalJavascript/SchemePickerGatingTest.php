@@ -88,6 +88,7 @@ final class SchemePickerGatingTest extends ApexThemeWebDriverTestBase {
     $this->drupalLogin($this->drupalCreateUser(['administer themes']));
     $this->drupalGet('admin/appearance/settings/apex_theme');
     $this->expandAll();
+    $this->showTabsHolding('schemes__mode');
 
     $predefined = $this->firstOfType('predefined');
 
@@ -110,6 +111,25 @@ final class SchemePickerGatingTest extends ApexThemeWebDriverTestBase {
     $this->getSession()->executeScript(
       "document.querySelectorAll('details').forEach((d) => { d.open = true; });",
     );
+  }
+
+  /**
+   * Activates every vertical tab pane that holds a select.
+   *
+   * Opening a details element does not show an inactive vertical tab pane:
+   * core's vertical-tabs.js hides it until its tab is focused. Each pane gets
+   * its tab object as jQuery data `verticalTab` (core/misc/vertical-tabs.js),
+   * so the panes are focused from the outermost in, as a tab click does.
+   *
+   * @param string $name
+   *   The select's name.
+   */
+  private function showTabsHolding(string $name): void {
+    $found = $this->getSession()->evaluateScript(sprintf(
+      "(() => { const s = document.querySelector('select[name=\"%s\"]'); if (!s) { return false; } const panes = []; for (let d = s.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { panes.unshift(d); } panes.forEach((d) => { const tab = window.jQuery ? jQuery(d).data('verticalTab') : null; if (tab) { tab.focus(); } }); return true; })()",
+      $name,
+    ));
+    self::assertTrue($found, $name . ' is not on the page.');
   }
 
   /**

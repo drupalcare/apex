@@ -626,6 +626,11 @@
         let pointerInside = false;
         let buttonOpen = false;
 
+        // Focus inside the item is a hold, not an opener: it keeps an open
+        // branch open when the pointer leaves (tab into a submenu, let the
+        // mouse drift off), but never opens a closed one by itself.
+        let focusInside = false;
+
         // WCAG 2.1 AA 1.4.13 (Content on Hover or Focus): hover/focus content
         // must be dismissible without moving the pointer or focus. Dismissal
         // is a third input to this one state machine, never a second owner:
@@ -688,7 +693,10 @@
 
           item.classList.toggle(DISMISSED_CLASS, dismissed);
 
-          if ((pointerInside || buttonOpen) && !dismissed) {
+          const focusHolds =
+            focusInside && item.classList.contains('apex-menu__item--open');
+
+          if ((pointerInside || buttonOpen || focusHolds) && !dismissed) {
             openItem();
           } else {
             closeItem();
@@ -769,6 +777,10 @@
           true,
         );
 
+        item.addEventListener('focusin', () => {
+          focusInside = true;
+        });
+
         item.addEventListener('focusout', (event) => {
           // `focusout` also fires while focus moves within this item; closing
           // then would shut the menu on the first Tab inside it. A null
@@ -777,6 +789,7 @@
             return;
           }
 
+          focusInside = false;
           buttonOpen = false;
           // Focus has genuinely left, so the dismissal has served its purpose;
           // holding it would make the next Tab back in land on a dead item.
@@ -917,6 +930,47 @@
     }
   };
 
+  // BEM pattern for click mode menus (standard, mega, sidebar)
+  const CLICK_MODE_MENUBARS = [
+    '.apex-menu--type-standard.apex-menu--mode-click .apex-menu__inner .apex-menu__menubar',
+    '.apex-menu--type-mega.apex-menu--mode-click .apex-menu__inner .apex-menu__menubar',
+    '.apex-menu--type-sidebar.apex-menu--mode-click .apex-menu__inner .apex-menu__menubar',
+  ];
+
+  // The document click listener closeSubMenusOnClick() binds. Named, so the
+  // last menubar out can remove it.
+  //
+  // Not through clickedHandler(): every click on the page bubbles here, and
+  // its shared debounce would then drop a toggler click made within
+  // clickDelay of an unrelated click (the hamburger, for one). Closing is
+  // idempotent, so this listener needs no debounce of its own.
+  const onOutsideClick = (event) => {
+    const isInsideMenu = CLICK_MODE_MENUBARS.some((selector) =>
+      event.target.closest(selector),
+    );
+
+    if (isInsideMenu) {
+      return;
+    }
+
+    const specificNavMenus = document.querySelectorAll(
+      CLICK_MODE_MENUBARS.join(', '),
+    );
+    const specificSubMenus = [];
+    const specificSvgIcons = [];
+
+    specificNavMenus.forEach((menu) => {
+      specificSubMenus.push(
+        ...menu.querySelectorAll('ul.apex-menu__menubar ul'),
+      );
+      specificSvgIcons.push(
+        ...menu.querySelectorAll('.apex-menu__toggler-icon svg'),
+      );
+    });
+
+    iconManagement.resetSpecificSubMenus(specificSubMenus, specificSvgIcons);
+  };
+
   // Close submenus on outside click
   const closeSubMenusOnClick = () => {
     // One document listener per page. attach() runs again for every Ajax,
@@ -929,42 +983,7 @@
       return;
     }
 
-    // BEM pattern for click mode menus (standard, mega, sidebar)
-    const navMenus = [
-      '.apex-menu--type-standard.apex-menu--mode-click .apex-menu__inner .apex-menu__menubar',
-      '.apex-menu--type-mega.apex-menu--mode-click .apex-menu__inner .apex-menu__menubar',
-      '.apex-menu--type-sidebar.apex-menu--mode-click .apex-menu__inner .apex-menu__menubar',
-    ];
-
-    document.addEventListener('click', (event) => {
-      clickedHandler(() => {
-        const isInsideMenu = navMenus.some((selector) =>
-          event.target.closest(selector),
-        );
-
-        if (!isInsideMenu) {
-          const specificNavMenus = document.querySelectorAll(
-            navMenus.join(', '),
-          );
-          const specificSubMenus = [];
-          const specificSvgIcons = [];
-
-          specificNavMenus.forEach((menu) => {
-            specificSubMenus.push(
-              ...menu.querySelectorAll('ul.apex-menu__menubar ul'),
-            );
-            specificSvgIcons.push(
-              ...menu.querySelectorAll('.apex-menu__toggler-icon svg'),
-            );
-          });
-
-          iconManagement.resetSpecificSubMenus(
-            specificSubMenus,
-            specificSvgIcons,
-          );
-        }
-      });
-    });
+    document.addEventListener('click', onOutsideClick);
   };
 
   // Menu helper for responsive behavior
@@ -1081,13 +1100,61 @@
     Drupal.apexMenu.eventHandlers = eventHandlers;
   };
 
+  // Menubars attach() has claimed and detach() has not released.
+  //
+  // Core detaches every Ajax, BigPipe and dialog fragment with the 'unload'
+  // trigger (core/misc/drupal.js defaults it), so 'unload' is not the end of
+  // the page. The page-level state (the 'main' component, its resize handler,
+  // the document click listener) serves every menubar, so it ends only when
+  // detach() releases the last one.
+  //
+  // @type {Set<HTMLElement>}
+  const menubars = new Set();
+
+  // Adds or removes the focus-in class on a menubar click. Named, so the
+  // release of a menubar can remove it.
+  const onMenubarClick = (event) => {
+    const siteMenuBar = event.currentTarget;
+    const shouldRemoveFocus =
+      siteMenuBar.closest('.apex-menu--type-sidebar') ||
+      state.currentWidth <= state.brNum;
+
+    siteMenuBar.classList[shouldRemoveFocus ? 'remove' : 'add']('focus-in');
+  };
+
+  // Re-wires the menus after a layout change. It queries the document, not an
+  // attach context, because one handler serves every live menubar, including
+  // those a later fragment brings.
+  const onLayoutChange = () => {
+    if (state.previousLayout !== state.currentLayout) {
+      menusHelper(state.currentWidth, document);
+      iconManagement.resetSubMenus(
+        utils.querySelectorElements(CONFIG.selectors.subMenus, document),
+        utils.querySelectorElements(CONFIG.selectors.svgIcons, document),
+      );
+      state.previousLayout = state.currentLayout;
+
+      // Remove inert from all menus when layout changes
+      // This ensures menus work correctly after resize
+      document
+        .querySelectorAll('.apex-menu__menubar, .apex-menu__submenu')
+        .forEach((element) => {
+          Drupal.apexMenu.setInert(element, false);
+        });
+    }
+
+    addHoverFunctionality();
+  };
+
+  // The state manager's resize callback for the 'main' component.
+  const onStateResize = (screenInfo) => {
+    state.currentLayout = Drupal.apexMenu.getLayout();
+    state.currentWidth = screenInfo.width;
+    onLayoutChange();
+  };
+
   Drupal.behaviors.apexMenuAction = {
     attach(context, _settings) {
-      // Guard against re-initialization
-      if (context._apexMenuInitialized) {
-        return;
-      }
-
       // Verify dependencies
       if (!Drupal.apexMenu || !Drupal.apexMenu.animations) {
         return;
@@ -1097,60 +1164,40 @@
         return;
       }
 
-      // Mark as initialized
-      context._apexMenuInitialized = true;
+      // Claim the menubars in this context. A context holding none (most
+      // Ajax, BigPipe and dialog fragments) binds nothing for the page.
+      const claimed = once(
+        'apex-menu-action',
+        CONFIG.selectors.menuBar,
+        context,
+      );
 
-      // Initialize state
-      state.brNum = Drupal.apexMenu.getBreakpointNumber('mn');
-      state.previousLayout = Drupal.apexMenu.getLayout();
-      state.currentWidth = getCurrentWidth();
-      state.currentLayout = state.previousLayout;
-
-      // Get elements with context
-      const elements = {
-        siteMenuBars: utils.querySelectorElements(
-          CONFIG.selectors.menuBar,
-          context,
-        ),
-        siteSubMenus: utils.querySelectorElements(
-          CONFIG.selectors.subMenus,
-          context,
-        ),
-        svgIcons: utils.querySelectorElements(
-          CONFIG.selectors.svgIcons,
-          context,
-        ),
-        // Use new BEM selectors for standard and sidebar click mode
-        standardClick: utils.querySelectorElements(
-          CONFIG.selectors.standardClick,
-          context,
-        ),
-        sidebarClick: utils.querySelectorElements(
-          CONFIG.selectors.sidebarClick,
-          context,
-        ),
-      };
-
-      // Add focus class on menubar click
-      elements.siteMenuBars.forEach((siteMenuBar) => {
-        siteMenuBar.addEventListener('click', () => {
-          const shouldRemoveFocus =
-            siteMenuBar.closest('.apex-menu--type-sidebar') ||
-            state.currentWidth <= state.brNum;
-
-          siteMenuBar.classList[shouldRemoveFocus ? 'remove' : 'add'](
-            'focus-in',
-          );
+      if (claimed.length > 0) {
+        claimed.forEach((siteMenuBar) => {
+          menubars.add(siteMenuBar);
+          siteMenuBar.addEventListener('click', onMenubarClick);
         });
-      });
 
-      // Initialize components
-      markActiveMenuItem();
-      addHoverFunctionality();
+        // Initialize state
+        state.brNum = Drupal.apexMenu.getBreakpointNumber('mn');
+        state.previousLayout = Drupal.apexMenu.getLayout();
+        state.currentWidth = getCurrentWidth();
+        state.currentLayout = state.previousLayout;
 
-      // Add event listeners for click mode menus
-      eventHandlers.addEventListenerToButtons(elements.standardClick);
-      eventHandlers.addEventListenerToButtons(elements.sidebarClick);
+        // Initialize components
+        markActiveMenuItem();
+        addHoverFunctionality();
+
+        // Add event listeners for click mode menus. A toggler already in the
+        // click-handler WeakMap is skipped, so a context overlapping an
+        // earlier one binds nothing twice.
+        eventHandlers.addEventListenerToButtons(
+          utils.querySelectorElements(CONFIG.selectors.standardClick, context),
+        );
+        eventHandlers.addEventListenerToButtons(
+          utils.querySelectorElements(CONFIG.selectors.sidebarClick, context),
+        );
+      }
 
       // A sidebar menu opens the branch of the page being read (owner
       // 2026-10-23: the sidebar tree is open on load, not collapsed). It goes
@@ -1190,159 +1237,134 @@
       ).forEach((nav) => {
         nav.addEventListener('keydown', closeMobileOnEscape, true);
       });
-      // Initialize responsive behavior
-      menusHelper(state.currentWidth, context);
 
-      // Handle resize events using state manager if available
-      if (Drupal.apexMenu.menuState) {
-        Drupal.apexMenu.menuState.addResizeHandler(
-          COMPONENT_NAME,
-          (screenInfo) => {
+      if (claimed.length > 0) {
+        // Initialize responsive behavior
+        menusHelper(state.currentWidth, context);
+
+        // Page-level state. Registered again here because the last menubar
+        // out unregisters it; registering twice is a Set add and a Map set.
+        if (Drupal.apexMenu.menuState) {
+          Drupal.apexMenu.menuState.registerComponent(COMPONENT_NAME, {
+            name: 'APEX Main Menu',
+            version: '1.0',
+          });
+          Drupal.apexMenu.menuState.addResizeHandler(
+            COMPONENT_NAME,
+            onStateResize,
+            250,
+          );
+        } else if (!state.resizeHandler) {
+          state.resizeHandler = () => {
             state.currentLayout = Drupal.apexMenu.getLayout();
-            state.currentWidth = screenInfo.width;
+            state.currentWidth = getCurrentWidth();
+            onLayoutChange();
+          };
 
-            if (state.previousLayout !== state.currentLayout) {
-              menusHelper(state.currentWidth, context);
-              iconManagement.resetSubMenus(
-                elements.siteSubMenus,
-                elements.svgIcons,
-              );
-              state.previousLayout = state.currentLayout;
+          window.addEventListener('resize', state.resizeHandler);
+        }
 
-              // Remove inert from all menus when layout changes
-              // This ensures menus work correctly after resize
-              document
-                .querySelectorAll('.apex-menu__menubar, .apex-menu__submenu')
-                .forEach((element) => {
-                  Drupal.apexMenu.setInert(element, false);
-                });
-            }
-
-            addHoverFunctionality();
-          },
-          250,
-        );
-      } else {
-        state.resizeHandler = () => {
-          state.currentLayout = Drupal.apexMenu.getLayout();
-          state.currentWidth = getCurrentWidth();
-
-          if (state.previousLayout !== state.currentLayout) {
-            menusHelper(state.currentWidth, document);
-            iconManagement.resetSubMenus(
-              elements.siteSubMenus,
-              elements.svgIcons,
-            );
-            state.previousLayout = state.currentLayout;
-
-            // Remove inert from all menus when layout changes
-            document
-              .querySelectorAll('.apex-menu__menubar, .apex-menu__submenu')
-              .forEach((element) => {
-                Drupal.apexMenu.setInert(element, false);
-              });
-          }
-
-          addHoverFunctionality();
-        };
-
-        window.addEventListener('resize', state.resizeHandler);
+        // Initialize close on outside click
+        closeSubMenusOnClick();
       }
-
-      // Initialize close on outside click
-      closeSubMenusOnClick();
 
       // Expose public API
       exposePublicAPI();
     },
 
     detach(context, settings, trigger) {
-      if (trigger === 'unload') {
-        // Remove initialization flag
-        delete context._apexMenuInitialized;
+      if (trigger !== 'unload') {
+        return;
+      }
 
-        once
-          .remove(
-            'apex-menu-escape',
-            CONFIG.selectors.standardClickMenu,
-            context,
-          )
-          .forEach((nav) => {
-            nav.removeEventListener('keydown', closeOnEscape, true);
-            nav.removeEventListener('focusout', closeOnFocusLeave);
-          });
-        once
-          .remove(
-            'apex-menu-sidebar-escape',
-            CONFIG.selectors.sidebarClickMenu,
-            context,
-          )
-          .forEach((nav) => {
-            nav.removeEventListener('keydown', closeOnEscape, true);
-          });
-        once
-          .remove(
-            'apex-menu-mobile-escape',
-            CONFIG.selectors.responsiveMenu,
-            context,
-          )
-          .forEach((nav) => {
-            nav.removeEventListener('keydown', closeMobileOnEscape, true);
-          });
-
-        // Get ALL buttons from context (not relying on once() filter)
-        const allButtons = context.querySelectorAll('.apex-menu__toggler');
-
-        // Try to remove listeners via WeakMap first
-        eventHandlers.removeEventListenerToButtons(allButtons);
-
-        // Fallback: Force cleanup for any orphaned listeners
-        // This handles cases where WeakMap lost references
-        allButtons.forEach((button) => {
-          if (!eventHandlers.clickHandlers.has(button)) {
-            // Check if button still has listener by testing
-            const testHandler = () => {};
-            button.addEventListener('click', testHandler);
-            button.removeEventListener('click', testHandler);
-
-            // If we suspect orphaned listeners, clone to remove all
-            if (button.parentNode && button.onclick === null) {
-              const clone = button.cloneNode(true);
-              button.parentNode.replaceChild(clone, button);
-            }
-          }
+      once
+        .remove('apex-menu-escape', CONFIG.selectors.standardClickMenu, context)
+        .forEach((nav) => {
+          nav.removeEventListener('keydown', closeOnEscape, true);
+          nav.removeEventListener('focusout', closeOnFocusLeave);
+        });
+      once
+        .remove(
+          'apex-menu-sidebar-escape',
+          CONFIG.selectors.sidebarClickMenu,
+          context,
+        )
+        .forEach((nav) => {
+          nav.removeEventListener('keydown', closeOnEscape, true);
+        });
+      once
+        .remove(
+          'apex-menu-mobile-escape',
+          CONFIG.selectors.responsiveMenu,
+          context,
+        )
+        .forEach((nav) => {
+          nav.removeEventListener('keydown', closeMobileOnEscape, true);
         });
 
-        // Remove resize handler
-        if (state.resizeHandler) {
-          window.removeEventListener('resize', state.resizeHandler);
-          state.resizeHandler = null;
+      // Release only the menubars inside the context. Every toggler lives
+      // inside its menubar (the sidebar's fold button is not a toggler), so
+      // the release removes exactly the listeners this behavior bound there
+      // and leaves the elements, and every other behavior's listeners, alone.
+      const released = once.remove(
+        'apex-menu-action',
+        CONFIG.selectors.menuBar,
+        context,
+      );
+
+      if (released.length === 0) {
+        return;
+      }
+
+      released.forEach((siteMenuBar) => {
+        siteMenuBar.removeEventListener('click', onMenubarClick);
+        siteMenuBar.classList.remove('focus-in');
+        eventHandlers.removeEventListenerToButtons(
+          siteMenuBar.querySelectorAll('.apex-menu__toggler'),
+        );
+
+        // The hover listeners stay bound (hoverBound in
+        // addHoverFunctionality() keeps a re-attach from binding a second
+        // set); the mark goes so the next attach() sets it again.
+        siteMenuBar
+          .querySelectorAll('[data-hover-added]')
+          .forEach((item) => item.removeAttribute('data-hover-added'));
+
+        menubars.delete(siteMenuBar);
+      });
+
+      // A menubar removed from the page without a detach can serve nothing.
+      menubars.forEach((siteMenuBar) => {
+        if (!siteMenuBar.isConnected) {
+          menubars.delete(siteMenuBar);
         }
+      });
 
-        // Unregister from state manager
-        if (Drupal.apexMenu.menuState) {
-          Drupal.apexMenu.menuState.unregisterComponent(COMPONENT_NAME);
-        }
+      // Last one out ends the page-level state.
+      if (menubars.size > 0) {
+        return;
+      }
 
-        // Clear animation queue
-        if (state.animationQueue) {
-          state.animationQueue.clear();
-        }
+      if (state.resizeHandler) {
+        window.removeEventListener('resize', state.resizeHandler);
+        state.resizeHandler = null;
+      }
 
-        // Reset event handlers WeakMap
-        eventHandlers.clickHandlers = new WeakMap();
+      // Also removes the 'main' resize handler.
+      if (Drupal.apexMenu.menuState) {
+        Drupal.apexMenu.menuState.unregisterComponent(COMPONENT_NAME);
+      }
 
-        // Clear any hover event listeners added to menubar
-        const siteMenuBars = context.querySelectorAll('.apex-menu__menubar');
-        siteMenuBars.forEach((menuBar) => {
-          menuBar.classList.remove('focus-in');
+      if (
+        once.remove('apex-menu-outside-click', document.documentElement)
+          .length > 0
+      ) {
+        document.removeEventListener('click', onOutsideClick);
+      }
 
-          // Remove data attributes used for hover tracking
-          const hoverItems = menuBar.querySelectorAll('[data-hover-added]');
-          hoverItems.forEach((item) =>
-            item.removeAttribute('data-hover-added'),
-          );
-        });
+      // Clear animation queue
+      if (state.animationQueue) {
+        state.animationQueue.clear();
       }
     },
   };

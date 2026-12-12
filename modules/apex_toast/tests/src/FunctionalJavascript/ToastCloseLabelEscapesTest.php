@@ -20,13 +20,16 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * `Close" onfocus="..." autofocus="` then added an event handler to the close
  * button.
  *
- * The type is the second half: `TYPE_ICONS[type]` read inherited keys, so a
+ * The type is the second half: an older icon lookup read inherited keys, so a
  * type of `constructor` put `function Object() { [native code] }` in the icon.
+ * The toast now emits no icon markup at all: the icon slot stays empty and
+ * apex_theme's messages.css draws the glyph from the `apex-message--{type}`
+ * class (apex-toast.js file docblock), so no type can write into the slot.
  *
  * Both probes run synchronously inside one script so a timer cannot dismiss
- * the toast before it is read. The controls are the label and the icon
+ * the toast before it is read. The controls are the label and the icon slot
  * themselves: the label must equal the hostile string in full, and a normal
- * type must still carry an `svg`.
+ * type must still carry its `apex-message--{type}` class with an empty slot.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -74,7 +77,9 @@ final class ToastCloseLabelEscapesTest extends ApexThemeWebDriverTestBase {
    *
    * @return array<string, mixed>
    *   Keys: attrs (list of close-button attribute names), label, hidden
-   *   (the visually-hidden span text), svg (bool), icon (icon text), xss.
+   *   (the visually-hidden span text), iconEmpty (bool: the icon slot has no
+   *   child element and no text), icon (icon text), classes (list of toast
+   *   classes), xss.
    */
   private function probe(string $type, ?string $label): array {
     return $this->getSession()->evaluateScript(<<<JS
@@ -104,8 +109,9 @@ final class ToastCloseLabelEscapesTest extends ApexThemeWebDriverTestBase {
           attrs: Array.from(close.attributes).map((a) => a.name).sort(),
           label: close.getAttribute('aria-label'),
           hidden: close.querySelector('.visually-hidden').textContent,
-          svg: icon.querySelector('svg') !== null,
+          iconEmpty: icon.childElementCount === 0 && icon.textContent === '',
           icon: icon.textContent,
+          classes: Array.from(toast.classList),
           xss: window.apexToastXss ?? null,
         };
       })()
@@ -137,23 +143,25 @@ final class ToastCloseLabelEscapesTest extends ApexThemeWebDriverTestBase {
   }
 
   /**
-   * Control: an ordinary message still gets an icon and the stock label.
+   * Control: an ordinary message keeps its type class, icon slot and label.
    */
   public function testNormalMessageKeepsIconAndLabel(): void {
     $result = $this->probe('status', NULL);
 
-    $this->assertTrue($result['svg'], 'A normal type must render its SVG icon.');
+    $this->assertContains('apex-message--status', $result['classes'], 'The type class the stylesheet draws the icon from is missing.');
+    $this->assertTrue($result['iconEmpty'], 'The icon slot must stay empty; messages.css draws the glyph.');
     $this->assertSame('Close message', $result['label']);
     $this->assertSame(['aria-controls', 'aria-label', 'class', 'type'], $result['attrs']);
   }
 
   /**
-   * A prototype key as the message type falls back to the status icon.
+   * A prototype key as the message type never reaches the icon slot.
    */
   public function testPrototypeKeyTypeFallsBackToStatusIcon(): void {
     $result = $this->probe('constructor', NULL);
 
-    $this->assertTrue($result['svg'], 'The icon must be an SVG, not an inherited member.');
+    $this->assertContains('apex-message--constructor', $result['classes']);
+    $this->assertTrue($result['iconEmpty'], 'The icon slot must stay empty, not hold an inherited member.');
     $this->assertStringNotContainsString('function', $result['icon']);
   }
 

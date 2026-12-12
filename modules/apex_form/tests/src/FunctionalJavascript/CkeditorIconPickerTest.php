@@ -86,15 +86,18 @@ final class CkeditorIconPickerTest extends ApexThemeWebDriverTestBase {
       "document.querySelector('" . self::EDITABLE . "').ckeditorInstance.setData('<p>Welcome</p>');",
     );
 
-    // The toolbar button ends up showing the APEX logo, fetched by URL.
+    // The toolbar button ends up showing the APEX logo, fetched by URL. The
+    // expected shape is read from the shipped file, so a new logo needs no
+    // test edit.
+    [$view_box, $paths] = $this->logoShape();
     $this->assertTrue(
-      $this->getSession()->wait(10000, "(function () { const b = Array.from(document.querySelectorAll('.ck-toolbar button')).find((x) => x.getAttribute('data-cke-tooltip-text') === 'Icon'); const svg = b && b.querySelector('svg'); return !!svg && svg.getAttribute('viewBox') === '0 0 800 800' && svg.querySelectorAll('path').length === 17; })()"),
+      $this->getSession()->wait(10000, "(function () { const b = Array.from(document.querySelectorAll('.ck-toolbar button')).find((x) => x.getAttribute('data-cke-tooltip-text') === 'Icon'); const svg = b && b.querySelector('svg'); return !!svg && svg.getAttribute('viewBox') === " . json_encode($view_box) . " && svg.querySelectorAll('path').length === " . $paths . "; })()"),
       'The Icon button does not show the APEX logo.',
     );
     // drupalSettings carries the logo's URL only, never its 80 KB markup.
     $config = $this->getSession()->evaluateScript("JSON.stringify(Object.values(drupalSettings.editor.formats).map((f) => f.editorSettings.config.apexIcon).filter(Boolean))");
     $this->assertStringContainsString('images/apex-logo.svg', (string) $config);
-    $this->assertStringNotContainsString('0 0 800 800', (string) $config);
+    $this->assertStringNotContainsString($view_box, (string) $config);
     $this->assertLessThan(30000, strlen((string) $config), 'The icon config is too large for drupalSettings.');
 
     // Control: no icon widget before the pick.
@@ -301,7 +304,24 @@ JS);
     $button = $this->getSession()->evaluateScript("(function () { const b = Array.from(document.querySelectorAll('.ck-toolbar button')).find((x) => x.getAttribute('data-cke-tooltip-text') === 'Icon'); return b ? [b.querySelector('.ck-button__label').textContent, getComputedStyle(b.querySelector('.ck-button__label')).display, b.querySelectorAll('svg path').length] : null; })()");
     $this->assertSame('Icon', $button[0]);
     $this->assertNotSame('none', $button[1], 'The text label is hidden: the button would be empty.');
-    $this->assertNotSame(17, $button[2], 'Control: the logo really did not load.');
+    $this->assertNotSame($this->logoShape()[1], $button[2], 'Control: the logo really did not load.');
+  }
+
+  /**
+   * Reads the viewBox and path count of the shipped APEX logo.
+   *
+   * @return array{0: string, 1: int}
+   *   The viewBox attribute and the number of path elements.
+   */
+  private function logoShape(): array {
+    $file = $this->container->get('extension.list.module')->getPath('apex_form') . '/images/apex-logo.svg';
+    $svg = new \DOMDocument();
+    $this->assertTrue($svg->loadXML((string) file_get_contents(DRUPAL_ROOT . '/' . $file)), 'The APEX logo is not valid XML.');
+    $view_box = $svg->documentElement->getAttribute('viewBox');
+    $paths = $svg->getElementsByTagName('path')->length;
+    $this->assertNotSame('', $view_box, 'The APEX logo has no viewBox.');
+    $this->assertGreaterThan(0, $paths, 'The APEX logo has no path.');
+    return [$view_box, $paths];
   }
 
 }

@@ -221,7 +221,6 @@ trait ApexTableFixtureTrait {
           ->getStorage('user_role')
           ->loadOverrideFree($role_id)
           ->grantPermission('use text format ' . self::RAW_FORMAT)
-          ->trustData()
           ->save();
       }
     }

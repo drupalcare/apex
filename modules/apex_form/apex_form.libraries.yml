@@ -31,6 +31,10 @@ float-label:
   js:
     js/apex-float-label.js: {}
   dependencies:
+    # The layer ladder first: without it, a page that loads this file before
+    # the theme declares apex.components below apex.base, and the theme's
+    # focus outline wins over the inset ring.
+    - apex/layers
     - core/drupal
     - core/once
 

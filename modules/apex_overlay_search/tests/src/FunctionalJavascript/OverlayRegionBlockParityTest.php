@@ -64,7 +64,6 @@ final class OverlayRegionBlockParityTest extends ApexThemeWebDriverTestBase {
       $this->container->get('entity_type.manager')->getStorage('user_role')
         ->loadOverrideFree($role)
         ->grantPermission('search content')
-        ->trustData()
         ->save();
     }
     $this->clearOverlayRegion();

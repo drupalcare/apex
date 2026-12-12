@@ -151,11 +151,10 @@ final class OverlayRegionAcceptsAnyBlockTest extends ApexThemeBrowserTestBase {
    */
   private function grantSearchContent(): void {
     // As user_role_grant_permissions() did (deprecated in 11.5): the role
-    // without config overrides, saved as trusted data.
+    // without config overrides. Not trustData(): it is deprecated from 11.4.
     $this->container->get('entity_type.manager')->getStorage('user_role')
       ->loadOverrideFree(RoleInterface::ANONYMOUS_ID)
       ->grantPermission('search content')
-      ->trustData()
       ->save();
     $this->rebuildAll();
   }
