@@ -27,6 +27,30 @@
   const brNum = Drupal.apexMenu.getBreakpointNumber('mn');
 
   /**
+   * The frame openMobileMenu() queued to lift aria-hidden and inert, per
+   * menubar, until it runs.
+   *
+   * closeMobileMenu() cancels it: a close that lands before that frame (an
+   * Escape right after the opening click) would otherwise be undone by it,
+   * leaving a collapsed menubar that is neither aria-hidden nor inert.
+   *
+   * @type {WeakMap<HTMLElement, number>}
+   */
+  const pendingOpenFrames = new WeakMap();
+
+  /**
+   * Cancels the open frame still queued for a menubar, if any.
+   * @param {HTMLElement} menubar - The menubar element.
+   */
+  const cancelPendingOpenFrame = (menubar) => {
+    const frameId = menubar ? pendingOpenFrames.get(menubar) : undefined;
+    if (frameId !== undefined) {
+      cancelAnimationFrame(frameId);
+      pendingOpenFrames.delete(menubar);
+    }
+  };
+
+  /**
    * Gets the current window width using state manager
    * @returns {number} Current window width
    */
@@ -126,8 +150,11 @@
       COMPONENT_NAME,
     );
 
-    // Update ARIA AFTER animation starts (next frame)
-    requestAnimationFrame(() => {
+    // Update ARIA AFTER animation starts (next frame). closeMobileMenu()
+    // cancels this frame if the menu closes before it runs.
+    cancelPendingOpenFrame(navigationMenubarClass);
+    const frameId = requestAnimationFrame(() => {
+      pendingOpenFrames.delete(navigationMenubarClass);
       if (navigationMenubarClass) {
         Drupal.apexMenu.menuState.setHidden(
           navigationMenubarClass,
@@ -141,6 +168,9 @@
         updateFirstLevelTabindex(menuElement, '0');
       }
     });
+    if (navigationMenubarClass) {
+      pendingOpenFrames.set(navigationMenubarClass, frameId);
+    }
 
     return true;
   };
@@ -177,6 +207,10 @@
     ) {
       return false;
     }
+
+    // An open frame still queued would lift aria-hidden and inert after this
+    // close set them.
+    cancelPendingOpenFrame(navigationMenubarClass);
 
     // Remove focus from any element inside the menu before hiding it.
     if (
