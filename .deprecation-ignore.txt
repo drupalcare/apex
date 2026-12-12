@@ -26,3 +26,6 @@
 # way drupal.org's run-tests.sh job can take a project ignore file; Drupal
 # 11.5 deprecates that variable, so its own notice is ignored too.
 %Using the SYMFONY_DEPRECATIONS_HELPER environment variable to configure test runs is deprecated%
+
+# search_api: its own deprecated classes, loaded by its own code.
+%is deprecated in search_api:8\.x-1\.%

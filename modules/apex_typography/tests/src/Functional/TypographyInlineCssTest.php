@@ -699,7 +699,13 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
   private function filesReading(string $needle, array $extensions = ['css', 'twig', 'js']): array {
     $found = [];
 
-    foreach (['modules/apex', 'themes/apex_theme'] as $tree) {
+    // Resolved through the extension lists: the trees sit under
+    // modules/contrib and themes/contrib on a Composer site.
+    $trees = [
+      $this->container->get('extension.list.module')->getPath('apex'),
+      $this->container->get('extension.list.theme')->getPath('apex_theme'),
+    ];
+    foreach ($trees as $tree) {
       $root = $this->root . '/' . $tree;
       if (!is_dir($root)) {
         continue;
