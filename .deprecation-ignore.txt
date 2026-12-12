@@ -68,3 +68,7 @@
 %_filter_tips\(\) is deprecated in drupal:11\.4\.0%
 %The \$long argument to _filter_tips\(\) is deprecated%
 %Database commit by letting a Transaction object go out of scope is deprecated%
+
+# Core's history module (itself deprecated in 11.5) still calls drupal_static()
+# for its read cache; raised whenever a test renders a node with history on.
+%Calling drupal_static\(\) with "history_read_multiple" as argument is deprecated%

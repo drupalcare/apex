@@ -35,6 +35,22 @@ final class OffCanvasSurvivesFragmentDetachTest extends ApexThemeWebDriverTestBa
   protected static $modules = ['apex_off_canvas'];
 
   /**
+   * {@inheritdoc}
+   *
+   * The theme renders the panel and this module's library only when
+   * `page.nav_offcanvas` has content, and its own off-canvas block ships
+   * disabled, so the region needs a block of its own.
+   */
+  protected function setUp(): void {
+    parent::setUp();
+
+    $this->drupalPlaceBlock('system_powered_by_block', [
+      'theme' => 'apex_theme',
+      'region' => 'nav_offcanvas',
+    ]);
+  }
+
+  /**
    * A detach of a fragment without the panel keeps the Escape listener.
    */
   public function testUnrelatedFragmentDetachKeepsEscape(): void {

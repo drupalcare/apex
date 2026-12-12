@@ -7,7 +7,6 @@ namespace Drupal\Tests\apex_overlay_search\FunctionalJavascript;
 use Drupal\block\Entity\Block;
 use Drupal\Tests\apex\FunctionalJavascript\ApexThemeWebDriverTestBase;
 use Drupal\Tests\apex_overlay_search\Traits\ApexOverlaySearchFixtureTrait;
-use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -61,8 +60,11 @@ final class OverlayRegionBlockParityTest extends ApexThemeWebDriverTestBase {
     // (core/modules/search/src/Plugin/Block/SearchBlock.php:63-65) and this
     // test browses as the admin from ::loginAsOverlaySearchAdmin().
     foreach ([RoleInterface::ANONYMOUS_ID, RoleInterface::AUTHENTICATED_ID] as $role) {
-      Role::load($role)
+      // As user_role_grant_permissions() did (deprecated in 11.5).
+      $this->container->get('entity_type.manager')->getStorage('user_role')
+        ->loadOverrideFree($role)
         ->grantPermission('search content')
+        ->trustData()
         ->save();
     }
     $this->clearOverlayRegion();

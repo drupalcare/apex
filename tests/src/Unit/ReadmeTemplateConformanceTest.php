@@ -330,7 +330,10 @@ final class ReadmeTemplateConformanceTest extends TestCase {
    */
   public function testTheParentAgentsFileIsAlphabetical(): void {
     $file = $this->suiteRoot() . '/AGENTS.md';
-    $this->assertFileExists($file);
+    if (!is_file($file)) {
+      // AGENTS.md is in .gitignore, so a drupal.org checkout does not have it.
+      $this->markTestSkipped('AGENTS.md is a local-only file.');
+    }
 
     preg_match_all(
       '/^### (apex_\w+)$/m',

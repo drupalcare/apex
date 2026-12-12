@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_patterns\Functional;
 
-use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use Drupal\Tests\apex\Functional\ApexThemeBrowserTestBase;
 use PHPUnit\Framework\Attributes\Group;
@@ -39,8 +38,11 @@ final class PatternLibraryPreviewTest extends ApexThemeBrowserTestBase {
     $this->assertSession()->statusCodeEquals(403);
     // Media grants `view media` to every authenticated user on install, so
     // take it away to leave this user with only `view apex pattern library`.
-    Role::load(RoleInterface::AUTHENTICATED_ID)
+    // As user_role_revoke_permissions() did (deprecated in 11.5).
+    $this->container->get('entity_type.manager')->getStorage('user_role')
+      ->loadOverrideFree(RoleInterface::AUTHENTICATED_ID)
       ->revokePermission('view media')
+      ->trustData()
       ->save();
     $this->drupalLogin($this->drupalCreateUser(['view apex pattern library']));
     $this->drupalGet(self::PATH);

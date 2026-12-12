@@ -219,8 +219,9 @@ trait ApexTableFixtureTrait {
       foreach (['anonymous', 'authenticated'] as $role_id) {
         $this->container->get('entity_type.manager')
           ->getStorage('user_role')
-          ->load($role_id)
+          ->loadOverrideFree($role_id)
           ->grantPermission('use text format ' . self::RAW_FORMAT)
+          ->trustData()
           ->save();
       }
     }

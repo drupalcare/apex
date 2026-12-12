@@ -38,6 +38,16 @@ final class ProjectIdentityDriftTest extends TestCase {
     'composer.json',
     'package.json',
     'phpcs/Apex/ruleset.xml',
+  ];
+
+  /**
+   * Identity surfaces kept only in the maintainers' working copy.
+   *
+   * `.gitignore` keeps these out of the drupal.org repository, so a CI
+   * checkout has none of them. They are pinned when present and skipped when
+   * absent; the tracked surfaces above are always required.
+   */
+  private const LOCAL_SURFACES = [
     '.ai-rules.md',
     'docs/guides/onboarding.md',
     'docs/reference/release-readiness-checklist.md',
@@ -71,10 +81,7 @@ final class ProjectIdentityDriftTest extends TestCase {
     $wrong = [];
     $claims = 0;
 
-    foreach (self::IDENTITY_SURFACES as $relative) {
-      if (!is_string($relative)) {
-        continue;
-      }
+    foreach ($this->presentSurfaces() as $relative) {
       foreach ($this->statedFloors($relative) as $stated) {
         $claims++;
         if ($stated !== $owner) {
@@ -131,7 +138,9 @@ final class ProjectIdentityDriftTest extends TestCase {
     );
 
     $guide = $root . '/docs/guides/onboarding.md';
-    $this->assertFileExists($guide);
+    if (!is_file($guide)) {
+      $this->markTestSkipped('The onboarding guide is a local-only file (see LOCAL_SURFACES).');
+    }
     $text = (string) file_get_contents($guide);
 
     $matched = preg_match('/(\d+) sub-modules/', $text, $m);
@@ -158,15 +167,13 @@ final class ProjectIdentityDriftTest extends TestCase {
    * a needle disappears this fails so the entry gets re-decided.
    */
   public function testEveryDeclaredNonFloorStillExists(): void {
+    $present = $this->presentSurfaces();
+    if (array_diff(self::LOCAL_SURFACES, $present) !== []) {
+      $this->markTestSkipped('The exclusions are read from local-only surfaces (see LOCAL_SURFACES), and not all are present.');
+    }
     $corpus = '';
-    foreach (self::IDENTITY_SURFACES as $relative) {
-      if (!is_string($relative)) {
-        continue;
-      }
-      $file = dirname(__DIR__, 3) . '/' . $relative;
-      if (is_file($file)) {
-        $corpus .= (string) file_get_contents($file);
-      }
+    foreach ($present as $relative) {
+      $corpus .= (string) file_get_contents(dirname(__DIR__, 3) . '/' . $relative);
     }
 
     foreach (self::NOT_A_SUPPORT_FLOOR as $needle => $why) {
@@ -188,6 +195,7 @@ final class ProjectIdentityDriftTest extends TestCase {
    * Otherwise deleting or renaming one turns its pin off silently.
    */
   public function testEveryIdentitySurfaceExists(): void {
+    // Tracked surfaces only: the local ones are absent from a CI checkout.
     $missing = [];
     foreach (self::IDENTITY_SURFACES as $relative) {
       if (!is_string($relative)) {
@@ -255,6 +263,22 @@ final class ProjectIdentityDriftTest extends TestCase {
     preg_match_all('/Drupal (\d+\.\d+)\+/', $text, $m);
 
     return $m[1];
+  }
+
+  /**
+   * The tracked surfaces, plus each local-only surface that is present.
+   *
+   * @return list<string>
+   *   Paths relative to the module root.
+   */
+  private function presentSurfaces(): array {
+    $present = self::IDENTITY_SURFACES;
+    foreach (self::LOCAL_SURFACES as $relative) {
+      if (is_file(dirname(__DIR__, 3) . '/' . $relative)) {
+        $present[] = $relative;
+      }
+    }
+    return $present;
   }
 
 }

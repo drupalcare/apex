@@ -60,6 +60,11 @@ final class PerTypeResetAcrossThemesTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->skipUnlessApexThemeAvailable();
+    // The second APEX theme is a sub-theme, a separate project the pipeline
+    // does not install; without its schema the test cannot run.
+    if (!$this->container->get('extension.list.theme')->exists(self::OTHER)) {
+      $this->markTestSkipped(self::OTHER . ' is not available on this site.');
+    }
     $this->installEntitySchema('user');
     $this->installEntitySchema('node');
     $this->installConfig(['system']);

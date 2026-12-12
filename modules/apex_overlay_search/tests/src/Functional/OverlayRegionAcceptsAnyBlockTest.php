@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_overlay_search\Functional;
 
 use Drupal\block\Entity\Block;
-use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use Drupal\Tests\apex\Functional\ApexThemeBrowserTestBase;
 use Drupal\Tests\apex_overlay_search\Traits\ApexOverlaySearchFixtureTrait;
@@ -151,8 +150,12 @@ final class OverlayRegionAcceptsAnyBlockTest extends ApexThemeBrowserTestBase {
    * it, looking like the overlay refusing core's block.
    */
   private function grantSearchContent(): void {
-    Role::load(RoleInterface::ANONYMOUS_ID)
+    // As user_role_grant_permissions() did (deprecated in 11.5): the role
+    // without config overrides, saved as trusted data.
+    $this->container->get('entity_type.manager')->getStorage('user_role')
+      ->loadOverrideFree(RoleInterface::ANONYMOUS_ID)
       ->grantPermission('search content')
+      ->trustData()
       ->save();
     $this->rebuildAll();
   }

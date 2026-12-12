@@ -1243,7 +1243,9 @@ final class CopyrightBlock extends BlockBase implements ContainerFactoryPluginIn
         'enabled' => TRUE,
         'type' => $config['copyright__schema_org_type'] ?? 'Organization',
         'name' => $this->organizationName($config),
-        'url' => $this->requestStack->getCurrentRequest()?->getSchemeAndHttpHost() ?? '',
+        // The site's own URL, base path included, so a site served from a
+        // subdirectory names itself correctly (url.site varies by both).
+        'url' => $this->siteUrl(),
       ];
       if (!empty($config['copyright__business_registration'])) {
         $schemaOrg['registration'] = $config['copyright__business_registration'];
@@ -1373,7 +1375,71 @@ final class CopyrightBlock extends BlockBase implements ContainerFactoryPluginIn
     if (trim($alt) === '') {
       $alt = (string) $this->configFactory->get('system.site')->get('name');
     }
-    return Markup::create('<img src="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '" class="apex-copyright-block__logo-img" />');
+    // The file's real size, when it can be read, so the <img> reserves its
+    // space. The URL comes from the same theme setting whose config tag the
+    // block already carries; no size means no attributes, as before.
+    $size = $this->logoFileSize((string) $url);
+    $dimensions = $size === NULL ? '' : ' width="' . $size['width'] . '" height="' . $size['height'] . '"';
+    return Markup::create('<img src="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '" class="apex-copyright-block__logo-img"' . $dimensions . ' />');
+  }
+
+  /**
+   * The site's base URL: scheme, host and base path, without a trailing slash.
+   *
+   * @return string
+   *   For example `https://example.com` or `https://example.com/web`, or an
+   *   empty string when there is no request.
+   */
+  private function siteUrl(): string {
+    $request = $this->requestStack->getCurrentRequest();
+    return $request === NULL ? '' : $request->getSchemeAndHttpHost() . $request->getBasePath();
+  }
+
+  /**
+   * Reads the intrinsic size of a local logo file from its URL.
+   *
+   * A raster file is read with getimagesize(); an SVG from the width/height
+   * or viewBox of its root element (regex only, no XML parser). Only a file
+   * inside the Drupal root is read.
+   *
+   * @param string $url
+   *   A root-relative URL such as `/sites/default/files/logo.png`.
+   *
+   * @return array{width: int, height: int}|null
+   *   The size in pixels, or NULL when it cannot be read (the markup then
+   *   carries no size attributes, as before).
+   */
+  private function logoFileSize(string $url): ?array {
+    if (!defined('DRUPAL_ROOT') || parse_url($url, PHP_URL_HOST) !== NULL) {
+      return NULL;
+    }
+    $path = parse_url($url, PHP_URL_PATH);
+    $root = realpath(DRUPAL_ROOT);
+    if (!is_string($path) || !str_starts_with($path, '/') || $root === FALSE) {
+      return NULL;
+    }
+    $file = realpath($root . rawurldecode($path));
+    if ($file === FALSE || !str_starts_with($file, $root . '/') || !is_file($file)) {
+      return NULL;
+    }
+    if (strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'svg') {
+      $head = (string) file_get_contents($file, FALSE, NULL, 0, 8192);
+      if (!preg_match('/<svg\b[^>]*>/is', $head, $tag)) {
+        return NULL;
+      }
+      $width = preg_match('/\swidth\s*=\s*["\']\s*([0-9.]+)(?:px)?\s*["\']/i', $tag[0], $w) ? (float) $w[1] : 0.0;
+      $height = preg_match('/\sheight\s*=\s*["\']\s*([0-9.]+)(?:px)?\s*["\']/i', $tag[0], $h) ? (float) $h[1] : 0.0;
+      if (($width <= 0 || $height <= 0) && preg_match('/\sviewBox\s*=\s*["\']\s*-?[0-9.]+[\s,]+-?[0-9.]+[\s,]+([0-9.]+)[\s,]+([0-9.]+)\s*["\']/i', $tag[0], $v)) {
+        [$width, $height] = [(float) $v[1], (float) $v[2]];
+      }
+    }
+    else {
+      $info = @getimagesize($file);
+      [$width, $height] = $info === FALSE ? [0.0, 0.0] : [(float) $info[0], (float) $info[1]];
+    }
+    $width = (int) round($width);
+    $height = (int) round($height);
+    return $width > 0 && $height > 0 ? ['width' => $width, 'height' => $height] : NULL;
   }
 
   /**

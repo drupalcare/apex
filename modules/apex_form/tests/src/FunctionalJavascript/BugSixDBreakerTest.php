@@ -448,6 +448,11 @@ JS;
    * Claro and Stark keep core's file; a sub-theme inherits the override.
    */
   public function testOtherThemes(): void {
+    // apex_corporate is a sub-theme, a separate project the pipeline does not
+    // install.
+    if (!$this->container->get('extension.list.theme')->exists('apex_corporate')) {
+      $this->markTestSkipped('apex_corporate is not available on this site.');
+    }
     $this->container->get('theme_installer')->install(['claro', 'apex_corporate']);
     $failures = [];
 

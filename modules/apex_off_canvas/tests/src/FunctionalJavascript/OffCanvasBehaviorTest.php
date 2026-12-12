@@ -26,9 +26,10 @@ final class OffCanvasBehaviorTest extends ApexThemeWebDriverTestBase {
   /**
    * {@inheritdoc}
    *
-   * `apex_menu` is deliberately ABSENT: enabling it would register
-   * apexPrimarySideMenu and this module would correctly stand down, leaving
-   * every assertion below measuring a feature that chose to do nothing.
+   * `apex_menu` is still installed, as a dependency of apex_theme, but only its
+   * sidebar menu type loads apex-menu-side.js (apexPrimarySideMenu), and the
+   * theme's enabled menu blocks are standard and basic, so this module does
+   * not stand down here.
    *
    * @var list<string>
    */
@@ -43,6 +44,22 @@ final class OffCanvasBehaviorTest extends ApexThemeWebDriverTestBase {
    * The button that opens the panel.
    */
   private const OPEN_BUTTON = '.apex-menu__off-canvas-trigger--open > button';
+
+  /**
+   * {@inheritdoc}
+   *
+   * The theme renders the panel, its open button and this module's library
+   * only when `page.nav_offcanvas` has content, and its own off-canvas block
+   * ships disabled, so the region needs a block of its own.
+   */
+  protected function setUp(): void {
+    parent::setUp();
+
+    $this->drupalPlaceBlock('system_powered_by_block', [
+      'theme' => 'apex_theme',
+      'region' => 'nav_offcanvas',
+    ]);
+  }
 
   /**
    * Opening and closing moves every piece of state the feature owns.
