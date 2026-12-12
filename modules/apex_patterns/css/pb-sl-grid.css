@@ -278,6 +278,10 @@
     inset-block-end: 0;
   }
 
+  .pb-image__desc {
+    padding: var(--apex-space-xs) var(--apex-space-s);
+  }
+
   .pb-image__inner a.pb-ui-link::after {
     position: absolute;
     z-index: 2;
