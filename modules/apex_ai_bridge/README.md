@@ -265,7 +265,7 @@ system built on APEX's own gateway, which is two implementations of one idea.
 ## Requirements
 
 <!-- APEX-DERIVED: requirements -->
-- Drupal core `^11.3`
+- Drupal core `^11.3 || ^12`
 - PHP 8.3+
 - `apex:apex_ai_gateway`
 - `ai:ai`
@@ -286,14 +286,12 @@ tools themselves:
 Forcing any of the three would make a site take a module it did not ask for to
 get the ones it did.
 
-**Not `^12`, and that is deliberate.** `apex` and `apex_ai_gateway` both declare
-`^11.3 || ^12`. This module cannot, because `drupal/ai` 1.4.7 declares `^10.5 ||
-^11.2` (`ai.info.yml:5`). Advertising a core version a hard dependency cannot
-run on would offer the module on a Drupal 12 site and fail at install. Because
-the bridge is optional, a Drupal 12 site simply runs `apex_ai_gateway` without
-it, and the parent loses nothing. Widen the constraint when `drupal/ai` declares
-`^12`.
-
+**Drupal 12 needs `drupal/ai` 1.6 or later.** This module declares
+`^11.3 || ^12`, like `apex` and `apex_ai_gateway`. `drupal/ai` declares
+`^11.4 || ^12` from 1.6 (`ai.info.yml:5`); 1.4 and 1.5 declare `^10.5 ||
+^11.2`. Drupal checks each module's own core range at install, so a Drupal 12
+site with an older `drupal/ai` cannot enable this bridge, and keeps
+`apex_ai_gateway`'s own key path.
 
 ## Installation
 

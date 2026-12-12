@@ -175,7 +175,7 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
     '--ck-color-base-border-light' => 'Reaches only the blurred widget outline and the type-around chip, a self-contained light chip with its own icon.',
     '--ck-color-base-error-shadow' => 'An error status hue.',
     '--ck-color-base-focus-shadow-faded' => 'A translucent shade over what is beneath.',
-    '--ck-color-base-success' => 'A status hue that must stay recognisable.',
+    '--ck-color-base-success' => 'A status hue that must stay recognizable.',
     '--ck-color-base-warning' => 'A status hue, not a surface text sits on.',
     '--ck-color-diff-deletion-box-border' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
     '--ck-color-diff-deletion-stroke' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
