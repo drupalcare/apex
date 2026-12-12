@@ -64,6 +64,15 @@ final class OverlayRegionAcceptsAnyBlockTest extends ApexThemeBrowserTestBase {
   private const OVERLAY = '#overlay-search';
 
   /**
+   * The core search form inside the probe block, matched by its id.
+   *
+   * Not by its `search-block-form` class: on Drupal 11.3, BlockViewBuilder
+   * moves the form's #attributes (that class included) onto the block
+   * wrapper; 11.5 leaves them on a typed element such as a form.
+   */
+  private const CORE_SEARCH_FORM = ' #block-probe-core-search form#search-block-form';
+
+  /**
    * Core's search block renders in the region, and the trigger appears.
    */
   public function testCoreSearchBlockRendersInTheRegion(): void {
@@ -75,7 +84,7 @@ final class OverlayRegionAcceptsAnyBlockTest extends ApexThemeBrowserTestBase {
 
     $this->assertSession()->elementExists(
       'css',
-      self::OVERLAY . ' #block-probe-core-search form.search-block-form',
+      self::OVERLAY . self::CORE_SEARCH_FORM,
     );
     $this->assertSession()->elementExists('css', self::TRIGGER);
   }
@@ -115,7 +124,7 @@ final class OverlayRegionAcceptsAnyBlockTest extends ApexThemeBrowserTestBase {
 
     $this->assertSession()->elementExists(
       'css',
-      self::OVERLAY . ' #block-probe-core-search form.search-block-form',
+      self::OVERLAY . self::CORE_SEARCH_FORM,
     );
     $this->assertSession()->elementExists(
       'css',
