@@ -40,6 +40,10 @@ final class ApexPublication implements SubthemeInterface {
    * apex_publication page. It passes variables only and attaches no
    * libraries; the masthead is chrome, so there is no is_front
    * short-circuit.
+   *
+   * @param array<mixed> $variables
+   *   The preprocess variables array. Typed wider than the interface because
+   *   ApexThemeHooks::applyCacheability() declares `@param-out array<mixed>`.
    */
   public function preprocessPage(array &$variables): void {
     $metadata = CacheableMetadata::createFromRenderArray($variables);

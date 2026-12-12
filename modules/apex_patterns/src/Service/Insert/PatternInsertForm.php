@@ -206,15 +206,15 @@ final class PatternInsertForm implements PatternInsertFormInterface {
     $response = new AjaxResponse();
     $html = $this->renderer->renderRoot($element);
     $response->setAttachments($element['#attached'] ?? []);
-    $response->addCommand(new InsertCommand(NULL, $html));
+    $response->addCommand(new InsertCommand(NULL, (string) $html));
     // The picker sits under the Title, outside the field: redraw it too.
     $picker = $this->renderer->renderRoot($control);
     $response->addAttachments($control['#attached'] ?? []);
-    $response->addCommand(new ReplaceCommand('#' . PatternInsertHooks::wrapperId($fieldName), $picker));
+    $response->addCommand(new ReplaceCommand('#' . PatternInsertHooks::wrapperId($fieldName), (string) $picker));
     $messages = ['#type' => 'status_messages'];
     $output = $this->renderer->renderRoot($messages);
     if ((string) $output !== '') {
-      $response->addCommand(new PrependCommand(NULL, $output));
+      $response->addCommand(new PrependCommand(NULL, (string) $output));
     }
 
     $inserted = $form_state->get(self::INSERTED_KEY);

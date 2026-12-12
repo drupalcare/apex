@@ -72,6 +72,8 @@ interface ComponentSampleBuilderInterface {
    *
    * @throws \InvalidArgumentException
    *   When a bundle sample cannot be built on this site.
+   * @throws \Exception
+   *   When rendering a sample fails; the library reports it and goes on.
    */
   public function build(array $component): ?array;
 

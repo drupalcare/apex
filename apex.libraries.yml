@@ -1,20 +1,25 @@
 # APEX Libraries
 # Shared libraries for all APEX submodules.
 
-# Cascade layer declaration. Loaded at css.base weight -1000 so the full
-# @layer ladder is parsed before any file that opens an `@layer apex.X` block.
+# No stylesheet in this file carries a weight (CSS weights are deprecated in
+# Drupal 11.5): order comes from the CSS category, the library dependencies
+# and the file order inside a library.
+
+# Cascade layer declaration. It must be parsed before any file that opens an
+# `@layer apex.X` block, so every library whose CSS opens one lists
+# `apex/layers` in its dependencies (core loads a dependency first).
 # See docs/architecture/css-cascade-layers.md.
 layers:
   css:
     base:
-      css/base/apex-layers.css: { weight: -1000 }
+      css/base/apex-layers.css: { }
 
-# @property declarations for the --r-* region variables, loaded at weight -990
-# so they exist before any region selector sets a value.
+# @property declarations for the --r-* region variables. The dependency below
+# loads the layer ladder before it.
 region-properties:
   css:
     base:
-      css/base/apex-region-properties.css: { weight: -990 }
+      css/base/apex-region-properties.css: { }
   dependencies:
     - apex/layers
 
@@ -71,7 +76,7 @@ clipboard:
 admin-color-picker:
   css:
     theme:
-      css/admin-color-picker.css: { weight: 200 }
+      css/admin-color-picker.css: { }
   js:
     js/admin-color-picker.js: {}
   dependencies:
@@ -86,7 +91,7 @@ admin-color-picker:
 admin-tokens:
   css:
     theme:
-      css/admin/apex-admin-tokens.css: { weight: 99 }
+      css/admin/apex-admin-tokens.css: { }
 
 # The shared px/rem dimension field (CSS + behavior), split out of
 # admin-settings so a form needing only dimension fields (the apex_menu block
@@ -94,7 +99,7 @@ admin-tokens:
 admin-dimension:
   css:
     theme:
-      css/admin/apex-admin-dimension.css: { weight: 103 }
+      css/admin/apex-admin-dimension.css: { }
   js:
     js/admin/apex-admin-dimension.js: {}
   dependencies:
@@ -108,8 +113,8 @@ admin-dimension:
 admin-settings:
   css:
     theme:
-      css/admin/apex-admin-settings.css: { weight: 100 }
-      css/admin/apex-admin-status-message.css: { weight: 106 }
+      css/admin/apex-admin-settings.css: { }
+      css/admin/apex-admin-status-message.css: { }
   js:
     js/admin/apex-admin-settings-nav.js: {}
     js/admin/apex-admin-settings-help.js: {}

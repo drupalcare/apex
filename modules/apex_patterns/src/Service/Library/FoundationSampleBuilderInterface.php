@@ -57,6 +57,8 @@ interface FoundationSampleBuilderInterface {
    *
    * @throws \InvalidArgumentException
    *   When a name is not a valid custom property.
+   * @throws \Exception
+   *   When rendering a sample fails; the library reports it and goes on.
    */
   public function build(array $foundation, ?string $region = NULL): array;
 

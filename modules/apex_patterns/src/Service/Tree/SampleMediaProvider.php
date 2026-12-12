@@ -70,7 +70,6 @@ final class SampleMediaProvider implements SampleMediaProviderInterface {
         'alt' => $alt,
       ],
     ]);
-    assert($media instanceof MediaInterface);
     if ($withCaption && $media->hasField(self::CAPTION_FIELD)) {
       $media->set(self::CAPTION_FIELD, $caption);
     }

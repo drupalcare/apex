@@ -295,10 +295,8 @@ final class ApexResponsiveImageFormatter extends FormatterBase {
       $fileUri = $file->getFileUri();
       $alt = $item->alt ?? '';
       $title = $item->title ?? '';
-      // @phpstan-ignore property.notFound
       $width = $item->width
         ? (int) $item->width : NULL;
-      // @phpstan-ignore property.notFound
       $height = $item->height
         ? (int) $item->height : NULL;
 

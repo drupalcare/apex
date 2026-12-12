@@ -86,7 +86,7 @@ final class EntitySampleBuilder implements EntitySampleBuilderInterface {
     }
     $styles = $this->entityTypeManager->getStorage('image_style');
     $style = $styles->load('apex_ri_card_sm') ?? $styles->load('thumbnail');
-    if ($style === NULL || $picked === NULL) {
+    if ($style === NULL) {
       return NULL;
     }
     $cache->addCacheableDependency($style);

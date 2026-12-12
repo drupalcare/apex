@@ -9,7 +9,6 @@ use Drupal\apex\Feature\ApexModuleFeatures;
 use Drupal\apex\Service\Document\StandaloneDocumentInterface;
 use Drupal\apex\Service\Document\StandaloneStylesheetsInterface;
 use Drupal\apex\Service\Feature\FeatureIndexInterface;
-use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Cache\CacheableResponse;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
@@ -158,7 +157,7 @@ final class FeatureIndexPageController implements ContainerInjectionInterface {
   private function groups(array $modules, CacheableMetadata $cacheability): array {
     $byCategory = [];
     foreach ($modules as $module) {
-      $byCategory[$module->category?->value ?? self::UNFILED][] = $this->row($module, $cacheability);
+      $byCategory[$module->category->value ?? self::UNFILED][] = $this->row($module, $cacheability);
     }
 
     $groups = [];
@@ -241,11 +240,9 @@ final class FeatureIndexPageController implements ContainerInjectionInterface {
     catch (RouteNotFoundException) {
       return '';
     }
-    if ($access instanceof AccessResultInterface) {
-      $cacheability->addCacheableDependency($access);
-      if (!$access->isAllowed()) {
-        return '';
-      }
+    $cacheability->addCacheableDependency($access);
+    if (!$access->isAllowed()) {
+      return '';
     }
     // Collected, not bubbled: this controller returns a response, not a
     // render array, so leaked URL metadata would be an early-render error.

@@ -5,13 +5,17 @@
 
 # `apex_load_early: true` keeps these two out of the parent's move to weight
 # 900 (ApexHooks::cssAlter()): the variables and the reset must load before
-# the style sheets that read them.
+# the style sheets that read them. No weight: variables.css is in the base
+# category, reset.css in theme, and the file order inside the library is kept.
+# Both open `@layer apex.X` blocks, so the layer ladder loads first.
 base:
+  dependencies:
+    - apex/layers
   css:
     base:
-      assets/css/base/variables.css: { weight: -300, apex_load_early: true }
+      assets/css/base/variables.css: { apex_load_early: true }
     theme:
-      assets/css/base/reset.css: { weight: -100, apex_load_early: true }
+      assets/css/base/reset.css: { apex_load_early: true }
 
 # Admin: font preview and info card for theme settings form.
 admin-font-preview:

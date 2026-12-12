@@ -13,6 +13,7 @@ use Drupal\ai\OperationType\Chat\ChatOutput;
 use Drupal\apex_ai_gateway\Service\Gateway\AiGatewayInterface;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Config\ImmutableConfig;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -45,6 +46,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class ApexGatewayProvider extends AiProviderClientBase implements ChatInterface {
 
+  use StringTranslationTrait;
+
   /**
    * The plugin id DrupalAiGateway must never route APEX's calls to.
    */
@@ -67,6 +70,15 @@ final class ApexGatewayProvider extends AiProviderClientBase implements ChatInte
 
   /**
    * {@inheritdoc}
+   *
+   * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
+   *   The service container.
+   * @param array<string, mixed> $configuration
+   *   The plugin configuration.
+   * @param string $plugin_id
+   *   The plugin id.
+   * @param mixed $plugin_definition
+   *   The plugin definition.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
@@ -83,6 +95,9 @@ final class ApexGatewayProvider extends AiProviderClientBase implements ChatInte
 
   /**
    * {@inheritdoc}
+   *
+   * @return array<string, mixed>
+   *   Always empty: there is no remote API to describe.
    */
   public function getApiDefinition(): array {
     return [];
@@ -90,6 +105,14 @@ final class ApexGatewayProvider extends AiProviderClientBase implements ChatInte
 
   /**
    * {@inheritdoc}
+   *
+   * @param string $model_id
+   *   The model id.
+   * @param array<string, mixed> $generalConfig
+   *   The general configuration, unused.
+   *
+   * @return array<string, mixed>
+   *   Always empty: the model is set in apex_ai_gateway.
    */
   public function getModelSettings(string $model_id, array $generalConfig = []): array {
     return [];
@@ -97,6 +120,14 @@ final class ApexGatewayProvider extends AiProviderClientBase implements ChatInte
 
   /**
    * {@inheritdoc}
+   *
+   * @param string|null $operation_type
+   *   The operation type, or NULL for any.
+   * @param array<int, mixed> $capabilities
+   *   The required capabilities, unused.
+   *
+   * @return array<string, string>
+   *   Model labels keyed by model id.
    */
   public function getConfiguredModels(?string $operation_type = NULL, array $capabilities = []): array {
     if ($operation_type !== NULL && $operation_type !== 'chat') {
@@ -107,6 +138,11 @@ final class ApexGatewayProvider extends AiProviderClientBase implements ChatInte
 
   /**
    * {@inheritdoc}
+   *
+   * @param string|null $operation_type
+   *   The operation type, or NULL for any.
+   * @param array<int, mixed> $capabilities
+   *   The required capabilities, unused.
    */
   public function isUsable(?string $operation_type = NULL, array $capabilities = []): bool {
     if ($operation_type !== NULL && $operation_type !== 'chat') {
@@ -158,6 +194,13 @@ final class ApexGatewayProvider extends AiProviderClientBase implements ChatInte
 
   /**
    * {@inheritdoc}
+   *
+   * @param array<int|string, mixed>|string|\Drupal\ai\OperationType\Chat\ChatInput $input
+   *   The chat array, string or ChatInput.
+   * @param string $model_id
+   *   The model id.
+   * @param array<int|string, mixed> $tags
+   *   Extra tags to set.
    */
   public function chat(array|string|ChatInput $input, string $model_id, array $tags = []): ChatOutput {
     $system = '';

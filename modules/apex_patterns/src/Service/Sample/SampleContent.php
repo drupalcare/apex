@@ -282,7 +282,7 @@ final class SampleContent implements SampleContentInterface {
     }
     $files = $this->entityTypeManager->getStorage('file')->loadByProperties(['uri' => $uris]);
     foreach ($files as $file) {
-      if ($file instanceof FileInterface && $file->isPermanent()) {
+      if ($file->isPermanent()) {
         $this->installed[basename($file->getFileUri())] = $file;
       }
     }

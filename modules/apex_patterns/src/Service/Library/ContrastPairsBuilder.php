@@ -64,7 +64,7 @@ final class ContrastPairsBuilder implements ContrastPairsBuilderInterface {
     foreach ($this->generator->contrastPairs() as $pair) {
       $text = $fields[$pair['text']] ?? '';
       $ground = $fields[$pair['ground']] ?? '';
-      if (!is_string($text) || !is_string($ground) || !RegionBandResolver::isHex($text) || !RegionBandResolver::isHex($ground)) {
+      if (!RegionBandResolver::isHex($text) || !RegionBandResolver::isHex($ground)) {
         // 'transparent' or an unknown value has no ratio: say nothing.
         continue;
       }

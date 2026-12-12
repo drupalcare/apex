@@ -92,14 +92,14 @@ final class PatternSectionSource implements SectionSourceInterface {
   /**
    * {@inheritdoc}
    */
-  public function label(): \Stringable|string {
+  public function label(): \Stringable {
     return $this->t('Patterns');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function description(): \Stringable|string {
+  public function description(): \Stringable {
     return $this->t('Patterns are ready-made sections; the AI writes only the words.');
   }
 

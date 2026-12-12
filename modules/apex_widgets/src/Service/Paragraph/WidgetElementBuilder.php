@@ -273,9 +273,10 @@ final class WidgetElementBuilder implements WidgetElementBuilderInterface {
     $linkLabel = '';
     if ($this->visible($paragraph, 'wg_content_tier_link', $cacheMetadata)) {
       $link = $paragraph->get('wg_content_tier_link')->first();
-      $linkLabel = trim((string) ($link?->title ?? ''));
+      $linkValues = $link === NULL ? [] : $link->getValue();
+      $linkLabel = trim((string) ($linkValues['title'] ?? ''));
       if ($linkLabel !== '') {
-        $linkUrl = $this->entryProps->url((string) ($link?->uri ?? ''), $cacheMetadata);
+        $linkUrl = $this->entryProps->url((string) ($linkValues['uri'] ?? ''), $cacheMetadata);
       }
     }
 
@@ -370,13 +371,14 @@ final class WidgetElementBuilder implements WidgetElementBuilderInterface {
 
     if ($this->visible($paragraph, 'wg_content_bars_source', $cacheMetadata)) {
       $source = $paragraph->get('wg_content_bars_source')->first();
-      $text = trim((string) ($source?->value ?? ''));
+      $sourceValues = $source === NULL ? [] : $source->getValue();
+      $text = trim((string) ($sourceValues['value'] ?? ''));
       if ($text !== '') {
         $element['#slots'] = [
           'source' => [
             '#type' => 'processed_text',
             '#text' => $text,
-            '#format' => $source?->format,
+            '#format' => $sourceValues['format'] ?? NULL,
           ],
         ];
       }
@@ -555,9 +557,10 @@ final class WidgetElementBuilder implements WidgetElementBuilderInterface {
     $linkLabel = '';
     if ($this->visible($paragraph, 'wg_content_quote_link', $cacheMetadata)) {
       $link = $paragraph->get('wg_content_quote_link')->first();
-      $linkLabel = trim((string) ($link?->title ?? ''));
+      $linkValues = $link === NULL ? [] : $link->getValue();
+      $linkLabel = trim((string) ($linkValues['title'] ?? ''));
       if ($linkLabel !== '') {
-        $linkUrl = $this->entryProps->url((string) ($link?->uri ?? ''), $cacheMetadata);
+        $linkUrl = $this->entryProps->url((string) ($linkValues['uri'] ?? ''), $cacheMetadata);
       }
     }
 

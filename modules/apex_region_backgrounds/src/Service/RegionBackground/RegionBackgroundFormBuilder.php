@@ -407,6 +407,11 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
         . 'x' . self::MAX_IMAGE_DIMENSION,
       ],
     ];
+    // Core 11.5 moved this to a service and deprecated the function, which is
+    // removed in 13.0 (https://www.drupal.org/node/3382414). This module
+    // supports ^11.3, where ManagedFileElementHelper does not exist, so the
+    // plain call stays until the 11.3 and 11.4 support is dropped. Its
+    // deprecation is ignored in phpstan-ignores.neon (unmatched before 11.5).
     $file = _file_save_upload_from_form(
       $element,
       $formState,

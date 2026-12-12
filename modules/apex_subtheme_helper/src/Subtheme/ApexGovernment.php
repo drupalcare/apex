@@ -32,6 +32,10 @@ final class ApexGovernment implements SubthemeInterface {
    * Supplies the two pieces of data the front page's task-finder needs;
    * passes variables only. Front page only, so interior requests do not
    * resolve the main menu.
+   *
+   * @param array<mixed> $variables
+   *   The preprocess variables array. Typed wider than the interface because
+   *   ApexThemeHooks::applyCacheability() declares `@param-out array<mixed>`.
    */
   public function preprocessPage(array &$variables): void {
     if (empty($variables['is_front'])) {

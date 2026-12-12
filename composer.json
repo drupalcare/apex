@@ -19,7 +19,7 @@
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "squizlabs/php_codesniffer": "^3.7",
-        "vincentlanglet/twig-cs-fixer": "^3.0"
+        "vincentlanglet/twig-cs-fixer": "^3.0 || ^4.0"
     },
     "suggest": {
         "drupal/paragraphs": "REQUIRED by the apex_widgets sub-module: its widget paragraph types are built on Paragraphs, so that sub-module cannot be enabled without it.",

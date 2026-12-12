@@ -127,7 +127,6 @@ final class PatternLibraryBuilder implements PatternLibraryBuilderInterface {
     $items = [];
     $ordered = [];
     foreach ($buckets as $key => $entries) {
-      // Bucket keys are "width.ground" strings; skip anything else.
       if (!is_string($key)) {
         continue;
       }

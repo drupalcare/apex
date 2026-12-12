@@ -34,6 +34,10 @@ final class ApexUniversity implements SubthemeInterface {
    * front page only, because the rail is chrome, not a homepage band (see
    * partials/_composition.html.twig, decision 1). The cost is bounded and the
    * result is cached with the page.
+   *
+   * @param array<mixed> $variables
+   *   The preprocess variables array. Typed wider than the interface because
+   *   ApexThemeHooks::applyCacheability() declares `@param-out array<mixed>`.
    */
   public function preprocessPage(array &$variables): void {
     $metadata = CacheableMetadata::createFromRenderArray($variables);

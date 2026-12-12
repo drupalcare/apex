@@ -204,7 +204,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
 
     $options = [];
     foreach (array_keys(ApexFormDefaults::MSG_DESIGN_LIBRARIES) as $design) {
-      $options[$design] = $names[$design] ?? $design;
+      $options[$design] = $names[$design];
     }
 
     $stored = $this->themeSettingsProvider->getSetting('form__msg_design_value', $themeName);
@@ -224,7 +224,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // card class and the thumbnail hook set here survive.
     foreach (array_keys($options) as $design) {
       $radios[$design] = [
-        '#description' => $clues[$design] ?? NULL,
+        '#description' => $clues[$design],
         '#wrapper_attributes' => [
           'class' => [
             'apex-msg-design__option',

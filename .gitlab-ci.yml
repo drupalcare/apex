@@ -40,7 +40,10 @@ variables:
   _AUTORUN_PREVIOUS_MINOR: 'all'
   OPT_IN_TEST_NEXT_MINOR: 1
   _AUTORUN_NEXT_MINOR: 'all'
-  OPT_IN_TEST_NEXT_MAJOR: 1
+  # Off (owner 2026-12-11): next major is core main (13.x); this project and
+  # its dependencies declare ^11.3 || ^12, so composer cannot resolve it.
+  # Turn back on once 13.x support is declared.
+  OPT_IN_TEST_NEXT_MAJOR: 0
   _AUTORUN_NEXT_MAJOR: 'all'
   OPT_IN_TEST_MAX_PHP: 1
   _AUTORUN_MAX_PHP: 'all'

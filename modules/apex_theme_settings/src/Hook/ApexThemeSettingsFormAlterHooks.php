@@ -215,7 +215,7 @@ final class ApexThemeSettingsFormAlterHooks {
     foreach (AccordionIconRegistry::GROUP_ICONS as $group => $icon) {
       $groups[] = [
         'id' => $group,
-        'label' => (string) ($labels[$group] ?? $group),
+        'label' => (string) $labels[$group],
         'icon' => $icon,
       ];
     }

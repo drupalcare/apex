@@ -51,6 +51,14 @@ parameters:
     #
     # Conditional on phpstan-drupal >= 2.1.2, where the rules were added; on an
     # older pin they match nothing, and that machine is not wrong.
+    # _file_save_upload_from_form() is deprecated in 11.5 (https://www.drupal.org/node/3382414)
+    # and its replacement service does not exist on 11.3/11.4, which this module
+    # supports. Unmatched on cores before 11.5, hence reportUnmatched: false.
+    -
+      identifier: function.deprecated
+      message: '#_file_save_upload_from_form#'
+      path: modules/apex_region_backgrounds/src/Service/RegionBackground/RegionBackgroundFormBuilder.php
+      reportUnmatched: false
     -
       identifier: dependencySerializationTraitProperty.unsupportedReadOnlyProperty
       reportUnmatched: false
@@ -169,6 +177,18 @@ parameters:
     # numeric-string key into an int, which the declared array<string, ...>
     # return types cannot rule out. PHPStan trusts those declared types and
     # calls the guard always-true. Scoped to the two files and the one message.
+    # Same RecursiveDomainGuard rule (phpcs Apex.Arrays.RecursiveDomainGuard)
+    # on foreach keys PHPStan reads from a declared or literal key type.
+    -
+      identifier: function.alreadyNarrowedType
+      message: '#^Call to function is_string\(\) with #'
+      paths:
+        - modules/apex_patterns/apex_patterns.install
+        - modules/apex_patterns/src/Service/Library/PatternLibraryBuilder.php
+        - modules/apex_patterns/src/Hook/PatternInsertHooks.php
+        - modules/apex_form/src/EventSubscriber/ThemeSettingsSubscriber.php
+        - modules/apex_width/src/Hook/ApexWidthHooks.php
+      reportUnmatched: false
     -
       identifier: function.alreadyNarrowedType
       message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'

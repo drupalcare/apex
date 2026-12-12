@@ -207,7 +207,7 @@ final class PatternInsertHooks {
    * known, and shown here (owner, 2026-11-10). PatternInsertForm::ajax() finds
    * it by self::formKey().
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The node form.
    */
   #[Hook('form_node_form_alter')]

@@ -243,7 +243,7 @@ final class ApexBlockHooks {
    * CssClassValidatorInterface owns the rule: getRejectedClasses() names the
    * bad tokens for the message, and sanitize() trims and collapses spaces.
    *
-   * @param array<string, mixed> $element
+   * @param array<mixed> $element
    *   The CSS classes element.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.

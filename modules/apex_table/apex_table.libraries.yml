@@ -7,22 +7,25 @@ global:
     component:
       css/components/apex-table-global.css: {}
   dependencies:
+    - apex/layers
     - apex_theme/variables-regions
 
 # System table override: loaded when system table override is enabled.
-# Higher weight overrides global variables for .apex-table-system.
+# Loads after apex_table/global (its dependency) and overrides its variables
+# for .apex-table-system.
 system:
   css:
     component:
-      css/components/apex-table-system.css: { weight: 1 }
+      css/components/apex-table-system.css: { }
   dependencies:
     - apex_table/global
 
 # Content table override: loaded when content table override is enabled.
-# Higher weight overrides global variables for .apex-table-content.
+# Loads after apex_table/global (its dependency) and overrides its variables
+# for .apex-table-content.
 content:
   css:
     component:
-      css/components/apex-table-content.css: { weight: 1 }
+      css/components/apex-table-content.css: { }
   dependencies:
     - apex_table/global

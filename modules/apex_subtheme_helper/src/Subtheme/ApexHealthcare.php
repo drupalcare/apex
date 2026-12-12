@@ -32,6 +32,10 @@ final class ApexHealthcare implements SubthemeInterface {
    * Supplies the data the front page's service finder needs; passes variables
    * only and attaches no libraries. Front page only, so interior requests do
    * not resolve the main menu.
+   *
+   * @param array<mixed> $variables
+   *   The preprocess variables array. Typed wider than the interface because
+   *   ApexThemeHooks::applyCacheability() declares `@param-out array<mixed>`.
    */
   public function preprocessPage(array &$variables): void {
     if (empty($variables['is_front'])) {

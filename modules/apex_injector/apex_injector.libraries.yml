@@ -10,12 +10,13 @@
 # Dynamic CSS library
 # File path: public://apex_injector/dynamic.css
 # Replaced via hook_library_info_alter()
-# Weight 999 ensures it loads last (after all theme CSS)
+# ApexInjectorHooks::cssAlter() pins the real file at weight 999 so it loads
+# last (after all theme CSS); the placeholder carries no weight.
 css-dynamic:
   css:
     theme:
       # Placeholder - actual file added via hook_library_info_alter()
-      css/css-dynamic-placeholder.css: { weight: 999 }
+      css/css-dynamic-placeholder.css: { }
   dependencies:
     - apex_theme/global
 

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\apex_patterns\Service\Insert;
 
+use Drupal\apex_responsive_image\Entity\ApexResponsiveImageModeInterface;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
-use Drupal\image\ImageStyleInterface;
 use Drupal\media\MediaInterface;
 
 /**
@@ -130,7 +130,7 @@ final class PictureSizes implements PictureSizesInterface {
       return [];
     }
     $styles = $this->entityTypeManager->getStorage('image_style')->loadMultiple($ids);
-    return array_values(array_filter($styles, static fn ($style) => $style instanceof ImageStyleInterface));
+    return array_values($styles);
   }
 
   /**
@@ -166,7 +166,7 @@ final class PictureSizes implements PictureSizesInterface {
     }
     $mode = $this->entityTypeManager->getStorage('apex_responsive_image_mode')
       ->load($settings['apex_responsive_image_mode'] ?? '');
-    if ($mode === NULL) {
+    if (!$mode instanceof ApexResponsiveImageModeInterface) {
       return [];
     }
     $ids = array_column($mode->getMappings(), 'image_style');

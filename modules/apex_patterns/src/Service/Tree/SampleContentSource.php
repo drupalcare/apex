@@ -6,7 +6,6 @@ namespace Drupal\apex_patterns\Service\Tree;
 
 use Drupal\apex_patterns\Service\Sample\SampleContentInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
-use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\media\MediaTypeInterface;
 
@@ -434,7 +433,7 @@ final class SampleContentSource implements PatternContentSourceInterface {
         ],
       ]);
       $text = $caption === NULL ? NULL : $this->sampleContent->rich($caption, $this->langcode);
-      if ($text !== NULL && $media instanceof FieldableEntityInterface && $media->hasField(self::CAPTION_FIELD)) {
+      if ($text !== NULL && $media->hasField(self::CAPTION_FIELD)) {
         $media->set(self::CAPTION_FIELD, trim(strip_tags($text)));
       }
       return ['entity' => $media];

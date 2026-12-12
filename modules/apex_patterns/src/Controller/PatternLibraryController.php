@@ -184,7 +184,7 @@ final class PatternLibraryController implements ContainerInjectionInterface {
       $wrapper = $this->bands->wrapper($region);
       $band = [
         '#theme' => 'apex_patterns_region_band',
-        '#region' => $wrapper['region'] ?? [],
+        '#region' => $wrapper['region'],
         '#inner' => $wrapper['inner'] ?? NULL,
         '#content' => [
           '#type' => 'html_tag',

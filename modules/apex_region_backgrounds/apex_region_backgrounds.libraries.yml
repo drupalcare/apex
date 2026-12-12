@@ -5,12 +5,13 @@
 # cache-bust via a hash query string. The placeholder below keeps
 # the library definition valid when nothing is configured yet.
 #
-# Weight 1000 loads this file AFTER apex_color's region-colors.css
-# (weight 999) so per-region background overrides win the cascade.
+# ApexRegionBackgroundsHooks::cssAlter() pins the real file at weight 1000, so
+# it loads AFTER apex_color's region-colors.css (pinned at 999) and per-region
+# background overrides win the cascade.
 
 region-backgrounds:
   css:
     theme:
-      css/region-backgrounds-placeholder.css: { weight: 1000 }
+      css/region-backgrounds-placeholder.css: { }
   dependencies:
     - apex_theme/global

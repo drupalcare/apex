@@ -16,6 +16,7 @@ use Drupal\Core\Render\Markup;
 use Drupal\Core\Template\Attribute;
 use Drupal\Core\Url;
 use Drupal\filter\FilterFormatInterface;
+use Drupal\filter\Plugin\FilterBase;
 
 /**
  * Builds the library samples of tag and element components.
@@ -353,7 +354,8 @@ final class ElementSampleBuilder implements ElementSampleBuilderInterface {
   private function processedTextSample(array $classes, CacheableMetadata $cache, callable $word): array {
     $format = $this->entityTypeManager->getStorage('filter_format')->load('basic_html');
     $build = ['#type' => 'processed_text', '#text' => $word('body-medium'), '#format' => 'plain_text'];
-    if ($format instanceof FilterFormatInterface && $format->filters('filter_html')->status) {
+    $htmlFilter = $format instanceof FilterFormatInterface ? $format->filters('filter_html') : NULL;
+    if ($format instanceof FilterFormatInterface && $htmlFilter instanceof FilterBase && $htmlFilter->status) {
       $build['#format'] = $format->id();
       $cache->addCacheableDependency($format);
     }

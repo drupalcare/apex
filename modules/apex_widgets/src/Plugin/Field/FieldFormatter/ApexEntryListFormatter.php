@@ -6,7 +6,6 @@ namespace Drupal\apex_widgets\Plugin\Field\FieldFormatter;
 
 use Drupal\apex\Service\ThemeDetectionServiceInterface;
 use Drupal\apex_widgets\ApexWidgetsDefaults;
-use Drupal\apex_widgets\Plugin\Field\FieldType\ApexEntryItem;
 use Drupal\apex_widgets\Service\Entry\EntryPropsBuilderInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Field\Attribute\FieldFormatter;
@@ -139,7 +138,7 @@ final class ApexEntryListFormatter extends FormatterBase implements ContainerFac
     $cacheMetadata = (new CacheableMetadata())->addCacheContexts(['theme']);
     $entries = [];
     foreach ($items as $item) {
-      if ($item instanceof ApexEntryItem && !$item->isEmpty()) {
+      if (!$item->isEmpty()) {
         $props = $this->entryProps->props($item, $cacheMetadata);
         if ($props['label'] !== '') {
           $entries[] = $props;

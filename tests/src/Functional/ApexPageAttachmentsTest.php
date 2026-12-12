@@ -60,10 +60,11 @@ final class ApexPageAttachmentsTest extends ApexThemeBrowserTestBase {
   /**
    * The cascade ladder is parsed before any other APEX stylesheet.
    *
-   * Apex/layers is declared at css.base weight -1000 precisely so that the
-   * `@layer apex.…` ladder is established before the first file that opens one
-   * of those layers; a rule inside an undeclared layer is ordered by where the
-   * layer first appears instead, which silently reshuffles the whole cascade.
+   * The `@layer apex.…` ladder must be established before the first file that
+   * opens one of those layers, so every library whose CSS opens a layer lists
+   * apex/layers in its dependencies (CSS weights are deprecated in Drupal
+   * 11.5). A rule inside an undeclared layer is ordered by where the layer
+   * first appears instead, which silently reshuffles the whole cascade.
    * See docs/architecture/css-cascade-layers.md.
    */
   public function testCascadeLadderIsTheFirstApexStylesheet(): void {

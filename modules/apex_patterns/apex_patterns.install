@@ -16,7 +16,6 @@ declare(strict_types=1);
 use Drupal\apex_patterns\Service\Sample\SampleContentInterface;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
-use Drupal\file\FileInterface;
 
 /**
  * Implements hook_install().
@@ -48,7 +47,7 @@ function apex_patterns_install(bool $is_syncing): void {
     $file = $repository->writeData($data, $directory . '/' . $name, FileExists::Replace);
     $file->setPermanent();
     $file->save();
-    $usage->add($file, 'apex_patterns', 'apex_patterns', 1);
+    $usage->add($file, 'apex_patterns', 'apex_patterns', '1');
   }
   _apex_patterns_install_sample_icons();
 }
@@ -70,10 +69,8 @@ function apex_patterns_uninstall(bool $is_syncing): void {
   $storage = \Drupal::entityTypeManager()->getStorage('file');
   $usage = \Drupal::service('file.usage');
   foreach ($storage->loadByProperties(['uri' => $uris]) as $file) {
-    if ($file instanceof FileInterface) {
-      $usage->delete($file, 'apex_patterns', 'apex_patterns', 1, 0);
-      $file->delete();
-    }
+    $usage->delete($file, 'apex_patterns', 'apex_patterns', '1', 0);
+    $file->delete();
   }
 }
 
@@ -125,7 +122,7 @@ function _apex_patterns_install_sample_icons(): int {
     $file->save();
     // One usage row per file, however often this runs.
     if (!isset($usage->listUsage($file)['apex_patterns'])) {
-      $usage->add($file, 'apex_patterns', 'apex_patterns', 1);
+      $usage->add($file, 'apex_patterns', 'apex_patterns', '1');
     }
     $count++;
   }

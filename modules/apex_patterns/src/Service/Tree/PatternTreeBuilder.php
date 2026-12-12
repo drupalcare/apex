@@ -287,6 +287,7 @@ final class PatternTreeBuilder implements PatternTreeBuilderInterface {
         continue;
       }
       foreach ($items as $item) {
+        /** @var \Drupal\Core\Field\Plugin\Field\FieldType\EntityReferenceItem<\Drupal\Core\Entity\EntityInterface> $item */
         if ($item->entity instanceof ParagraphInterface) {
           $this->assignTemporaryIds($item->entity);
         }
