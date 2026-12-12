@@ -311,14 +311,15 @@ final class WysiwygIconDiscoveryTest extends KernelTestBase {
 
     // ThemeInstaller saves core.extension, which invalidates the tag, before
     // it rebuilds the container (ThemeInstaller.php:159, then :180), so the
-    // bin read here is the one the set was written to.
-    \Drupal::service('theme_installer')->install(['claro']);
+    // bin read here is the one the set was written to. starterkit_theme ships
+    // in core on Drupal 11 and 12; Claro, used before, left core in 12.
+    \Drupal::service('theme_installer')->install(['starterkit_theme']);
     $this->assertFalse($cache->get($cid), 'A theme install did not clear the set.');
 
     $cache = \Drupal::service('cache.default');
     $this->discovery()->getIcons(self::SUB);
     $this->assertNotFalse($cache->get($cid), 'Control: cached again.');
-    \Drupal::service('theme_installer')->uninstall(['claro']);
+    \Drupal::service('theme_installer')->uninstall(['starterkit_theme']);
     $this->assertFalse($cache->get($cid), 'A theme uninstall did not clear the set.');
   }
 

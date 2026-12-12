@@ -114,19 +114,23 @@ final class SchemePickerGatingTest extends ApexThemeWebDriverTestBase {
   }
 
   /**
-   * Activates every vertical tab pane that holds a select.
+   * Shows the settings section and every vertical tab pane holding a select.
    *
-   * Opening a details element does not show an inactive vertical tab pane:
-   * core's vertical-tabs.js hides it until its tab is focused. Each pane gets
-   * its tab object as jQuery data `verticalTab` (core/misc/vertical-tabs.js),
-   * so the panes are focused from the outermost in, as a tab click does.
+   * Two things hide it, and opening details elements undoes neither. The
+   * settings rail (js/admin/apex-admin-settings-nav.js) shows one top-level
+   * [data-apex-section] at a time and css/admin/apex-admin-settings.css hides
+   * the rest with display: none, so the section is chosen by clicking its
+   * rail link, as a visitor does. Then core's vertical-tabs.js hides an
+   * inactive pane until its tab is focused. Each pane gets its tab object as
+   * jQuery data `verticalTab` (core/misc/vertical-tabs.js), so the panes are
+   * focused from the outermost in, as a tab click does.
    *
    * @param string $name
    *   The select's name.
    */
   private function showTabsHolding(string $name): void {
     $found = $this->getSession()->evaluateScript(sprintf(
-      "(() => { const s = document.querySelector('select[name=\"%s\"]'); if (!s) { return false; } const panes = []; for (let d = s.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { panes.unshift(d); } panes.forEach((d) => { const tab = window.jQuery ? jQuery(d).data('verticalTab') : null; if (tab) { tab.focus(); } }); return true; })()",
+      "(() => { const s = document.querySelector('select[name=\"%s\"]'); if (!s) { return false; } let section = null; for (let el = s.closest('[data-apex-section]'); el; el = el.parentElement && el.parentElement.closest('[data-apex-section]')) { section = el; } const link = section && section.id ? document.querySelector('a.apex-nav__link[href=\"#' + section.id + '\"]') : null; if (link) { link.click(); } const panes = []; for (let d = s.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { panes.unshift(d); } panes.forEach((d) => { const tab = window.jQuery ? jQuery(d).data('verticalTab') : null; if (tab) { tab.focus(); } }); return true; })()",
       $name,
     ));
     self::assertTrue($found, $name . ' is not on the page.');

@@ -81,7 +81,8 @@ final class ProjectIdentityDriftTest extends TestCase {
     $wrong = [];
     $claims = 0;
 
-    foreach ($this->presentSurfaces() as $relative) {
+    $surfaces = $this->presentSurfaces();
+    foreach ($surfaces as $relative) {
       foreach ($this->statedFloors($relative) as $stated) {
         $claims++;
         if ($stated !== $owner) {
@@ -95,14 +96,18 @@ final class ProjectIdentityDriftTest extends TestCase {
       }
     }
 
+    // Every surface states the floor at least once. The local-only surfaces
+    // are absent from a drupal.org checkout, so the minimum follows what is
+    // present rather than a fixed count.
     $this->assertGreaterThanOrEqual(
-      6,
+      count($surfaces),
       $claims,
       sprintf(
-        'Expected at least 6 floor claims across the identity surfaces, '
+        'Expected at least one floor claim per identity surface (%d), '
         . 'found %d. Fewer means this scan stopped finding them, not that '
         . 'the project stopped stating them — and the assertion below would '
         . 'then pass on an empty result.',
+        count($surfaces),
         $claims,
       ),
     );

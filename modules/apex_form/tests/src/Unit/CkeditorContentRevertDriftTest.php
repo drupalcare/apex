@@ -280,7 +280,8 @@ final class CkeditorContentRevertDriftTest extends TestCase {
     $sources = [];
     // Drupal 12 ships one stylesheet; Drupal 11 inlines each plugin's styles
     // in its own build file.
-    if (file_exists($core . self::CKEDITOR_BUILDS[1])) {
+    $onDrupal12 = file_exists($core . self::CKEDITOR_BUILDS[1]);
+    if ($onDrupal12) {
       $sources[] = $this->read($core . self::CKEDITOR_BUILDS[1]);
     }
     else {
@@ -295,12 +296,138 @@ final class CkeditorContentRevertDriftTest extends TestCase {
 
     $rules = [];
     foreach ($sources as $source) {
-      preg_match_all('/([^{}"\'`]*\.ck-content[^{}"\'`]*)\{([^{}]*)\}/', $source, $matches, PREG_SET_ORDER);
-      foreach ($matches as $m) {
-        $rules[] = [trim($m[1]), $m[2]];
+      if (!$onDrupal12) {
+        // Drupal 11's builds are JS strings of flat rules.
+        preg_match_all('/([^{}"\'`]*\.ck-content[^{}"\'`]*)\{([^{}]*)\}/', $source, $matches, PREG_SET_ORDER);
+        foreach ($matches as $m) {
+          $rules[] = [trim($m[1]), $m[2]];
+        }
+        continue;
+      }
+      // Drupal 12's stylesheet nests rules (`.ck-content pre{...& code{...}}`),
+      // which a flat `{...}` match drops, with the rule that holds them.
+      foreach ($this->flatten($source) as $rule) {
+        if (str_contains($rule[0], '.ck-content')) {
+          $rules[] = $rule;
+        }
       }
     }
     return $rules;
+  }
+
+  /**
+   * Flattens a stylesheet with native CSS nesting into selector/body pairs.
+   *
+   * A nested rule takes its parent's selector: `&` is replaced by it, and a
+   * selector without `&` becomes a descendant of it. At-rule preludes
+   * (`@media`) are looked through. A body holds only a rule's own
+   * declarations, so a parent and its nested rules are listed separately.
+   *
+   * @param string $css
+   *   A stylesheet.
+   * @param string $parent
+   *   The enclosing rule's selector, empty at the top level.
+   *
+   * @return list<array{0: string, 1: string}>
+   *   Resolved selector and own-declarations pairs.
+   */
+  private function flatten(string $css, string $parent = ''): array {
+    $rules = [];
+    $length = strlen($css);
+    $prelude = '';
+    $position = 0;
+    while ($position < $length) {
+      $char = $css[$position];
+      if ($char === '{') {
+        $depth = 1;
+        $end = $position + 1;
+        while ($end < $length && $depth > 0) {
+          $depth += match ($css[$end]) {
+            '{' => 1,
+            '}' => -1,
+            default => 0,
+          };
+          $end++;
+        }
+        $inner = substr($css, $position + 1, $end - $position - 2);
+        // Declarations before the nested rule are not part of its selector.
+        $semicolon = strrpos($prelude, ';');
+        if ($semicolon !== FALSE) {
+          $prelude = substr($prelude, $semicolon + 1);
+        }
+        $selector = trim($prelude);
+        if (str_starts_with($selector, '@')) {
+          array_push($rules, ...$this->flatten($inner, $parent));
+        }
+        else {
+          $resolved = $this->resolveSelector($selector, $parent);
+          array_push($rules, ...$this->flatten($inner, $resolved));
+          $rules[] = [$resolved, $this->ownDeclarations($inner)];
+        }
+        $prelude = '';
+        $position = $end;
+        continue;
+      }
+      $prelude .= $char;
+      $position++;
+    }
+    return $rules;
+  }
+
+  /**
+   * Resolves a nested selector against its parent's.
+   *
+   * @param string $selector
+   *   The selector list as written.
+   * @param string $parent
+   *   The enclosing selector list, empty at the top level.
+   *
+   * @return string
+   *   The selector list with no `&` left.
+   */
+  private function resolveSelector(string $selector, string $parent): string {
+    if ($parent === '') {
+      return $selector;
+    }
+    $resolved = [];
+    foreach (explode(',', $parent) as $outer) {
+      foreach (explode(',', $selector) as $inner) {
+        $inner = trim($inner);
+        $resolved[] = str_contains($inner, '&')
+          ? str_replace('&', trim($outer), $inner)
+          : trim($outer) . ' ' . $inner;
+      }
+    }
+    return implode(',', $resolved);
+  }
+
+  /**
+   * Returns a rule body without its nested blocks.
+   *
+   * @param string $body
+   *   The text between a rule's braces.
+   *
+   * @return string
+   *   Its own declarations.
+   */
+  private function ownDeclarations(string $body): string {
+    $own = '';
+    $depth = 0;
+    foreach (str_split($body) as $char) {
+      if ($char === '{') {
+        $depth++;
+        // The nested rule's selector ran into $own after the last `;`.
+        $cut = strrpos($own, ';');
+        $own = $cut === FALSE ? '' : substr($own, 0, $cut + 1);
+      }
+      elseif ($char === '}') {
+        $depth--;
+      }
+      elseif ($depth === 0) {
+        $own .= $char;
+      }
+    }
+    return $own;
   }
 
   /**

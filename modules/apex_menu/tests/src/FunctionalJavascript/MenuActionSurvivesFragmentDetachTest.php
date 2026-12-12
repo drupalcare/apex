@@ -228,12 +228,18 @@ final class MenuActionSurvivesFragmentDetachTest extends ApexThemeWebDriverTestB
       . '})()',
     );
 
+    // WebDriver does not keep a JS object's key order (ChromeDriver returned
+    // the keys sorted), so sort both sides; the values stay strictly compared.
+    $expected = [
+      'toggler' => ['added' => 1, 'removed' => 1],
+      'bar' => ['added' => 1, 'removed' => 1],
+      'sameToggler' => TRUE,
+    ];
+    ksort($expected);
+    $this->assertIsArray($result);
+    ksort($result);
     $this->assertSame(
-      [
-        'toggler' => ['added' => 1, 'removed' => 1],
-        'bar' => ['added' => 1, 'removed' => 1],
-        'sameToggler' => TRUE,
-      ],
+      $expected,
       $result,
       'A release then a re-attach must remove the old click listeners, add '
       . 'exactly one new one each, and leave the toggler element in place.',

@@ -63,9 +63,14 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
   private const REGION_REGISTRY = '/modules/apex/css/base/apex-region-properties.css';
 
   /**
-   * CKEditor 5's vendored build, relative to core.
+   * CKEditor 5's vendored build, relative to core (Drupal 11's DLL).
    */
   private const CKEDITOR_BUILD = '/assets/vendor/ckeditor5/ckeditor5-dll/ckeditor5-dll.js';
+
+  /**
+   * CKEditor 5's vendored build on Drupal 12: one stylesheet, relative to core.
+   */
+  private const CKEDITOR_BUILD_D12 = '/assets/vendor/ckeditor5/ckeditor5.css';
 
   /**
    * The element list the removed region text rule colored.
@@ -88,9 +93,12 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
    * `--ck-color-*`, plus `--ck-content-font-color`: CKEditor paints the
    * editable's text from that one (`.ck-content{color:var(...)}`), not from
    * `--ck-color-text`. Plus the Style grid's and the accessibility help
-   * dialog's own color variables, which are not named `--ck-color-*`.
+   * dialog's own color variables, which are not named `--ck-color-*`. Plus the
+   * five CKEditor 49 names outside every one of those families (the on-state
+   * disabled button, the blurred selection, the scrollbar pair, the tab
+   * indicator hover).
    */
-  private const VARIABLE = '--ck-(?:color-[a-z0-9-]+|content-font-color|style-panel-button-[a-z-]*(?:background|color)|accessibility-help-dialog-[a-z-]*color)';
+  private const VARIABLE = '--ck-(?:color-[a-z0-9-]+|content-font-color|style-panel-button-[a-z-]*(?:background|color)|accessibility-help-dialog-[a-z-]*color|button-on-disabled-background-color|editor-editable-blurred-selection-background|scrollbar-(?:thumb|track)-color|tab-button-indicator-hover-color)';
 
   /**
    * CKEditor colors left at CKEditor's own value, each with its reason.
@@ -162,6 +170,158 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
     '--ck-color-restricted-editing-selected-exception-brackets' => 'Core loads no restricted editing plugin.',
     '--ck-image-processing-highlight-color' => 'Core loads no CKBox plugin.',
     '--ck-image-processing-background-color' => 'Core loads no CKBox plugin.',
+    // CKEditor 49 literal palette, decided in plan-ckeditor49-palette.html.
+    '--ck-color-base-attention' => 'Amber hover cue for widgets, drawn on no text.',
+    '--ck-color-base-border-light' => 'Reaches only the blurred widget outline and the type-around chip, a self-contained light chip with its own icon.',
+    '--ck-color-base-error-shadow' => 'An error status hue.',
+    '--ck-color-base-focus-shadow-faded' => 'A translucent shade over what is beneath.',
+    '--ck-color-base-success' => 'A status hue that must stay recognisable.',
+    '--ck-color-base-warning' => 'A status hue, not a surface text sits on.',
+    '--ck-color-diff-deletion-box-border' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-deletion-stroke' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-deletion-widget-background' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-deletion-widget-background-active' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-deletion-widget-th-background' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-deletion-widget-th-background-active' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-insertion-box-border' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-insertion-widget-background' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-insertion-widget-background-active' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-insertion-widget-th-background' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-insertion-widget-th-background-active' => 'Track-changes diff colour: red means deletion, green insertion; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-format-border-active' => 'Track-changes diff colour: cyan means a format change; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-format-widget-background' => 'Track-changes diff colour: cyan means a format change; premium plugin, no read in the open-source build.',
+    '--ck-color-diff-format-widget-background-active' => 'Track-changes diff colour: cyan means a format change; premium plugin, no read in the open-source build.',
+    '--ck-color-grid-check-icon-color' => 'Check icon drawn over the user\'s chosen swatch.',
+    '--ck-color-surface-overlay' => 'A scrim with no text on it; its only consumer --ck-dialog-overlay-background-color is already left.',
+    '--ck-color-surface-skeleton' => 'A loading shimmer, drawn on no text.',
+    '--ck-color-surface-skeleton-highlight' => 'A loading shimmer, drawn on no text.',
+    '--ck-content-block-quote-border-color' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-code-block-background' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-code-block-border-color' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-code-block-text-color' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-horizontal-line-background' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-inline-code-background-color' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-table-border-color' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-table-cell-border-color' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-table-header-background' => 'Reverted to the page\'s own styling in apex-form-ckeditor5-content.css.',
+    '--ck-content-page-break-label-background' => 'Core loads no Page break plugin.',
+    '--ck-content-page-break-label-border-color' => 'Core loads no Page break plugin.',
+    '--ck-content-page-break-label-shadow-color' => 'Core loads no Page break plugin.',
+    '--ck-content-page-break-label-text-color' => 'Core loads no Page break plugin.',
+    '--ck-content-page-break-line-color' => 'Core loads no Page break plugin.',
+    '--ck-content-todo-list-checkmark-border-color' => 'Core loads no To-do list plugin.',
+    '--ck-content-todo-list-checkmark-checked-background' => 'Core loads no To-do list plugin.',
+    '--ck-content-todo-list-checkmark-checked-border-color' => 'Core loads no To-do list plugin.',
+    '--ck-content-todo-list-checkmark-tick-border-color' => 'Core loads no To-do list plugin.',
+    '--ck-link-image-indicator-background-color' => 'A translucent disc over the image with its own icon, on the picture not the page ground.',
+  ];
+
+  /**
+   * Variables set here that only CKEditor 49 (Drupal 12) defines.
+   *
+   * CKEditor 47 (Drupal 11) does not declare them, so setting them there
+   * paints nothing and harms nothing; on Drupal 12 each must be defined.
+   * Measured 2026-12-12 against both vendored builds.
+   */
+  private const SET_SINCE_CKEDITOR_49 = [
+    '--ck-button-on-disabled-background-color',
+    '--ck-color-base-action-disabled',
+    '--ck-color-base-action-hover',
+    '--ck-color-base-action-muted',
+    '--ck-color-base-focus-shadow',
+    '--ck-color-base-highlight',
+    '--ck-color-base-hover',
+    '--ck-color-base-hover-strong',
+    '--ck-color-base-selected',
+    '--ck-color-base-selected-hover',
+    '--ck-color-base-text-light',
+    '--ck-color-find-result-selected',
+    '--ck-color-interactive-disabled-surface',
+    '--ck-color-text-placeholder',
+    '--ck-editor-editable-blurred-selection-background',
+    '--ck-scrollbar-thumb-color',
+    '--ck-scrollbar-track-color',
+    '--ck-tab-button-indicator-hover-color',
+  ];
+
+  /**
+   * LEFT_AS_CKEDITOR entries that are literal colors only in CKEditor 49.
+   *
+   * Drupal 11's build either lacks them or derives them from another
+   * variable. Measured 2026-12-12; an entry stale on BOTH builds still fails.
+   */
+  private const LEFT_ONLY_CKEDITOR_49 = [
+    '--ck-color-base-attention',
+    '--ck-color-base-border-light',
+    '--ck-color-base-error-shadow',
+    '--ck-color-base-focus-shadow-faded',
+    '--ck-color-base-success',
+    '--ck-color-base-warning',
+    '--ck-color-diff-deletion-box-border',
+    '--ck-color-diff-deletion-stroke',
+    '--ck-color-diff-deletion-widget-background',
+    '--ck-color-diff-deletion-widget-background-active',
+    '--ck-color-diff-deletion-widget-th-background',
+    '--ck-color-diff-deletion-widget-th-background-active',
+    '--ck-color-diff-format-border-active',
+    '--ck-color-diff-format-widget-background',
+    '--ck-color-diff-format-widget-background-active',
+    '--ck-color-diff-insertion-box-border',
+    '--ck-color-diff-insertion-widget-background',
+    '--ck-color-diff-insertion-widget-background-active',
+    '--ck-color-diff-insertion-widget-th-background',
+    '--ck-color-diff-insertion-widget-th-background-active',
+    '--ck-color-grid-check-icon-color',
+    '--ck-color-surface-overlay',
+    '--ck-color-surface-skeleton',
+    '--ck-color-surface-skeleton-highlight',
+    '--ck-content-block-quote-border-color',
+    '--ck-content-code-block-background',
+    '--ck-content-code-block-border-color',
+    '--ck-content-code-block-text-color',
+    '--ck-content-horizontal-line-background',
+    '--ck-content-inline-code-background-color',
+    '--ck-content-page-break-label-background',
+    '--ck-content-page-break-label-border-color',
+    '--ck-content-page-break-label-shadow-color',
+    '--ck-content-page-break-label-text-color',
+    '--ck-content-page-break-line-color',
+    '--ck-content-table-border-color',
+    '--ck-content-table-cell-border-color',
+    '--ck-content-table-header-background',
+    '--ck-content-todo-list-checkmark-border-color',
+    '--ck-content-todo-list-checkmark-checked-background',
+    '--ck-content-todo-list-checkmark-checked-border-color',
+    '--ck-content-todo-list-checkmark-tick-border-color',
+    '--ck-link-image-indicator-background-color',
+  ];
+
+  /**
+   * LEFT_AS_CKEDITOR entries that are literal colors only in CKEditor 47.
+   *
+   * Drupal 12's build derives them from a base variable. Measured 2026-12-12.
+   */
+  private const LEFT_ONLY_CKEDITOR_47 = [
+    '--ck-color-button-cancel',
+    '--ck-color-button-save',
+    '--ck-color-code-block-label-background',
+    '--ck-color-color-grid-check-icon',
+    '--ck-color-focus-disabled-shadow',
+    '--ck-color-focus-error-shadow',
+    '--ck-color-highlight-background',
+    '--ck-color-image-upload-icon',
+    '--ck-color-image-upload-icon-background',
+    '--ck-color-resizer-tooltip-background',
+    '--ck-color-resizer-tooltip-text',
+    '--ck-color-switch-button-inner-shadow',
+    '--ck-color-upload-bar-background',
+    '--ck-color-widget-blurred-border',
+    '--ck-color-widget-hover-border',
+    '--ck-dialog-overlay-background-color',
+    '--ck-html-embed-source-disabled-color',
+    '--ck-image-processing-background-color',
+    '--ck-image-processing-highlight-color',
+    '--ck-show-blocks-border-color',
   ];
 
   /**
@@ -273,7 +433,16 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
     $set = $this->integrationDeclarations();
     $known = $this->ckeditorVariables();
 
+    $d12 = $this->isCkeditor49();
+    if ($d12) {
+      foreach (self::SET_SINCE_CKEDITOR_49 as $name) {
+        $this->assertContains($name, $known, "$name is listed as defined since CKEditor 49, but this build does not define it.");
+      }
+    }
     foreach ($set as $index => [$name, $value]) {
+      if (!$d12 && in_array($name, self::SET_SINCE_CKEDITOR_49, TRUE)) {
+        continue;
+      }
       $this->assertContains($name, $known, sprintf(
         'apex-form-ckeditor5.css sets %s, which CKEditor 5 does not define. '
         . 'A misspelt or renamed variable paints nothing.',
@@ -324,7 +493,7 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
         'CKEditor 5 no longer defines %s (core%s). An upgrade renamed or '
         . 'removed it: find its successor in the build and feed that instead.',
         $name,
-        self::CKEDITOR_BUILD,
+        file_exists($this->coreRoot() . self::CKEDITOR_BUILD_D12) ? self::CKEDITOR_BUILD_D12 : self::CKEDITOR_BUILD,
       ));
       $this->assertContains($name, $setNames, sprintf(
         'apex-form-ckeditor5.css does not set %s, so it keeps CKEditor\'s '
@@ -349,19 +518,36 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
     $literals = $this->ckeditorLiteralColors();
     $set = array_column($this->integrationDeclarations(), 0);
 
-    // Control: the scan must find the two that were measured failing.
-    $this->assertArrayHasKey('--ck-style-panel-button-label-background', $literals);
+    // Control: the scan must find the colors that were measured failing. The
+    // accessibility dialog's is a literal on every supported build. The Style
+    // grid's is one on Drupal 11 (#f0f0f0) but a `var(--ck-color-base-hover)`
+    // on Drupal 12, so there it is not a literal and cannot be the control.
     $this->assertArrayHasKey('--ck-accessibility-help-dialog-code-background-color', $literals);
+    $control = '--ck-accessibility-help-dialog-code-background-color';
+    if (file_exists($this->coreRoot() . self::CKEDITOR_BUILD)) {
+      $this->assertArrayHasKey('--ck-style-panel-button-label-background', $literals);
+      $control = '--ck-style-panel-button-label-background';
+    }
     // Control: removing one set variable must make it show up as missing.
     $this->assertContains(
-      '--ck-style-panel-button-label-background',
-      $this->unhandled($literals, array_diff($set, ['--ck-style-panel-button-label-background'])),
+      $control,
+      $this->unhandled($literals, array_diff($set, [$control])),
       'The check cannot see an unset literal color.',
     );
 
     $this->assertSame([], $this->unhandled($literals, $set), 'CKEditor paints these with a literal color that the integration neither sets from a region token nor lists in LEFT_AS_CKEDITOR with a reason.');
 
+    // An entry may be a literal in only one of the two supported builds, and
+    // then it is listed for that build; one stale on both still fails.
+    $otherBuildOnly = $this->isCkeditor49() ? self::LEFT_ONLY_CKEDITOR_47 : self::LEFT_ONLY_CKEDITOR_49;
+    foreach (array_merge(self::LEFT_ONLY_CKEDITOR_47, self::LEFT_ONLY_CKEDITOR_49) as $name) {
+      $this->assertArrayHasKey($name, self::LEFT_AS_CKEDITOR, "$name is in a per-build list but not in LEFT_AS_CKEDITOR.");
+    }
     foreach (array_keys(self::LEFT_AS_CKEDITOR) as $name) {
+      if (in_array($name, $otherBuildOnly, TRUE)) {
+        $this->assertArrayNotHasKey($name, $literals, "$name is listed as a literal only in the other CKEditor build, but this build gives it one too: move it out of the per-build list.");
+        continue;
+      }
       $this->assertArrayHasKey($name, $literals, "$name is listed as left to CKEditor, but CKEditor no longer gives it a literal color: drop it from the list.");
       $this->assertNotContains($name, $set, "$name is both set and listed as left to CKEditor.");
     }
@@ -508,23 +694,65 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
   }
 
   /**
+   * Reads the bodies of every `:root` block in core's vendored CKEditor build.
+   *
+   * Drupal 11 vendors the main build and one file per plugin as minified JS
+   * (the Style grid's and the tables' variables live in their plugin's own
+   * file), with blocks written `:root{`. Drupal 12 vendors one stylesheet,
+   * with blocks written `:root,:host{`.
+   *
+   * @return list<string>
+   *   The block bodies.
+   */
+  private function ckeditorRootBlocks(): array {
+    preg_match_all('/:root(?:,:host)?\{([^{}]*)\}/', $this->ckeditorBuildText(), $blocks);
+    return $blocks[1];
+  }
+
+  /**
+   * Whether core vendors CKEditor 49's single stylesheet (Drupal 12).
+   */
+  private function isCkeditor49(): bool {
+    return file_exists($this->coreRoot() . self::CKEDITOR_BUILD_D12);
+  }
+
+  /**
+   * Reads core's vendored CKEditor build as one string.
+   *
+   * @return string
+   *   Drupal 12's stylesheet, or Drupal 11's main and plugin builds joined.
+   */
+  private function ckeditorBuildText(): string {
+    $core = $this->coreRoot();
+    if (file_exists($core . self::CKEDITOR_BUILD_D12)) {
+      return $this->read($core . self::CKEDITOR_BUILD_D12);
+    }
+    $files = glob($core . '/assets/vendor/ckeditor5/*/*.js') ?: [];
+    $this->assertContains($core . self::CKEDITOR_BUILD, $files);
+    return implode("\n", array_map(fn (string $file): string => $this->read($file), $files));
+  }
+
+  /**
    * Reads the names CKEditor 5 declares on `:root` in core's vendored build.
    *
    * @return list<string>
    *   Variable names.
    */
   private function ckeditorVariables(): array {
-    // Plugin builds declare their own variables (the Style grid's live in
-    // style/style.js), so every build core vendors is read.
-    $files = glob($this->coreRoot() . '/assets/vendor/ckeditor5/*/*.js') ?: [];
-    $build = implode("\n", array_map(fn (string $file): string => $this->read($file), $files));
-    preg_match_all('/:root\{([^{}]*)\}/', $build, $blocks);
+    $blocks = $this->ckeditorRootBlocks();
 
     $names = [];
-    foreach ($blocks[1] as $block) {
+    foreach ($blocks as $block) {
       preg_match_all('/(' . self::VARIABLE . '):/', $block, $found);
       array_push($names, ...$found[1]);
     }
+    // Drupal 12 reads some legacy names only as an override hook with a
+    // fallback, `var(--ck-color-toolbar-background, var(--ck-toolbar-...))`,
+    // and no longer declares them on `:root`. Setting such a name still
+    // paints, so a name the build reads counts as one it defines.
+    $build = $this->ckeditorBuildText();
+    preg_match_all('/var\((' . self::VARIABLE . ')\s*,/', $build, $read);
+    array_push($names, ...$read[1]);
     $names = array_values(array_unique($names));
     // Control: the build is minified JS; a pattern that stopped matching
     // would make every name look "removed" or every check vacuous.
@@ -541,15 +769,10 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
    *   The value, by variable name.
    */
   private function ckeditorLiteralColors(): array {
-    // The main build and every plugin build core vendors: the Style grid's
-    // and the tables' variables live in their plugin's own file.
-    $files = glob($this->coreRoot() . '/assets/vendor/ckeditor5/*/*.js') ?: [];
-    $this->assertContains($this->coreRoot() . self::CKEDITOR_BUILD, $files);
-    $build = implode("\n", array_map(fn (string $file): string => $this->read($file), $files));
-    preg_match_all('/:root\{([^{}]*)\}/', $build, $blocks);
+    $blocks = $this->ckeditorRootBlocks();
 
     $colors = [];
-    foreach ($blocks[1] as $block) {
+    foreach ($blocks as $block) {
       preg_match_all('/(--ck-[a-z0-9-]+):\s*(#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?)\([^)]*\))\s*(?:;|$)/', $block, $found, PREG_SET_ORDER);
       foreach ($found as $match) {
         $colors[$match[1]] ??= $match[2];

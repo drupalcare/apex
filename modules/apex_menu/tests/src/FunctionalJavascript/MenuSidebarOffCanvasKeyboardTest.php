@@ -70,6 +70,30 @@ final class MenuSidebarOffCanvasKeyboardTest extends ApexThemeWebDriverTestBase 
   private const SETTLED = 'Drupal.apexMenu.menuState.activeOperations.size === 0';
 
   /**
+   * True once no submenu in the panel is mid-slide.
+   *
+   * SETTLED is not enough: coordinateMenuOperation() drops its entry 50 ms
+   * after the call (apex-menu-state-manager.js), not when the slide ends. A
+   * slide's real end is in the inline style apex-menu-utils.js writes: an open
+   * submenu loses its inline height (slideDown's timeout), a closed one ends
+   * at inline `display: none` (slideUp's timeout) or never had an inline
+   * display (a branch not opened since load).
+   */
+  private const SLIDES_DONE = '[...document.querySelectorAll("#nav-offcanvas .apex-menu__submenu")]'
+    . '.every(function (u) { return u.style.height === ""'
+    . ' && (u.classList.contains("is-toggled") || u.style.display === "" || u.style.display === "none"); })';
+
+  /**
+   * The toggler of the top-level "Level one" branch, the page's active trail.
+   *
+   * The test page is <front>, which the testing profile sets to /user/login,
+   * the link of "Level one" (ApexMenuFixtureTrait::createMenuTree()). Only a
+   * top-level item carries apex-menu__item--menubar, and "Level one" is the
+   * only top-level item with children, so this matches one button.
+   */
+  private const TRAIL_TOGGLER = '#nav-offcanvas .apex-menu__item--menubar > button.apex-menu__toggler';
+
+  /**
    * True while focus is inside the panel.
    */
   private const FOCUS_IN_PANEL = 'document.activeElement !== null && '
@@ -144,52 +168,60 @@ final class MenuSidebarOffCanvasKeyboardTest extends ApexThemeWebDriverTestBase 
       'Opening the panel left focus outside it.',
     );
 
-    // Close button, the "Powered by" link, two top-level links and one
-    // submenu toggler at least.
-    $expected = $this->numberStops();
-    $this->assertGreaterThanOrEqual(5, $expected, 'The panel shows too few controls to walk.');
-    $this->assertTabReachesEveryStop($expected);
+    // The sidebar opens the active-trail branch on load (owner 2026-10-23,
+    // apex-menu.js open-trail block), and the click that opened the panel
+    // must not collapse it (apex-menu.js onOutsideClick()). So "Level one"
+    // is open and "Level two" is a visible stop from the first walk.
+    $this->assertJsCondition(self::SLIDES_DONE, 5000, 'A submenu slide did not end.');
+    $this->assertSame(
+      'true',
+      $this->getSession()->getPage()->find('css', self::TRAIL_TOGGLER)->getAttribute('aria-expanded'),
+      'Opening the panel collapsed the active-trail branch.',
+    );
+    $this->assertTrue($this->linkIsVisible('Level two'), 'The active-trail branch shows no "Level two" link.');
+
+    // Close button, the "Powered by" link, two top-level links, the open
+    // branch's toggler and its "Level two" link at least.
+    $expanded = $this->numberStops();
+    $this->assertGreaterThanOrEqual(6, $expanded, 'The panel shows too few controls to walk.');
+    $this->assertTabReachesEveryStop($expanded);
 
     // Shift+Tab walks backwards, cyclically.
     $before = $this->activeStop();
     $this->pressKey(self::KEY_TAB, TRUE);
     $this->assertSame(
-      ($before - 1 + $expected) % $expected,
+      ($before - 1 + $expanded) % $expanded,
       $this->activeStop(),
       'Shift+Tab did not move focus to the previous control.',
     );
 
-    // Open the "Level one" submenu from the keyboard; its links become
-    // visible, so they join the Tab cycle.
-    $presses = 0;
-    while (!$this->focusIs(self::PANEL . ' button.apex-menu__toggler') && $presses <= $expected) {
-      $this->pressKey(self::KEY_TAB);
-      $presses++;
-    }
-    $this->assertTrue(
-      $this->focusIs(self::PANEL . ' button.apex-menu__toggler'),
-      'Tab never reached the submenu toggler.',
-    );
-    // Enter reaches the toggler as a click, and apex-menu.js clickedHandler()
-    // drops every menu click for clickDelay
-    // after the last one, the opener's included. Driven by WebDriver the walk
-    // above can finish inside that window (measured: the click arrived, no
-    // menu operation ran; a click 1 s later opened the submenu), so wait it
-    // out rather than test the debounce.
-    $delay = (int) $this->getSession()->evaluateScript('Drupal.apexMenu.animations.clickDelay');
-    $this->assertGreaterThan(0, $delay, 'Drupal.apexMenu.animations.clickDelay is not set.');
-    usleep(($delay + 100) * 1000);
-    $this->pressKey(self::KEY_ENTER);
+    // Close the "Level one" branch from the keyboard; its links leave the
+    // Tab cycle.
+    $this->tabToTrailTogglerAndPressEnter($expanded);
     $this->assertJsCondition(
-      '[...document.querySelectorAll("#nav-offcanvas a")].some(function (a) {'
-      . ' return a.textContent.trim() === "Level two" && a.getClientRects().length > 0'
-      . ' && getComputedStyle(a).visibility === "visible"; })',
+      'document.querySelector(' . json_encode(self::TRAIL_TOGGLER) . ').getAttribute("aria-expanded") === "false"',
+      5000,
+      'Enter on the open toggler did not close the branch.',
+    );
+    $this->assertJsCondition(self::SETTLED);
+    $this->assertJsCondition(self::SLIDES_DONE, 5000, 'The closing slide did not end.');
+    $this->assertFalse($this->linkIsVisible('Level two'), 'The closed branch still shows "Level two".');
+    $collapsed = $this->numberStops();
+    $this->assertGreaterThanOrEqual(5, $collapsed, 'The panel shows too few controls to walk.');
+    $this->assertLessThan($expanded, $collapsed, 'Closing the branch removed no visible controls.');
+    $this->assertTabReachesEveryStop($collapsed);
+
+    // Open it again from the keyboard; the same links come back.
+    $this->tabToTrailTogglerAndPressEnter($collapsed);
+    $this->assertJsCondition(
+      'document.querySelector(' . json_encode(self::TRAIL_TOGGLER) . ').getAttribute("aria-expanded") === "true"',
       5000,
       'Enter on the toggler did not open the submenu.',
     );
     $this->assertJsCondition(self::SETTLED);
-    $expanded = $this->numberStops();
-    $this->assertGreaterThan($expected, $expanded, 'The open submenu added no visible controls.');
+    $this->assertJsCondition(self::SLIDES_DONE, 5000, 'The opening slide did not end.');
+    $this->assertTrue($this->linkIsVisible('Level two'), 'Enter on the toggler did not show "Level two".');
+    $this->assertSame($expanded, $this->numberStops(), 'Reopening the branch did not restore every control.');
     $this->assertTabReachesEveryStop($expanded);
 
     // Escape inside the open submenu closes the submenu and leaves the panel
@@ -203,19 +235,19 @@ final class MenuSidebarOffCanvasKeyboardTest extends ApexThemeWebDriverTestBase 
     // closeMenuHelper() ignores a close while the submenu's opening slide is
     // still queued, so wait for that animation to end.
     $this->assertJsCondition(
-      '(function () { var u = document.querySelector("#nav-offcanvas button.apex-menu__toggler")'
+      '(function () { var u = document.querySelector(' . json_encode(self::TRAIL_TOGGLER) . ')'
       . '.closest("li").querySelector(":scope > ul");'
       . ' return !Drupal.apexMenu.animationQueue.has(u.id || u.className); })()',
     );
     $this->pressKey(self::KEY_ESCAPE);
     $this->assertJsCondition(
-      'document.querySelector("#nav-offcanvas button.apex-menu__toggler").getAttribute("aria-expanded") === "false"',
+      'document.querySelector(' . json_encode(self::TRAIL_TOGGLER) . ').getAttribute("aria-expanded") === "false"',
       5000,
       'Escape inside the submenu did not close it.',
     );
     $assert->elementExists('css', self::PANEL . '.is-toggled');
     $this->assertTrue(
-      $this->focusIs(self::PANEL . ' button.apex-menu__toggler'),
+      $this->focusIs(self::TRAIL_TOGGLER),
       'Escape inside the submenu did not return focus to its toggler.',
     );
 
@@ -224,7 +256,7 @@ final class MenuSidebarOffCanvasKeyboardTest extends ApexThemeWebDriverTestBase 
     $this->pressKey(self::KEY_TAB);
     $this->assertFalse(
       (bool) $this->getSession()->evaluateScript(
-        'document.activeElement.matches("#nav-offcanvas button.apex-menu__toggler")'
+        'document.activeElement.matches(' . json_encode(self::TRAIL_TOGGLER) . ')'
         . ' || document.activeElement.closest(".apex-menu__submenu:not(.is-toggled)") !== null',
       ),
       'Tab after Escape did not move past the closing submenu.',
@@ -252,6 +284,48 @@ final class MenuSidebarOffCanvasKeyboardTest extends ApexThemeWebDriverTestBase 
         'Tab reached an element inside the panel after it closed.',
       );
     }
+  }
+
+  /**
+   * Tabs to the "Level one" toggler and presses Enter on it.
+   *
+   * Enter reaches the toggler as a click, and apex-menu.js clickedHandler()
+   * drops every menu click for clickDelay after the last one, the opener's
+   * included. Driven by WebDriver the walk can finish inside that window
+   * (measured: the click arrived, no menu operation ran; a click 1 s later
+   * opened the submenu), so wait it out rather than test the debounce.
+   *
+   * @param int $stops
+   *   How many stops the panel shows now; the walk is bounded by it.
+   */
+  private function tabToTrailTogglerAndPressEnter(int $stops): void {
+    $presses = 0;
+    while (!$this->focusIs(self::TRAIL_TOGGLER) && $presses <= $stops) {
+      $this->pressKey(self::KEY_TAB);
+      $presses++;
+    }
+    $this->assertTrue($this->focusIs(self::TRAIL_TOGGLER), 'Tab never reached the "Level one" toggler.');
+    $delay = (int) $this->getSession()->evaluateScript('Drupal.apexMenu.animations.clickDelay');
+    $this->assertGreaterThan(0, $delay, 'Drupal.apexMenu.animations.clickDelay is not set.');
+    usleep(($delay + 100) * 1000);
+    $this->pressKey(self::KEY_ENTER);
+  }
+
+  /**
+   * Whether a panel link with exactly this text is visible.
+   *
+   * @param string $text
+   *   The link text.
+   *
+   * @return bool
+   *   TRUE when the link has a box and computes as visible.
+   */
+  private function linkIsVisible(string $text): bool {
+    return (bool) $this->getSession()->evaluateScript(
+      '[...document.querySelectorAll("#nav-offcanvas a")].some(function (a) {'
+      . ' return a.textContent.trim() === ' . json_encode($text)
+      . ' && a.getClientRects().length > 0 && getComputedStyle(a).visibility === "visible"; })',
+    );
   }
 
   /**

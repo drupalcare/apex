@@ -192,6 +192,11 @@ final class ViewsBuilderTest extends KernelTestBase {
     }
 
     $this->enableModules(['better_exposed_filters']);
+
+    // enableModules() rebuilds the container, so the builder built in setUp()
+    // still holds the old module handler, which does not list BEF. Fetch it
+    // again from the new container.
+    $this->builder = $this->container->get(ViewsBuilderInterface::class);
   }
 
   /**

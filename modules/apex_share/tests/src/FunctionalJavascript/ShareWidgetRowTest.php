@@ -20,9 +20,10 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * So the invariant worth pinning is **independence**: acting on one widget must
  * not touch its neighbors. A row where state leaks between widgets still
  * *works* — the click still copies — and looks entirely normal, which is why no
- * other tier catches it. `showCopiedFeedback()` takes the button from the
- * event, so a refactor to a shared or container-level lookup would break
- * exactly this and nothing else.
+ * other tier catches it. apex_share passes the clicked button from the event
+ * to the shared routine (`Drupal.apex.clipboard.copy()`, js/apex-clipboard.js),
+ * which marks that button alone, so a refactor to a shared or container-level
+ * lookup would break exactly this and nothing else.
  *
  * WHAT IS ALREADY COVERED, so this does not duplicate it. `ShareBarRenderTest`
  * (Functional) pins the server half thoroughly — which platforms render, their
@@ -30,12 +31,13 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * DELIVERED. None of it proves a click does anything, or that the feedback ever
  * goes away.**
  *
- * WHY THE CLIPBOARD ITSELF IS NOT ASSERTED. `navigator.clipboard.writeText()`
- * needs a permission a headless browser does not grant, and the handler is
- * written to survive that: the `catch` announces a failure and the visible
- * feedback still runs. Asserting on clipboard contents would therefore be
- * asserting on the harness's permission model, not on this module. What is
- * asserted is the part the visitor sees and the part this module owns.
+ * WHY THE CLIPBOARD ITSELF IS STUBBED. `navigator.clipboard.writeText()`
+ * needs a permission a headless browser does not grant, and the shared routine
+ * shows the copied state only when the copy succeeded (a failed copy is
+ * announced, never dressed as done). So the browser's two write paths, the
+ * Clipboard API and the execCommand('copy') fallback, are replaced with ones
+ * that succeed before the click: what is asserted is the part the visitor sees
+ * and the part this module owns, not the harness's permission model.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -61,12 +63,14 @@ final class ShareWidgetRowTest extends ApexThemeWebDriverTestBase {
   private const ROW_ITEMS = '.apex-share__item';
 
   /**
-   * The class `showCopiedFeedback()` adds and then removes.
+   * The class the shared copy routine adds and then removes.
+   *
+   * DONE_CLASS in js/apex-clipboard.js.
    */
-  private const FEEDBACK = 'apex-share--copied';
+  private const FEEDBACK = 'apex-copy--done';
 
   /**
-   * How long that class is meant to last, from the JS constant.
+   * How long that class is meant to last: DONE_MS in js/apex-clipboard.js.
    */
   private const FEEDBACK_MS = 2000;
 
@@ -121,6 +125,7 @@ final class ShareWidgetRowTest extends ApexThemeWebDriverTestBase {
       'The copy widget must exist and be claimed by the behavior. Nothing '
       . 'below can tell "no feedback" from "no handler" without this.',
     );
+    $this->stubClipboardWrite();
 
     // The row must actually be a row.
     $this->assertGreaterThan(
@@ -191,6 +196,7 @@ final class ShareWidgetRowTest extends ApexThemeWebDriverTestBase {
       self::COPY . '[data-once~="apex-share-copy"]',
     );
     $this->assertNotNull($copy);
+    $this->stubClipboardWrite();
 
     $copy->click();
     $this->assertJsCondition(
@@ -220,6 +226,22 @@ final class ShareWidgetRowTest extends ApexThemeWebDriverTestBase {
       'A detached row must not respond. Feedback here means the click '
       . 'listeners outlived the behavior — one more set per attach for the '
       . 'lifetime of the document.',
+    );
+  }
+
+  /**
+   * Makes the browser's clipboard writes succeed.
+   *
+   * Headless Chrome refuses navigator.clipboard.writeText() without a
+   * permission, and the shared routine (js/apex-clipboard.js write()) shows
+   * the copied state only on success. Both of its write paths are browser
+   * APIs, not this module, so both are replaced; the routine itself runs
+   * unchanged.
+   */
+  private function stubClipboardWrite(): void {
+    $this->getSession()->executeScript(
+      "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: () => Promise.resolve()}});"
+      . " document.execCommand = () => true;",
     );
   }
 

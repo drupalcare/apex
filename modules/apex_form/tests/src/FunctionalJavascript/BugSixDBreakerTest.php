@@ -445,7 +445,9 @@ JS;
   }
 
   /**
-   * Claro and Stark keep core's file; a sub-theme inherits the override.
+   * Other themes: core's file stays; a sub-theme inherits the override.
+   *
+   * An admin theme and Stark keep core's file.
    */
   public function testOtherThemes(): void {
     // apex_corporate is a sub-theme, a separate project the pipeline does not
@@ -453,7 +455,7 @@ JS;
     if (!$this->container->get('extension.list.theme')->exists('apex_corporate')) {
       $this->markTestSkipped('apex_corporate is not available on this site.');
     }
-    $this->container->get('theme_installer')->install(['claro', 'apex_corporate']);
+    $this->container->get('theme_installer')->install(['starterkit_theme', 'apex_corporate']);
     $failures = [];
 
     // Stark, front end: core's file must load (the instrument's control).
@@ -464,24 +466,25 @@ JS;
       $failures[] = 'stark: core misc/vertical-tabs.css not loaded: ' . json_encode($this->dump['stark']['sheets']);
     }
 
-    // Claro as the admin theme for the node form.
-    $this->config('system.theme')->set('default', 'apex_theme')->set('admin', 'claro')->save();
+    // starterkit_theme as the admin theme for the node form (Drupal 12 core
+    // no longer ships Claro).
+    $this->config('system.theme')->set('default', 'apex_theme')->set('admin', 'starterkit_theme')->save();
     $this->config('node.settings')->set('use_admin_theme', TRUE)->save();
     $this->rebuildAll();
     $this->drupalGet('admin/structure/types/manage/page');
-    $this->dump['claro'] = [
+    $this->dump['admin_theme'] = [
       'sheets' => $this->js('return sheets();'),
-      'theme' => $this->js('return [...document.querySelectorAll("link[rel=stylesheet]")].some((l) => l.href.includes("themes/claro"));'),
+      'theme' => $this->js('return [...document.querySelectorAll("link[rel=stylesheet]")].some((l) => l.href.includes("themes/starterkit_theme"));'),
       'layout' => $this->js('return layout();'),
     ];
-    if (!$this->dump['claro']['theme']) {
-      $failures[] = 'claro: the node form did not render in Claro';
+    if (!$this->dump['admin_theme']['theme']) {
+      $failures[] = 'starterkit_theme: the node form did not render in starterkit_theme';
     }
-    if (preg_grep('#apex-form-elements\.css$#', $this->dump['claro']['sheets'])) {
-      $failures[] = 'claro: apex-form-elements.css loads under Claro';
+    if (preg_grep('#apex-form-elements\.css$#', $this->dump['admin_theme']['sheets'])) {
+      $failures[] = 'starterkit_theme: apex-form-elements.css loads under the admin theme';
     }
-    if (!preg_grep('#claro/css/components/vertical-tabs\.css$#', $this->dump['claro']['sheets'])) {
-      $failures[] = 'claro: claro vertical-tabs.css missing: ' . json_encode($this->dump['claro']['sheets']);
+    if (!preg_grep('#core/misc/vertical-tabs\.css$#', $this->dump['admin_theme']['sheets'])) {
+      $failures[] = 'starterkit_theme: core misc/vertical-tabs.css missing: ' . json_encode($this->dump['admin_theme']['sheets']);
     }
 
     // A sub-theme on the front end.

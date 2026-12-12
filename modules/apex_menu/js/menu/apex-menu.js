@@ -367,13 +367,17 @@
         return;
       }
 
-      // Remove focus from any element inside the menu before hiding it.
+      // Move focus out of the menu before hiding it: straight to the toggle
+      // button, which stays inside the item. A blur() first would send a
+      // focusout with no relatedTarget, which closeOnFocusLeave() reads as
+      // focus leaving the page. Blur only when the button cannot take it.
       if (subMenu.contains(document.activeElement)) {
-        document.activeElement.blur();
-
-        // Return focus to the toggle button
         if (dropdownTogglerButton && document.contains(dropdownTogglerButton)) {
           dropdownTogglerButton.focus();
+        }
+        // The button could not take focus (gone, inert or hidden).
+        if (subMenu.contains(document.activeElement)) {
+          document.activeElement.blur();
         }
       }
 
@@ -440,13 +444,18 @@
         return;
       }
 
-      // Remove focus from any element inside the submenu before hiding it.
+      // Move focus out of the submenu before hiding it: straight to the
+      // toggle button that controls it. A blur() first would send a focusout
+      // with no relatedTarget, which closeOnFocusLeave() reads as focus
+      // leaving the page, and it would close the parent dropdown too: one
+      // Escape, two levels. Blur only when the button cannot take it.
       if (subMenu.contains(document.activeElement)) {
-        document.activeElement.blur();
-
-        // Return focus to the toggle button that controls this submenu
         if (dropdownTogglerButton && document.contains(dropdownTogglerButton)) {
           dropdownTogglerButton.focus();
+        }
+        // The button could not take focus (gone, inert or hidden).
+        if (subMenu.contains(document.activeElement)) {
+          document.activeElement.blur();
         }
       }
 
@@ -959,7 +968,25 @@
     const specificSubMenus = [];
     const specificSvgIcons = [];
 
+    // A sidebar menu inside an off-canvas panel keeps its tree when the click
+    // is in that panel or on a button that opens or closes it. Otherwise the
+    // click that opens the panel would collapse the active-trail branch the
+    // sidebar opens on load (owner 2026-10-23, the open-trail block in
+    // attach() below). The panel is the `.apex-offcanvas` ancestor and the
+    // triggers are `.apex-menu__off-canvas-trigger`, the same contract
+    // apex-menu-side.js findPanel() and its OPEN/CLOSE selectors use.
+    const onOffCanvasTrigger =
+      event.target.closest('.apex-menu__off-canvas-trigger') !== null;
+
     specificNavMenus.forEach((menu) => {
+      const panel = menu.closest('.apex-offcanvas');
+      if (
+        panel &&
+        menu.closest('.apex-menu--type-sidebar') &&
+        (onOffCanvasTrigger || panel.contains(event.target))
+      ) {
+        return;
+      }
       specificSubMenus.push(
         ...menu.querySelectorAll('ul.apex-menu__menubar ul'),
       );

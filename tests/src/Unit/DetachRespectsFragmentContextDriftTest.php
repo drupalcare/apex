@@ -107,9 +107,7 @@ final class DetachRespectsFragmentContextDriftTest extends TestCase {
    *
    * @var array<string, array{0: int, 1: string}>
    */
-  private const KNOWN_OFFENDERS = [
-    'modules/apex_menu/js/menu/apex-menu.js' => [4, '#3, B5b: drops the resize handler, resets the WeakMap.'],
-  ];
+  private const KNOWN_OFFENDERS = [];
 
   /**
    * Detach handlers that are the canonical rule, and must classify compliant.

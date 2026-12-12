@@ -94,9 +94,10 @@ final class CkeditorContentTypographyDriftTest extends TestCase {
    */
   public function testCkeditorStillReadsTheContentVariables(): void {
     $build = $this->ckeditorBuild();
-    // Its own `:root` values, which the integration must defeat.
+    // Its own `:root` values, which the integration must defeat. Drupal 11's
+    // build writes `:root{`, Drupal 12's `:root,:host{`.
     foreach (array_keys(self::VARIABLES) as $variable) {
-      $this->assertMatchesRegularExpression('/:root\{[^{}]*' . preg_quote($variable, '/') . ':/', $build, sprintf(
+      $this->assertMatchesRegularExpression('/:root(?:,:host)?\{[^{}]*' . preg_quote($variable, '/') . ':/', $build, sprintf(
         'CKEditor no longer declares %s on :root. If it was renamed, set its '
         . 'successor to `initial` instead.',
         $variable,

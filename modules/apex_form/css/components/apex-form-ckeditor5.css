@@ -189,6 +189,44 @@
   --ck-color-widget-editable-focus-background: var(--r-form-background);
   --ck-color-widget-drag-handler-icon-color: var(--r-form-background);
   --ck-color-widget-type-around-button-icon: var(--r-form-background);
+
+  /* CKEditor 49's remaining literal palette (CkeditorRegionPaletteDriftTest).
+     Every value reuses a mix measured above. Each --ck-color-base-* name is
+     read only on `:root` by CKEditor, so on its own it moves pixels only
+     where a hook set above sits in front of it; the "terminal" variables
+     (outline buttons, tabs, find and replace) are set beside it so the
+     value reaches the element that paints. Core ships no tab UI or find and
+     replace today, so those are drift insurance. */
+  --ck-button-on-disabled-background-color: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
+  --ck-color-base-action-disabled: color-mix(in srgb, var(--r-button-background) 50%, var(--r-form-background));
+  --ck-color-base-action-hover: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
+  --ck-color-base-action-muted: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
+  /* The full link color, not a tint: the focus ring must reach 3:1 (1.4.11). */
+  --ck-color-base-focus-shadow: var(--r-link);
+  --ck-color-base-highlight: color-mix(in srgb, var(--r-link) 24%, var(--r-form-background));
+  --ck-color-base-hover: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
+  --ck-color-base-hover-strong: color-mix(in srgb, var(--r-text) 18%, var(--r-form-background));
+  --ck-color-base-selected: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
+  --ck-color-base-selected-hover: color-mix(in srgb, var(--r-button-background-hover) 22%, var(--r-form-background));
+  /* 90%, not lighter, for the same 1.4.3 reason as the placeholder above. */
+  --ck-color-base-text-light: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
+  --ck-color-find-result-selected: color-mix(in srgb, var(--r-link) 34%, var(--r-form-background));
+  --ck-color-interactive-disabled-surface: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
+  --ck-color-text-placeholder: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
+  --ck-editor-editable-blurred-selection-background: color-mix(in srgb, var(--r-text) 20%, transparent);
+  --ck-scrollbar-thumb-color: color-mix(in srgb, var(--r-text) 60%, var(--r-form-background));
+  --ck-scrollbar-track-color: color-mix(in srgb, var(--r-text) 6%, transparent);
+  --ck-tab-button-indicator-hover-color: color-mix(in srgb, var(--r-link) 50%, var(--r-form-background));
+
+  /* Terminal carriers for the base names that are inert alone. */
+  --ck-button-outline-hover-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
+  --ck-button-outline-active-background: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
+  --ck-button-outline-active-hover-background: color-mix(in srgb, var(--r-button-background-hover) 22%, var(--r-form-background));
+  --ck-tab-button-active-background: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
+  --ck-tab-button-focus-hover-background: color-mix(in srgb, var(--r-text) 18%, var(--r-form-background));
+  --ck-tab-button-icon-color: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
+  --ck-find-result-background: color-mix(in srgb, var(--r-link) 24%, var(--r-form-background));
+  --ck-find-result-selected-background: color-mix(in srgb, var(--r-link) 34%, var(--r-form-background));
 }
 
 /* ==========================================================================
