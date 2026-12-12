@@ -92,7 +92,8 @@ final class StylePreprocessor implements StylePreprocessorInterface {
     $variables['style__breadcrumb_before_title_on'] = (bool) ($this->setting('style__breadcrumb_before_title_on', $themeName)
       ?? ApexStyleDefaults::BREADCRUMB_BEFORE_TITLE);
 
-    // Legacy stored values normalize via ApexStyleDefaults::normalizeHeaderLayout().
+    // Legacy stored values normalize via
+    // ApexStyleDefaults::normalizeHeaderLayout().
     $layout = $this->setting('style__header_layout', $themeName)
       ?? ApexStyleDefaults::HEADER_LAYOUT;
     $headerLayout = ApexStyleDefaults::normalizeHeaderLayout($layout);
@@ -204,7 +205,8 @@ final class StylePreprocessor implements StylePreprocessorInterface {
       $this->addBodyClass($variables, 'apex-style-title-align--' . $titleAlign);
     }
 
-    // Entity body classes; getActiveThemeName() is `: string`, so no NULL guard.
+    // Entity body classes; getActiveThemeName() is `: string`, so no NULL
+    // guard.
     $entityClasses = $this->bodyClassBuilder->buildClasses($themeName);
     foreach ($entityClasses as $entityClass) {
       $this->addBodyClass($variables, $entityClass);

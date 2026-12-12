@@ -55,9 +55,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * Vimeo flags, the custom selector and both selects stored exactly as they
  * were, to reappear the moment the box was re-checked. The dead handler is
  * replaced by `resetGatedSettingsSubmit()`, unshifted onto `#submit` so it
- * runs *before* core writes. `testUncheckingAToggleResetsEveryValueItGates()`
+ * runs *before* core writes. `testUncheckingToggleResetsEveryValueItGates()`
  * is the assertion; it fails on the old code, and
- * `testACheckedToggleKeepsEveryValueItGates()` is what keeps the reset
+ * `testCheckedToggleKeepsEveryValueItGates()` is what keeps the reset
  * conditional.
  *
  * TWO FINDINGS, both FIXED in the row-24 walk (2026-08-15):
@@ -72,7 +72,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * so the rendered pane id is 'edit-rendering-optimization'. Inert rather than
  * broken, because Rendering is also the first pane and core falls back to the
  * first (core/misc/vertical-tabs.js:104, 111-119).
- * `testTheDefaultTabNamesAPaneThatExists()` is the assertion.
+ * `testTheDefaultTabNamesPaneThatExists()` is the assertion.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -219,10 +219,11 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * Every select offers exactly the values its schema Choice constraint allows.
    *
-   * The two lists are hand-copied — `#options` keys in `PerformanceFormBuilder`,
-   * `choices` in the schema YAML — so an option added to one and not the other
-   * produces a select that either offers a value config validation rejects, or
-   * hides a value a config import can set. Both directions are asserted.
+   * The two lists are hand-copied — `#options` keys in
+   * `PerformanceFormBuilder`, `choices` in the schema YAML — so an option added
+   * to one and not the other produces a select that either offers a value
+   * config validation rejects, or hides a value a config import can set. Both
+   * directions are asserted.
    */
   public function testEverySelectOffersExactlyItsSchemaChoices(): void {
     $this->loginAsThemeAdmin();
@@ -254,7 +255,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
    * fallback here is a feature silently on (or a select silently pointing at a
    * mode nobody chose).
    */
-  public function testAFreshInstallShowsTheSchemaDefaults(): void {
+  public function testFreshInstallShowsTheSchemaDefaults(): void {
     $this->loginAsThemeAdmin();
 
     $assert = $this->assertSession();
@@ -298,7 +299,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
    * module's builder, and the day it appears this is the assertion that fails
    * instead of fifteen settings silently going unread.
    */
-  public function testASaveStoresEveryPerformanceValueAsATopLevelKey(): void {
+  public function testSaveStoresEveryPerformanceValueAsTopLevelKey(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm($this->everythingOn(), 'Save configuration');
 
@@ -350,7 +351,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
    * conditional: the values are set with the toggle *on* first (proving they
    * store), then the toggle alone is switched off (proving they clear).
    */
-  public function testUncheckingAToggleResetsEveryValueItGates(): void {
+  public function testUncheckingToggleResetsEveryValueItGates(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm($this->everythingOn(), 'Save configuration');
 
@@ -382,7 +383,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * The five tabs render under the keys ApexFormLocation owns. FINDING (a), fixed.
+   * The five tabs render under the keys ApexFormLocation owns.
    *
    * The duplication is gone: `PerformanceFormBuilder` now keys every `details`
    * element with `ApexFormLocation::getTab()` off the matching enum case, so
@@ -433,7 +434,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
    * matched. So the control was inert, and would have stayed inert the day
    * someone pointed it at a different tab.
    */
-  public function testTheDefaultTabNamesAPaneThatExists(): void {
+  public function testTheDefaultTabNamesPaneThatExists(): void {
     $this->loginAsThemeAdmin();
 
     $page = $this->getSession()->getPage();
@@ -459,7 +460,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
    * this, a reset that ignored the toggle's state would pass the test above and
    * make the whole feature unconfigurable.
    */
-  public function testACheckedToggleKeepsEveryValueItGates(): void {
+  public function testCheckedToggleKeepsEveryValueItGates(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm($this->everythingOn(), 'Save configuration');
 
@@ -564,7 +565,7 @@ final class PerformanceSettingsFormTest extends ApexThemeBrowserTestBase {
    * two selects, but a key with no schema default has *no* answer at all for a
    * site that installs the module and never opens the form.
    */
-  public function testEverySchemaKeyDeclaresADefault(): void {
+  public function testEverySchemaKeyDeclaresDefault(): void {
     $this->assertSame(
       $this->performanceSchemaKeys(),
       array_keys($this->performanceSchemaDefaults()),

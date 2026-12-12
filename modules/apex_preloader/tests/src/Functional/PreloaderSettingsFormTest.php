@@ -14,12 +14,13 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * The form half: what a site builder can reach, and what a submit stores.
  *
- * Unlike `apex_animation`, `apex_typography` and `apex_region_backgrounds`, this
- * module's controls do not split into a reachable population and an unreachable
- * one. `ThemeSettingsBuilder::buildPreloaderSettings()` builds the Preloader
- * accordion unconditionally — no region, no container and no placed block is
- * involved — so all 28 settings are reachable on a stock install. That is worth
- * asserting rather than assuming, because it is the exception in this suite.
+ * Unlike `apex_animation`, `apex_typography` and `apex_region_backgrounds`,
+ * this module's controls do not split into a reachable population and an
+ * unreachable one. `ThemeSettingsBuilder::buildPreloaderSettings()` builds the
+ * Preloader accordion unconditionally — no region, no container and no placed
+ * block is involved — so all 28 settings are reachable on a stock install. That
+ * is worth asserting rather than assuming, because it is the exception in this
+ * suite.
  *
  * What is unusual here instead is the **write path**, and it is where the
  * module's largest defect lived.
@@ -28,13 +29,14 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * broken behavior and are now inverted, which is the whole record of what
  * changed. **Two of the module's three submit handlers never ran.**
  * `revertUnusedPreloaderValuesSubmit()` and `flattenPreloaderToConfigSubmit()`
- * both began by reading `$form_state->getValue(['apex_settings', 'preloader'])`.
- * The APEX theme-settings containers are **not `#tree`**, so a child's
- * `#parents` is its own key alone (`FormBuilder.php:1117`), every value lands
- * flat, and that nested path was always NULL. Nothing looked broken, because
- * core's `ThemeSettingsForm::submitForm()` writes every flat value to the theme
- * config on its own (`core/includes/theme.inc:249-251`) — so the config-flatten
- * handler was redundant as well as dead, and it is deleted rather than revived.
+ * both began by reading `$form_state->getValue(['apex_settings',
+ * 'preloader'])`. The APEX theme-settings containers are **not `#tree`**, so a
+ * child's `#parents` is its own key alone (`FormBuilder.php:1117`), every value
+ * lands flat, and that nested path was always NULL. Nothing looked broken,
+ * because core's `ThemeSettingsForm::submitForm()` writes every flat value to
+ * the theme config on its own (`core/includes/theme.inc:249-251`) — so the
+ * config-flatten handler was redundant as well as dead, and it is deleted
+ * rather than revived.
  *
  * **The revert handler is the one that was actually missed.** It is this
  * module's entire implementation of rule 27a, and none of it happened:
@@ -72,14 +74,14 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * FINDING (f): **every numeric bound in this module is declared three times and
  * nothing ties the three together.** The schema `Range`, the form `#min`/`#max`
  * and the decision service's clamp each state the same limits independently —
- * the service holds four of them as private constants and hard-codes the rest as
- * literals (1/124 for text size, 1/512 for logo width and height, 0/100 for both
- * opacities). They all agree today, and `PreloaderDefaultsDriftTest` cannot see
- * it: that test pins *default values* only, and `PreloaderDefaults` declares no
- * ranges at all. The values a page actually paints come from the clamp, so a
- * schema or form bound edited alone would be silently ignored. Rule 29 solves
- * exactly this for px/rem dimension fields by making one object own the numbers;
- * these are plain number fields and have no such owner.
+ * the service holds four of them as private constants and hard-codes the rest
+ * as literals (1/124 for text size, 1/512 for logo width and height, 0/100 for
+ * both opacities). They all agree today, and `PreloaderDefaultsDriftTest`
+ * cannot see it: that test pins *default values* only, and `PreloaderDefaults`
+ * declares no ranges at all. The values a page actually paints come from the
+ * clamp, so a schema or form bound edited alone would be silently ignored. Rule
+ * 29 solves exactly this for px/rem dimension fields by making one object own
+ * the numbers; these are plain number fields and have no such owner.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -113,7 +115,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * the same set. A key added to one and not the other leaves either a control
    * nothing owns or an owned setting nobody can set.
    */
-  public function testEveryDeclaredSettingHasAReachableField(): void {
+  public function testEveryDeclaredSettingHasReachableField(): void {
     $this->loginAsThemeAdmin();
     $assert = $this->assertSession();
     $assert->statusCodeEquals(200);
@@ -136,7 +138,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * gated on a container having content, so a stock install shows the whole
    * feature.
    */
-  public function testTheFiveTabsExistOnAStockInstall(): void {
+  public function testTheFiveTabsExistOnStockInstall(): void {
     $this->loginAsThemeAdmin();
     $assert = $this->assertSession();
 
@@ -220,7 +222,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * which sets each one. A module-side re-implementation of that would be a
    * second writer for the same fact.
    */
-  public function testASubmitFlattensEveryTabToTopLevelConfig(): void {
+  public function testSubmitFlattensEveryTabToTopLevelConfig(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       // RULE 27a, ADDED 2026-09-11. `782fca86` made the preloader's 30
@@ -297,8 +299,9 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * Without the flatten handler the `{value, format}` array reaches
    * `Config::save()` against a schema that says string, and the save throws.
    * The unit test proves the handler transforms a FormState; this proves it is
-   * registered early enough to run before core writes — and, unlike the module's
-   * other two handlers, that it reads a path the form actually produces.
+   * registered early enough to run before core writes — and, unlike the
+   * module's other two handlers, that it reads a path the form actually
+   * produces.
    *
    * The stored format is set to `plain_text` first. The widget takes its
    * `#format` from config and falls back to `basic_html`, which the testing
@@ -396,7 +399,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * builder would meet again, already changed, the next time they pick a logo
    * style.
    */
-  public function testLeavingALogoStyleRestoresTheLogoDefaults(): void {
+  public function testLeavingLogoStyleRestoresTheLogoDefaults(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       // RULE 27a, ADDED 2026-09-11. `782fca86` made the preloader's 30
@@ -452,7 +455,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * appearance groups are gated independently — the logo branch must not run
    * while a logo style is being selected.
    */
-  public function testLeavingATextStyleRestoresTheTextDefaults(): void {
+  public function testLeavingTextStyleRestoresTheTextDefaults(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       // RULE 27a, ADDED 2026-09-11. `782fca86` made the preloader's 30
@@ -552,7 +555,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * offered for `solid` and `image` only — so both are restored, and neither is
    * left as a stored value with no control behind it.
    */
-  public function testATransparentBackgroundRestoresOpacityAndColor(): void {
+  public function testTransparentBackgroundRestoresOpacityAndColor(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       // RULE 27a, ADDED 2026-09-11. `782fca86` made the preloader's 30
@@ -665,7 +668,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * `#element_validate` runs, so a longer payload would be rejected for its
    * length and this test would pass while proving nothing about hex.
    */
-  public function testANonHexColorIsRefusedByTheServer(): void {
+  public function testNonHexColorIsRefusedByTheServer(): void {
     $this->loginAsThemeAdmin();
     $this->assertSession()->elementAttributeContains(
       'css',
@@ -734,7 +737,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * `#element_validate` either, so they keep core's `validateNumber` and the
    * bound holds. The color fields could have the same treatment.
    */
-  public function testANumberOutsideItsBoundIsRejectedServerSide(): void {
+  public function testNumberOutsideItsBoundIsRejectedServerSide(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       // RULE 27a, ADDED 2026-09-11. `782fca86` made the preloader's 30
@@ -829,7 +832,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * the stored format is unavailable bypassed that: the raw source showed in
    * an editable textarea under the user's own default format.
    */
-  public function testAMessageInADisabledFormatIsLockedOnTheForm(): void {
+  public function testMessageInDisabledFormatIsLockedOnTheForm(): void {
     $storage = $this->container->get('entity_type.manager')
       ->getStorage('filter_format');
     $retired = $storage->create([
@@ -866,7 +869,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * the message was written for that format, so omitting `#format` would
    * show its unfiltered source editable under another one.
    */
-  public function testAMessageWithAnUnsetFormatLocksWhenTheDefaultIsDisabled(): void {
+  public function testMessageWithAnUnsetFormatLocksWhenTheDefaultIsDisabled(): void {
     $storage = $this->container->get('entity_type.manager')
       ->getStorage('filter_format');
     $basic = $storage->load(PreloaderDefaults::MESSAGE_FORMAT)
@@ -940,7 +943,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * sends the same forged POST with a format the account DOES hold, so the
    * refusal is the permission and not the forging.
    */
-  public function testAFormatTheAccountMayNotUseIsRefusedAtSave(): void {
+  public function testFormatTheAccountMayNotUseIsRefusedAtSave(): void {
     $storage = $this->container->get('entity_type.manager')
       ->getStorage('filter_format');
     $storage->create([
@@ -994,7 +997,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
    * the selector required with no default, so an untouched save is refused
    * and the stored pair survives; choosing a format then saves.
    */
-  public function testAFilterAdminMustChooseAFormatForADisabledOne(): void {
+  public function testFilterAdminMustChooseFormatForDisabledOne(): void {
     $storage = $this->container->get('entity_type.manager')
       ->getStorage('filter_format');
     $storage->create([

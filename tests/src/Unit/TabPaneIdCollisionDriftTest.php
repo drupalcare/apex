@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\apex\Form\ApexFormLocation;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -27,6 +28,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class TabPaneIdCollisionDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * The apex module root.
@@ -49,9 +51,7 @@ final class TabPaneIdCollisionDriftTest extends TestCase {
     // under a module's src/ that mentions '#group'.
     // testTheScannedFileListMatchesTheContentPredicate pins it.
     $files = [];
-    $dir = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(self::moduleRoot() . '/modules'),
-    );
+    $dir = self::sourceTreeWalker(self::moduleRoot() . '/modules');
     foreach ($dir as $file) {
       if (!$file->isFile() || $file->getExtension() !== 'php') {
         continue;
@@ -348,9 +348,7 @@ final class TabPaneIdCollisionDriftTest extends TestCase {
     $scanned = self::formFiles();
     $expected = [];
 
-    $dir = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(self::moduleRoot() . '/modules'),
-    );
+    $dir = self::sourceTreeWalker(self::moduleRoot() . '/modules');
     foreach ($dir as $file) {
       if (!$file->isFile() || $file->getExtension() !== 'php') {
         continue;
@@ -457,7 +455,7 @@ final class TabPaneIdCollisionDriftTest extends TestCase {
    * explicit '#id' never enters $seenIds), and a selector for the shared id
    * matches the container first, so assertions through it cannot fail.
    */
-  public function testNoPaneIdEqualsAContainerId(): void {
+  public function testNoPaneIdEqualsContainerId(): void {
     $containers = [];
     $panes = [];
     foreach (self::formFiles() as $file) {

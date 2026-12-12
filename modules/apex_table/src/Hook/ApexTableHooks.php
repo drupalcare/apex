@@ -173,9 +173,9 @@ final class ApexTableHooks {
     }
 
     // Tells the templates the module is present so the theme's fallback
-    // style sheet stands down (table.html.twig:45, views-view-table.html.twig:38).
-    // The page-level `apex_modules` map cannot supply it: `table` is a
-    // separate theme hook with its own $variables.
+    // style sheet stands down (table.html.twig:45,
+    // views-view-table.html.twig:38). The page-level `apex_modules` map cannot
+    // supply it: `table` is a separate theme hook with its own $variables.
     $variables['apex_modules']['apex_table'] = TRUE;
 
     $themeName = $this->themeDetection->getActiveThemeName();
@@ -216,9 +216,9 @@ final class ApexTableHooks {
     }
 
     // Tells the templates the module is present so the theme's fallback
-    // style sheet stands down (table.html.twig:45, views-view-table.html.twig:38).
-    // The page-level `apex_modules` map cannot supply it: `table` is a
-    // separate theme hook with its own $variables.
+    // style sheet stands down (table.html.twig:45,
+    // views-view-table.html.twig:38). The page-level `apex_modules` map cannot
+    // supply it: `table` is a separate theme hook with its own $variables.
     $variables['apex_modules']['apex_table'] = TRUE;
 
     $themeName = $this->themeDetection->getActiveThemeName();

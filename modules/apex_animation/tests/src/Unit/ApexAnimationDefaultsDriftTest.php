@@ -96,7 +96,7 @@ final class ApexAnimationDefaultsDriftTest extends UnitTestCase {
    * list; a toggle added to one and not the other would be reset without ever
    * being defaulted, or vice versa.
    */
-  public function testEveryGatingToggleHasADeclaredDefault(): void {
+  public function testEveryGatingToggleHasDeclaredDefault(): void {
     $toggles = ApexAnimationDefaults::toggleDefaults();
 
     foreach (array_keys(ApexAnimationDefaults::gatedSettings()) as $toggle) {
@@ -124,7 +124,7 @@ final class ApexAnimationDefaultsDriftTest extends UnitTestCase {
    * shrinks the behavior — the seven footer settings would keep their schema
    * entries, keep their stored values, vanish from the form and stop painting,
    * and this file would stay green. Measured while writing this test:
-   * `testEveryGatingToggleHasADeclaredDefault()` compares `gatedSettings()`
+   * `testEveryGatingToggleHasDeclaredDefault()` compares `gatedSettings()`
    * with `toggleDefaults()`, and both are loops over the same constant.
    *
    * The schema is the independent second source: its 21 per-region keys are
@@ -256,11 +256,11 @@ final class ApexAnimationDefaultsDriftTest extends UnitTestCase {
    * makes this the rule's own remedy — "the one copy you cannot delete gets a
    * drift test".
    *
-   * The drift is genuinely silent today. `ApexAnimationHooks::pageAttachments()`
-   * emits the speed block on every apex-themed page, so the fallbacks never
-   * apply; a value that drifted from the constant would paint nothing wrong
-   * until the day the emission is gated, and then it would paint the wrong
-   * number with every gate green.
+   * The drift is genuinely silent today.
+   * `ApexAnimationHooks::pageAttachments()` emits the speed block on every
+   * apex-themed page, so the fallbacks never apply; a value that drifted from
+   * the constant would paint nothing wrong until the day the emission is gated,
+   * and then it would paint the wrong number with every gate green.
    *
    * `--apex-animation-speed` is included even though nothing emits it. It is
    * the `[class*="animate-apex-"]` extension point (see

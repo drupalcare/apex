@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_form\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -31,6 +32,8 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex_form')]
 final class CkeditorContentRevertDriftTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The revert stylesheet, relative to the module.
@@ -194,7 +197,7 @@ final class CkeditorContentRevertDriftTest extends TestCase {
   /**
    * Fact (d): CKEditor still declares every property cancelled.
    */
-  public function testEveryRevertCancelsARealCkeditorDeclaration(): void {
+  public function testEveryRevertCancelsRealCkeditorDeclaration(): void {
     $build = $this->ckeditorRules();
     // Control: the build parse sees CKEditor's content rules.
     $this->assertGreaterThan(20, count($build));
@@ -282,7 +285,7 @@ final class CkeditorContentRevertDriftTest extends TestCase {
     }
     else {
       $this->assertDirectoryExists($core . self::CKEDITOR_BUILDS[0]);
-      $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($core . self::CKEDITOR_BUILDS[0], \FilesystemIterator::SKIP_DOTS));
+      $files = self::sourceTreeWalker($core . self::CKEDITOR_BUILDS[0]);
       foreach ($files as $path) {
         if ($path instanceof \SplFileInfo && $path->getExtension() === 'js') {
           $sources[] = $this->read($path->getPathname());

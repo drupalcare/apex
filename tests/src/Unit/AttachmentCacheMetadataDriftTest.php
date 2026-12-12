@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -47,6 +48,7 @@ use PHPUnit\Framework\TestCase;
 final class AttachmentCacheMetadataDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded. All three are this lane's; `apex_author` is not.
@@ -59,7 +61,7 @@ final class AttachmentCacheMetadataDriftTest extends TestCase {
    * Files allowed to attach without declaring metadata, each with its reason.
    *
    * A roster, never a blanket: the reason is asserted to be non-empty, and
-   * `testEveryExemptionStillMatchesAFile()` fails when an entry stops matching
+   * `testEveryExemptionStillMatchesFile()` fails when an entry stops matching
    * anything, so a stale exemption cannot quietly widen into a hole.
    *
    * @var array<string, string>
@@ -77,6 +79,22 @@ final class AttachmentCacheMetadataDriftTest extends TestCase {
     'Hook/ApexBuilderAssistHooks.php' => 'node form alter',
     'Hook/ApexBuilderComposeHooks.php' => 'node form alter',
     'Hook/ApexBuilderAdminFormsHooks.php' => 'node form alter',
+    // An Ajax callback: it copies the attachments of a form the renderer
+    // already built into an AjaxResponse. It reads no config, and an Ajax
+    // response is not cached render output.
+    'Service/Insert/PatternInsertForm.php' => 'Ajax callback, copies attachments of a built form',
+    'Hook/ApexBuilderCtHooks.php'
+    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+    'apex_builder_person/src/Hook/ApexBuilderPersonCtHooks.php'
+    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+    'apex_builder_case_study/src/Hook/ApexBuilderCaseStudyCtHooks.php'
+    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+    'apex_builder_service/src/Hook/ApexBuilderServiceCtHooks.php'
+    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+    'apex_builder_page/src/Hook/ApexBuilderPageCtHooks.php'
+    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
+    'apex_builder_testimonial/src/Hook/ApexBuilderTestimonialCtHooks.php'
+    => 'Static library attach gated on bundle and view mode; reads no config, so no config cache tag or context applies (Adam verified 2026-12-10).',
     // Plumbing: the caller applies metadata (call sites in the class
     // docblock table).
     'Service/Animation/AnimationAttacher.php' => 'caller applies metadata',
@@ -211,7 +229,7 @@ final class AttachmentCacheMetadataDriftTest extends TestCase {
    * Otherwise an exemption outlives its file and the roster becomes a
    * blanket.
    */
-  public function testEveryExemptionStillMatchesAFile(): void {
+  public function testEveryExemptionStillMatchesFile(): void {
     $unmatched = [];
 
     foreach (self::EXEMPT as $needle => $reason) {
@@ -308,10 +326,7 @@ final class AttachmentCacheMetadataDriftTest extends TestCase {
     }
 
     $out = [];
-    $it = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-    );
-    foreach ($it as $file) {
+    foreach (self::sourceTreeWalker($dir) as $file) {
       $path = (string) $file;
       if (substr($path, -4) !== '.php' || str_contains($path, '/tests/')) {
         continue;

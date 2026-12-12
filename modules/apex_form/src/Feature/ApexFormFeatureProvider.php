@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\apex_form\Feature;
 
 use Drupal\apex\Service\Feature\ApexFeatureProviderInterface;
+use Drupal\apex_form\ApexFormDefaults;
 
 /**
  * Declares apex_form to the APEX Feature Registry.
@@ -59,6 +60,8 @@ final class ApexFormFeatureProvider implements ApexFeatureProviderInterface {
       'form__msg_info',
       'form__msg_design_value',
       'form__msg_dark_on',
+      // The filter-box switches, from the one region list.
+      ...array_values(ApexFormDefaults::FILTER_REGIONS),
     ];
   }
 

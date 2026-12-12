@@ -140,11 +140,11 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * Twelve settings have no field until an unrelated block is placed.
    *
-   * The absence is asserted first, then two of the twelve appear once a block is
-   * placed in the hero region, which shows this is region wiring rather than
+   * The absence is asserted first, then two of the twelve appear once a block
+   * is placed in the hero region, which shows this is region wiring rather than
    * a missing form section.
    */
-  public function testTwelveSettingsAreUnreachableUntilARegionIsUsed(): void {
+  public function testTwelveSettingsAreUnreachableUntilRegionIsUsed(): void {
     $this->loginAsThemeAdmin();
     $assert = $this->assertSession();
 
@@ -252,7 +252,7 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
    * read, across three form locations; a one-way mismatch would leave a
    * control that changes nothing.
    */
-  public function testASubmitWritesTheValuesThroughToConfig(): void {
+  public function testSubmitWritesTheValuesThroughToConfig(): void {
     $this->loginAsThemeAdmin();
     $this->submitSettingsForm([
       'a11y__aria_header_on' => 1,
@@ -283,7 +283,7 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
    * observable in the browser; `_nav-primary` has no template default, so the
    * wrapper is left unnamed. The config assertions are the primary proof.
    */
-  public function testUncheckingALabelToggleClearsItsLabel(): void {
+  public function testUncheckingLabelToggleClearsItsLabel(): void {
     $this->loginAsThemeAdmin();
     $this->submitSettingsForm([
       'a11y__aria_nav_primary_on' => 1,
@@ -351,7 +351,7 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
    * Counter-assertion: a handler that cleared unconditionally would pass the
    * two above while deleting every label on save.
    */
-  public function testALabelSurvivesASaveWithItsToggleStillOn(): void {
+  public function testLabelSurvivesSaveWithItsToggleStillOn(): void {
     $this->loginAsThemeAdmin();
     $this->submitSettingsForm([
       'a11y__aria_header_on' => 1,
@@ -438,7 +438,7 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
    * (which only evaluates keys containing '__') cannot see. Both halves are
    * asserted: the key is absent and the copy still renders.
    */
-  public function testTheAaaIntroCopyIsNotAConfigKey(): void {
+  public function testTheAaaIntroCopyIsNotConfigKey(): void {
     $this->loginAsThemeAdmin();
     $this->assertSession()->pageTextContains('WCAG 2.5.8 Target Size');
 
@@ -487,7 +487,7 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
    * checkbox, core's write, the hook's read, the theme's `if`, and the anchor
    * in the partial at the other end of the document.
    */
-  public function testASkipLinkSwitchedOffInTheFormLeavesThePage(): void {
+  public function testSkipLinkSwitchedOffInTheFormLeavesThePage(): void {
     $this->loginAsThemeAdmin();
     $this->submitSettingsForm(['a11y__skip_header_on' => 0]);
 
@@ -522,7 +522,7 @@ final class A11ySettingsFormTest extends ApexThemeBrowserTestBase {
    * everything would pass it. `a11y__skip_main_on` defaults to TRUE, so
    * unticking it must store FALSE rather than be dropped.
    */
-  public function testARealChoiceSurvivesTheDefaultDropper(): void {
+  public function testRealChoiceSurvivesTheDefaultDropper(): void {
     $this->clearKeysWithPrefix('a11y__');
     $this->loginAsThemeAdmin();
     $this->submitSettingsForm([

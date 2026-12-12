@@ -28,7 +28,6 @@ use Drupal\Core\Ajax\AjaxResponse;
 use Drupal\Core\Ajax\PrependCommand;
 use Drupal\Core\Ajax\ReplaceCommand;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Render\Markup;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StreamWrapper\StreamWrapperManager;
 use Drupal\Core\Url;
@@ -177,7 +176,7 @@ final class ColorSchemeEditForm extends EntityForm {
   protected GroundSetOptionsInterface $groundSetOptions;
 
   /**
-   * AI scheme generation, which reports unavailable when apex_ai_gateway is absent.
+   * AI scheme generation, unavailable when apex_ai_gateway is absent.
    *
    * @var \Drupal\apex_schemes\Service\Ai\AiColorServiceInterface
    */
@@ -547,7 +546,8 @@ final class ColorSchemeEditForm extends EntityForm {
    * context, not markup inside t().
    *
    * @param string $reason
-   *   The reason from apex_ai_gateway (or from this module, when apex_ai_gateway is absent).
+   *   The reason from apex_ai_gateway (or from this module, when
+   *   apex_ai_gateway is absent).
    *
    * @return array<string, mixed>
    *   A render array.
@@ -580,8 +580,8 @@ final class ColorSchemeEditForm extends EntityForm {
    * @param array<string, string> $availableProviders
    *   Provider id => label. Empty when nothing is keyed.
    * @param string|null $unavailabilityReason
-   *   Why AI cannot run, or NULL when it can. Written by apex_ai_gateway and safe to
-   *   show — unlike a provider's own error text, which is log-only.
+   *   Why AI cannot run, or NULL when it can. Written by apex_ai_gateway and
+   *   safe to show — unlike a provider's own error text, which is log-only.
    *
    * @return array<string, mixed>
    *   The panel render array.
@@ -664,20 +664,32 @@ final class ColorSchemeEditForm extends EntityForm {
     $example4 = $this->t('Nature green colors, forest and earth tones');
     $example5 = $this->t('Elegant luxury brand, gold and black, sophisticated');
     $example6 = $this->t('Healthcare/medical site, calming blues and whites');
+    // Render array, not Markup::create(): the translated text is escaped.
+    $promptItems = [];
+    foreach ([$example1, $example2, $example3, $example4, $example5, $example6] as $delta => $example) {
+      $promptItems['example_' . $delta] = [
+        '#type' => 'html_tag',
+        '#tag' => 'li',
+        'text' => ['#plain_text' => '"' . $example . '"'],
+      ];
+    }
     $wrapper['prompt_tab']['prompt_help'] = [
-      '#type' => 'markup',
-      '#markup' => Markup::create(
-        '<div class="prompt-examples">'
-        . '<p><strong>' . $heading . '</strong></p>'
-        . '<ul>'
-        . '<li>"' . $example1 . '"</li>'
-        . '<li>"' . $example2 . '"</li>'
-        . '<li>"' . $example3 . '"</li>'
-        . '<li>"' . $example4 . '"</li>'
-        . '<li>"' . $example5 . '"</li>'
-        . '<li>"' . $example6 . '"</li>'
-        . '</ul></div>'
-      ),
+      '#type' => 'html_tag',
+      '#tag' => 'div',
+      '#attributes' => ['class' => ['prompt-examples']],
+      'heading' => [
+        '#type' => 'html_tag',
+        '#tag' => 'p',
+        'strong' => [
+          '#type' => 'html_tag',
+          '#tag' => 'strong',
+          'text' => ['#plain_text' => (string) $heading],
+        ],
+      ],
+      'examples' => [
+        '#type' => 'html_tag',
+        '#tag' => 'ul',
+      ] + $promptItems,
     ];
 
     $wrapper['prompt_tab']['ai_prompt'] = [
@@ -723,19 +735,36 @@ final class ColorSchemeEditForm extends EntityForm {
     $imageType2 = $this->t('Nature photos (sunsets, forests, oceans)');
     $imageType3 = $this->t('Mood boards or color palettes');
     $imageType4 = $this->t('Product photos to match brand colors');
+    $imageItems = [];
+    foreach ([$imageType1, $imageType2, $imageType3, $imageType4] as $delta => $imageType) {
+      $imageItems['type_' . $delta] = [
+        '#type' => 'html_tag',
+        '#tag' => 'li',
+        'text' => ['#plain_text' => (string) $imageType],
+      ];
+    }
     $wrapper['image_tab']['image_help'] = [
-      '#type' => 'markup',
-      '#markup' => Markup::create(
-        '<div class="image-upload-help">'
-        . '<p>' . $imageIntro . '</p>'
-        . '<p><strong>' . $imageHeading . '</strong></p>'
-        . '<ul>'
-        . '<li>' . $imageType1 . '</li>'
-        . '<li>' . $imageType2 . '</li>'
-        . '<li>' . $imageType3 . '</li>'
-        . '<li>' . $imageType4 . '</li>'
-        . '</ul></div>'
-      ),
+      '#type' => 'html_tag',
+      '#tag' => 'div',
+      '#attributes' => ['class' => ['image-upload-help']],
+      'intro' => [
+        '#type' => 'html_tag',
+        '#tag' => 'p',
+        'text' => ['#plain_text' => (string) $imageIntro],
+      ],
+      'heading' => [
+        '#type' => 'html_tag',
+        '#tag' => 'p',
+        'strong' => [
+          '#type' => 'html_tag',
+          '#tag' => 'strong',
+          'text' => ['#plain_text' => (string) $imageHeading],
+        ],
+      ],
+      'types' => [
+        '#type' => 'html_tag',
+        '#tag' => 'ul',
+      ] + $imageItems,
     ];
 
     $wrapper['image_tab']['ai_image'] = [
@@ -1491,7 +1520,6 @@ final class ColorSchemeEditForm extends EntityForm {
     // The insert/update hooks refresh the style sheet when the scheme is in
     // use (CustomSchemeHooks::colorSchemeInsert()); an unused scheme gets no
     // file (owner, step d).
-
     $message = $status === SAVED_NEW
       ? $this->t('Created the %label custom color scheme.', ['%label' => $entity->label()])
       : $this->t('Updated the %label custom color scheme.', ['%label' => $entity->label()]);
@@ -1941,7 +1969,7 @@ final class ColorSchemeEditForm extends EntityForm {
 
     if ($result->warnings !== []) {
       $this->messenger()->addWarning($this->t(
-        'Some color combinations may not meet WCAG contrast requirements. Please review.',
+        'Some color combinations may not meet WCAG contrast requirements. Review them.',
       ));
     }
 

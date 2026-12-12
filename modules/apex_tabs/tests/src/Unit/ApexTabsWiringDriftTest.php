@@ -33,7 +33,7 @@ final class ApexTabsWiringDriftTest extends TestCase {
     . 'menu-local-tasks.html.twig';
 
   /**
-   * The template calls .addClass() on each Attribute variable the hook gives it.
+   * The template calls .addClass() on each Attribute variable it gets.
    *
    * That folds its structural classes (`apex-ul`, `tabs`, `primary`/
    * `secondary`) in with the module's modifiers. `.addClass(` alone would
@@ -78,7 +78,7 @@ final class ApexTabsWiringDriftTest extends TestCase {
    * `testTemplateNoLongerReferencesTheRetiredArrayNames()` for the wrong
    * reason. This matches something the template still contains.
    */
-  public function testInstrumentFindsAKnownAttachLibraryCall(): void {
+  public function testInstrumentFindsKnownAttachLibraryCall(): void {
     self::assertStringContainsString(
       "attach_library('apex_theme/system-tabs')",
       $this->templateSource(),

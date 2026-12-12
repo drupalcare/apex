@@ -97,7 +97,7 @@ final class TabsRenderTest extends ApexThemeBrowserTestBase {
    * `base` arrives as a dependency of the style library, so seeing it proves
    * the dependency edge as well as the attachment.
    */
-  public function testTheDefaultStyleBecomesAClassAndLoadsItsCss(): void {
+  public function testTheDefaultStyleBecomesClassAndLoadsItsCss(): void {
     $this->drupalGet(self::TABBED_PATH);
 
     $this->assertSession()->elementExists(
@@ -120,7 +120,7 @@ final class TabsRenderTest extends ApexThemeBrowserTestBase {
    * `default`, which the template correctly loads, so "the default CSS is
    * gone" means something only once nothing asks for it.
    */
-  public function testAChosenStyleReplacesTheDefaultClassAndCss(): void {
+  public function testChosenStyleReplacesTheDefaultClassAndCss(): void {
     $this->setTabsSettings([
       ['tabs__style_value', 'pills'],
       ['tabs__secondary_style_value', 'pills'],
@@ -159,7 +159,7 @@ final class TabsRenderTest extends ApexThemeBrowserTestBase {
    * outcome assertion (equal settings style both rows from one stylesheet),
    * not a control.
    */
-  public function testTheSecondaryStyleCssLoadsOnlyWhereASecondaryRowIsRendered(): void {
+  public function testTheSecondaryStyleCssLoadsOnlyWhereSecondaryRowIsRendered(): void {
     $this->setTabsSettings([
       ['tabs__style_value', 'pills'],
       ['tabs__secondary_style_value', 'neon'],
@@ -175,7 +175,8 @@ final class TabsRenderTest extends ApexThemeBrowserTestBase {
     $this->assertStyleSheetNotLoaded('apex-tabs-neon.css');
 
     // The state a site builder reaches: primary changed, secondary left at
-    // `default`, which must not load a second stylesheet on a primary-only page.
+    // `default`, which must not load a second stylesheet on a primary-only
+    // page.
     $this->setTabsSettings([['tabs__secondary_style_value', 'default']]);
     $this->drupalGet(self::TABBED_PATH);
     $this->assertStyleSheetLoaded('apex-tabs-pills.css');
@@ -206,7 +207,7 @@ final class TabsRenderTest extends ApexThemeBrowserTestBase {
    * and the alignment stylesheet never loads. The modifier is the same class
    * on primary and secondary.
    */
-  public function testAlignmentAddsAModifierOnlyWhenItIsNotTheDefault(): void {
+  public function testAlignmentAddsModifierOnlyWhenItIsNotTheDefault(): void {
     $this->setTabsSettings([['tabs__align_value', 'end']]);
     $this->drupalGet(self::TABBED_PATH);
     $this->assertSession()->elementExists(
@@ -309,7 +310,7 @@ final class TabsRenderTest extends ApexThemeBrowserTestBase {
    * Both hooks check `isApexTheme()`; markup is correct either way, so this
    * asserts the observable outcome.
    */
-  public function testNoApexClassesAppearUnderANonApexTheme(): void {
+  public function testNoApexClassesAppearUnderNonApexTheme(): void {
     $this->config('system.theme')->set('default', 'stark')->save();
     $this->rebuildAll();
 

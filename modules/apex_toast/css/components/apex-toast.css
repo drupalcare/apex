@@ -30,21 +30,6 @@
 
 /* Toast container - fixed position wrapper. */
 .apex-toast-container {
-  position: fixed;
-  /* The top of the ladder: a toast is never under anything. The container
-     is a direct child of <body>, so no ancestor's stacking context caps it. */
-  z-index: var(--apex-z-toast);
-  display: flex;
-  flex-direction: column;
-  max-inline-size: min(28rem, calc(100vw - var(--apex-space-m) * 2));
-  /* Dynamic viewport height keeps the toast stack from exceeding
-     the visible area on mobile as the URL bar collapses. */
-  max-block-size: calc(100dvh - var(--apex-space-m) * 2);
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-
   /* Fallback only. apex-toast.js appends this container to document.body, so
      it is a sibling of .apex-page and cannot inherit --apex-msg-*, and
      MessageColorAnalyzer::buildCss() cannot reach it either - that selector
@@ -65,6 +50,23 @@
 
   /* Animation slide direction */
   --apex-toast-slide-dir: 1;
+
+  position: fixed;
+  /* The top of the ladder: a toast is never under anything. The container
+     is a direct child of <body>, so no ancestor's stacking context caps it. */
+  z-index: var(--apex-z-toast);
+  display: flex;
+  overflow-x: hidden;
+  overflow-y: auto;
+  flex-direction: column;
+  /* 40rem gives a long warning or error room to read; a short message still
+     shrinks to its text, because the container has no fixed width. */
+  max-inline-size: min(40rem, calc(100vw - var(--apex-space-m) * 2));
+  /* Dynamic viewport height keeps the toast stack from exceeding
+     the visible area on mobile as the URL bar collapses. */
+  max-block-size: calc(100dvh - var(--apex-space-m) * 2);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 /* Position variants */
@@ -93,9 +95,9 @@
 /* Individual toast - layout overrides on top of the .apex-message base. */
 .apex-toast {
   position: relative;
+  flex-shrink: 0;
   pointer-events: auto;
   inline-size: 100%;
-  flex-shrink: 0;
 }
 
 /* Reset inherited system-message margins - toasts use container gap. */
@@ -156,15 +158,15 @@
   /* Progress bar (auto-dismiss countdown). */
   .apex-toast__progress {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-start: 0;
-    inline-size: 100%;
-    block-size: var(--apex-border-medium);
-    border-radius: 0 0 var(--apex-radius-md) var(--apex-radius-md);
     /* transform-origin takes no logical keywords, so this is physical and
        needs the RTL flip below. */
     transform-origin: left;
     animation: apex-toast-countdown var(--apex-toast-duration, 8s) linear forwards;
+    border-radius: 0 0 var(--apex-radius-md) var(--apex-radius-md);
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: var(--apex-border-medium);
   }
 
   [dir="rtl"] .apex-toast__progress {
@@ -172,19 +174,19 @@
   }
 
   .apex-message--error .apex-toast__progress {
-    background: color-mix(in srgb, var(--apex-msg-error) 70%, Canvas 30%);
+    background: color-mix(in sRGB, var(--apex-msg-error) 70%, Canvas 30%);
   }
 
   .apex-message--warning .apex-toast__progress {
-    background: color-mix(in srgb, var(--apex-msg-warning) 70%, Canvas 30%);
+    background: color-mix(in sRGB, var(--apex-msg-warning) 70%, Canvas 30%);
   }
 
   .apex-message--status .apex-toast__progress {
-    background: color-mix(in srgb, var(--apex-msg-status) 70%, Canvas 30%);
+    background: color-mix(in sRGB, var(--apex-msg-status) 70%, Canvas 30%);
   }
 
   .apex-message--info .apex-toast__progress {
-    background: color-mix(in srgb, var(--apex-msg-info) 70%, Canvas 30%);
+    background: color-mix(in sRGB, var(--apex-msg-info) 70%, Canvas 30%);
   }
 }
 

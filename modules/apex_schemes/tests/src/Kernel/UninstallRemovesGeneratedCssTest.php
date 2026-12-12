@@ -13,9 +13,10 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * Uninstalling takes this module's stylesheets and nothing else.
  *
  * Cleanup must match the names the writers produce: predefined schemes are
- * written to `public://apex/schemes/{category}-{id}--{mode}--{ground}--{hash}.css`
- * and custom ones to `public://apex/custom-{id}--{mode}--{ground}.css`, so a
- * glob of `public://apex/apex-*.css` leaves every generated file behind.
+ * written to
+ * `public://apex/schemes/{category}-{id}--{mode}--{ground}--{hash}.css` and
+ * custom ones to `public://apex/custom-{id}--{mode}--{ground}.css`, so a glob
+ * of `public://apex/apex-*.css` leaves every generated file behind.
  *
  * The fixtures use the real filename shapes from the two writers
  * (YamlColorSchemeProvider::CSS_OUTPUT_DIR and ColorScheme::getCssUri()); an
@@ -98,7 +99,8 @@ final class UninstallRemovesGeneratedCssTest extends KernelTestBase {
   public function testUninstallRemovesEveryGeneratedStylesheet(): void {
     $fileSystem = $this->container->get('file_system');
 
-    // Resolved first: realpath() answers FALSE for a path that no longer exists.
+    // Resolved first: realpath() answers FALSE for a path that no longer
+    // exists.
     $paths = [];
     foreach (self::FIXTURES as $key => $uri) {
       $paths[$key] = (string) $fileSystem->realpath($uri);

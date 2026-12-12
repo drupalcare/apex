@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit\Traits;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
+
 /**
  * The one owner of "which stylesheets are admin CSS".
  *
@@ -23,6 +25,7 @@ namespace Drupal\Tests\apex\Unit\Traits;
  * is one fact.
  */
 trait AdminCssRosterTrait {
+  use SourceTreeWalkerTrait;
 
   /**
    * Selectors that can only ever match inside the admin UI.
@@ -126,12 +129,7 @@ trait AdminCssRosterTrait {
    */
   private function scanSuite(callable $accept): array {
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $this->suiteRoot(),
-        \FilesystemIterator::SKIP_DOTS,
-      ),
-    );
+    $iterator = self::sourceTreeWalker($this->suiteRoot());
 
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {

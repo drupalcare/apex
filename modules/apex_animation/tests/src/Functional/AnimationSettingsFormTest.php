@@ -69,15 +69,17 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  *
  * **FINDING (b) — FIXED 2026-08-11.** The form bounds and the schema bounds had
  * disagreed on two of the five border fields: `#min` on width was 1 while the
- * schema `Range` allowed 0, and `#max` on radius was 50 while the schema allowed
+ * schema `Range` allowed 0, and `#max` on radius was 50 while the schema
+ * allowed
  * 100. Rule 29's "all four layers must agree" is written for the px/rem
  * dimension builder, but the reason generalizes: the form is the only
- * enforcement, so the schema's extra headroom was reachable by config import and
- * by `drush cset` and nothing rejected it, and both ends still rendered — width
- * 0 painting an invisible border, radius 100 clamped by nothing — so the
- * disagreement was silent. The maintainer settled it in **opposite directions**:
- * the form won on width (a 0 px animated border has nothing to draw), the schema
- * won on radius (100 px on a full-width container is a legitimate look).
+ * enforcement, so the schema's extra headroom was reachable by config import
+ * and by `drush cset` and nothing rejected it, and both ends still rendered —
+ * width 0 painting an invisible border, radius 100 clamped by nothing — so the
+ * disagreement was silent. The maintainer settled it in **opposite
+ * directions**: the form won on width (a 0 px animated border has nothing to
+ * draw), the schema won on radius (100 px on a full-width container is a
+ * legitimate look).
  *
  * **FINDING (c) — FIXED 2026-08-11.** The gradient roster had been declared
  * twice: `AnimationOptionsProviderInterface::ANIMATION_TYPES` is what
@@ -132,7 +134,7 @@ final class AnimationSettingsFormTest extends ApexThemeBrowserTestBase {
    * fieldExists() searches the whole page rather than one accordion -- which is
    * exactly why a stale location in a comment can survive a green run.
    */
-  public function testThePageLevelControlsExistOnAStockInstall(): void {
+  public function testThePageLevelControlsExistOnStockInstall(): void {
     $this->loginAsThemeAdmin();
     $assert = $this->assertSession();
     $assert->statusCodeEquals(200);
@@ -234,7 +236,7 @@ final class AnimationSettingsFormTest extends ApexThemeBrowserTestBase {
    * the defaults have to be what is stored afterwards. A handler that ran after
    * core's save — or was never registered — leaves the dirty values behind.
    */
-  public function testUncheckingATogglePlacesItsDefaultsBackInConfig(): void {
+  public function testUncheckingTogglePlacesItsDefaultsBackInConfig(): void {
     $dirty = [];
     $edit = [];
     foreach (ApexAnimationDefaults::gatedSettings() as $toggle => $gated) {
@@ -289,7 +291,7 @@ final class AnimationSettingsFormTest extends ApexThemeBrowserTestBase {
    * the checkbox would pass the test above and destroy the site builder's
    * settings here.
    */
-  public function testAToggleLeftOnKeepsTheValuesItGates(): void {
+  public function testToggleLeftOnKeepsTheValuesItGates(): void {
     $this->loginAsThemeAdmin();
 
     $edit = [
@@ -354,7 +356,7 @@ final class AnimationSettingsFormTest extends ApexThemeBrowserTestBase {
    * the field constrains, and a longer string would be rejected for that
    * reason and prove nothing about the hex check.
    */
-  public function testANonHexBorderColorIsRejected(): void {
+  public function testNonHexBorderColorIsRejected(): void {
     $this->placeRegionBlock(
       $this->probeRegionFor(self::PROBE_REGION),
       'probe_bottom',
@@ -418,7 +420,7 @@ final class AnimationSettingsFormTest extends ApexThemeBrowserTestBase {
    * Asserted on the stored keys, because `storedSetting()` reads NULL for a
    * stored NULL and an absent key alike, and so cannot see the difference.
    */
-  public function testUncheckingARegionBorderToggleDropsItsColor(): void {
+  public function testUncheckingRegionBorderToggleDropsItsColor(): void {
     $this->placeRegionBlock(
       $this->probeRegionFor(self::PROBE_REGION),
       'probe_bottom',
@@ -449,7 +451,7 @@ final class AnimationSettingsFormTest extends ApexThemeBrowserTestBase {
    * Guards the validator from the opposite failure: one that rejected
    * everything would pass both tests above.
    */
-  public function testAValidHexBorderColorIsStored(): void {
+  public function testValidHexBorderColorIsStored(): void {
     $this->placeRegionBlock(
       $this->probeRegionFor(self::PROBE_REGION),
       'probe_bottom',
@@ -574,7 +576,7 @@ final class AnimationSettingsFormTest extends ApexThemeBrowserTestBase {
    * The counter-assertion to the untouched save: a dropper that dropped
    * everything would pass it.
    */
-  public function testARealChoiceSurvivesTheDefaultDropper(): void {
+  public function testRealChoiceSurvivesTheDefaultDropper(): void {
     $this->clearKeysWithPrefix('animation__');
     $this->loginAsThemeAdmin();
     $this->submitForm([

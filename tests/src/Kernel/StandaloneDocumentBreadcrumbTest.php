@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * The standalone head JSON-LD carries a BreadcrumbList unless the caller sets one.
+ * The standalone head JSON-LD carries a BreadcrumbList by default.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

@@ -62,7 +62,7 @@ final class BreadcrumbRenderTest extends ApexThemeBrowserTestBase {
    * The base case for the whole module: two items, and the second one is the
    * page you are already on, so it must not be a link.
    */
-  public function testASeededInstallAppendsTheNodeTitle(): void {
+  public function testSeededInstallAppendsTheNodeTitle(): void {
     $node = $this->breadcrumbNode('Fixture node');
     $this->loginAsBreadcrumbAdmin();
     $this->drupalGet($node->toUrl());
@@ -110,29 +110,23 @@ final class BreadcrumbRenderTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * The taxonomy branch cannot run while taxonomy is installed.
+   * A term page ends with the term's name, appended by the alter hook.
    *
-   * This builder is at priority 100, core's `TermBreadcrumbBuilder` at 1002,
-   * and `BreadcrumbManager` stops at the first builder whose `applies()` is
-   * TRUE, so this module is never consulted on
-   * `entity.taxonomy_term.canonical`. The dead pieces are that route's
-   * entry in `ENTITY_ROUTES`, `getTaxonomyTitle()` and its arm in
-   * `addEntityCacheTags()`; they stay because whether APEX should outrank
-   * core's term trail (replacing the vocabulary hierarchy with a flat
-   * Home / Term) is an open product decision.
-   * BreadcrumbSettingsFormTest::testTheHelpTextDoesNotPromiseTaxonomyTerms
-   * keeps the help text honest.
+   * This builder is at priority 1, core's `TermBreadcrumbBuilder` at 1002, and
+   * `BreadcrumbManager` stops at the first builder whose `applies()` is TRUE,
+   * so this builder is never consulted on `entity.taxonomy_term.canonical`.
+   * The name comes from `ApexBreadcrumbHooks::systemBreadcrumbAlter()`, which
+   * appends it to core's trail under the same setting (CHANGELOG, "Term pages
+   * show their name"; kernel coverage: TermBreadcrumbAlterTest).
    */
-  public function testTheTaxonomyBranchIsUnreachable(): void {
+  public function testTermPageEndsWithTheTermName(): void {
     $term = $this->breadcrumbTerm('Fixture term');
     $this->loginAsBreadcrumbAdmin();
     $this->drupalGet($term->toUrl());
 
-    $this->assertNotContains(
-      'Fixture term',
-      $this->breadcrumbTexts(),
-      'Core TermBreadcrumbBuilder (1002) outranks this one (100).',
-    );
+    $texts = $this->breadcrumbTexts();
+    $this->assertSame('Home', $texts[0]);
+    $this->assertSame('Fixture term', end($texts));
   }
 
   /**
@@ -142,7 +136,7 @@ final class BreadcrumbRenderTest extends ApexThemeBrowserTestBase {
    * account those two differ, and the display name is the one a visitor is
    * ever shown.
    */
-  public function testAUserCanonicalGetsTheDisplayName(): void {
+  public function testUserCanonicalGetsTheDisplayName(): void {
     $account = $this->drupalCreateUser(
       ['access administration pages', 'access user profiles'],
     );
@@ -162,7 +156,7 @@ final class BreadcrumbRenderTest extends ApexThemeBrowserTestBase {
    * where the trail visibly *shrinks*: core would render Home /
    * Administration / People here.
    */
-  public function testAViewsPageGetsItsResolvedTitle(): void {
+  public function testViewsPageGetsItsResolvedTitle(): void {
     $this->loginAsBreadcrumbAdmin();
     $this->drupalGet(self::VIEWS_PATH);
 
@@ -223,7 +217,7 @@ final class BreadcrumbRenderTest extends ApexThemeBrowserTestBase {
    * APEX setting. The config save is deliberately not followed by a cache
    * rebuild, which would make this pass regardless.
    */
-  public function testEnablingTheSettingInvalidatesAPageCoreHadAlreadyBuilt(): void {
+  public function testEnablingTheSettingInvalidatesPageCoreHadAlreadyBuilt(): void {
     $this->setBreadcrumbSettings([['breadcrumb__current_page_on', FALSE]]);
     $node = $this->breadcrumbNode('Fixture node');
     $this->loginAsBreadcrumbAdmin();
@@ -248,7 +242,7 @@ final class BreadcrumbRenderTest extends ApexThemeBrowserTestBase {
    * printed through Twig's auto-escaping — so this test is the guard on that
    * assumption rather than on the sanitizer's name.
    */
-  public function testAHostileTitleReachesTheTrailAsText(): void {
+  public function testHostileTitleReachesTheTrailAsText(): void {
     $node = $this->breadcrumbNode('<script>alert(1)</script>');
     $this->loginAsBreadcrumbAdmin();
     $this->drupalGet($node->toUrl());

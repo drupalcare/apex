@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -32,6 +33,7 @@ use PHPUnit\Framework\TestCase;
 final class RuleRegisterNamesRealTestsDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The register, relative to the repository root.
@@ -251,9 +253,7 @@ final class RuleRegisterNamesRealTestsDriftTest extends TestCase {
       if (!is_dir($base)) {
         continue;
       }
-      $walker = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS)
-      );
+      $walker = self::sourceTreeWalker($base);
       foreach ($walker as $file) {
         if ($file->getFilename() === $class . '.php') {
           return $file->getPathname();

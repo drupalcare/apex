@@ -13,14 +13,14 @@ use PHPUnit\Framework\Attributes\Group;
 /**
  * Pins the copyright block's config KEY SET: schema mapping <-> defaults.
  *
- * THE OWNER of this module's defaults is `CopyrightBlock::defaultConfiguration()`,
- * and that is correct rather than an omission. This module is a **block
- * plugin**, not a theme-settings module, so core applies
- * `defaultConfiguration()` itself — which is why the schema declares **no**
- * `default_value` anywhere and should not start. That makes it a different
- * contract from the one `SOURCE-OF-TRUTH.md` describes for theme settings,
- * where core never applies a schema default and the read path has to name its
- * own fallback.
+ * THE OWNER of this module's defaults is
+ * `CopyrightBlock::defaultConfiguration()`, and that is correct rather than an
+ * omission. This module is a **block plugin**, not a theme-settings module, so
+ * core applies `defaultConfiguration()` itself — which is why the schema
+ * declares **no** `default_value` anywhere and should not start. That makes it
+ * a different contract from the one `SOURCE-OF-TRUTH.md` describes for theme
+ * settings, where core never applies a schema default and the read path has to
+ * name its own fallback.
  *
  * WHAT CAN THEREFORE DRIFT is not the values but the **key set**. Two lists of
  * twenty keys sit in two files, and nothing compares them:
@@ -137,7 +137,7 @@ final class CopyrightSchemaDefaultsDriftTest extends UnitTestCase {
   /**
    * Every schema key has a default, so no block renders with the key absent.
    */
-  public function testEverySchemaKeyHasADefault(): void {
+  public function testEverySchemaKeyHasDefault(): void {
     $missing = array_values(array_diff($this->schemaKeys, $this->defaultKeys));
 
     self::assertSame([], $missing, sprintf(
@@ -152,7 +152,7 @@ final class CopyrightSchemaDefaultsDriftTest extends UnitTestCase {
   /**
    * Every default has a schema key, so nothing is stored unvalidated.
    */
-  public function testEveryDefaultHasASchemaKey(): void {
+  public function testEveryDefaultHasSchemaKey(): void {
     $undeclared = array_values(array_diff($this->defaultKeys, $this->schemaKeys));
 
     self::assertSame([], $undeclared, sprintf(

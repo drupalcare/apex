@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -25,6 +26,7 @@ use Symfony\Component\Yaml\Yaml;
 final class ServiceDependencyLimitDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The limit.
@@ -128,12 +130,7 @@ final class ServiceDependencyLimitDriftTest extends TestCase {
     }
     $moduleDirs = [];
     $definitions = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $this->root() . '/modules',
-        \FilesystemIterator::SKIP_DOTS
-      )
-    );
+    $iterator = self::sourceTreeWalker($this->root() . '/modules');
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {
         continue;

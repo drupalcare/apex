@@ -907,7 +907,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
   }
 
   /**
-   * Deletes every preloader key from the theme's config when it is switched off.
+   * Deletes every preloader key from the theme's config when switched off.
    *
    * Deleting beats writing defaults back: a stored copy of a default is a
    * second home that can drift from `PreloaderDefaults`. With the keys absent,

@@ -55,8 +55,8 @@ document had to exist before the code.
 
 ```
 <the module source tree>/        the repo
-  → ~/Sites/demo/web/modules/custom/apex_theme_test_kit  symlink   (D11, sts.local)
-  → ~/Sites/d12/web/modules/custom/apex_theme_test_kit   symlink   (D12, d12a.local)
+  → <D11 docroot>/modules/custom/apex_theme_test_kit     symlink   (D11, sts.local)
+  → <D12 docroot>/modules/custom/apex_theme_test_kit     symlink   (D12, d12a.local)
 ```
 
 One repo, two docroots, so the **same fixture renders on both majors** and a
@@ -65,8 +65,8 @@ D12 regression shows up as a difference rather than a rumor.
 ### 2.2 Build
 
 ```bash
-DR=~/Sites/demo/vendor/bin/drush
-U="--root=$HOME/Sites/demo/web --uri=http://sts.local"
+DR=/path/to/d11-project/vendor/bin/drush
+U="--root=/path/to/d11-project/web --uri=http://sts.local"
 
 $DR $U pm:install apex_theme_test_kit -y     # config: type, fields, displays, views
 $DR $U tk:build                              # content: idempotent, safe to re-run
@@ -76,8 +76,8 @@ $DR $U tk:verify                             # what it can check without a brows
 For D12, point at the other docroot and URI:
 
 ```bash
-DR12=~/Sites/d12/vendor/bin/drush
-U12="--root=$HOME/Sites/d12/web --uri=http://d12a.local"
+DR12=/path/to/d12-project/vendor/bin/drush
+U12="--root=/path/to/d12-project/web --uri=http://d12a.local"
 $DR12 $U12 pm:install apex_theme_test_kit -y && $DR12 $U12 tk:build
 ```
 

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 // cspell:ignore robotstxt
-
 namespace Drupal\apex_subtheme_helper\Hook;
 
 use Drupal\Core\Cache\Cache;

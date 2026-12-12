@@ -489,9 +489,10 @@ final class ApexMenuHooks {
     // Get menu style from block configuration.
     $menuStyle = $content['#menu_style'] ?? '';
 
-    // Classes go on the wrapper's Attribute object. BlockHooks::preprocessBlock()
-    // has already set $variables['attributes'] as a plain array, and another
-    // module's preprocess_block hook could run either side, so cast defensively.
+    // Classes go on the wrapper's Attribute object.
+    // BlockHooks::preprocessBlock() has already set $variables['attributes'] as
+    // a plain array, and another module's preprocess_block hook could run
+    // either side, so cast defensively.
     if (!isset($variables['attributes']) || !($variables['attributes'] instanceof Attribute)) {
       $variables['attributes'] = new Attribute((array) ($variables['attributes'] ?? []));
     }

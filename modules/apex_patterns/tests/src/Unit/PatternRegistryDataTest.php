@@ -83,7 +83,7 @@ final class PatternRegistryDataTest extends TestCase {
   /**
    * The schema refuses a bad component and a bad library group.
    */
-  public function testTheSchemaRefusesABadComponentAndGroup(): void {
+  public function testTheSchemaRefusesBadComponentAndGroup(): void {
     $data = json_decode((string) file_get_contents($this->moduleDir() . '/data/patterns.json'), FALSE, 512, JSON_THROW_ON_ERROR);
     $schema = json_decode((string) file_get_contents($this->moduleDir() . '/data/patterns.schema.json'), FALSE, 512, JSON_THROW_ON_ERROR);
     self::assertSame([], $this->schemaErrors($data, $schema));
@@ -176,7 +176,7 @@ final class PatternRegistryDataTest extends TestCase {
   /**
    * Each rule goes red on its own planted violation.
    */
-  public function testEveryRuleGoesRedOnAPlantedViolation(): void {
+  public function testEveryRuleGoesRedOnPlantedViolation(): void {
     $cases = [
       'a duplicate id' => function (array $r): array {
         $r['patterns'][1]['id'] = $r['patterns'][0]['id'];
@@ -537,6 +537,18 @@ final class PatternRegistryDataTest extends TestCase {
         }
         if ($source !== $component['source'] && isset($component[$key])) {
           $problems[] = "$id has source " . $component['source'] . " but also sets $key.";
+        }
+      }
+    }
+    // A label is also used by a pattern: its site types (serves) and its stage
+    // width and ground words are shown through the same label map.
+    foreach ($registry['patterns'] as $pattern) {
+      foreach ($pattern['serves'] ?? [] as $slug) {
+        $labelsUsed[(string) $slug] = TRUE;
+      }
+      foreach (['width', 'ground'] as $key) {
+        if (isset($pattern['stage'][$key])) {
+          $labelsUsed[(string) $pattern['stage'][$key]] = TRUE;
         }
       }
     }

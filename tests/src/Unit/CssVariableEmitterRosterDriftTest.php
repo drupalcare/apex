@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -32,6 +33,7 @@ use PHPUnit\Framework\TestCase;
 final class CssVariableEmitterRosterDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Matches a property name written into CSS from PHP, in either shape.
@@ -56,6 +58,7 @@ final class CssVariableEmitterRosterDriftTest extends TestCase {
     'apex_menu',
     'apex_menu_icon',
     'apex_off_canvas',
+    'apex_patterns',
     'apex_performance',
     'apex_preloader',
     'apex_schemes',
@@ -160,9 +163,7 @@ final class CssVariableEmitterRosterDriftTest extends TestCase {
    *   TRUE when shipped PHP quotes an `--apex-*` name outside prose.
    */
   private function moduleEmits(string $dir): bool {
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($dir);
 
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo) {

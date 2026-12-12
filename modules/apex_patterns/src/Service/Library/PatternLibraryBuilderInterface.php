@@ -36,9 +36,9 @@ interface PatternLibraryBuilderInterface {
    * @return array<string, mixed>|null
    *   `id`, `name`, `items` (render arrays of apex_patterns_library_item;
    *   sections come grouped by stage, each stage under a heading element)
-   *   and `index` (every item of the group in the order shown, each `id` and `name`, for
-   *   the item links), or NULL when the group does not exist or `$only` is
-   *   not one of its items.
+   *   and `index` (every item of the group in the order shown, each `id` and
+   *   `name`, for the item links), or NULL when the group does not exist or
+   *   `$only` is not one of its items.
    */
   public function group(string $groupId, ?string $region = NULL, ?string $only = NULL): ?array;
 

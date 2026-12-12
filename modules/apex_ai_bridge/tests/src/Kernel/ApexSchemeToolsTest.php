@@ -142,7 +142,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   /**
    * Asking for one category returns that category only.
    */
-  public function testListSchemesCanBeNarrowedToACategory(): void {
+  public function testListSchemesCanBeNarrowedToCategory(): void {
     $output = $this->runTool('apex_design:list_schemes', ['category' => 'technology']);
 
     self::assertStringContainsString('ai-violet', $output);
@@ -167,7 +167,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   /**
    * With no rules, the tool says so rather than returning an empty list.
    */
-  public function testListRulesOnASiteWithNoRules(): void {
+  public function testListRulesOnSiteWithNoRules(): void {
     $output = $this->runTool('apex_design:list_scheme_rules');
 
     self::assertStringContainsString('no color scheme rules', $output);
@@ -176,7 +176,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   /**
    * A created rule reaches storage and is reported back accurately.
    */
-  public function testCreatingARuleWritesAnEntity(): void {
+  public function testCreatingRuleWritesAnEntity(): void {
     $scheme = $this->createScheme('harbor');
 
     $output = $this->runTool('apex_design:create_scheme_rule', [
@@ -215,7 +215,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    * the default theme's, coerced. That theme has no answers here, so the
    * shipped defaults are stored.
    */
-  public function testAPredefinedRuleStoresItsCategoryModeAndBackgrounds(): void {
+  public function testPredefinedRuleStoresItsCategoryModeAndBackgrounds(): void {
     $schemeId = NULL;
     $category = NULL;
     foreach ($this->container->get('apex_schemes.registry')->getAllSchemesByCategory() as $schemes) {
@@ -252,7 +252,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    * the default (stark) has no answers and the named fixture theme answers
    * dark/tinted.
    */
-  public function testARuleTakesTheAnswersOfTheThemeItNames(): void {
+  public function testRuleTakesTheAnswersOfTheThemeItNames(): void {
     $theme = 'apex_ground_test_theme';
     $this->container->get('theme_installer')->install([$theme]);
     $this->config($theme . '.settings')
@@ -291,7 +291,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    * The registry lists enabled custom schemes only; a rule pointing at a
    * disabled one would store no category and apply nothing.
    */
-  public function testARuleForADisabledCustomSchemeIsRefused(): void {
+  public function testRuleForDisabledCustomSchemeIsRefused(): void {
     $this->createScheme('resting');
     $this->container->get('entity_type.manager')
       ->getStorage('color_scheme')
@@ -318,7 +318,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    *
    * It would otherwise save cleanly and apply nothing.
    */
-  public function testARuleForAnUnknownSchemeIsRefused(): void {
+  public function testRuleForAnUnknownSchemeIsRefused(): void {
     $output = $this->runTool('apex_design:create_scheme_rule', [
       'label' => 'Bad rule',
       'scheme_id' => 'custom:does_not_exist',
@@ -332,7 +332,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   /**
    * A rule with no conditions is created, and the answer says it matches all.
    */
-  public function testARuleWithNoConditionsWarnsThatItAppliesEverywhere(): void {
+  public function testRuleWithNoConditionsWarnsThatItAppliesEverywhere(): void {
     $scheme = $this->createScheme('plain');
 
     $output = $this->runTool('apex_design:create_scheme_rule', [
@@ -347,7 +347,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   /**
    * Toggling a rule changes stored status, and a no-op says so.
    */
-  public function testTogglingARuleChangesStoredStatus(): void {
+  public function testTogglingRuleChangesStoredStatus(): void {
     $scheme = $this->createScheme('toggle_me');
     $this->runTool('apex_design:create_scheme_rule', [
       'label' => 'Toggle target',
@@ -393,7 +393,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   /**
    * The validator reports on a real scheme's regions.
    */
-  public function testValidateSchemeChecksARealScheme(): void {
+  public function testValidateSchemeChecksRealScheme(): void {
     // Failing contrast on purpose: mid gray text on mid gray ground.
     $id = $this->createScheme('low_contrast', [
       'header' => ['background' => '#808080', 'text' => '#8a8a8a'],
@@ -422,7 +422,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    *
    * The state before a provider is configured must not read as a broken tool.
    */
-  public function testGenerateSchemeWithoutAProviderRefusesWithAReason(): void {
+  public function testGenerateSchemeWithoutProviderRefusesWithReason(): void {
     $output = $this->runTool('apex_design:generate_scheme', [
       'description' => 'calm navy and warm sand',
       'label' => 'Harbor',
@@ -460,7 +460,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    * The tool asks the entity's own handler, and `administer color scheme
    * rules` is the owning module's grant-everything permission.
    */
-  public function testARuleAdministratorCanCreateARule(): void {
+  public function testRuleAdministratorCanCreateRule(): void {
     $scheme = $this->createScheme('admin_create');
     $user = $this->setUpCurrentUser(permissions: ['administer color scheme rules']);
     self::assertNotSame(1, (int) $user->id(), 'uid 1 bypasses every check.');
@@ -486,7 +486,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    * (ColorSchemeRuleAccessControlHandler::checkAccess()); a bare
    * `edit color scheme rules` check refused this account.
    */
-  public function testARuleAdministratorCanToggleARule(): void {
+  public function testRuleAdministratorCanToggleRule(): void {
     $id = $this->createRule('admin_toggle', TRUE);
     $user = $this->setUpCurrentUser(permissions: ['administer color scheme rules']);
     self::assertNotSame(1, (int) $user->id(), 'uid 1 bypasses every check.');
@@ -506,7 +506,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   /**
    * An account that may only view rules cannot toggle one.
    */
-  public function testAViewOnlyAccountCannotToggleARule(): void {
+  public function testViewOnlyAccountCannotToggleRule(): void {
     $id = $this->createRule('view_only_toggle', TRUE);
     $user = $this->setUpCurrentUser(permissions: ['view color scheme rules']);
     self::assertNotSame(1, (int) $user->id(), 'uid 1 bypasses every check.');
@@ -530,7 +530,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    * ColorSchemeAccessControlHandler grants `view` to `administer color
    * schemes` as well as `view color schemes`.
    */
-  public function testASchemeAdministratorCanValidateAScheme(): void {
+  public function testSchemeAdministratorCanValidateScheme(): void {
     $id = $this->createScheme('admin_validate');
     $user = $this->setUpCurrentUser(permissions: ['administer color schemes']);
     self::assertNotSame(1, (int) $user->id(), 'uid 1 bypasses every check.');
@@ -566,7 +566,7 @@ final class ApexSchemeToolsTest extends KernelTestBase {
    * Core's ConditionPluginCollection removes conditions matching the plugin
    * defaults, so `{}` is accepted and then silently absent.
    */
-  public function testAConditionWithNoConfigurationIsReportedAsDropped(): void {
+  public function testConditionWithNoConfigurationIsReportedAsDropped(): void {
     $scheme = $this->createScheme('dropped');
 
     $output = $this->runTool('apex_design:create_scheme_rule', [
@@ -581,46 +581,13 @@ final class ApexSchemeToolsTest extends KernelTestBase {
   }
 
   /**
-   * A condition plugin id this site actually has.
-   *
-   * Chosen at runtime, since a hardcoded id fails when the build ships a
-   * different condition set.
-   *
-   * @return string
-   *   An available condition plugin id.
-   */
-  private function anAvailableCondition(): string {
-    $manager = $this->container->get('plugin.manager.condition');
-    $ids = array_keys($manager->getDefinitions());
-    $ids = array_values(array_filter($ids, 'is_string'));
-    sort($ids);
-
-    self::assertNotSame([], $ids, 'Control: the site has condition plugins at all.');
-
-    // Listed is not usable: `current_theme` is listed here and throws when a
-    // config entity instantiates it.
-    foreach ($ids as $candidate) {
-      try {
-        $manager->createInstance($candidate, []);
-
-        return $candidate;
-      }
-      catch (\Throwable) {
-        continue;
-      }
-    }
-
-    self::fail('No condition plugin in this site can be instantiated: ' . implode(', ', $ids));
-  }
-
-  /**
    * A plugin exception's text never reaches the model.
    *
    * The test module throws a PluginNotFoundException carrying a recognizable
    * secret from hook_color_scheme_rule_presave(). The tool answers with a
    * fixed sentence; the text belongs in the log.
    */
-  public function testAPluginExceptionTextIsNotReturnedToTheModel(): void {
+  public function testPluginExceptionTextIsNotReturnedToTheModel(): void {
     $this->container->get('state')->set(ApexAiBridgeAccessTestHooks::THROW_ON_SAVE_KEY, TRUE);
     $scheme = $this->createScheme('throws');
 

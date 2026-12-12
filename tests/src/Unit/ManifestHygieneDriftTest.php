@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class ManifestHygieneDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * Every dependency on an APEX unit names the `apex` project.
@@ -343,9 +345,7 @@ final class ManifestHygieneDriftTest extends TestCase {
    *   Absolute paths.
    */
   private function manifests(string $root): array {
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     $files = [];
 
     foreach ($iterator as $file) {

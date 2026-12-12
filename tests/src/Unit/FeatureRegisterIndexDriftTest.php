@@ -226,7 +226,10 @@ final class FeatureRegisterIndexDriftTest extends TestCase {
   }
 
   /**
-   * Every sub-module directory on disk.
+   * Every sub-module directory on disk that carries its own info.yml.
+   *
+   * A folder without `<folder>/<folder>.info.yml` is not a module (a stray
+   * folder holding only harness files), so it is not counted.
    *
    * @return list<string>
    *   Machine names, sorted.
@@ -235,7 +238,7 @@ final class FeatureRegisterIndexDriftTest extends TestCase {
     $path = $this->root() . '/' . self::SUB_MODULES;
     $found = [];
     foreach (scandir($path) ?: [] as $entry) {
-      if ($entry !== '.' && $entry !== '..' && is_dir($path . '/' . $entry)) {
+      if (!str_starts_with($entry, '.') && is_dir($path . '/' . $entry) && is_file($path . '/' . $entry . '/' . $entry . '.info.yml')) {
         $found[] = $entry;
       }
     }

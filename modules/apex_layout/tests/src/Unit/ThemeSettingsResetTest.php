@@ -282,7 +282,7 @@ final class ThemeSettingsResetTest extends UnitTestCase {
    * MegamenuLayoutRosterDriftTest); the live megamenu layout is apex_menu's
    * per-block `menu__mega_layout`.
    */
-  public function testMegamenuIsNotAGate(): void {
+  public function testMegamenuIsNotGate(): void {
     $gated = ApexLayoutDefaults::gatedSettings();
 
     self::assertArrayNotHasKey('nav_primary_megamenu', $gated);
@@ -314,7 +314,7 @@ final class ThemeSettingsResetTest extends UnitTestCase {
   }
 
   /**
-   * Builds a submission where every toggle is on and every value is non-default.
+   * Builds a submission where every toggle is on and non-default.
    *
    * @return array<string, mixed>
    *   Submitted form values.

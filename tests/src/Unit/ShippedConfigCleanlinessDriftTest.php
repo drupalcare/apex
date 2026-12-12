@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -28,6 +29,7 @@ use PHPUnit\Framework\TestCase;
 final class ShippedConfigCleanlinessDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Keys a module may never ship, with the reason each one is forbidden.
@@ -98,7 +100,7 @@ final class ShippedConfigCleanlinessDriftTest extends TestCase {
    * one above must find it in nearly all of them; a detector that stopped
    * matching would otherwise report a clean tree.
    */
-  public function testTheDetectorFindsAKeyThatIsKnownToBePresent(): void {
+  public function testTheDetectorFindsKeyThatIsKnownToBePresent(): void {
     $withLangcode = 0;
     $scanned = 0;
 
@@ -144,9 +146,7 @@ final class ShippedConfigCleanlinessDriftTest extends TestCase {
       if (!is_dir($root)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($root);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

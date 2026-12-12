@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -33,6 +34,7 @@ use PHPUnit\Framework\TestCase;
 final class CoreSearchDecouplingDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The trees this lane owns, relative to the repository root.
@@ -149,9 +151,7 @@ final class CoreSearchDecouplingDriftTest extends TestCase {
       if (!is_dir($dir)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;
@@ -162,7 +162,7 @@ final class CoreSearchDecouplingDriftTest extends TestCase {
         }
         // The scanner must not scan itself: its FORBIDDEN table and synthetic
         // controls contain every token it hunts for, in code.
-        if ($path === __FILE__) {
+        if (realpath($path) === realpath(__FILE__)) {
           continue;
         }
         if (in_array(strtolower($file->getExtension()), $wanted, TRUE)) {
@@ -267,7 +267,7 @@ final class CoreSearchDecouplingDriftTest extends TestCase {
    * Both directions on synthetic input: code containing the tokens must be
    * caught, and a docblock containing the same tokens must not be.
    */
-  public function testTheScannerDetectsAPositiveAndIgnoresProse(): void {
+  public function testTheScannerDetectsPositiveAndIgnoresProse(): void {
     $code = <<<'PHP_SNIPPET'
     <?php
     $repo = \Drupal::service('search.search_page_repository');

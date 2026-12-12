@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class ValidFunctionNameStrictnessDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * The exemption is a relaxed `strict` property, never an exclusion.
@@ -71,7 +73,7 @@ final class ValidFunctionNameStrictnessDriftTest extends TestCase {
    * A relaxed rule is defensible only while the rest holds: no method in the
    * suite carries a snake_case name.
    */
-  public function testNoMethodInTheSuiteUsesASnakeCaseName(): void {
+  public function testNoMethodInTheSuiteUsesSnakeCaseName(): void {
     $offenders = [];
     $scanned = 0;
 
@@ -142,9 +144,7 @@ final class ValidFunctionNameStrictnessDriftTest extends TestCase {
     $root = dirname(__DIR__, 3);
     $found = [];
 
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       $path = (string) $file->getPathname();
       if (!str_ends_with($path, '.php')) {

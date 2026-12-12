@@ -46,7 +46,8 @@ final class ApexInjectorHooksTest extends UnitTestCase {
 
     $themeDetection = $this->createMock(ThemeDetectionServiceInterface::class);
     $themeDetection->method('isApexTheme')->willReturn(TRUE);
-    // A sub-theme name, so a hard-coded 'config:apex_sub_example.settings' fails.
+    // A sub-theme name, so a hard-coded 'config:apex_sub_example.settings'
+    // fails.
     $themeDetection->method('getActiveThemeName')->willReturn('apex_sub_example');
 
     $attacher = $this->createMock(InjectorAttacherInterface::class);

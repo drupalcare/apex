@@ -18,7 +18,7 @@ namespace Drupal\apex_patterns\Service\Sample;
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
-final class SampleIdSequence {
+final class SampleIdSequence implements SampleIdSequenceInterface {
 
   /**
    * The last id handed out.
@@ -26,10 +26,7 @@ final class SampleIdSequence {
   private int $last = 0;
 
   /**
-   * The next temporary id: -1, -2, -3 ...
-   *
-   * @return int
-   *   A negative id never handed out before in this response.
+   * {@inheritdoc}
    */
   public function next(): int {
     return --$this->last;

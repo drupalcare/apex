@@ -22,7 +22,12 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * `#default_value`, and **every later save of the form fails on a field the
  * administrator never touched.**
  *
- * All four keys here were unconstrained in schema while the form typed a bound: share__heading at 100, share__custom_color at 7, and the two float numerics at 1-20 and 320-1400. None had a Regex standing in for the bound either, which is what separates them from apex_preloader's color keys — those carry a '/^#[0-9a-fA-F]{6}$/' pattern that is strictly tighter than a Length 7, so they were a false positive from the audit tool and were left alone.
+ * All four keys here were unconstrained in schema while the form typed a bound:
+ * share__heading at 100, share__custom_color at 7, and the two float numerics
+ * at 1-20 and 320-1400. None had a Regex standing in for the bound either,
+ * which is what separates them from apex_preloader's color keys — those carry a
+ * '/^#[0-9a-fA-F]{6}$/' pattern that is strictly tighter than a Length 7, so
+ * they were a false positive from the audit tool and were left alone.
  *
  * The constraint is the DECLARATION and the clamp is the ENFORCEMENT; this
  * test is what keeps the two equal.

@@ -15,9 +15,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * The paint half: the file on disk, and how a page comes to link it.
  *
- * This module writes a real stylesheet to `public://apex/region-backgrounds.css`
- * and swaps it into its own library at runtime, so the file is the unit of
- * behavior.
+ * This module writes a real stylesheet to
+ * `public://apex/region-backgrounds.css` and swaps it into its own library at
+ * runtime, so the file is the unit of behavior.
  *
  * The file is a build artefact, not a view of config: only
  * `ThemeSettingsSubscriber::handleSubmit()` and the lazy rebuild inside
@@ -77,7 +77,7 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
    * The lazy rebuild in `attach()` finds nothing configured, so it deletes
    * rather than writes, keeping a fresh site from shipping an empty file.
    */
-  public function testAStockInstallWritesNoStylesheet(): void {
+  public function testStockInstallWritesNoStylesheet(): void {
     $this->drupalGet('<front>');
 
     $this->assertNull($this->generatedCssPath());
@@ -89,7 +89,7 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
    *
    * The selector is read from the canonical regions provider, not restated.
    */
-  public function testASolidColorPaintsTheRegionSelector(): void {
+  public function testSolidColorPaintsTheRegionSelector(): void {
     $this->setBackgroundSettings([
       ['region_backgrounds__' . self::REGION . '__color_hex', '#123456'],
     ]);
@@ -155,7 +155,7 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
    * `attach()` regenerates when the file is missing, so the artefact survives
    * a `files/` wipe.
    */
-  public function testAMissingStylesheetIsRebuiltOnTheNextRequest(): void {
+  public function testMissingStylesheetIsRebuiltOnTheNextRequest(): void {
     $this->setBackgroundSettings([
       ['region_backgrounds__' . self::REGION . '__color_hex', '#123456'],
     ]);
@@ -202,7 +202,7 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
    *
    * The switch between the two shapes lets a tint sit on top of an image.
    */
-  public function testAnOverlayBecomesALayerStack(): void {
+  public function testAnOverlayBecomesLayerStack(): void {
     $this->setBackgroundSettings([
       ['region_backgrounds__' . self::REGION . '__color_hex', '#ff0000'],
       ['region_backgrounds__' . self::REGION . '__color_opacity', 40],
@@ -316,13 +316,13 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
    * (`RegionBackgroundSettings::hasSolidColor()`).
    *
    * This covers the opaque half only; the overlay gate is pinned by
-   * ::testAHalfFinishedGradientKeepsTheOverlayToo().
+   * ::testHalfFinishedGradientKeepsTheOverlayToo().
    *
    * The negative on `linear-gradient` is not vacuous:
-   * ::testACompleteGradientPaintsBothStops() asserts the string is emitted
+   * ::testCompleteGradientPaintsBothStops() asserts the string is emitted
    * for a neighboring fixture, proving the generator can produce it.
    */
-  public function testAGradientWithOneStopStillPaintsTheSolidColor(): void {
+  public function testGradientWithOneStopStillPaintsTheSolidColor(): void {
     $this->setBackgroundSettings([
       ['region_backgrounds__' . self::REGION . '__color_hex', '#123456'],
       ['region_backgrounds__' . self::REGION . '__gradient_on', TRUE],
@@ -361,7 +361,7 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
    * combines `opacity < 100` with `gradient_on`, the only state where the two
    * gates disagree.
    */
-  public function testAHalfFinishedGradientKeepsTheOverlayToo(): void {
+  public function testHalfFinishedGradientKeepsTheOverlayToo(): void {
     $this->setBackgroundSettings([
       ['region_backgrounds__' . self::REGION . '__color_hex', '#123456'],
       ['region_backgrounds__' . self::REGION . '__color_opacity', 40],
@@ -383,7 +383,7 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
    * The counterpart to the half-finished cases: with the second stop the same
    * settings produce a real two-stop gradient.
    */
-  public function testACompleteGradientPaintsBothStops(): void {
+  public function testCompleteGradientPaintsBothStops(): void {
     $this->setBackgroundSettings([
       ['region_backgrounds__' . self::REGION . '__color_hex', '#000000'],
       ['region_backgrounds__' . self::REGION . '__gradient_on', TRUE],
@@ -424,11 +424,12 @@ final class RegionBackgroundsCssFileTest extends ApexThemeBrowserTestBase {
   /**
    * Losing one image style leaves the region painting nothing.
    *
-   * This is the open defect in the class docblock. `resolve()` is all-or-nothing across the four styles, but `hasImage()` asks
-   * only whether a URI is stored, so the scheme color is cleared with
-   * `background-color: transparent` and no image layer replaces it.
+   * This is the open defect in the class docblock. `resolve()` is
+   * all-or-nothing across the four styles, but `hasImage()` asks only whether a
+   * URI is stored, so the scheme color is cleared with `background-color:
+   * transparent` and no image layer replaces it.
    */
-  public function testALostImageStyleLeavesTheRegionTransparent(): void {
+  public function testLostImageStyleLeavesTheRegionTransparent(): void {
     $this->setBackgroundSettings([
       ['region_backgrounds__' . self::REGION . '__image_file_uri', $this->probeImageUri()],
     ]);

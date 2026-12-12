@@ -6,18 +6,55 @@
 .paragraphs-bundles.pb-sl-quote {
   .pb-icon__inner {
     display: grid;
-    gap: var(--apex-space-2xs);
     padding: var(--pb-sl-pad);
-    border-inline-start: var(--pb-px3) solid currentcolor;
-    background: color-mix(in srgb, var(--r-text) 4%, transparent);
+    border-inline-start: var(--pb-px3) solid currentColor;
     border-radius: 0 var(--pb-sl-radius) var(--pb-sl-radius) 0;
+    background: color-mix(in sRGB, var(--r-text) 4%, transparent);
+    gap: var(--apex-space-2xs);
   }
 
   .field--name-pb-content-title {
+    letter-spacing: var(--pb-sl-tracking-snug);
+    text-wrap: balance;
     font-size: var(--apex-text-xl);
     font-weight: var(--apex-font-semibold);
-    letter-spacing: var(--pb-sl-tracking-snug);
-    line-height: var(--apex-leading-2xl);
-    text-wrap: balance;
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-quote .pb-icon__inner {
+    border-inline-start-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* The quote bar is a border; the browser keeps it in system colors. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-quote .pb-icon__inner {
+    background: none;
+    break-inside: avoid;
   }
 }

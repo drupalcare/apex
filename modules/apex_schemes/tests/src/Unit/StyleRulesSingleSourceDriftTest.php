@@ -6,6 +6,7 @@ namespace Drupal\Tests\apex_schemes\Unit;
 
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -28,6 +29,7 @@ use PHPUnit\Framework\TestCase;
 final class StyleRulesSingleSourceDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Floor for the rule count, so an empty parse cannot read as clean.
@@ -238,7 +240,7 @@ final class StyleRulesSingleSourceDriftTest extends TestCase {
    *
    * The control proving the count check can go red.
    */
-  public function testTheCheckerCatchesAPlantedViolation(): void {
+  public function testTheCheckerCatchesPlantedViolation(): void {
     $expected = count($this->rules());
     $planted = 'This page documents the ' . ($expected + 7)
       . ' APEX style rules in full.';
@@ -298,9 +300,7 @@ final class StyleRulesSingleSourceDriftTest extends TestCase {
       if (!is_dir($dir)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if (
           $file instanceof \SplFileInfo

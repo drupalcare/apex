@@ -46,7 +46,7 @@
   const normalize = (text) =>
     text
       .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
+      .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .replace(/\s+/g, ' ')
       .trim();
@@ -211,7 +211,7 @@
         if (path.length) {
           const where = document.createElement('span');
           where.className = 'apex-form-filter__path';
-          where.textContent = path.join(' › ');
+          where.textContent = path.join(' \u203a ');
           li.append(where);
         }
         return li;

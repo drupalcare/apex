@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -31,13 +32,14 @@ use PHPUnit\Framework\TestCase;
  *   skipped. Keep the owning prefix in a literal or class constant
  *   (`ChangeSnapshot::STATE_PREFIX`).
  *
- * ::testTheGraderReportsACoreKeyAndAcceptsAnOwnedOne() proves both
+ * ::testTheGraderReportsCoreKeyAndAcceptsAnOwnedOne() proves both
  * directions.
  */
 #[Group('apex')]
 final class StateKeyOwnershipDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded: everything this lane ships.
@@ -158,7 +160,7 @@ final class StateKeyOwnershipDriftTest extends TestCase {
    *
    * Both directions, because both assertions above are absences.
    */
-  public function testTheGraderReportsACoreKeyAndAcceptsAnOwnedOne(): void {
+  public function testTheGraderReportsCoreKeyAndAcceptsAnOwnedOne(): void {
     // The original defect: a write to a key core no longer reads.
     $core = $this->gradeSource(
       "<?php\n\$this->state->set('system.css_js_query_string', 'x');\n",
@@ -530,9 +532,7 @@ final class StateKeyOwnershipDriftTest extends TestCase {
       if (!is_dir($dir)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

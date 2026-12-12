@@ -6,8 +6,8 @@
 /* cspell:ignore longread nums */
 
 :where(.paragraphs-bundles.pb-sl-backdrop) {
-  padding: var(--apex-space-2xl) var(--apex-space-l);
   margin-block-end: var(--apex-space-l);
+  padding: var(--apex-space-2xl) var(--apex-space-l);
 }
 
 .paragraphs-bundles.pb-sl-backdrop {
@@ -19,12 +19,12 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop::before {
-  content: "";
   position: absolute;
-  inset: 0;
   z-index: -1;
-  background: color-mix(in srgb, var(--r-heading) 70%, transparent);
+  content: "";
   pointer-events: none;
+  background: color-mix(in sRGB, var(--r-heading) 70%, transparent);
+  inset: 0;
 }
 
 .paragraphs-bundles.pb-sl-backdrop .pb-simple__inner .pb-content__full {
@@ -35,48 +35,48 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop .pb-content__title {
-  margin-block: 0;
-  font-size: var(--apex-text-2xl);
-  font-weight: var(--apex-font-bold, 700);
-  line-height: var(--pb-sl-leading-snug);
   letter-spacing: var(--pb-sl-tracking-snug);
   text-wrap: balance;
   color: var(--pb-sl-backdrop-ink);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: var(--pb-sl-leading-snug);
+  margin-block: 0;
 }
 
 .paragraphs-bundles.pb-sl-backdrop .field--name-pb-content-link a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--apex-space-xs);
-  min-block-size: var(--pb-px48);
-  padding-inline: var(--apex-space-l);
-  border-radius: var(--apex-radius-md);
-  background-color: var(--r-background);
-  color: var(--r-heading);
-  font-weight: var(--apex-font-bold, 700);
-  text-decoration: none;
   transition:
     background-color var(--pb-sl-fast) var(--pb-sl-ease),
     color var(--pb-sl-fast) var(--pb-sl-ease),
     box-shadow var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: none;
+  color: var(--r-heading);
+  border-radius: var(--apex-radius-md);
+  background-color: var(--r-background);
+  font-weight: var(--apex-font-bold, 700);
+  gap: var(--apex-space-xs);
+  min-block-size: var(--pb-px48);
+  padding-inline: var(--apex-space-l);
 
   &::after {
     content: "";
+    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    background-color: currentColor;
     inline-size: var(--apex-text-lg);
     block-size: var(--apex-text-lg);
-    background-color: currentcolor;
     mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
-    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
   }
 
   &:is(:hover, :focus-visible)::after {
-    translate: 3px 0;
+    translate: var(--pb-px3) 0;
   }
 
   &:is(:hover, :focus-visible) {
-    background-color: color-mix(in srgb, var(--r-background) 88%, var(--r-link));
     text-decoration: underline;
+    background-color: color-mix(in sRGB, var(--r-background) 88%, var(--r-link));
   }
 
   &:focus-visible {
@@ -113,7 +113,7 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread::before {
-  background: linear-gradient(90deg, var(--r-background) 0, var(--r-background) calc(var(--pb-sl-lr-edge) + 2rem), color-mix(in srgb, var(--r-background) 60%, transparent) calc(var(--pb-sl-lr-edge) + 7rem), transparent calc(var(--pb-sl-lr-edge) + 15rem));
+  background: linear-gradient(90deg, var(--r-background) 0, var(--r-background) calc(var(--pb-sl-lr-edge) + 2rem), color-mix(in sRGB, var(--r-background) 60%, transparent) calc(var(--pb-sl-lr-edge) + 7rem), transparent calc(var(--pb-sl-lr-edge) + 15rem));
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-image-background__inner {
@@ -131,21 +131,21 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .pb-content__title {
-  margin-block: 0 var(--apex-space-m);
-  text-wrap: balance;
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-semibold);
-  font-size: var(--apex-display-sm);
-  line-height: var(--pb-sl-leading-tight);
   letter-spacing: var(--apex-tracking-tight);
+  text-wrap: balance;
   color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-sm);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--pb-sl-leading-tight);
+  margin-block: 0 var(--apex-space-m);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-body {
-  max-inline-size: var(--pb-sl-lr-measure);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-xs);
   color: var(--r-text);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  max-inline-size: var(--pb-sl-lr-measure);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > p {
@@ -154,25 +154,25 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > p:first-of-type > strong:first-child {
+  letter-spacing: var(--apex-tracking-wider);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
+  font-size: 1.12em;
   font-weight: var(--apex-font-semibold);
   font-variant-caps: all-small-caps;
-  letter-spacing: var(--apex-tracking-wider);
-  font-size: 1.12em;
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote {
   display: grid;
-  gap: calc(var(--apex-space-3xs) * 1.5);
   margin: 0 0 var(--apex-space-m);
   padding: var(--apex-space-xs) 0 0;
+  color: var(--r-text);
   border: 0;
   border-block-start: var(--apex-border-medium) solid var(--r-link);
+  font-size: max(calc(var(--apex-text-base) * 0.9375), var(--apex-text-xs));
   font-style: normal;
-  font-size: max(0.9375rem, var(--apex-text-xs));
   line-height: var(--apex-leading-normal);
-  color: var(--r-text);
+  gap: calc(var(--apex-space-3xs) * 1.5);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote p {
@@ -183,11 +183,11 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote p:first-child::before {
-  content: "";
-  inline-size: 18px;
-  block-size: 18px;
   flex: none;
+  content: "";
   background: var(--r-link);
+  inline-size: var(--pb-px18);
+  block-size: var(--pb-px18);
   mask: var(--pb-sl-icon-schedule) center / contain no-repeat;
 }
 
@@ -200,28 +200,28 @@
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a {
   justify-content: flex-start;
-  gap: var(--apex-space-2xs);
-  min-block-size: 44px;
-  padding-inline: 0;
+  text-decoration: underline;
+  color: var(--r-link);
   border-radius: 0;
   background: transparent;
-  font-style: italic;
+  font-size: var(--apex-text-base);
   font-weight: var(--apex-font-normal);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  color: var(--r-link);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-style: italic;
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
+  padding-inline: 0;
+  text-underline-offset: var(--pb-px4);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a::after {
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
   mask: var(--pb-sl-icon-east) center / contain no-repeat;
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a:is(:hover, :focus-visible) {
-  background: transparent;
   color: var(--r-link-hover);
+  background: transparent;
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a:focus-visible {
@@ -236,19 +236,19 @@
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote {
     /* stylelint-disable-next-line property-disallowed-list -- the aside hangs in the margin beside the text, which only a float wraps */
     float: inline-start;
-    inline-size: var(--pb-sl-lr-side);
-    margin-inline-start: calc(-1 * (var(--pb-sl-lr-side) + var(--pb-sl-lr-gap)));
     margin-block-end: 0;
+    margin-inline-start: calc(-1 * (var(--pb-sl-lr-side) + var(--pb-sl-lr-gap)));
+    inline-size: var(--pb-sl-lr-side);
   }
 }
 
 @media (max-width: 61.99875rem) {
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread::before {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--r-background) 30%, transparent) 0, var(--r-background) 220px);
+    background: linear-gradient(180deg, color-mix(in sRGB, var(--r-background) 30%, transparent) 0, var(--r-background) var(--pb-sl-size-220));
   }
 
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-image-background__inner {
-    padding-block-start: 240px;
+    padding-block-start: var(--pb-sl-size-240);
   }
 }
 
@@ -260,31 +260,33 @@
   --pb-sl-band: 0px;
   --pb-sl-backdrop-ink: var(--r-heading);
 
-  border-radius: clamp(0px, 2vw, 28px);
+  border-radius: clamp(0px, 2vw, var(--pb-px28));
   background-color: var(--pb-sl-ground-bg, var(--r-form-background));
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a {
-  padding-inline: var(--apex-space-m);
+  --apex-focus-ring-color: var(--r-text);
+
+  color: var(--r-button-text);
   border-radius: var(--pb-sl-radius-panel);
   background: var(--r-button-background);
-  color: var(--r-button-text);
+  box-shadow: 0 var(--apex-shadow-lg-y) calc(var(--apex-shadow-lg-blur) * 1.5) calc(var(--apex-shadow-md-blur) * -1.5) color-mix(in sRGB, var(--r-button-background) 90%, transparent);
   font-weight: var(--apex-font-semibold);
-  box-shadow: 0 var(--apex-shadow-lg-y) calc(var(--apex-shadow-lg-blur) * 1.5) calc(var(--apex-shadow-md-blur) * -1.5) color-mix(in srgb, var(--r-button-background) 90%, transparent);
+  padding-inline: var(--apex-space-m);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a:is(:hover, :focus-visible) {
-  background: var(--r-button-background-hover);
   color: var(--r-button-text-hover);
+  background: var(--r-button-background-hover);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a::after,
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link-secondary a::before {
-  content: "";
   flex: none;
-  inline-size: 20px;
-  block-size: 20px;
-  background: currentcolor;
+  content: "";
+  background: currentColor;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
   mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
 }
 
@@ -301,8 +303,8 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full::after {
-  content: "";
   flex: 0 0 100%;
+  content: "";
   block-size: 0;
 }
 
@@ -314,15 +316,15 @@
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link-secondary a {
   display: inline-flex;
   align-items: center;
-  gap: var(--apex-space-2xs);
-  min-block-size: 48px;
-  padding-inline: var(--apex-space-m);
+  text-decoration: none;
+  color: var(--r-heading);
   border: var(--apex-border-thin) solid var(--r-border);
   border-radius: var(--pb-sl-radius-panel);
   background: var(--r-background);
-  color: var(--r-heading);
   font-weight: var(--apex-font-semibold);
-  text-decoration: none;
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--pb-px48);
+  padding-inline: var(--apex-space-m);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link-secondary a::before {
@@ -330,8 +332,8 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link-secondary a:is(:hover, :focus-visible) {
-  background: var(--r-menu-background-hover);
   color: var(--r-menu-text-hover);
+  background: var(--r-menu-background-hover);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link-secondary a:focus-visible {
@@ -349,16 +351,16 @@
   inset: auto 6% 6% 46%;
   block-size: 22%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--r-heading) 22%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in sRGB, var(--r-heading) 22%, transparent), transparent);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage::after {
-  content: "";
   position: absolute;
-  inset: 0;
   z-index: -1;
-  background: linear-gradient(to right, var(--pb-sl-ground-bg, var(--r-form-background)) 0, var(--pb-sl-ground-bg, var(--r-form-background)) 28%, transparent 46%);
+  content: "";
   pointer-events: none;
+  background: linear-gradient(to right, var(--pb-sl-ground-bg, var(--r-form-background)) 0, var(--pb-sl-ground-bg, var(--r-form-background)) 28%, transparent 46%);
+  inset: 0;
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage:dir(rtl)::after {
@@ -383,13 +385,13 @@
   display: inline-block;
   margin: 0 0 var(--apex-space-s);
   padding-inline-start: var(--apex-space-xs);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--r-heading);
   border-inline-start: var(--apex-border-medium) solid var(--r-link);
   font-family: var(--apex-font-mono);
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-bold);
-  letter-spacing: var(--pb-sl-tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > h3 {
@@ -398,14 +400,14 @@
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .pb-content__title,
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > h3 {
-  margin-block: var(--apex-space-s) var(--apex-space-xs);
-  text-wrap: balance;
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-extrabold);
-  font-size: var(--apex-display-sm);
-  line-height: var(--pb-sl-leading-tight);
   letter-spacing: var(--pb-sl-tracking-display);
+  text-wrap: balance;
   color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-sm);
+  font-weight: var(--apex-font-extrabold);
+  line-height: var(--pb-sl-leading-tight);
+  margin-block: var(--apex-space-s) var(--apex-space-xs);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > h3 {
@@ -414,7 +416,7 @@
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > :is(p:nth-child(2), h3 + p) {
   margin: 0 0 var(--apex-space-m);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > ul {
@@ -437,19 +439,19 @@
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > ul > li strong {
   display: flex;
-  gap: calc(var(--apex-space-3xs) * 1.5);
   align-items: center;
-  font-size: var(--apex-text-lg);
   letter-spacing: var(--apex-tracking-tight);
   color: var(--r-heading);
+  font-size: var(--apex-text-lg);
+  gap: calc(var(--apex-space-3xs) * 1.5);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > ul > li strong::before {
-  content: "";
-  inline-size: 20px;
-  block-size: 20px;
   flex: none;
+  content: "";
   background: var(--r-link);
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
   mask: var(--pb-sl-st-icon, none) center / contain no-repeat;
 }
 
@@ -462,8 +464,8 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > ul > li em {
-  font-style: normal;
   font-size: var(--apex-text-xs);
+  font-style: normal;
 }
 
 @media (max-width: 61.99875rem) {
@@ -479,7 +481,7 @@
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full {
     padding: var(--apex-space-s);
     border-radius: var(--pb-sl-radius-wide);
-    background: color-mix(in srgb, var(--pb-sl-ground-bg, var(--r-form-background)) 92%, transparent);
+    background: color-mix(in sRGB, var(--pb-sl-ground-bg, var(--r-form-background)) 92%, transparent);
   }
 }
 
@@ -499,26 +501,26 @@
   --pb-tx: var(--pb-sl-ground-ink, var(--r-background));
   --pb-lk: var(--pb-sl-ground-ink, var(--r-background));
 
-  background-color: var(--pb-sl-ground-bg, var(--r-heading));
   color: var(--pb-sl-ground-ink, var(--r-background));
+  background-color: var(--pb-sl-ground-bg, var(--r-heading));
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::before {
-  background: radial-gradient(40% 50% at 92% 96%, color-mix(in srgb, var(--r-link) 25%, transparent), transparent 70%), color-mix(in srgb, var(--r-heading) 92%, transparent);
+  background: radial-gradient(40% 50% at 92% 96%, color-mix(in sRGB, var(--r-link) 25%, transparent), transparent 70%), color-mix(in sRGB, var(--r-heading) 92%, transparent);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::after {
-  content: "";
   position: absolute;
-  inset: 0;
   z-index: -1;
-  background-color: color-mix(in srgb, var(--r-link) 70%, transparent);
-  mask: url("../images/patterns/contours.svg") right bottom / cover no-repeat;
+  content: "";
   pointer-events: none;
+  background-color: color-mix(in sRGB, var(--r-link) 70%, transparent);
+  inset: 0;
+  mask: url("../images/patterns/contours.svg") right bottom / cover no-repeat;
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-image-background__inner {
-  padding: clamp(56px, 9vw, 150px) var(--apex-space-2xl);
+  padding: clamp(var(--pb-sl-size-56), 9vw, var(--pb-sl-size-150)) var(--apex-space-2xl);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner .pb-content__full {
@@ -533,23 +535,23 @@
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > p:first-child {
   display: inline-flex;
-  gap: var(--apex-space-xs);
   align-items: center;
   margin: 0 0 var(--apex-space-m);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: color-mix(in sRGB, var(--r-link) 55%, var(--pb-sl-ground-ink, var(--r-background)));
   font-family: var(--apex-font-mono);
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-bold);
-  letter-spacing: var(--pb-sl-tracking-eyebrow);
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--r-link) 55%, var(--pb-sl-ground-ink, var(--r-background)));
+  gap: var(--apex-space-xs);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > p:first-child::before {
-  content: "";
-  inline-size: 18px;
-  block-size: 18px;
   flex: none;
-  background: currentcolor;
+  content: "";
+  background: currentColor;
+  inline-size: var(--pb-px18);
+  block-size: var(--pb-px18);
   mask: var(--pb-sl-icon-location-on) center / contain no-repeat;
 }
 
@@ -559,15 +561,15 @@
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner > .pb-content__full > .pb-content__title,
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > h3 {
-  margin-block: var(--apex-space-s);
-  text-wrap: wrap;
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-bold);
-  font-size: var(--apex-display-xl);
-  line-height: var(--pb-sl-leading-display);
   letter-spacing: var(--pb-sl-tracking-display);
   word-spacing: 0.08em;
+  text-wrap: wrap;
   color: var(--pb-sl-ground-ink, var(--r-background));
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-display);
+  margin-block: var(--apex-space-s);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > h3 {
@@ -579,50 +581,52 @@
   grid-template-columns: 1fr;
   margin: 0;
   padding: 0;
-  border-block-start: var(--apex-border-thin) solid color-mix(in srgb, var(--pb-sl-ground-ink, var(--r-background)) 30%, transparent);
   list-style: none;
+  border-block-start: var(--apex-border-thin) solid color-mix(in sRGB, var(--pb-sl-ground-ink, var(--r-background)) 30%, transparent);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li {
   display: grid;
   gap: calc(var(--apex-space-3xs) * 1.5);
   padding: var(--apex-space-s) var(--apex-space-m) var(--apex-space-s) 0;
-  border-block-end: var(--apex-border-thin) solid color-mix(in srgb, var(--pb-sl-ground-ink, var(--r-background)) 30%, transparent);
+  border-block-end: var(--apex-border-thin) solid color-mix(in sRGB, var(--pb-sl-ground-ink, var(--r-background)) 30%, transparent);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li em {
-  font-style: normal;
-  font-family: var(--apex-font-mono);
-  font-size: var(--apex-text-2xs);
   letter-spacing: var(--pb-sl-tracking-eyebrow);
   text-transform: uppercase;
   color: var(--pb-sl-ground-ink, var(--r-background));
+  font-family: var(--apex-font-mono);
+  font-size: var(--apex-text-2xs);
+  font-style: normal;
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li strong {
-  font-family: var(--apex-font-mono);
-  font-weight: var(--apex-font-bold);
-  font-size: var(--apex-text-3xl);
   letter-spacing: var(--apex-tracking-tight);
-  font-variant-numeric: tabular-nums;
   color: var(--pb-sl-ground-ink, var(--r-background));
+  font-family: var(--apex-font-mono);
+  font-size: var(--apex-text-3xl);
+  font-weight: var(--apex-font-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li {
-  font-size: max(0.9375rem, var(--apex-text-xs));
+  font-size: max(calc(var(--apex-text-base) * 0.9375), var(--apex-text-xs));
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a {
-  gap: var(--apex-space-xs);
-  min-block-size: 52px;
+  --apex-focus-ring-color: var(--r-text);
+
   margin-block-start: var(--apex-space-l);
-  padding-inline: var(--apex-space-m);
+  text-decoration: none;
+  color: var(--r-button-text);
   border-radius: var(--apex-radius-full);
   background: var(--r-button-background);
-  color: var(--r-button-text);
   font-family: var(--apex-font-heading);
   font-weight: var(--apex-font-semibold);
-  text-decoration: none;
+  gap: var(--apex-space-xs);
+  min-block-size: var(--pb-sl-target-size-lg);
+  padding-inline: var(--apex-space-m);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a::after {
@@ -630,9 +634,9 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a:is(:hover, :focus-visible) {
-  background: var(--r-button-background-hover);
-  color: var(--r-button-text-hover);
   text-decoration: none;
+  color: var(--r-button-text-hover);
+  background: var(--r-button-background-hover);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a:focus-visible {
@@ -654,7 +658,7 @@
 
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li + li {
     padding-inline-start: var(--apex-space-m);
-    border-inline-start: var(--apex-border-thin) solid color-mix(in srgb, var(--pb-sl-ground-ink, var(--r-background)) 30%, transparent);
+    border-inline-start: var(--apex-border-thin) solid color-mix(in sRGB, var(--pb-sl-ground-ink, var(--r-background)) 30%, transparent);
   }
 }
 
@@ -666,11 +670,11 @@
 
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::after {
     inset: auto 0 0;
-    block-size: 240px;
+    block-size: var(--pb-sl-size-240);
   }
 
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .pb-image-background__inner {
-    padding-block-end: 264px;
+    padding-block-end: var(--pb-sl-size-264);
   }
 }
 
@@ -716,16 +720,16 @@
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--cta .pb-simple__inner .pb-content__full > .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
   font-size: var(--apex-display-sm);
   line-height: var(--pb-sl-leading-snug);
-  letter-spacing: var(--apex-tracking-tight);
 }
 
 .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--cta .pb-simple__inner .pb-content__full > .field--name-pb-content-body {
   max-inline-size: 52ch;
   color: var(--pb-sl-backdrop-ink);
-  font-size: var(--apex-text-lg, 1.125rem);
-  line-height: var(--apex-leading-xs);
+  font-size: var(--apex-text-lg);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
 }
 
 @media (max-width: 61.99875rem) {
@@ -737,5 +741,59 @@
 @media (max-width: 29.99875rem) {
   .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > ul {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-backdrop::before,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::before {
+    background: var(--r-heading);
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full {
+    background: var(--pb-sl-ground-bg, var(--r-form-background));
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li + li,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link-secondary a,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > ul > li {
+    border-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > p:first-child {
+    color: var(--pb-sl-ground-ink, var(--r-background));
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-backdrop {
+    --pb-sl-backdrop-ink: CanvasText;
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour {
+    --pb-sl-ground-ink: CanvasText;
+
+    background-color: Canvas;
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop::before,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage::after,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::after {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a {
+    box-shadow: none;
   }
 }

@@ -101,7 +101,7 @@ final class GatedSettingsResetTest extends TestCase {
    * Theme settings are one shared form; resetting on a submit that never
    * mentioned the toggle would write values from nowhere.
    */
-  public function testAFormWithoutTheToggleIsLeftAlone(): void {
+  public function testFormWithoutTheToggleIsLeftAlone(): void {
     $form = self::form();
     $formState = new FormState();
     $formState->setValue('something_else', 'untouched');
@@ -140,7 +140,8 @@ final class GatedSettingsResetTest extends TestCase {
    *
    * The tests above hand the handler a bare `#submit` and never run the form
    * alter, so a move to an append would leave them green while the reset ran
-   * after core stored the values. Order must be reset, drop, core: reset is unshifted last.
+   * after core stored the values. Order must be reset, drop, core: reset is
+   * unshifted last.
    */
   public function testResetHandlerIsUnshiftedNotAppended(): void {
     $source = (string) file_get_contents(

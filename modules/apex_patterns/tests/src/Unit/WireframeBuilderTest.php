@@ -38,9 +38,9 @@ final class WireframeBuilderTest extends TestCase {
         "$id prints an attribute other than class."
       );
     }
-    // Controls: the registry has all 17 kinds and 56 patterns, so a registry
-    // that lost a kind or a loop that ran nothing cannot read as a pass.
-    self::assertCount(56, $patterns);
+    // Controls: the registry has all 17 kinds and exactly 161 patterns, so a
+    // registry that lost a pattern or a loop that ran nothing cannot pass.
+    self::assertCount(161, $patterns);
     self::assertGreaterThanOrEqual(17, count($kinds));
   }
 
@@ -69,7 +69,7 @@ final class WireframeBuilderTest extends TestCase {
   /**
    * A grid draws at least its required cells, at most twice its columns.
    */
-  public function testAGridDrawsTheCellsItPromises(): void {
+  public function testGridDrawsTheCellsItPromises(): void {
     $builder = new WireframeBuilder();
     $pattern = [
       'wireframe' => ['kind' => 'grid'],

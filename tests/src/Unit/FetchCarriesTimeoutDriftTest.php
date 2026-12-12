@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -28,11 +29,14 @@ use PHPUnit\Framework\TestCase;
  * variable (`fetch(url, opts)`), `new Request()`, XMLHttpRequest, and a
  * definition in another file. Names are resolved across the whole file, not
  * the enclosing scope, so a bare `fetch(u, { signal })` whose own `signal` is
- * untimed passes when another `signal` in the file is timed. The scanner reads the call's text, so a
- * timeout written inside a string or a comment in that call would pass.
+ * untimed passes when another `signal` in the file is timed. The scanner reads
+ * the call's text, so a timeout written inside a string or a comment in that
+ * call would pass.
  */
 #[Group('apex')]
 final class FetchCarriesTimeoutDriftTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * Directory names never walked: vendored code and the other lane's module.
@@ -61,7 +65,7 @@ final class FetchCarriesTimeoutDriftTest extends TestCase {
   /**
    * Every fetch() under the suite carries a timed signal.
    */
-  public function testEveryFetchCarriesATimeout(): void {
+  public function testEveryFetchCarriesTimeout(): void {
     $root = dirname(__DIR__, 3);
     $found = [];
     $calls = 0;
@@ -366,13 +370,8 @@ final class FetchCarriesTimeoutDriftTest extends TestCase {
    */
   private function jsFiles(string $root): array {
     $files = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveCallbackFilterIterator(
-        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-        static fn (\SplFileInfo $file): bool => !($file->isDir()
-          && in_array($file->getFilename(), self::EXCLUDED_DIRS, TRUE))
-      )
-    );
+    $iterator = self::sourceTreeWalker($root, static fn (\SplFileInfo $file): bool => !($file->isDir()
+          && in_array($file->getFilename(), self::EXCLUDED_DIRS, TRUE)));
     foreach ($iterator as $file) {
       $name = $file->getFilename();
       if (str_ends_with($name, '.js') && !str_ends_with($name, '.min.js')) {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -35,6 +36,8 @@ use PHPUnit\Framework\TestCase;
 #[Group('apex')]
 class HexParsingDriftTest extends TestCase {
 
+  use SourceTreeWalkerTrait;
+
   /**
    * Files that may call hexdec() or ctype_xdigit(), with the count of calls.
    *
@@ -44,6 +47,10 @@ class HexParsingDriftTest extends TestCase {
     'src/Service/Security/SvgSanitizer.php' => [
       1,
       'Decodes a CSS unicode escape code point, not a color.',
+    ],
+    'modules/apex_patterns/src/Service/Tree/SampleMediaProvider.php' => [
+      1,
+      'Sets the RFC 4122 variant nibble of a name-based UUID, not a color.',
     ],
   ];
 
@@ -128,19 +135,14 @@ class HexParsingDriftTest extends TestCase {
    */
   private static function findings(): array {
     $root = dirname(__DIR__, 3);
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveCallbackFilterIterator(
-        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-        static function (\SplFileInfo $file) use ($root): bool {
-          $relative = substr($file->getPathname(), strlen($root) + 1);
-          if ($file->isDir()) {
-            return !in_array($file->getFilename(), ['node_modules', 'vendor', 'tests'], TRUE)
-              && !str_starts_with($relative, '.');
-          }
-          return in_array($file->getExtension(), ['php', 'module', 'install'], TRUE);
-        },
-      ),
-    );
+    $iterator = self::sourceTreeWalker($root, static function (\SplFileInfo $file) use ($root): bool {
+      $relative = substr($file->getPathname(), strlen($root) + 1);
+      if ($file->isDir()) {
+        return !in_array($file->getFilename(), ['node_modules', 'vendor', 'tests'], TRUE)
+          && !str_starts_with($relative, '.');
+      }
+      return in_array($file->getExtension(), ['php', 'module', 'install'], TRUE);
+    });
     $found = [];
     foreach ($iterator as $file) {
       $relative = substr($file->getPathname(), strlen($root) + 1);
@@ -178,6 +180,7 @@ class HexParsingDriftTest extends TestCase {
       }
     }
     $allowed = array_map(static fn (array $entry): int => $entry[0], self::HEXDEC_ALLOWLIST);
+    ksort($allowed);
     self::assertSame(
       $allowed,
       $actual,

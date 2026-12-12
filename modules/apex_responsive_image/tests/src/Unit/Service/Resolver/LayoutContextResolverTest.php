@@ -148,10 +148,11 @@ final class LayoutContextResolverTest extends UnitTestCase {
    * `max(320, min(1400, …))` in `getCollapseBreakpoint()` was otherwise never
    * reached. `layout__*_collapse_breakpoint` is user-entered, so an
    * out-of-range value is an ordinary typo that reaches the `sizes` attribute.
-   * The in-range row is the control: a clamp returning a constant would fail it.
+   * The in-range row is the control: a clamp returning a constant would fail
+   * it.
    */
   #[DataProvider('collapseBreakpointProvider')]
-  public function testAStoredCollapseBreakpointIsClamped(
+  public function testStoredCollapseBreakpointIsClamped(
     string $stored,
     int $expected,
   ): void {

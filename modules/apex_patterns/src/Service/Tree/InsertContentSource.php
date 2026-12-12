@@ -91,8 +91,8 @@ final class InsertContentSource implements PatternContentSourceInterface {
    */
   public function value(FieldDefinitionInterface $definition, string $hint): mixed {
     if ($definition->getType() === 'entity_reference' && (string) $definition->getSetting('target_type') === 'node') {
-      // A real page: the library's unsaved sample page would be created on save.
-      // Each repeated item gets a page not used yet in this insert.
+      // A real page: the library's unsaved sample page would be created on
+      // save. Each repeated item gets a page not used yet in this insert.
       $value = $this->samples->realNode($definition, $this->usedNodes);
       if ($value !== NULL) {
         $this->usedNodes[] = $value['target_id'];

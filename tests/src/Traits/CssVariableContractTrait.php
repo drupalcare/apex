@@ -27,6 +27,7 @@ namespace Drupal\Tests\apex\Traits;
 trait CssVariableContractTrait {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Absolute path to the repository root.
@@ -63,9 +64,7 @@ trait CssVariableContractTrait {
           $relative,
         ));
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if ($file instanceof \SplFileInfo && $file->getExtension() === 'css') {
           $out .= (string) file_get_contents($file->getPathname()) . "\n";

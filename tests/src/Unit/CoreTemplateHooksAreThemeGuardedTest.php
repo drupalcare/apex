@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\UnitTestCase;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -40,6 +41,8 @@ use PHPUnit\Framework\Attributes\Group;
 #[Group('apex')]
 final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
 
+  use SourceTreeWalkerTrait;
+
   /**
    * Theme hooks APEX itself defines, which no other theme can render.
    *
@@ -51,6 +54,24 @@ final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
     'preprocess_block__apex_menu_block',
     'preprocess_paragraph__wg_compare_bundle',
     'preprocess_paragraph__wg_spec_bundle',
+    // apex_widgets registers `paragraph__<type>` for each of its own
+    // paragraph types in hook_theme() (base hook paragraph), so these
+    // preprocesses fire only for a paragraph of a type the module ships.
+    // Not theme-guarded on purpose: the content renders under every theme and
+    // the component's `styled` prop gates the CSS (rule 12b, plan D5).
+    'preprocess_paragraph__wg_links_bundle',
+    'preprocess_paragraph__wg_steps_bundle',
+    'preprocess_paragraph__wg_tier_bundle',
+    'preprocess_paragraph__wg_bars_bundle',
+    'preprocess_paragraph__wg_search_bundle',
+    'preprocess_paragraph__wg_frame_bundle',
+    'preprocess_paragraph__wg_quote_bundle',
+    'preprocess_paragraph__wg_dates_bundle',
+    'preprocess_paragraph__wg_figure_bundle',
+    'preprocess_paragraph__wg_timeline_bundle',
+    // apex_patterns defines the `apex_patterns_radio` theme hook itself
+    // (ApexPatternsHooks::theme()), and only its insert form renders it.
+    'preprocess_apex_patterns_radio',
   ];
 
   /**
@@ -92,8 +113,23 @@ final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
    * @var array<string, array{call: string, file: string, method: string}>
    */
   private const GUARDED_BY_DELEGATE = [
+    // SubthemeHandlers::forActiveTheme() returns handlers only for the
+    // sub-themes SubthemeDetection::inUse() reports, and inUse() returns []
+    // unless isApexTheme(). testSubthemeGuardChainIsIntact() reads that chain.
+    'apex_subtheme_helper::preprocessPage' => [
+      'call' => '$this->handlers->forActiveTheme(',
+      'file' => 'modules/apex_subtheme_helper/src/Subtheme/SubthemeHandlers.php',
+      'method' => 'forActiveTheme',
+    ],
+    // routeRobotsApplies() returns FALSE unless isServedSubthemeInUse(), which
+    // is only TRUE while inUse() (isApexTheme()-gated) names a served theme.
+    'apex_subtheme_helper::pageAttachments' => [
+      'call' => '$this->routeRobotsApplies(',
+      'file' => 'modules/apex_subtheme_helper/src/Hook/RobotsHooks.php',
+      'method' => 'routeRobotsApplies',
+    ],
     // ChatSurface::build() returns [] unless isAvailable(), which asks
-    // isApexTheme(); ChatSurfaceTest::testOnANonApexThemeThereIsNoSurface.
+    // isApexTheme(); ChatSurfaceTest::testOnNonApexThemeThereIsNoSurface.
     'apex_ai_bridge::pageBottom' => [
       'call' => '$this->chatSurface->build(',
       'file' => 'modules/apex_ai_bridge/src/Service/Chat/ChatSurface.php',
@@ -138,12 +174,22 @@ final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
   ];
 
   /**
-   * Either method on ThemeDetectionService counts as a guard.
+   * Detection calls that count as a theme guard.
    *
+   * Either method on ThemeDetectionService counts as a guard, and so do the
+   * two apex_subtheme_helper detection calls built on it.
    * `isApexBasedTheme()` is the named-theme form and `isApexTheme()` the
    * active-theme form.
    */
-  private const GUARDS = ['isApexTheme(', 'isApexBasedTheme('];
+  private const GUARDS = [
+    'isApexTheme(',
+    'isApexBasedTheme(',
+    // apex_subtheme_helper's own detection: stricter than isApexTheme(),
+    // because it is TRUE only for a served APEX sub-theme in use. Its chain
+    // down to isApexTheme() is read by testSubthemeGuardChainIsIntact().
+    'isServedSubthemeInUse(',
+    'subthemeDetection->inUse(',
+  ];
 
   /**
    * The APEX module root.
@@ -293,9 +339,7 @@ final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
   private static function hookFiles(): array {
     $paths = [];
     $files = new \RegexIterator(
-      new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator(self::moduleRoot()),
-      ),
+      self::sourceTreeWalker(self::moduleRoot()),
       '#/src/Hook/[A-Za-z0-9]+\.php$#',
     );
     foreach ($files as $file) {
@@ -320,9 +364,7 @@ final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
    */
   private static function attributeCounts(): array {
     $declared = 0;
-    $all = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(self::moduleRoot()),
-    );
+    $all = self::sourceTreeWalker(self::moduleRoot());
     foreach ($all as $file) {
       $path = (string) $file;
       if (!str_ends_with($path, '.php') || str_contains($path, '/tests/')) {
@@ -482,6 +524,35 @@ final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
   }
 
   /**
+   * The sub-theme helper's guards still rest on isApexTheme().
+   *
+   * GUARDS trusts two calls by name. This reads them, so the trust is checked:
+   * SubthemeDetection::inUse() must still ask isApexTheme(),
+   * isServedSubthemeInUse() must still go through inUse(), and
+   * SubthemeHandlers::forActiveTheme() must still go through inUse().
+   */
+  public function testSubthemeGuardChainIsIntact(): void {
+    $detection = (string) file_get_contents(
+      self::moduleRoot() . '/modules/apex_subtheme_helper/src/SubthemeDetection.php',
+    );
+    $handlers = (string) file_get_contents(
+      self::moduleRoot() . '/modules/apex_subtheme_helper/src/Subtheme/SubthemeHandlers.php',
+    );
+
+    $inUse = self::methodBody($detection, 'inUse');
+    self::assertNotNull($inUse, 'SubthemeDetection::inUse() is gone.');
+    self::assertStringContainsString('isApexTheme(', self::stripComments($inUse));
+
+    $served = self::methodBody($detection, 'isServedSubthemeInUse');
+    self::assertNotNull($served, 'SubthemeDetection::isServedSubthemeInUse() is gone.');
+    self::assertStringContainsString('$this->inUse(', self::stripComments($served));
+
+    $forActive = self::methodBody($handlers, 'forActiveTheme');
+    self::assertNotNull($forActive, 'SubthemeHandlers::forActiveTheme() is gone.');
+    self::assertStringContainsString('subthemeDetection->inUse(', self::stripComments($forActive));
+  }
+
+  /**
    * CONTROL: the scan can tell a guarded hook from an unguarded one.
    *
    * The assertion above turns on reading method bodies. If the scan found no
@@ -580,7 +651,7 @@ final class CoreTemplateHooksAreThemeGuardedTest extends UnitTestCase {
    * A renamed or deleted hook would otherwise leave an exemption that
    * silently covers whatever takes its ID next.
    */
-  public function testEveryRosterEntryIsStillAScannedHook(): void {
+  public function testEveryRosterEntryIsStillScannedHook(): void {
     $ids = array_column(self::hooks(), 'id');
     $roster = array_merge(
       self::DELIBERATELY_THEME_AGNOSTIC,

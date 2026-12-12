@@ -44,8 +44,9 @@ final class ApexRegionBackgroundsFeatureProviderTest extends TestCase {
     self::assertNotContains(RegionBackgroundSettingsLoader::KEY_PREFIX, $keys);
 
     // The Login Overlay region owns no background: the block it hosts already
-    // owns the overlay's appearance, so no region_backgrounds__overlay_login__* key may be
-    // registered or the ownership validator would preserve dead settings.
+    // owns the overlay's appearance, so no region_backgrounds__overlay_login__*
+    // key may be registered or the ownership validator would preserve dead
+    // settings.
     foreach ($keys as $key) {
       self::assertStringStartsNotWith('region_backgrounds__overlay_login__', (string) $key);
     }

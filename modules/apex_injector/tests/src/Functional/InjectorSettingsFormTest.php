@@ -143,10 +143,10 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * toggles from the stored flags. On this consistent page a guard-less
    * handler rewrites the same bytes, so this test stays green with the
    * permission check removed (measured 2026-10-10, QA).
-   * ::testALesserAdminSaveCannotActOnADriftedToggle() is the one that goes
+   * ::testLesserAdminSaveCannotActOnDriftedToggle() is the one that goes
    * red without the guard.
    */
-  public function testALesserAdminSavingTheFormCannotEraseInjectedCode(): void {
+  public function testLesserAdminSavingTheFormCannotEraseInjectedCode(): void {
     $this->drupalLogin($this->drupalCreateUser([
       'administer themes',
       self::PERMISSION,
@@ -200,7 +200,7 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * save(), relying on core saving the same config object, so this is the
    * assertion that proves that reliance holds.
    */
-  public function testALesserAdminSaveCopiesNoInjectedCodeIntoConfig(): void {
+  public function testLesserAdminSaveCopiesNoInjectedCodeIntoConfig(): void {
     $this->plantStaleSettings([
       'css_dynamic_content' => '.apex-dynamic-stale{}',
       'injector__css_dynamic' => '.apex-dynamic-stale{}',
@@ -314,7 +314,7 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * This is the Functional red-proof of the guard: removing the early return
    * keeps every other test in this class green.
    */
-  public function testALesserAdminSaveCannotActOnADriftedToggle(): void {
+  public function testLesserAdminSaveCannotActOnDriftedToggle(): void {
     $this->drupalLogin($this->drupalCreateUser([
       'administer themes',
       self::PERMISSION,
@@ -396,8 +396,8 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * into that object. Covering only `apex_theme` would miss a fix keyed to
    * one theme name.
    */
-  public function testALesserAdminSaveOfASecondThemeCopiesNoCode(): void {
-    $this->container->get('theme_installer')->install(['apex_corporate']);
+  public function testLesserAdminSaveOfSecondThemeCopiesNoCode(): void {
+    $this->installApexSubTheme('apex_corporate');
 
     $this->drupalLogin($this->drupalCreateUser([
       'administer themes',
@@ -441,8 +441,8 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * `apex_corporate` would replace `apex_theme`'s stored code while its enable
    * flags still pointed at it.
    */
-  public function testASecondThemeDoesNotOverwriteTheFirstsStoredCode(): void {
-    $this->container->get('theme_installer')->install(['apex_corporate']);
+  public function testSecondThemeDoesNotOverwriteTheFirstsStoredCode(): void {
+    $this->installApexSubTheme('apex_corporate');
 
     $this->drupalLogin($this->drupalCreateUser([
       'administer themes',
@@ -566,7 +566,7 @@ final class InjectorSettingsFormTest extends ApexThemeBrowserTestBase {
    * re-checking the box resurrects. The files are generated from an admin
    * form, not editor content, so deleting is correct.
    */
-  public function testUncheckingAToggleDeletesTheCodeItGated(): void {
+  public function testUncheckingToggleDeletesTheCodeItGated(): void {
     $this->drupalLogin($this->drupalCreateUser([
       'administer themes',
       self::PERMISSION,

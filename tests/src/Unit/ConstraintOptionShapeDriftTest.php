@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -32,12 +33,14 @@ use Symfony\Component\Yaml\Yaml;
  * Core validates schema constraints only for tests under `core/`, so no APEX
  * Kernel test would notice; this reads the YAML directly.
  *
- * Controls: `testScannerFlagsABareList()` proves the scanner flags both bad
+ * Controls: `testScannerFlagsBareList()` proves the scanner flags both bad
  * shapes and passes both good ones, and the count assertion proves the walk
  * reached real constraints.
  */
 #[Group('apex')]
 final class ConstraintOptionShapeDriftTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The constraint plugins whose options must be a keyed map.
@@ -47,7 +50,7 @@ final class ConstraintOptionShapeDriftTest extends TestCase {
   /**
    * Every APEX schema file keys its `AtLeastOneOf` and `Choice` options.
    */
-  public function testNoSchemaPassesABareList(): void {
+  public function testNoSchemaPassesBareList(): void {
     $files = $this->schemaFiles();
     $this->assertGreaterThanOrEqual(
       20,
@@ -85,7 +88,7 @@ final class ConstraintOptionShapeDriftTest extends TestCase {
   /**
    * The scanner flags each bad shape and accepts the keyed ones.
    */
-  public function testScannerFlagsABareList(): void {
+  public function testScannerFlagsBareList(): void {
     $bad = Yaml::parse(<<<'YAML'
       probe:
         type: mapping
@@ -191,9 +194,7 @@ final class ConstraintOptionShapeDriftTest extends TestCase {
    */
   private function schemaFiles(): array {
     $files = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(dirname(__DIR__, 3), \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker(dirname(__DIR__, 3));
     foreach ($iterator as $file) {
       if ($file instanceof \SplFileInfo && str_ends_with($file->getFilename(), '.schema.yml')) {
         $files[] = $file->getPathname();

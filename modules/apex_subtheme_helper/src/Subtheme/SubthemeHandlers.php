@@ -18,29 +18,20 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class SubthemeHandlers implements SubthemeHandlersInterface {
 
   /**
-   * Handler service ids, keyed by id.
-   *
-   * @var array<string, true>
-   */
-  private readonly array $handlerIds;
-
-  /**
    * Constructs the handler list.
    *
    * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
    *   The service container.
    * @param \Drupal\apex_subtheme_helper\SubthemeDetectionInterface $subthemeDetection
    *   Names the themes in use.
-   * @param list<string> $handler_ids
+   * @param list<string> $handlerIds
    *   The ids of the services tagged apex_subtheme_helper.subtheme.
    */
   public function __construct(
     private readonly ContainerInterface $container,
     private readonly SubthemeDetectionInterface $subthemeDetection,
-    array $handler_ids,
-  ) {
-    $this->handlerIds = array_fill_keys($handler_ids, TRUE);
-  }
+    private readonly array $handlerIds,
+  ) {}
 
   /**
    * {@inheritdoc}
@@ -49,7 +40,7 @@ final class SubthemeHandlers implements SubthemeHandlersInterface {
     $handlers = [];
     foreach ($this->subthemeDetection->inUse() as $theme) {
       $id = self::SERVICE_PREFIX . $theme;
-      if (!isset($this->handlerIds[$id])) {
+      if (!in_array($id, $this->handlerIds, TRUE)) {
         continue;
       }
       $handler = $this->container->get($id);

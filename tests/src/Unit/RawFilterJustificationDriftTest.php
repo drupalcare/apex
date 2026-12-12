@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -36,6 +37,7 @@ use PHPUnit\Framework\TestCase;
 final class RawFilterJustificationDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded. All three are this lane's; `apex_author` is not.
@@ -128,7 +130,7 @@ final class RawFilterJustificationDriftTest extends TestCase {
    * A control in both directions: a scanner that never reports would pass
    * the test above, and one that fails everything would be useless.
    */
-  public function testTheScannerCanSeeAKnownPositiveAndNegative(): void {
+  public function testTheScannerCanSeeKnownPositiveAndNegative(): void {
     $bare = ['<span>{{ value|raw }}</span>'];
     $mask = $this->commentMask($bare);
     self::assertFalse($mask[0], 'A plain markup line is not a comment.');
@@ -299,9 +301,7 @@ final class RawFilterJustificationDriftTest extends TestCase {
         continue;
       }
 
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

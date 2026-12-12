@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * The patterns reach the Paragraphs Bundles AI bar only when apex_patterns is on.
+ * The patterns reach the Paragraphs Bundles AI bar only when enabled.
  *
  * Owner, 2026-10-25: "if you disable patterns, you should not see the list".
  * The source is registered by ApexPatternsServiceProvider, not by a services
@@ -51,7 +51,7 @@ final class PatternSectionSourceKernelTest extends KernelTestBase {
   /**
    * With both modules installed, the patterns are a source.
    */
-  public function testPatternsAreASourceWhenBothModulesAreInstalled(): void {
+  public function testPatternsAreSourceWhenBothModulesAreInstalled(): void {
     $sources = $this->container->get('paragraphs_bundles_ai.section_sources');
     self::assertInstanceOf(SectionSources::class, $sources);
     self::assertArrayHasKey('apex_patterns', $sources->all());
@@ -69,7 +69,7 @@ final class PatternSectionSourceKernelTest extends KernelTestBase {
   /**
    * A source item's value round-trips; a bundle name and an unknown id do not.
    */
-  public function testResolveRoundTripsAndRefusesWhatIsNotASourceItem(): void {
+  public function testResolveRoundTripsAndRefusesWhatIsNotSourceItem(): void {
     $sources = $this->container->get('paragraphs_bundles_ai.section_sources');
 
     $value = SectionSources::value('apex_patterns', 'pbp.hero.centered');

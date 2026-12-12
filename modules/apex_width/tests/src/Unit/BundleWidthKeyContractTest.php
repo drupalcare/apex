@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class BundleWidthKeyContractTest extends UnitTestCase {
 
   /**
-   * The form-builder base key must use the canonical width__type_{bundle} shape.
+   * The form-builder base key must use the canonical width shape.
    */
   public function testFormBuilderUsesCanonicalBundlePrefix(): void {
     $subscriber = $this->classSource(ThemeSettingsSubscriber::class);

@@ -90,6 +90,9 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * The eight field types the inline-fields checkboxes offer.
    *
+   * `telephone` is absent: the option is gated on moduleExists('telephone'),
+   * a core module that is optional on D11 and removed in D12.
+   *
    * @var list<string>
    */
   private const INLINE_TYPES = [
@@ -101,9 +104,6 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
     'email',
     'string',
   ];
-
-  // `telephone` is absent: the option is gated on moduleExists('telephone'),
-  // a core module that is optional on D11 and removed in D12.
 
   /**
    * All three fieldsets and every field they build render.
@@ -319,7 +319,7 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
    * a trace. Dimension fields nest two containers deep, which would produce a
    * nested value tree if a `#tree` appeared above them.
    */
-  public function testASaveStoresEveryStylingValue(): void {
+  public function testSaveStoresEveryStylingValue(): void {
     $this->drupalLogin($this->drupalCreateUser(self::ADMIN_PERMISSIONS));
     $this->drupalGet(self::FORM_PATH);
     $this->submitForm([
@@ -403,14 +403,14 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * The module's own submit handler stores a clean sequence, not a checkbox map.
+   * The module's submit handler stores a clean sequence, not a map.
    *
    * A `checkboxes` element posts `['link' => 'link', 'email' => 0]` while the
    * schema types the setting as a `sequence` of strings, so
    * `apex_form_theme_settings_submit()` normalizes it. It is registered with
    * `array_unshift()` to run before the coordinator writes.
    */
-  public function testTheSubmitHandlerStoresACleanSequence(): void {
+  public function testTheSubmitHandlerStoresCleanSequence(): void {
     $this->drupalLogin($this->drupalCreateUser(self::ADMIN_PERMISSIONS));
     $this->drupalGet(self::FORM_PATH);
     $this->submitForm([
@@ -584,7 +584,7 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
    * every rendered value. The `error` field is the control: a handler that
    * dropped every `form__msg_*` would pass the absence assertions.
    */
-  public function testSavingADefaultColorStoresNothingWhileAChoiceSurvives(): void {
+  public function testSavingDefaultColorStoresNothingWhileChoiceSurvives(): void {
     $this->drupalLogin($this->drupalCreateUser(self::ADMIN_PERMISSIONS));
     $this->drupalGet(self::FORM_PATH);
     $this->submitForm([
@@ -622,7 +622,7 @@ final class FormElementsSettingsFormTest extends ApexThemeBrowserTestBase {
    * "use the theme default"; the schema keys are `nullable: true` under
    * `AtLeastOneOf: [IsNull, Regex]`.
    */
-  public function testADefaultStoredByAnEarlierSaveIsClearedOnTheNextSave(): void {
+  public function testDefaultStoredByAnEarlierSaveIsClearedOnTheNextSave(): void {
     $this->config('apex_theme.settings')
       ->set('form__msg_error', MessageColorAnalyzerInterface::DEFAULT_ERROR)
       ->set('form__msg_warning', MessageColorAnalyzerInterface::DEFAULT_WARNING)

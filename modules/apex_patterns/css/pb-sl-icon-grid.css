@@ -36,11 +36,45 @@
   }
 
   .field--name-pb-content-body {
-    font-size: var(--apex-text-xs);
     color: var(--r-text);
+    font-size: var(--apex-text-xs);
   }
 
   .field--name-pb-content-body p:last-child {
     margin-bottom: 0;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Card edge is --pb-sl-card-edge, raised once in pb-sl-base.css. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* Card edge is a border; the browser forces its color. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-icon-grid .pb-icon__inner {
+    break-inside: avoid;
   }
 }

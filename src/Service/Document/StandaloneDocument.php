@@ -125,9 +125,10 @@ final class StandaloneDocument implements StandaloneDocumentInterface {
         'name' => $siteName,
         'url' => $home,
       ],
-      // A caller-supplied 'breadcrumb' in $extra wins (array union keeps the
-      // left side), so callers keep control of the trail.
-      'breadcrumb' => [
+      // A caller-supplied 'breadcrumb' in $extra wins, so callers keep control
+      // of the trail. The union below keeps the left side, so the caller's
+      // value must be chosen here, not left to the union.
+      'breadcrumb' => $extra['breadcrumb'] ?? [
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
           [

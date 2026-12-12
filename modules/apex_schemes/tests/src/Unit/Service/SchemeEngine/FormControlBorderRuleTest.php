@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\SchemeEngine;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex\Service\Color\HexColor;
 use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\apex_color\Service\Color\ColorFieldDefinitionProvider;
@@ -33,13 +34,15 @@ use PHPUnit\Framework\TestCase;
  * sRGB mix of SchemeStyleRulesValidator::FORM_BORDER_TEXT_SHARE percent text
  * over the region border; a custom, AI or random scheme whose mix misses 3:1
  * against the field fill or the region background now warns at creation,
- * like the other style rules. Every shipped scheme must already pass: a shipped one
- * that fails is a finding about the scheme, never a reason to loosen this.
+ * like the other style rules. Every shipped scheme must already pass: a shipped
+ * one that fails is a finding about the scheme, never a reason to loosen this.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[Group('apex_schemes')]
 final class FormControlBorderRuleTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The phrase every rule 16 warning carries.
@@ -49,7 +52,7 @@ final class FormControlBorderRuleTest extends TestCase {
   /**
    * A border too close to its field and region warns.
    */
-  public function testALowContrastBorderWarns(): void {
+  public function testLowContrastBorderWarns(): void {
     $warnings = $this->ruleWarnings([
       'content' => $this->region('#ffffff', '#cccccc', '#dddddd', '#ffffff'),
     ]);
@@ -61,7 +64,7 @@ final class FormControlBorderRuleTest extends TestCase {
   /**
    * A border that reaches 3:1 on both grounds does not warn.
    */
-  public function testAReadableBorderDoesNotWarn(): void {
+  public function testReadableBorderDoesNotWarn(): void {
     $this->assertSame([], $this->ruleWarnings([
       'content' => $this->region('#ffffff', '#111111', '#cccccc', '#f4f4f4'),
     ]));
@@ -70,7 +73,7 @@ final class FormControlBorderRuleTest extends TestCase {
   /**
    * A transparent field fill is measured against the region background.
    */
-  public function testATransparentFieldFillFallsBackToTheRegion(): void {
+  public function testTransparentFieldFillFallsBackToTheRegion(): void {
     $warnings = $this->ruleWarnings([
       'content' => $this->region('#ffffff', '#cccccc', '#dddddd', 'transparent'),
     ]);
@@ -103,7 +106,7 @@ final class FormControlBorderRuleTest extends TestCase {
     $root = dirname(__DIR__, 5) . '/scheme_templates';
     $failures = [];
     $runs = 0;
-    $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+    $files = self::sourceTreeWalker($root);
     foreach ($files as $file) {
       if ($file->getExtension() !== 'yml') {
         continue;
@@ -147,7 +150,7 @@ final class FormControlBorderRuleTest extends TestCase {
     $root = dirname(__DIR__, 5) . '/signature_schemes';
     $failures = [];
     $regions = 0;
-    $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+    $files = self::sourceTreeWalker($root);
     foreach ($files as $file) {
       if ($file->getExtension() !== 'css') {
         continue;

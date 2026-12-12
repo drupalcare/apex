@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Group;
  * This is a Unit test because the defect is invisible in markup: the
  * variables these hooks set are read by `apex_theme`'s templates alone, so
  * under Stark nothing renders whether the guard exists or not
- * (`TabsRenderTest::testNoApexClassesAppearUnderANonApexTheme()` proves the
+ * (`TabsRenderTest::testNoApexClassesAppearUnderNonApexTheme()` proves the
  * observable half only). A rendered page cannot distinguish "the hook stood
  * down" from "the hook ran and nobody looked"; only calling it directly can.
  *
@@ -80,7 +80,7 @@ final class ApexTabsThemeGuardTest extends UnitTestCase {
    * `assertSame` on the whole array rather than a few keys, so a seventh
    * variable cannot be added unnoticed.
    */
-  public function testTheHookStandsDownUnderANonApexTheme(): void {
+  public function testTheHookStandsDownUnderNonApexTheme(): void {
     $variables = ['primary' => [], 'secondary' => []];
     $before = $variables;
 

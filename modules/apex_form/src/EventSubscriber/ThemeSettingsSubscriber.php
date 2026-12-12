@@ -119,6 +119,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     if ($designRendered) {
       array_unshift($form['#submit'], [$this, 'dropMessageDesignDefaultsSubmit']);
     }
+    // The filter switches default to off; an untouched save must not store
+    // them. The dropper skips a switch the form did not render.
+    array_unshift($form['#submit'], [$this, 'dropRegionFilterDefaultsSubmit']);
 
     // Admin CSS/JS comes from apex/admin-settings (attached by
     // apex_theme_settings); this adds the color picker library.
@@ -164,7 +167,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
   }
 
   /**
-   * Adds the message design picker and the Dark checkbox to Messages > Appearance.
+   * Adds the message design picker and Dark checkbox to Appearance.
    *
    * The four designs render as thumbnail cards over native radios, so the
    * keyboard, the checked state and the label stay core's; the thumbnail is
@@ -259,6 +262,18 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
    */
   public function dropMessageDesignDefaultsSubmit(array &$form, FormStateInterface $form_state): void {
     $this->defaultDropper->drop($form_state, ApexFormDefaults::MSG_DESIGN_SETTINGS);
+  }
+
+  /**
+   * Keeps the "Filter links" switches out of THEME.settings while they are off.
+   *
+   * @param array<string, mixed> $form
+   *   The form array.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state, before core's save.
+   */
+  public function dropRegionFilterDefaultsSubmit(array &$form, FormStateInterface $form_state): void {
+    $this->defaultDropper->drop($form_state, array_fill_keys(array_values(ApexFormDefaults::FILTER_REGIONS), ApexFormDefaults::FILTER_ON));
   }
 
   /**

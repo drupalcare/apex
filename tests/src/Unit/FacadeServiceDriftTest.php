@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -27,6 +28,7 @@ use PHPUnit\Framework\TestCase;
 final class FacadeServiceDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -38,7 +40,7 @@ final class FacadeServiceDriftTest extends TestCase {
   /**
    * No shipped class has the facade shape.
    */
-  public function testNoServiceIsAFacade(): void {
+  public function testNoServiceIsFacade(): void {
     $found = [];
     $graded = 0;
     foreach ($this->files() as $path) {
@@ -221,12 +223,7 @@ final class FacadeServiceDriftTest extends TestCase {
   private function files(): array {
     $found = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator(
-          $this->root() . '/' . $tree,
-          \FilesystemIterator::SKIP_DOTS
-        )
-      );
+      $iterator = self::sourceTreeWalker($this->root() . '/' . $tree);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

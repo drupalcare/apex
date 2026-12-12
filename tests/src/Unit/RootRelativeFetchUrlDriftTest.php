@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class RootRelativeFetchUrlDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * Directory names never walked: vendored code and the other lane's module.
@@ -170,12 +172,10 @@ final class RootRelativeFetchUrlDriftTest extends TestCase {
    */
   private function jsFiles(string $root): array {
     $files = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveCallbackFilterIterator(
-        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-        static fn (\SplFileInfo $file): bool => !($file->isDir()
-          && in_array($file->getFilename(), self::EXCLUDED_DIRS, TRUE))
-      )
+    $iterator = self::sourceTreeWalker(
+      $root,
+      static fn (\SplFileInfo $file): bool => !($file->isDir()
+        && in_array($file->getFilename(), self::EXCLUDED_DIRS, TRUE)),
     );
     foreach ($iterator as $file) {
       $name = $file->getFilename();

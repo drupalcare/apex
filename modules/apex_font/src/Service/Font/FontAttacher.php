@@ -205,7 +205,8 @@ final class FontAttacher implements FontAttacherInterface {
       $domains[] = 'https://cdnjs.cloudflare.com';
     }
 
-    // Same hosts as Google fonts, so possibly a duplicate (array_unique() below).
+    // Same hosts as Google fonts, so possibly a duplicate (array_unique()
+    // below).
     $symbols = (string) $this->getThemeSetting(self::SETTING_MATERIAL_SYMBOLS);
     $symbolsLocal = (bool) $this->getThemeSetting(self::SETTING_MATERIAL_SYMBOLS_LOCAL);
     if (isset($this->dataProvider->getMaterialSymbolsStyles()[$symbols]) && !$symbolsLocal) {

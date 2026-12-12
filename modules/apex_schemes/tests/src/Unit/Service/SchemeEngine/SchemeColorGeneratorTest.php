@@ -185,9 +185,7 @@ class SchemeColorGeneratorTest extends TestCase {
     ];
   }
 
-  // =========================================================
-  // Pipeline success
-  // =========================================================
+  /* Pipeline success */
 
   /**
    * Tests generation succeeds with a minimal v3 template.
@@ -271,9 +269,7 @@ class SchemeColorGeneratorTest extends TestCase {
     );
   }
 
-  // =========================================================
-  // Mode handling
-  // =========================================================
+  /* Mode handling */
 
   /**
    * Tests the three explicit modes all succeed.
@@ -312,9 +308,7 @@ class SchemeColorGeneratorTest extends TestCase {
     );
   }
 
-  // =========================================================
-  // WCAG correction
-  // =========================================================
+  /* WCAG correction */
 
   /**
    * Tests WCAG-corrected schemes still meet 4.5:1 for text on bg.
@@ -344,9 +338,7 @@ class SchemeColorGeneratorTest extends TestCase {
     }
   }
 
-  // =========================================================
-  // Error handling
-  // =========================================================
+  /* Error handling */
 
   /**
    * Tests an empty template produces errors.

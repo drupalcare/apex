@@ -99,7 +99,7 @@ final class ShareBarRenderTest extends ApexThemeBrowserTestBase {
    * return [], so there is no <nav> and no attached library. This is the state
    * of a fresh install, so it is also what most sites see first.
    */
-  public function testBarIsAbsentUntilAPlatformIsEnabled(): void {
+  public function testBarIsAbsentUntilPlatformIsEnabled(): void {
     $assert = $this->assertSession();
 
     $this->drupalGet('node/1');
@@ -420,9 +420,11 @@ final class ShareBarRenderTest extends ApexThemeBrowserTestBase {
    *
    * Platform buttons skipped their icon in this style, but copy link, print
    * and the QR code kept a large icon beside their label (owner, solo.local,
-   * 2026-10-02). The copy check mark stays: it appears only after copying, so
-   * a label-only bar still confirms the copy. Control: the icon-and-label
-   * style keeps the utility icons.
+   * 2026-10-02). The copy and check glyphs are one shared icon inside the copy
+   * button's icon wrapper (`.apex-copy__icon`, swapped by `apex-copy--done`),
+   * so a label-only bar has neither; the copy is still confirmed by the shared
+   * routine's announcement. There is no separate check-icon element any more.
+   * Control: the icon-and-label style keeps the utility icons.
    */
   public function testLabelOnlyDropsTheUtilityIcons(): void {
     $this->setShareSettings([
@@ -438,11 +440,12 @@ final class ShareBarRenderTest extends ApexThemeBrowserTestBase {
     $assert->elementNotExists('css', '.apex-share__copy-icon');
     $assert->elementNotExists('css', '.apex-share__print-btn .apex-share__icon');
     $assert->elementNotExists('css', '.apex-share__qr-btn .apex-share__icon');
-    $assert->elementExists('css', '.apex-share__copy-btn .apex-share__check-icon');
+    $assert->elementNotExists('css', '.apex-share__copy-btn .apex-copy__icon');
 
     $this->setShareSettings(['share__style' => 'icon_label']);
     $this->drupalGet('node/1');
     $assert->elementExists('css', '.apex-share__copy-icon');
+    $assert->elementExists('css', '.apex-share__copy-btn .apex-copy__icon');
     $assert->elementExists('css', '.apex-share__print-btn .apex-share__icon');
     $assert->elementExists('css', '.apex-share__qr-btn .apex-share__icon');
   }

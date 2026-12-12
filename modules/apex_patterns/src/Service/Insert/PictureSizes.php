@@ -119,37 +119,59 @@ final class PictureSizes implements PictureSizesInterface {
    */
   private function styles(array $formatter): array {
     $settings = $formatter['settings'] ?? [];
-    $ids = [];
-    switch ($formatter['type'] ?? '') {
-      case 'image':
-        $ids[] = $settings['image_style'] ?? '';
-        break;
-
-      case 'responsive_image':
-        if ($this->entityTypeManager->hasDefinition('responsive_image_style')) {
-          $responsive = $this->entityTypeManager->getStorage('responsive_image_style')
-            ->load($settings['responsive_image_style'] ?? '');
-          $ids = $responsive?->getImageStyleIds() ?? [];
-        }
-        break;
-
-      case 'apex_responsive_image':
-        if ($this->entityTypeManager->hasDefinition('apex_responsive_image_mode')) {
-          $mode = $this->entityTypeManager->getStorage('apex_responsive_image_mode')
-            ->load($settings['apex_responsive_image_mode'] ?? '');
-          if ($mode !== NULL) {
-            $ids = array_column($mode->getMappings(), 'image_style');
-            $ids[] = $mode->getFallbackImageStyle();
-          }
-        }
-        break;
-    }
+    $ids = match ($formatter['type'] ?? '') {
+      'image' => [$settings['image_style'] ?? ''],
+      'responsive_image' => $this->responsiveStyleIds($settings),
+      'apex_responsive_image' => $this->apexModeStyleIds($settings),
+      default => [],
+    };
     $ids = array_filter(array_unique($ids));
     if ($ids === []) {
       return [];
     }
     $styles = $this->entityTypeManager->getStorage('image_style')->loadMultiple($ids);
     return array_values(array_filter($styles, static fn ($style) => $style instanceof ImageStyleInterface));
+  }
+
+  /**
+   * The image style ids a core responsive image style draws with.
+   *
+   * @param array<string, mixed> $settings
+   *   The formatter settings.
+   *
+   * @return list<string>
+   *   The ids, empty when the module or the style is absent.
+   */
+  private function responsiveStyleIds(array $settings): array {
+    if (!$this->entityTypeManager->hasDefinition('responsive_image_style')) {
+      return [];
+    }
+    $responsive = $this->entityTypeManager->getStorage('responsive_image_style')
+      ->load($settings['responsive_image_style'] ?? '');
+    return $responsive?->getImageStyleIds() ?? [];
+  }
+
+  /**
+   * The image style ids an APEX responsive image mode draws with.
+   *
+   * @param array<string, mixed> $settings
+   *   The formatter settings.
+   *
+   * @return list<string>
+   *   The ids, empty when the module or the mode is absent.
+   */
+  private function apexModeStyleIds(array $settings): array {
+    if (!$this->entityTypeManager->hasDefinition('apex_responsive_image_mode')) {
+      return [];
+    }
+    $mode = $this->entityTypeManager->getStorage('apex_responsive_image_mode')
+      ->load($settings['apex_responsive_image_mode'] ?? '');
+    if ($mode === NULL) {
+      return [];
+    }
+    $ids = array_column($mode->getMappings(), 'image_style');
+    $ids[] = $mode->getFallbackImageStyle();
+    return $ids;
   }
 
 }

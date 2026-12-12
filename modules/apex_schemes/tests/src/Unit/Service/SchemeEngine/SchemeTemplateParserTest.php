@@ -59,9 +59,7 @@ class SchemeTemplateParserTest extends TestCase {
     ];
   }
 
-  // =========================================================
-  // Valid templates
-  // =========================================================
+  /* Valid templates */
 
   /**
    * Tests minimal valid v3 template passes.
@@ -119,9 +117,7 @@ class SchemeTemplateParserTest extends TestCase {
     }
   }
 
-  // =========================================================
-  // Schema version
-  // =========================================================
+  /* Schema version */
 
   /**
    * Tests v1/v2 schema versions are rejected.
@@ -167,9 +163,7 @@ class SchemeTemplateParserTest extends TestCase {
     );
   }
 
-  // =========================================================
-  // Missing required keys
-  // =========================================================
+  /* Missing required keys */
 
   /**
    * Tests missing id fails.
@@ -247,9 +241,7 @@ class SchemeTemplateParserTest extends TestCase {
     );
   }
 
-  // =========================================================
-  // Unknown keys
-  // =========================================================
+  /* Unknown keys */
 
   /**
    * Tests unknown top-level key is rejected.
@@ -315,9 +307,7 @@ class SchemeTemplateParserTest extends TestCase {
     );
   }
 
-  // =========================================================
-  // Invalid palette values
-  // =========================================================
+  /* Invalid palette values */
 
   /**
    * Tests invalid hex in palette fails.
@@ -376,9 +366,7 @@ class SchemeTemplateParserTest extends TestCase {
     );
   }
 
-  // =========================================================
-  // Invalid category
-  // =========================================================
+  /* Invalid category */
 
   /**
    * Tests unknown category fails.
@@ -396,9 +384,7 @@ class SchemeTemplateParserTest extends TestCase {
     );
   }
 
-  // =========================================================
-  // Invalid id format
-  // =========================================================
+  /* Invalid id format */
 
   /**
    * Tests id with uppercase fails.
@@ -428,9 +414,7 @@ class SchemeTemplateParserTest extends TestCase {
     self::assertFalse($result->valid);
   }
 
-  // =========================================================
-  // Edge cases
-  // =========================================================
+  /* Edge cases */
 
   /**
    * Tests empty template fails with multiple errors.
@@ -453,9 +437,7 @@ class SchemeTemplateParserTest extends TestCase {
     self::assertIsArray($result->errors);
   }
 
-  // =========================================================
-  // Curator block
-  // =========================================================
+  /* Curator block */
 
   /**
    * Tests missing curator block fails.

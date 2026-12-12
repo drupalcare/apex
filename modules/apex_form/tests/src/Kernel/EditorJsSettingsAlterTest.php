@@ -11,6 +11,7 @@ use Drupal\apex_form\Service\Form\FieldDisplayClassBuilderInterface;
 use Drupal\apex_form\Service\Form\FormClassBuilderInterface;
 use Drupal\apex_form\Service\Form\FormElementsFormBuilderInterface;
 use Drupal\apex_form\Service\Form\MessageColorAnalyzerInterface;
+use Drupal\apex_form\Service\Form\RegionFilterBuilderInterface;
 use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
@@ -45,7 +46,7 @@ final class EditorJsSettingsAlterTest extends KernelTestBase {
   /**
    * Under a non-APEX theme the apexForm plugins are removed, nothing else.
    */
-  public function testANonApexThemeLosesOnlyTheApexPlugins(): void {
+  public function testNonApexThemeLosesOnlyTheApexPlugins(): void {
     $settings = $this->settings();
     $this->hooks(FALSE)->editorJsSettingsAlter($settings);
 
@@ -63,9 +64,9 @@ final class EditorJsSettingsAlterTest extends KernelTestBase {
    *
    * The icon plugin is the build `apexFormIcons`, not `apexForm`, on purpose:
    * without it the admin editor (Gin) would drop every `<apex-icon>` on load
-   * and save. Only the a11y helper is a front-end-only behaviour.
+   * and save. Only the a11y helper is a front-end-only behavior.
    */
-  public function testTheIconPluginSurvivesUnderANonApexTheme(): void {
+  public function testTheIconPluginSurvivesUnderNonApexTheme(): void {
     $settings = $this->settings();
     $plugins = &$settings['editor']['formats']['basic_html']['editorSettings']['plugins'];
     $plugins[] = 'apexFormIcons.ApexIcon';
@@ -117,6 +118,7 @@ final class EditorJsSettingsAlterTest extends KernelTestBase {
       $this->createStub(ApexInlineCssInjectorInterface::class),
       $this->container->get('string_translation'),
       $this->container->get(ThemeSettingsProvider::class),
+      $this->createStub(RegionFilterBuilderInterface::class),
     );
   }
 

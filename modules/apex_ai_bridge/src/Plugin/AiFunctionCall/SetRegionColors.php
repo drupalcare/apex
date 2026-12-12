@@ -22,10 +22,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * Sets region colors, and reports what actually landed.
  *
  * `RegionColorStateWriter::writeState()` validates every entry and silently
- * skips what fails, returning TRUE regardless (`RegionColorStateWriter.php:50-88`).
- * A model told "success" after a no-op would misreport, so this reads every key
- * back and says which changed and which were rejected. Validation stays in
- * `writeState()`; no sanitizer is called here.
+ * skips what fails, returning TRUE regardless
+ * (`RegionColorStateWriter.php:50-88`). A model told "success" after a no-op
+ * would misreport, so this reads every key back and says which changed and
+ * which were rejected. Validation stays in `writeState()`; no sanitizer is
+ * called here.
  *
  * @package Drupal\apex_ai_bridge\Plugin\AiFunctionCall
  *

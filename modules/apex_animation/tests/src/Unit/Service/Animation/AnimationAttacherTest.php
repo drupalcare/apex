@@ -72,7 +72,7 @@ final class AnimationAttacherTest extends UnitTestCase {
    * after the prefix became a body class and an `apex_animation/gradient-*`
    * library name (DEFECTS.md apex_animation, "no allowlist").
    */
-  public function testASlugOutsideTheRosterIsDropped(): void {
+  public function testSlugOutsideTheRosterIsDropped(): void {
     $attacher = $this->attacher([
       'animation__site_name' => 'animate-site-not-a-real-gradient',
       'animation__title' => 'animate-title-cosmic-drift',
@@ -178,8 +178,9 @@ final class AnimationAttacherTest extends UnitTestCase {
    * that exists but carries only the slide helpers — the real helper is
    * `Drupal.apexMenu`'s, in a module a scroll animation must not depend on. The
    * guard was an `if`, not a throw, so the `catch` never fired, nothing was
-   * logged, and a hardcoded 577 was used on every device on every site. Asserted
-   * with a non-default number so a hardcoded 992 could not pass it either.
+   * logged, and a hardcoded 577 was used on every device on every site.
+   * Asserted with a non-default number so a hardcoded 992 could not pass it
+   * either.
    */
   public function testTheSiteBreakpointIsPassedToTheScrollAnimation(): void {
     $attachments = [];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -19,6 +20,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class BorderTokenReferenceDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -35,11 +37,9 @@ final class BorderTokenReferenceDriftTest extends UnitTestCase {
     $declared = [];
     $reads = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveCallbackFilterIterator(
-          new \RecursiveDirectoryIterator($root . '/' . $tree, \FilesystemIterator::SKIP_DOTS),
-          static fn (\SplFileInfo $file): bool => !in_array($file->getFilename(), ['node_modules', 'tests'], TRUE),
-        ),
+      $iterator = self::sourceTreeWalker(
+        $root . '/' . $tree,
+        static fn (\SplFileInfo $file): bool => !in_array($file->getFilename(), ['node_modules', 'tests'], TRUE),
       );
       foreach ($iterator as $file) {
         if (!str_ends_with($file->getFilename(), '.css')) {

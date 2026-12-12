@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -31,6 +32,7 @@ use PHPUnit\Framework\TestCase;
 final class HardcodedCssValueRatchetTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -59,7 +61,7 @@ final class HardcodedCssValueRatchetTest extends TestCase {
   /**
    * No file exceeds its pinned count, and improvements are recorded.
    */
-  public function testNoStylesheetGainsAHardcodedValue(): void {
+  public function testNoStylesheetGainsHardcodedValue(): void {
     $counts = $this->counts();
     if (getenv('APEX_WRITE_CSS_BASELINE') === '1') {
       file_put_contents(
@@ -75,10 +77,11 @@ final class HardcodedCssValueRatchetTest extends TestCase {
       flags: JSON_THROW_ON_ERROR
     );
     self::assertGreaterThanOrEqual(
-      700,
+      590,
       array_sum($baseline),
-      'The baseline holds fewer than 700 values; it was 1,200+ when written '
-      . 'and 799 after the 2026-09-27 token passes. '
+      'The baseline holds fewer than 590 values; it was 1,200+ when written, '
+      . '799 after the 2026-09-27 token passes and 599 after the 2026-12-10 '
+      . 'token pass (28 entries lowered, none raised). '
       . 'If that is a real reduction, lower this floor with it.'
     );
 
@@ -203,12 +206,7 @@ final class HardcodedCssValueRatchetTest extends TestCase {
   private function files(): array {
     $found = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator(
-          $this->root() . '/' . $tree,
-          \FilesystemIterator::SKIP_DOTS
-        )
-      );
+      $iterator = self::sourceTreeWalker($this->root() . '/' . $tree);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

@@ -188,7 +188,7 @@ final class PatternTreeBuilderKernelTest extends KernelTestBase {
   }
 
   /**
-   * A captioned sample picture is its own shared item, apart from the plain one.
+   * A captioned sample picture is its own shared item.
    */
   public function testCaptionedSampleMediaIsItsOwnItem(): void {
     $account = $this->createUser($this->mediaCreatePermissions());
@@ -251,7 +251,22 @@ final class PatternTreeBuilderKernelTest extends KernelTestBase {
   private function assertTree(ParagraphInterface $paragraph, string $id, PatternTreeBuilderInterface $builder): void {
     $this->assertNull($paragraph->id(), "$id: no id before save.");
     $this->assertTrue($paragraph->isNew(), "$id: new.");
-    $this->assertCount(0, $paragraph->validate(), "$id: {$paragraph->bundle()} validates.");
+    // A listing (a viewsreference) is left empty by design, never faked
+    // (SampleContentSource::value(): the editor picks the view), so PB's
+    // required-field violation on an empty listing is the one expected
+    // violation; it is asserted below, and any other violation still fails.
+    $listings = [];
+    foreach ($paragraph->getFields() as $name => $items) {
+      if ($items->getFieldDefinition()->getType() === 'viewsreference') {
+        $this->assertTrue($items->isEmpty(), "$id: listing field $name on {$paragraph->bundle()} is left empty, never faked.");
+        $listings[] = $name;
+      }
+    }
+    $violations = array_filter(
+      iterator_to_array($paragraph->validate()),
+      static fn ($v): bool => !in_array(explode('.', $v->getPropertyPath())[0], $listings, TRUE),
+    );
+    $this->assertCount(0, $violations, "$id: {$paragraph->bundle()} validates. " . implode(' | ', array_map(static fn ($v): string => $v->getPropertyPath() . ': ' . strip_tags((string) $v->getMessage()), $violations)));
     foreach ($paragraph->getFields() as $name => $items) {
       $definition = $items->getFieldDefinition();
       if ($builder->isBanned($paragraph->bundle(), $name) && !$definition->isRequired()) {
@@ -274,10 +289,15 @@ final class PatternTreeBuilderKernelTest extends KernelTestBase {
    *   A registry pattern.
    *
    * @return string
-   *   Global then variant classes, space separated.
+   *   Global, variant then stage classes, space separated.
    */
   private function expectedClasses(array $pattern): string {
     $classes = array_merge([(string) ($pattern['classes']['global'] ?? '')], array_map('strval', (array) ($pattern['classes']['variant'] ?? [])));
+    // The stage's classes follow the pattern's own (rule 9): the builder adds
+    // them from the one map, PatternTreeBuilderInterface::STAGE_CLASSES.
+    $stage = is_array($pattern['stage'] ?? NULL) ? $pattern['stage'] : [];
+    $stage_classes = PatternTreeBuilderInterface::STAGE_CLASSES[(string) ($stage['width'] ?? '')][(string) ($stage['ground'] ?? '')] ?? '';
+    $classes = array_merge($classes, explode(' ', $stage_classes));
     return implode(' ', array_values(array_unique(array_filter($classes, static fn (string $c): bool => $c !== ''))));
   }
 
@@ -304,7 +324,9 @@ final class PatternTreeBuilderKernelTest extends KernelTestBase {
    *   Permission names.
    */
   private function mediaCreatePermissions(): array {
-    $permissions = ['view media'];
+    // 'access content' lets an editor view the public sample files a pattern
+    // references directly (a background image is a file, not a media item).
+    $permissions = ['access content', 'view media'];
     foreach (MediaType::loadMultiple() as $type) {
       $permissions[] = 'create ' . $type->id() . ' media';
     }

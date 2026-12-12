@@ -11,388 +11,385 @@
  */
 
 @layer apex.components {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS CUSTOM PROPERTIES - SIDEBAR SPECIFIC
    Extends apex-menu-variables.css
    ========================================================================== */
 
-/* No type-specific variable overrides needed.
+  /* No type-specific variable overrides needed.
    All shared tokens inherited from .apex-menu in apex-menu-variables.css.
    Per-instance overrides via inline style on <nav>. */
 
-/* ==========================================================================
+  /* ==========================================================================
    BASE LAYOUT
    ========================================================================== */
 
-.apex-menu--type-sidebar,
-.apex-menu--type-sidebar .apex-menu__inner {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
+  .apex-menu--type-sidebar,
+  .apex-menu--type-sidebar .apex-menu__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    NAVIGATION MENUBAR
    Base resets inherited from apex-menu-variables.css
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-content: flex-start;
-  inline-size: 100%;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    inline-size: 100%;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    SUBMENUS
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar ul.apex-menu__submenu {
-  display: none;
-  flex-direction: column;
-  inline-size: 100%;
-  overflow: hidden;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar ul.apex-menu__submenu {
+    display: none;
+    overflow: hidden;
+    flex-direction: column;
+    inline-size: 100%;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    MENU ITEMS - BASE
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item {
-  display: flex;
-  flex-basis: 100%;
-  inline-size: 100%;
-  flex-grow: 1;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item {
+    display: flex;
+    flex-basis: 100%;
+    inline-size: 100%;
+    flex-grow: 1;
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--has-children {
-  position: relative;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--has-children {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--link {
-  flex-direction: column;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--link {
+    flex-direction: column;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    INTERACTIVE ELEMENTS (links, buttons, spans)
    text-decoration and base styles inherited from apex-menu-variables.css
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button) {
-  display: flex;
-  align-items: center;
-  border: none;
-  cursor: pointer;
-  transition: var(--apex-menu-transition-interactive);
-}
-
-/* Owner 2026-11-05: vertical (sidebar) menu labels stay on ONE line by default from 36rem up (no ellipsis,
-   owner 2026-11-05). A site that wants wrapping
-   sets `--apex-menu-sidebar-white-space: normal` in its theme (on .apex-menu--type-sidebar or higher).
-   Small phones always wrap. */
-@media (min-width: 36rem) {
-  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button),
-  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button) > span {
-    white-space: var(--apex-menu-sidebar-white-space, nowrap);
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button) {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--apex-menu-transition-interactive);
+    border: none;
   }
-}
 
-/* Color/background at (0,0,0) so hover and site overrides win without !important. */
-:where(.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button)) {
-  color: var(--r-menu-text, inherit);
-  background-color: var(--r-menu-background, transparent);
-}
+  /* Color/background at (0,0,0) so hover and site overrides win without !important. */
+  :where(.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button)) {
+    color: var(--r-menu-text, inherit);
+    background-color: var(--r-menu-background, transparent);
+  }
 
-:where(.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button) > span) {
-  color: var(--r-menu-text, inherit);
-}
+  :where(.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button) > span) {
+    color: var(--r-menu-text, inherit);
+  }
 
-/* Hover / focus / open - normal specificity beats the :where() base. */
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button):is(:hover, :focus-visible),
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > button[aria-expanded="true"] {
-  color: var(--r-menu-text-hover, inherit);
-  background-color: var(--r-menu-background-hover);
-}
+  /* Hover / focus / open - normal specificity beats the :where() base. */
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button):is(:hover, :focus-visible),
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > button[aria-expanded="true"] {
+    color: var(--r-menu-text-hover, inherit);
+    background-color: var(--r-menu-background-hover);
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button):is(:hover, :focus-visible) span,
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > button[aria-expanded="true"] span {
-  color: var(--r-menu-text-hover, inherit);
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button):is(:hover, :focus-visible) span,
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > button[aria-expanded="true"] span {
+    color: var(--r-menu-text-hover, inherit);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    PADDING - FIRST LEVEL
    Using logical properties for RTL/LTR support
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar > li.apex-menu__item > :is(a, span, button) {
-  padding-block: var(--apex-menu-padding-block);
-  padding-inline: var(--apex-menu-padding-inline);
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar > li.apex-menu__item > :is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block);
+    padding-inline: var(--apex-menu-padding-inline);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    PADDING - NESTED LEVELS
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar li li.apex-menu__item > :is(a, span, button) {
-  padding-block: var(--apex-menu-padding-block-nested);
-  padding-inline: var(--apex-menu-padding-inline);
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li li.apex-menu__item > :is(a, span, button) {
+    padding-block: var(--apex-menu-padding-block-nested);
+    padding-inline: var(--apex-menu-padding-inline);
+  }
 
-/* Level 2 */
-.apex-menu--type-sidebar .apex-menu__sidebar > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
-  padding-inline-start: var(--apex-menu-indent-level-2);
-}
+  /* Level 2 */
+  .apex-menu--type-sidebar .apex-menu__sidebar > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-2);
+  }
 
-/* Level 3 */
-.apex-menu--type-sidebar .apex-menu__sidebar > li > ul > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
-  padding-inline-start: var(--apex-menu-indent-level-3);
-}
+  /* Level 3 */
+  .apex-menu--type-sidebar .apex-menu__sidebar > li > ul > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-3);
+  }
 
-/* Level 4 */
-.apex-menu--type-sidebar .apex-menu__sidebar > li > ul > li > ul > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
-  padding-inline-start: var(--apex-menu-indent-level-4);
-}
+  /* Level 4 */
+  .apex-menu--type-sidebar .apex-menu__sidebar > li > ul > li > ul > li > ul.apex-menu__submenu > li > :is(a, button):first-child {
+    padding-inline-start: var(--apex-menu-indent-level-4);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    LINK-ONLY ITEMS
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--link > :is(a, span) {
-  display: inline-flex;
-  flex-basis: 100%;
-  inline-size: 100%;
-  flex-grow: 1;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--link > :is(a, span) {
+    display: inline-flex;
+    flex-basis: 100%;
+    inline-size: 100%;
+    flex-grow: 1;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    BUTTON-ONLY ITEMS (dropdown button without separate link)
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-button > button {
-  flex-basis: 100%;
-  inline-size: 100%;
-  flex-grow: 1;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-button > button {
+    flex-basis: 100%;
+    inline-size: 100%;
+    flex-grow: 1;
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-button > button > span.apex-menu__url-title--disabled {
-  position: relative;
-  flex-grow: 1;
-  text-align: start;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-button > button > span.apex-menu__url-title--disabled {
+    position: relative;
+    flex-grow: 1;
+    text-align: start;
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-button > button > span.apex-menu__toggler-icon {
-  flex-shrink: 0;
-  /* The same box as a link item's toggle button (toggler size, less this
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-button > button > span.apex-menu__toggler-icon {
+    flex-shrink: 0;
+    /* The same box as a link item's toggle button (toggler size, less this
      button's own inline padding), so both kinds of parent center their arrow
      on one line. */
-  inline-size: calc(var(--apex-menu-toggler-size) - 2 * var(--apex-menu-padding-inline));
-  margin-inline-start: var(--apex-menu-gap);
-}
+    inline-size: calc(var(--apex-menu-toggler-size) - 2 * var(--apex-menu-padding-inline));
+    margin-inline-start: var(--apex-menu-gap);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    LINK-AND-BUTTON ITEMS (clickable link + separate dropdown toggler)
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-link > a {
-  position: relative;
-  flex-grow: 1;
-  flex-basis: calc(100% - var(--apex-menu-toggler-size));
-  min-inline-size: 0;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-link > a {
+    position: relative;
+    flex-basis: calc(100% - var(--apex-menu-toggler-size));
+    flex-grow: 1;
+    min-inline-size: 0;
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-link > button {
-  position: relative;
-  flex-shrink: 0;
-  inline-size: var(--apex-menu-toggler-size);
-  align-items: center;
-  justify-content: center;
-  margin-inline-start: auto;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--expandable-link > button {
+    position: relative;
+    flex-shrink: 0;
+    inline-size: var(--apex-menu-toggler-size);
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: auto;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    TOGGLER ICONS
    apex-menu__arrow transition inherited from apex-menu-variables.css
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar li:is(.apex-menu__item--expandable-button, .apex-menu__item--expandable-link) > button > span.apex-menu__toggler-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li:is(.apex-menu__item--expandable-button, .apex-menu__item--expandable-link) > button > span.apex-menu__toggler-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > button.apex-menu__link--disabled > span.apex-menu__url-title--disabled {
-  flex-grow: 1;
-  margin-inline-end: var(--apex-menu-gap);
-  text-align: start;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > button.apex-menu__link--disabled > span.apex-menu__url-title--disabled {
+    flex-grow: 1;
+    margin-inline-end: var(--apex-menu-gap);
+    text-align: start;
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > .apex-menu__toggler .apex-menu__toggler-icon svg {
-  transition: var(--apex-menu-transition-transform);
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > .apex-menu__toggler .apex-menu__toggler-icon svg {
+    transition: var(--apex-menu-transition-transform);
+  }
 
-.apex-menu--type-sidebar .apex-menu__sidebar > li.apex-menu__item > .apex-menu__toggler {
-  cursor: context-menu;
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar > li.apex-menu__item > .apex-menu__toggler {
+    cursor: context-menu;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    CLICK MODE (default behavior)
    ========================================================================== */
 
-.apex-menu--type-sidebar:is(.apex-menu--mode-click, .apex-menu--mode-hover) .apex-menu__toggler {
-  pointer-events: auto;
-  cursor: pointer;
-}
+  .apex-menu--type-sidebar:is(.apex-menu--mode-click, .apex-menu--mode-hover) .apex-menu__toggler {
+    cursor: pointer;
+    pointer-events: auto;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    FOCUS STATES - Accessibility
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar :is(a, button):focus-visible {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-menu-focus-offset);
-}
+  .apex-menu--type-sidebar .apex-menu__sidebar :is(a, button):focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-menu-focus-offset);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    TOGGLED STATE (when submenu is open via click)
    ========================================================================== */
 
-.apex-menu--type-sidebar .apex-menu__sidebar ul.apex-menu__submenu.is-toggled {
-  display: flex;
-}
-
-/* Rotate arrow when expanded */
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--has-children > :is(a, button)[aria-expanded="true"] .apex-menu__arrow svg,
-.apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--has-children > button[aria-expanded="true"] .apex-menu__arrow svg {
-  transform: var(--apex-menu-arrow-up);
-}
-
-/* ==========================================================================
-   PRINT STYLES
-   ========================================================================== */
-
-@media print {
-  .apex-menu--type-sidebar .apex-menu__sidebar ul.apex-menu__submenu {
-    display: flex !important;
+  .apex-menu--type-sidebar .apex-menu__sidebar ul.apex-menu__submenu.is-toggled {
+    display: flex;
   }
 
-  .apex-menu--type-sidebar .apex-menu__toggler {
-    display: none;
-  }
-}
-
-/* ==========================================================================
-   REDUCED MOTION
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .apex-menu--type-sidebar .apex-menu__sidebar :is(a, button, svg) {
-    transition: none;
-  }
-}
-
-/* ==========================================================================
-   HIGH CONTRAST
-   ========================================================================== */
-
-@media (prefers-contrast: more) {
-  .apex-menu--type-sidebar .apex-menu__sidebar :is(a, button):focus-visible {
-    outline-width: var(--apex-border-thick);
-    outline-color: CanvasText;
-  }
-}
-
-/* ==========================================================================
-   FORCED COLORS (Windows High Contrast)
-   ========================================================================== */
-
-@media (forced-colors: active) {
-  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button) {
-    color: LinkText;
+  /* Rotate arrow when expanded */
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--has-children > :is(a, button)[aria-expanded="true"] .apex-menu__arrow svg,
+  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item--has-children > button[aria-expanded="true"] .apex-menu__arrow svg {
+    transform: var(--apex-menu-arrow-up);
   }
 
-  .apex-menu--type-sidebar .apex-menu__sidebar :is(a, button):focus-visible {
-    outline-color: Highlight;
-  }
-
-  .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button):hover {
-    background-color: Highlight;
-    color: HighlightText;
-  }
-}
-
-/* ==========================================================================
-   PRINT
-   ========================================================================== */
-
-@media print {
-  .apex-menu--type-sidebar .apex-menu__sidebar {
-    box-shadow: none;
-    border: var(--apex-border-thin) solid var(--apex-print-border);
-  }
-}
-
-
-/* ==========================================================================
+  /* ==========================================================================
    FOLD ON SMALL SCREENS (menu__sidebar_fold_on)
    The button's look. Which widths show it, and when the list is hidden, is
    in the breakpoint file of the block's own breakpoint.
    ========================================================================== */
 
-.apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--apex-menu-gap, 0.5rem);
-  box-sizing: border-box;
-  inline-size: 100%;
-  margin: 0;
-  padding-block: var(--apex-menu-padding-block);
-  padding-inline: var(--apex-menu-padding-inline);
-  border: var(--apex-border-thin, 1px) solid var(--r-border, currentcolor);
-  border-radius: 0;
-  background-color: var(--r-menu-background, transparent);
-  color: var(--r-menu-text, var(--r-text));
-  font: inherit;
-  font-weight: var(--apex-font-bold, 700);
-  text-align: start;
-  cursor: pointer;
-}
-
-.apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle:hover {
-  background-color: var(--r-menu-background-hover, transparent);
-  color: var(--r-menu-text-hover, var(--r-menu-text, var(--r-text)));
-}
-
-.apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: var(--apex-menu-focus-offset, 2px);
-}
-
-.apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-icon {
-  display: inline-flex;
-  flex: 0 0 auto;
-  transform: var(--apex-menu-arrow-down);
-  transition: transform var(--apex-menu-transition-duration, 0.2s) var(--apex-menu-transition-timing, ease);
-}
-
-.apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle[aria-expanded="true"] .apex-menu__fold-icon {
-  transform: var(--apex-menu-arrow-up);
-}
-
-/* Without JavaScript the button could not open anything: the list stays
-   open and the button is not shown. */
-html:not(.js) .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-icon {
-    transition: none;
+  .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    margin: 0;
+    cursor: pointer;
+    text-align: start;
+    color: var(--r-menu-text, var(--r-text));
+    border: var(--apex-border-thin, 1px) solid var(--r-border, currentcolor);
+    border-radius: 0;
+    background-color: var(--r-menu-background, transparent);
+    font: inherit;
+    font-weight: var(--apex-font-bold, 700);
+    gap: var(--apex-menu-gap, 0.5rem);
+    inline-size: 100%;
+    padding-block: var(--apex-menu-padding-block);
+    padding-inline: var(--apex-menu-padding-inline);
   }
-}
 
+  .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle:hover {
+    color: var(--r-menu-text-hover, var(--r-menu-text, var(--r-text)));
+    background-color: var(--r-menu-background-hover, transparent);
+  }
+
+  .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle:focus-visible {
+    outline: var(--pb-px2, 2px) solid currentColor;
+    outline-offset: var(--apex-menu-focus-offset, 2px);
+  }
+
+  .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    transition: transform var(--apex-menu-transition-duration, 0.2s) var(--apex-menu-transition-timing, ease);
+    transform: var(--apex-menu-arrow-down);
+  }
+
+  .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle[aria-expanded="true"] .apex-menu__fold-icon {
+    transform: var(--apex-menu-arrow-up);
+  }
+
+  /* Without JavaScript the button could not open anything: the list stays
+   open and the button is not shown. */
+  html:not(.js) .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-toggle {
+    display: none;
+  }
+
+  /* Owner 2026-11-05: vertical (sidebar) menu labels stay on ONE line by default from 36rem up (no ellipsis,
+   owner 2026-11-05). A site that wants wrapping
+   sets `--apex-menu-sidebar-white-space: normal` in its theme (on .apex-menu--type-sidebar or higher).
+   Small phones always wrap. */
+  @media (min-width: 36rem) {
+    .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button),
+    .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button) > span {
+      white-space: var(--apex-menu-sidebar-white-space, nowrap);
+    }
+  }
+
+  /* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+  @media print {
+    .apex-menu--type-sidebar .apex-menu__sidebar ul.apex-menu__submenu {
+      display: flex !important;
+    }
+
+    .apex-menu--type-sidebar .apex-menu__toggler {
+      display: none;
+    }
+  }
+
+  /* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .apex-menu--type-sidebar .apex-menu__sidebar :is(a, button, svg) {
+      transition: none;
+    }
+  }
+
+  /* ==========================================================================
+   HIGH CONTRAST
+   ========================================================================== */
+
+  @media (prefers-contrast: more) {
+    .apex-menu--type-sidebar .apex-menu__sidebar :is(a, button):focus-visible {
+      outline-width: var(--apex-border-thick);
+      outline-color: CanvasText;
+    }
+  }
+
+  /* ==========================================================================
+   FORCED COLORS (Windows High Contrast)
+   ========================================================================== */
+
+  @media (forced-colors: active) {
+    .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, span, button) {
+      color: LinkText;
+    }
+
+    .apex-menu--type-sidebar .apex-menu__sidebar :is(a, button):focus-visible {
+      outline-color: Highlight;
+    }
+
+    .apex-menu--type-sidebar .apex-menu__sidebar li.apex-menu__item > :is(a, button):hover {
+      color: HighlightText;
+      background-color: Highlight;
+    }
+  }
+
+  /* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+  @media print {
+    .apex-menu--type-sidebar .apex-menu__sidebar {
+      border: var(--apex-border-thin) solid var(--apex-print-border);
+      box-shadow: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apex-menu--type-sidebar.apex-menu--sidebar-fold .apex-menu__fold-icon {
+      transition: none;
+    }
+  }
 } /* end @layer apex.components */

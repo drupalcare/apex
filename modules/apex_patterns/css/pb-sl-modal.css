@@ -8,33 +8,35 @@
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__button .pb-ui-btn {
+  --apex-focus-ring-color: var(--r-text);
+
   display: inline-flex;
   align-items: center;
-  gap: var(--apex-space-xs);
-  min-block-size: var(--pb-px48);
-  padding-inline: var(--apex-space-m);
-  border: 0;
-  border-radius: var(--apex-radius-md);
-  background-color: var(--r-button-background);
-  color: var(--r-button-text);
-  font-weight: var(--apex-font-bold, 700);
   transition:
     background-color var(--pb-sl-fast) var(--pb-sl-ease),
     color var(--pb-sl-fast) var(--pb-sl-ease),
     box-shadow var(--pb-sl-fast) var(--pb-sl-ease);
+  color: var(--r-button-text);
+  border: 0;
+  border-radius: var(--apex-radius-md);
+  background-color: var(--r-button-background);
+  font-weight: var(--apex-font-bold, 700);
+  gap: var(--apex-space-xs);
+  min-block-size: var(--pb-px48);
+  padding-inline: var(--apex-space-m);
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__button .pb-ui-btn::before {
   content: "";
   inline-size: var(--apex-text-xl);
   block-size: var(--apex-text-xl);
-  background-color: currentcolor;
+  background-color: currentColor;
   mask: var(--pb-sl-icon-play-arrow) center / contain no-repeat;
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__button .pb-ui-btn:hover {
-  background-color: var(--r-button-background-hover);
   color: var(--r-button-text-hover);
+  background-color: var(--r-button-background-hover);
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__button .pb-ui-btn:focus-visible {
@@ -43,17 +45,17 @@
 }
 
 .paragraphs-bundles.pb-sl-modal:is(:not([class*="pb-sl-modal--"]), .pb-sl-modal--video) .pb-modal__button .pb-ui-btn:is(:hover, :focus-visible) {
-  box-shadow: 0 var(--pb-px6, 6px) var(--pb-px16, 16px) calc(var(--apex-shadow-md-y) * -1.5) color-mix(in srgb, var(--r-button-background) 60%, transparent);
+  box-shadow: 0 var(--pb-px6, 6px) var(--pb-px16, 16px) calc(var(--apex-shadow-md-y) * -1.5) color-mix(in sRGB, var(--r-button-background) 60%, transparent);
 }
 
 .paragraphs-bundles.pb-sl-modal:is(:not([class*="pb-sl-modal--"]), .pb-sl-modal--video) .pb-modal__content {
-  box-shadow: 0 var(--pb-px24, 24px) var(--pb-px64, 64px) calc(var(--apex-shadow-md-y) * -4) color-mix(in srgb, var(--pb-sl-shadow-ink) 45%, transparent);
+  box-shadow: 0 var(--pb-px24, 24px) var(--pb-px64, 64px) calc(var(--apex-shadow-md-y) * -4) color-mix(in sRGB, var(--pb-sl-shadow-ink) 45%, transparent);
 }
 
 :where(.paragraphs-bundles.pb-sl-modal .pb-modal__content) {
+  overflow: clip;
   padding: var(--apex-space-l);
   border-radius: var(--apex-radius-lg);
-  overflow: clip;
   max-inline-size: min(100% - 2 * var(--apex-space-m), var(--pb-px992));
 }
 
@@ -72,36 +74,36 @@
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__title {
   margin: 0;
-  font-size: var(--apex-text-xl);
-  font-weight: var(--apex-font-bold, 700);
   letter-spacing: var(--pb-sl-tracking-snug);
   color: var(--pb-sl-modal-ink);
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-bold, 700);
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__header .control-btn {
   display: inline-grid;
-  place-items: center;
   flex: none;
-  inline-size: var(--pb-px48);
-  block-size: var(--pb-px48);
+  place-items: center;
+  transition: background-color var(--pb-sl-fast) var(--pb-sl-ease);
+  color: var(--r-heading);
   border: 0;
   border-radius: var(--apex-radius-md);
   background-color: var(--r-background);
-  color: var(--r-heading);
   font-size: 0;
-  transition: background-color var(--pb-sl-fast) var(--pb-sl-ease);
+  inline-size: var(--pb-px48);
+  block-size: var(--pb-px48);
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__header .control-btn::before {
   content: "";
   inline-size: var(--apex-text-xl);
   block-size: var(--apex-text-xl);
-  background-color: currentcolor;
+  background-color: currentColor;
   mask: var(--pb-sl-icon-close) center / contain no-repeat;
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__header .control-btn:hover {
-  background-color: color-mix(in srgb, var(--r-background) 85%, var(--r-link));
+  background-color: color-mix(in sRGB, var(--r-background) 85%, var(--r-link));
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__header .control-btn:focus-visible {
@@ -111,9 +113,9 @@
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__body {
   margin-block-start: var(--apex-space-m);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-xs);
   color: var(--pb-sl-modal-ink);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__body :is(iframe, video) {
@@ -123,8 +125,8 @@
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__body a {
-  color: var(--pb-sl-modal-ink);
   text-decoration: underline;
+  color: var(--pb-sl-modal-ink);
 }
 
 .paragraphs-bundles.pb-sl-modal .pb-modal__body a:is(:hover, :focus-visible) {
@@ -133,8 +135,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .paragraphs-bundles.pb-sl-modal .pb-modal__content {
-    animation: none;
     transition: none;
+    animation: none;
   }
 
   .paragraphs-bundles.pb-sl-modal .pb-modal__button .pb-ui-btn,
@@ -150,8 +152,8 @@
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--letter) {
-  padding: var(--apex-space-3xl) var(--apex-space-xl);
   margin-block-end: var(--apex-space-l);
+  padding: var(--apex-space-3xl) var(--apex-space-xl);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter {
@@ -159,8 +161,8 @@
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__content) {
-  padding: 0;
   overflow: visible;
+  padding: 0;
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__inner) {
@@ -170,19 +172,19 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter {
   --pb-tx: var(--r-text);
 
-  background: color-mix(in srgb, var(--r-heading) 4%, var(--r-background));
-  color: var(--r-text);
   text-align: center;
+  color: var(--r-text);
+  background: color-mix(in sRGB, var(--r-heading) 4%, var(--r-background));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter > .pb-content__title {
-  margin-block: 0;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-3xl);
-  font-style: italic;
   font-weight: var(--apex-font-normal);
+  font-style: italic;
   line-height: var(--pb-sl-leading-snug);
-  color: var(--r-heading);
+  margin-block: 0;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter > .pb-content__title > * {
@@ -194,15 +196,15 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter::before {
-  content: "\201C" / "";
   display: block;
-  block-size: 2.5rem;
   margin: 0 auto var(--apex-space-xs);
+  content: "\201C" / "";
+  color: var(--r-button-background);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-display-lg);
   font-weight: var(--apex-font-bold);
   line-height: var(--apex-leading-none);
-  color: var(--r-button-background);
+  block-size: 2.5rem;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button {
@@ -212,23 +214,23 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--apex-space-xs);
-  min-block-size: 44px;
   padding: var(--apex-space-m) var(--apex-space-3xs) var(--apex-space-xs);
-  font-family: var(--apex-font-global, inherit);
+  text-decoration: underline;
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--r-heading);
   border: 0;
   border-block-start: var(--apex-border-thin) solid var(--r-border);
   border-radius: 0;
   background: none;
+  font-family: var(--apex-font-global, inherit);
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-none);
-  letter-spacing: var(--pb-sl-tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--r-heading);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 8px;
+  gap: var(--apex-space-xs);
+  min-block-size: var(--apex-interactive-min-size);
+  text-decoration-thickness: var(--pb-px1);
+  text-underline-offset: var(--pb-px8);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn::before {
@@ -237,37 +239,37 @@
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn > * {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 8px;
+  text-decoration-thickness: var(--pb-px1);
+  text-underline-offset: var(--pb-px8);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn::after {
   content: "" / "";
-  inline-size: 18px;
-  block-size: 18px;
-  background: currentcolor;
-  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
   transition: transform var(--pb-sl-fast);
+  background: currentColor;
+  inline-size: var(--pb-px18);
+  block-size: var(--pb-px18);
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn:hover {
-  background: none;
   color: var(--r-link);
+  background: none;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn:hover::after {
-  transform: translateX(4px);
+  transform: translateX(var(--pb-px4));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn:focus-visible {
   outline: var(--apex-focus-ring-width) solid var(--r-link);
-  outline-offset: 4px;
+  outline-offset: var(--pb-px4);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__dialog {
-  background: color-mix(in srgb, var(--r-heading) 55%, transparent);
-  color: var(--r-text);
   text-align: start;
+  color: var(--r-text);
+  background: color-mix(in sRGB, var(--r-heading) 55%, transparent);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__content {
@@ -276,10 +278,10 @@
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__inner {
   padding: var(--apex-space-xl) var(--apex-space-2xl) var(--apex-space-xl);
+  color: var(--r-text);
   border-block-start: var(--apex-border-thin) solid var(--r-heading);
   background: var(--r-background);
-  box-shadow: 0 calc(var(--apex-shadow-lg-y) * 3) calc(var(--apex-shadow-xl-blur) * 3) color-mix(in srgb, var(--pb-sl-shadow-ink) 35%, transparent);
-  color: var(--r-text);
+  box-shadow: 0 calc(var(--apex-shadow-lg-y) * 3) calc(var(--apex-shadow-xl-blur) * 3) color-mix(in sRGB, var(--pb-sl-shadow-ink) 35%, transparent);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__header {
@@ -291,12 +293,12 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__header .pb-modal__title {
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-2xl);
-  font-style: italic;
   font-weight: var(--apex-font-normal);
-  line-height: var(--apex-leading-4xl);
-  color: var(--r-heading);
+  font-style: italic;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__inner {
@@ -306,20 +308,20 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__header .control-btn {
   position: absolute;
   z-index: 2;
-  inset-block-start: 0;
-  inset-inline-start: calc(100% + 12px);
-  inset-inline-end: auto;
   margin: 0;
-  inline-size: 44px;
-  block-size: 44px;
-  border: var(--apex-border-thin) solid color-mix(in srgb, var(--r-background) 45%, transparent);
+  color: var(--r-background);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-background) 45%, transparent);
   border-radius: 50%;
   background: transparent;
-  color: var(--r-background);
+  inset-block-start: 0;
+  inset-inline-start: calc(100% + var(--pb-px12));
+  inset-inline-end: auto;
+  inline-size: var(--apex-interactive-min-size);
+  block-size: var(--apex-interactive-min-size);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__header .control-btn:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--r-background) 18%, transparent);
+  background: color-mix(in sRGB, var(--r-background) 18%, transparent);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__header .control-btn:focus-visible {
@@ -334,9 +336,9 @@
 
   .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__header .control-btn {
     position: fixed;
-    inset-block-start: 12px;
+    inset-block-start: var(--pb-px12);
     inset-inline-start: auto;
-    inset-inline-end: 12px;
+    inset-inline-end: var(--pb-px12);
   }
 }
 
@@ -347,7 +349,7 @@
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__body p {
   margin: 0 0 1em;
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   line-height: var(--pb-sl-leading-loose);
 }
 
@@ -355,11 +357,11 @@
   /* stylelint-disable-next-line property-disallowed-list -- drop cap: ::first-letter needs float. */
   float: inline-start;
   padding: calc(var(--apex-space-3xs) * 1.5) var(--apex-space-xs) 0 0;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: 3.4em;
   font-weight: var(--apex-font-semibold);
   line-height: var(--pb-sl-leading-glyph);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__body a {
@@ -369,10 +371,10 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__footer {
   margin-block-start: var(--apex-space-2xs);
   padding-block-start: var(--apex-space-s);
-  border-block-start: var(--apex-border-thin) solid var(--r-border);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  font-style: italic;
   color: var(--r-heading);
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+  font-size: var(--apex-text-base);
+  font-style: italic;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__footer p {
@@ -380,13 +382,13 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__footer p + p {
-  font-size: var(--apex-text-2xs);
-  font-style: normal;
-  font-weight: var(--apex-font-semibold);
-  line-height: var(--apex-leading-xs);
   letter-spacing: var(--pb-sl-tracking-eyebrow);
   text-transform: uppercase;
   color: var(--r-text);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  font-style: normal;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
 }
 
 @media (max-width: 61.99875rem) {
@@ -408,8 +410,8 @@
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--guide) {
-  padding: var(--apex-space-3xl) var(--apex-space-xl);
   margin-block-end: var(--apex-space-l);
+  padding: var(--apex-space-3xl) var(--apex-space-xl);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide {
@@ -417,8 +419,8 @@
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__content) {
-  padding: 0;
   overflow: visible;
+  padding: 0;
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__inner) {
@@ -428,20 +430,20 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide {
   --pb-tx: var(--pb-sl-ground-ink, var(--r-text));
 
-  background: var(--pb-sl-ground-bg, color-mix(in srgb, var(--r-link) 5%, var(--r-background)));
-  color: var(--pb-sl-ground-ink, var(--r-text));
   text-align: center;
+  color: var(--pb-sl-ground-ink, var(--r-text));
+  background: var(--pb-sl-ground-bg, color-mix(in srgb, var(--r-link) 5%, var(--r-background)));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide > .pb-content__title {
-  margin-block: 0;
+  letter-spacing: var(--apex-tracking-tight);
+  text-wrap: balance;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-3xl);
   font-weight: var(--apex-font-bold);
   line-height: var(--pb-sl-leading-snug);
-  letter-spacing: var(--apex-tracking-tight);
-  color: var(--r-heading);
-  text-wrap: balance;
+  margin-block: 0;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide > .pb-content__title > .field--name-pb-content-title {
@@ -449,12 +451,12 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide > .pb-content__title::before {
-  content: "" / "";
   display: block;
-  inline-size: 40px;
-  block-size: 40px;
   margin: 0 auto var(--apex-space-s);
+  content: "" / "";
   background: var(--r-button-background);
+  inline-size: var(--pb-sl-size-40);
+  block-size: var(--pb-sl-size-40);
   mask: var(--pb-sl-icon-explore) center / contain no-repeat;
 }
 
@@ -465,16 +467,16 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--apex-space-xs);
-  min-block-size: 52px;
   padding: 0 var(--apex-space-m) 0 var(--apex-space-m);
+  transition: background var(--pb-sl-fast);
+  color: var(--r-background);
   border: 0;
   border-radius: var(--apex-radius-full);
   background: var(--r-heading);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   font-weight: var(--apex-font-semibold);
-  color: var(--r-background);
-  transition: background var(--pb-sl-fast);
+  gap: var(--apex-space-xs);
+  min-block-size: var(--pb-sl-target-size-lg);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn::before {
@@ -483,20 +485,20 @@
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn::after {
   content: "" / "";
-  inline-size: 20px;
-  block-size: 20px;
-  background: currentcolor;
-  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
   transition: transform var(--pb-sl-fast);
+  background: currentColor;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn:hover {
-  background: var(--r-button-background);
   color: var(--r-button-text);
+  background: var(--r-button-background);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn:hover::after {
-  transform: translateX(3px);
+  transform: translateX(var(--pb-px3));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn:focus-visible {
@@ -505,8 +507,8 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__dialog {
-  background: color-mix(in srgb, var(--r-heading) 45%, transparent);
   text-align: start;
+  background: color-mix(in sRGB, var(--r-heading) 45%, transparent);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__content {
@@ -514,14 +516,14 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__inner {
+  color: var(--r-text);
   border-radius: var(--pb-sl-radius-wide);
   background: var(--r-background);
-  box-shadow: 0 calc(var(--apex-shadow-lg-y) * 4) calc(var(--apex-shadow-xl-blur) * 4) color-mix(in srgb, var(--pb-sl-shadow-ink) 30%, transparent);
-  color: var(--r-text);
+  box-shadow: 0 calc(var(--apex-shadow-lg-y) * 4) calc(var(--apex-shadow-xl-blur) * 4) color-mix(in sRGB, var(--pb-sl-shadow-ink) 30%, transparent);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__header {
-  min-block-size: 72px;
+  min-block-size: var(--pb-sl-size-72);
   padding: var(--apex-space-s);
   padding-inline: var(--apex-space-2xl) var(--apex-space-m);
   border-radius: calc(var(--apex-border-radius, 0.25rem) * 4.5) calc(var(--apex-border-radius, 0.25rem) * 4.5) 0 0;
@@ -532,29 +534,29 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__header .pb-modal__title {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-bold);
-  letter-spacing: var(--pb-sl-tracking-snug);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__header .control-btn {
   position: absolute;
   z-index: 2;
-  inset-block-start: 14px;
-  inset-inline-start: 14px;
-  inset-inline-end: auto;
   margin: 0;
-  inline-size: 44px;
-  block-size: 44px;
+  color: var(--r-heading);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--r-background) 85%, transparent);
+  background: color-mix(in sRGB, var(--r-background) 85%, transparent);
+  box-shadow: 0 0 0 var(--apex-border-thin) color-mix(in sRGB, var(--r-heading) 18%, transparent);
+  inset-block-start: var(--pb-px14);
+  inset-inline-start: var(--pb-px14);
+  inset-inline-end: auto;
+  inline-size: var(--apex-interactive-min-size);
+  block-size: var(--apex-interactive-min-size);
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
   -webkit-backdrop-filter: var(--pb-sl-glass);
   backdrop-filter: var(--pb-sl-glass);
-  box-shadow: 0 0 0 var(--apex-border-thin) color-mix(in srgb, var(--r-heading) 18%, transparent);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__header .control-btn:is(:hover, :focus-visible) {
@@ -573,11 +575,11 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-image__wrapper img {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  inline-size: 100%;
   margin-block-end: var(--apex-space-m);
+  object-fit: cover;
   border-radius: var(--pb-sl-radius-panel);
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-simple__inner ol {
@@ -588,29 +590,29 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-simple__inner li {
-  counter-increment: g;
   position: relative;
   padding: var(--apex-space-xs) 0 var(--apex-space-xs) var(--apex-space-xl);
+  counter-increment: g;
   border-block-start: var(--apex-border-thin) solid var(--r-border);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-base);
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-body-line-height);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-simple__inner li::before {
-  content: counter(g) / "";
   position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: 10px;
-  inline-size: 30px;
-  block-size: 30px;
   display: grid;
   place-items: center;
+  content: counter(g) / "";
+  color: var(--r-heading);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--r-button-background) 12%, var(--r-background));
+  background: color-mix(in sRGB, var(--r-button-background) 12%, var(--r-background));
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-bold);
   line-height: var(--apex-leading-none);
-  color: var(--r-heading);
+  inset-inline-start: 0;
+  inset-block-start: var(--pb-px10);
+  inline-size: var(--pb-sl-size-30);
+  block-size: var(--pb-sl-size-30);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-simple__inner li strong {
@@ -620,11 +622,11 @@
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__footer {
   padding: var(--apex-space-s) var(--apex-space-m);
+  text-align: end;
+  color: var(--r-text);
   border-block-start: var(--apex-border-medium) dashed var(--r-border);
   border-radius: 0 0 calc(var(--apex-border-radius, 0.25rem) * 4.5) calc(var(--apex-border-radius, 0.25rem) * 4.5);
   background: var(--r-form-background);
-  color: var(--r-text);
-  text-align: end;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__footer .pb-link__inner > .pb-content__full {
@@ -637,22 +639,24 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-link-section a {
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--apex-space-3xs) * 1.5);
-  min-block-size: 44px;
   padding: 0 var(--apex-space-s);
+  text-decoration: none;
+  color: var(--r-heading);
   border: var(--apex-border-thin) solid var(--r-border);
   border-radius: var(--apex-radius-full);
   background: var(--r-background);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   font-weight: var(--apex-font-semibold);
-  color: var(--r-heading);
-  text-decoration: none;
+  gap: calc(var(--apex-space-3xs) * 1.5);
+  min-block-size: var(--apex-interactive-min-size);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-link-section:last-child a {
+  --apex-focus-ring-color: var(--r-text);
+
+  color: var(--r-button-text);
   border-color: var(--r-button-background);
   background: var(--r-button-background);
-  color: var(--r-button-text);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-link-section a:hover {
@@ -660,8 +664,8 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-link-section:last-child a:hover {
-  background: var(--r-button-background-hover);
   color: var(--r-button-text-hover);
+  background: var(--r-button-background-hover);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-link-section a:focus-visible {
@@ -684,8 +688,8 @@
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--planes) {
-  padding: var(--apex-space-3xl) var(--apex-space-2xl);
   margin-block-end: var(--apex-space-l);
+  padding: var(--apex-space-3xl) var(--apex-space-2xl);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes {
@@ -693,8 +697,8 @@
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__content) {
-  padding: 0;
   overflow: visible;
+  padding: 0;
 }
 
 :where(.paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__inner) {
@@ -704,19 +708,19 @@
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes {
   --pb-tx: var(--pb-sl-ground-heading, var(--r-heading));
 
-  background: var(--pb-sl-ground-bg, var(--r-background));
   color: var(--pb-sl-ground-heading, var(--r-heading));
+  background: var(--pb-sl-ground-bg, var(--r-background));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes > .pb-content__title {
-  margin-block: 0;
+  letter-spacing: var(--pb-sl-tracking-display);
+  text-wrap: balance;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-display-md);
   font-weight: var(--apex-font-semibold);
   line-height: var(--pb-sl-leading-display);
-  letter-spacing: var(--pb-sl-tracking-display);
-  color: var(--r-heading);
-  text-wrap: balance;
+  margin-block: 0;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__button {
@@ -724,23 +728,25 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__button .pb-ui-btn {
+  --apex-focus-ring-color: var(--r-text);
+
   display: inline-flex;
   align-items: center;
-  gap: var(--apex-space-s);
-  min-block-size: 60px;
   padding: 0 var(--apex-space-m);
+  transition: box-shadow var(--pb-sl-slow) cubic-bezier(0.2, 0.7, 0.2, 1);
+  color: var(--r-button-text);
   border: var(--apex-border-thin) solid var(--r-heading);
   border-radius: var(--apex-radius-md);
   background: var(--r-button-background);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  font-weight: var(--apex-font-semibold);
-  color: var(--r-button-text);
   box-shadow:
-    calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-y) * 2) 0 -1px color-mix(in srgb, var(--r-link) 30%, var(--r-background)),
+    calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-y) * 2) 0 -1px color-mix(in sRGB, var(--r-link) 30%, var(--r-background)),
     calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-y) * 2) 0 0 var(--r-heading),
-    calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-y) * 4) 0 -1px color-mix(in srgb, var(--r-button-background) 18%, var(--r-background)),
+    calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-y) * 4) 0 -1px color-mix(in sRGB, var(--r-button-background) 18%, var(--r-background)),
     calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-y) * 4) 0 0 var(--r-heading);
-  transition: box-shadow var(--pb-sl-slow) cubic-bezier(0.2, 0.7, 0.2, 1);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-s);
+  min-block-size: var(--pb-sl-size-60);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__button .pb-ui-btn::before {
@@ -749,29 +755,29 @@
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__button .pb-ui-btn::after {
   content: "" / "";
-  inline-size: 22px;
-  block-size: 22px;
-  background: currentcolor;
+  inline-size: var(--pb-px22);
+  block-size: var(--pb-px22);
+  background: currentColor;
   mask: var(--pb-sl-icon-north-east) center / contain no-repeat;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__button .pb-ui-btn:hover {
-  background: var(--r-button-background-hover);
   color: var(--r-button-text-hover);
+  background: var(--r-button-background-hover);
   box-shadow:
-    calc(var(--apex-shadow-sm-y) * 3) calc(var(--apex-shadow-sm-y) * 3) 0 -1px color-mix(in srgb, var(--r-link) 30%, var(--r-background)),
+    calc(var(--apex-shadow-sm-y) * 3) calc(var(--apex-shadow-sm-y) * 3) 0 -1px color-mix(in sRGB, var(--r-link) 30%, var(--r-background)),
     calc(var(--apex-shadow-sm-y) * 3) calc(var(--apex-shadow-sm-y) * 3) 0 0 var(--r-heading),
-    calc(var(--apex-shadow-md-y) * 1.5) calc(var(--apex-shadow-md-y) * 1.5) 0 -1px color-mix(in srgb, var(--r-button-background) 18%, var(--r-background)),
+    calc(var(--apex-shadow-md-y) * 1.5) calc(var(--apex-shadow-md-y) * 1.5) 0 -1px color-mix(in sRGB, var(--r-button-background) 18%, var(--r-background)),
     calc(var(--apex-shadow-md-y) * 1.5) calc(var(--apex-shadow-md-y) * 1.5) 0 0 var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__button .pb-ui-btn:focus-visible {
   outline: var(--apex-focus-ring-width) solid var(--r-link);
-  outline-offset: 22px;
+  outline-offset: var(--pb-px22);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__dialog {
-  background: color-mix(in srgb, var(--r-background) 72%, transparent);
+  background: color-mix(in sRGB, var(--r-background) 72%, transparent);
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
   -webkit-backdrop-filter: var(--pb-sl-glass);
   backdrop-filter: var(--pb-sl-glass);
@@ -783,14 +789,14 @@
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__inner {
   padding: var(--apex-space-2xs) var(--apex-space-m) var(--apex-space-m);
+  color: var(--r-text);
   border: var(--apex-border-thin) solid var(--r-heading);
   border-radius: var(--apex-radius-md);
   background: var(--r-background);
-  color: var(--r-text);
   box-shadow:
-    calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-y) * 4) 0 -1px color-mix(in srgb, var(--r-link) 14%, var(--r-background)),
+    calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-y) * 4) 0 -1px color-mix(in sRGB, var(--r-link) 14%, var(--r-background)),
     calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-y) * 4) 0 0 var(--r-heading),
-    calc(var(--apex-shadow-lg-y) * 4) calc(var(--apex-shadow-lg-y) * 4) 0 -1px color-mix(in srgb, var(--r-button-background) 12%, var(--r-background)),
+    calc(var(--apex-shadow-lg-y) * 4) calc(var(--apex-shadow-lg-y) * 4) 0 -1px color-mix(in sRGB, var(--r-button-background) 12%, var(--r-background)),
     calc(var(--apex-shadow-lg-y) * 4) calc(var(--apex-shadow-lg-y) * 4) 0 0 var(--r-heading);
 }
 
@@ -799,12 +805,12 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__header .pb-modal__title {
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-2xl);
   font-weight: var(--apex-font-semibold);
   line-height: var(--pb-sl-leading-snug);
-  letter-spacing: var(--pb-sl-tracking-display);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__inner {
@@ -812,23 +818,25 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__header .control-btn {
+  --apex-focus-ring-color: var(--r-text);
+
   position: absolute;
   z-index: 2;
-  inset-block-start: 36px;
-  inset-inline-start: 100%;
-  inset-inline-end: auto;
   margin: 0;
-  inline-size: 44px;
-  block-size: 44px;
+  color: var(--r-button-text);
   border: var(--apex-border-thin) solid var(--r-heading);
   border-radius: var(--apex-radius-md);
   background: var(--r-button-background);
-  color: var(--r-button-text);
+  inset-block-start: var(--pb-px36);
+  inset-inline-start: 100%;
+  inset-inline-end: auto;
+  inline-size: var(--apex-interactive-min-size);
+  block-size: var(--apex-interactive-min-size);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__header .control-btn:is(:hover, :focus-visible) {
-  background: var(--r-button-background-hover);
   color: var(--r-button-text-hover);
+  background: var(--r-button-background-hover);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__header .control-btn:focus-visible {
@@ -873,43 +881,43 @@
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li {
-  counter-increment: p;
   padding: var(--apex-space-s) var(--apex-space-m);
-  border: var(--apex-border-thin) solid color-mix(in srgb, var(--r-heading) 22%, var(--r-background));
-  border-radius: var(--apex-radius-md);
-  font-size: max(0.9375rem, var(--apex-text-base));
-  line-height: var(--apex-leading-base);
+  counter-increment: p;
   color: var(--r-text);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 22%, var(--r-background));
+  border-radius: var(--apex-radius-md);
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-body-line-height);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li:first-child {
-  background: color-mix(in srgb, var(--r-link) 8%, var(--r-background));
+  background: color-mix(in sRGB, var(--r-link) 8%, var(--r-background));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li::before {
-  content: counter(p, decimal-leading-zero) / "";
   display: block;
   margin-block-end: var(--apex-space-xs);
+  content: counter(p, decimal-leading-zero) / "";
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  color: var(--r-link);
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-none);
-  letter-spacing: var(--pb-sl-tracking-eyebrow);
-  color: var(--r-link);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li:first-child::before {
-  color: color-mix(in srgb, var(--r-link) 80%, var(--r-heading));
+  color: color-mix(in sRGB, var(--r-link) 80%, var(--r-heading));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li strong {
   display: block;
   margin-block-end: calc(var(--apex-space-3xs) * 0.5);
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-semibold);
-  line-height: var(--apex-leading-3xl);
-  letter-spacing: var(--apex-tracking-tight);
-  color: var(--r-heading);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-3xl) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__footer {
@@ -920,27 +928,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-block-size: 56px;
   padding: 0 var(--apex-space-m);
+  text-decoration: none;
+  color: var(--r-background);
   border-radius: var(--apex-radius-md);
   background: var(--r-heading);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
   font-weight: var(--apex-font-semibold);
-  color: var(--r-background);
-  text-decoration: none;
+  min-block-size: var(--pb-sl-size-56);
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-link-section a::after {
   content: "" / "";
-  inline-size: 22px;
-  block-size: 22px;
-  background: currentcolor;
-  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
   transition: transform var(--pb-sl-fast);
+  background: currentColor;
+  inline-size: var(--pb-px22);
+  block-size: var(--pb-px22);
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-link-section a:hover::after {
-  transform: translateX(4px);
+  transform: translateX(var(--pb-px4));
 }
 
 .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-link-section a:focus-visible {
@@ -963,7 +971,7 @@
 
   .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__inner {
     box-shadow:
-      calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-y) * 2) 0 -1px color-mix(in srgb, var(--r-link) 14%, var(--r-background)),
+      calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-y) * 2) 0 -1px color-mix(in sRGB, var(--r-link) 14%, var(--r-background)),
       calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-y) * 2) 0 0 var(--r-heading);
   }
 }
@@ -996,14 +1004,55 @@
   }
 
   .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__header .pb-modal__title {
-    min-inline-size: 0;
-    font-size: var(--apex-text-lg);
-    line-height: var(--apex-leading-3xl);
-    overflow-wrap: anywhere;
     text-wrap: balance;
+    font-size: var(--apex-text-lg);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-3xl) / var(--apex-leading-base));
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .paragraphs-bundles.pb-sl.pb-sl-modal--guide > .pb-content__title > .field--name-pb-content-title {
     overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+/* Repeated .pb-sl-modal keeps these above the variant rules. */
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl.pb-sl-modal.pb-sl-modal.pb-sl-modal.pb-sl-modal .pb-modal__header .control-btn {
+    color: var(--r-text);
+    border-width: var(--apex-border-medium);
+    border-color: currentColor;
+    background: var(--r-background);
+    backdrop-filter: none;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-modal.pb-sl-modal.pb-sl-modal.pb-sl-modal .pb-modal__dialog {
+    backdrop-filter: none;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-modal.pb-sl-modal.pb-sl-modal.pb-sl-modal :is(.pb-modal__inner, .pb-simple__inner) {
+    border-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* The base module hides the dialog (with !important). The button that opens
+   it does nothing on paper, so the skin hides it and flattens what is left. */
+@media print {
+  .paragraphs-bundles.pb-sl.pb-sl-modal.pb-sl-modal.pb-sl-modal.pb-sl-modal .pb-modal__button .pb-ui-btn {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-modal.pb-sl-modal.pb-sl-modal.pb-sl-modal :is(.pb-modal__inner, .pb-modal__dialog, .control-btn) {
+    filter: none;
+    box-shadow: none;
+    backdrop-filter: none;
   }
 }

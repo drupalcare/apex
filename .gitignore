@@ -2,7 +2,7 @@
 #
 # WHY THIS FILE EXISTS, AND WHY IT IS NOT THE SAME AS .gitattributes.
 # This folder is COPIED wholesale into the drupal.org repository at
-# ~/Sites/Contrib Module Development/apex and pushed from there. A copy does
+# the drupal.org project checkout and pushed from there. A copy does
 # not run `git archive`, so `export-ignore` protects nothing on that path --
 # only a .gitignore traveling inside the folder does.
 #

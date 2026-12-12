@@ -19,7 +19,8 @@ use PHPUnit\Framework\Attributes\Group;
  * during its Stage 2 walk.
  *
  * WHAT WAS ALREADY COVERED, AND WHAT WAS NOT. The sibling
- * {@see \Drupal\Tests\apex_animation\Unit\AnimatedBorderVariableConsumptionTest}
+ * {@see
+ * \Drupal\Tests\apex_animation\Unit\AnimatedBorderVariableConsumptionTest}
  * guards the `--apex-animated-border*` family — a different prefix, one
  * direction (emitted to read), one stylesheet, and its own
  * `UNREAD_PENDING_DECISION` exemption for the composite shorthand. The four

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_menu\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex\Service\Form\Color\ColorFieldBuilder;
 use Drupal\apex\Service\Form\Schema\SchemaBoundResolverInterface;
 use Drupal\apex\Service\Form\Dimension\DimensionFieldBuilder;
@@ -41,6 +42,8 @@ use Psr\Log\NullLogger;
  */
 #[Group('apex_menu')]
 final class ApexMenuDimensionFieldTest extends UnitTestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * The three dimension containers, keyed by their form element key.
@@ -314,8 +317,7 @@ final class ApexMenuDimensionFieldTest extends UnitTestCase {
    */
   private function allModuleCss(): string {
     $css = '';
-    $directory = new \RecursiveDirectoryIterator(dirname(__DIR__, 3) . '/css');
-    foreach (new \RecursiveIteratorIterator($directory) as $file) {
+    foreach (self::sourceTreeWalker(dirname(__DIR__, 3) . '/css') as $file) {
       if ($file->isFile() && $file->getExtension() === 'css') {
         $css .= (string) file_get_contents($file->getPathname());
       }

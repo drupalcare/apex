@@ -60,7 +60,7 @@ final class InjectorAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * placeholder stylesheet on a site that never opened the Code Injection tab
    * would cost a request and a parse on every page.
    */
-  public function testADefaultInstallInjectsNothing(): void {
+  public function testDefaultInstallInjectsNothing(): void {
     $this->drupalGet(self::PAGE);
     $this->assertSession()->statusCodeEquals(200);
 
@@ -186,7 +186,7 @@ final class InjectorAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * would slip past the `</style` pattern and reassemble once the nulls were
    * stripped. Nulls are removed before matching.
    */
-  public function testAFileWrittenOutsideTheFormIsStillSanitized(): void {
+  public function testFileWrittenOutsideTheFormIsStillSanitized(): void {
     $this->writeFile(
       $this->themeUri('inline.css'),
       ".apex-legit{color:rebeccapurple}\n"
@@ -227,7 +227,7 @@ final class InjectorAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * ThemeDetectionService gate. A failure here would run one theme's
    * JavaScript inside another's pages.
    */
-  public function testNothingIsPushedOntoANonApexTheme(): void {
+  public function testNothingIsPushedOntoNonApexTheme(): void {
     $this->writeFile(
       $this->themeUri('inline.css'),
       '.apex-inline{color:rebeccapurple}',
@@ -264,10 +264,10 @@ final class InjectorAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * `apex_corporate` (a real sub-theme) wrote last would win, and the other
    * theme's enable flag would attach the wrong CSS. This is the render-time
    * half of `InjectorSettingsFormTest::
-   * testASecondThemeDoesNotOverwriteTheFirstsStoredCode()`.
+   * testSecondThemeDoesNotOverwriteTheFirstsStoredCode()`.
    */
   public function testTwoApexThemesEachRenderTheirOwnInjectedCss(): void {
-    $this->container->get('theme_installer')->install(['apex_corporate']);
+    $this->installApexSubTheme('apex_corporate');
 
     $this->writeFile(
       $this->themeUri('inline.css', 'apex_theme'),

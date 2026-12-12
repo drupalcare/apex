@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -30,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 final class PluginTypeAttributeDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The trees this suite owns, relative to the repository root.
@@ -89,9 +91,7 @@ final class PluginTypeAttributeDriftTest extends TestCase {
       if (!is_dir($dir)) {
         continue;
       }
-      $it = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-      );
+      $it = self::sourceTreeWalker($dir);
       foreach ($it as $file) {
         $path = (string) $file;
         if (!str_ends_with($path, '.php')) {

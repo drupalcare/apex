@@ -84,32 +84,25 @@ final class BreadcrumbSettingsFormTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * The help text does not promise taxonomy terms, because it cannot keep it.
+   * The help text names taxonomy terms, because the alter hook keeps it.
    *
-   * The other end of BreadcrumbRenderTest::testTheTaxonomyBranchIsUnreachable:
-   * core's `TermBreadcrumbBuilder` (1002) outranks this builder (100), so it
-   * is never consulted on a term route. The four surviving nouns are asserted
-   * too, or deleting the whole sentence would pass.
+   * Core's `TermBreadcrumbBuilder` (1002) outranks this builder (1), so the
+   * term name is appended by `ApexBreadcrumbHooks::systemBreadcrumbAlter()`
+   * (see BreadcrumbRenderTest::testTermPageEndsWithTheTermName).
    */
-  public function testTheHelpTextDoesNotPromiseTaxonomyTerms(): void {
+  public function testTheHelpTextNamesTaxonomyTerms(): void {
     $this->loginAsBreadcrumbAdmin();
     $this->drupalGet(self::SETTINGS_FORM);
 
-    $page = $this->getSession()->getPage()->getContent();
-    $this->assertStringContainsString(
-      'Applies to nodes, users, webforms, and views pages.',
-      $page,
-    );
-    $this->assertStringNotContainsString(
-      'nodes, taxonomy terms, users',
-      $page,
+    $this->assertSession()->responseContains(
+      'Applies to nodes, taxonomy terms, users, webforms, and views pages.',
     );
   }
 
   /**
-   * Current page title is offered before scrolling.
+   * Current page title is offered first, then parents, then scrolling.
    *
-   * Weights 10 and 20 in the subscriber; a tab is a shared surface, so the
+   * Weights 10, 15 and 20 in the subscriber; a tab is a shared surface, so the
    * only way to know the order held is to read it back off the page.
    */
   public function testCurrentPageIsOfferedBeforeScrolling(): void {
@@ -122,9 +115,9 @@ final class BreadcrumbSettingsFormTest extends ApexThemeBrowserTestBase {
     }
 
     $this->assertSame(
-      ['breadcrumb__current_page_on', 'breadcrumb__scroll_on'],
+      ['breadcrumb__current_page_on', 'breadcrumb__parents_on', 'breadcrumb__scroll_on'],
       $names,
-      'Both fields must be tagged with the module, and in weight order.',
+      'All three fields must be tagged with the module, and in weight order.',
     );
   }
 

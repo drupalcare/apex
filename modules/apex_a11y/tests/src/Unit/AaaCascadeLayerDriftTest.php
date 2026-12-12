@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_a11y\Unit;
 
 use Drupal\Tests\apex\Traits\CssVariableContractTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -30,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 final class AaaCascadeLayerDriftTest extends TestCase {
 
   use CssVariableContractTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The stylesheet that carries the opt-in AAA overrides.
@@ -186,9 +188,7 @@ final class AaaCascadeLayerDriftTest extends TestCase {
           $relative,
         ));
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($dir);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo
           || $file->getExtension() !== 'css') {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -25,6 +26,7 @@ use PHPUnit\Framework\TestCase;
 final class CustomPropertyPrefixDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -41,9 +43,12 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
   private const PREFIXES = ['--apex-', '--r-'];
 
   /**
-   * Foreign prefixes, allowed only in matching files: prefix => [glob, why].
+   * Foreign prefixes, allowed only in matching files: prefix => [globs, why].
    *
-   * @var array<string, array{0: string, 1: string}>
+   * The globs are one pattern or a list of them, for a prefix declared in more
+   * than one place.
+   *
+   * @var array<string, array{0: string|list<string>, 1: string}>
    */
   private const FOREIGN = [
     '--fa' => [
@@ -79,6 +84,15 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
       'modules/apex/css/integrations/cookies.css',
       'The Cookies module (cookiesjsr) reads its own variables; the '
       . 'integration feeds them from the scheme.',
+    ],
+    '--pb-' => [
+      [
+        'modules/apex/modules/apex_patterns/css/*',
+        'themes/*/css/pb/*.css',
+      ],
+      'Paragraphs Bundles\' channel, owned by that module and never renamed '
+      . 'here (CLAUDE.md rule 31). The pattern library restyles it in '
+      . 'apex_patterns and each sub-theme sets it in css/pb/.',
     ],
     '--ck-' => [
       'modules/apex/modules/apex_form/css/components/apex-form-ckeditor5.css',
@@ -134,7 +148,7 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
       $css = (string) file_get_contents($path);
       foreach ($this->declared($css) as [, $name]) {
         foreach (self::FOREIGN as $prefix => [$glob]) {
-          if (str_starts_with($name, $prefix) && fnmatch($glob, $relative)) {
+          if (str_starts_with($name, $prefix) && self::matchesGlob($glob, $relative)) {
             $used[$prefix] = TRUE;
           }
         }
@@ -164,6 +178,28 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
       $this->allowed('--bp-bg', 'modules/apex/css/other.css'),
       'A foreign prefix is allowed only in its own file.'
     );
+  }
+
+  /**
+   * Whether a repository-relative path matches one glob or any of a list.
+   *
+   * @param string|list<string> $globs
+   *   One fnmatch pattern, or several.
+   * @param string $relative
+   *   Repository-relative path.
+   *
+   * @return bool
+   *   TRUE when any pattern matches.
+   */
+  private static function matchesGlob(string|array $globs, string $relative): bool {
+    foreach ((array) $globs as $glob) {
+      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- Test-only glob match; core has no equivalent.
+      if (fnmatch($glob, $relative)) {
+        return TRUE;
+      }
+    }
+
+    return FALSE;
   }
 
   /**
@@ -214,7 +250,7 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
       }
     }
     foreach (self::FOREIGN as $prefix => [$glob]) {
-      if (str_starts_with($name, $prefix) && fnmatch($glob, $relative)) {
+      if (str_starts_with($name, $prefix) && self::matchesGlob($glob, $relative)) {
         return TRUE;
       }
     }
@@ -235,12 +271,7 @@ final class CustomPropertyPrefixDriftTest extends TestCase {
     }
     $found = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator(
-          $this->root() . '/' . $tree,
-          \FilesystemIterator::SKIP_DOTS
-        )
-      );
+      $iterator = self::sourceTreeWalker($this->root() . '/' . $tree);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

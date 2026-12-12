@@ -62,7 +62,7 @@ final class ApexAiBridgeStatesTest extends KernelTestBase {
   }
 
   /**
-   * The decorator is in front, and apex_ai_gateway's gateway is still behind it.
+   * The decorator is in front; the gateway is still behind it.
    */
   public function testTheDecoratorWrapsRatherThanReplaces(): void {
     $gateway = $this->container->get('apex_ai_gateway.gateway');
@@ -165,9 +165,9 @@ final class ApexAiBridgeStatesTest extends KernelTestBase {
   /**
    * STATE 3 — a provider the caller chose is the provider that runs.
    *
-   * The scheme form offers both providers' lists in one; an apex_ai_gateway-only
-   * choice must reach apex_ai_gateway (keyless here, it says so), and choosing
-   * the drupal/ai provider runs it.
+   * The scheme form offers both providers' lists in one; an
+   * apex_ai_gateway-only choice must reach apex_ai_gateway (keyless here, it
+   * says so), and choosing the drupal/ai provider runs it.
    */
   public function testTheChosenProviderIsTheOneThatRuns(): void {
     $this->enableAiTest();
@@ -188,7 +188,7 @@ final class ApexAiBridgeStatesTest extends KernelTestBase {
   }
 
   /**
-   * STATE 3 — apex_ai_gateway's gateway is still alive while drupal/ai is answering.
+   * STATE 3 — the apex_ai_gateway gateway is alive while drupal/ai answers.
    *
    * The fallback is not a one-way door: unsetting the drupal/ai default must
    * put the site straight back on its own key with no reinstall.

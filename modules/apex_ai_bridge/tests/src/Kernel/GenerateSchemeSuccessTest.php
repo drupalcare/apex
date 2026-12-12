@@ -111,7 +111,7 @@ final class GenerateSchemeSuccessTest extends KernelTestBase {
   /**
    * A successful generation creates the scheme entity and its CSS.
    */
-  public function testASuccessfulGenerationCreatesTheScheme(): void {
+  public function testSuccessfulGenerationCreatesTheScheme(): void {
     $output = $this->runTool('apex_design:generate_scheme', [
       'description' => 'A calm navy and warm sand palette',
       'label' => 'Harbor Calm',
@@ -165,7 +165,8 @@ final class GenerateSchemeSuccessTest extends KernelTestBase {
     self::assertNull($provider, 'The site default provider is used.');
     self::assertSame(GroundSet::Tinted, $groundSet);
 
-    // Assigned first: reset() takes a reference, and the suite fails on notices.
+    // Assigned first: reset() takes a reference, and the suite fails on
+    // notices.
     $schemes = $this->container->get('entity_type.manager')
       ->getStorage('color_scheme')
       ->loadMultiple();
@@ -209,7 +210,7 @@ final class GenerateSchemeSuccessTest extends KernelTestBase {
   /**
    * A failed generation creates nothing.
    */
-  public function testAFailedGenerationCreatesNoScheme(): void {
+  public function testFailedGenerationCreatesNoScheme(): void {
     $this->aiColor->nextResult = AiSchemeResult::fail('The model returned prose, not a palette.');
 
     $output = $this->runTool('apex_design:generate_scheme', [
@@ -232,7 +233,7 @@ final class GenerateSchemeSuccessTest extends KernelTestBase {
    *
    * The id derives from the label; a collision would overwrite the first.
    */
-  public function testASecondSchemeWithTheSameNameDoesNotOverwriteTheFirst(): void {
+  public function testSecondSchemeWithTheSameNameDoesNotOverwriteTheFirst(): void {
     $context = [
       'description' => 'A calm navy palette',
       'label' => 'Harbor',

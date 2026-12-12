@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * 3. The body-class builder is per-toggle and route-aware; the user-ID class
  *    defaults off for privacy.
  *
- * `testEnablingABorderOnTheStockThemeRendersTheOwnerDefaults()` pins that
+ * `testEnablingBorderOnTheStockThemeRendersTheOwnerDefaults()` pins that
  * `apex_theme.settings.yml` seeds the owner's border width and style, so a
  * ticked border is visible. It once pinned the opposite (a `0px` / `none`
  * seed), fixed in the theme by f4e38145.
@@ -88,7 +88,7 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * Four values in, one `#<container>-container` rule out, read by the
    * component stylesheet. Nothing is written to an element `style` attribute.
    */
-  public function testAConfiguredBorderBecomesScopedCssInTheHead(): void {
+  public function testConfiguredBorderBecomesScopedCssInTheHead(): void {
     $this->setStyleSettings([
       ['style__' . self::CONTAINER . '_border_on', TRUE],
       ['style__' . self::CONTAINER . '_border_width', 3],
@@ -129,7 +129,7 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * disagreed with `ApexStyleDefaults`; f4e38145 made the seed the owner
    * default, so the test now pins seed == owner and a visible border.
    */
-  public function testEnablingABorderOnTheStockThemeRendersTheOwnerDefaults(): void {
+  public function testEnablingBorderOnTheStockThemeRendersTheOwnerDefaults(): void {
     $settings = $this->config('apex_theme.settings');
     $seededWidth = $settings->get('style__' . self::CONTAINER . '_border_width');
     $seededStyle = $settings->get('style__' . self::CONTAINER . '_border_style');
@@ -212,7 +212,7 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * an untouched save from storing them, so an unset key must read as its
    * owner default (rule 34). Asserted before and after an untouched save.
    */
-  public function testCenteredLoginAndStickyNavRenderOnASiteThatSeedsNothing(): void {
+  public function testCenteredLoginAndStickyNavRenderOnSiteThatSeedsNothing(): void {
     $this->assertTrue(ApexStyleDefaults::LOGIN_CENTERED);
     $this->assertTrue(ApexStyleDefaults::NAV_STICKY);
     $this->clearKeysWithPrefix('style__');
@@ -287,7 +287,7 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * that never re-saved must not render `apex-header--layout-end`, which has
    * no CSS behind it.
    */
-  public function testALegacyHeaderLayoutValueResolvesToARealLayout(): void {
+  public function testLegacyHeaderLayoutValueResolvesToRealLayout(): void {
     $this->setStyleSettings([['style__header_layout', 'end']]);
 
     $this->drupalGet((string) $this->nodePath);
@@ -387,7 +387,7 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * The setting is on and its stylesheet still loads (harmless), but no
    * element carries the class, so only the sticky navigation can pin.
    */
-  public function testStickyHeaderStandsDownWhenThePrimaryNavigationHasABlock(): void {
+  public function testStickyHeaderStandsDownWhenThePrimaryNavigationHasBlock(): void {
     $this->emptyPrimaryNavigationAndFillHeader();
     $this->drupalPlaceBlock('system_powered_by_block', [
       'region' => 'nav_primary',
@@ -521,7 +521,8 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * site depends on `BodyClassBuilder::isEnabled()` falling back to
    * `ApexStyleDefaults::SCHEMA_DEFAULTS`.
    *
-   * Adds what `BodyClassBuilderTest::testUnstoredSettingsFallBackToTheOwnerConstants()`
+   * Adds what
+   * `BodyClassBuilderTest::testUnstoredSettingsFallBackToTheOwnerConstants()`
    * cannot: that test mocks the provider, so only a real request proves the
    * real provider returns NULL for an unseeded key.
    *
@@ -630,7 +631,7 @@ final class StyleRenderTest extends ApexThemeBrowserTestBase {
    * Every hook opens with `isApexTheme()`, so a site on another theme pays
    * nothing for these modules.
    */
-  public function testNothingIsEmittedUnderANonApexTheme(): void {
+  public function testNothingIsEmittedUnderNonApexTheme(): void {
     $this->setStyleSettings([
       ['style__' . self::CONTAINER . '_border_on', TRUE],
       ['style__title_align', 'center'],

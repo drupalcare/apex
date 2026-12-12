@@ -27,9 +27,9 @@ use Behat\Mink\Element\NodeElement;
  * follow the class name immediately.
  *
  * The read-back helper is the other one. A form submit happens in the child
- * site's request; the test runner holds its own config factory, and an object it
- * loaded before that request would still answer with the pre-submit value. Every
- * read after a submit goes through ::storedSetting().
+ * site's request; the test runner holds its own config factory, and an object
+ * it loaded before that request would still answer with the pre-submit value.
+ * Every read after a submit goes through ::storedSetting().
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

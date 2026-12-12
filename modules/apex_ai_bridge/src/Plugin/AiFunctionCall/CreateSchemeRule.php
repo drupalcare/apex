@@ -136,7 +136,8 @@ final class CreateSchemeRule extends SchemeToolBase implements ExecutableFunctio
     }
 
     if (!$this->schemeExists($schemeId)) {
-      // A rule pointing at a missing scheme would save cleanly and apply nothing.
+      // A rule pointing at a missing scheme would save cleanly and apply
+      // nothing.
       $this->setOutput(sprintf(
         'There is no scheme "%s". Call apex_list_schemes for the built-in '
         . 'ids, and use the form custom:ID for a scheme created with '

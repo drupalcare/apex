@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_form\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex_form\Editor\ApexContentStyles;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
@@ -28,6 +29,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class ContentStyleVocabularyDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The stylesheet, relative to the module root.
@@ -55,10 +57,7 @@ final class ContentStyleVocabularyDriftTest extends UnitTestCase {
    */
   public function testThemeClassesExistInApexThemeAndAreNotRestated(): void {
     $themeCss = '';
-    $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(
-      self::requireMonorepoRoot() . '/themes/apex_theme/css',
-      \FilesystemIterator::SKIP_DOTS,
-    ));
+    $iterator = self::sourceTreeWalker(self::requireMonorepoRoot() . '/themes/apex_theme/css');
     foreach ($iterator as $file) {
       if ($file instanceof \SplFileInfo && str_ends_with($file->getFilename(), '.css')) {
         $themeCss .= (string) file_get_contents($file->getPathname());

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -35,6 +36,7 @@ use PHPUnit\Framework\TestCase;
 final class ParentNamesNoSubModuleDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Graded file extensions.
@@ -308,12 +310,7 @@ final class ParentNamesNoSubModuleDriftTest extends TestCase {
    */
   private function files(): array {
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $this->root() . '/modules/apex',
-        \FilesystemIterator::SKIP_DOTS
-      )
-    );
+    $iterator = self::sourceTreeWalker($this->root() . '/modules/apex');
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {
         continue;

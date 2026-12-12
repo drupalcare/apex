@@ -94,7 +94,7 @@ final class GatedSettingsResetTest extends TestCase {
    * Theme settings are one shared form; resetting on a submit that never
    * mentioned the toggle would write values from nowhere.
    */
-  public function testAFormWithoutTheToggleIsLeftAlone(): void {
+  public function testFormWithoutTheToggleIsLeftAlone(): void {
     $form = self::form();
     $formState = new FormState();
     $formState->setValue('something_else', 'untouched');

@@ -101,10 +101,11 @@ final class OverlayLoginRenderTest extends ApexThemeBrowserTestBase {
    *
    * Two login forms on one page break autofill. The route list is core's:
    * `UserLoginBlock::blockAccess()` forbids itself on `user.login` and
-   * `user.logout` (core/modules/user/src/Plugin/Block/UserLoginBlock.php:71-78).
-   * Both halves are asserted, so switching the feature off everywhere fails.
+   * `user.logout`
+   * (core/modules/user/src/Plugin/Block/UserLoginBlock.php:71-78). Both halves
+   * are asserted, so switching the feature off everywhere fails.
    */
-  public function testTheOverlayStandsDownWhereALoginFormAlreadyExists(): void {
+  public function testTheOverlayStandsDownWhereLoginFormAlreadyExists(): void {
     // On the login route: exactly one login form, and it is not ours.
     $this->drupalGet('user/login');
     $this->assertSession()->elementNotExists('css', '#overlay-login');
@@ -265,7 +266,7 @@ final class OverlayLoginRenderTest extends ApexThemeBrowserTestBase {
    * apex_theme sets to 0ms under `prefers-reduced-motion`; an inline value
    * from the JS would outrank it. A non-default duration must still be sent.
    */
-  public function testTheDefaultDurationIsOmittedButAChangedOneIsSent(): void {
+  public function testTheDefaultDurationIsOmittedButChangedOneIsSent(): void {
     $this->drupalGet('<front>');
     $this->assertArrayNotHasKey(
       'animationDuration',
@@ -284,7 +285,7 @@ final class OverlayLoginRenderTest extends ApexThemeBrowserTestBase {
    * Core's `LinkGenerator` renders both the attributes and the text that
    * `hook_link_alter()` hands back.
    */
-  public function testACoreRenderedLoginLinkBecomesAFullTrigger(): void {
+  public function testCoreRenderedLoginLinkBecomesFullTrigger(): void {
     $this->configureBlock(['trigger_text' => 'Sign in']);
     $this->drupalGet('<front>');
 
@@ -359,7 +360,7 @@ final class OverlayLoginRenderTest extends ApexThemeBrowserTestBase {
    * `getBlockConfig()` takes the first enabled block on the plugin. It is not
    * scoped to the rendering theme; a one-theme fixture cannot prove that.
    */
-  public function testADisabledBlockStopsDecoratingTheLoginLink(): void {
+  public function testDisabledBlockStopsDecoratingTheLoginLink(): void {
     $block = $this->loadBlock();
     $block->disable()->save();
 

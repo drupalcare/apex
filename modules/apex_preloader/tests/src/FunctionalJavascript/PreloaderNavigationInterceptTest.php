@@ -11,9 +11,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * Archetype 6 — a full-viewport overlay that intercepts navigation.
  *
- * THE ARCHETYPE, and why `STAGE-2-CHECKLIST.md` § S2-E gives it a row of its own
- * rather than folding it into "a panel opens". This overlay is painted from a
- * **capture-phase** listener on `document`, *before* the navigation it
+ * THE ARCHETYPE, and why `STAGE-2-CHECKLIST.md` § S2-E gives it a row of its
+ * own rather than folding it into "a panel opens". This overlay is painted from
+ * a **capture-phase** listener on `document`, *before* the navigation it
  * accompanies — which is the finding behind CLAUDE.md rule 30a, where it
  * photographed itself at both ends of a view transition and made the transition
  * do nothing.
@@ -36,11 +36,11 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * CSS, the settings round-trip. **They prove the overlay is DELIVERED. Nothing
  * there can press a link.**
  *
- * HOW A NAVIGATION IS OBSERVED WITHOUT LEAVING THE PAGE. A bubble-phase listener
- * calls `preventDefault()`. The module's listener is capture-phase, so it has
- * already run and already decided by the time the bubble phase cancels the
- * navigation — the decision under test is unaffected, and the page stays put so
- * it can be asserted on. That is also, precisely, the stranded state the
+ * HOW A NAVIGATION IS OBSERVED WITHOUT LEAVING THE PAGE. A bubble-phase
+ * listener calls `preventDefault()`. The module's listener is capture-phase, so
+ * it has already run and already decided by the time the bubble phase cancels
+ * the navigation — the decision under test is unaffected, and the page stays
+ * put so it can be asserted on. That is also, precisely, the stranded state the
  * failsafe exists for, which is why test 3 can use it.
  *
  * DETACH IS ASSERTED, in both directions. The click and submit listeners are
@@ -111,7 +111,7 @@ final class PreloaderNavigationInterceptTest extends ApexThemeWebDriverTestBase 
   /**
    * A real navigation click paints the overlay before the page leaves.
    */
-  public function testARealNavigationClickPaintsTheOverlay(): void {
+  public function testRealNavigationClickPaintsTheOverlay(): void {
     $this->drupalGet('<front>');
     $this->assertNotNull(
       $this->assertSession()->waitForElement('css', self::OVERLAY),
@@ -125,7 +125,7 @@ final class PreloaderNavigationInterceptTest extends ApexThemeWebDriverTestBase 
       . 'assertion below a change rather than a coincidence.',
     );
 
-    $this->clickASameOriginLink();
+    $this->clickSameOriginLink();
 
     $this->assertJsCondition(
       'document.querySelector("' . self::OVERLAY . '")'
@@ -215,7 +215,7 @@ final class PreloaderNavigationInterceptTest extends ApexThemeWebDriverTestBase 
    * handler that calls `preventDefault()` later, a branch nobody thought of —
    * `showPreloader()`'s timer is the only thing that takes it back down.
    */
-  public function testTheFailsafeClearsAStrandedOverlay(): void {
+  public function testTheFailsafeClearsStrandedOverlay(): void {
     $this->drupalGet('<front>');
     $this->assertNotNull(
       $this->assertSession()->waitForElement('css', self::OVERLAY),
@@ -242,7 +242,7 @@ final class PreloaderNavigationInterceptTest extends ApexThemeWebDriverTestBase 
       'Settled: no page-load timer is still pending.',
     );
 
-    $this->clickASameOriginLink();
+    $this->clickSameOriginLink();
     $this->assertJsCondition(
       'document.querySelector("' . self::OVERLAY . '")'
       . '.getAttribute("aria-hidden") === "false"',
@@ -372,7 +372,7 @@ final class PreloaderNavigationInterceptTest extends ApexThemeWebDriverTestBase 
   /**
    * Clicks a plain same-origin link that the module should act on.
    */
-  private function clickASameOriginLink(): void {
+  private function clickSameOriginLink(): void {
     $this->getSession()->executeScript(
       'const a = document.createElement("a");'
       . 'a.href = "/node/1"; a.textContent = "go";'

@@ -41,9 +41,9 @@ use PHPUnit\Framework\Attributes\Group;
 final class RegionRosterDriftTest extends UnitTestCase {
 
   /**
-   * Container labels hand-written in ThemeSettingsHelper::getOrganizedRegions().
+   * Container labels hand-written in getOrganizedRegions().
    *
-   * Kept in sync by testEveryContainerGroupHasALabel() below.
+   * Kept in sync by testEveryContainerGroupHasLabel() below.
    */
   private const FORM_CONTAINER_LABELS = ['top', 'main', 'bottom', 'footer'];
 
@@ -183,7 +183,7 @@ final class RegionRosterDriftTest extends UnitTestCase {
    * unknown group, which is safe but not translated by a human. This fails
    * loudly instead, at the moment a container is added.
    */
-  public function testEveryContainerGroupHasALabel(): void {
+  public function testEveryContainerGroupHasLabel(): void {
     $declared = array_keys($this->provider()->getContainerRegions());
     sort($declared);
     $labeled = self::FORM_CONTAINER_LABELS;

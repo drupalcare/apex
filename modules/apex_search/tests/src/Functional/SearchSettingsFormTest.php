@@ -68,7 +68,7 @@ final class SearchSettingsFormTest extends ApexThemeBrowserTestBase {
    * independently. ::fieldExists() is used, not ::pageTextContains(), since
    * page text can come from an unrelated element.
    */
-  public function testEveryDeclaredSettingHasAReachableField(): void {
+  public function testEveryDeclaredSettingHasReachableField(): void {
     $this->loginAsSearchThemeAdmin();
     $assert = $this->assertSession();
     $assert->statusCodeEquals(200);
@@ -138,7 +138,7 @@ final class SearchSettingsFormTest extends ApexThemeBrowserTestBase {
    *
    * The precondition for the reset test below.
    */
-  public function testARealSubmitStoresThePostedValues(): void {
+  public function testRealSubmitStoresThePostedValues(): void {
     $this->loginAsSearchThemeAdmin();
 
     $this->submitSearchSettingsForm([

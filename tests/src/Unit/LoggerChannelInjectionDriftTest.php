@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -31,6 +32,8 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class LoggerChannelInjectionDriftTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * Every declared channel has at least one injecting argument.
@@ -116,9 +119,7 @@ final class LoggerChannelInjectionDriftTest extends TestCase {
   private function serviceFiles(): array {
     $root = dirname(__DIR__, 3);
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       $path = (string) $file;
       if (str_ends_with($path, '.services.yml')

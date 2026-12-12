@@ -119,7 +119,7 @@ final class RefusedWriteLeavesNoUndoStepTest extends KernelTestBase {
    * Otherwise "the stack stayed empty" would also pass on a snapshot service
    * that records nothing.
    */
-  public function testAnAcceptedWriteRecordsAStepAndUndoReversesIt(): void {
+  public function testAnAcceptedWriteRecordsStepAndUndoReversesIt(): void {
     $this->runTool('apex_design:set_settings', [
       'settings' => sprintf('{"%s":"%s"}', self::KEY, self::GOOD),
     ]);
@@ -136,12 +136,13 @@ final class RefusedWriteLeavesNoUndoStepTest extends KernelTestBase {
   /**
    * A wholly refused write leaves the history untouched.
    */
-  public function testARefusedWriteRecordsNothing(): void {
+  public function testRefusedWriteRecordsNothing(): void {
     $output = $this->runTool('apex_design:set_settings', [
       'settings' => sprintf('{"%s":"not-a-real-icon"}', self::KEY),
     ]);
 
-    // The refusal is the precondition; otherwise this measures an accepted write.
+    // The refusal is the precondition; otherwise this measures an accepted
+    // write.
     self::assertStringContainsString('Not applied', $output, 'The value was NOT refused, so this test is no longer exercising a refused write.');
     self::assertSame(self::START, $this->settingValue(), 'A refused write changed the value.');
 

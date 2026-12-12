@@ -133,9 +133,9 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
   /**
    * The message colors are not shipped when none is set.
    *
-   * The theme's `@layer apex.tokens` declaration in `apex-variables.css` applies.
-   * The constants survive only for the settings form, pinned against the
-   * theme's CSS by `MessageColorThemeDefaultsDriftTest`.
+   * The theme's `@layer apex.tokens` declaration in `apex-variables.css`
+   * applies. The constants survive only for the settings form, pinned against
+   * the theme's CSS by `MessageColorThemeDefaultsDriftTest`.
    */
   public function testTheMessageColorsAreNotShippedWhenNoneIsSet(): void {
     $this->drupalGet('<front>');
@@ -174,9 +174,9 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
   /**
    * The message colors sit in a layer that outranks the theme default.
    *
-   * The theme's default in `apex-variables.css` opens `@layer apex.tokens`, so the
-   * site builder's values in `apex.components` win. A default left un-layered
-   * would beat every layered value and make the color pickers inert.
+   * The theme's default in `apex-variables.css` opens `@layer apex.tokens`, so
+   * the site builder's values in `apex.components` win. A default left
+   * un-layered would beat every layered value and make the color pickers inert.
    */
   public function testTheMessageColorsAreLayeredAndStillOutrankTheThemeDefault(): void {
     // A color must actually be SET now, or nothing is emitted at all.
@@ -222,7 +222,7 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
    * recipe, so the render clamp is the last word; a disagreement between the
    * two copies shows only here.
    */
-  public function testAValueAboveTheCeilingIsClampedToTheBuilderMaximum(): void {
+  public function testValueAboveTheCeilingIsClampedToTheBuilderMaximum(): void {
     $this->setValues([
       'form__elements_auto_on' => FALSE,
       'form__border_width_value' => 999,
@@ -249,7 +249,7 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
    * `maxPx`: a stored `8rem` border must be measured against 0.625rem, and
    * `(float) NULL` is `0.0` and would clamp everything to nothing.
    */
-  public function testARemValueIsClampedAgainstTheRemBound(): void {
+  public function testRemValueIsClampedAgainstTheRemBound(): void {
     $this->setValues([
       'form__elements_auto_on' => FALSE,
       'form__border_width_value' => 8,
@@ -307,7 +307,7 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
    * is client-side only and config can arrive by import, so this test writes
    * config directly. A rejected value is absent and the theme default paints.
    */
-  public function testAHostileMessageColorIsOmittedAndTheGoodSiblingSurvives(): void {
+  public function testHostileMessageColorIsOmittedAndTheGoodSiblingSurvives(): void {
     $this->setValues([
       'form__msg_error' => '#dc3545;} body {display:none',
       'form__msg_warning' => 'red',
@@ -342,7 +342,7 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
    * that `field.html.twig` reads to `attach_library()`; both halves need a
    * real page.
    */
-  public function testARenderedFieldCarriesTheClassesAndItsStylesheet(): void {
+  public function testRenderedFieldCarriesTheClassesAndItsStylesheet(): void {
     $this->createFieldFixture();
     $this->drupalGet('node/1');
 
@@ -412,7 +412,7 @@ final class FormStylingRenderTest extends ApexThemeBrowserTestBase {
    * eager form-elements stylesheet belongs there; both on one page
    * distinguishes "lazy" from "broken".
    */
-  public function testAPageWithNoFieldsCarriesNoFieldStylesheet(): void {
+  public function testPageWithNoFieldsCarriesNoFieldStylesheet(): void {
     $this->drupalGet('user/login');
 
     $assets = $this->moduleAssetFiles();

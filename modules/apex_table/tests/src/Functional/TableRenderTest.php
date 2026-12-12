@@ -21,9 +21,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * System and Views classes land on the `<table>`; content classes land on the
  * field wrapper `<div>` (no preprocess hook exists for a CKEditor table), so
  * `buildClasses()` omits the shared `apex-table` base class for content and
- * the CSS uses `.apex-table-content:is(.field, .apex-table-content--editor) table`
- * (TableStyleBuilderInterface::CONTENT_SCOPE; the editor half is the field
- * widget's wrapper).
+ * the CSS uses `.apex-table-content:is(.field, .apex-table-content--editor)
+ * table` (TableStyleBuilderInterface::CONTENT_SCOPE; the editor half is the
+ * field widget's wrapper).
  *
  * Views tables never override (`isOverrideEnabled()` is FALSE), making them
  * the control case in every override test. Nothing is seeded: `apex_theme`'s
@@ -59,7 +59,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * The role collection is core's entity list builder, so the classes must
    * arrive through `hook_preprocess_table`.
    */
-  public function testASystemTableCarriesTheBaseAndSystemClasses(): void {
+  public function testSystemTableCarriesTheBaseAndSystemClasses(): void {
     $this->loginAsTableAdmin();
     $this->drupalGet(self::SYSTEM_TABLE_PATH);
 
@@ -73,7 +73,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
   /**
    * A Views table carries the base class and the Views context class.
    */
-  public function testAViewsTableCarriesTheBaseAndViewsClasses(): void {
+  public function testViewsTableCarriesTheBaseAndViewsClasses(): void {
     $this->loginAsTableAdmin();
     $this->drupalGet(self::VIEWS_TABLE_PATH);
 
@@ -90,7 +90,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * it; the inner `<table>` stays unclassed and is reached by descendant
    * selectors.
    */
-  public function testAContentTableIsClassedOnItsWrapperWithoutTheBaseClass(): void {
+  public function testContentTableIsClassedOnItsWrapperWithoutTheBaseClass(): void {
     $node = $this->contentTableNode();
     $this->drupalGet($node->toUrl());
 
@@ -113,7 +113,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * `preprocessField()` runs on every text field, so this guard keeps the cost
    * off pages with no table. Asserts no class and no stylesheet.
    */
-  public function testATextFieldWithoutATableIsUntouched(): void {
+  public function testTextFieldWithoutTableIsUntouched(): void {
     $node = $this->contentTableNode(withTable: FALSE);
     $this->drupalGet($node->toUrl());
 
@@ -195,7 +195,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * Libraries attach from the preprocess hooks, not `page_attachments`, so a
    * page with no table pays nothing. Both directions are asserted.
    */
-  public function testTheGlobalStylesheetIsAttachedOnlyWhereATableIs(): void {
+  public function testTheGlobalStylesheetIsAttachedOnlyWhereTableIs(): void {
     $node = $this->contentTableNode(withTable: FALSE);
     $this->drupalGet($node->toUrl());
     $this->assertSame([], $this->tableStylesheets());
@@ -319,7 +319,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * .apex-table` (which content tables never carry,
    * TableStyleBuilder::buildClasses()).
    */
-  public function testGlobalColorsReachAContentTableWithNoOverride(): void {
+  public function testGlobalColorsReachContentTableWithNoOverride(): void {
     $node = $this->contentTableNode();
     $this->setTableSettings([
       ['table__bg_odd', '#112233'],
@@ -371,7 +371,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * and config import is an unguarded route to them. `CssColorSanitizer`
    * drops the declaration, not the whole block.
    */
-  public function testAHostileColorIsDroppedAndTheRestSurvive(): void {
+  public function testHostileColorIsDroppedAndTheRestSurvive(): void {
     $this->setTableSettings([
       ['table__bg_odd', '#123456}body{display:none'],
       ['table__bg_even', '#abcdef'],
@@ -392,7 +392,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * returns early, so a stock install has zero inline CSS; the stylesheet's
    * fallbacks paint the table.
    */
-  public function testAStockInstallEmitsNoInlineStyleTagAtAll(): void {
+  public function testStockInstallEmitsNoInlineStyleTagAtAll(): void {
     $this->loginAsTableAdmin();
     $this->drupalGet(self::SYSTEM_TABLE_PATH);
 
@@ -429,7 +429,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * read by `apex_theme`'s `table.html.twig` and turned into
    * `apex-table__wrapper--scroll`. Both directions are pinned.
    */
-  public function testTheResponsiveWrapperOnASystemTableFollowsTheSetting(): void {
+  public function testTheResponsiveWrapperOnSystemTableFollowsTheSetting(): void {
     $this->loginAsTableAdmin();
     $this->drupalGet(self::SYSTEM_TABLE_PATH);
     $this->assertContains(
@@ -482,7 +482,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * control: OFF must not carry the class and ON must, so a hook that
    * hard-coded either answer fails one of them.
    */
-  public function testTheResponsiveSettingReachesAViewsTable(): void {
+  public function testTheResponsiveSettingReachesViewsTable(): void {
     $this->setTableSettings([['table__responsive_on', FALSE]]);
     $this->loginAsTableAdmin();
     $this->drupalGet(self::VIEWS_TABLE_PATH);
@@ -514,7 +514,7 @@ final class TableRenderTest extends ApexThemeBrowserTestBase {
    * The `.apex-page` assertion proves Stark is really active, so the absences
    * below are the guard working.
    */
-  public function testTheModuleStandsDownUnderANonApexTheme(): void {
+  public function testTheModuleStandsDownUnderNonApexTheme(): void {
     $this->config('system.theme')->set('default', 'stark')->save();
     $this->rebuildAll();
 

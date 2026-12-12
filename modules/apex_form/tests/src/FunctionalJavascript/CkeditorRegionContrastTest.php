@@ -27,9 +27,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * (4.5:1 for text); the editor and the floating UI paint the region's form
  * background; headings, the dropdown (the region's menu, hovered too) and
  * the balloon's action button (the region's button, hovered too) follow
- * their region variables and stay readable. The negative control renders the same form in an admin theme,
- * where CKEditor must keep its own white background and the APEX stylesheet
- * must not load at all (rule 12b).
+ * their region variables and stay readable. The negative control renders the
+ * same form in an admin theme, where CKEditor must keep its own white
+ * background and the APEX stylesheet must not load at all (rule 12b).
  *
  * Form control borders (WCAG 1.4.11): a text input, a textarea, a select, a
  * checkbox and the editor each border at 3:1 against their own fill and
@@ -775,7 +775,7 @@ JS);
   /**
    * Under a non-APEX front theme no APEX form styling loads (rule 12b).
    */
-  public function testANonApexFrontThemeIsUntouched(): void {
+  public function testNonApexFrontThemeIsUntouched(): void {
     $this->useAdminTheme(FALSE);
     $this->container->get('theme_installer')->install(['olivero']);
     $this->config('system.theme')->set('default', 'olivero')->save();

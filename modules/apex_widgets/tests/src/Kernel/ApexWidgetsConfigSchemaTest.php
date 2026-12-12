@@ -38,6 +38,14 @@ final class ApexWidgetsConfigSchemaTest extends KernelTestBase {
     'entity_reference_revisions',
     'paragraphs',
     'apex',
+    // The schema of the widgets' field and form display settings lives in
+    // these core modules (apex_widgets.info.yml dependencies).
+    'text',
+    'options',
+    'link',
+    'image',
+    'datetime',
+    'datetime_range',
     'apex_widgets',
   ];
 

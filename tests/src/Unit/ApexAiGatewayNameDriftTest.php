@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -26,6 +27,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class ApexAiGatewayNameDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -57,17 +59,15 @@ final class ApexAiGatewayNameDriftTest extends UnitTestCase {
     $bridgeSeen = FALSE;
     $scanned = 0;
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveCallbackFilterIterator(
-          new \RecursiveDirectoryIterator($root . '/' . $tree, \FilesystemIterator::SKIP_DOTS),
-          static fn (\SplFileInfo $file): bool => $file->getFilename() !== 'node_modules'
-            && !in_array(substr($file->getPathname(), strlen($root) + 1) . '/', self::HISTORY, TRUE),
-        ),
+      $iterator = self::sourceTreeWalker(
+        $root . '/' . $tree,
+        static fn (\SplFileInfo $file): bool => $file->getFilename() !== 'node_modules'
+          && !in_array(substr($file->getPathname(), strlen($root) + 1) . '/', self::HISTORY, TRUE),
       );
       foreach ($iterator as $file) {
         $name = $file->getFilename();
         // This file names the old module to explain itself.
-        if ($file->getPathname() === __FILE__) {
+        if (realpath($file->getPathname()) === realpath(__FILE__)) {
           continue;
         }
         if ($name === 'CHANGELOG.md' || preg_match('/\.(php|module|install|theme|yml|twig|js|css|md|json|neon|html|sh)$/', $name) !== 1) {
@@ -89,7 +89,7 @@ final class ApexAiGatewayNameDriftTest extends UnitTestCase {
       }
     }
 
-    // Control: the scan read the trees and saw the neighbour it must ignore.
+    // Control: the scan read the trees and saw the neighbor it must ignore.
     $this->assertGreaterThan(1000, $scanned, 'Too few files scanned.');
     $this->assertTrue($bridgeSeen, 'The scan never saw apex_ai_bridge, so it cannot prove it ignores it.');
     $this->assertSame([], $old, "Files still naming the old module apex_ai:\n  " . implode("\n  ", $old));

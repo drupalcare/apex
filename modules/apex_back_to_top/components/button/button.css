@@ -1,3 +1,4 @@
+/* stylelint-disable custom-property-pattern -- --_start, --_end and --_scroll are this component's private properties (the -- underscore convention); --_scroll is written by button.js and read by BackToTopBehaviorTest. */
 /**
  * @file
  * Back to top button: BEM .apex-back-to-top, uses --apex-back-to-top-* vars.
@@ -35,49 +36,43 @@
 
   .apex-back-to-top {
     position: fixed;
-    inset-block-end: var(--apex-back-to-top-margin-vertical);
-    inline-size: var(--apex-back-to-top-size);
-    block-size: var(--apex-back-to-top-size);
+    z-index: var(--apex-z-notification, 440);
     display: flex;
+    visibility: hidden;
+    overflow: visible;
     align-items: center;
     justify-content: center;
-    padding: 0;
     margin: 0;
-    border: var(--apex-back-to-top-border-size) solid var(--apex-back-to-top-border);
-    border-radius: var(--apex-back-to-top-radius);
-    background-color: var(--apex-back-to-top-background);
-    color: var(--apex-back-to-top-icon);
+    padding: 0;
     cursor: pointer;
-    z-index: var(--apex-z-notification, 440);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(var(--apex-space-s, 0.75rem));
     transition:
       opacity var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease),
       visibility var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease),
       transform var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease),
       color var(--apex-duration-normal, 0.2s) var(--apex-ease-out, ease);
-    overflow: visible;
+    transform: translateY(var(--apex-space-s, 0.75rem));
+    opacity: 0;
+    color: var(--apex-back-to-top-icon);
+    border: var(--apex-back-to-top-border-size) solid var(--apex-back-to-top-border);
+    border-radius: var(--apex-back-to-top-radius);
+    background-color: var(--apex-back-to-top-background);
     /* The faint light edge separates a dark button from a dark page. */
     box-shadow:
-      0 4px 14px rgb(0 0 0 / 0.22),
-      0 0 0 1px rgb(255 255 255 / 0.12);
+      0 var(--pb-px4, 4px) var(--pb-px14, 14px) color-mix(in sRGB, black 22%, transparent),
+      0 0 0 var(--pb-px1, 1px) color-mix(in sRGB, white 12%, transparent);
+    inset-block-end: var(--apex-back-to-top-margin-vertical);
+    inline-size: var(--apex-back-to-top-size);
+    block-size: var(--apex-back-to-top-size);
   }
 
   .apex-back-to-top.is-visible {
-    opacity: 1;
     visibility: visible;
     transform: translateY(0);
+    opacity: 1;
   }
 
   .apex-back-to-top:hover {
     color: var(--apex-back-to-top-hover);
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .apex-back-to-top:where(.is-visible):hover {
-      transform: translateY(-3px);
-    }
   }
 
   .apex-back-to-top:focus-visible {
@@ -130,8 +125,8 @@
 
   /* Outline style: see-through, tinted so the icon reads on any page color. */
   .apex-back-to-top--outline {
-    background-color: color-mix(in srgb, var(--apex-back-to-top-background) 65%, transparent);
-    backdrop-filter: blur(6px);
+    background-color: color-mix(in sRGB, var(--apex-back-to-top-background) 65%, transparent);
+    backdrop-filter: blur(var(--pb-px6, 6px));
   }
 
   /* Progress ring. The border is the track: ::before is the part still to
@@ -148,15 +143,15 @@
   .apex-back-to-top--progress::before {
     position: absolute;
     z-index: -1;
-    inset: calc(1px - var(--apex-back-to-top-border-size));
-    border-radius: max(0px, calc(var(--apex-back-to-top-radius) - 1px));
-    background-color: var(--apex-back-to-top-background);
     content: "";
+    border-radius: max(0px, calc(var(--apex-back-to-top-radius) - var(--pb-px1, 1px)));
+    background-color: var(--apex-back-to-top-background);
+    inset: calc(var(--pb-px1, 1px) - var(--apex-back-to-top-border-size));
   }
 
   .apex-back-to-top--progress:where(.apex-back-to-top--outline)::before {
-    background-color: color-mix(in srgb, var(--apex-back-to-top-background) 65%, transparent);
-    backdrop-filter: blur(6px);
+    background-color: color-mix(in sRGB, var(--apex-back-to-top-background) 65%, transparent);
+    backdrop-filter: blur(var(--pb-px6, 6px));
   }
 
   .apex-back-to-top__progress {
@@ -168,22 +163,22 @@
   .apex-back-to-top__progress::before,
   .apex-back-to-top__progress::after {
     position: absolute;
-    inset: 0;
     box-sizing: border-box;
-    border-radius: var(--apex-back-to-top-radius);
     content: "";
+    border-radius: var(--apex-back-to-top-radius);
+    inset: 0;
   }
 
   .apex-back-to-top__progress::before {
     border: var(--apex-back-to-top-border-size) solid var(--apex-back-to-top-border);
-    mask: conic-gradient(transparent var(--_scroll, 0%), #000 0);
+    mask: conic-gradient(transparent var(--_scroll, 0%), black 0);
   }
 
   /* A ring thinner than the border keeps the border color inside it. */
   .apex-back-to-top__progress::after {
     border: var(--apex-back-to-top-progress-size) solid var(--apex-back-to-top-progress);
     box-shadow: inset 0 0 0 max(0px, calc(var(--apex-back-to-top-border-size) - var(--apex-back-to-top-progress-size))) var(--apex-back-to-top-border);
-    mask: conic-gradient(#000 var(--_scroll, 0%), transparent 0);
+    mask: conic-gradient(black var(--_scroll, 0%), transparent 0);
   }
 
   .apex-back-to-top__icon {
@@ -199,6 +194,12 @@
   .apex-back-to-top__icon-svg {
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .apex-back-to-top:where(.is-visible):hover {
+      transform: translateY(-3px);
+    }
   }
 
   /* Visibility below a viewport width is injected in head via data-apex-back-to-top="hide-below-width". */
@@ -217,9 +218,9 @@
 
   @media (forced-colors: active) {
     .apex-back-to-top {
-      background-color: ButtonFace;
       color: ButtonText;
       border-color: ButtonText;
+      background-color: ButtonFace;
     }
 
     .apex-back-to-top:hover {

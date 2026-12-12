@@ -21,30 +21,30 @@
 }
 
 .paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) .pb-content__title {
+  color: var(--r-heading);
   font-size: var(--apex-text-xl);
   font-weight: var(--apex-font-bold, 700);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) :is(p, .field--name-pb-content-body) {
-  font-size: max(0.9375rem, var(--apex-text-base));
   color: var(--r-text);
+  font-size: var(--apex-text-base);
 }
 
 .paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) .pb-content__title {
-  line-height: var(--pb-sl-leading-snug);
   letter-spacing: var(--pb-sl-tracking-snug);
+  line-height: var(--pb-sl-leading-snug);
 }
 
 .paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) :is(p, .field--name-pb-content-body) {
-  line-height: var(--apex-leading-xs);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
 }
 
 :where(.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) a) {
-  color: var(--r-link);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
   transition: color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  color: var(--r-link);
+  text-underline-offset: 0.2em;
 }
 
 :where(.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) a:is(:hover, :focus-visible)) {
@@ -59,5 +59,31 @@
 @media (prefers-reduced-motion: reduce) {
   :where(.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) a) {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Card edge is --pb-sl-card-edge, raised once in pb-sl-base.css. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* Card edge is a border; the browser forces its color. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-split :is(.pb-simple__inner, .pb-icon__inner) {
+    break-inside: avoid;
   }
 }

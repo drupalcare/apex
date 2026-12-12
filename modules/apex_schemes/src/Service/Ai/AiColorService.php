@@ -14,15 +14,16 @@ use Drupal\Core\StringTranslation\StringTranslationTrait;
 /**
  * Builds the color prompt, sends it, and reads the reply back as regions.
  *
- * The gateway is nullable and injected with `@?apex_ai_gateway.gateway`. That is the
- * whole optional-dependency mechanism: apex_schemes declares no dependency on
- * apex_ai_gateway, so on a site without it the container passes NULL here, every
- * method answers "unavailable", and the scheme form omits its AI option. With
- * apex_ai_gateway installed the same code path lights up, and nothing else changes.
+ * The gateway is nullable and injected with `@?apex_ai_gateway.gateway`. That
+ * is the whole optional-dependency mechanism: apex_schemes declares no
+ * dependency on apex_ai_gateway, so on a site without it the container passes
+ * NULL here, every method answers "unavailable", and the scheme form omits its
+ * AI option. With apex_ai_gateway installed the same code path lights up, and
+ * nothing else changes.
  *
- * The class references apex_ai_gateway's interface by name, which is safe precisely
- * because it is only a type hint on a nullable argument — PHP never loads
- * AiGatewayInterface when the argument is NULL.
+ * The class references apex_ai_gateway's interface by name, which is safe
+ * precisely because it is only a type hint on a nullable argument — PHP never
+ * loads AiGatewayInterface when the argument is NULL.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

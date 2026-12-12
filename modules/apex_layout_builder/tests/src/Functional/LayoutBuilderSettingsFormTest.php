@@ -20,9 +20,10 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * coupling fails silently (`ApexFormLocation::exists()` returns FALSE), so
  * a missing field leaves no trace.
  *
- * Nothing renders from the three settings. `ApexLayoutBase::getDefaultBreakpoint()`
- * reads them once to seed `collapse_breakpoint` of a new section, so their
- * effect is only visible in the "Configure section" form.
+ * Nothing renders from the three settings.
+ * `ApexLayoutBase::getDefaultBreakpoint()` reads them once to seed
+ * `collapse_breakpoint` of a new section, so their effect is only visible in
+ * the "Configure section" form.
  *
  * That form is `_admin_route: TRUE` in `layout_builder.routing.yml`, so the
  * setting must be read from the default theme, not the active (admin) one;
@@ -264,7 +265,7 @@ final class LayoutBuilderSettingsFormTest extends ApexThemeBrowserTestBase {
    * The accordion is not `#tree`d, so core's theme settings submit writes
    * the flat values; this module ships no submit handler.
    */
-  public function testASavedValueReachesThemeConfig(): void {
+  public function testSavedValueReachesThemeConfig(): void {
     $this->loginAsThemeAdmin();
 
     $this->submitForm([
@@ -286,7 +287,7 @@ final class LayoutBuilderSettingsFormTest extends ApexThemeBrowserTestBase {
    *
    * Core enforces `#min`/`#max` on a `number` element server-side.
    */
-  public function testAValueOutsideTheBoundsIsRefused(): void {
+  public function testValueOutsideTheBoundsIsRefused(): void {
     $this->loginAsThemeAdmin();
 
     $this->submitForm([
@@ -308,7 +309,7 @@ final class LayoutBuilderSettingsFormTest extends ApexThemeBrowserTestBase {
    * Asserted per column count because `getColumnCount()` derives the key from
    * the layout's icon map.
    */
-  public function testTheConfiguredDefaultReachesANewSectionUnderTheApexTheme(): void {
+  public function testTheConfiguredDefaultReachesNewSectionUnderTheApexTheme(): void {
     // A distinct value per column count exposes a wrong key.
     $config = $this->config('apex_theme.settings');
     foreach (self::COLUMN_COUNTS as $columns) {
@@ -336,7 +337,7 @@ final class LayoutBuilderSettingsFormTest extends ApexThemeBrowserTestBase {
    * renders under `system.theme:admin` while the setting lives on the
    * default theme. Same as the test above plus an admin theme.
    */
-  public function testTheConfiguredDefaultReachesANewSectionUnderASeparateAdminTheme(): void {
+  public function testTheConfiguredDefaultReachesNewSectionUnderSeparateAdminTheme(): void {
     $this->container->get('theme_installer')->install(['claro']);
     $this->config('system.theme')->set('admin', 'claro')->save();
     $this->config('apex_theme.settings')
@@ -361,7 +362,7 @@ final class LayoutBuilderSettingsFormTest extends ApexThemeBrowserTestBase {
    * `buildConfigurationForm()` builds the gap and breakpoint pair only for
    * columnar layouts; the branch reads the plugin definition, not the ID.
    */
-  public function testAStackedLayoutOffersNoBreakpointOrGapField(): void {
+  public function testStackedLayoutOffersNoBreakpointOrGapField(): void {
     $this->enableLayoutOverrides();
     $node = $this->createLayoutNode();
     $this->loginAsLayoutAdmin();
@@ -479,7 +480,7 @@ final class LayoutBuilderSettingsFormTest extends ApexThemeBrowserTestBase {
    * save fail on a field the administrator never edited. The schema owns the
    * bound and `apex.form.schema_bound_resolver` clamps `#default_value`.
    */
-  public function testAnOverlongStoredClassNoLongerBlocksALaterSave(): void {
+  public function testAnOverlongStoredClassNoLongerBlocksLaterSave(): void {
     $this->enableLayoutOverrides();
     $this->createLayoutNode();
     $this->setLayoutSections([

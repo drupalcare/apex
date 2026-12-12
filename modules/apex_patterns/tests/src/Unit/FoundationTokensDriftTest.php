@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_patterns\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\apex_patterns\Service\Library\FoundationSampleBuilder;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -28,6 +29,7 @@ use PHPUnit\Framework\TestCase;
 final class FoundationTokensDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The monorepo root, where the theme CSS lives; skips outside it.
@@ -57,7 +59,7 @@ final class FoundationTokensDriftTest extends TestCase {
     $dir = $this->root() . '/themes/apex_theme/css';
     self::assertDirectoryExists($dir, 'The base theme CSS must be found, or this test proves nothing.');
     $names = [];
-    $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS));
+    $files = self::sourceTreeWalker($dir);
     foreach ($files as $file) {
       if ($file->getExtension() !== 'css') {
         continue;
@@ -114,7 +116,7 @@ final class FoundationTokensDriftTest extends TestCase {
   }
 
   /**
-   * Whether a declared name falls under a foundation's prefixes and not its ignore list.
+   * Whether a declared name falls under a foundation's prefixes.
    *
    * @param array<string, mixed> $foundation
    *   A foundation.

@@ -87,7 +87,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * The base case for the whole module. `apex_theme` seeds 1400/px, so this is
    * what a site builder sees before touching anything.
    */
-  public function testASeededInstallCapsTheInnerAtTheThemesWidth(): void {
+  public function testSeededInstallCapsTheInnerAtTheThemesWidth(): void {
     $this->loginAsWidthAdmin();
     $this->drupalGet('<front>');
 
@@ -188,7 +188,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * tokens apply through static CSS. So the correct output is the *absence* of
    * a `.apex-page` block — not a block restating the defaults.
    */
-  public function testAStockInstallEmitsNoSpacingOverrides(): void {
+  public function testStockInstallEmitsNoSpacingOverrides(): void {
     $this->loginAsWidthAdmin();
     $this->drupalGet('<front>');
 
@@ -212,7 +212,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * ApexWidthDefaults::PADDING_OFF_BY_DEFAULT decides. A stored FALSE (the
    * owner unticking it) brings the padding back.
    */
-  public function testAStockInstallTurnsOffThePrimaryNavigationPadding(): void {
+  public function testStockInstallTurnsOffThePrimaryNavigationPadding(): void {
     $this->drupalGet('<front>');
     $session = $this->assertSession();
     $session->elementExists('css', '#nav-primary-inner.apex-padding-inline-off.apex-padding-block-off');
@@ -347,7 +347,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * pair (200/16 = 12.5) and `sanitizeDimension()` reads the bound for the
    * unit the value is *stored* in, which is what this asserts end to end.
    */
-  public function testARemSpacingIsClampedAgainstTheRemCeiling(): void {
+  public function testRemSpacingIsClampedAgainstTheRemCeiling(): void {
     $this->setWidthSettings([
       ['width__container_gap_auto_on', FALSE],
       ['width__container_gap_value', 200],
@@ -389,7 +389,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * The debug class is the only externally visible statement of which level
    * won, so it is asserted alongside the value everywhere below.
    */
-  public function testAPageWithNoNodeReportsTheSiteSource(): void {
+  public function testPageWithNoNodeReportsTheSiteSource(): void {
     $this->loginAsWidthAdmin();
     $this->drupalGet('<front>');
 
@@ -403,7 +403,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * calculator that returned the first stored entity for any node would pass a
    * single-type fixture.
    */
-  public function testAContentTypeWidthOverridesTheSiteWidth(): void {
+  public function testContentTypeWidthOverridesTheSiteWidth(): void {
     $this->setWidthSettings([['width__per_type_on', TRUE]]);
     $overridden = $this->widthNode('Overridden', self::FIXTURE_TYPE);
     $plain = $this->widthNode('Plain', self::OTHER_TYPE);
@@ -431,7 +431,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * Both overrides are configured and stored, so this asserts the priority
    * order rather than merely that the node level works at all.
    */
-  public function testAPerNodeWidthBeatsThePerTypeWidth(): void {
+  public function testPerNodeWidthBeatsThePerTypeWidth(): void {
     $this->setWidthSettings([
       ['width__per_type_on', TRUE],
       ['width__per_node_on', TRUE],
@@ -508,7 +508,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * — uncapped for the site, inherit for a content type — so the same number
    * has to produce two different outcomes two lines apart in the calculator.
    */
-  public function testAZeroTypeWidthInheritsTheSiteWidth(): void {
+  public function testZeroTypeWidthInheritsTheSiteWidth(): void {
     $this->setWidthSettings([['width__per_type_on', TRUE]]);
     $node = $this->widthNode('Inheriting type');
     $this->storeTypeWidth(self::FIXTURE_TYPE, 0.0, 'rem');
@@ -545,7 +545,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * if the invalidation it drives actually reaches the injected string, so
    * this writes config without rebuilding anything and re-reads the page.
    */
-  public function testANewWidthAppliesWithoutACacheRebuild(): void {
+  public function testNewWidthAppliesWithoutCacheRebuild(): void {
     $this->loginAsWidthAdmin();
     $this->drupalGet('<front>');
     $this->assertStringContainsString(
@@ -571,7 +571,7 @@ final class WidthRenderTest extends ApexThemeBrowserTestBase {
    * `.apex-page`, which only an APEX theme emits, and the sibling `apex_table`
    * was found shipping its stylesheet under any theme for want of this gate.
    */
-  public function testNothingIsEmittedUnderANonApexTheme(): void {
+  public function testNothingIsEmittedUnderNonApexTheme(): void {
     $this->config('system.theme')->set('default', 'stark')->save();
     $this->rebuildAll();
     $this->loginAsWidthAdmin();

@@ -117,11 +117,12 @@ final class OverlayLoginBlock extends BlockBase implements ContainerFactoryPlugi
   protected function blockAccess(AccountInterface $account): AccessResult {
     // Stand down where a login form already exists, using core's own list:
     // UserLoginBlock::blockAccess() forbids itself on `user.login` and
-    // `user.logout` (core/modules/user/src/Plugin/Block/UserLoginBlock.php:71-78).
+    // `user.logout`
+    // (core/modules/user/src/Plugin/Block/UserLoginBlock.php:71-78).
     // renderUserLoginBlock() skips core's access check, so without this the
-    // page has two login forms (duplicate field names break autofill).
-    // The check lives here, not there, so the trigger button is suppressed
-    // too. `route.name` is required so the result is cached per route.
+    // page has two login forms (duplicate field names break autofill). The
+    // check lives here, not there, so the trigger button is suppressed too.
+    // `route.name` is required so the result is cached per route.
     $onALoginRoute = in_array(
       $this->routeMatch->getRouteName(),
       ['user.login', 'user.logout'],

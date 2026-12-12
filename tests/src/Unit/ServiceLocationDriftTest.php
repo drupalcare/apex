@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -31,6 +32,7 @@ use Symfony\Component\Yaml\Yaml;
 final class ServiceLocationDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees whose services are graded.
@@ -62,7 +64,7 @@ final class ServiceLocationDriftTest extends TestCase {
   /**
    * Every graded service is in a Category directory and has an interface.
    */
-  public function testServicesLiveInACategoryAndImplementAnInterface(): void {
+  public function testServicesLiveInCategoryAndImplementAnInterface(): void {
     $violations = [];
     $graded = 0;
     foreach ($this->serviceFiles() as $class => $path) {
@@ -191,12 +193,7 @@ final class ServiceLocationDriftTest extends TestCase {
     $moduleDirs = [];
     $definitions = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator(
-          $this->root() . '/' . $tree,
-          \FilesystemIterator::SKIP_DOTS
-        )
-      );
+      $iterator = self::sourceTreeWalker($this->root() . '/' . $tree);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo || !$file->isFile()) {
           continue;

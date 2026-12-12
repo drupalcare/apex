@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
- * A project shipping a comment-only YAML file also ships the eslint rule that allows it.
+ * A project shipping a comment-only YAML file ships the eslint rule too.
  *
  * Drupal.org's eslint job runs `--ext=.js,.yml`, and core's `.eslintrc.json`
  * enables `plugin:yml/recommended`, whose `no-empty-document` rule fails any
@@ -34,9 +35,10 @@ use PHPUnit\Framework\TestCase;
 final class EslintEmptyDocumentRuleDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
-   * Trees walked. Both module trees plus every theme; `apex_author` is not ours.
+   * Trees walked: both module trees plus every theme, not `apex_author`.
    *
    * @var list<string>
    */
@@ -208,9 +210,7 @@ final class EslintEmptyDocumentRuleDriftTest extends TestCase {
     }
 
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-    );
+    $iterator = self::sourceTreeWalker($dir);
 
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {

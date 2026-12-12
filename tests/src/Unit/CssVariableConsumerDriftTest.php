@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -24,7 +25,10 @@ use PHPUnit\Framework\TestCase;
  *
  * Exemption classes:
  * 1. Vendored assets (Font Awesome, Material Symbols).
- * 2. Foreign namespaces: `--gin-*`, `--ck*`, `--claro*`, `--drupal*`.
+ * 2. Foreign namespaces: `--gin-*`, `--ck*`, `--claro*`, `--drupal*`, and
+ *    `--pb-*`, which Paragraphs Bundles owns and declares in its own base
+ *    stylesheet (CLAUDE.md rule 31); apex_patterns depends on that module, so
+ *    the declaration is loaded with it. Never renamed here.
  * 3. Self-guarded consumers: a selector such as
  *    `[style*="--apex-menu-badge-bg"]` cannot apply unless the inline style
  *    declares the property.
@@ -33,6 +37,9 @@ use PHPUnit\Framework\TestCase;
  * Named exemptions:
  * - `--apex-region-border`, appended unconditionally at `RegionStyle.php:211`
  *   with its own nested fallback.
+ * - The Claro admin-theme variables read by `patterns-insert.css`, which
+ *   styles the admin-only insert form; core's Claro declares them
+ *   (`core/themes/claro/css/base/variables.css`).
  *
  * The 12 `--apex-h1..h6-{font-size,line-height}` vars used to be a fifth
  * class, built in PHP by concatenation and matched here by suffix. Since the
@@ -49,6 +56,7 @@ use PHPUnit\Framework\TestCase;
 final class CssVariableConsumerDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees whose stylesheets are ours to keep honest.
@@ -67,7 +75,7 @@ final class CssVariableConsumerDriftTest extends TestCase {
   /**
    * Namespaces core and contrib own. We read these and never declare them.
    */
-  private const FOREIGN_PATTERN = '/^--(gin|ck|claro|drupal|fa|_fa)/';
+  private const FOREIGN_PATTERN = '/^--(gin|ck|claro|drupal|fa|_fa|pb-)/';
 
   /**
    * Named exemptions, each mapped to the reason it is exempt.
@@ -80,6 +88,21 @@ final class CssVariableConsumerDriftTest extends TestCase {
   private const EXEMPT = [
     '--apex-region-border' => 'RegionStyle.php:211 appends it '
     . 'unconditionally, and its value carries a nested var() fallback.',
+    '--base-border-radius' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-absolutezero' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-focus' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-gray-050' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-gray-200' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-gray-300' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-gray-800' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-text' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--color-white' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--font-size-s' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--font-size-xs' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--font-size-xxs' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--space-m' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--space-s' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
+    '--space-xs' => 'Claro admin variable read by patterns-insert.css, declared by core Claro (variables.css).',
   ];
 
   /**
@@ -338,9 +361,7 @@ final class CssVariableConsumerDriftTest extends TestCase {
       if (!is_dir($base)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($base);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo) {
           continue;
@@ -360,7 +381,9 @@ final class CssVariableConsumerDriftTest extends TestCase {
         $code = (string) preg_replace('!^\s*//.*$!m', '', $code);
         $code = (string) preg_replace('!^\s*\*.*$!m', '', $code);
 
-        preg_match_all('/["\'](--[a-z0-9-]+)\s*:/', $code, $literal);
+        // A name opens a quoted literal, or follows a `;` inside an inline
+        // style string (`'--apex-a: 1; --apex-b: 2'`).
+        preg_match_all('/(?:["\']|;\s*)(--[a-z0-9-]+)\s*:/', $code, $literal);
         foreach ($literal[1] as $property) {
           $found[$property] = TRUE;
         }
@@ -399,9 +422,7 @@ final class CssVariableConsumerDriftTest extends TestCase {
       if (!is_dir($base)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($base);
       foreach ($iterator as $file) {
         if (!$file instanceof \SplFileInfo
           || $file->getExtension() !== 'css'

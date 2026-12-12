@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -28,6 +29,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class PickerLibraryAttachmentDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * The wrapper value the picker's CSS and JS both key off.
@@ -347,12 +349,7 @@ final class PickerLibraryAttachmentDriftTest extends TestCase {
     }
 
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator(
-        $dir,
-        \FilesystemIterator::SKIP_DOTS,
-      ),
-    );
+    $iterator = self::sourceTreeWalker($dir);
 
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {

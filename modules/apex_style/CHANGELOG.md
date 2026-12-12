@@ -72,7 +72,7 @@ _Pre-release alpha. Twenty-two runtime commits landed between the alpha tag and
   class `apex-admin-field--full-row`, which `apex-admin-settings.css` lists
   with the other full-width items.
 - **A test renamed:** `StyleRenderTest::testEnablingABorderOnTheStockThemeRendersNothingVisible()`
-  is now `testEnablingABorderOnTheStockThemeRendersTheOwnerDefaults()`. The
+  is now `testEnablingBorderOnTheStockThemeRendersTheOwnerDefaults()`. The
   theme's seed was fixed (f4e38145), so the old name described a symptom
   that no longer exists; the test now pins seed == owner default.
 - Relicensed **MIT to GPL-2.0-or-later** with the rest of the free APEX suite.

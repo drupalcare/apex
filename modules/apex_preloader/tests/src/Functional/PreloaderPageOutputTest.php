@@ -15,29 +15,30 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * The output half: what reaches the page, and when it does not.
  *
  * The structural fact that shapes every test here is that **this module has no
- * off switch**. `PreloaderDecisionService::getDecision()` returns `show => TRUE`
- * for any APEX-themed request that clears four gates — not a Layout Builder
- * route, not an authenticated user when "Hide for authenticated users" is set,
- * inside the chosen visibility scope, and matching the path rules — and there is
- * no `preloader__on` key anywhere. The parent's `ThemeSettingsResetService` even
- * documents the convention this module does not follow ("Modules without this
- * key are always-active; no reset applies"). So enabling the module *is* the
- * switch: a stock install covers every page, for every visitor, with a
- * full-viewport overlay. The four gates are therefore the whole of the module's
- * visibility contract, and each is pinned below in both directions.
+ * off switch**. `PreloaderDecisionService::getDecision()` returns `show =>
+ * TRUE` for any APEX-themed request that clears four gates — not a Layout
+ * Builder route, not an authenticated user when "Hide for authenticated users"
+ * is set, inside the chosen visibility scope, and matching the path rules — and
+ * there is no `preloader__on` key anywhere. The parent's
+ * `ThemeSettingsResetService` even documents the convention this module does
+ * not follow ("Modules without this key are always-active; no reset applies").
+ * So enabling the module *is* the switch: a stock install covers every page,
+ * for every visitor, with a full-viewport overlay. The four gates are therefore
+ * the whole of the module's visibility contract, and each is pinned below in
+ * both directions.
  *
  * The second fact is that the module paints twice through different mechanisms
  * and only one of them is conditional. The critical `<style>` block is
  * unconditional on any page that shows the overlay; the hide-below-width block
- * is emitted only for a positive width. Both go through `ApexInlineCssInjector`,
- * so both are wrapped in the full cascade-layer ladder — which is why every
- * assertion goes through the trait's ::criticalDeclarations() rather than
- * matching the tag body.
+ * is emitted only for a positive width. Both go through
+ * `ApexInlineCssInjector`, so both are wrapped in the full cascade-layer ladder
+ * — which is why every assertion goes through the trait's
+ * ::criticalDeclarations() rather than matching the tag body.
  *
  * NO FIX. Findings are filed, not fixed — the maintainer's call:
  *
- * FINDING (a): **the critical CSS puts the overlay at the wrong z-index token.**
- * `ApexPreloaderHooks::buildCriticalCss()` emits
+ * FINDING (a): **the critical CSS puts the overlay at the wrong z-index
+ * token.** `ApexPreloaderHooks::buildCriticalCss()` emits
  * `z-index:var(--apex-z-overlay,420)` while `overlay.css` — the component
  * stylesheet, at higher specificity and loading later — uses
  * `var(--apex-z-preloader)`, and `apex-variables.css` gives those tokens
@@ -54,8 +55,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * because the theme embeds the component with `{% embed 'apex_preloader:
  * overlay' with {…} only %}` and Twig's `only` replaces the context for
  * everything inside that embed, block bodies included — so
- * `preloader_message_html`, which `ApexPreloaderHooks::preprocessHtml()` sets on
- * the *html* template's variables, was undefined there and the slot's
+ * `preloader_message_html`, which `ApexPreloaderHooks::preprocessHtml()` sets
+ * on the *html* template's variables, was undefined there and the slot's
  * condition was always false. The module side was correct end to end the whole
  * time. The theme lane took the handoff in `8f3f1c396` and added
  * `preloader_message_html: preloader_message_html` to the `with` hash
@@ -93,9 +94,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * `generateAbsoluteString('public://' . $s)`. A site builder who types the
  * root-relative path their file actually has — `modules/custom/x/logo.svg`,
  * `sites/default/files/logo.svg`, `libraries/brand/logo.svg` — gets a URL under
- * `sites/default/files/` with that path appended, which resolves to nothing. The
- * field's own description only ever shows a `themes/` example, so the shape that
- * works is discoverable but the shape that silently fails is not rejected.
+ * `sites/default/files/` with that path appended, which resolves to nothing.
+ * The field's own description only ever shows a `themes/` example, so the shape
+ * that works is discoverable but the shape that silently fails is not rejected.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -190,7 +191,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * outcomes differ in the DOM. Hence the pair below — the default keyword
    * must be present AND the bogus string absent.
    */
-  public function testABogusEnumValueRendersAsTheDefault(): void {
+  public function testBogusEnumValueRendersAsTheDefault(): void {
     // CONTROL: a valid non-default value is honored, so the setting is live
     // and reaches the attribute at all.
     $this->setPreloaderSettings([
@@ -249,7 +250,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * which `pathMatchesRules():224` parses as an INCLUDE — so it suppressed
    * every page that was not `user/...`, the opposite of the intent.
    */
-  public function testAGlobRuleDoesNotCrossASlash(): void {
+  public function testGlobRuleDoesNotCrossSlash(): void {
     // `*` cannot cross the slash, so this does not reach `user/password`.
     $this->setPreloaderSettings([
       ['preloader__visibility', 'entire_site'],
@@ -284,7 +285,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * anonymous specifically, because every other test here is authenticated and
    * would not notice a regression that made the overlay admin-only.
    */
-  public function testAStockInstallShowsTheOverlayToAnonymous(): void {
+  public function testStockInstallShowsTheOverlayToAnonymous(): void {
     // "Stock install" meant something different when this was written:
     // the module had no activating key, so enabling it was the switch.
     // Since 782fca86 the shipped default is OFF, so the equivalent
@@ -408,7 +409,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * schema ranges — so nothing but this rule catches the pair. Without it the
    * JavaScript would be told to force-hide before it is allowed to hide.
    */
-  public function testAMaximumBelowTheMinimumIsRaisedToIt(): void {
+  public function testMaximumBelowTheMinimumIsRaisedToIt(): void {
     $this->setPreloaderSettings([
       ['preloader__min_display_time_value', 5000],
       ['preloader__max_display_time_value', 800],
@@ -446,7 +447,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * emitting no media query at all rather than one that can never match — so
    * the absence of the second <style> tag is the feature, not an omission.
    */
-  public function testTheViewportStyleBlockIsEmittedOnlyForAPositiveWidth(): void {
+  public function testTheViewportStyleBlockIsEmittedOnlyForPositiveWidth(): void {
     // "Stock install" meant something different when this was written:
     // the module had no activating key, so enabling it was the switch.
     // Since 782fca86 the shipped default is OFF, so the equivalent
@@ -495,13 +496,13 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
   }
 
   /**
-   * FINDING (a): the critical CSS uses the overlay token, not the preloader one.
+   * FINDING (a): the critical CSS uses the overlay token, not preloader.
    *
    * Pinned as it stands so the disagreement is visible rather than latent. When
    * the maintainer decides which token is canonical, this assertion is the one
    * to flip.
    */
-  public function testTheCriticalCssUsesTheOverlayZIndexToken(): void {
+  public function testTheCriticalCssUsesTheOverlayZindexToken(): void {
     // "Stock install" meant something different when this was written:
     // the module had no activating key, so enabling it was the switch.
     // Since 782fca86 the shipped default is OFF, so the equivalent
@@ -521,7 +522,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * that the spinner, text and logo inside stay fully opaque. An `opacity`
    * declaration on `.apex-preloader` would fade all of them.
    */
-  public function testASolidBackgroundBelowFullOpacityBecomesRgba(): void {
+  public function testSolidBackgroundBelowFullOpacityBecomesRgba(): void {
     $this->setPreloaderSettings([
       ['preloader__background_type', 'solid'],
       ['preloader__background_color', '#336699'],
@@ -541,7 +542,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
   /**
    * A fully opaque solid background keeps its hex, with no rgba conversion.
    */
-  public function testAFullyOpaqueSolidBackgroundKeepsItsHex(): void {
+  public function testFullyOpaqueSolidBackgroundKeepsItsHex(): void {
     $this->setPreloaderSettings([
       ['preloader__background_type', 'solid'],
       ['preloader__background_color', '#336699'],
@@ -560,7 +561,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * semi-transparent gradient and defeat the setting, so the custom property is
    * deliberately set to `transparent` while both stops carry the alpha.
    */
-  public function testAGradientBelowFullOpacityClearsTheColorUnderneath(): void {
+  public function testGradientBelowFullOpacityClearsTheColorUnderneath(): void {
     $this->setPreloaderSettings([
       ['preloader__background_type', 'gradient'],
       ['preloader__background_gradient_from', '#000000'],
@@ -578,7 +579,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
   /**
    * A fully opaque gradient keeps both hex stops and no color underneath.
    */
-  public function testAFullyOpaqueGradientKeepsBothHexStops(): void {
+  public function testFullyOpaqueGradientKeepsBothHexStops(): void {
     $this->setPreloaderSettings([
       ['preloader__background_type', 'gradient'],
       ['preloader__background_gradient_from', '#112233'],
@@ -599,7 +600,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * makes switching away from an image type actually stop painting it in the
    * critical window, before the reverted config has anything to do with it.
    */
-  public function testATransparentBackgroundEmitsTheShorthand(): void {
+  public function testTransparentBackgroundEmitsTheShorthand(): void {
     $this->setPreloaderSettings([
       ['preloader__background_type', 'transparent'],
     ]);
@@ -616,7 +617,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * color is emitted whether or not a URL resolved, so the region never ends
    * up painting nothing.
    */
-  public function testAnImageBackgroundEmitsAUrlAndKeepsTheColorBehindIt(): void {
+  public function testAnImageBackgroundEmitsUrlAndKeepsTheColorBehindIt(): void {
     $this->setPreloaderSettings([
       ['preloader__background_type', 'image'],
       ['preloader__background_image_url', 'public://apex-test-bg.jpg'],
@@ -655,7 +656,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * on the way out of the resolver, and `CssUrlEscaper` is the render-time
    * backstop shared with `apex_region_backgrounds`.
    */
-  public function testAHostileImagePathCannotBreakOutOfTheCriticalRule(): void {
+  public function testHostileImagePathCannotBreakOutOfTheCriticalRule(): void {
     $this->setPreloaderSettings([
       ['preloader__background_type', 'image'],
       [
@@ -811,7 +812,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * `user/*` matches `user/2`; the same rule must not match `user/2/edit`,
    * which is what separates this glob from a plain prefix match.
    */
-  public function testAWildcardDoesNotCrossASlash(): void {
+  public function testWildcardDoesNotCrossSlash(): void {
     $account = $this->drupalCreateUser(['change own username']);
     $this->setPreloaderSettings([
       ['preloader__path_rules', 'user/*'],
@@ -851,7 +852,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * style says logo but `logo_url` is NULL — which a site with no theme logo
    * and no custom path produces without any user error.
    */
-  public function testALogoStyleWithNoLogoFallsBackToTheSpinner(): void {
+  public function testLogoStyleWithNoLogoFallsBackToTheSpinner(): void {
     $this->setPreloaderSettings([
       ['preloader__style', 'logo'],
       ['preloader__logo_use_default_on', FALSE],
@@ -867,7 +868,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
   /**
    * A custom logo path renders an img with the configured dimensions.
    */
-  public function testACustomLogoRendersWithItsConfiguredDimensions(): void {
+  public function testCustomLogoRendersWithItsConfiguredDimensions(): void {
     $this->setPreloaderSettings([
       ['preloader__style', 'logo'],
       ['preloader__logo_use_default_on', FALSE],
@@ -1014,7 +1015,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * halves are still asserted, so a future regression is attributed to the
    * right side of the boundary rather than blamed on the escaping.
    */
-  public function testAPlainTextMessageIsStoredAndRenderedEscaped(): void {
+  public function testPlainTextMessageIsStoredAndRenderedEscaped(): void {
     $this->setPreloaderSettings([
       ['preloader__message', 'Hold <em>on</em>'],
       ['preloader__message_format', 'plain_text'],
@@ -1041,7 +1042,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * `plain_text`, so naming `basic_html` without creating it would exercise
    * core's fallback-format path and prove nothing about this one.
    */
-  public function testAFilteredMessageRendersThroughItsFormat(): void {
+  public function testFilteredMessageRendersThroughItsFormat(): void {
     FilterFormat::create([
       'format' => 'basic_html',
       'name' => 'Basic HTML',
@@ -1160,7 +1161,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * `basic_html`, which this site lacks, so core's ProcessedText failed
    * closed and the message vanished.
    */
-  public function testAStoredFormatRendersOnASiteWithoutBasicHtml(): void {
+  public function testStoredFormatRendersOnSiteWithoutBasicHtml(): void {
     // Control: the old substitution target really is absent.
     self::assertNull(FilterFormat::load('basic_html'));
     FilterFormat::create([
@@ -1186,7 +1187,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * by `basic_html` and not by `strict_html`; the control below proves the
    * two formats really differ on it, so a pass is not a coincidence.
    */
-  public function testARestrictedStoredFormatStillStripsWhatItStrips(): void {
+  public function testRestrictedStoredFormatStillStripsWhatItStrips(): void {
     FilterFormat::create([
       'format' => 'basic_html',
       'name' => 'Basic HTML',
@@ -1234,7 +1235,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * alone discarded it. `basic_html` exists so the old allowlist, which
    * substituted it, would have rendered the message here.
    */
-  public function testADisabledStoredFormatRendersNothingAndCarriesItsTag(): void {
+  public function testDisabledStoredFormatRendersNothingAndCarriesItsTag(): void {
     FilterFormat::create([
       'format' => 'basic_html',
       'name' => 'Basic HTML',
@@ -1274,7 +1275,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * figure assertion is the control: the filter ran, so a missing stylesheet
    * is the attachment being dropped and not the filter being skipped.
    */
-  public function testALibraryAFilterAttachesReachesThePage(): void {
+  public function testLibraryFilterAttachesReachesThePage(): void {
     FilterFormat::create([
       'format' => 'caption_html',
       'name' => 'Caption HTML',
@@ -1305,7 +1306,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * through this format, so the absences are the filters and not a blank
    * message.
    */
-  public function testAStrippedCaptionedImageAttachesNoCaptionLibrary(): void {
+  public function testStrippedCaptionedImageAttachesNoCaptionLibrary(): void {
     FilterFormat::create([
       'format' => 'caption_strict',
       'name' => 'Caption strict',
@@ -1342,7 +1343,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * Pinned as it stands. The `themes/` branch is the counter-example in the
    * same test, so the assertion shows the rule rather than just the symptom.
    */
-  public function testARootRelativePathOutsideThemesResolvesUnderFiles(): void {
+  public function testRootRelativePathOutsideThemesResolvesUnderFiles(): void {
     $this->setPreloaderSettings([
       ['preloader__style', 'logo'],
       ['preloader__logo_use_default_on', FALSE],
@@ -1377,7 +1378,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
    * or a CSS url() matters. Rejecting to NULL sends the template down its
    * spinner fallback rather than emitting a half-escaped URL.
    */
-  public function testAnOffSiteLogoUrlWithAQuoteIsRejected(): void {
+  public function testAnOffSiteLogoUrlWithQuoteIsRejected(): void {
     $this->setPreloaderSettings([
       ['preloader__style', 'logo'],
       ['preloader__logo_use_default_on', FALSE],
@@ -1393,7 +1394,7 @@ final class PreloaderPageOutputTest extends ApexThemeBrowserTestBase {
   /**
    * A well-formed off-site logo URL is passed through unchanged.
    */
-  public function testAWellFormedOffSiteLogoUrlIsUsedAsIs(): void {
+  public function testWellFormedOffSiteLogoUrlIsUsedAsIs(): void {
     $this->setPreloaderSettings([
       ['preloader__style', 'logo'],
       ['preloader__logo_use_default_on', FALSE],

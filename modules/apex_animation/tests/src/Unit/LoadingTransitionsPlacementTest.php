@@ -72,7 +72,6 @@ final class LoadingTransitionsPlacementTest extends TestCase {
     // it via its own setting() helper; it does not use
     // ThemeSettingsProviderTrait, so there is no setter and no container
     // fallback to satisfy.
-
     // Only the two panes the parent builds; this module fills them.
     $section = [];
     foreach ([ApexFormLocation::LOADING_ON_CLICK, ApexFormLocation::LOADING_TRANSITIONS] as $pane) {

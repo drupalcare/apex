@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -22,7 +23,7 @@ use PHPUnit\Framework\TestCase;
  * literal (a URL) would truncate that line early and could hide a violation
  * after it, a false negative, never a false positive.
  *
- * `testTheScannerCanSeeAKnownPositive()` runs the identical scanner over
+ * `testTheScannerCanSeeKnownPositive()` runs the identical scanner over
  * fixtures that do contain each shape, since an empty set and a scanner that
  * read zero files produce the same output.
  */
@@ -30,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 final class NonAsciiInCodeDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded. Both are this lane's; `apex_author` is not.
@@ -87,7 +89,7 @@ final class NonAsciiInCodeDriftTest extends TestCase {
    * A control: the assertion above is an absence, and a scanner that reads
    * nothing produces the identical result.
    */
-  public function testTheScannerCanSeeAKnownPositive(): void {
+  public function testTheScannerCanSeeKnownPositive(): void {
     $caught = $this->offendingLines(".a { content: '\u{2014}'; }\n");
     self::assertNotSame(
       [],
@@ -203,9 +205,7 @@ final class NonAsciiInCodeDriftTest extends TestCase {
     }
 
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-    );
+    $iterator = self::sourceTreeWalker($dir);
 
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {

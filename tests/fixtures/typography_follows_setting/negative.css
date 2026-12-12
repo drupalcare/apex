@@ -1,0 +1,78 @@
+/* stylelint-disable declaration-empty-line-before -- deliberately un-layered test data, never loaded by any page; Nothing below may be flagged by TypographyFollowsSettingDriftTest. */
+/* p { line-height: 1.7; } -- a comment is prose, not a rule. */
+p {
+  line-height: var(--apex-body-line-height);
+}
+
+.intro {
+  font-size: clamp(var(--apex-text-base), 2vw, var(--apex-text-lg));
+}
+
+.chain {
+  line-height: var(--apex-leading-relaxed, var(--apex-body-line-height));
+}
+
+.aside {
+  font-size: 0.875em;
+  line-height: inherit;
+}
+
+blockquote::after {
+  content: "{ line-height: 2 }";
+}
+
+@media print {
+  p {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  :root {
+    --apex-fx-print-lh: 1.2;
+  }
+}
+
+/* A custom property that re-exports a role derived from the setting. */
+.chain-ok {
+  --apex-fx-ok-lh: var(--apex-leading-normal);
+  line-height: var(--apex-fx-ok-lh);
+}
+
+/* A custom property in em is relative to wherever a font size reads it. */
+.relative {
+  --apex-fx-rel-size: 0.875em;
+  font-size: var(--apex-fx-rel-size);
+}
+
+/* Unitless multipliers of setting tokens. */
+.hero h1 {
+  font-size: calc(var(--apex-h1-font-size) * var(--apex-hero-title-scale));
+}
+
+.roomy {
+  line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust) * 1.0833);
+}
+
+/* A canonical token re-pointed at another setting token. */
+.scope {
+  --apex-text-base: var(--apex-text-lg);
+}
+
+/* The font shorthand reading only setting tokens; a system font keyword. */
+.short {
+  font: var(--apex-font-bold) var(--apex-text-lg)/var(--apex-leading-normal) var(--apex-font-global);
+}
+
+.system {
+  font: caption;
+}
+
+/* Declared only for print, so never fixed on screen. */
+.printed {
+  line-height: var(--apex-fx-print-lh);
+}
+
+/* A heading line height: the setting's, times a per-step leading ratio. */
+.ratio-of-body {
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+}

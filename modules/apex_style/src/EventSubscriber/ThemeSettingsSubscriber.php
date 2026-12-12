@@ -421,7 +421,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
    *   The theme machine name.
    */
   private function addStandaloneRegionCssClasses(array &$form, string $themeName): void {
-    // Form structure: $form['apex_settings'][$region_id]['region_configuration'].
+    // Form structure:
+    // $form['apex_settings'][$region_id]['region_configuration'].
     // apex.regions.yml owns which regions are standalone (no `group`).
     $standaloneRegions = $this->regionStyle->getStandaloneRegions();
 

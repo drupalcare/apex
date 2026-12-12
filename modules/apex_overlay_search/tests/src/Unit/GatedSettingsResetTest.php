@@ -74,7 +74,7 @@ final class GatedSettingsResetTest extends TestCase {
   /**
    * A form that never carried the toggle is not touched.
    */
-  public function testAFormWithoutTheToggleIsLeftAlone(): void {
+  public function testFormWithoutTheToggleIsLeftAlone(): void {
     $form = self::form();
     $formState = new FormState();
     $formState->setValue('overlay_search__trigger_svg', '<svg></svg>');

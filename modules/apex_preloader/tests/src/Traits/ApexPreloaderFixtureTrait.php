@@ -15,17 +15,17 @@ use Behat\Mink\Element\NodeElement;
  * injected <style> blocks read back off it.
  *
  * The CSS helper is the one worth explaining. This module paints through inline
- * <style> tags written by `ApexInlineCssInjector`, which distinguishes them only
- * by a `data-apex-preloader` attribute — "variables" for the critical block and
- * "hide-below-width" for the viewport guard. A bare `responseContains()` could
- * not tell one from the other, nor either from another module's injected CSS, so
- * every rule assertion goes through ::injectedCss(), which returns the contents
- * of exactly one of them.
+ * <style> tags written by `ApexInlineCssInjector`, which distinguishes them
+ * only by a `data-apex-preloader` attribute — "variables" for the critical
+ * block and "hide-below-width" for the viewport guard. A bare
+ * `responseContains()` could not tell one from the other, nor either from
+ * another module's injected CSS, so every rule assertion goes through
+ * ::injectedCss(), which returns the contents of exactly one of them.
  *
  * The read-back helper is the other one. A form submit happens in the child
- * site's request; the test runner holds its own config factory, and an object it
- * loaded before that request would still answer with the pre-submit value. Every
- * read after a submit goes through ::storedSetting().
+ * site's request; the test runner holds its own config factory, and an object
+ * it loaded before that request would still answer with the pre-submit value.
+ * Every read after a submit goes through ::storedSetting().
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */

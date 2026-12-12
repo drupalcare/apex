@@ -35,8 +35,9 @@ use Drupal\Core\Form\FormStateInterface;
  *
  * Core's `label_display` is not written here: `BlockForm::submitForm()` runs
  * the plugin submit handler after the entity builders (`BlockForm.php:336`)
- * and `BlockPluginTrait::submitConfigurationForm()` (`BlockPluginTrait.php:232`)
- * overwrites it. ApexBlockHooks::syncLabelDisplayValidate() sets it instead.
+ * and `BlockPluginTrait::submitConfigurationForm()`
+ * (`BlockPluginTrait.php:232`) overwrites it.
+ * ApexBlockHooks::syncLabelDisplayValidate() sets it instead.
  *
  * Procedural because it is referenced by string name in #entity_builders.
  *

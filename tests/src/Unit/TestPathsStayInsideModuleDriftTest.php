@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -44,6 +45,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex')]
 final class TestPathsStayInsideModuleDriftTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * The shared helper, relative to the module.
@@ -118,7 +120,7 @@ final class TestPathsStayInsideModuleDriftTest extends TestCase {
    *   How many escapes the detector must report.
    */
   #[DataProvider('plantedSources')]
-  public function testTheDetectorFlagsOnlyAClimb(string $relative, string $source, int $expected): void {
+  public function testTheDetectorFlagsOnlyClimb(string $relative, string $source, int $expected): void {
     $this->assertCount($expected, self::escapes($relative, $source));
   }
 
@@ -769,11 +771,9 @@ final class TestPathsStayInsideModuleDriftTest extends TestCase {
    *   Paths relative to the module, sorted.
    */
   private function testFiles(string $module): array {
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveCallbackFilterIterator(
-        new \RecursiveDirectoryIterator($module, \FilesystemIterator::SKIP_DOTS),
-        static fn (\SplFileInfo $file): bool => !($file->isDir() && in_array($file->getFilename(), self::SKIP_DIRS, TRUE)),
-      ),
+    $iterator = self::sourceTreeWalker(
+      $module,
+      static fn (\SplFileInfo $file): bool => !($file->isDir() && in_array($file->getFilename(), self::SKIP_DIRS, TRUE)),
     );
 
     $files = [];

@@ -8,10 +8,10 @@ namespace Drupal\apex_region_backgrounds\Service\RegionBackground;
  * Loads per-region background settings from theme config.
  *
  * The settings live as flat keys on the active theme's config
- * object (e.g. `apex_theme.settings`) under the `region_backgrounds__{region}__*`
- * namespace. This loader reads those keys for one region at a time
- * and returns a structured {@see RegionBackgroundSettings} value
- * object with sensible defaults for missing keys.
+ * object (e.g. `apex_theme.settings`) under the
+ * `region_backgrounds__{region}__*` namespace. This loader reads those keys for
+ * one region at a time and returns a structured {@see RegionBackgroundSettings}
+ * value object with sensible defaults for missing keys.
  *
  * @package Drupal\apex_region_backgrounds\Service
  *

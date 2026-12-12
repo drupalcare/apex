@@ -19,7 +19,7 @@ Provides visual blueprint of page HTML structure for APEX theme settings.
 ## Overview
 
 APEX Blueprint is part of the [APEX design
-system](https://www.drupal.org/project/apex), a Drupal design system providing
+system](https://www.drupal.org/project/apex), a Drupal 11.3+ design system providing
 region-aware tokens, runtime color schemes, accessibility, and editorial
 controls.
 

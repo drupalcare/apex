@@ -889,7 +889,8 @@ final class ApexMenuBlock extends BlockBase implements ContainerFactoryPluginInt
       '#title' => $this->t('Enable Debug Mode'),
       '#default_value' => $config['menu__debug_enabled_on'],
       // The command names restate globals owned by
-      // js/debug/apex-menu-debugger.js; ApexMenuDebugCommandDriftTest pins them.
+      // js/debug/apex-menu-debugger.js; ApexMenuDebugCommandDriftTest pins
+      // them.
       '#description' => $this->t('Loads the JavaScript debug library for troubleshooting menu behavior. The library records menu events automatically; these console commands read them. @report() prints a state summary, @validate() checks every menu for inconsistent ARIA and tabindex, and @debug exposes the raw log (@debug.logs(), @debug.conflicts(), @debug.components()). Disable in production to reduce page weight.', [
         '@report' => 'apexMenuReport',
         '@validate' => 'apexValidateState',

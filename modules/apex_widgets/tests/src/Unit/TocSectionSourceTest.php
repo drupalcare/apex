@@ -256,6 +256,8 @@ final class TocSectionSourceTest extends UnitTestCase {
     $paragraph->method('bundle')->willReturn($bundle);
     $paragraph->method('access')->willReturn($access ?? AccessResult::allowed());
     $paragraph->method('hasField')->willReturn(TRUE);
+    // A real paragraph always lists its field definitions; none nest here.
+    $paragraph->method('getFieldDefinitions')->willReturn([]);
     $paragraph->method('get')->with('pb_content_title')->willReturn($titleList);
     $paragraph->method('getCacheTags')->willReturn(['paragraph:' . $id]);
     $paragraph->method('getCacheContexts')->willReturn([]);

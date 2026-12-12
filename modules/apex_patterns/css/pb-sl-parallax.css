@@ -6,7 +6,7 @@
 .paragraphs-bundles.pb-sl-parallax.pb-parallax {
   --pb-tx: var(--r-background);
   --pb-sl-parallax-ink: var(--r-background);
-  --pb-sl-parallax-scrim: color-mix(in srgb, var(--r-heading) 72%, transparent);
+  --pb-sl-parallax-scrim: color-mix(in sRGB, var(--r-heading) 72%, transparent);
 
   margin-block-end: var(--apex-space-l);
 }
@@ -31,8 +31,8 @@
 }
 
 .paragraphs-bundles.pb-sl-parallax.pb-parallax .pb-parallax-section .pb-parallax__text {
-  color: var(--pb-sl-parallax-ink);
   text-align: center;
+  color: var(--pb-sl-parallax-ink);
 }
 
 .paragraphs-bundles.pb-sl-parallax.pb-parallax .pb-parallax-section .pb-parallax__text :is(p, span, div, li, a, strong, em, .field, .apex-field, h2, h3, .pb-content__title) {
@@ -48,7 +48,7 @@
   max-inline-size: 28ch;
   font-size: var(--apex-text-2xl);
   font-weight: var(--apex-font-bold, 700);
-  line-height: var(--apex-leading-4xl);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
 }
 
 .paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__inner {
@@ -70,42 +70,42 @@
   margin-inline: 0;
   font-size: var(--apex-text-xl);
   font-weight: var(--apex-font-bold, 700);
-  line-height: var(--apex-leading-4xl);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .paragraphs-bundles.pb-sl-parallax .pb-parallax--three-d .pb-parallax__bg {
-    transform: none;
     transition: none;
+    transform: none;
   }
 }
 
 .paragraphs-bundles.pb-sl-parallax--essay {
-  padding-block: var(--apex-space-m);
-  background: var(--pb-sl-ground-bg, var(--r-background));
   counter-reset: pb-sl-essay;
+  background: var(--pb-sl-ground-bg, var(--r-background));
+  padding-block: var(--apex-space-m);
 }
 
 .paragraphs-bundles.pb-sl-parallax--essay .pb-parallax__inner > .pb-content__title {
-  max-inline-size: 18ch;
   margin: 0 auto;
   padding: var(--apex-space-xl) var(--apex-space-m) var(--apex-space-xl);
   text-align: center;
-  text-wrap: balance;
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-medium);
-  font-size: var(--apex-display-md);
-  line-height: var(--pb-sl-leading-tight);
   letter-spacing: var(--apex-tracking-tight);
+  text-wrap: balance;
   color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-md);
+  font-weight: var(--apex-font-medium);
+  line-height: var(--pb-sl-leading-tight);
+  max-inline-size: 18ch;
 }
 
 .paragraphs-bundles.pb-sl-parallax--essay .pb-parallax__inner > .pb-content__title::after {
-  content: "";
   display: block;
-  inline-size: 120px;
-  block-size: 4px;
   margin: var(--apex-space-m) auto 0;
+  content: "";
+  inline-size: var(--pb-sl-size-120);
+  block-size: var(--pb-px4);
   border-block: var(--apex-border-thin) solid var(--r-heading);
 }
 
@@ -121,13 +121,13 @@
   --pb-sl-parallax-ink: var(--r-text);
 
   padding: var(--apex-space-xl) var(--apex-space-xl);
+  text-align: start;
+  color: var(--r-text);
   border: var(--apex-border-thin) solid var(--r-heading);
   border-radius: 0;
   outline: var(--apex-border-thin) solid var(--r-heading);
   outline-offset: -8px;
   background: var(--r-background);
-  color: var(--r-text);
-  text-align: start;
 }
 
 .pb-sl-parallax--essay .pb-parallax__text > .pb-content__full > :where(:not(.pb-content__title, .pb-content__kicker, .pb-content__lede)),
@@ -136,12 +136,12 @@
 }
 
 .pb-sl-parallax--essay .pb-parallax__text > .pb-content__full::before {
-  content: counter(pb-sl-essay, upper-roman) ".";
   display: block;
   margin-block-end: calc(var(--apex-space-3xs) * 0.5);
+  content: counter(pb-sl-essay, upper-roman) ".";
+  color: var(--r-link);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-lg);
-  color: var(--r-link);
 }
 
 .paragraphs-bundles.pb-sl-parallax--essay blockquote {
@@ -149,45 +149,45 @@
 
   margin: 0;
   padding: 0;
-  border: 0;
-  font-style: normal;
   text-wrap: balance;
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-normal);
-  font-size: var(--apex-text-2xl);
-  line-height: var(--apex-leading-4xl);
   color: var(--r-heading);
+  border: 0;
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-normal);
+  font-style: normal;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
 }
 
 .pb-sl-parallax--essay blockquote::before {
-  content: "\201C" / "";
   display: block;
-  block-size: 1.75rem;
   margin-block-end: calc(var(--apex-space-3xs) * 0.5);
+  content: "\201C" / "";
+  color: var(--r-link);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-display-md);
   font-weight: var(--apex-font-bold);
   line-height: var(--apex-leading-none);
-  color: var(--r-link);
+  block-size: 1.75rem;
 }
 
 .pb-sl-parallax--essay .pb-parallax__text p:not(:first-child) {
   display: flex;
-  gap: var(--apex-space-2xs);
   align-items: center;
   margin: var(--apex-space-s) 0 0;
   padding-block-start: var(--apex-space-xs);
   border-block-start: var(--apex-border-thin) solid var(--r-border);
-  font-style: italic;
   font-size: var(--apex-text-xs);
+  font-style: italic;
+  gap: var(--apex-space-2xs);
 }
 
 .pb-sl-parallax--essay .pb-parallax__text p:not(:first-child)::before {
-  content: "";
-  inline-size: 20px;
-  block-size: 20px;
   flex: none;
+  content: "";
   background: var(--r-link);
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
   mask: var(--pb-sl-icon-location-on) center / contain no-repeat;
 }
 
@@ -198,46 +198,46 @@
 .pb-sl-parallax--essay .pb-parallax__text p:first-child {
   margin: 0;
   font-size: var(--apex-text-lg);
-  line-height: var(--apex-leading-xs);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
 }
 
 .pb-sl-parallax--essay .pb-parallax__text p:first-child::first-letter {
   /* stylelint-disable-next-line property-disallowed-list -- drop cap: ::first-letter needs float. */
   float: inline-start;
   padding: var(--apex-space-3xs) var(--apex-space-2xs) 0 0;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: 3.4em;
   line-height: var(--pb-sl-leading-display);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl-parallax--reel {
-  background: var(--pb-sl-ground-bg, var(--r-form-background));
   counter-reset: pb-sl-reel;
+  background: var(--pb-sl-ground-bg, var(--r-form-background));
   padding-block: var(--apex-space-m) var(--apex-space-xl);
 }
 
 .paragraphs-bundles.pb-sl-parallax--reel .pb-parallax__inner > .pb-content__title {
-  max-inline-size: none;
-  inline-size: auto;
   margin: 0 var(--apex-space-l);
   padding: var(--apex-space-xl) 0 var(--apex-space-l);
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-extrabold);
-  font-size: var(--apex-display-sm);
-  line-height: var(--pb-sl-leading-tight);
   letter-spacing: var(--pb-sl-tracking-display);
   color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-sm);
+  font-weight: var(--apex-font-extrabold);
+  line-height: var(--pb-sl-leading-tight);
+  max-inline-size: none;
+  inline-size: auto;
 }
 
 .pb-sl-parallax--reel .pb-parallax-section {
-  counter-increment: pb-sl-reel;
   margin: 0 var(--apex-space-l) var(--apex-space-m);
+  counter-increment: pb-sl-reel;
 }
 
 .pb-sl-parallax--reel .pb-parallax-section > .pb-ui-inner {
-  border-radius: clamp(16px, 2vw, 28px);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--r-heading) 14%, transparent);
+  border-radius: clamp(var(--pb-px16), 2vw, var(--pb-px28));
+  box-shadow: inset 0 0 0 var(--pb-px1) color-mix(in sRGB, var(--r-heading) 14%, transparent);
 }
 
 .pb-sl-parallax--reel .pb-parallax__text {
@@ -248,49 +248,49 @@
   --pb-sl-parallax-ink: var(--r-background);
 
   padding: var(--apex-space-l) var(--apex-space-l);
+  text-align: start;
+  color: var(--r-background);
   border-radius: var(--pb-sl-radius-panel);
   background: var(--r-heading);
-  color: var(--r-background);
-  text-align: start;
 }
 
 .pb-sl-parallax--reel .pb-parallax__text > .pb-content__full::before {
-  content: counter(pb-sl-reel, decimal-leading-zero) / "";
   display: inline-block;
   margin-block-end: var(--apex-space-s);
   padding-block-end: var(--apex-space-xs);
-  font-family: var(--apex-font-mono);
-  font-weight: var(--apex-font-bold);
-  font-size: var(--apex-text-4xl);
-  line-height: var(--pb-sl-leading-display);
+  content: counter(pb-sl-reel, decimal-leading-zero) / "";
+  transition: background-size var(--pb-sl-duration-900) var(--pb-sl-ease) var(--pb-sl-fast);
   letter-spacing: var(--pb-sl-tracking-display);
   color: var(--r-background);
-  background: linear-gradient(var(--r-link), var(--r-link)) left bottom / 0 3px no-repeat;
-  transition: background-size 0.9s var(--pb-sl-ease) var(--pb-sl-fast);
+  background: linear-gradient(var(--r-link), var(--r-link)) left bottom / 0 var(--pb-px3) no-repeat;
+  font-family: var(--apex-font-mono);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-display);
 }
 
 .pb-sl-parallax--reel .pb-ui-inner.pb-is-visible .pb-parallax__text > .pb-content__full::before {
-  background-size: 100% 3px;
+  background-size: 100% var(--pb-px3);
 }
 
 .paragraphs-bundles.pb-sl-parallax--reel .pb-parallax__text h3 {
   margin: 0;
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-bold);
-  font-size: var(--apex-text-2xl);
-  line-height: var(--pb-sl-leading-snug);
   letter-spacing: var(--apex-tracking-tight);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-snug);
 }
 
 .paragraphs-bundles.pb-sl-parallax--reel .pb-parallax__text h3 + p {
-  --pb-sl-parallax-ink: color-mix(in srgb, var(--r-background) 82%, var(--r-heading));
+  --pb-sl-parallax-ink: color-mix(in sRGB, var(--r-background) 82%, var(--r-heading));
 
   margin: var(--apex-space-3xs) 0 0;
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
   font-family: var(--apex-font-mono);
   font-size: var(--apex-text-2xs);
   font-weight: var(--apex-font-bold);
-  letter-spacing: var(--pb-sl-tracking-eyebrow);
-  text-transform: uppercase;
 }
 
 .paragraphs-bundles.pb-sl-parallax--reel.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
@@ -304,37 +304,37 @@
 .pb-sl-parallax--reel .pb-parallax__text p {
   max-inline-size: 46ch;
   margin: calc(var(--apex-space-3xs) * 1.5) 0 0;
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
 }
 
 .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a {
   display: inline-flex;
   align-items: center;
-  gap: var(--apex-space-2xs);
-  min-block-size: 44px;
-  font-weight: var(--apex-font-semibold);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
   transition: text-decoration-thickness var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
+  text-decoration-thickness: var(--pb-px1);
+  text-underline-offset: var(--pb-px5);
 }
 
 .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a::after {
-  content: "";
   flex: none;
-  inline-size: 20px;
-  block-size: 20px;
-  background: currentcolor;
-  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
+  content: "";
   transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+  background: currentColor;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
 }
 
 .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible) {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2);
 }
 
 .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible)::after {
-  translate: 4px 0;
+  translate: var(--pb-px4) 0;
 }
 
 .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a:focus-visible {
@@ -358,15 +358,15 @@
   }
 
   .pb-sl-parallax--reel .pb-parallax__text > .pb-content__full::before {
-    background-size: 100% 3px;
+    background-size: 100% var(--pb-px3);
   }
 }
 
 .paragraphs-bundles.pb-sl-parallax--depth {
-  padding-block: var(--apex-space-m);
-  background: var(--pb-sl-ground-bg, var(--r-background));
   counter-reset: pb-sl-depth;
   color: var(--pb-sl-ground-ink, var(--r-text));
+  background: var(--pb-sl-ground-bg, var(--r-background));
+  padding-block: var(--apex-space-m);
 }
 
 .pb-sl-parallax--depth .pb-parallax-section {
@@ -374,15 +374,15 @@
 }
 
 .paragraphs-bundles.pb-sl-parallax--depth .pb-parallax__inner > .pb-content__title {
-  max-inline-size: 14ch;
   margin: 0;
   padding: var(--apex-space-xl) var(--apex-space-2xl) var(--apex-space-xl);
-  font-family: var(--apex-font-heading);
-  font-weight: var(--apex-font-bold);
-  font-size: var(--apex-display-xl);
-  line-height: var(--pb-sl-leading-display);
   letter-spacing: var(--pb-sl-tracking-display);
   color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-display);
+  max-inline-size: 14ch;
 }
 
 .pb-sl-parallax--depth .pb-parallax__bg {
@@ -390,12 +390,12 @@
 }
 
 .pb-sl-parallax--depth .pb-parallax-section > .pb-ui-inner::after {
-  content: "";
   position: absolute;
-  inset: 0;
   z-index: 0;
-  background: linear-gradient(180deg, var(--r-background) 0%, color-mix(in srgb, var(--r-background) 55%, transparent) 30%, color-mix(in srgb, var(--r-background) 20%, transparent) 60%, var(--r-background) 100%);
+  content: "";
   pointer-events: none;
+  background: linear-gradient(180deg, var(--r-background) 0%, color-mix(in sRGB, var(--r-background) 55%, transparent) 30%, color-mix(in sRGB, var(--r-background) 20%, transparent) 60%, var(--r-background) 100%);
+  inset: 0;
 }
 
 .pb-sl-parallax--depth .pb-parallax__text {
@@ -408,11 +408,11 @@
   --pb-sl-depth-gap: clamp(16px, 2.4vw, 36px);
 
   padding: var(--apex-space-xl);
-  border: var(--apex-border-thin) solid color-mix(in srgb, var(--r-heading) 14%, transparent);
-  border-radius: 26px;
-  background: color-mix(in srgb, var(--r-background) 84%, transparent);
-  color: var(--r-text);
   text-align: start;
+  color: var(--r-text);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 14%, transparent);
+  border-radius: var(--pb-sl-size-26);
+  background: color-mix(in sRGB, var(--r-background) 84%, transparent);
   backdrop-filter: var(--pb-sl-glass);
 }
 
@@ -430,8 +430,8 @@
 .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body {
   display: grid;
   grid-template-columns: calc(var(--pb-sl-depth-num) * 1.22) minmax(0, 1fr);
-  column-gap: var(--pb-sl-depth-gap);
   align-items: start;
+  column-gap: var(--pb-sl-depth-gap);
 }
 
 .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body > * {
@@ -439,26 +439,26 @@
 }
 
 .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before {
-  content: counter(pb-sl-depth, decimal-leading-zero) / "";
-  grid-column: 1;
   grid-row: 1 / span 3;
-  font-family: var(--apex-font-heading);
-  font-weight: var(--pb-sl-font-heavy);
-  font-size: var(--pb-sl-depth-num);
-  line-height: var(--pb-sl-leading-glyph);
+  grid-column: 1;
+  content: counter(pb-sl-depth, decimal-leading-zero) / "";
   letter-spacing: var(--pb-sl-tracking-display);
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--r-link);
+  font-family: var(--apex-font-heading);
+  font-size: var(--pb-sl-depth-num);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-glyph);
+  -webkit-text-stroke: var(--pb-sl-size-1-5) var(--r-link);
 }
 
 .paragraphs-bundles.pb-sl-parallax--depth .pb-parallax__text h3 {
   --pb-sl-parallax-ink: var(--r-heading);
 
   margin: 0 0 var(--apex-space-xs);
+  letter-spacing: var(--apex-tracking-tight);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-3xl);
   line-height: var(--pb-sl-leading-tight);
-  letter-spacing: var(--apex-tracking-tight);
 }
 
 .paragraphs-bundles.pb-sl-parallax--depth.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
@@ -467,7 +467,7 @@
 
 .pb-sl-parallax--depth .pb-parallax__text p {
   margin: 0 0 var(--apex-space-s);
-  font-size: max(0.9375rem, var(--apex-text-base));
+  font-size: var(--apex-text-base);
 }
 
 .pb-sl-parallax--depth .pb-parallax__text p:last-child {
@@ -479,39 +479,39 @@
 
   display: inline-flex;
   align-items: center;
-  gap: var(--apex-space-2xs);
-  min-block-size: 44px;
   padding: 0 var(--apex-space-s);
-  border: var(--apex-border-thin) solid color-mix(in srgb, var(--r-heading) 30%, transparent);
-  border-radius: var(--apex-radius-full);
-  background: var(--r-background);
-  text-decoration: none;
-  font-weight: var(--apex-font-semibold);
   transition:
     color var(--pb-sl-fast) var(--pb-sl-ease),
     background-color var(--pb-sl-fast) var(--pb-sl-ease),
     border-color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: none;
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 30%, transparent);
+  border-radius: var(--apex-radius-full);
+  background: var(--r-background);
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
 }
 
 .pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a::after {
   content: "";
-  inline-size: 20px;
-  block-size: 20px;
-  background: currentcolor;
-  mask: var(--pb-sl-icon-east) center / contain no-repeat;
   transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+  background: currentColor;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-east) center / contain no-repeat;
 }
 
 .pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible)::after {
-  translate: 4px 0;
+  translate: var(--pb-px4) 0;
 }
 
 .pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible) {
   --pb-sl-parallax-ink: var(--r-button-text);
 
+  color: var(--r-button-text);
   border-color: transparent;
   background: var(--r-button-background);
-  color: var(--r-button-text);
 }
 
 .pb-sl-parallax--depth .pb-parallax__text .field--name-pb-content-link {
@@ -528,13 +528,13 @@
 }
 
 .pb-sl-parallax--depth .pb-parallax-section > .pb-ui-inner::before {
-  content: "";
   position: absolute;
-  inset: auto 0 0;
   z-index: 2;
-  block-size: 2px;
-  background: var(--r-link);
+  content: "";
   transform-origin: left;
+  background: var(--r-link);
+  inset: auto 0 0;
+  block-size: var(--pb-px2);
 }
 
 @supports (animation-timeline: view()) {
@@ -562,8 +562,8 @@
 
   .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body > *,
   .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before {
-    grid-column: 1;
     grid-row: auto;
+    grid-column: 1;
   }
 
   .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before {
@@ -600,7 +600,7 @@
 
 @media (max-width: 35.99875rem) {
   .paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
-    font-size: var(--apex-text-lg, 1.125rem);
+    font-size: var(--apex-text-lg);
   }
 }
 
@@ -617,4 +617,86 @@
 
 .paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
   max-inline-size: min(36ch, 100%);
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Depth: the glass panel behind the text becomes solid with a full-ink edge. */
+  .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full {
+    border: var(--apex-border-medium) solid currentColor;
+    background: var(--r-background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Reel: the faint inset edge of the section frame goes to full ink. */
+  .pb-sl-parallax--reel .pb-parallax-section > .pb-ui-inner {
+    box-shadow: inset 0 0 0 var(--apex-border-medium) var(--r-heading);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+/* Essay and depth panels already have a border, which the browser keeps. The
+   reel panel is a plain fill and the reel frame an inset shadow, so both get
+   an outline; the four mask icons are repainted in system colors. */
+@media (forced-colors: active) {
+  .pb-sl-parallax--reel .pb-parallax__text > .pb-content__full,
+  .pb-sl-parallax--reel .pb-parallax-section > .pb-ui-inner {
+    outline: var(--apex-border-thin, 1px) solid CanvasText;
+    outline-offset: calc(-1 * var(--apex-border-thin, 1px));
+  }
+
+  .pb-sl-parallax--essay .pb-parallax__text p:not(:first-child)::before,
+  .pb-sl-parallax--essay .pb-parallax__text p:nth-child(n + 3)::before {
+    background-color: CanvasText;
+  }
+
+  .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a::after,
+  .pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a::after {
+    background-color: LinkText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* The reel counter (::before on .pb-content__full) carries a number, so it is
+   kept and only recolored. The depth ::before and ::after carry content "". */
+@media print {
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax,
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax .pb-parallax__text > .pb-content__full {
+    --pb-sl-parallax-ink: CanvasText;
+  }
+
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax .pb-parallax__bg {
+    filter: none;
+  }
+
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax .pb-parallax__text > .pb-content__full {
+    color: CanvasText;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax .pb-parallax__text > .pb-content__full::before {
+    color: CanvasText;
+    background: none;
+  }
+
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax .pb-parallax-section > .pb-ui-inner {
+    box-shadow: none;
+  }
+
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax .pb-parallax-section > .pb-ui-inner::before,
+  .paragraphs-bundles.pb-parallax.pb-parallax.pb-parallax.pb-parallax.pb-parallax .pb-parallax-section > .pb-ui-inner::after {
+    display: none;
+  }
 }

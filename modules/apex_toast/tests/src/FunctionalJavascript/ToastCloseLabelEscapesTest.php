@@ -115,6 +115,7 @@ final class ToastCloseLabelEscapesTest extends ApexThemeWebDriverTestBase {
   /**
    * Encodes a PHP value as a JavaScript literal.
    */
+  // phpcs:ignore DrupalPractice.Objects.UnusedPrivateMethod.UnusedMethod -- Called from the heredoc script above.
   private function jsonValue(?string $value): string {
     return json_encode($value, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP);
   }

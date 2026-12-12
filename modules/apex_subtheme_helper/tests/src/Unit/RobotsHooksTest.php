@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 // cspell:ignore robotstxt
-
 namespace Drupal\Tests\apex_subtheme_helper\Unit;
 
 use Drupal\Core\Cache\Context\CacheContextsManager;

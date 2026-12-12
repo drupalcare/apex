@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -23,13 +24,14 @@ use PHPUnit\Framework\TestCase;
  * wrong number is plausible (on a default install the stored value and the
  * gate's fallback are both 16).
  *
- * `testTheScanFindsAKnownPositive` feeds the scanner a synthetic offender; if
+ * `testTheScanFindsKnownPositive` feeds the scanner a synthetic offender; if
  * that does not trip, an empty result from the real tree means nothing.
  */
 #[Group('apex')]
 final class GatedSettingConsumerDriftTest extends TestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees whose PHP may read theme settings.
@@ -120,7 +122,7 @@ final class GatedSettingConsumerDriftTest extends TestCase {
    *
    * Otherwise "no offenders" and "the scanner is broken" are the same output.
    */
-  public function testTheScanFindsAKnownPositive(): void {
+  public function testTheScanFindsKnownPositive(): void {
     $scan = $this->scan([
       ['owning_module', "'demo__thing_auto_on' 'demo__thing_value'"],
       ['other_module', "'demo__thing_value'"],
@@ -150,7 +152,7 @@ final class GatedSettingConsumerDriftTest extends TestCase {
   /**
    * No shipped extension reads a gated value without consulting its gate.
    */
-  public function testEveryConsumerOfAGatedValueReadsItsGate(): void {
+  public function testEveryConsumerOfGatedValueReadsItsGate(): void {
     $files = [];
     $root = $this->repoRoot();
 
@@ -159,9 +161,7 @@ final class GatedSettingConsumerDriftTest extends TestCase {
       if (!is_dir($base)) {
         continue;
       }
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS),
-      );
+      $iterator = self::sourceTreeWalker($base);
       foreach ($iterator as $file) {
         if (!$file->isFile()) {
           continue;

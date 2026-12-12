@@ -15,7 +15,7 @@
 ((Drupal, once) => {
   const ONCE_ID = 'apex-patterns-token';
   const ROWS = '.apex-patterns-token, .apex-patterns-tokens__table tbody tr';
-  const SEPARATOR = ' · ';
+  const SEPARATOR = ' \u00b7 ';
 
   /**
    * The computed property that shows each kind's length or color.
@@ -26,6 +26,7 @@
    * @type {Object<string, string>}
    */
   const MEASURED = {
+    // cspell:ignore colour: the schema's kind value is the British spelling.
     colour: 'background-color',
     palette: 'background-color',
     type: 'font-size',
@@ -67,8 +68,8 @@
    * @return {string}
    *   #rrggbb or #rrggbbaa, or '' when the color is not rgb()/rgba().
    */
-  function toHex(colour) {
-    const match = colour.match(
+  function toHex(color) {
+    const match = color.match(
       /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+)(%?))?\s*\)$/,
     );
     if (!match) {

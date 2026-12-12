@@ -1239,7 +1239,6 @@ final class CopyrightBlock extends BlockBase implements ContainerFactoryPluginIn
     // Build Schema.org data.
     $schemaOrg = [];
     if (!empty($config['copyright__schema_org_enabled_on'])) {
-      $siteConfig = $this->configFactory->get('system.site');
       $schemaOrg = [
         'enabled' => TRUE,
         'type' => $config['copyright__schema_org_type'] ?? 'Organization',

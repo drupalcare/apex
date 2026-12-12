@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -25,6 +26,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class ApexFallbackReadDriftTest extends UnitTestCase {
 
   use MonorepoRootTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * Trees graded.
@@ -41,6 +43,7 @@ final class ApexFallbackReadDriftTest extends UnitTestCase {
   private const OVERRIDE_POINTS = [
     '--apex-animation-speed' => 'Duration knob for site-builder markup using animate-apex-* (AnimationCssVariableContractDriftTest); the 10s fallback is the default.',
     '--apex-color-border' => 'Second-level fallback under --r-border for exposed filters; a site may set it, --r-border wins in practice.',
+    '--apex-menu-sidebar-white-space' => 'Site override for the sidebar menu label wrapping (apex-menu-side-base.css); the nowrap fallback is the default.',
     '--apex-form-error-color' => 'Per-site override for form error states; falls back to the real --apex-msg-error.',
   ];
 
@@ -62,11 +65,9 @@ final class ApexFallbackReadDriftTest extends UnitTestCase {
     $known = [];
     $reads = [];
     foreach (self::TREES as $tree) {
-      $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveCallbackFilterIterator(
-          new \RecursiveDirectoryIterator($root . '/' . $tree, \FilesystemIterator::SKIP_DOTS),
-          static fn (\SplFileInfo $file): bool => !in_array($file->getFilename(), ['node_modules', 'tests'], TRUE),
-        ),
+      $iterator = self::sourceTreeWalker(
+        $root . '/' . $tree,
+        static fn (\SplFileInfo $file): bool => !in_array($file->getFilename(), ['node_modules', 'tests'], TRUE),
       );
       foreach ($iterator as $file) {
         $name = $file->getFilename();

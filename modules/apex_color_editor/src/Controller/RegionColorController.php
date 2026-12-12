@@ -143,7 +143,7 @@ final class RegionColorController implements ContainerInjectionInterface {
       ], 400);
     }
 
-    $theme = $this->validateThemeName($data['theme'] ?? NULL);
+    $theme = $this->requestedTheme($data);
     if ($theme === NULL) {
       return new JsonResponse([
         'status' => 'error',
@@ -203,7 +203,7 @@ final class RegionColorController implements ContainerInjectionInterface {
   public function wipeAll(Request $request): JsonResponse {
     $content = $request->getContent();
     $data = json_decode($content, TRUE);
-    $theme = $this->validateThemeName($data['theme'] ?? NULL);
+    $theme = $this->requestedTheme($data);
     if ($theme === NULL) {
       return new JsonResponse([
         'status' => 'error',
@@ -261,6 +261,27 @@ final class RegionColorController implements ContainerInjectionInterface {
   }
 
   /**
+   * Resolves the theme named in a decoded request body.
+   *
+   * The body is untrusted JSON: a "theme" that is neither a string nor NULL
+   * (array, number, boolean) is rejected here, before the typed validator.
+   *
+   * @param mixed $data
+   *   The decoded request body.
+   *
+   * @return string|null
+   *   The validated theme name, or NULL if invalid.
+   */
+  private function requestedTheme(mixed $data): ?string {
+    $themeName = is_array($data) ? ($data['theme'] ?? NULL) : NULL;
+    if ($themeName !== NULL && !is_string($themeName)) {
+      return NULL;
+    }
+
+    return $this->validateThemeName($themeName);
+  }
+
+  /**
    * Validates and sanitizes a theme name.
    *
    * @param string|null $themeName
@@ -306,7 +327,7 @@ final class RegionColorController implements ContainerInjectionInterface {
       '@context' => $context,
       '@message' => $e->getMessage(),
     ]);
-    return 'An error occurred. Please try again.';
+    return 'An error occurred. Try again.';
   }
 
   /**

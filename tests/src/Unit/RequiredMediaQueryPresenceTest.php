@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\Tests\apex\Unit\Traits\AdminCssRosterTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -42,6 +43,7 @@ use PHPUnit\Framework\TestCase;
 final class RequiredMediaQueryPresenceTest extends TestCase {
 
   use AdminCssRosterTrait;
+  use SourceTreeWalkerTrait;
 
   /**
    * The four PATCH 002 requires, as they appear in source.
@@ -308,9 +310,7 @@ final class RequiredMediaQueryPresenceTest extends TestCase {
     $root = dirname(__DIR__, 3);
     $found = [];
 
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {
         continue;

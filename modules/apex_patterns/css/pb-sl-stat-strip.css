@@ -11,9 +11,9 @@
   }
 
   .pb-icon__inner {
+    text-align: center;
     border: 0;
     background: none;
-    text-align: center;
     padding-block: var(--pb-sl-gap);
   }
 
@@ -29,22 +29,60 @@
   }
 
   .pb-icon .pb-content__title {
+    letter-spacing: var(--pb-sl-tracking-snug);
     font-size: var(--apex-text-4xl);
     font-weight: var(--apex-font-bold);
-    letter-spacing: var(--pb-sl-tracking-snug);
     line-height: var(--apex-leading-none);
     font-variant-numeric: tabular-nums;
     margin-block: 0;
   }
 
   .pb-icon .field--name-pb-content-body {
-    font-size: var(--apex-text-2xs);
-    text-transform: uppercase;
     letter-spacing: var(--apex-tracking-wider);
+    text-transform: uppercase;
     opacity: 0.75;
+    font-size: var(--apex-text-2xs);
   }
 
   .field--name-pb-content-body p {
     margin: 0;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No motion-dependent styles in this file. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-stat-strip .pb-icon .field--name-pb-content-body {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-stat-strip .pb-icon .field--name-pb-content-body {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-stat-strip .pb-icon__inner {
+    break-inside: avoid;
   }
 }

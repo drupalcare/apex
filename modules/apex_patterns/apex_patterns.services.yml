@@ -80,7 +80,7 @@ services:
   # service lives for one response, which is the scope the ids must be unique in.
   apex_patterns.sample_id_sequence:
     class: Drupal\apex_patterns\Service\Sample\SampleIdSequence
-  Drupal\apex_patterns\Service\Sample\SampleIdSequence: '@apex_patterns.sample_id_sequence'
+  Drupal\apex_patterns\Service\Sample\SampleIdSequenceInterface: '@apex_patterns.sample_id_sequence'
 
   # The ONE walk: registry pattern -> paragraph tree, Preview or Persist.
   apex_patterns.tree_builder:
@@ -125,27 +125,55 @@ services:
       - '@apex_patterns.sample_content_source'
   Drupal\apex_patterns\Service\Sample\SampleTreeBuilderInterface: '@apex_patterns.sample_tree_builder'
 
+  # Samples of tag and element components (and the html_tag helpers) for the
+  # library page.
+  apex_patterns.element_sample_builder:
+    class: Drupal\apex_patterns\Service\Element\ElementSampleBuilder
+    arguments:
+      - '@apex_patterns.registry'
+      - '@apex_patterns.sample_content'
+      - '@apex_patterns.translator'
+      - '@entity_type.manager'
+      - '@date.formatter'
+      - '@datetime.time'
+  Drupal\apex_patterns\Service\Element\ElementSampleBuilderInterface: '@apex_patterns.element_sample_builder'
+
+  # Samples of block, single directory component, layout and pager components.
+  apex_patterns.plugin_sample_builder:
+    class: Drupal\apex_patterns\Service\Plugin\PluginSampleBuilder
+    arguments:
+      - '@plugin.manager.block'
+      - '@plugin.manager.sdc'
+      - '@?plugin.manager.core.layout'
+      - '@pager.manager'
+      - '@current_user'
+      - '@plugin.manager.element_info'
+      - '@apex_patterns.sample_content'
+      - '@apex_patterns.element_sample_builder'
+  Drupal\apex_patterns\Service\Plugin\PluginSampleBuilderInterface: '@apex_patterns.plugin_sample_builder'
+
+  # Bundle and field samples for the library page.
+  apex_patterns.entity_sample_builder:
+    class: Drupal\apex_patterns\Service\Entity\EntitySampleBuilder
+    arguments:
+      - '@apex_patterns.sample_tree_builder'
+      - '@apex_patterns.sample_content'
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+  Drupal\apex_patterns\Service\Entity\EntitySampleBuilderInterface: '@apex_patterns.entity_sample_builder'
+
   # Samples of bundle, element and tag components for the library page.
   apex_patterns.component_sample_builder:
     class: Drupal\apex_patterns\Service\Library\ComponentSampleBuilder
     arguments:
       - '@apex_patterns.registry'
-      - '@apex_patterns.sample_tree_builder'
-      - '@apex_patterns.sample_content'
       - '@apex_patterns.translator'
-      - '@entity_type.manager'
-      - '@entity_field.manager'
-      - '@date.formatter'
-      - '@datetime.time'
       - '@apex_patterns.availability'
       - '@module_handler'
-      - '@plugin.manager.block'
-      - '@?plugin.manager.core.layout'
-      - '@plugin.manager.sdc'
-      - '@current_user'
-      - '@pager.manager'
-      - '@plugin.manager.element_info'
       - '@theme_handler'
+      - '@apex_patterns.element_sample_builder'
+      - '@apex_patterns.plugin_sample_builder'
+      - '@apex_patterns.entity_sample_builder'
   Drupal\apex_patterns\Service\Library\ComponentSampleBuilderInterface: '@apex_patterns.component_sample_builder'
 
   # The scheme's own text-on-ground pairs with measured ratios. Every service is
@@ -227,6 +255,7 @@ services:
       - '@logger.channel.apex_patterns'
       - '@string_translation'
       - '@apex_patterns.picture_sizes'
+  Drupal\apex_patterns\Service\Insert\PatternInsertFormInterface: '@apex_patterns.insert_form'
 
   # Hands each pattern's `pictures` (data/patterns.json) to the Paragraphs
   # Bundles picture binder, which draws a patterned section's media with them.

@@ -193,8 +193,8 @@ JS);
    *
    * Real key presses through WebDriver (not synthetic events) on whatever
    * has focus: Enter on "Icon" opens the panel on its first icon, ArrowRight
-   * moves to the second (Arrow forward), Enter places it and returns focus to the
-   * text. The placed widget is an image named by its label.
+   * moves to the second (Arrow forward), Enter places it and returns focus to
+   * the text. The placed widget is an image named by its label.
    */
   public function testKeyboardPicksAnIconAndEscapeReturnsFocus(): void {
     $this->drupalGet('node/add/page');
@@ -290,7 +290,7 @@ JS);
   /**
    * A logo that fails to load leaves a labelled button and one error.
    */
-  public function testAFailedLogoKeepsTheTextLabel(): void {
+  public function testFailedLogoKeepsTheTextLabel(): void {
     $this->container->get('state')->set(ApexFormStyleTestHooks::BREAK_LOGO_KEY, TRUE);
     $this->failOnJavascriptConsoleErrors = FALSE;
     $this->drupalGet('node/add/page');

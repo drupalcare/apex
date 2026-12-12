@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_widgets\Unit;
 
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use Drupal\apex_widgets\ApexWidgetsDefaults;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -26,7 +27,10 @@ use PHPUnit\Framework\TestCase;
  * - every once() id in js/ and every class selector in css/: `apex-wg-`.
  *
  * Files, PHP classes, services and the module's own schema keep the module
- * name, as Drupal requires; they are not graded.
+ * name, as Drupal requires; they are not graded. Neither is the module's own
+ * simple config object (`apex_widgets.<name>`, named after the module as
+ * Drupal requires) or a field this module only attaches that
+ * paragraphs_bundles owns (CONSUMED_FIELDS).
  *
  * The detector is a pure function, exercised against known-positive and
  * known-negative inputs, so a scan of the real tree that finds nothing to
@@ -37,6 +41,8 @@ use PHPUnit\Framework\TestCase;
 #[Group('apex_widgets')]
 #[Group('apex')]
 final class WgPrefixDriftTest extends TestCase {
+
+  use SourceTreeWalkerTrait;
 
   /**
    * Config entity types whose id is a dotted pair and what each part is.
@@ -57,6 +63,16 @@ final class WgPrefixDriftTest extends TestCase {
    * restate that tree's rule, so it may appear only as a descendant hook.
    */
   private const CONSUMED_CLASSES = ['apex-icon', 'visually-hidden'];
+
+  /**
+   * Fields the module attaches to its bundles without owning their storage.
+   *
+   * The paragraphs_bundles module owns the storage of
+   * `pb_display_css_classes`; each widget bundle only ships the instance, so
+   * the field name keeps its owner's `pb_` prefix. Any other unprefixed field
+   * is still flagged.
+   */
+  private const CONSUMED_FIELDS = ['pb_display_css_classes'];
 
   /**
    * The module root.
@@ -176,6 +192,37 @@ final class WgPrefixDriftTest extends TestCase {
   }
 
   /**
+   * The module's own simple config and the shared field are not graded.
+   *
+   * Control: the same file shapes with an unowned name are still graded, so
+   * these exemptions cannot swallow a real violation.
+   */
+  public function testOwnSimpleConfigAndSharedFieldAreNotGraded(): void {
+    $this->assertSame([], $this->namesIn(
+      'config/install/apex_widgets.opening_hours.yml',
+      "closes_soon: 30\n",
+    ));
+    // Only the bundle is graded for the shared field's instance; the field is
+    // not.
+    $shared = $this->namesIn(
+      'config/optional/field.field.paragraph.wg_bars_bundle.pb_display_css_classes.yml',
+      "id: x\n",
+    );
+    $this->assertSame(['wg_bars_bundle'], array_column($shared, 'name'));
+    // The bundle part of the shared-field instance is still graded.
+    $bundle = $this->namesIn(
+      'config/optional/field.field.paragraph.bars_bundle.pb_display_css_classes.yml',
+      "id: x\n",
+    );
+    $this->assertSame(['bars_bundle'], array_column($bundle, 'name'));
+    // A config entity of another owner's shape is still graded.
+    $this->assertNotSame([], $this->namesIn(
+      'config/optional/core.entity_view_mode.node.ledger.yml',
+      "id: node.ledger\n",
+    ));
+  }
+
+  /**
    * Correct names, one per graded kind.
    *
    * @return array<string, array{string, string}>
@@ -244,9 +291,7 @@ final class WgPrefixDriftTest extends TestCase {
    */
   private function collect(string $root): array {
     $names = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo || !$file->isFile()) {
         continue;
@@ -284,13 +329,22 @@ final class WgPrefixDriftTest extends TestCase {
         if (str_starts_with($configName, $prefix . '.')) {
           $values = explode('.', substr($configName, strlen($prefix) + 1));
           foreach ($parts as $i => $part) {
-            $add($part === 'mode' ? 'mode' : 'drupal', $values[$i] ?? '');
+            $value = $values[$i] ?? '';
+            if ($part === 'field' && in_array($value, self::CONSUMED_FIELDS, TRUE)) {
+              continue;
+            }
+            $add($part === 'mode' ? 'mode' : 'drupal', $value);
           }
           return $found;
         }
       }
       // Any other config entity: its own id is the last dotted segment.
       $segments = explode('.', $configName);
+      // The module's own simple config (`apex_widgets.<name>`) is named after
+      // the module, as Drupal requires; it creates no entity id to grade.
+      if (count($segments) === 2 && $segments[0] === 'apex_widgets') {
+        return $found;
+      }
       $add('drupal', (string) end($segments));
       return $found;
     }

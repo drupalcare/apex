@@ -11,7 +11,7 @@ Package: `@material-symbols/svg-400` (outlined), exact version `0.47.6` (the sam
 `https://cdn.jsdelivr.net/npm/@material-symbols/svg-400@0.47.6/outlined/<name>.svg`.
 
 Cleaning (the only changes): the `width="48" height="48"` attributes are removed, and the `viewBox` is
-trimmed to the drawing's painted edge (`~/.claude/rules/svg-no-empty-space.md`). The path data is
+trimmed to the drawing's painted edge (no empty space around the drawing). The path data is
 Google's, unchanged. Never edit by hand; never add an icon from anywhere else.
 
 These files are the ONE copy of each icon in the suite. They are drawn by CSS as

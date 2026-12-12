@@ -22,24 +22,25 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * **The speed <style> is unconditional.** Every APEX-themed page carries a
  * `data-apex-animation="speed"` block declaring four custom properties, whether
  * or not any animation is enabled and whether or not the module has anything to
- * animate. Nothing else about this module is unconditional, so "is apex_animation
- * doing something?" cannot be answered by looking for its markup.
+ * animate. Nothing else about this module is unconditional, so "is
+ * apex_animation doing something?" cannot be answered by looking for its
+ * markup.
  *
  * **Library attachment is deduplicated in two different places.** The 24
  * gradient stylesheets are per-selection, and `AnimationAttacher` keys them by
  * gradient name so picking the same gradient for the site name and the page
  * title attaches one file, not two; the region-border and region-hover
- * stylesheets are shared, and `ApexAnimationHooks` guards each with its own flag
- * so three enabled regions still attach one file each. Both are cheap to break
- * and invisible when broken.
+ * stylesheets are shared, and `ApexAnimationHooks` guards each with its own
+ * flag so three enabled regions still attach one file each. Both are cheap to
+ * break and invisible when broken.
  *
  * **The scroll animation's admin-route guard is reachable only when apex_theme
  * is also the admin theme.** `attachAnimations()` skips the scroll library on
  * admin routes, but every hook in the module returns early unless the *active*
  * theme is an APEX theme — so under the usual Claro-admin install the guard can
  * never fire, and the thing it protects against only exists on a site that
- * themes its admin pages with APEX. The test sets that up explicitly rather than
- * asserting a skip that would pass for the wrong reason.
+ * themes its admin pages with APEX. The test sets that up explicitly rather
+ * than asserting a skip that would pass for the wrong reason.
  *
  * **FINDING (d) — FIXED 2026-08-11. The page-load class lives on `#apex-page`,
  * not on `<body>`.** It used to be added from `preprocess_html()` while the
@@ -64,13 +65,13 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * buildAnimationSpeedSelect()` fell back to `5s`, `ApexAnimationHooks::
  * pageAttachments()` fell back to `5s` — while `apex_theme`'s install config
  * shipped `10s` for both keys, so every APEX install painted at 10s and none of
- * the three fallbacks was ever reached. `ApexAnimationDefaults` had left the two
- * settings out of its constants on purpose ("which value is canonical for those
- * is a separate question"), which was honest and left the drift test blind to
- * them. Settled at **10s** — the value every install had actually rendered — so
- * this is a declaration catching up with observed behavior, not a change of
- * behavior. `ApexAnimationDefaults::TEXT_ANIMATION_SPEED` is now the one owner
- * and the schema, the form builder and the render hook all read it.
+ * the three fallbacks was ever reached. `ApexAnimationDefaults` had left the
+ * two settings out of its constants on purpose ("which value is canonical for
+ * those is a separate question"), which was honest and left the drift test
+ * blind to them. Settled at **10s** — the value every install had actually
+ * rendered — so this is a declaration catching up with observed behavior, not a
+ * change of behavior. `ApexAnimationDefaults::TEXT_ANIMATION_SPEED` is now the
+ * one owner and the schema, the form builder and the render hook all read it.
  *
  * **FINDING (e) — FIXED 2026-08-11.** `hasScrollRevealAnimation()` read a
  * setting that did not exist: `SETTING_SCROLL_REVEAL` named
@@ -106,11 +107,11 @@ final class AnimationPageOutputTest extends ApexThemeBrowserTestBase {
   /**
    * A stock install attaches no animation asset at all.
    *
-   * Every one of this module's libraries is gated on a setting, and all of those
-   * settings default to off / empty, so the baseline is zero files. Asserted
-   * first because every other test in this class is a delta from it.
+   * Every one of this module's libraries is gated on a setting, and all of
+   * those settings default to off / empty, so the baseline is zero files.
+   * Asserted first because every other test in this class is a delta from it.
    */
-  public function testAStockInstallAttachesNoAnimationAssets(): void {
+  public function testStockInstallAttachesNoAnimationAssets(): void {
     $this->drupalGet('<front>');
     $this->assertSession()->statusCodeEquals(200);
 
@@ -122,8 +123,8 @@ final class AnimationPageOutputTest extends ApexThemeBrowserTestBase {
    *
    * All four properties carry their effective values, and the view-transition
    * duration appears a second time on `:root` — the module's own answer to the
-   * fact that `::view-transition-*` pseudo-elements sit outside the DOM tree and
-   * cannot inherit from `.apex-page`.
+   * fact that `::view-transition-*` pseudo-elements sit outside the DOM tree
+   * and cannot inherit from `.apex-page`.
    *
    * The two text speeds come out at 10s, which is now what the schema, the
    * owner constant and `apex_theme`'s install config all say — see FINDING (f).
@@ -351,8 +352,8 @@ final class AnimationPageOutputTest extends ApexThemeBrowserTestBase {
    *
    * Reachable only because the admin theme is switched to apex_theme here: with
    * the usual admin theme every hook in the module returns early on
-   * `isApexTheme()`, and a "not attached" assertion would pass without the guard
-   * existing at all. The front page in the same test is the control.
+   * `isApexTheme()`, and a "not attached" assertion would pass without the
+   * guard existing at all. The front page in the same test is the control.
    *
    * The theme settings form is the admin route used, because any admin route
    * proves the same thing and this one is already known to render under this
@@ -442,7 +443,7 @@ final class AnimationPageOutputTest extends ApexThemeBrowserTestBase {
    * own default is what applies. Worth pinning because an emitted `0px` would
    * silently override a value the stylesheet may want to set itself.
    */
-  public function testAZeroRadiusEmitsNoRadiusDeclaration(): void {
+  public function testZeroRadiusEmitsNoRadiusDeclaration(): void {
     $region = self::PROBE_REGION;
     $this->setAnimationSettings([
       ["animation__region_{$region}_border_on", TRUE],

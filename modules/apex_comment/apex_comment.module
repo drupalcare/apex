@@ -5,8 +5,9 @@
  * Primary module hooks for APEX Comment module.
  *
  * Comment display preprocessing for APEX theme (heading order, date
- * formatting, element visibility). Hooks are OOP in src/Hook/ApexCommentHooks.php;
- * the theme settings form is altered by src/EventSubscriber/ThemeSettingsSubscriber.php.
+ * formatting, element visibility). Hooks are OOP in
+ * src/Hook/ApexCommentHooks.php; the theme settings form is altered by
+ * src/EventSubscriber/ThemeSettingsSubscriber.php.
  */
 
 declare(strict_types=1);

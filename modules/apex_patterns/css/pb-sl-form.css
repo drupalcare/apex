@@ -17,29 +17,29 @@
 }
 
 .paragraphs-bundles.pb-sl-form .pb-content__title {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
   font-size: var(--apex-text-xl);
   font-weight: var(--apex-font-bold, 700);
   line-height: var(--pb-sl-leading-snug);
-  letter-spacing: var(--pb-sl-tracking-snug);
-  color: var(--r-heading);
 }
 
 .paragraphs-bundles.pb-sl-form .pb-default__inner :is(label, legend) {
-  font-weight: var(--apex-font-semibold, 600);
   color: var(--r-heading);
+  font-weight: var(--apex-font-semibold, 600);
 }
 
 .paragraphs-bundles.pb-sl-form .pb-default__inner :is(.description, .form-item__description, .webform-element-description) {
-  font-size: var(--apex-text-xs);
   color: var(--r-text);
+  font-size: var(--apex-text-xs);
 }
 
 .paragraphs-bundles.pb-sl-form .pb-default__inner a {
-  color: var(--r-link);
-  text-decoration: underline;
   transition:
     color var(--pb-sl-fast) var(--pb-sl-ease),
     text-decoration-thickness var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  color: var(--r-link);
 }
 
 .paragraphs-bundles.pb-sl-form .pb-default__inner a:is(:hover, :focus-visible) {
@@ -65,11 +65,33 @@
 }
 
 :where(.paragraphs-bundles.pb-sl-form .pb-default__inner :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, button, .button)) {
-  min-block-size: 44px;
+  min-block-size: var(--apex-interactive-min-size);
 }
 
 @media (max-width: 47.99875rem) {
   .paragraphs-bundles.pb-sl-form .pb-default__inner :is(.description, .form-item__description, .webform-element-description) {
     font-size: var(--apex-text-2xs);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-form .pb-default__inner:has(form) {
+    border-width: var(--apex-border-medium);
+    border-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* The fields stay: a printed form can be filled in by hand. */
+@media print {
+  .paragraphs-bundles.pb-sl-form .pb-default__inner {
+    break-inside: avoid;
   }
 }

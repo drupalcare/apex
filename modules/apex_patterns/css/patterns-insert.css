@@ -8,7 +8,7 @@
  * Editing-interface chrome, drawn inside the admin theme, so this file is
  * UN-LAYERED (docs/requirements/css.md, admin CSS rules 6 and 7): a rule in
  * an @layer loses to Claro's un-layered form CSS at any specificity.
- * Colours and spacing are Claro's own variables; nothing here names a colour
+ * Colors and spacing are Claro's own variables; nothing here names a color
  * Claro already has. The wireframes are drawn by patterns-book.css (a
  * dependency of this library); patterns-insert.js adds the toolbar.
  *
@@ -46,18 +46,18 @@
   max-inline-size: 28rem;
 }
 
-/* Material "search", painted in the text colour through a mask. */
+/* Material "search", painted in the text color through a mask. */
 .apex-patterns-insert__search::before {
   position: absolute;
+  content: "";
+  pointer-events: none;
+  background-color: var(--color-gray-800);
   inset-block-start: 50%;
   inset-inline-start: var(--space-s);
   inline-size: 1.25rem;
   block-size: 1.25rem;
-  content: "";
-  background-color: var(--color-gray-800);
   translate: 0 -50%;
   mask: url("../images/icons/material/search.svg") center / contain no-repeat;
-  pointer-events: none;
 }
 
 .apex-patterns-insert__search .form-element {
@@ -85,7 +85,7 @@
   cursor: pointer;
   white-space: nowrap;
   color: var(--color-text);
-  border: 1px solid var(--color-gray-300);
+  border: var(--pb-px1, 1px) solid var(--color-gray-300);
   border-radius: 2rem;
   background: var(--color-white);
   font: inherit;
@@ -101,7 +101,7 @@
   color: var(--color-gray-800);
 }
 
-/* Pressed: filled AND bold, never colour alone. */
+/* Pressed: filled AND bold, never color alone. */
 .apex-patterns-insert__chip[aria-pressed="true"] {
   color: var(--color-white);
   border-color: var(--color-absolutezero);
@@ -114,8 +114,8 @@
 }
 
 .apex-patterns-insert__chip:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--pb-px3, 3px) solid var(--color-focus);
+  outline-offset: var(--pb-px2, 2px);
 }
 
 .apex-patterns-insert__count,
@@ -156,7 +156,7 @@
   overflow: hidden;
   flex-direction: column;
   min-inline-size: 0;
-  border: 1px solid var(--color-gray-300);
+  border: var(--pb-px1, 1px) solid var(--color-gray-300);
   border-radius: var(--base-border-radius);
   background: var(--color-white);
 }
@@ -167,7 +167,7 @@
 
 .apex-patterns-insert__figure {
   padding: var(--space-xs);
-  border-block-end: 1px solid var(--color-gray-200);
+  border-block-end: var(--pb-px1, 1px) solid var(--color-gray-200);
   background: var(--color-gray-050);
 }
 
@@ -186,15 +186,15 @@
 
 .apex-patterns-insert .apex-patterns-insert__figure::after {
   position: absolute;
+  content: "";
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--color-white) url("../images/brand/apex-logo.svg") center / var(--pb-px22, 22px) auto no-repeat;
+  box-shadow: 0 var(--pb-px1, 1px) var(--pb-px2, 2px) color-mix(in sRGB, var(--color-text) 20%, transparent);
   inset-block-start: calc(var(--space-xs) + 0.25rem);
   inset-inline-start: calc(var(--space-xs) + 0.25rem);
-  inline-size: 32px;
-  block-size: 32px;
-  content: "";
-  border-radius: 50%;
-  background: var(--color-white) url("../images/brand/apex-logo.svg") center / 22px auto no-repeat;
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 20%, transparent);
-  pointer-events: none;
+  inline-size: var(--pb-px32, 32px);
+  block-size: var(--pb-px32, 32px);
 }
 
 /* Every photograph in the same 4:3 frame, so the titles line up across a
@@ -233,16 +233,16 @@
 
 .apex-patterns-insert .apex-patterns-insert__title {
   display: block;
-  min-inline-size: 0;
   margin: 0;
   padding: 0;
   cursor: pointer;
+  hyphens: none;
   color: var(--color-text);
   font-size: var(--font-size-s);
   font-weight: var(--apex-font-bold);
-  line-height: 1.3;
+  line-height: var(--apex-leading-tight, 1.3);
+  min-inline-size: 0;
   overflow-wrap: break-word;
-  hyphens: none;
 }
 
 /* The whole card is the click target: the label stretches over it. */
@@ -266,27 +266,27 @@
   padding: 0;
   color: var(--color-gray-800);
   font-size: var(--font-size-xs);
-  line-height: 1.4;
+  line-height: var(--apex-leading-snug, 1.4);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
 
-/* Selected: ring + badge + Claro's filled radio; never colour alone. */
+/* Selected: ring + badge + Claro's filled radio; never color alone. */
 .apex-patterns-insert__option:has(input:checked) {
   border-color: var(--color-absolutezero);
-  box-shadow: 0 0 0 2px var(--color-absolutezero);
+  box-shadow: 0 0 0 var(--pb-px2, 2px) var(--color-absolutezero);
 }
 
 /* Keyboard focus sits on the radio; the CARD shows it. */
 .apex-patterns-insert__option:has(input:focus-visible) {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
+  outline: var(--pb-px3, 3px) solid var(--color-focus);
+  outline-offset: var(--pb-px3, 3px);
 }
 
 .apex-patterns-insert__badge {
   position: absolute;
   /* On the logo circle's centre line, like the family tag. */
-  inset-block-start: calc(var(--space-xs) + 0.25rem + 16px);
+  inset-block-start: calc(var(--space-xs) + 0.25rem + var(--pb-px16, 16px));
   inset-inline-end: calc(var(--space-xs) + 0.25rem);
   translate: 0 -50%;
   display: none;
@@ -307,36 +307,36 @@
   position: absolute;
   z-index: 1;
   /* After the 32px logo circle, centred on it. */
-  inset-block-start: calc(var(--space-xs) + 0.25rem + 16px);
+  inset-block-start: calc(var(--space-xs) + 0.25rem + var(--pb-px16, 16px));
   translate: 0 -50%;
-  inset-inline-start: calc(var(--space-xs) + 0.25rem + 32px + 0.375rem);
-  max-inline-size: calc(100% - 2 * var(--space-xs) - 32px - 0.625rem);
+  inset-inline-start: calc(var(--space-xs) + 0.25rem + var(--pb-px32, 32px) + 0.375rem);
+  max-inline-size: calc(100% - 2 * var(--space-xs) - var(--pb-px32, 32px) - 0.625rem);
   overflow: hidden;
   padding-block: 0.125rem;
   padding-inline: var(--space-xs);
   white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--color-text);
-  border: 1px solid var(--color-gray-300);
+  border: var(--pb-px1, 1px) solid var(--color-gray-300);
   border-radius: 2rem;
   background: var(--color-white);
   font-size: var(--font-size-xxs);
   font-weight: var(--apex-font-bold);
-  line-height: 1.4;
+  line-height: var(--apex-leading-snug, 1.4);
 }
 
 /* Selected: the badge takes the other corner; on a narrow card the tag
    gives way. */
 .apex-patterns-insert__option:has(input:checked) .apex-patterns-insert__tag {
-  max-inline-size: calc(100% - 7rem - 32px - 0.625rem);
+  max-inline-size: calc(100% - 7rem - var(--pb-px32, 32px) - 0.625rem);
 }
 
-/* Material "check_circle", painted in the badge's text colour. */
+/* Material "check_circle", painted in the badge's text color. */
 .apex-patterns-insert__badge::before {
   inline-size: 1rem;
   block-size: 1rem;
   content: "";
-  background-color: currentcolor;
+  background-color: currentColor;
   mask: url("../images/icons/material/check_circle.svg") center / contain no-repeat;
 }
 
@@ -376,41 +376,43 @@
   overflow-y: auto;
   max-block-size: min(36rem, 70vh);
   padding: var(--space-s);
-  border: 1px solid var(--color-gray-300);
+  border: var(--pb-px1, 1px) solid var(--color-gray-300);
   border-radius: var(--base-border-radius);
   overscroll-behavior: contain;
 }
 
 /* Once a pattern is chosen the bar becomes the next step: a framed, tinted
    panel around the choice and the button, and one ring pulse on the button
-   so the eye goes to it. Frame and pulse, not colour alone. */
+   so the eye goes to it. Frame and pulse, not color alone. */
 .apex-patterns-insert:has(.apex-patterns-insert__radio:checked) .apex-patterns-insert__actions {
   padding-block: var(--space-xs);
   padding-inline: var(--space-s) var(--space-xs);
-  border: 2px solid var(--color-absolutezero);
+  border: var(--pb-px2, 2px) solid var(--color-absolutezero);
   border-radius: var(--base-border-radius);
-  background: color-mix(in srgb, var(--color-absolutezero) 8%, var(--color-white));
+  background: color-mix(in sRGB, var(--color-absolutezero) 8%, var(--color-white));
 }
 
 .apex-patterns-insert:has(.apex-patterns-insert__radio:checked) .apex-patterns-insert__submit {
-  animation: apex-patterns-insert-pulse 1.2s ease-out 2;
+  --apex-patterns-insert-pulse-duration: 1.2s;
+
+  animation: apex-patterns-insert-pulse var(--apex-patterns-insert-pulse-duration) ease-out 2;
 }
 
 @keyframes apex-patterns-insert-pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-absolutezero) 55%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in sRGB, var(--color-absolutezero) 55%, transparent);
   }
 
   100% {
-    box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--color-absolutezero) 0%, transparent);
+    box-shadow: 0 0 0 0.75rem color-mix(in sRGB, var(--color-absolutezero) 0%, transparent);
   }
 }
 
 .apex-patterns-insert__status {
   flex: 0 1 auto;
+  margin: 0;
   text-align: end;
   min-inline-size: 0;
-  margin: 0;
   overflow-wrap: anywhere;
 }
 
@@ -481,7 +483,7 @@
 
 @media (prefers-contrast: more) {
   .apex-patterns-insert__option {
-    border-width: 2px;
+    border-width: var(--pb-px2, 2px);
   }
 }
 
@@ -491,11 +493,11 @@
   }
 
   .apex-patterns-insert__option:has(input:checked) {
-    outline: 3px solid Highlight;
+    outline: var(--pb-px3, 3px) solid Highlight;
   }
 
   .apex-patterns-insert__chip[aria-pressed="true"] {
-    outline: 2px solid Highlight;
+    outline: var(--pb-px2, 2px) solid Highlight;
   }
 
   .apex-patterns-insert__search::before,

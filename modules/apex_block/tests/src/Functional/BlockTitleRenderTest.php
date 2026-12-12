@@ -48,21 +48,22 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * the branch is an explicit NULL. The conversion now has one owner,
  * `BlockTitleVisibilityMigratorInterface::visibilityFromLabelDisplay()`, and
  * the surviving answer is the render path's — so no site's output moved.
- * `testTheMigratorAndThePreprocessAgreeOnANulledLabelDisplay()` puts both
+ * `testTheMigratorAndThePreprocessAgreeOnNulledLabelDisplay()` puts both
  * answers side by side on one block.
  *
- * FINDING (e), STILL OPEN: **the gate does not reset what it gates.** Rule 27a says a
- * feature toggle deletes the values it gated when it is unchecked. Unticking
- * `block__title_visibility_on` leaves every `block__title_visibility` and
- * `block__title_tag` in place; only *uninstalling* the module clears them.
+ * FINDING (e), STILL OPEN: **the gate does not reset what it gates.** Rule 27a
+ * says a feature toggle deletes the values it gated when it is unchecked.
+ * Unticking `block__title_visibility_on` leaves every `block__title_visibility`
+ * and `block__title_tag` in place; only *uninstalling* the module clears them.
  * They are the block's third-party settings, so core strips them
- * (`ConfigEntityBase::onDependencyRemoval()`). This is arguably the rule's lock exception — block
- * settings are editor-entered placement config, and re-deriving them is
- * impossible — but the exception requires the toggle be *locked* while data
- * exists, with a count and an explicit clear, and none of that is implemented.
+ * (`ConfigEntityBase::onDependencyRemoval()`). This is arguably the rule's lock
+ * exception — block settings are editor-entered placement config, and
+ * re-deriving them is impossible — but the exception requires the toggle be
+ * *locked* while data exists, with a count and an explicit clear, and none of
+ * that is implemented.
  * `testUncheckingTheGateLeavesEveryStoredBlockValueInPlace()` pins today's
- * behavior, and `testUninstallingTheModuleClearsEveryBlock()` pins the one
- * path that does clear.
+ * behavior, and `testUninstallingTheModuleClearsEveryBlock()` pins the one path
+ * that does clear.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -230,7 +231,7 @@ final class BlockTitleRenderTest extends ApexThemeBrowserTestBase {
    * checker does not run constraints for this either, so the value can be
    * saved here.
    */
-  public function testATagOutsideTheAllowlistFallsBackToTheDefault(): void {
+  public function testTagOutsideTheAllowlistFallsBackToTheDefault(): void {
     $this->placeApexBlock(['block__title_tag' => 'script']);
     $this->enableTitleVisibility();
     $this->drupalGet((string) $this->nodePath);
@@ -289,7 +290,7 @@ final class BlockTitleRenderTest extends ApexThemeBrowserTestBase {
    * one block, which is what makes the agreement a fact rather than a reading
    * of the code.
    */
-  public function testTheMigratorAndThePreprocessAgreeOnANulledLabelDisplay(): void {
+  public function testTheMigratorAndThePreprocessAgreeOnNulledLabelDisplay(): void {
     $block = $this->placeApexBlock(['label_display' => NULL]);
     $this->assertNull(
       $this->storedBlockSettings((string) $block->id())['label_display'],
@@ -341,7 +342,7 @@ final class BlockTitleRenderTest extends ApexThemeBrowserTestBase {
    * exact first count, because `apex_theme` places fifteen blocks of its own
    * and the first sweep migrates all of them.
    */
-  public function testMigrationSkipsABlockThatAlreadyHasAMode(): void {
+  public function testMigrationSkipsBlockThatAlreadyHasMode(): void {
     $block = $this->placeApexBlock([
       'label_display' => '0',
       'block__title_visibility' => BlockTitleVisibilityMigratorInterface::VISIBILITY_VISIBLE,
@@ -473,7 +474,7 @@ final class BlockTitleRenderTest extends ApexThemeBrowserTestBase {
    * also why the gate cannot be read from theme config directly by anything
    * else.
    */
-  public function testNothingIsEnabledUnderANonApexDefaultTheme(): void {
+  public function testNothingIsEnabledUnderNonApexDefaultTheme(): void {
     $this->placeApexBlock();
     $this->enableTitleVisibility();
 
@@ -505,7 +506,7 @@ final class BlockTitleRenderTest extends ApexThemeBrowserTestBase {
    * inline — must fall straight through. The assertion is that the page renders
    * at all, because an unguarded `load(NULL)` is a fatal, not a wrong title.
    */
-  public function testABlockWithNoEntityBehindItDoesNotBreakThePage(): void {
+  public function testBlockWithNoEntityBehindItDoesNotBreakThePage(): void {
     $this->enableTitleVisibility();
 
     $this->drupalLogin($this->drupalCreateUser([

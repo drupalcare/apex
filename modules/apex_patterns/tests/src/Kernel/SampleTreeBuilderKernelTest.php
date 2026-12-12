@@ -8,6 +8,7 @@ use Drupal\apex_patterns\Service\Availability\PatternAvailabilityInterface;
 use Drupal\apex_patterns\Service\Registry\PatternRegistryInterface;
 use Drupal\apex_patterns\Service\Sample\SampleContentInterface;
 use Drupal\apex_patterns\Service\Sample\SampleTreeBuilderInterface;
+use Drupal\apex_patterns\Service\Tree\PatternTreeBuilderInterface;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\EntityStorageException;
 use Drupal\Core\File\FileExists;
@@ -65,6 +66,7 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
     'link_attributes',
     'options',
     'datetime',
+    'datetime_range',
     'path',
     'path_alias',
     'menu_ui',
@@ -72,6 +74,7 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
     'viewsreference',
     'media',
     'media_library',
+    'block',
     'node',
     'entity_reference_revisions',
     'paragraphs',
@@ -81,6 +84,7 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
     'paragraph_bundle_3d_flip_box',
     'paragraph_bundle_accordion',
     'paragraph_bundle_alert',
+    'paragraph_bundle_block',
     'paragraph_bundle_card',
     'paragraph_bundle_carousel',
     'paragraph_bundle_grid',
@@ -99,6 +103,7 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
     'paragraph_bundle_tabs',
     'paragraph_bundle_views',
     'apex',
+    'apex_widgets',
     'apex_patterns',
   ];
 
@@ -296,7 +301,16 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
         }
         $hidden = [];
         $shown = [];
+        $printedInButtonMode = [];
         foreach ($targets as $paragraph) {
+          // A card in button mode prints its link label as the button (PB
+          // 728fb7c), so the label is printed there: assert that instead.
+          if ($paragraph->hasField('pb_display_card_link_mode') && (string) ($paragraph->get('pb_display_card_link_mode')->value ?? '') === 'button') {
+            $item = $paragraph->get($field)->first()->getValue();
+            $item['title'] = $printedInButtonMode[] = 'ButtonLabel' . ++$marker;
+            $paragraph->set($field, [$item]);
+            continue;
+          }
           $item = $paragraph->get($field)->first()->getValue();
           $item['title'] = $hidden[] = 'UnprintedMarker' . ++$marker;
           $paragraph->set($field, [$item]);
@@ -308,9 +322,12 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
         foreach ($hidden as $text) {
           self::assertStringNotContainsString($text, $html, $key . ' is printed now in ' . $pattern['id'] . ': remove it from unprinted_fields.');
         }
-        self::assertNotEmpty($shown);
+        self::assertNotEmpty(array_merge($shown, $printedInButtonMode));
         foreach ($shown as $text) {
           self::assertStringContainsString($text, $html, 'Control: a printed field of the same paragraph is in the markup.');
+        }
+        foreach ($printedInButtonMode as $text) {
+          self::assertStringContainsString($text, $html, $key . ' is printed as the button in button mode in ' . $pattern['id'] . '.');
         }
         $checked[] = $pattern['id'];
       }
@@ -423,7 +440,11 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
    */
   private function treeProblems(ParagraphInterface $root, array $pattern): array {
     $problems = [];
-    $classes = trim(implode(' ', array_merge([$pattern['classes']['global']], $pattern['classes']['variant'] ?? [])));
+    // The registry classes, then the stage's (rule 9: the width and ground the
+    // pattern is shown on), the same order PatternTreeBuilder gives the root.
+    $stage = $pattern['stage'] ?? [];
+    $stage_classes = PatternTreeBuilderInterface::STAGE_CLASSES[(string) ($stage['width'] ?? '')][(string) ($stage['ground'] ?? '')] ?? '';
+    $classes = trim(implode(' ', array_merge([$pattern['classes']['global']], $pattern['classes']['variant'] ?? [], $stage_classes === '' ? [] : [$stage_classes])));
     foreach ($this->paragraphs($root) as $paragraph) {
       $where = $paragraph->bundle();
       if (!$paragraph->isNew()) {
@@ -443,7 +464,14 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
           }
           continue;
         }
-        if ($value !== $paragraph->getFieldDefinition($field)->getDefaultValue($paragraph)) {
+        // The one per-item class PB allows: a link row's icon token
+        // (pb-i-<name>, PB 728fb7c), set by the builder on a non-root node.
+        if ($field === SampleTreeBuilderInterface::CLASS_FIELD && preg_match('/^pb-i-[a-z0-9-]+$/', (string) ($value[0]['value'] ?? '')) === 1) {
+          continue;
+        }
+        // The builder empties a banned field (core had filled its default on
+        // create), so an unset look is empty or the field's own default.
+        if ($value !== [] && $value !== $paragraph->getFieldDefinition($field)->getDefaultValue($paragraph)) {
           $problems[] = $where . ' sets the global style field ' . $field;
         }
       }
@@ -479,6 +507,15 @@ final class SampleTreeBuilderKernelTest extends KernelTestBase {
           'link' => (string) $items->title,
           default => '',
         };
+        // With the icon switch on, the tab template prints the glyph name
+        // after the colon ("material-symbols-outlined:palette"), never the
+        // raw value (paragraph--tabs-bundle.html.twig:107-121).
+        if ($name === 'pb_content_tab_name' && $paragraph->hasField('pb_content_tab_name_icon') && (bool) $paragraph->get('pb_content_tab_name_icon')->value && str_contains($text, ':')) {
+          [$class, $glyph] = explode(':', trim($text), 2);
+          if (str_starts_with(trim($class), 'material-icons') || str_starts_with(trim($class), 'material-symbols')) {
+            $text = trim($glyph);
+          }
+        }
         if ($text !== '') {
           $placed[] = $paragraph->bundle() . '.' . $name . ': ' . $text;
         }

@@ -26,7 +26,7 @@ final class MenuBadgeFormBuilder implements MenuBadgeFormBuilderInterface {
    * These fields sit at the top of the `menu_link_content_form` array, so
    * their input names come from `#parents` and begin at `badge_settings`; the
    * form ID is not a prefix. Pinned by
-   * MenuBadgeOptInRenderTest::testEveryStatesSelectorNamesAFieldTheLinkFormBuilds
+   * MenuBadgeOptInRenderTest::testEveryStatesSelectorNamesFieldTheLinkFormBuilds
    * via StatesSelectorAssertionTrait.
    */
   private const TYPE_SELECTOR = ':input[name="badge_settings[row_1][type]"]';

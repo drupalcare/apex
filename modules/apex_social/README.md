@@ -12,7 +12,7 @@ SVG icons.
 - Installation
 - Configuration
 - Usage
-- Adding Custom Icons
+- Adding custom icons
 - CSS Customization
 - Accessibility
 - Troubleshooting
@@ -24,7 +24,7 @@ SVG icons.
 ## Overview
 
 APEX Social Icons is part of the
-[APEX design system](https://www.drupal.org/project/apex), a Drupal
+[APEX design system](https://www.drupal.org/project/apex), a Drupal 11.3+
 design system providing region-aware tokens, runtime color schemes,
 accessibility and editorial controls.
 

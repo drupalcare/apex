@@ -33,8 +33,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * **A grouped mode expands to member regions, never to the container.**
  * `getHiddenRegions()` asks `RegionsProviderInterface::getRegionsByGroup()` and
  * unsets `top_first`/`top_second`/`top_third` — not `top_container`, which is a
- * layout-metadata region in `apex.regions.yml` that the theme does not offer for
- * block placement at all. Nothing can be stranded in it, which is why the
+ * layout-metadata region in `apex.regions.yml` that the theme does not offer
+ * for block placement at all. Nothing can be stranded in it, which is why the
  * container wrapper vanishing is a *consequence* of its columns emptying rather
  * than a second removal.
  *
@@ -85,8 +85,8 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
    * feature cannot drift apart — and a list of tuples rather than a keyed map
    * so every loop below destructures instead of iterating `$key => $value`. The
    * APEX recursive-domain-guard sniff fires on that shape, and an
-   * `is_string($key)` gate over literal keys declared six lines above would be a
-   * guard that can never do anything. Rule 23 is about Form / Render / YAML
+   * `is_string($key)` gate over literal keys declared six lines above would be
+   * a guard that can never do anything. Rule 23 is about Form / Render / YAML
    * arrays, not this.
    *
    * @var list<array{string, string, string}>
@@ -181,8 +181,8 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
    *
    * The baseline, and it is the fallback branch rather than a stored value:
    * `apex_theme` seeds none of the five keys, so `readVisibility()` reads NULL
-   * and returns `VISIBLE_ALL` for all of them. A default install therefore hides
-   * nothing, which is the only acceptable behavior for a module the theme
+   * and returns `VISIBLE_ALL` for all of them. A default install therefore
+   * hides nothing, which is the only acceptable behavior for a module the theme
    * hard-depends on.
    */
   public function testNothingIsHiddenWhenNothingIsStored(): void {
@@ -231,11 +231,12 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
   /**
    * Hiding a group removes every column in it, not just the populated one.
    *
-   * The expansion `getRegionsByGroup()` performs, stated as markup: three blocks
-   * in three different top columns, one setting, all three gone. A per-region
-   * implementation would have hidden only the one the setting was named after.
+   * The expansion `getRegionsByGroup()` performs, stated as markup: three
+   * blocks in three different top columns, one setting, all three gone. A
+   * per-region implementation would have hidden only the one the setting was
+   * named after.
    */
-  public function testHidingAGroupRemovesEveryColumnInIt(): void {
+  public function testHidingGroupRemovesEveryColumnInIt(): void {
     $second = $this->placeRegionBlock('top_second', 'apex_display_top_second');
     $third = $this->placeRegionBlock('top_third', 'apex_display_top_third');
     $this->setDisplaySettings([
@@ -284,7 +285,7 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
    * empty `<div id="top-container">` would still take grid space, still be read
    * by assistive technology, and still satisfy a laxer assertion.
    */
-  public function testAHiddenRegionLeavesNothingBehind(): void {
+  public function testHiddenRegionLeavesNothingBehind(): void {
     $this->setDisplaySettings([
       ['display__highlight_visibility', RegionVisibilityInterface::VISIBLE_HOME_ONLY],
     ]);
@@ -338,8 +339,8 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
    *
    * `preprocessPage()` builds a `CacheableMetadata` with
    * `['theme', 'url.path.is_front']` and `config:apex_theme.settings` and calls
-   * `applyTo($variables)`. That is a no-op. `$variables` in a preprocess hook is
-   * the template variable bag, not a render array awaiting bubbling — the
+   * `applyTo($variables)`. That is a no-op. `$variables` in a preprocess hook
+   * is the template variable bag, not a render array awaiting bubbling — the
    * renderer collected this element's cacheability before preprocessing ran and
    * never reads `$variables['#cache']` again. `preprocessHtml()` does the same
    * thing with the same result.
@@ -355,7 +356,7 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
    * page and every other page already land in different cache entries — the
    * feature cannot mis-serve. The tag half is covered the same way, by other
    * APEX modules putting `config:apex_theme.settings` on the page, which is why
-   * `testSavingASettingInvalidatesTheRenderedPages()` below passes. Neither
+   * `testSavingSettingInvalidatesTheRenderedPages()` below passes. Neither
    * guarantee is this module's, and neither is declared by it.
    */
   public function testTheHooksDeclaredCacheContextNeverReachesTheResponse(): void {
@@ -385,7 +386,7 @@ final class RegionVisibilityRenderTest extends ApexThemeBrowserTestBase {
    * `config:apex_theme.settings` tag that makes this work is on the page
    * courtesy of other APEX modules, not of this hook's inert `applyTo()`.
    */
-  public function testSavingASettingInvalidatesTheRenderedPages(): void {
+  public function testSavingSettingInvalidatesTheRenderedPages(): void {
     $this->drupalGet($this->otherPage);
     $this->assertSession()->elementExists('css', '#footer-container');
 

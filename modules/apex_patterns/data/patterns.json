@@ -1064,7 +1064,7 @@
         "guarantees": [
           "The picture is cropped 16:9 and covers the box, so two heroes on one page are the same shape.",
           "The hero is never shorter than 15rem even if the image is small.",
-          "The panel is 600px, fixed by pb_display_width -- NOT by the stylesheet. PB owns max-width on this element at a higher specificity, so a CSS attempt at it silently does nothing."
+          "On wide screens the panel is 36rem, set by the stylesheet (--pb-width in css/pb-sl-hero.css); the registry sets no pb_display_width. On narrow screens it spans the picture."
         ]
       },
       "wireframe": {
@@ -1127,13 +1127,13 @@
         "assumes": [
           "The lower-left of the photograph must be quiet. The scrim runs bottom-up and is clear by 70% of the height, so a busy bottom-left fights the words while a busy top is fine.",
           "The title is a caption, not a headline: it is set SMALLER than the other hero styles, so more than about six words stops reading as a caption.",
-          "One line of body. The panel is 500px and sits in a corner, so a second sentence pushes it up over the picture."
+          "One line of body. The panel is a narrow one and sits in a corner, so a second sentence pushes it up over the picture."
         ],
         "guarantees": [
           "The picture is cropped 16:9 and covers the box.",
           "The type steps DOWN rather than up -- title clamps to 1.05-1.5rem, body to 0.9-1rem.",
           "The caption's color is left to the module's white scrim; only its SIZE is this family's business.",
-          "The panel is 500px, fixed by pb_display_width, not by the stylesheet."
+          "The registry sets no pb_display_width and css/pb-sl-hero.css sets no fixed width for this panel: it keeps the Hero Bundle's own bottom-left panel width on wide screens and fits its content on narrow ones."
         ]
       },
       "wireframe": {
@@ -2571,8 +2571,7 @@
           "pb_content_3dcar_sheight": "300",
           "pb_display_3d_play_stop": 5000,
           "pb_display_3d_caro_breakpoints": "pb__992",
-          "pb_display_3d_car_style": "coverflow",
-          "pb_display_width": "pb__pmw_600"
+          "pb_display_3d_car_style": "coverflow"
         },
         "slots": {
           "pb_content_3d_car_body": {
@@ -2664,8 +2663,7 @@
           "pb_content_3dcar_sheight": "250",
           "pb_display_3d_play_stop": 8000,
           "pb_display_3d_caro_breakpoints": "pb__992",
-          "pb_display_3d_car_style": "ring",
-          "pb_display_width": "pb__pmw_600"
+          "pb_display_3d_car_style": "ring"
         },
         "slots": {
           "pb_content_3d_car_body": {
@@ -2763,8 +2761,7 @@
           "pb_content_3dcar_sheight": "350",
           "pb_display_3d_play_stop": 6000,
           "pb_display_3d_caro_breakpoints": "pb__992",
-          "pb_display_3d_car_style": "ring",
-          "pb_display_width": "pb__pmw_500"
+          "pb_display_3d_car_style": "ring"
         },
         "slots": {
           "pb_content_3d_car_body": {
@@ -2861,8 +2858,7 @@
           "pb_content_3dcar_sheight": "400",
           "pb_display_3d_play_stop": 6000,
           "pb_display_3d_caro_breakpoints": "pb__992",
-          "pb_display_3d_car_style": "coverflow",
-          "pb_display_width": "pb__pmw_700"
+          "pb_display_3d_car_style": "coverflow"
         },
         "slots": {
           "pb_content_3d_car_body": {
@@ -2960,8 +2956,7 @@
           "pb_content_3dcar_sheight": "300",
           "pb_display_3d_play_stop": 5000,
           "pb_display_3d_caro_breakpoints": "pb__992",
-          "pb_display_3d_car_style": "ring",
-          "pb_display_width": "pb__pmw_600"
+          "pb_display_3d_car_style": "ring"
         },
         "slots": {
           "pb_content_3d_car_body": {
@@ -3051,8 +3046,7 @@
           "pb_content_3dcar_sheight": "250",
           "pb_display_3d_play_stop": 6000,
           "pb_display_3d_caro_breakpoints": "pb__992",
-          "pb_display_3d_car_style": "coverflow",
-          "pb_display_width": "pb__pmw_500"
+          "pb_display_3d_car_style": "coverflow"
         },
         "slots": {
           "pb_content_3d_car_body": {
@@ -3142,7 +3136,6 @@
           "pb_content_3dcar_sheight": "300",
           "pb_display_3d_play_stop": [],
           "pb_display_3d_car_style": "ring",
-          "pb_display_width": "pb__pmw_400",
           "pb_display_3d_caro_breakpoints": "pb__992"
         },
         "slots": {
@@ -3252,7 +3245,6 @@
           "pb_content_3dcar_sheight": "400",
           "pb_display_3d_play_stop": 6000,
           "pb_display_3d_car_style": "coverflow",
-          "pb_display_width": "pb__pmw_400",
           "pb_display_3d_caro_breakpoints": "pb__992"
         },
         "slots": {
@@ -3362,7 +3354,6 @@
           "pb_content_3dcar_sheight": "300",
           "pb_display_3d_play_stop": 5000,
           "pb_display_3d_car_style": "ring",
-          "pb_display_width": "pb__pmw_500",
           "pb_display_3d_caro_breakpoints": "pb__992",
           "pb_display_3d_controls_gap": "32"
         },
@@ -3472,7 +3463,6 @@
           "pb_content_3dcar_sheight": "200",
           "pb_display_3d_play_stop": [],
           "pb_display_3d_car_style": "ring",
-          "pb_display_width": "pb__pmw_500",
           "pb_display_3d_caro_breakpoints": "pb__992",
           "pb_display_3d_controls_gap": "32"
         },
@@ -15675,6 +15665,9 @@
       "kind": "leading",
       "source": "scale",
       "scale": "leading",
+      "extra": [
+        "--apex-leading-display"
+      ],
       "prefixes": [
         "--apex-leading-"
       ],
@@ -15839,10 +15832,13 @@
         "--apex-font-"
       ],
       "tokens": [
+        "--apex-font-extralight",
+        "--apex-font-light",
         "--apex-font-normal",
         "--apex-font-medium",
         "--apex-font-semibold",
-        "--apex-font-bold"
+        "--apex-font-bold",
+        "--apex-font-extrabold"
       ],
       "ignore": [
         "^--apex-font-(system|mono|lh-adjust|global|heading)$"

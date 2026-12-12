@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_widgets\Kernel;
 
 use Drupal\Core\Field\FieldPurger;
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -54,6 +55,16 @@ final class ApexWidgetsInstallUninstallTest extends KernelTestBase {
     // Uninstall clears the module's rows from users_data.
     $this->installSchema('user', ['users_data']);
     $this->installEntitySchema('paragraph');
+    // The widgets' "CSS Classes" fields are optional config that waits for
+    // the pb_display_css_classes storage, which Paragraphs Bundles ships and
+    // this module does not. Create the same storage here, as that module
+    // would, so the optional field config is installable.
+    FieldStorageConfig::create([
+      'field_name' => 'pb_display_css_classes',
+      'entity_type' => 'paragraph',
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ])->save();
   }
 
   /**

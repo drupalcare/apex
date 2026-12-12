@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit\Service\Breakpoint;
 
 use Drupal\apex\Service\Breakpoint\SiteBreakpointServiceInterface;
+use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -39,6 +40,7 @@ use PHPUnit\Framework\TestCase;
 #[Group('apex')]
 #[CoversClass(SiteBreakpointServiceInterface::class)]
 final class BreakpointBoundsHaveOneOwnerTest extends TestCase {
+  use SourceTreeWalkerTrait;
 
   /**
    * The one PHP file allowed to declare the bounds.
@@ -108,7 +110,7 @@ final class BreakpointBoundsHaveOneOwnerTest extends TestCase {
    * Source-level, not reflection-based: a `private const` is invisible to any
    * consumer (see `PxPerRemHasOneOwnerTest`).
    */
-  public function testNoOtherPhpFileDeclaresABoundConstant(): void {
+  public function testNoOtherPhpFileDeclaresBoundConstant(): void {
     $root = $this->apexRoot();
     $owner = $root . '/' . self::OWNER;
 
@@ -324,9 +326,7 @@ final class BreakpointBoundsHaveOneOwnerTest extends TestCase {
    */
   private function phpFiles(string $root): array {
     $found = [];
-    $iterator = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-    );
+    $iterator = self::sourceTreeWalker($root);
 
     foreach ($iterator as $file) {
       $path = (string) $file;

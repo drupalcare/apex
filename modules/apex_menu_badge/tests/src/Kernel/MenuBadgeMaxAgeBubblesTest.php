@@ -156,9 +156,9 @@ final class MenuBadgeMaxAgeBubblesTest extends KernelTestBase {
   /**
    * The block hook's feature scan hands its collector to the badge owner.
    *
-   * The preprocessBlockApexMenuBlock() hook prints `apex-menu--has-badges`, a function
-   * of the same time-dependent answer, so the block's own `#cache` must carry
-   * the bound (MINOR-1, plan criterion 4 path).
+   * The preprocessBlockApexMenuBlock() hook prints `apex-menu--has-badges`, a
+   * function of the same time-dependent answer, so the block's own `#cache`
+   * must carry the bound (MINOR-1, plan criterion 4 path).
    */
   public function testBlockHookCarriesTheExpiryMaxAge(): void {
     $variables = $this->blockVariables('main');

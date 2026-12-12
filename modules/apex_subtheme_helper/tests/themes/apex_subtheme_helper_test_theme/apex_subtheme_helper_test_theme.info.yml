@@ -1,0 +1,10 @@
+name: 'APEX subtheme helper test theme'
+type: theme
+description: 'Test fixture: an APEX sub-theme that ships page--front.html.twig, so the registry holds a page__front entry.'
+core_version_requirement: ^11.3 || ^12
+base theme: apex_theme
+hidden: true
+regions:
+  header: 'Header'
+  content: 'Content'
+  footer_first: 'Footer First'
