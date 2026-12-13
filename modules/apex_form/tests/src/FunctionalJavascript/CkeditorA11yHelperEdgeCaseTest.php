@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_form\FunctionalJavascript;
 
-use Drupal\Core\Serialization\Yaml;
+use Drupal\Component\Serialization\Yaml;
 use Drupal\editor\Entity\Editor;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;

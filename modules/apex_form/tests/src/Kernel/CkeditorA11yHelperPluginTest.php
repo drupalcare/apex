@@ -6,7 +6,7 @@ namespace Drupal\Tests\apex_form\Kernel;
 
 use Drupal\apex_form\Hook\ApexFormHooks;
 use Drupal\ckeditor5\Plugin\Editor\CKEditor5;
-use Drupal\Core\Serialization\Yaml;
+use Drupal\Component\Serialization\Yaml;
 use Drupal\editor\Entity\Editor;
 use Drupal\filter\Entity\FilterFormat;
 use Drupal\KernelTests\KernelTestBase;

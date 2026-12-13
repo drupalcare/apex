@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_form\FunctionalJavascript;
 
-use Drupal\Core\Serialization\Yaml;
+use Drupal\Component\Serialization\Yaml;
 use Drupal\editor\Entity\Editor;
 use Drupal\filter\Entity\FilterFormat;
 use Drupal\node\Entity\Node;

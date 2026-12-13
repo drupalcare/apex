@@ -75,7 +75,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * emitting `@media` overrides, and the loop body never runs: `array_merge()`
  * renumbers the numeric-string breakpoint keys, so `isset($scale['576'])` is
  * always FALSE and only the mobile-first `base` entry — computed at
- * `MIN_VIEWPORT` — is emitted. The two `@phpstan-ignore` annotations on those
+ * `MIN_VIEWPORT` — is emitted. The two PHPStan ignore annotations on those
  * lines are static analysis having already said so. This one is a live-gated
  * one-line repair inside a shared parent service, which is why it is filed
  * rather than fixed; `testTheManualHeadingScaleNeverReachesItsBreakpoints()`
@@ -269,7 +269,7 @@ final class TypographyInlineCssTest extends ApexThemeBrowserTestBase {
    * `array_merge` then **renumbers** — so the returned keys were `base`, `0`,
    * `1`, `2`, `3`, `4`, and the builder's `isset($scale['576'])` was always
    * FALSE. Static analysis had already said so twice, in two
-   * `@phpstan-ignore` annotations (`isset.offset`, `deadCode.unreachable`)
+   * PHPStan ignore annotations (`isset.offset`, `deadCode.unreachable`)
    * sitting on those exact lines; both are gone with the fix, and
    * `reportUnmatchedIgnoredErrors` means they cannot come back unnoticed.
    *
