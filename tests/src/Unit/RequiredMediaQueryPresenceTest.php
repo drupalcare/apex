@@ -359,7 +359,7 @@ final class RequiredMediaQueryPresenceTest extends TestCase {
   /**
    * The apex_patterns family a split stylesheet belongs to, or NULL.
    *
-   * apex_patterns ships one root stylesheet per family
+   * The apex_patterns module ships one root stylesheet per family
    * (`css/pb-sl-<family>.css`) and splits the rest into per-variant files
    * (`css/patterns/pb-sl-<family>/...`) and later-tier files
    * (`css/pb-sl-<family>.tN.css`). Every generated library of a family
