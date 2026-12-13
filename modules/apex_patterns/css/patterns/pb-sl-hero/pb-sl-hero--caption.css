@@ -1,0 +1,15 @@
+.paragraphs-bundles.pb-sl-hero--caption .pb-hero__text-inner :is(h2, h3, .pb-content__title) {
+  font-size: var(--apex-text-xl);
+}
+
+.paragraphs-bundles.pb-sl-hero--caption .pb-hero__text-inner :is(p, li) {
+  font-size: max(calc(var(--apex-text-base) * 0.9375), var(--apex-text-xs));
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-hero--caption .pb-hero__text-inner {
+    inline-size: fit-content;
+    max-inline-size: calc(100% - 2 * var(--pb-px16));
+    margin: 0 var(--pb-px16) var(--pb-px16);
+  }
+}

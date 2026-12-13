@@ -1,0 +1,175 @@
+.paragraphs-bundles.pb-sl-text--essay {
+  --pb-sl-es-paper: color-mix(in sRGB, var(--r-text) 3%, var(--r-background));
+  --pb-sl-es-hair: color-mix(in sRGB, var(--r-text) 30%, var(--r-background));
+  --apex-patterns-es-head: var(--apex-font-heading, var(--apex-font-global));
+  --apex-patterns-es-east: var(--pb-sl-icon-east);
+  --pb-sl-band: var(--apex-space-2xl);
+  --apex-patterns-es-opsz: "opsz" 14;
+
+  background: var(--pb-sl-es-paper);
+
+  .pb-content__full {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--apex-space-l);
+  }
+
+  .pb-content__title {
+    letter-spacing: var(--apex-tracking-tight);
+    text-wrap: balance;
+    color: var(--r-heading);
+    font-family: var(--apex-patterns-es-head);
+    font-size: var(--apex-display-md);
+    font-weight: var(--apex-font-normal, 400);
+    line-height: var(--pb-sl-leading-tight);
+    margin-block: 0;
+    font-variation-settings: var(--apex-patterns-es-opsz);
+  }
+
+  .pb-content__title::after {
+    display: block;
+    margin-block-start: var(--apex-space-m);
+    content: "";
+    border-block-start: var(--apex-border-thick) solid var(--r-heading);
+    inline-size: 4rem;
+  }
+
+  .field--name-pb-content-body {
+    color: var(--r-text);
+    font-size: var(--apex-text-lg);
+    line-height: var(--pb-sl-leading-loose);
+    max-inline-size: 36rem;
+  }
+
+  .field--name-pb-content-body p {
+    margin: 0 0 1em;
+  }
+
+  .field--name-pb-content-body p:first-child::first-letter {
+    /* stylelint-disable-next-line property-disallowed-list -- drop cap: ::first-letter needs float. */
+    float: inline-start;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--r-heading);
+    font-family: var(--apex-patterns-es-head);
+    font-size: 4.6em;
+    font-weight: var(--apex-font-medium, 500);
+    line-height: var(--pb-sl-leading-glyph);
+    font-variation-settings: var(--apex-patterns-es-opsz);
+  }
+
+  .field--name-pb-content-body p:first-child::first-line {
+    letter-spacing: var(--apex-tracking-wider);
+    font-variant: small-caps;
+  }
+
+  .field--name-pb-content-link {
+    max-inline-size: 36rem;
+    margin-block-start: var(--apex-space-s);
+    padding-block-start: var(--apex-space-s);
+    border-block-start: var(--apex-border-thin) solid var(--pb-sl-es-hair);
+  }
+
+  .field--name-pb-content-link a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: underline;
+    color: var(--r-heading);
+    font-size: var(--apex-text-lg);
+    font-style: italic;
+    gap: var(--apex-space-2xs);
+    min-block-size: var(--apex-interactive-min-size);
+    text-decoration-color: var(--pb-sl-es-hair);
+    text-underline-offset: 0.3em;
+  }
+
+  .field--name-pb-content-link a::after {
+    content: "";
+    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    background: currentColor;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    mask: var(--apex-patterns-es-east) center / contain no-repeat;
+  }
+
+  .field--name-pb-content-link a:hover {
+    text-decoration-color: currentColor;
+    color: var(--r-link);
+  }
+
+  .field--name-pb-content-link a:hover::after {
+    translate: var(--pb-px4) 0;
+  }
+
+  .field--name-pb-content-link a:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+
+  .pb-content__full:has(.pb-content__title--align-center) {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pb-content__title--align-center::after {
+    content: "\2042" / "";
+    color: var(--r-heading);
+    border: 0;
+    font-size: var(--apex-text-xl);
+    inline-size: auto;
+  }
+
+  .pb-content__full:has(.pb-content__title--align-center) .field--name-pb-content-body {
+    text-align: start;
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-text--essay .pb-content__full:has(.pb-content__title--align-left) {
+    grid-template-columns: 5fr var(--pb-px1) 6fr;
+    align-items: start;
+    column-gap: var(--apex-space-xl);
+  }
+
+  .paragraphs-bundles.pb-sl-text--essay .pb-content__full:has(.pb-content__title--align-left)::before {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: stretch;
+    content: "";
+    background: color-mix(in sRGB, var(--r-text) 30%, var(--r-background));
+  }
+
+  .paragraphs-bundles.pb-sl-text--essay .pb-content__title--align-left {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .paragraphs-bundles.pb-sl-text--essay .pb-content__full:has(.pb-content__title--align-left) .field--name-pb-content-body {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .paragraphs-bundles.pb-sl-text--essay .pb-content__full:has(.pb-content__title--align-left) .field--name-pb-content-link {
+    grid-row: 2;
+    grid-column: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-text--essay a::after {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-text--essay {
+    --pb-sl-es-hair: var(--r-text);
+  }
+
+  .paragraphs-bundles.pb-sl-text--essay .pb-content__full:has(.pb-content__title--align-left)::before {
+    background: var(--r-text);
+  }
+}

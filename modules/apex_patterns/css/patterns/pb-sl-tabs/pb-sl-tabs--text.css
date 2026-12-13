@@ -1,0 +1,20 @@
+.paragraphs-bundles.pb-sl-tabs--text .pb-tabs__panel ul:has(> li > code:only-child) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-2xs, var(--pb-px8));
+  margin: var(--pb-px12) 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    max-inline-size: 100%;
+    margin: 0;
+  }
+
+  > li > code {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}

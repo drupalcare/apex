@@ -88,10 +88,16 @@ final class RequiredMediaQueryPresenceTest extends TestCase {
     $required = 0;
     $exempt = 0;
 
+    $families = [];
     foreach ($this->styleSheets() as $file) {
       $relative = $this->relative($file);
       $css = $this->stripComments((string) file_get_contents($file));
 
+      $family = $this->patternFamily($relative);
+      if ($family !== NULL) {
+        $families[$family] = ($families[$family] ?? '') . "\n" . $css;
+        continue;
+      }
       if ($this->namedExemption($relative) !== NULL) {
         $exempt++;
         continue;
@@ -108,6 +114,23 @@ final class RequiredMediaQueryPresenceTest extends TestCase {
       ));
       if ($absent !== []) {
         $missing[] = $relative . ' -> missing ' . implode(', ', $absent);
+      }
+    }
+
+    // A pattern family is graded as one unit: its root stylesheet plus every
+    // per-variant and later-tier file split from it.
+    foreach ($families as $family => $familyCss) {
+      if (!$this->hasActionableDeclaration($familyCss)) {
+        $exempt++;
+        continue;
+      }
+      $required++;
+      $absent = array_values(array_filter(
+        self::REQUIRED,
+        static fn (string $needle): bool => !str_contains($familyCss, $needle),
+      ));
+      if ($absent !== []) {
+        $missing[] = 'apex_patterns family ' . $family . ' -> missing ' . implode(', ', $absent);
       }
     }
 
@@ -331,6 +354,34 @@ final class RequiredMediaQueryPresenceTest extends TestCase {
     }
 
     return $found;
+  }
+
+  /**
+   * The apex_patterns family a split stylesheet belongs to, or NULL.
+   *
+   * apex_patterns ships one root stylesheet per family
+   * (`css/pb-sl-<family>.css`) and splits the rest into per-variant files
+   * (`css/patterns/pb-sl-<family>/...`) and later-tier files
+   * (`css/pb-sl-<family>.tN.css`). Every generated library of a family
+   * depends on its root (PatternLibraryHooks::libraryInfoBuild()), so the
+   * root's queries are on the page whenever a fragment is. The four queries
+   * are therefore required of the family as a whole, never of each fragment:
+   * a fragment that only sets type or spacing has nothing of its own a query
+   * could act on, and padding it with one would pass this test without
+   * serving anyone.
+   *
+   * @param string $relative
+   *   The path relative to the suite root.
+   *
+   * @return string|null
+   *   The family's root class, such as `pb-sl-cards`, or NULL.
+   */
+  private function patternFamily(string $relative): ?string {
+    $pattern = '#(?:^|/)apex_patterns/css/(?:patterns/(pb-sl-[a-z0-9-]+)/[^/]+|(pb-sl-[a-z0-9-]+)(?:\.t\d+)?)\.css$#';
+    if (preg_match($pattern, $relative, $m) !== 1) {
+      return NULL;
+    }
+    return $m[1] !== '' ? $m[1] : $m[2];
   }
 
   /**

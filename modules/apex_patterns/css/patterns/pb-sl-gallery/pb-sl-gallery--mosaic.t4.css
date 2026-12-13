@@ -1,0 +1,4 @@
+.paragraphs-bundles.pb-sl-gallery.pb-sl-gallery--mosaic .pb-image-grid-section .pb-grid__expand {
+  inset-block-end: calc(0.6rem - var(--pb-px8));
+  inset-inline-end: calc(0.6rem - var(--pb-px8));
+}

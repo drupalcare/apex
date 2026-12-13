@@ -1,0 +1,19 @@
+.paragraphs-bundles.pb-sl-text--lede .field--name-pb-content-body {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  font-size: var(--apex-text-lg);
+  line-height: var(--apex-leading-normal);
+  max-inline-size: 65ch;
+
+  > * {
+    margin: 0 0 var(--apex-space-xs) 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--lede .field--name-pb-content-body :is(strong, b) {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold, 600);
+}

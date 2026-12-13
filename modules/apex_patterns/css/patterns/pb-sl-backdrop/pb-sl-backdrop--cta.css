@@ -1,0 +1,28 @@
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--cta {
+  display: grid;
+  align-content: center;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--cta .pb-simple__inner .pb-content__full {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--apex-space-l);
+  text-align: center;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--cta .pb-simple__inner .pb-content__full > .pb-content__title > * {
+  margin-inline: auto;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--cta .pb-simple__inner .pb-content__full > .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
+  font-size: var(--apex-display-sm);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--cta .pb-simple__inner .pb-content__full > .field--name-pb-content-body {
+  max-inline-size: 52ch;
+  color: var(--pb-sl-backdrop-ink);
+  font-size: var(--apex-text-lg);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+}

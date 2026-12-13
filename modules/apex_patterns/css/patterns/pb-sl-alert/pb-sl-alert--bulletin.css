@@ -1,0 +1,141 @@
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin {
+  --pb-sl-alert-state: var(--pb-alert-state-color, var(--r-link));
+
+  color: var(--r-text);
+  border: 0;
+  background: transparent;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-columns: auto;
+  align-items: start;
+  padding-inline-start: var(--apex-space-m);
+  column-gap: var(--apex-space-xs);
+  color: var(--r-text);
+  border-block-start: var(--apex-border-thick, 3px) solid var(--pb-sl-alert-state);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--r-border);
+  border-inline-start: 0;
+  background: var(--r-background);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert--top {
+  display: contents;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert--top > .pb-alert__state-icon {
+  grid-area: 1 / 1;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert__content {
+  grid-area: 1 / 2;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert--top > .pb-alert__countdown {
+  grid-area: 1 / 3;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert--top > button.pb-alert__close {
+  grid-area: 1 / 4;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin[data-alert-state] > .pb-ui-inner > .pb-alert--top > .pb-alert__state-icon svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin .pb-alert__content > .pb-content__title {
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-medium);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-3xl) / var(--apex-leading-base));
+  margin-block: 0 calc(var(--apex-space-3xs) * 1.5);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin .pb-alert__content p {
+  margin: 0;
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-normal);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xs) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin .pb-alert__countdown {
+  color: var(--r-text);
+  background: transparent;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-normal);
+  font-style: italic;
+  padding-inline: 0;
+  font-variant-numeric: oldstyle-nums tabular-nums;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin :is(button.pb-alert__close, button.pb-alert__countdown-pause) {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline-end: 0;
+  color: var(--r-heading);
+  border-radius: 50%;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner {
+  position: relative;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert--top > button.pb-alert__close {
+  position: absolute;
+  inset-block-start: calc(-1 * (1.375rem + var(--apex-border-thick, 3px) / 2));
+  inset-inline-end: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--apex-border-thin, 1px) solid var(--r-heading);
+  background: var(--r-background);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin button.pb-alert__close svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert__content {
+  padding-inline-end: var(--apex-space-2xl);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin button.pb-alert__close svg {
+  fill: var(--r-heading);
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin button.pb-alert__countdown-pause svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin :is(button.pb-alert__close, button.pb-alert__countdown-pause):hover {
+  color: var(--r-heading);
+  background: var(--r-form-background);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin :is(button.pb-alert__close, button.pb-alert__countdown-pause):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert__content > .pb-alert__state-label {
+  display: flex;
+  align-items: center;
+  margin: 0 0 var(--apex-space-3xs);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--pb-sl-alert-state) 55%, var(--r-text));
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--apex-leading-none);
+  min-block-size: 1.375rem;
+}

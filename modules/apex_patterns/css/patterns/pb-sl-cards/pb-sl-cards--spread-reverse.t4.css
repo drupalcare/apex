@@ -1,0 +1,5 @@
+@media (max-width: 22.49875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-cards.pb-sl-cards--spread.pb-sl-cards--spread-reverse .pb-card-text-section__inner .pb-content__title {
+    font-size: var(--apex-text-xl);
+  }
+}

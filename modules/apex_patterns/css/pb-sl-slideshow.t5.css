@@ -1,0 +1,7 @@
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow .pb-content__full > .pb-content__kicker,
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-slideshow__slide-inner p:has(+ h3),
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--folio .pb-slideshow__title::before {
+    font-size: var(--apex-text-2xs);
+  }
+}

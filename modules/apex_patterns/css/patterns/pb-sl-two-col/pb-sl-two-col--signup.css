@@ -1,0 +1,12 @@
+.paragraphs-bundles.pb-sl.pb-sl-two-col--signup .pb-simple__inner .apex-field--text-formatted > p:last-child {
+  margin-block-end: 0;
+}
+
+/* Sign-up, wide screens: the offer sits in the middle of its box, so a long form beside it (a full contact form with a
+   captcha) leaves even space above and below the offer instead of one empty block under it (apex.test
+   /patterns/two-columns/signup, 2026-12-12: 62px of offer at the top of a 606px box). */
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-two-col--signup .pb-col-left .pb-simple__inner > .pb-content__full {
+    justify-content: center;
+  }
+}

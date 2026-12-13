@@ -1,0 +1,335 @@
+.paragraphs-bundles.pb-sl-listing--changelog {
+  --pb-sl-cl-muted: var(--r-text);
+  --pb-sl-cl-line: color-mix(in sRGB, var(--r-link) 22%, var(--r-background));
+  --apex-patterns-cl-mono: var(--apex-font-mono);
+  --apex-patterns-cl-campaign: var(--pb-sl-icon-campaign);
+  --apex-patterns-cl-schedule: var(--pb-sl-icon-schedule);
+  --apex-patterns-cl-info: var(--pb-sl-icon-info);
+  --apex-patterns-cl-rocket: var(--pb-sl-icon-rocket-launch);
+  --apex-patterns-cl-flag: var(--pb-sl-icon-flag);
+  --apex-patterns-cl-forward: var(--pb-sl-icon-arrow-forward);
+
+  .pb-content__full {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--apex-space-l);
+  }
+
+  .pb-content__title {
+    position: relative;
+    letter-spacing: var(--pb-sl-tracking-display);
+    color: var(--r-heading);
+    font-size: var(--apex-text-4xl);
+    font-weight: var(--apex-font-bold, 700);
+    line-height: var(--pb-sl-leading-tight);
+    margin-block: 0;
+  }
+
+  .pb-content__title::before {
+    display: block;
+    margin-block-end: var(--apex-space-m);
+    content: "";
+    border-radius: var(--pb-sl-radius-panel);
+    background: var(--r-button-background);
+    box-shadow: 0 calc(var(--apex-shadow-md-y) * 2) calc(var(--apex-shadow-md-blur) * 3) calc(var(--apex-shadow-sm-blur) * -3) color-mix(in sRGB, var(--r-button-background) 70%, transparent);
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .pb-content__title::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+    background: var(--r-button-text);
+    inset-block-start: 0.625rem;
+    inset-inline-start: 0.625rem;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    mask: var(--apex-patterns-cl-campaign) center / contain no-repeat;
+  }
+
+  .view-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--apex-space-s);
+    padding-inline-start: var(--apex-space-l);
+  }
+
+  .view-content::before {
+    position: absolute;
+    content: "";
+    border-radius: var(--apex-radius-sm);
+    background: var(--pb-sl-cl-line);
+    inset-block: 0.75rem;
+    inset-inline-start: 0.4375rem;
+    inline-size: var(--pb-px2);
+  }
+
+  .views-row {
+    position: relative;
+    display: grid;
+    grid-template-areas:
+      "date thumb"
+      "type thumb"
+      "title thumb"
+      "body body";
+    grid-template-columns: minmax(0, 1fr) 5rem;
+    padding: var(--apex-space-m);
+    transition:
+      background-color var(--pb-sl-fast) var(--pb-sl-ease),
+      border-color var(--pb-sl-fast) var(--pb-sl-ease),
+      box-shadow var(--pb-sl-fast) var(--pb-sl-ease),
+      translate var(--pb-sl-fast) var(--pb-sl-ease);
+    border: var(--apex-border-thin) solid transparent;
+    border-radius: var(--pb-sl-radius-wide);
+    gap: 0.35rem var(--apex-space-m);
+  }
+
+  .views-row::before {
+    position: absolute;
+    content: "";
+    border: var(--apex-border-thick) solid var(--r-button-background);
+    border-radius: 50%;
+    background: var(--r-background);
+    inset-block-start: 1.6rem;
+    inset-inline-start: calc(-1.75rem + 0.0625rem);
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+
+  .views-row:first-child::before {
+    box-shadow: 0 0 0 calc(var(--apex-shadow-sm-blur) * 1.5) color-mix(in sRGB, var(--r-button-background) 20%, transparent);
+  }
+
+  .views-row.pb-row--product-launch::before {
+    background: var(--r-button-background);
+  }
+
+  .views-row.pb-row--press-release::before {
+    border-radius: var(--apex-radius-sm);
+    rotate: 45deg;
+  }
+
+  .views-row.pb-row--event-announcement::before {
+    border-radius: var(--apex-radius-sm);
+  }
+
+  .pb-row--company-update .views-field-apex-announcement-type::before {
+    mask-image: var(--apex-patterns-cl-info);
+  }
+
+  .pb-row--product-launch .views-field-apex-announcement-type::before {
+    mask-image: var(--apex-patterns-cl-rocket);
+  }
+
+  .pb-row--event-announcement .views-field-apex-announcement-type::before {
+    mask-image: var(--apex-patterns-cl-flag);
+  }
+
+  .views-row:hover,
+  .views-row:focus-within {
+    border-color: color-mix(in sRGB, var(--r-link) 20%, var(--r-background));
+    background: var(--r-background);
+    box-shadow:
+      0 var(--apex-shadow-sm-y) var(--pb-px2) color-mix(in sRGB, var(--pb-sl-shadow-ink) 8%, transparent),
+      0 calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-blur) * 5) calc(var(--apex-shadow-md-blur) * -3) color-mix(in sRGB, var(--pb-sl-shadow-ink) 45%, transparent);
+    translate: 0 var(--pb-sl-lift);
+  }
+
+  .views-field-apex-published-date {
+    display: inline-flex;
+    grid-area: date;
+    align-items: center;
+    letter-spacing: var(--apex-tracking-wide);
+    color: var(--pb-sl-cl-muted);
+    font-family: var(--apex-patterns-cl-mono);
+    font-size: var(--apex-text-2xs);
+    font-weight: var(--apex-font-medium, 500);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+    gap: var(--apex-space-2xs);
+  }
+
+  .views-field-apex-published-date::before {
+    content: "";
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: currentColor;
+    mask: var(--apex-patterns-cl-schedule) center / contain no-repeat;
+  }
+
+  .views-field-apex-announcement-type {
+    display: inline-flex;
+    grid-area: type;
+    align-items: center;
+    justify-self: start;
+    padding: var(--apex-space-3xs) var(--apex-space-2xs) var(--apex-space-3xs) var(--apex-space-2xs);
+    letter-spacing: var(--apex-tracking-wide);
+    color: var(--r-heading);
+    border-radius: var(--apex-radius-full);
+    background: color-mix(in sRGB, var(--r-button-background) 12%, var(--r-background));
+    font-size: var(--apex-text-2xs);
+    font-weight: var(--apex-font-semibold, 600);
+    gap: 0.35rem;
+  }
+
+  .views-field-apex-announcement-type::before {
+    content: "";
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    background: var(--r-button-background);
+    mask: var(--apex-patterns-cl-campaign) center / contain no-repeat;
+  }
+
+  .views-field-title {
+    grid-area: title;
+    letter-spacing: var(--pb-sl-tracking-snug);
+    font-size: var(--apex-text-lg);
+    font-weight: var(--apex-font-semibold, 600);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+  }
+
+  .views-field-title a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--apex-space-2xs);
+    text-decoration: none;
+    color: var(--r-heading);
+  }
+
+  .views-field-title a::after {
+    position: absolute;
+    content: "";
+    border-radius: var(--pb-sl-radius-wide);
+    inset: 0;
+  }
+
+  .views-row:hover .views-field-title a,
+  .views-field-title a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: var(--pb-px3);
+    color: var(--r-link);
+  }
+
+  .views-field-title a:focus-visible {
+    outline: none;
+  }
+
+  .views-field-title a:focus-visible::after {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+
+  .views-field-apex-summary {
+    grid-area: body;
+    color: var(--pb-sl-cl-muted);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  }
+
+  .views-field-apex-summary p {
+    margin: 0;
+  }
+
+  .views-field-apex-featured-image {
+    grid-area: thumb;
+  }
+
+  .views-field-apex-featured-image img {
+    inline-size: 5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--pb-sl-radius-panel);
+  }
+
+  .more-link a {
+    --apex-focus-ring-color: var(--r-text);
+
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: var(--apex-space-l);
+    text-decoration: none;
+    color: var(--r-button-text);
+    border-radius: var(--apex-radius-full);
+    background: var(--r-button-background);
+    font-weight: var(--apex-font-semibold, 600);
+    gap: var(--apex-space-2xs);
+    min-block-size: var(--apex-interactive-min-size);
+    padding-inline: var(--apex-space-m);
+  }
+
+  .more-link a::after {
+    content: "";
+    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    background: currentColor;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    mask: var(--apex-patterns-cl-forward) center / contain no-repeat;
+  }
+
+  .more-link a:hover {
+    color: var(--r-button-text-hover);
+    background: var(--r-button-background-hover);
+  }
+
+  .more-link a:hover::after {
+    translate: var(--pb-px3) 0;
+  }
+
+  .more-link a:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+}
+
+.paragraphs-bundles.pb-sl-listing.pb-sl-listing--changelog .view-content:has(> .views-row) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-s);
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-listing--changelog .pb-content__full {
+    grid-template-columns: 4fr 8fr;
+    gap: var(--apex-space-2xl);
+    align-items: start;
+  }
+
+  .paragraphs-bundles.pb-sl-listing--changelog .pb-content__title {
+    position: sticky;
+    inset-block-start: 6rem;
+  }
+
+  .paragraphs-bundles.pb-sl-listing--changelog .views-row {
+    grid-template-areas:
+      "date type thumb"
+      "date title thumb"
+      "date body thumb";
+    grid-template-columns: 8.5rem minmax(0, 1fr) 7.5rem;
+    padding: var(--apex-space-l) var(--apex-space-l) var(--apex-space-l) var(--apex-space-m);
+  }
+
+  .paragraphs-bundles.pb-sl-listing--changelog .views-field-apex-published-date {
+    align-self: start;
+    padding-block-start: var(--apex-space-3xs);
+  }
+
+  .paragraphs-bundles.pb-sl-listing--changelog .views-field-apex-featured-image img {
+    inline-size: 7.5rem;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-listing--changelog .views-row,
+  .paragraphs-bundles.pb-sl-listing--changelog .views-row:hover,
+  .paragraphs-bundles.pb-sl-listing--changelog *::after {
+    transition: none;
+    translate: none;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-listing--changelog .pb-content__title::before {
+    margin-block-end: var(--apex-space-xs);
+  }
+}

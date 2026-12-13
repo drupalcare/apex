@@ -6,8 +6,12 @@ namespace Drupal\Tests\apex_patterns\Unit;
 
 use Drupal\apex\Service\ThemeDetectionServiceInterface;
 use Drupal\apex_patterns\Hook\PatternStyleHooks;
+use Drupal\Component\Serialization\Yaml;
+use Drupal\Core\Asset\LibraryDiscoveryInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
+use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Tests\UnitTestCase;
+use Drupal\paragraphs\ParagraphInterface;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -33,52 +37,43 @@ final class PatternStyleHooksTest extends UnitTestCase {
   /**
    * Runs the hook against a paragraph carrying one class string.
    *
+   * The library discovery stub knows the libraries apex_patterns.libraries.yml
+   * declares, plus $generated: the names PatternLibraryHooks would build from
+   * variant and tier files (none exist before batch 1 moves a family).
+   *
+   * @param string|null $classes
+   *   The authored class string.
+   * @param bool $apexTheme
+   *   Whether the active theme is an APEX theme.
+   * @param list<string> $generated
+   *   Extra apex_patterns library names that exist.
+   *
    * @return string[]
    *   The libraries the hook attached, in order.
    */
-  private function attached(?string $classes, bool $apexTheme = TRUE): array {
-    $paragraph = new class($classes) {
-
-      /**
-       * Holds the class string the stub paragraph reports.
-       */
-      public function __construct(private readonly ?string $classes) {}
-
-      /**
-       * Reports the one field the hook reads.
-       */
-      public function hasField(string $name): bool {
-        return $name === 'pb_display_css_classes';
-      }
-
-      /**
-       * Returns a stub field item list holding the class string.
-       */
-      public function get(string $name): object {
-        return new class($this->classes) {
-
-          /**
-           * Holds the field value.
-           */
-          public function __construct(public readonly ?string $value) {}
-
-          /**
-           * Reports whether the field holds no classes.
-           */
-          public function isEmpty(): bool {
-            return $this->value === NULL || $this->value === '';
-          }
-
-        };
-      }
-
-    };
+  private function attached(?string $classes, bool $apexTheme = TRUE, array $generated = []): array {
+    $field = $this->createStub(FieldItemListInterface::class);
+    $field->method('isEmpty')->willReturn($classes === NULL || $classes === '');
+    $field->method('__get')->willReturnMap([['value', $classes]]);
+    $paragraph = $this->createStub(ParagraphInterface::class);
+    $paragraph->method('hasField')->willReturnCallback(
+      static fn (string $name): bool => $name === 'pb_display_css_classes',
+    );
+    $paragraph->method('get')->willReturn($field);
     $variables = ['paragraph' => $paragraph];
     $themeDetection = $this->createStub(ThemeDetectionServiceInterface::class);
     $themeDetection->method('isApexTheme')->willReturn($apexTheme);
+    $known = array_merge(array_keys($this->declaredLibraries()), $generated);
+    $discovery = $this->createStub(LibraryDiscoveryInterface::class);
+    $discovery->method('getLibraryByName')->willReturnCallback(
+      static fn (string $extension, string $name): array|false => $extension === 'apex_patterns' && in_array($name, $known, TRUE)
+        ? ['css' => []]
+        : FALSE,
+    );
     (new PatternStyleHooks(
       $this->createStub(ModuleHandlerInterface::class),
       $themeDetection,
+      $discovery,
     ))->preprocessParagraph($variables);
     return $variables['#attached']['library'] ?? [];
   }
@@ -90,8 +85,8 @@ final class PatternStyleHooksTest extends UnitTestCase {
    * theme, so the empty answer can only come from the theme switch.
    */
   public function testUnderNonApexThemeNothingIsAttached(): void {
-    $this->assertNotSame([], $this->attached('pb-sl pb-sl-split'));
-    $this->assertSame([], $this->attached('pb-sl pb-sl-split', FALSE));
+    $this->assertNotSame([], $this->attached('pb-sl pb-sl-two-col'));
+    $this->assertSame([], $this->attached('pb-sl pb-sl-two-col', FALSE));
   }
 
   /**
@@ -99,8 +94,8 @@ final class PatternStyleHooksTest extends UnitTestCase {
    */
   public function testOnlyThePlacedFamilyIsAttached(): void {
     $this->assertSame(
-      ['apex_patterns/pb-sl-base', 'apex_patterns/pb-sl-split'],
-      $this->attached('pb-sl pb-sl-split'),
+      ['apex_patterns/pb-sl-base', 'apex_patterns/pb-sl-two-col'],
+      $this->attached('pb-sl pb-sl-two-col'),
       'A two-column widget must not drag the carousel and the shapes with it.',
     );
   }
@@ -191,36 +186,101 @@ final class PatternStyleHooksTest extends UnitTestCase {
   }
 
   /**
-   * 📐 THE DRIFT TEST. The list in the hook IS the set of files on disk.
+   * The libraries apex_patterns.libraries.yml declares, keyed by name.
    *
-   * Without this, adding `pb-sl-gallery.css` and forgetting to list it ships a
-   * family that never loads, and deleting a file leaves the hook asking for a
-   * library that no longer exists. Both render an unstyled page in silence.
+   * @return array<string, mixed>
+   *   The decoded YAML.
    */
-  public function testTheFamilyListMatchesTheStylesheetsOnDisk(): void {
-    // tests/src/Unit -> tests/src -> tests -> apex_author. Three, not four:
-    // four lands on the repository root and the test fails on a directory that
-    // was never going to exist.
+  private function declaredLibraries(): array {
+    // tests/src/Unit -> tests/src -> tests -> apex_patterns.
+    $path = dirname(__DIR__, 3) . '/apex_patterns.libraries.yml';
+    $this->assertFileExists($path);
+    $decoded = Yaml::decode((string) file_get_contents($path));
+    $this->assertIsArray($decoded);
+    return $decoded;
+  }
+
+  /**
+   * A variant token attaches base, its family's tiers and its own tiers.
+   *
+   * Order matters only through the libraries' own dependencies and `after:`
+   * keys (PatternLibraryHooks), but the set must be exact: a missing tier
+   * file drops rules silently, an extra one loads CSS the page never shows.
+   */
+  public function testVariantTokenAttachesFamilyVariantAndTheirTiers(): void {
+    $generated = ['pb-sl-cards--trio', 'pb-sl-cards.t3', 'pb-sl-cards.t5', 'pb-sl-cards--trio.t4', 'pb-sl-cards--spine'];
+    $this->assertSame(
+      [
+        'apex_patterns/pb-sl-base',
+        'apex_patterns/pb-sl-cards',
+        'apex_patterns/pb-sl-cards.t3',
+        'apex_patterns/pb-sl-cards.t5',
+        'apex_patterns/pb-sl-cards--trio',
+        'apex_patterns/pb-sl-cards--trio.t4',
+      ],
+      $this->attached('pb-sl pb-sl-cards pb-sl-cards--trio', TRUE, $generated),
+      'Another variant of the same family (spine) must not be attached.',
+    );
+  }
+
+  /**
+   * A variant with no file of its own (D5) attaches its family alone.
+   */
+  public function testVariantWithoutFileAttachesFamilyOnly(): void {
+    $this->assertSame(
+      ['apex_patterns/pb-sl-base', 'apex_patterns/pb-sl-widget'],
+      $this->attached('pb-sl pb-sl-widget--counter'),
+    );
+  }
+
+  /**
+   * A missing tier is a gap, not an end: the tiers above it are attached.
+   *
+   * Plan 3.2: the split can leave a tier empty below a higher tier of the
+   * same kind, so the lookup asks every tier up to the maximum. The token is
+   * variant-only (no family token), which must still attach every family
+   * tier.
+   */
+  public function testTierLookupSkipsGap(): void {
+    $this->assertSame(
+      [
+        'apex_patterns/pb-sl-base',
+        'apex_patterns/pb-sl-cards',
+        'apex_patterns/pb-sl-cards.t5',
+        'apex_patterns/pb-sl-cards--trio.t4',
+      ],
+      $this->attached('pb-sl-cards--trio', TRUE, ['pb-sl-cards.t5', 'pb-sl-cards--trio.t4']),
+    );
+  }
+
+  /**
+   * 📐 NO HAND LIST. Every family file on disk is reached through discovery.
+   *
+   * Replaces the pin on FAMILIES_WITH_CSS (removed 2026-12-12, plan "one
+   * style file per APEX pattern" 3.3): the list stopped existing, so its job
+   * moved to library discovery and to PatternCssPerPatternDriftTest. What
+   * stays pinned here: a family file with a declared library is attached by
+   * its family token, and the hand list does not come back.
+   */
+  public function testEveryFamilyFileIsAttachedByItsToken(): void {
+    $this->assertFalse(
+      (new \ReflectionClass(PatternStyleHooks::class))->hasConstant('FAMILIES_WITH_CSS'),
+      'The hand list of families must not come back; library discovery answers.',
+    );
     $dir = dirname(__DIR__, 3) . '/css';
     $this->assertDirectoryExists($dir);
-
-    $onDisk = [];
+    $declared = $this->declaredLibraries();
+    $checked = 0;
     foreach (glob($dir . '/pb-sl-*.css') ?: [] as $path) {
       $name = basename($path, '.css');
-      $family = substr($name, strlen('pb-sl-'));
-      if ($family !== 'base') {
-        $onDisk[] = $family;
+      if ($name === 'pb-sl-base' || str_contains($name, '.')) {
+        continue;
       }
+      $this->assertArrayHasKey($name, $declared, "$name.css has no library in apex_patterns.libraries.yml.");
+      $this->assertContains('apex_patterns/' . $name, $this->attached('pb-sl ' . $name));
+      $checked++;
     }
-    sort($onDisk);
-
-    $reflection = new \ReflectionClass(PatternStyleHooks::class);
-    $declared = $reflection->getConstant('FAMILIES_WITH_CSS');
-    $this->assertIsArray($declared);
-    sort($declared);
-
-    $this->assertSame($onDisk, $declared,
-      'FAMILIES_WITH_CSS must name exactly the pb-sl-*.css files that exist.');
+    $this->assertGreaterThan(0, $checked, 'The scan must reach the family files.');
   }
 
 }

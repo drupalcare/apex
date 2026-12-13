@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-links.pb-link .pb-link-section a,
+  .paragraphs-bundles.pb-sl-links.pb-link .pb-link-section a::after,
+  .paragraphs-bundles.pb-sl-links--palette .pb-link-section::before,
+  .paragraphs-bundles.pb-sl-links--palette .pb-link-section .field--name-pb-content-link-section-url::before {
+    transition: none;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-links.pb-sl-links--palette.pb-link .field--name-pb-content-link-section-title,
+  .paragraphs-bundles.pb-sl-links.pb-sl-links--kinetic.pb-link .field--name-pb-content-link-section-title {
+    font-size: var(--apex-text-2xs);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-links.pb-sl-links--contents.pb-link .pb-link-section,
+  .paragraphs-bundles.pb-sl-links.pb-sl-links--kinetic.pb-link .pb-link-section {
+    border-block-end-width: var(--apex-border-medium);
+    border-block-end-color: currentColor;
+  }
+}

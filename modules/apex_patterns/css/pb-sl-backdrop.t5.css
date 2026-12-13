@@ -1,0 +1,7 @@
+@media print {
+  .paragraphs-bundles.pb-sl-backdrop::before,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage::after,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::after {
+    display: none;
+  }
+}

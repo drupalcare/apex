@@ -1,0 +1,118 @@
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay,
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+  --pb-bg: color-mix(in sRGB, var(--r-heading) 88%, transparent);
+  --pb-br: color-mix(in sRGB, var(--r-heading) 20%, transparent);
+  --pb-tx: var(--r-background);
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+  transition: box-shadow var(--pb-sl-slow) var(--pb-sl-ease);
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:is(:hover, :focus-within) {
+  box-shadow:
+    0 calc(var(--apex-shadow-sm-y) * 2) calc(var(--apex-shadow-sm-blur) * 1.5) color-mix(in sRGB, var(--pb-sl-shadow-ink) 10%, transparent),
+    0 var(--apex-shadow-xl-y) calc(var(--apex-shadow-lg-blur) * 3) color-mix(in sRGB, var(--pb-sl-shadow-ink) 16%, transparent);
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image__wrapper img {
+  transition: transform var(--pb-sl-slow) var(--pb-sl-ease);
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:is(:hover, :focus-within) img {
+  transform: scale(1.04);
+}
+
+.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay.pb-image-overlay--title .pb-image-overlay__inner .pb-overlay__title {
+  text-align: start;
+  letter-spacing: var(--pb-sl-tracking-snug);
+  opacity: 1;
+  color: var(--pb-tx, var(--r-background));
+  background-color: var(--pb-bg, color-mix(in srgb, var(--r-heading) 88%, transparent)) !important;
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-bold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+  max-inline-size: none;
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-overlay__title > div {
+  align-items: center;
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-overlay__title > div,
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-overlay__title:not(:has(> div)) {
+  display: flex;
+  align-items: center;
+  column-gap: var(--apex-space-xs);
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-overlay__title > div::after,
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-overlay__title:not(:has(> div))::after {
+  display: block;
+  flex: none;
+  margin-inline-start: auto;
+  content: "" / "";
+  transition:
+    -webkit-mask-position var(--pb-sl-slow) var(--pb-sl-ease),
+    mask-position var(--pb-sl-slow) var(--pb-sl-ease);
+  border-radius: 50%;
+  background: var(--pb-tx, var(--r-background));
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-mask:
+    var(--pb-sl-icon-north-east) center / 1rem no-repeat,
+    radial-gradient(circle closest-side, transparent calc(100% - var(--pb-sl-size-1-5)), black calc(100% - var(--pb-sl-size-1-5)));
+  mask:
+    var(--pb-sl-icon-north-east) center / 1rem no-repeat,
+    radial-gradient(circle closest-side, transparent calc(100% - var(--pb-sl-size-1-5)), black calc(100% - var(--pb-sl-size-1-5)));
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:is(:hover, :focus-within) .pb-overlay__title > div::after,
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:is(:hover, :focus-within) .pb-overlay__title:not(:has(> div))::after {
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-mask-position:
+    calc(50% + var(--pb-px3)) center,
+    0 0;
+  mask-position:
+    calc(50% + var(--pb-px3)) center,
+    0 0;
+}
+
+.pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay a.pb-ui-link:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: calc(-1 * var(--apex-border-thick, 3px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner img {
+    transform: none;
+  }
+
+  .pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner,
+  .pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner img,
+  .pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-overlay__title > div::after,
+  .pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-overlay__title:not(:has(> div))::after {
+    transition: none;
+  }
+
+  .pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:is(:hover, :focus-within) .pb-overlay__title > div::after,
+  .pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:is(:hover, :focus-within) .pb-overlay__title:not(:has(> div))::after {
+    /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+    -webkit-mask-position:
+      center,
+      0 0;
+    mask-position:
+      center,
+      0 0;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pb-sl-overlay.pb-sl-overlay--caption .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+    --pb-bg: var(--r-heading);
+    --pb-br: var(--r-heading);
+  }
+}

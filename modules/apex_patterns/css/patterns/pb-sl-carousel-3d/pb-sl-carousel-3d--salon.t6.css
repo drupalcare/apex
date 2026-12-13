@@ -1,0 +1,6 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon > .pb-content__lede {
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-base);
+  font-style: italic;
+  line-height: var(--apex-leading-normal);
+}

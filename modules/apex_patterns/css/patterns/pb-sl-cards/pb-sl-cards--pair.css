@@ -1,0 +1,15 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--pair .pb-card-image-section.pb-card .pb-card-image-section__inner > .pb-card__image img {
+  object-position: left top;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--pair .pb-card-two-columns {
+  align-items: stretch;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--pair .pb-card-image-section.pb-card .pb-card-image-section__inner {
+  inline-size: 100%;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--pair .pb-card-text-section .pb-card-text-section__inner {
+  justify-content: flex-start;
+}

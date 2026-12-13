@@ -1,0 +1,22 @@
+.paragraphs-bundles.pb-sl-grid--quotes .pb-simple__inner {
+  text-align: start;
+  color: var(--r-text);
+  border-inline-start: 0.25rem solid var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl-grid--quotes .pb-simple__inner :is(.field--name-pb-content-body, .field--name-pb-content-body p) {
+  text-align: start;
+  color: var(--r-heading);
+  font-size: var(--apex-text-lg);
+  font-style: italic;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-base) / var(--apex-leading-base));
+  margin-block: 0 var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-sl-grid--quotes .pb-simple__inner .field--name-pb-content-body p:last-child {
+  margin-block-end: 0;
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold, 600);
+  font-style: normal;
+}

@@ -1,0 +1,56 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-content__title {
+  text-align: start;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause) {
+  transition:
+    background-color var(--pb-sl-fast) var(--pb-sl-ease),
+    color var(--pb-sl-fast) var(--pb-sl-ease),
+    border-block-end-width var(--pb-sl-fast) var(--pb-sl-ease),
+    box-shadow var(--pb-sl-slow) var(--pb-sl-ease);
+  color: var(--r-heading);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--r-heading);
+  border-radius: 0;
+  background-color: transparent;
+  inline-size: var(--pb-px64);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner .pb-slideshow__number {
+  min-inline-size: 7ch;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-lg);
+  font-variant-numeric: oldstyle-nums;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon > .pb-content__title {
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--pb-sl-leading-snug);
+  margin-block: 0 var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__desc {
+  margin-block-start: var(--pb-px4);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--r-text);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-carousel-3d--salon:not(.page-node-type-pb-content .paragraphs-bundles) .pb-3d-carousel__inner {
+  --pb-width: 25rem;
+
+  width: 100%;
+  max-width: var(--pb-width);
+  margin-inline: auto;
+}

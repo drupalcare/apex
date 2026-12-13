@@ -1,0 +1,27 @@
+.paragraphs-bundles.pb-sl-grid--stats .pb-icon__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-xs);
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-sl-grid--stats .pb-icon__inner > :not(.pb-icon__header) {
+  margin-block: 0;
+}
+
+.paragraphs-bundles.pb-sl-grid--stats .pb-icon__inner a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.paragraphs-bundles.pb-sl-grid--stats .pb-icon .pb-content__title {
+  font-size: var(--apex-text-3xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: var(--apex-leading-none);
+  font-variant-numeric: tabular-nums;
+  margin-block: 0;
+}
+
+.paragraphs-bundles.pb-sl-grid--stats .pb-icon__inner {
+  justify-content: flex-start;
+}

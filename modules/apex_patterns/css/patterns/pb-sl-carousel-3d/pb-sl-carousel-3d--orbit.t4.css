@@ -1,0 +1,32 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit .pb-content__title:not(:is(.pb-slideshow__slides, .pb-carousel__slides, .pb-3d-carousel__ring) *) {
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--pb-sl-orb-ink);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--apex-h1-line-height);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit .pb-3d-carousel__options {
+  margin-block-start: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause) {
+  color: var(--pb-sl-orb-ink);
+  background-color: color-mix(in sRGB, var(--pb-sl-orb-ink) 10%, var(--pb-sl-orb-bg));
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) color-mix(in sRGB, var(--pb-sl-orb-ink) 40%, transparent);
+  inline-size: var(--pb-px48);
+  block-size: var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit > .pb-content__title {
+  margin-block: var(--pb-px64) var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-sl-carousel-3d--orbit:not(.page-node-type-pb-content .paragraphs-bundles) .pb-3d-carousel__inner {
+  --pb-width: 31.25rem;
+
+  width: 100%;
+  max-width: var(--pb-width);
+  margin-inline: auto;
+}

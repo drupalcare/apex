@@ -1,0 +1,117 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon {
+  text-align: center;
+  color: var(--r-text);
+  background-color: color-mix(in sRGB, var(--r-heading) 4%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide {
+  border-radius: 0;
+  outline-color: var(--r-heading);
+  outline-offset: calc(-1 * var(--apex-border-thin, 1px));
+  background-color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__wrapper {
+  border: 0;
+  border-radius: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide img {
+  outline: var(--apex-border-thin, 1px) solid var(--r-border);
+  outline-offset: var(--pb-px6);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__wrapper {
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) var(--r-border);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause):is(:hover, :focus-visible) {
+  color: var(--r-heading);
+  border-block-end-width: var(--pb-px3);
+  background-color: transparent;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon .pb-nav__prev {
+  --pb-sl-glyph: var(--pb-sl-icon-motion-west);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon .pb-nav__next {
+  --pb-sl-glyph: var(--pb-sl-icon-motion-east);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon {
+  padding-block-start: var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__desc p {
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__desc em {
+  margin-inline-end: var(--pb-px8);
+  letter-spacing: var(--apex-tracking-normal);
+  text-transform: none;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-normal);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-content__title {
+  padding-inline-end: 4em;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__desc {
+  margin-block-start: calc(-1 * 1.3125rem - var(--pb-px4));
+  text-align: start;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__desc p {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  min-block-size: 1.3125rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__slide .pb-image__desc em {
+  grid-row: 2;
+  justify-self: start;
+  margin-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner {
+  justify-content: flex-start;
+  box-sizing: border-box;
+  gap: var(--pb-px12);
+  padding-inline: var(--pb-px12);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next) {
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner .pb-slideshow__number {
+  padding-inline: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon.pb-3d-carousel .pb-3d-carousel__options-inner .pb-slideshow__number {
+  flex: 0 0 auto;
+  inline-size: auto;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon.pb-3d-carousel .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next) {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--salon.pb-sl-carousel-3d--salon.pb-3d-carousel .pb-3d-carousel__options-inner .pb-slideshow__number {
+    order: -1;
+  }
+}

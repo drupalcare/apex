@@ -1,0 +1,129 @@
+.paragraphs-bundles.pb-sl-grid--flip {
+  .pb-3d-flip-box__scene {
+    transition: box-shadow var(--pb-sl-fast) var(--pb-sl-ease);
+  }
+
+  .pb-3d-flip-box__scene:is(:hover, :focus-within) {
+    box-shadow: var(--pb-sl-card-shadow-hover);
+  }
+
+  .pb-3d-flip-box__front,
+  .pb-3d-flip-box__back {
+    border-radius: var(--apex-radius-md);
+  }
+
+  .pb-3d-flip-box__toggle {
+    inline-size: var(--pb-px44, 2.75rem);
+    block-size: var(--pb-px44, 2.75rem);
+  }
+
+  .pb-3d-flip-box__front {
+    background: transparent;
+  }
+
+  .pb-3d-flip-box__front :is(.pb-image, .pb-ui-inner, .pb-content__full, a, .pb-image__wrapper, .field, .field__item, .media, picture) {
+    block-size: 100%;
+  }
+
+  .pb-3d-flip-box__front img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .pb-3d-flip-box__front .pb-content__title {
+    position: absolute;
+    margin: 0;
+    padding: var(--apex-space-xs) var(--apex-space-s);
+    color: var(--r-heading);
+    background: color-mix(in sRGB, var(--r-background) 92%, transparent) !important;
+    font-size: var(--apex-text-base);
+    font-weight: var(--apex-font-bold, 700);
+    inset-inline: 0;
+    inset-block-end: 0;
+  }
+
+  .pb-3d-flip-box__back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--apex-space-l);
+    text-align: center;
+    color: var(--r-background);
+    background: color-mix(in oklab, var(--r-heading) 70%, var(--r-text));
+  }
+
+  .pb-3d-flip-box__back :is(p, .field, .pb-content__title) {
+    color: var(--r-background);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  }
+
+  .pb-3d-flip-box__back a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: underline;
+    color: var(--r-background);
+    font-weight: var(--apex-font-bold, 700);
+    min-block-size: var(--pb-px44, 2.75rem);
+  }
+
+  .pb-3d-flip-box__back a:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-background);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid--flip .pb-3d-flip-box .pb-3d-flip-box__toggle {
+  color: var(--r-heading);
+  border-color: var(--r-heading);
+  background-color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl-grid--flip .pb-grid__wrapper {
+  counter-reset: pb-sl-fl;
+}
+
+.paragraphs-bundles.pb-sl-grid--flip .pb-3d-flip-box__scene {
+  counter-increment: pb-sl-fl;
+}
+
+.paragraphs-bundles.pb-sl-grid--flip .pb-3d-flip-box__front::before {
+  position: absolute;
+  z-index: 2;
+  padding: var(--apex-space-3xs) var(--apex-space-xs);
+  content: counter(pb-sl-fl, decimal-leading-zero) / "";
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  color: var(--r-background);
+  border-radius: var(--apex-radius-full);
+  background: color-mix(in oklab, var(--r-heading) 70%, var(--r-text));
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold, 600);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-grid--flip .pb-3d-flip-box .pb-3d-flip-box__back {
+  color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-grid--flip .pb-3d-flip-box .pb-3d-flip-box__back > * {
+  --pb-tx: var(--r-background);
+  --pb-tx-h: var(--r-background);
+  --pb-lk: var(--r-background);
+  --pb-lk-h: var(--r-background);
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-grid--flip .pb-3d-flip-box__front::before {
+    font-size: var(--apex-text-2xs);
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid--flip .pb-3d-flip-box .pb-3d-flip-box__back {
+  padding-block-start: calc(0.5rem + var(--pb-px44, 2.75rem) + 0.75rem);
+  padding-block-end: var(--apex-space-m);
+}

@@ -1,0 +1,90 @@
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay,
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+  --pb-bg: color-mix(in sRGB, var(--r-menu-background) 72%, transparent);
+  --pb-br: color-mix(in sRGB, var(--r-menu-text) 40%, transparent);
+  --pb-tx: var(--r-menu-text);
+}
+
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+  border: 0;
+  box-shadow: 0 0 0 var(--apex-border-thin) color-mix(in sRGB, var(--r-heading) 16%, transparent);
+}
+
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-image__wrapper img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-overlay__container {
+  border: var(--apex-border-thin, 1px) solid var(--pb-br, color-mix(in srgb, var(--r-menu-text) 40%, transparent));
+  border-radius: 50%;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-backdrop-filter: var(--pb-sl-glass);
+  backdrop-filter: var(--pb-sl-glass);
+  box-shadow:
+    0 0 0 calc(var(--apex-shadow-md-blur) * 2) color-mix(in sRGB, var(--r-background) 22%, transparent),
+    0 0 calc(var(--apex-shadow-lg-blur) * 4) color-mix(in sRGB, var(--r-button-background) 50%, transparent);
+}
+
+.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay.pb-image-overlay--zoom .pb-image-overlay__inner .pb-overlay__title {
+  text-align: center;
+  text-wrap: balance;
+  word-break: normal;
+  hyphens: manual;
+  inline-size: 60%;
+  overflow-wrap: break-word;
+}
+
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-overlay__title > div {
+  justify-content: center;
+}
+
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-overlay__title {
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--pb-tx, var(--r-menu-text));
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xl) / var(--apex-leading-base));
+}
+
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-overlay__title::before {
+  display: block;
+  margin: 0 auto var(--apex-space-xs);
+  content: "" / "";
+  background: currentColor;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-mask: var(--pb-sl-icon-zoom-in) center / contain no-repeat;
+  mask: var(--pb-sl-icon-zoom-in) center / contain no-repeat;
+}
+
+.pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay a.pb-ui-link:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: calc(-1 * var(--apex-border-thick, 3px));
+}
+
+@media (hover: none) {
+  .pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-overlay__container {
+    transform: scale(1) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+    --pb-bg: var(--r-menu-background);
+    --pb-br: var(--r-menu-text);
+  }
+
+  /* The aperture glass panel becomes solid with a medium edge. */
+  /* stylelint-disable property-no-vendor-prefix -- Safari reset paired with backdrop-filter */
+  .pb-sl-overlay.pb-sl-overlay--aperture .paragraphs-bundles.pb-image-overlay .pb-overlay__container {
+    border: var(--apex-border-medium) solid var(--pb-br, currentcolor);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  /* stylelint-enable property-no-vendor-prefix */
+}

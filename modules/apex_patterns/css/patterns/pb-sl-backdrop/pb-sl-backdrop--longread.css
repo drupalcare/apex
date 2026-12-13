@@ -1,0 +1,150 @@
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread {
+  --pb-sl-band: 0px;
+  --pb-sl-lr-pad: clamp(20px, 5vw, 72px);
+  --pb-sl-lr-side: 9rem;
+  --pb-sl-lr-gap: 2rem;
+  --pb-sl-lr-measure: 36rem;
+  --pb-sl-lr-edge: calc(var(--pb-sl-lr-pad) + var(--pb-sl-lr-side) + var(--pb-sl-lr-gap) + var(--pb-sl-lr-measure));
+
+  background-color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread::before {
+  background: linear-gradient(90deg, var(--r-background) 0, var(--r-background) calc(var(--pb-sl-lr-edge) + 2rem), color-mix(in sRGB, var(--r-background) 60%, transparent) calc(var(--pb-sl-lr-edge) + 7rem), transparent calc(var(--pb-sl-lr-edge) + 15rem));
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-image-background__inner {
+  padding: var(--apex-space-3xl) var(--pb-sl-lr-pad);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner .pb-content__full {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .pb-content__title > * {
+  max-inline-size: var(--pb-sl-lr-measure);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
+  text-wrap: balance;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-sm);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--pb-sl-leading-tight);
+  margin-block: 0 var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-body {
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  max-inline-size: var(--pb-sl-lr-measure);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > p {
+  margin: 0 0 var(--apex-space-xs);
+  text-wrap: wrap;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-body > p:first-of-type > strong:first-child {
+  letter-spacing: var(--apex-tracking-wider);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: 1.12em;
+  font-weight: var(--apex-font-semibold);
+  font-variant-caps: all-small-caps;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote {
+  display: grid;
+  margin: 0 0 var(--apex-space-m);
+  padding: var(--apex-space-xs) 0 0;
+  color: var(--r-text);
+  border: 0;
+  border-block-start: var(--apex-border-medium) solid var(--r-link);
+  font-size: max(calc(var(--apex-text-base) * 0.9375), var(--apex-text-xs));
+  font-style: normal;
+  line-height: var(--apex-leading-normal);
+  gap: calc(var(--apex-space-3xs) * 1.5);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote p {
+  display: flex;
+  gap: calc(var(--apex-space-3xs) * 1.5);
+  align-items: center;
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote p:first-child::before {
+  flex: none;
+  content: "";
+  background: var(--r-link);
+  inline-size: var(--pb-px18);
+  block-size: var(--pb-px18);
+  mask: var(--pb-sl-icon-schedule) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link {
+  max-inline-size: var(--pb-sl-lr-measure);
+  margin-block-start: var(--apex-space-2xs);
+  padding-block-start: var(--apex-space-xs);
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a {
+  justify-content: flex-start;
+  text-decoration: underline;
+  color: var(--r-link);
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-normal);
+  font-style: italic;
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
+  padding-inline: 0;
+  text-underline-offset: var(--pb-px4);
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a::after {
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-east) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a:is(:hover, :focus-visible) {
+  color: var(--r-link-hover);
+  background: transparent;
+}
+
+.paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link a:focus-visible {
+  outline-color: var(--r-link);
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full {
+    padding-inline-start: calc(var(--pb-sl-lr-side) + var(--pb-sl-lr-gap));
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .field--name-pb-content-body > blockquote {
+    /* stylelint-disable-next-line property-disallowed-list -- the aside hangs in the margin beside the text, which only a float wraps */
+    float: inline-start;
+    margin-block-end: 0;
+    margin-inline-start: calc(-1 * (var(--pb-sl-lr-side) + var(--pb-sl-lr-gap)));
+    inline-size: var(--pb-sl-lr-side);
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread::before {
+    background: linear-gradient(180deg, color-mix(in sRGB, var(--r-background) 30%, transparent) 0, var(--r-background) var(--pb-sl-size-220));
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-image-background__inner {
+    padding-block-start: var(--pb-sl-size-240);
+  }
+}

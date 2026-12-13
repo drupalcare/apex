@@ -1,0 +1,5 @@
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--orbit .pb-accordion__sections > .pb-grid__expand-button {
+    margin-block-start: var(--pb-px16, 16px);
+  }
+}

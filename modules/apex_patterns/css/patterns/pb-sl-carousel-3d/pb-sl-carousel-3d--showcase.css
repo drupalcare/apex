@@ -1,0 +1,198 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-3d-carousel .pb-3d-carousel__slide:not(.pb-is-active) .pb-hero__text-inner {
+  transition: opacity var(--pb-sl-slow) var(--pb-sl-ease);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-3d-carousel .pb-3d-carousel__slide:not(.pb-is-active) .pb-hero__text-inner {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__slide {
+  border-radius: var(--pb-px24);
+  outline-color: color-mix(in sRGB, var(--r-heading) 12%, transparent);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__slide.pb-is-active {
+  box-shadow: 0 var(--pb-px24) var(--pb-px48) calc(-1 * var(--pb-px12)) color-mix(in sRGB, var(--pb-sl-shadow-ink) 35%, transparent);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-3d-carousel .pb-hero__text-inner {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  border-radius: var(--pb-px32);
+  font-weight: var(--apex-font-bold);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner {
+  inline-size: fit-content;
+  margin-inline: auto;
+  padding: var(--pb-px6);
+  border-radius: var(--pb-px64);
+  background-color: var(--r-background);
+  box-shadow:
+    0 0 0 var(--apex-border-thin, 1px) color-mix(in sRGB, var(--r-heading) 14%, transparent),
+    0 var(--pb-px12) var(--pb-px24) calc(-1 * var(--pb-px12)) color-mix(in sRGB, var(--pb-sl-shadow-ink) 40%, transparent);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next):is(:hover, :focus-visible) {
+  color: var(--r-heading);
+  background-color: color-mix(in sRGB, var(--r-heading) 8%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__play, .pb-nav__pause):is(:hover, :focus-visible) {
+  color: var(--r-button-text);
+  background-color: var(--r-button-background);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner .pb-slideshow__number:not(.visually-hidden) {
+  padding-inline: var(--pb-px12);
+  color: var(--r-heading);
+  font-size: var(--apex-text-base);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--apex-font-semibold);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options .pb-slideshow__number::after {
+  margin-inline-start: 0.3em;
+  color: var(--r-text);
+  font-weight: var(--apex-font-normal);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-nav__prev {
+  --pb-sl-glyph: var(--pb-sl-icon-motion-arrow-back-ios-new);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-nav__next {
+  --pb-sl-glyph: var(--pb-sl-icon-motion-arrow-forward-ios);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase > .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-tight);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__slide img {
+  object-position: 50% 0;
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase.pb-3d-carousel .pb-hero__text-inner {
+    inline-size: auto;
+    max-inline-size: none;
+    margin-inline: var(--pb-px8);
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase {
+  padding-block-start: var(--pb-px64);
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase {
+    padding-block-start: var(--pb-px48);
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase.pb-3d-carousel .pb-hero__text-inner > :not(.pb-content__title) {
+  margin-block-start: var(--pb-px4);
+  letter-spacing: var(--apex-tracking-normal);
+  color: var(--r-text);
+  font-size: 0.8em;
+  font-weight: var(--apex-font-normal);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause) {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__play, .pb-nav__pause) {
+  --apex-focus-ring-color: var(--r-text);
+
+  color: var(--r-button-text);
+  background-color: var(--r-button-background);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__play, .pb-nav__pause):is(:hover, :focus-visible) {
+  color: var(--r-button-text-hover);
+  background-color: var(--r-button-background-hover);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase :is(.pb-3d-carousel__options, .pb-3d-carousel__options-inner) {
+    position: static;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next) {
+    position: absolute;
+    z-index: 2;
+    color: var(--r-heading);
+    border-radius: 50%;
+    background-color: var(--pb-sl-photo-scrim);
+    box-shadow: 0 var(--pb-px24) var(--pb-px48) calc(-1 * var(--pb-px12)) color-mix(in sRGB, var(--pb-sl-shadow-ink) 35%, transparent);
+    inset-block-start: calc((100% - 3.75rem) * 0.75 - 1.375rem);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner .pb-nav__prev {
+    inset-inline-start: var(--pb-px8);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner .pb-nav__next {
+    inset-inline: auto var(--pb-px8);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next):is(:hover, :focus-visible) {
+    color: var(--r-heading);
+    background-color: var(--r-background);
+    box-shadow: 0 var(--pb-px24) var(--pb-px48) calc(-1 * var(--pb-px12)) color-mix(in sRGB, var(--pb-sl-shadow-ink) 35%, transparent);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner .pb-slideshow__number:not(.visually-hidden) {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: calc((3.75rem - 1lh) / 2);
+    inset-inline-start: calc(50% + 1.75rem + var(--pb-px12));
+    inline-size: auto;
+    padding-inline: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__play, .pb-nav__pause) {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc((100% - 3.75rem) * 0.66 - 1.375rem);
+    inset-inline: auto var(--pb-px8);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner .pb-slideshow__number:not(.visually-hidden) {
+    inset-inline: 0;
+    justify-content: center;
+  }
+}
+
+.paragraphs-bundles.pb-sl-carousel-3d--showcase:not(.page-node-type-pb-content .paragraphs-bundles) .pb-3d-carousel__inner {
+  --pb-width: 25rem;
+
+  width: 100%;
+  max-width: var(--pb-width);
+  margin-inline: auto;
+}

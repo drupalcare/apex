@@ -1,0 +1,147 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--image .pb-3d-carousel__slide .pb-image__inner {
+  position: relative;
+  block-size: 100%;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--image .pb-3d-carousel__slide .pb-content__title {
+  --pb-bg: var(--pb-sl-photo-scrim, color-mix(in srgb, var(--r-heading) 82%, transparent));
+  --pb-tx: var(--pb-sl-photo-ink, var(--r-background));
+
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--pb-sl-c3d-pad-block) var(--pb-sl-c3d-pad-inline);
+  text-align: start;
+  text-wrap: balance;
+  color: var(--pb-tx, var(--pb-sl-photo-ink));
+  border-radius: var(--apex-radius-md, var(--pb-sl-card-radius));
+  background-color: var(--pb-bg, var(--pb-sl-photo-scrim));
+  background-image: linear-gradient(var(--pb-bg, var(--pb-sl-photo-scrim)), var(--pb-bg, var(--pb-sl-photo-scrim)));
+  font-size: var(--pb-sl-c3d-caption-size);
+  font-weight: var(--apex-font-bold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+  inset-block: auto var(--pb-sl-c3d-inset);
+  inset-inline: var(--pb-sl-c3d-inset);
+  inline-size: auto;
+  max-inline-size: none;
+  overflow-wrap: anywhere;
+
+  :is(.apex-field, .field) {
+    text-align: inherit;
+    color: inherit;
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next) {
+  position: absolute;
+  z-index: 2;
+  color: var(--r-heading);
+  border-radius: 0;
+  background-color: transparent;
+  inset-block-start: 0;
+  inline-size: var(--pb-px44);
+  block-size: var(--pb-px44);
+  min-inline-size: var(--pb-px44);
+  min-block-size: var(--pb-px44);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner .pb-nav__prev {
+  inset-inline-start: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner .pb-nav__next {
+  inset-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next)::before {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border-block-start: var(--pb-px2) solid var(--r-heading);
+  inset-block-start: 0;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner .pb-nav__prev::before {
+  inset-inline-start: 0;
+  border-inline-start: var(--pb-px2) solid var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner .pb-nav__next::before {
+  inset-inline-end: 0;
+  border-inline-end: var(--pb-px2) solid var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next)::after {
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner :is(.pb-nav__play, .pb-nav__pause) {
+  color: var(--r-heading);
+  border: var(--pb-px1) solid var(--r-border);
+  background-color: transparent;
+  inline-size: var(--pb-px44);
+  block-size: var(--pb-px44);
+  min-inline-size: var(--pb-px44);
+  min-block-size: var(--pb-px44);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause):is(:hover, :focus-visible) {
+  color: var(--r-heading);
+  background-color: color-mix(in sRGB, var(--r-heading) 8%, transparent);
+  box-shadow: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image.pb-3d-carousel .pb-3d-carousel__options-inner {
+  justify-content: flex-start;
+  box-sizing: border-box;
+  gap: var(--pb-px12);
+  padding-inline: var(--pb-px12);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image.pb-3d-carousel .pb-3d-carousel__options-inner .pb-slideshow__number {
+  flex: 0 0 auto;
+  inline-size: auto;
+  min-inline-size: 0;
+  padding-inline: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image.pb-3d-carousel .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next) {
+  color: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image.pb-3d-carousel .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next):is(:hover, :focus-visible) {
+  color: var(--r-link-hover);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image.pb-3d-carousel .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next)::before {
+  border-block-start-color: currentColor;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image.pb-3d-carousel .pb-3d-carousel__options-inner .pb-nav__prev::before {
+  border-inline-start-color: currentColor;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--image.pb-sl-carousel-3d--image.pb-3d-carousel .pb-3d-carousel__options-inner .pb-nav__next::before {
+  border-inline-end-color: currentColor;
+}
+
+/* ==========================================================================
+   Ring width
+   ========================================================================== */
+
+/* The registry sets no pb_display_width (PB-NO-STYLE-FIELDS); each variant
+   holds the width its tree used to carry as a token: 600, 500, 700 or 400
+   pixels. Same box as PB's own width-token rule (--pb-width, a centred
+   max-width on the inner), and the same scope: not on pb_content node pages.
+   The proof variant also carries the orbit class, so it takes orbit's 500. */
+.paragraphs-bundles.pb-sl-carousel-3d--image:not(.page-node-type-pb-content .paragraphs-bundles) .pb-3d-carousel__inner {
+  --pb-width: 37.5rem;
+
+  width: 100%;
+  max-width: var(--pb-width);
+  margin-inline: auto;
+}

@@ -1,0 +1,15 @@
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--folio .pb-content__full > .pb-content__kicker {
+    /* stylelint-disable-next-line property-disallowed-list -- drop cap: ::first-letter needs float. */
+    float: inline-start;
+    inline-size: 12rem;
+    margin-block: var(--pb-px8) 0;
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--folio .pb-content__full > .pb-content__kicker {
+    white-space: nowrap;
+    letter-spacing: var(--pb-sl-tracking-eyebrow);
+  }
+}

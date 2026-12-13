@@ -1,0 +1,234 @@
+.paragraphs-bundles.pb-sl-parallax--depth {
+  counter-reset: pb-sl-depth;
+  color: var(--pb-sl-ground-ink, var(--r-text));
+  background: var(--pb-sl-ground-bg, var(--r-background));
+  padding-block: var(--apex-space-m);
+}
+
+.pb-sl-parallax--depth .pb-parallax-section {
+  counter-increment: pb-sl-depth;
+}
+
+.paragraphs-bundles.pb-sl-parallax--depth .pb-parallax__inner > .pb-content__title {
+  margin: 0;
+  padding: var(--apex-space-xl) var(--apex-space-2xl) var(--apex-space-xl);
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-display);
+  max-inline-size: 14ch;
+}
+
+.pb-sl-parallax--depth .pb-parallax__bg {
+  filter: saturate(1.15);
+}
+
+.pb-sl-parallax--depth .pb-parallax-section > .pb-ui-inner::after {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--r-background) 0%, color-mix(in sRGB, var(--r-background) 55%, transparent) 30%, color-mix(in sRGB, var(--r-background) 20%, transparent) 60%, var(--r-background) 100%);
+  inset: 0;
+}
+
+.pb-sl-parallax--depth .pb-parallax__text {
+  padding: var(--apex-space-3xl) var(--apex-space-2xl);
+}
+
+.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full {
+  --pb-sl-parallax-ink: var(--r-text);
+  --pb-sl-depth-num: clamp(64px, 10vw, 150px);
+  --pb-sl-depth-gap: clamp(16px, 2.4vw, 36px);
+
+  padding: var(--apex-space-xl);
+  text-align: start;
+  color: var(--r-text);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 14%, transparent);
+  border-radius: var(--pb-sl-size-26);
+  background: color-mix(in sRGB, var(--r-background) 84%, transparent);
+  backdrop-filter: var(--pb-sl-glass);
+}
+
+.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > :where(:not(.pb-content__title, .pb-content__kicker, .pb-content__lede)),
+.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > :where(.pb-content__title, .pb-content__kicker, .pb-content__lede) > * {
+  max-inline-size: 44rem;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full {
+    background: var(--r-background);
+  }
+}
+
+.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body {
+  display: grid;
+  grid-template-columns: calc(var(--pb-sl-depth-num) * 1.22) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--pb-sl-depth-gap);
+}
+
+.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body > * {
+  grid-column: 2;
+}
+
+.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before {
+  grid-row: 1 / span 3;
+  grid-column: 1;
+  content: counter(pb-sl-depth, decimal-leading-zero) / "";
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: transparent;
+  font-family: var(--apex-font-heading);
+  font-size: var(--pb-sl-depth-num);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-glyph);
+  -webkit-text-stroke: var(--pb-sl-size-1-5) var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl-parallax--depth .pb-parallax__text h3 {
+  --pb-sl-parallax-ink: var(--r-heading);
+
+  margin: 0 0 var(--apex-space-xs);
+  letter-spacing: var(--apex-tracking-tight);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-3xl);
+  line-height: var(--pb-sl-leading-tight);
+}
+
+.paragraphs-bundles.pb-sl-parallax--depth.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
+  margin-inline: 0;
+}
+
+.pb-sl-parallax--depth .pb-parallax__text p {
+  margin: 0 0 var(--apex-space-s);
+  font-size: var(--apex-text-base);
+}
+
+.pb-sl-parallax--depth .pb-parallax__text p:last-child {
+  margin-block-end: 0;
+}
+
+.pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a {
+  --pb-sl-parallax-ink: var(--r-heading);
+
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--apex-space-s);
+  transition:
+    color var(--pb-sl-fast) var(--pb-sl-ease),
+    background-color var(--pb-sl-fast) var(--pb-sl-ease),
+    border-color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: none;
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 30%, transparent);
+  border-radius: var(--apex-radius-full);
+  background: var(--r-background);
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
+}
+
+.pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a::after {
+  content: "";
+  transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+  background: currentColor;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-east) center / contain no-repeat;
+}
+
+.pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible)::after {
+  translate: var(--pb-px4) 0;
+}
+
+.pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible) {
+  --pb-sl-parallax-ink: var(--r-button-text);
+
+  color: var(--r-button-text);
+  border-color: transparent;
+  background: var(--r-button-background);
+}
+
+.pb-sl-parallax--depth .pb-parallax__text .field--name-pb-content-link {
+  margin-block-start: var(--apex-space-s);
+  padding-inline-start: calc(var(--pb-sl-depth-num) * 1.22 + var(--pb-sl-depth-gap));
+}
+
+.pb-sl-parallax--depth .pb-parallax__text .field--name-pb-content-link a {
+  color: var(--r-heading);
+}
+
+.pb-sl-parallax--depth .pb-parallax__text .field--name-pb-content-link a:is(:hover, :focus-visible) {
+  color: var(--r-button-text);
+}
+
+.pb-sl-parallax--depth .pb-parallax-section > .pb-ui-inner::before {
+  position: absolute;
+  z-index: 2;
+  content: "";
+  transform-origin: left;
+  background: var(--r-link);
+  inset: auto 0 0;
+  block-size: var(--pb-px2);
+}
+
+@supports (animation-timeline: view()) {
+  .pb-sl-parallax--depth .pb-parallax-section > .pb-ui-inner::before {
+    /* stylelint-disable-next-line no-unknown-animations -- @keyframes pb-sl-dp-grow is in the family file pb-sl-parallax.css, which every variant loads. */
+    animation: pb-sl-dp-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 0%;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body > *,
+  .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before {
+    margin-block-end: var(--apex-space-2xs);
+  }
+
+  .pb-sl-parallax--depth .pb-parallax__text .field--name-pb-content-link {
+    padding-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-sl-parallax--depth .pb-parallax-section > .pb-ui-inner::before {
+    animation: none;
+  }
+
+  .pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a,
+  .pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a::after {
+    transition: none;
+  }
+
+  .pb-sl-parallax--depth .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible)::after {
+    translate: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Depth: the glass panel behind the text becomes solid with a full-ink edge. */
+  /* stylelint-disable property-no-vendor-prefix -- Safari reset paired with backdrop-filter */
+  .pb-sl-parallax--depth .pb-parallax__text > .pb-content__full {
+    border: var(--apex-border-medium) solid currentColor;
+    background: var(--r-background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* stylelint-enable property-no-vendor-prefix */
+}

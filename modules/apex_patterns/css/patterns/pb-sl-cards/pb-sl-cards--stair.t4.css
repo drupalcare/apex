@@ -1,0 +1,13 @@
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-col-right .pb-card-image-section {
+    padding-block-start: var(--apex-space-xl);
+    background-image: linear-gradient(var(--r-heading), var(--r-heading)), linear-gradient(var(--r-heading), var(--r-heading));
+    background-repeat: no-repeat;
+    background-position:
+      0 var(--pb-px16),
+      0 var(--pb-sl-size-38);
+    background-size:
+      100% var(--pb-px6),
+      100% var(--pb-px6);
+  }
+}

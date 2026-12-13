@@ -1,0 +1,150 @@
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console {
+  --pb-sl-alert-state: var(--pb-alert-state-color, var(--r-link));
+  --pb-sl-alert-tint: color-mix(in sRGB, var(--pb-sl-alert-state) 45%, var(--r-background));
+
+  border: 0;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner {
+  --pb-sl-console-ink: var(--pb-sl-ground-ink, var(--r-background));
+  --pb-sl-console-bg: color-mix(in sRGB, var(--pb-sl-ground-bg, var(--r-heading)) 90%, var(--pb-sl-console-ink));
+  --pb-tx: var(--pb-sl-console-ink);
+
+  color: var(--pb-sl-console-ink);
+  border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-alert-tint) 45%, transparent);
+  border-radius: calc(var(--apex-border-radius, 0.25rem) * 5.5);
+  background: radial-gradient(70% 120% at 0% 0%, color-mix(in sRGB, var(--pb-sl-alert-state) 30%, transparent), transparent 70%), color-mix(in sRGB, var(--pb-sl-console-bg) 94%, var(--pb-sl-alert-state));
+  box-shadow:
+    inset 0 var(--apex-shadow-sm-y) 0 color-mix(in sRGB, var(--pb-sl-console-ink) 14%, transparent),
+    0 calc(var(--apex-shadow-md-y) * 4) calc(var(--apex-shadow-md-blur) * 5) color-mix(in sRGB, var(--pb-sl-ground-bg, var(--r-heading)) 30%, transparent);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console[data-alert-state] > .pb-ui-inner > .pb-alert--top > .pb-alert__state-icon {
+  justify-content: center;
+  color: var(--pb-sl-alert-tint);
+  border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-alert-tint) 55%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--apex-shadow-lg-blur) * 1.5) color-mix(in sRGB, var(--pb-sl-alert-state) 55%, transparent);
+  inline-size: 3rem;
+  block-size: 3rem;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__countdown {
+  padding: var(--apex-space-3xs) var(--apex-space-3xs) var(--apex-space-3xs) var(--apex-space-s);
+  color: var(--pb-sl-console-ink);
+  border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--pb-sl-console-ink) 14%, transparent);
+  border-radius: var(--pb-sl-radius-wide);
+  background: color-mix(in sRGB, var(--pb-sl-console-ink) 7%, transparent);
+  gap: var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__countdown :is(.pb-digits, [data-pb-countdown-label]) {
+  letter-spacing: var(--apex-tracking-tight);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-none);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__countdown-unit {
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--pb-sl-console-ink);
+  font-size: var(--apex-text-2xs);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console :is(button.pb-alert__close, button.pb-alert__countdown-pause) {
+  margin-inline-end: 0;
+  color: var(--pb-sl-console-ink);
+  border-radius: var(--pb-sl-radius-panel);
+  background: color-mix(in sRGB, var(--pb-sl-console-ink) 8%, transparent);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner {
+  position: relative;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner > .pb-alert--top > button.pb-alert__close {
+  position: absolute;
+  display: inline-flex;
+  grid-area: 1 / auto / 2 / auto;
+  inset-block: calc((3rem - 2.75rem) / 2) auto;
+  inset-inline-end: 1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner {
+  min-block-size: 4.75rem;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner > .pb-alert__content {
+  padding-inline-end: var(--apex-space-2xl);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console button.pb-alert__close svg {
+  inline-size: 1.625rem;
+  block-size: 1.625rem;
+  fill: currentColor;
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console :is(button.pb-alert__close, button.pb-alert__countdown-pause):hover {
+  color: var(--pb-sl-console-ink);
+  background: color-mix(in sRGB, var(--pb-sl-console-ink) 16%, transparent);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console :is(button.pb-alert__close, button.pb-alert__countdown-pause):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--pb-sl-console-ink);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console button.pb-alert__close:focus-visible {
+  box-shadow: 0 0 calc(var(--apex-shadow-md-blur) * 2) color-mix(in sRGB, var(--pb-sl-alert-state) 60%, transparent);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__content > .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--pb-sl-console-ink);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+  margin-block: 0 calc(var(--apex-space-3xs) * 1.5);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__content p {
+  margin: 0;
+  color: var(--pb-sl-console-ink);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__content a {
+  color: var(--pb-sl-console-ink);
+}
+
+.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner > .pb-alert__content > .pb-alert__state-label {
+  display: block;
+  margin: 0 0 calc(var(--apex-space-3xs) * 1.5);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--pb-sl-alert-tint);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-none);
+}
+
+@media print {
+  .paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner {
+    --pb-sl-console-ink: CanvasText;
+
+    color: CanvasText;
+    background: none;
+  }
+}

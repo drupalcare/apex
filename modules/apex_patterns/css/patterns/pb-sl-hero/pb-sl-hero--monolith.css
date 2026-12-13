@@ -1,0 +1,270 @@
+.pb-sl-hero--monolith .hero-bundle-inner::before {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background: color-mix(in sRGB, var(--r-background) 38%, transparent);
+  inset: 0;
+}
+
+.pb-sl-hero--monolith .pb-hero__text-wrapper {
+  z-index: 1;
+}
+
+.pb-sl-hero--monolith .pb-hero__text-inner {
+  --pb-bg: color-mix(in sRGB, var(--r-background) 74%, transparent);
+  --pb-tx: var(--r-text);
+  --pb-br: color-mix(in sRGB, var(--r-heading) 35%, transparent);
+  --pb-sl-mo-pad: clamp(18px, 3.6vw, 60px);
+
+  padding-block: var(--pb-sl-mo-pad);
+  padding-inline: calc(var(--pb-sl-mo-pad) + var(--pb-px28)) var(--pb-sl-mo-pad);
+  border-radius: clamp(var(--pb-px18), 3vw, var(--pb-sl-size-40));
+  backdrop-filter: var(--pb-sl-glass);
+}
+
+.pb-sl-hero--monolith .pb-hero__text-inner::before {
+  position: absolute;
+  display: block;
+  padding: var(--pb-px1);
+  content: "";
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(120deg, var(--r-link), transparent 40%, transparent 60%, var(--r-heading));
+  inset: 0;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-mask:
+    linear-gradient(currentColor 0 0) content-box,
+    linear-gradient(currentColor 0 0);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(currentColor 0 0), linear-gradient(currentColor 0 0);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  transform: rotate(180deg);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--r-heading);
+  font-family: var(--apex-font-mono);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-bold);
+  inset: var(--pb-sl-mo-pad) auto auto calc(var(--pb-sl-mo-pad) * 0.45);
+  gap: var(--apex-space-xs);
+  writing-mode: vertical-rl;
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child::after {
+  flex: 1;
+  content: "";
+  border-inline-start: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 35%, transparent);
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child:dir(rtl) {
+  inset: var(--pb-sl-mo-pad) calc(var(--pb-sl-mo-pad) * 0.45) auto auto;
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner :is(.pb-content__title, .field--name-pb-content-body > h3) {
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-2xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-display);
+  margin-block: 0 var(--apex-space-m);
+  margin-inline: 0 calc(-1 * var(--pb-sl-mo-pad));
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > h3 em {
+  display: block;
+  font-weight: var(--apex-font-extralight);
+  font-style: normal;
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-xs) var(--apex-space-s);
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) :is(a, strong) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--apex-space-m);
+  transition:
+    background-color var(--pb-sl-fast) var(--pb-sl-ease),
+    color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: none;
+  color: var(--r-background);
+  border-radius: var(--apex-radius-full);
+  background: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) :is(a, strong)::after {
+  content: "";
+  transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+  background: currentColor;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-north-east) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) :is(a, strong):is(:hover, :focus-visible) {
+  color: var(--r-button-text);
+  background: var(--r-button-background);
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) :is(a, strong):is(:hover, :focus-visible)::after {
+  translate: var(--pb-px2) -2px;
+}
+
+.paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child)::after {
+  content: "";
+  /* stylelint-disable-next-line no-unknown-animations -- @keyframes pb-sl-mo-cue is in the family file pb-sl-hero.css, which every variant loads. */
+  animation: pb-sl-mo-cue var(--pb-sl-duration-2400) ease-in-out 3;
+  background: var(--r-heading);
+  inline-size: var(--pb-px28);
+  block-size: var(--pb-px28);
+  mask: var(--pb-sl-icon-south) center / contain no-repeat;
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child)::after {
+    display: none;
+  }
+
+  .pb-sl-hero--monolith .pb-hero__text-inner {
+    padding-inline-start: calc(var(--pb-sl-mo-pad) + var(--pb-px22));
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner :is(.pb-content__title, .field--name-pb-content-body > h3) {
+    font-size: var(--apex-display-sm);
+  }
+}
+
+@media (max-width: 35.99875rem) {
+  .pb-sl-hero--monolith .pb-hero__text-inner {
+    --pb-sl-mo-pad: 14px;
+
+    padding-inline-start: var(--pb-sl-mo-pad);
+  }
+
+  .pb-sl-hero--monolith .pb-hero__text-inner {
+    padding-inline-start: calc(var(--pb-sl-mo-pad) + var(--pb-px20));
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner :is(.pb-content__title, .field--name-pb-content-body > h3) {
+    margin-block-end: var(--apex-space-xs);
+    margin-inline-end: 0;
+    font-size: var(--apex-text-2xl);
+    line-height: var(--pb-sl-leading-display);
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > h3 em {
+    display: inline;
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child {
+    letter-spacing: var(--pb-sl-tracking-eyebrow);
+    font-size: var(--apex-text-2xs);
+    inset-inline-start: var(--pb-px6);
+    gap: calc(var(--apex-space-3xs) * 1.5);
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) :is(a, strong) {
+    min-block-size: var(--apex-interactive-min-size);
+    padding: 0 var(--apex-space-s);
+    font-size: var(--apex-text-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child)::after {
+    animation: none;
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) :is(a, strong),
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child) :is(a, strong)::after {
+    transition: none;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .pb-sl-hero--monolith .pb-hero__text-inner {
+    --pb-bg: color-mix(in sRGB, var(--r-background) 94%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .pb-sl-hero--monolith .hero-bundle-inner::before,
+  .pb-sl-hero--monolith .pb-hero__text-inner::before {
+    display: none;
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-hero--monolith.pb-sl-hero--monolith .pb-hero__text-wrapper .pb-hero__text-inner {
+    min-inline-size: 0;
+  }
+}
+
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-hero--monolith .pb-hero__text-inner {
+    --pb-sl-mo-pad: 20px;
+
+    padding-inline-start: var(--pb-sl-mo-pad);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child {
+    position: static;
+    margin-block-end: var(--apex-space-xs);
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child::after {
+    border-block-start: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 35%, transparent);
+    border-inline-start: 0;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-hero--monolith .pb-hero__text-inner :is(.pb-content__title, .field--name-pb-content-body > h3) {
+    margin-block-end: var(--apex-space-m);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pb-sl-hero--monolith .pb-hero__text-inner {
+    --pb-bg: var(--r-background);
+    --pb-br: var(--r-heading);
+
+    backdrop-filter: none;
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child::after,
+  .paragraphs-bundles.pb-sl.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:first-child::after {
+    border-color: var(--r-heading);
+  }
+}
+
+@media print {
+  .pb-sl-hero--monolith .pb-hero__text-inner::before {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-sl-hero--monolith .pb-hero__text-inner .field--name-pb-content-body > p:last-child:not(:first-child)::after {
+    animation: none;
+  }
+}

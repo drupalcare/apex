@@ -1,0 +1,4 @@
+.paragraph.pb-sl-widget--dates .apex-wg-date-tiles__number {
+  font-size: var(--apex-text-2xl);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+}

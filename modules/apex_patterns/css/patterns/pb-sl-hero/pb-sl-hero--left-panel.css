@@ -1,0 +1,77 @@
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-hero--left-panel .pb-hero__text-inner {
+    margin: 0;
+    transform: none;
+    inset-block: auto 0;
+    inline-size: 100%;
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-hero--left-panel .pb-hero__text-inner {
+    margin-inline-start: var(--apex-space-2xl);
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-hero--left-panel .pb-hero__text-inner {
+    inline-size: calc(100% - 2 * var(--pb-px16));
+    margin: 0 var(--pb-px16) var(--pb-px16);
+  }
+}
+
+.paragraphs-bundles.pb-sl-hero--left-panel .pb-hero__text-inner :is(p, li, .field) a:not(.pb-ui-link) {
+  display: inline-block;
+  padding: var(--pb-px12) var(--pb-px24);
+  transition:
+    background-color var(--pb-sl-fast) var(--pb-sl-ease),
+    color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: none;
+  color: var(--r-background);
+  border-radius: var(--apex-radius-full);
+  background-color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+.paragraphs-bundles.pb-sl-hero--left-panel .pb-hero__text-inner :is(p, li, .field) a:not(.pb-ui-link):is(:hover, :focus-visible) {
+  color: var(--r-button-text);
+  background-color: var(--r-button-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-hero--left-panel .pb-hero__text-inner :is(p, li, .field) a:not(.pb-ui-link) {
+    transition: none;
+  }
+}
+
+/* Left panel on a phone: the panel was laid over the picture at the picture's height, so long text was cut off behind
+   its own scroll bar. Below 48rem the picture comes first and the whole panel follows it. */
+@media (max-width: 47.9375rem) {
+  .paragraphs-bundles.pb-sl-hero.pb-sl-hero--left-panel.pb-hero .hero-bundle-inner {
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .paragraphs-bundles.pb-sl-hero.pb-sl-hero--left-panel.pb-hero .pb-u-image-full {
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  .paragraphs-bundles.pb-sl-hero.pb-sl-hero--left-panel.pb-hero .pb-u-image-full img {
+    block-size: clamp(12rem, 56vw, 20rem);
+    min-block-size: 0;
+    object-fit: cover;
+  }
+
+  .paragraphs-bundles.pb-sl-hero.pb-sl-hero--left-panel.pb-hero .hero-bundle-inner > .pb-hero__text-wrapper,
+  .paragraphs-bundles.pb-sl-hero.pb-sl-hero--left-panel.pb-hero .pb-hero__text-wrapper > .pb-hero__text-inner {
+    position: static;
+    overflow: visible;
+    margin: 0;
+    transform: none;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+  }
+}

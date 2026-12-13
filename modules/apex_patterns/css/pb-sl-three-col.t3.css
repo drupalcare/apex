@@ -1,0 +1,62 @@
+@media (prefers-reduced-motion: reduce) {
+  :where(.pb-sl-three-col :is(.pb-simple__inner, .pb-icon__inner) a),
+  .paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-right ul li,
+  .paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-middle .field--name-pb-content-body > p:last-child::after,
+  .paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-right ul li::after,
+  .paragraphs-bundles.pb-sl-three-col--desk .pb-col-left .apex-menu__link,
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--desk .pb-col-right .pb-simple__inner .field--name-pb-content-link a,
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--depth .pb-col-middle .pb-simple__inner .field--name-pb-content-link a {
+    transition: none;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--frontpage .pb-col-left .pb-simple__inner .field--name-pb-content-body > p:first-child,
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--frontpage :is(.pb-col-left, .pb-col-right) .pb-simple__inner h3,
+  .paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-middle .pb-image__wrapper .apex-field--text-plain,
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--frontpage .pb-col-middle .pb-simple__inner .field--name-pb-content-body > p:last-child,
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--frontpage .pb-col-middle .pb-image .field--name-pb-image-caption,
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--frontpage .pb-col-right .pb-simple__inner blockquote p + p,
+  .paragraphs-bundles.pb-sl-three-col--desk .pb-col-left .apex-menu__link,
+  .paragraphs-bundles.pb-sl-three-col--desk .pb-col-middle li em {
+    font-size: var(--apex-text-2xs);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--depth .pb-simple__inner,
+  .paragraphs-bundles.pb-sl-three-col--desk > .pb-ui-inner > .pb-content__full,
+  .paragraphs-bundles.pb-sl-three-col--desk .pb-layout-col__toggle,
+  .paragraphs-bundles.pb-sl-three-col--desk .pb-col-middle li {
+    border-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-middle .field--name-pb-content-body > p:last-child::after,
+  .paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-right ul li::after,
+  .paragraphs-bundles.pb-sl-three-col--desk .pb-col-right .pb-simple__inner .field--name-pb-content-link a::before {
+    background-color: LinkText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-three-col--desk > .pb-ui-inner > .pb-content__full,
+  .paragraphs-bundles.pb-sl-three-col--desk .pb-col-left .apex-menu__link[aria-current],
+  .paragraphs-bundles.pb-sl-three-col.pb-sl-three-col--depth .pb-col-middle .pb-simple__inner {
+    box-shadow: none;
+  }
+}

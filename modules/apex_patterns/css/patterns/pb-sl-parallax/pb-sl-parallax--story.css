@@ -1,0 +1,50 @@
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__inner {
+  isolation: isolate;
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax-section + .pb-parallax-section {
+  margin-block-start: var(--apex-space-2xs);
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax-section .pb-parallax__text {
+  align-items: flex-end;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
+  max-inline-size: 36ch;
+  margin-inline: 0;
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax-section {
+  min-block-size: 20rem;
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
+    font-size: var(--apex-text-lg);
+  }
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax-section .pb-parallax-section__inner {
+  block-size: auto;
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax-section .pb-parallax__text {
+  flex: 1 1 100%;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.paragraphs-bundles.pb-sl-parallax--story.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
+  max-inline-size: min(36ch, 100%);
+}

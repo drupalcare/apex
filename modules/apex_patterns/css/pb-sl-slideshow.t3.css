@@ -1,0 +1,29 @@
+.paragraphs-bundles.pb-sl.pb-sl-slideshow .pb-content__full > .pb-content__kicker {
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--r-text);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+  margin-block: 0 var(--pb-px12);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow .pb-content__full > .pb-content__lede {
+  --pb-sl-measure: 38ch;
+
+  margin-block: 0 var(--pb-px32);
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow .pb-content__full > .pb-content__lede p {
+  margin: 0;
+}
+
+@media (prefers-contrast: more) {
+  /* Dim dot marks become full heading ink. */
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--progress .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn::before,
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--image .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn::before,
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn::before {
+    background-color: var(--r-heading);
+  }
+}

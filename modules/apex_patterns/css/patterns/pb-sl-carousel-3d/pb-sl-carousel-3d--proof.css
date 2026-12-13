@@ -1,0 +1,61 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause) {
+  color: var(--pb-sl-orb-ink);
+  border-radius: var(--pb-px8);
+  background-color: color-mix(in sRGB, var(--pb-sl-orb-ink) 8%, var(--pb-sl-orb-bg));
+  box-shadow: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause):is(:hover, :focus-visible) {
+  color: var(--pb-sl-orb-bg);
+  background-color: var(--pb-sl-orb-ink);
+  box-shadow: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--pb-sl-orb-ink);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner .pb-slideshow__number:not(.visually-hidden) {
+  font-size: var(--apex-text-lg);
+  padding-inline: 0;
+}
+
+@media all {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    box-sizing: border-box;
+    column-gap: var(--pb-px12);
+    padding-inline: var(--pb-px12);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner > * {
+    grid-row: 1;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner .pb-nav__prev {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner .pb-slideshow__number {
+    grid-column: 4;
+    justify-self: end;
+    padding-inline: 0;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof .pb-3d-carousel__options-inner .pb-nav__next {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof.pb-sl-carousel-3d--proof :is(.pb-3d-carousel__options, .pb-3d-carousel__options-inner) {
+  position: static;
+}

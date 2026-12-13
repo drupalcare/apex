@@ -1,0 +1,27 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--text-trio .pb-card-three-columns {
+  align-items: stretch;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--text-trio .pb-card-text-section {
+  box-shadow: inset 0 0.25rem 0 0 var(--pb-sl-card-mark);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--text-trio .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--text-trio .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body {
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--text-trio .pb-card-text-section a.pb-ui-link,
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--text-trio .pb-card-text-section__inner a {
+  color: var(--r-link);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--text-trio .pb-card-text-section a:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}

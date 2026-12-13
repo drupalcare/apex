@@ -1,0 +1,238 @@
+.paragraphs-bundles.pb-sl-two-col--broadsheet {
+  --pb-sl-muted: var(--r-text);
+
+  color: var(--r-text);
+  background-color: var(--r-background);
+  padding-block: var(--apex-space-3xl) var(--apex-space-3xl);
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-right .pb-layout-col__content {
+  padding-inline-start: var(--apex-space-2xl);
+  border-inline-start: var(--apex-border-thin) solid var(--r-border);
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-simple__inner .field--name-pb-content-body > p:first-child {
+  display: flex;
+  align-items: center;
+  margin: 0 0 var(--apex-space-m);
+  letter-spacing: var(--apex-tracking-wider);
+  color: var(--r-heading);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  font-variant: all-small-caps;
+  line-height: var(--apex-leading-none);
+  gap: var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-left .field--name-pb-content-body > p:first-child::before {
+  content: "";
+  inline-size: 2.5rem;
+  border-top: var(--apex-border-thick) solid var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-simple__inner h3 {
+  margin: 0 0 var(--apex-space-m);
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-sm);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--pb-sl-leading-tight);
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-left h3 em {
+  font-weight: var(--apex-font-light);
+  font-style: italic;
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-simple__inner h3 + p {
+  margin: 0 0 var(--apex-space-m);
+  color: var(--pb-sl-muted);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-lg);
+  font-style: italic;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-base) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-simple__inner h3 + p + p {
+  margin: 0 0 var(--apex-space-l);
+  letter-spacing: var(--apex-tracking-wider);
+  text-transform: uppercase;
+  color: var(--r-heading);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+  padding-block: var(--apex-space-xs);
+  border-block: var(--apex-border-thin) solid var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-left h3 + p + p em {
+  display: block;
+  letter-spacing: var(--apex-tracking-wide);
+  text-transform: none;
+  color: var(--pb-sl-muted);
+  font-weight: var(--apex-font-normal);
+  font-style: italic;
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-left .pb-image__wrapper {
+  margin-block-start: 0;
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-left .pb-image__wrapper img {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 100% 100%;
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-image + .paragraph .pb-simple__inner .field--name-pb-content-body > p:first-child {
+  display: block;
+  margin: 0;
+  letter-spacing: normal;
+  color: var(--pb-sl-muted);
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-normal);
+  font-style: italic;
+  font-variant: normal;
+  line-height: var(--apex-leading-normal);
+  padding-block: var(--apex-space-2xs);
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-image + .paragraph .field--name-pb-content-body > p:first-child::before {
+  content: none;
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-left .pb-image + .paragraph strong {
+  letter-spacing: var(--apex-tracking-wider);
+  color: var(--r-heading);
+  font-weight: var(--apex-font-bold);
+  font-style: normal;
+  font-variant: small-caps;
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-right .pb-simple__inner .field--name-pb-content-body {
+  color: var(--r-text);
+  font-size: var(--apex-text-lg);
+  line-height: var(--pb-sl-leading-loose);
+  max-inline-size: 44rem;
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-right .pb-simple__inner p {
+  margin: 0 0 var(--apex-space-s);
+  hyphens: auto;
+  font-size: var(--apex-text-lg);
+  line-height: var(--pb-sl-leading-loose);
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-right .field--name-pb-content-body > p:first-child::first-letter {
+  /* stylelint-disable-next-line property-disallowed-list -- drop cap: ::first-letter needs float. */
+  float: inline-start;
+  padding: 0.35rem var(--apex-space-2xs) 0 0;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-lg);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-glyph);
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-right .pb-simple__inner h3 {
+  margin: var(--apex-space-l) 0 var(--apex-space-xs);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--r-heading);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-bold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-simple__inner blockquote {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: var(--apex-space-l) 0;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl);
+  font-style: italic;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+  gap: 0 var(--apex-space-s);
+  padding-block: var(--apex-space-m) var(--apex-space-s);
+  padding-inline: 0;
+  border-block: var(--apex-border-thick) double var(--r-heading);
+  border-inline: 0;
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet blockquote::before {
+  content: "";
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  background-color: var(--r-link);
+  mask: var(--pb-sl-icon-format-quote) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-right .pb-simple__inner blockquote p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-right .pb-simple__inner blockquote p + p {
+  grid-column: 2;
+  margin-block-start: var(--apex-space-xs);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--pb-sl-muted);
+  font-family: var(--apex-font-global);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  font-style: normal;
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet blockquote cite {
+  display: block;
+  margin-block-start: var(--apex-space-xs);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--pb-sl-muted);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  font-style: normal;
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-right .field--name-pb-content-body > p:last-child::after {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  content: "";
+  background-color: var(--r-heading);
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet :is(a, button):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-right .pb-layout-col__content {
+    margin-block-start: var(--apex-space-l);
+    padding-block-start: var(--apex-space-l);
+    padding-inline-start: 0;
+    border-block-start: var(--apex-border-thin) solid var(--r-heading);
+    border-inline-start: 0;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--broadsheet .pb-col-left .pb-layout-col__content {
+    padding-inline-end: 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-two-col--broadsheet {
+  padding-block-start: var(--apex-space-3xl);
+}
+
+.paragraphs-bundles.pb-sl-two-col--broadsheet blockquote::before {
+  rotate: 180deg;
+}

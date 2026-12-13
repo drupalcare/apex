@@ -1,0 +1,17 @@
+.paragraphs-bundles.pb-sl-alert.pb-sl-alert--standing {
+  background: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl-alert.pb-sl-alert--standing .pb-content__title {
+  font-size: var(--apex-text-lg);
+}
+
+.paragraphs-bundles.pb-sl-alert.pb-sl-alert--standing .pb-alert__content :is(.field--name-pb-content-body, .pb-simple__inner) {
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-alert.pb-sl-alert--standing .pb-alert__content a {
+  color: var(--r-link);
+  font-weight: var(--apex-font-bold, 700);
+}

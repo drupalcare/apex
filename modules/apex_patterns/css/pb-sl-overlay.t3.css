@@ -1,0 +1,3 @@
+.paragraphs-bundles.pb-image-overlay:is(.pb-image-overlay--fade, .pb-image-overlay--zoom, .pb-image-overlay--slide-left, .pb-image-overlay--slide-right):is(.pb-sl-overlay, .pb-sl-overlay *) .pb-image-overlay__inner .pb-overlay__title:dir(rtl) {
+  transform: translate(50%, -50%);
+}

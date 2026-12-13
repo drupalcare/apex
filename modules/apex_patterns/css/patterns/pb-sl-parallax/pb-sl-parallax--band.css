@@ -1,0 +1,6 @@
+.paragraphs-bundles.pb-sl-parallax--band.pb-parallax .pb-parallax__text p {
+  max-inline-size: 28ch;
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+}

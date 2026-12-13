@@ -1,0 +1,104 @@
+.paragraphs-bundles.pb-sl-slideshow--text .pb-slideshow__slide-inner :is(h2, h3, .pb-content__title) {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  text-wrap: balance;
+  color: var(--r-heading);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+  max-inline-size: 28ch;
+}
+
+.paragraphs-bundles.pb-sl-slideshow--text .pb-slideshow__slide-inner p {
+  color: var(--r-text);
+  font-size: var(--apex-text-xs);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-slideshow__slide-inner p {
+  max-inline-size: 60ch;
+  margin-inline: auto;
+  font-size: var(--apex-text-lg);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -1.75rem;
+  inset-inline: 1.125rem auto;
+  inline-size: auto;
+  max-inline-size: calc(100% - 2.25rem);
+  margin-block-start: 0;
+  padding: calc(var(--apex-space-3xs) * 1.5);
+  gap: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav::before,
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav::after {
+  display: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav .pb-nav__play {
+  color: var(--r-heading);
+  border-radius: 0;
+  background-color: var(--r-background);
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) var(--r-heading);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav .pb-nav__play:is(:hover, :focus-visible) {
+  color: var(--r-background);
+  background-color: var(--r-heading);
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav .pb-nav__play:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn {
+  padding: var(--apex-space-xs) calc(var(--apex-space-3xs) * 5) !important;
+  border-radius: 0 !important;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn::before {
+  inline-size: 0.25rem;
+  block-size: 1.25rem;
+  border-radius: 0;
+  background-color: color-mix(in sRGB, var(--r-heading) 55%, var(--r-background));
+  box-shadow: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn:is(:hover, :focus-visible)::before {
+  background-color: var(--r-heading);
+  scale: 1;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn.pb-is-active {
+  padding: calc(var(--apex-space-3xs) * 1.5) calc(var(--apex-space-3xs) * 5) !important;
+  border-radius: 0 !important;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn {
+  border-radius: 1.375rem !important;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn.pb-is-active {
+  border-radius: 1.375rem !important;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn::before {
+  border-radius: 0.125rem;
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav {
+    inset-inline: 1.125rem;
+    inline-size: fit-content;
+    max-inline-size: calc(100% - 2.25rem);
+    margin-inline: auto;
+  }
+}

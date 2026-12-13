@@ -151,3 +151,29 @@
     }
   }
 } /* end @layer apex.components */
+
+/* ==========================================================================
+   Link inside Paragraphs Bundles (unlayered on purpose)
+   paragraphs_bundles css/paragraphs-bundles-base.css:93-99 sets
+   `.paragraphs-bundles a { all: unset; }` outside any layer, and an
+   unlayered rule beats every layered one whatever its specificity. The
+   link above then lost its link colour, its weight, its hover colour and
+   its focus ring colour (measured on /patterns/widget/quote: inherited
+   text colour, weight 400). These rules sit outside the layer with
+   specificity (0,2,0), above the reset's (0,1,1), and restore the same
+   values from the same tokens.
+   ========================================================================== */
+
+.apex-wg-quote .apex-wg-quote__link {
+  color: var(--r-link);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-quote .apex-wg-quote__link:hover {
+  color: var(--r-link-hover);
+}
+
+.apex-wg-quote .apex-wg-quote__link:focus-visible {
+  outline: var(--apex-border-medium) solid currentColor;
+  outline-offset: var(--apex-focus-ring-offset);
+}

@@ -1,0 +1,34 @@
+/* Drupal 11.4 sorts library names, so a variant's .t4/.t6 file loads before
+   this family file there. The :where() guards (no added specificity) keep the
+   orbit margin and the salon numerals with their variant on 11.4 and 11.5. */
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d .pb-3d-carousel__options > .pb-3d-carousel__options-inner {
+  gap: var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d:where(:not(.pb-sl-carousel-3d--orbit)) .pb-3d-carousel__options {
+  margin-block-start: var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d:where(:not(.pb-sl-carousel-3d--salon)) .pb-3d-carousel__options .pb-slideshow__number {
+  color: var(--r-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d > .pb-content__lede > * {
+  inline-size: fit-content;
+  max-inline-size: var(--pb-sl-measure);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* The ring itself is not flattened here: paragraphs_bundles owns the 3D
+   mechanics and ships no print rule for it (reported as gap G1). */
+@media print {
+  .paragraphs-bundles.pb-sl.pb-sl.pb-sl.pb-sl.pb-sl.pb-sl .pb-3d-carousel__slide,
+  .paragraphs-bundles.pb-sl.pb-sl.pb-sl.pb-sl.pb-sl.pb-sl .pb-3d-carousel__slide .pb-image__wrapper {
+    box-shadow: none;
+  }
+}

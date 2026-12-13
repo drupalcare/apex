@@ -1,0 +1,58 @@
+.paragraphs-bundles.pb-sl-text--table table {
+  display: block;
+  overflow-x: auto;
+  margin: 0 0 var(--apex-space-m) 0;
+  border-spacing: 0;
+  text-align: start;
+  color: var(--r-text);
+  border-collapse: collapse;
+  font-size: var(--apex-text-xs);
+  line-height: var(--apex-leading-normal);
+  max-inline-size: 100%;
+}
+
+.paragraphs-bundles.pb-sl-text--table caption {
+  padding: 0 0 var(--apex-space-xs) 0;
+  caption-side: top;
+  text-align: start;
+  color: var(--r-heading);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.paragraphs-bundles.pb-sl-text--table :is(th, td) {
+  padding: var(--apex-space-xs) var(--apex-space-s);
+  text-align: start;
+  vertical-align: top;
+  border: 0;
+  border-block-end: var(--apex-border-thin, 1px) solid var(--r-border);
+}
+
+.paragraphs-bundles.pb-sl-text--table tr:not(:has(> td)) > th {
+  white-space: nowrap;
+  color: var(--r-heading);
+  border-block-end: var(--apex-border-medium, 2px) solid var(--r-heading);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.paragraphs-bundles.pb-sl-text--table tr:has(> td) > th {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.paragraphs-bundles.pb-sl-text--table tr:has(> td):nth-child(even) :is(th, td) {
+  background-color: color-mix(in sRGB, var(--r-text) 4%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl-text--table tr:has(> td):is(:hover, :focus-within) :is(th, td) {
+  background-color: color-mix(in sRGB, var(--r-link) 8%, var(--r-background));
+}
+
+/* Moved from pb-sl-text.t3.css: this file loads before the variant's .t4
+   file on Drupal 11.4 and 11.5, so the .t4 cell transition still wins, as
+   it did in the single-file stylesheet. */
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-text--table :is(th, td) {
+    transition: none;
+  }
+}

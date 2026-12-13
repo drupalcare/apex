@@ -1,0 +1,8 @@
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-slideshow__slide-inner :is(h2, h3, .pb-content__title) {
+  margin-inline: auto;
+  font-size: var(--apex-text-4xl);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--text .pb-slideshow__stage > .pb-slideshow__nav {
+  margin-block-start: var(--pb-px16);
+}

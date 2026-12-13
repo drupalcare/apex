@@ -213,3 +213,113 @@
     /* No print-specific styles in this file. */
   }
 } /* end @layer apex.components */
+
+/* ==========================================================================
+   Submit inside Paragraphs Bundles (unlayered on purpose)
+   paragraphs_bundles css/paragraphs-bundles-base.css:93-99 sets
+   `.paragraphs-bundles button { all: unset; }` outside any layer, and an
+   unlayered rule beats every layered one whatever its specificity. The
+   submit above then lost its padding and border (24px tall beside a 42px
+   input). These rules sit outside the layer with specificity (0,2,0), above
+   the reset's (0,1,1), and restore the same box from the same tokens.
+   ========================================================================== */
+
+.apex-wg-search .apex-wg-search__submit {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-m);
+  transition:
+    color var(--apex-transition-fast),
+    background-color var(--apex-transition-fast),
+    border-color var(--apex-transition-fast);
+  color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-link);
+  border-radius: var(--apex-radius-md);
+  background-color: var(--r-link);
+  font: inherit;
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-wg-search .apex-wg-search__submit:hover {
+  color: var(--r-background);
+  border-color: var(--r-link-hover);
+  background-color: var(--r-link-hover);
+}
+
+.apex-wg-search .apex-wg-search__submit:focus-visible {
+  outline: var(--apex-border-medium) solid var(--r-heading);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-search .apex-wg-search__submit {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-wg-search .apex-wg-search__submit {
+    border-color: ButtonText;
+  }
+
+  .apex-wg-search .apex-wg-search__submit:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ==========================================================================
+   Chips inside Paragraphs Bundles (unlayered on purpose)
+   The same reset (paragraphs-bundles-base.css:93-99, `all: unset` on
+   `.paragraphs-bundles button`) wipes the chip buttons too: padding,
+   border, radius, background, colour and font. Same fix as the submit
+   above: specificity (0,2,0), outside the layer, same tokens. `box-sizing`
+   and `cursor` are set back by the reset block itself.
+   ========================================================================== */
+
+.apex-wg-search .apex-wg-search__chip {
+  margin: 0;
+  padding: var(--apex-space-3xs) var(--apex-space-s);
+  transition:
+    color var(--apex-transition-fast),
+    background-color var(--apex-transition-fast),
+    border-color var(--apex-transition-fast);
+  text-align: start;
+  color: var(--r-link);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+  background-color: var(--r-background);
+  font: inherit;
+}
+
+.apex-wg-search .apex-wg-search__chip:hover {
+  color: var(--r-link-hover);
+  border-color: var(--r-link-hover);
+  background-color: var(--r-background);
+}
+
+.apex-wg-search .apex-wg-search__chip:focus-visible {
+  outline: var(--apex-border-medium) solid var(--r-heading);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-wg-search .apex-wg-search__chip {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-wg-search .apex-wg-search__chip {
+    border-width: var(--apex-border-medium);
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-wg-search .apex-wg-search__chip {
+    border-color: ButtonText;
+  }
+
+  .apex-wg-search .apex-wg-search__chip:focus-visible {
+    outline-color: Highlight;
+  }
+}

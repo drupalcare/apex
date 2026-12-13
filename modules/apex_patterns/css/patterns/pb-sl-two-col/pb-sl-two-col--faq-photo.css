@@ -1,0 +1,97 @@
+.paragraphs-bundles.pb-sl-two-col--faq-photo :is(.pb-image__inner, .pb-image__wrapper) {
+  block-size: 100%;
+  min-block-size: var(--pb-px320);
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-image__wrapper :is(.apex-field, .media, .field__item, picture, div) {
+  block-size: 100%;
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-image__wrapper {
+  overflow: clip;
+  border: var(--pb-sl-card-border);
+  border-radius: var(--apex-radius-lg);
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-image__wrapper img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__item {
+  border-block-end: var(--pb-sl-card-border);
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__button {
+  color: var(--r-heading);
+  border-radius: 0;
+  background-color: transparent;
+  min-block-size: var(--pb-px48);
+  padding-inline: 0;
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__button .pb-ui-btn__title {
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-bold, 700);
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__button:hover .pb-ui-btn__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__button .pb-icon-toggle {
+  color: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__button:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__pane {
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+}
+
+/* No block padding on the pane: it stays visible at height 0 (pb-collapse.js),
+   so closed answers kept a 32px strip and snapped on open and close. The open
+   pane already had none (the accordion's .pb-is-active rule wins). */
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__pane {
+  padding-block: 0;
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-two-col--faq-photo .pb-image__wrapper {
+    min-block-size: 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__button:focus-visible .pb-ui-btn__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-accordion__button:is(:hover, :focus-visible) .pb-icon-toggle {
+  color: var(--r-link-hover);
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-image__wrapper {
+  position: relative;
+}
+
+.paragraphs-bundles.pb-sl-two-col--faq-photo .pb-image__wrapper img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-two-col--faq-photo :is(.pb-image__inner, .pb-image__wrapper) {
+    block-size: auto;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--faq-photo .pb-image__wrapper {
+    aspect-ratio: 16 / 9;
+  }
+}

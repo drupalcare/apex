@@ -32,48 +32,17 @@
   font-size: var(--apex-text-xl);
 }
 
-.paragraph.pb-sl-widget--compare .apex-wg-compare__arrow {
-  inline-size: var(--apex-text-xl);
-  block-size: var(--apex-text-xl);
-}
-
-.paragraph.pb-sl-widget--dates .apex-wg-date-tiles__number {
-  font-size: var(--apex-text-2xl);
-  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
-}
-
-.paragraph.pb-sl-widget--figure .apex-wg-figure {
-  align-items: center;
-  text-align: center;
-}
-
-/* ==========================================================================
-   Reduced Motion
-   ========================================================================== */
-
 @media (prefers-reduced-motion: reduce) {
   /* No motion-dependent styles in this file. */
 }
-
-/* ==========================================================================
-   High Contrast
-   ========================================================================== */
 
 @media (prefers-contrast: more) {
   /* No contrast-dependent styles in this file. */
 }
 
-/* ==========================================================================
-   Forced Colors
-   ========================================================================== */
-
 @media (forced-colors: active) {
   /* No color-dependent styles in this file. */
 }
-
-/* ==========================================================================
-   Print
-   ========================================================================== */
 
 @media print {
   /* No print-specific styles in this file. */

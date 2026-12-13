@@ -35,46 +35,16 @@
   border-radius: var(--pb-sl-card-radius);
 }
 
-.paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper img {
-  border: var(--pb-sl-card-border);
-}
-
-.paragraphs-bundles.pb-sl-image--wide .pb-content__title {
-  letter-spacing: var(--pb-sl-tracking-snug);
-  font-size: var(--apex-text-xl);
-  line-height: var(--pb-sl-leading-snug);
-}
-
-.paragraphs-bundles.pb-sl-image--wide .pb-image__desc {
-  font-weight: var(--apex-font-semibold, 600);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .paragraphs-bundles.pb-sl-image .pb-image__desc a {
     transition: none;
   }
 }
 
-/* ==========================================================================
-   Accessibility: High Contrast
-   ========================================================================== */
-
 @media (prefers-contrast: more) {
-  .paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper img {
-    border-width: var(--apex-border-medium);
-  }
-
   .paragraphs-bundles.pb-sl-image .pb-image__desc a {
     text-decoration-thickness: var(--apex-border-medium);
   }
-}
-
-/* ==========================================================================
-   Accessibility: Forced Colors
-   ========================================================================== */
-
-@media (forced-colors: active) {
-  /* The plate edge is a border; the browser forces its color. */
 }
 
 /* ==========================================================================
@@ -85,4 +55,8 @@
   .paragraphs-bundles.pb-sl-image .pb-image__wrapper {
     break-inside: avoid;
   }
+}
+
+@media (forced-colors: active) {
+  /* The plate edge is a border; the browser forces its color. */
 }

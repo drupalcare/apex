@@ -1,0 +1,8 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--sheet .pb-image-grid-section::before,
+  .paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--sheet .pb-image-grid-section::after,
+  .paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--glide .pb-image-grid-section::before,
+  .paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--glide .pb-image-grid-section::after {
+    transition: none;
+  }
+}

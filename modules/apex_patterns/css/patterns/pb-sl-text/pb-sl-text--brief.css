@@ -1,0 +1,234 @@
+.paragraphs-bundles.pb-sl-text--brief {
+  --pb-sl-br-hair: color-mix(in sRGB, var(--r-heading) 16%, var(--r-background));
+  --pb-sl-br-cell: color-mix(in sRGB, var(--r-button-background) 78%, var(--r-heading));
+  --pb-sl-br-cell-hover: color-mix(in sRGB, var(--r-button-background-hover) 80%, var(--r-heading));
+  --apex-patterns-br-check: var(--pb-sl-icon-check-circle);
+  --apex-patterns-br-forward: var(--pb-sl-icon-arrow-forward);
+
+  .pb-content__full {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--apex-space-l);
+  }
+
+  .pb-content__title {
+    padding-block-end: var(--apex-space-l);
+    letter-spacing: var(--pb-sl-tracking-display);
+    text-wrap: balance;
+    color: var(--r-heading);
+    border-block-end: var(--apex-border-thin) solid var(--pb-sl-br-hair);
+    font-size: var(--apex-display-sm);
+    font-weight: var(--apex-font-bold, 700);
+    line-height: var(--pb-sl-leading-tight);
+    margin-block: 0;
+  }
+
+  .pb-content__title--align-center {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .field--name-pb-content-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--apex-space-l) var(--apex-space-2xl);
+    align-items: start;
+    color: var(--r-text);
+  }
+
+  .field--name-pb-content-body > p {
+    margin: 0;
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xs) / var(--apex-leading-base));
+  }
+
+  .field--name-pb-content-body > p:first-child {
+    letter-spacing: var(--pb-sl-tracking-snug);
+    color: var(--r-heading);
+    font-size: var(--apex-text-lg);
+    font-weight: var(--apex-font-medium, 500);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-base) / var(--apex-leading-base));
+  }
+
+  .field--name-pb-content-body > ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--apex-space-m) var(--apex-space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .field--name-pb-content-body > ul > li {
+    position: relative;
+    padding-inline-start: var(--apex-space-l);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-base) / var(--apex-leading-base));
+  }
+
+  .field--name-pb-content-body > ul > li::before {
+    position: absolute;
+    content: "";
+    background: var(--r-button-background);
+    inset-block-start: 0.05em;
+    inset-inline-start: 0;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    mask: var(--apex-patterns-br-check) center / contain no-repeat;
+  }
+
+  .field--name-pb-content-body > ul > li strong {
+    display: block;
+    color: var(--r-heading);
+    font-weight: var(--apex-font-semibold, 600);
+  }
+
+  .field--name-pb-content-link a {
+    --apex-focus-ring-color: var(--r-text);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    transition: background-color var(--pb-sl-fast) var(--pb-sl-ease);
+    text-decoration: none;
+    color: var(--r-button-text);
+    border-radius: var(--pb-sl-radius-panel);
+    background: var(--r-button-background);
+    font-weight: var(--apex-font-semibold, 600);
+    min-block-size: var(--pb-sl-target-size-lg);
+    padding-inline: var(--apex-space-m) calc(3.25rem + 1.5rem);
+  }
+
+  .field--name-pb-content-link a::before {
+    position: absolute;
+    content: "";
+    transition: background-color var(--pb-sl-fast) var(--pb-sl-ease);
+    border-inline-start: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-button-text) 25%, transparent);
+    background: var(--pb-sl-br-cell);
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 3.25rem;
+    border-start-end-radius: var(--pb-sl-radius-panel);
+    border-end-end-radius: var(--pb-sl-radius-panel);
+  }
+
+  .field--name-pb-content-link a::after {
+    position: absolute;
+    content: "";
+    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    background: var(--r-button-text);
+    inset-block-start: 50%;
+    inset-inline-end: 1rem;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    translate: 0 -50%;
+    mask: var(--apex-patterns-br-forward) center / contain no-repeat;
+  }
+
+  .field--name-pb-content-link a:hover {
+    color: var(--r-button-text-hover);
+    background: var(--r-button-background-hover);
+  }
+
+  .field--name-pb-content-link a:hover::before {
+    background: var(--pb-sl-br-cell-hover);
+  }
+
+  .field--name-pb-content-link a:hover::after {
+    translate: var(--pb-px3) -50%;
+    background: var(--r-button-text-hover);
+  }
+
+  .field--name-pb-content-link a:dir(rtl)::after {
+    scale: -1 1;
+  }
+
+  .field--name-pb-content-link a:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+
+  .pb-content__full:has(.pb-content__title--align-center) {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pb-content__full:has(.pb-content__title--align-center) .field--name-pb-content-body > ul {
+    text-align: start;
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-text--brief .field--name-pb-content-body > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-text--brief .pb-content__full:has(.pb-content__title--align-left) .field--name-pb-content-body {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .paragraphs-bundles.pb-sl-text--brief .pb-content__full:has(.pb-content__title--align-left) .field--name-pb-content-body > p {
+    grid-column: 1;
+  }
+
+  .paragraphs-bundles.pb-sl-text--brief .pb-content__full:has(.pb-content__title--align-left) .field--name-pb-content-body > ul {
+    grid-row: 1 / span 4;
+    grid-column: 2;
+  }
+
+  /* A list with no paragraph beside it takes the whole row; it used to leave the first column empty. */
+  .paragraphs-bundles.pb-sl-text--brief .pb-content__full:has(.pb-content__title--align-left) .field--name-pb-content-body:not(:has(> p)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-sl-text--brief .pb-content__full:has(.pb-content__title--align-left) .field--name-pb-content-body:not(:has(> p)) > ul {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-text--brief .field--name-pb-content-link a {
+    inline-size: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-text--brief a,
+  .paragraphs-bundles.pb-sl-text--brief a::before,
+  .paragraphs-bundles.pb-sl-text--brief a::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--brief .pb-content__title > * {
+  max-inline-size: none;
+}
+
+.paragraphs-bundles.pb-sl-text--brief .pb-content__full:has(.pb-content__title--align-center) > .pb-content__title > * {
+  max-inline-size: 56rem;
+  margin-inline: auto;
+}
+
+.paragraphs-bundles.pb-sl-text--brief .pb-content__full {
+  gap: var(--apex-space-m);
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-text--brief {
+    --pb-sl-br-hair: var(--r-heading);
+  }
+
+  .paragraphs-bundles.pb-sl-text--brief .field--name-pb-content-link a::before {
+    border-inline-start-color: var(--r-button-text);
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-text--brief .field--name-pb-content-body > ul > li::before {
+    background-color: CanvasText;
+  }
+}

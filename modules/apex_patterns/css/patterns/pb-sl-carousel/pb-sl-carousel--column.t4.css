@@ -1,0 +1,13 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel--column .pb-carousel__track-inner > .pb-content__kicker {
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  font-size: var(--apex-text-2xs);
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel--column .pb-carousel__track-inner > .pb-content__kicker {
+    margin-block: 0 calc(-1 * (var(--pb-px24) + 1lh));
+    padding-block-start: var(--pb-px24);
+    text-align: end;
+  }
+}

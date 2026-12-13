@@ -1,0 +1,235 @@
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid {
+  --apex-patterns-gm-mono: var(--apex-font-mono, var(--apex-font-global));
+
+  counter-reset: pb-sl-gm;
+  background-image: radial-gradient(circle, color-mix(in sRGB, var(--pb-sl-ground-heading, var(--r-heading)) 22%, transparent) var(--pb-sl-size-1-1), transparent var(--pb-sl-size-1-6));
+  background-position: 0 0;
+  background-size: var(--pb-px22) var(--pb-px22);
+
+  & > .pb-ui-inner > .pb-content__full > .pb-content__title {
+    display: table;
+    padding: 0.15em 0.3em 0.15em 0;
+    letter-spacing: var(--pb-sl-tracking-display);
+    text-transform: uppercase;
+    color: var(--r-heading);
+    background: var(--r-background);
+    font-family: var(--apex-patterns-gm-mono);
+    font-size: var(--apex-display-sm);
+    font-weight: var(--apex-font-bold, 700);
+    line-height: var(--pb-sl-leading-tight);
+    margin-block: 0 var(--apex-space-xl);
+  }
+
+  & > .pb-ui-inner > .pb-content__full > .pb-content__title > * {
+    display: block;
+  }
+
+  .pb-grid__wrapper > .paragraph {
+    position: relative;
+    padding: var(--apex-space-m) var(--apex-space-m) var(--apex-space-l);
+    counter-increment: pb-sl-gm;
+    transition: background var(--pb-sl-fast) var(--pb-sl-ease);
+    border: var(--apex-border-thin) solid var(--r-border);
+    background: var(--r-background);
+  }
+
+  .pb-grid__wrapper > .paragraph::before,
+  .pb-grid__wrapper > .paragraph::after {
+    position: absolute;
+    content: "";
+    transition: opacity var(--pb-sl-fast) var(--pb-sl-ease);
+    opacity: 0;
+    border: 0 solid var(--r-link);
+    inline-size: var(--pb-px18);
+    block-size: var(--pb-px18);
+  }
+
+  .pb-grid__wrapper > .paragraph::before {
+    inset: -6px auto auto -6px;
+    border-width: var(--apex-border-thick) 0 0 var(--apex-border-thick);
+  }
+
+  .pb-grid__wrapper > .paragraph::after {
+    inset: auto -6px -6px auto;
+    border-width: 0 var(--apex-border-thick) var(--apex-border-thick) 0;
+  }
+
+  .pb-grid__wrapper > .paragraph:hover,
+  .pb-grid__wrapper > .paragraph:focus-within {
+    background: color-mix(in sRGB, var(--r-link) 6%, var(--r-background));
+  }
+
+  .pb-grid__wrapper > .paragraph:hover::before,
+  .pb-grid__wrapper > .paragraph:hover::after,
+  .pb-grid__wrapper > .paragraph:focus-within::before,
+  .pb-grid__wrapper > .paragraph:focus-within::after {
+    opacity: 1;
+  }
+
+  .pb-icon__header :is(.pb-ui-link, a) {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    text-decoration: none;
+    color: var(--r-heading);
+    gap: var(--apex-space-l);
+  }
+
+  .pb-icon__header :is(.pb-ui-link, a)::after {
+    position: absolute;
+    z-index: 1;
+    content: "";
+    inset: 0;
+  }
+
+  .pb-icon__header .field--name-pb-content-image-icon img {
+    display: block;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    object-fit: contain;
+  }
+
+  .pb-icon__header .icon-wrapper {
+    --apex-icon-ground: transparent;
+
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .pb-icon__header .icon-wrapper :is(span, .apex-icon) {
+    display: block;
+    color: var(--r-heading) !important;
+    font-size: var(--apex-text-3xl) !important;
+  }
+
+  .pb-grid__wrapper .pb-content__title {
+    letter-spacing: var(--apex-tracking-tight);
+    text-transform: uppercase;
+    color: inherit;
+    font-family: var(--apex-patterns-gm-mono);
+    font-size: var(--apex-text-lg);
+    font-weight: var(--apex-font-bold, 700);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+    margin-block: 0;
+  }
+
+  .pb-grid__wrapper .pb-content__title > .field {
+    display: inline;
+  }
+
+  .pb-grid__wrapper .pb-content__title::before {
+    content: "[" counter(pb-sl-gm, decimal-leading-zero) "] " / "";
+    color: var(--r-link);
+    font-weight: var(--apex-font-normal, 400);
+  }
+
+  .pb-ui-link:hover .pb-content__title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body {
+    margin: var(--apex-space-2xs) 0 0;
+    color: var(--r-text);
+    font-size: var(--apex-text-base);
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body p {
+    margin: 0;
+  }
+
+  .pb-ui-link:focus-visible {
+    outline: none;
+  }
+
+  .pb-grid__wrapper > .paragraph:has(.pb-ui-link:focus-visible) {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper > .paragraph,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper > .paragraph::before,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper > .paragraph::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid :is(.pb-icon__inner, .pb-icon__inner > .pb-content__full) {
+  align-items: stretch;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid :is(.pb-icon__header, .pb-icon__header .pb-ui-link, .pb-icon__header > a, .pb-icon__inner .field--name-pb-content-body) {
+  align-self: stretch;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-icon__header {
+  align-items: stretch;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper .pb-icon__inner {
+  text-align: start;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper .pb-icon__inner,
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper .pb-icon__inner:is(:hover, :focus-within) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper .pb-icon__inner:is(:hover, :focus-within) .icon-wrapper :is(span, .apex-icon) {
+  color: var(--r-link) !important;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid {
+  .pb-grid__wrapper {
+    align-items: stretch;
+  }
+
+  .pb-grid__wrapper > .paragraph {
+    padding-block-end: var(--apex-space-m);
+  }
+
+  .pb-grid__wrapper .pb-content__title {
+    font-size: var(--apex-text-lg);
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body {
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body p {
+    font-size: inherit;
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-grid.pb-grid.pb-sl-grid--matrix {
+  padding-block-start: var(--apex-space-3xl);
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper > .paragraph {
+    padding-block-end: var(--apex-space-m);
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-ui-link:focus-visible .pb-content__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media print {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid {
+    background-image: none;
+  }
+}
+
+/* The grid item is the card frame, so the icon card inside it keeps still on hover: the shared card lift (pb-sl-base.css) would move it inside a frame that stays put. */
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-icon__inner:has(a[href]):is(:hover, :focus-within) {
+  translate: none;
+}

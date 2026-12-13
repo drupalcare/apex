@@ -1,0 +1,69 @@
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab > i:not([class*="-"]) {
+  display: block;
+  transition: scale var(--pb-sl-slow) var(--pb-sl-ease);
+  background-color: currentColor;
+  inline-size: var(--pb-px24, 24px);
+  block-size: var(--pb-px24, 24px);
+  margin-inline: auto;
+  mask: var(--pb-sl-tab-glyph, var(--pb-sl-icon-layers)) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(1 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-explore);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(2 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-layers);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(3 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-rocket-launch);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(4 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-support);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(5 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-tune);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(6 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-bolt);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(7 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-description);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:nth-child(8 of .pb-tabs__tab) {
+  --pb-sl-tab-glyph: var(--pb-sl-icon-schedule);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab:is(:hover, :focus-visible) > i:not([class*="-"]) {
+  scale: 1.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab > i:not([class*="-"]) {
+    transition: none;
+    scale: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__tab > i:not([class*="-"]) {
+    background-color: ButtonText;
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__panel .pb-simple__inner {
+  max-inline-size: 60ch;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-tabs--icon .pb-tabs__panel .pb-simple__inner .pb-content__title {
+  color: color-mix(in oklab, var(--r-heading) 70%, var(--r-text));
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-2xl);
+  line-height: var(--pb-sl-leading-snug);
+}

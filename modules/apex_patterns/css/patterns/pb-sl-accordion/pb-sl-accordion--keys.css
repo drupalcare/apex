@@ -1,0 +1,133 @@
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys {
+  --pb-sl-band: 80px;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__sections {
+  gap: var(--apex-space-3xs);
+  border-block-start-width: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__sections > .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-3xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-tight);
+  margin-block: 0 var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__item {
+  transition:
+    background var(--pb-sl-slow),
+    border-color var(--pb-sl-slow);
+  border-block-end-width: 0;
+  border-inline-start: var(--apex-border-thick) solid transparent;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__item:is(:hover, :focus-within) {
+  color: var(--r-text);
+  background: color-mix(in sRGB, var(--r-heading) 4%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__item.pb-is-active {
+  color: var(--r-text);
+  border-inline-start-color: var(--r-button-background);
+  background: var(--pb-bt-a, color-mix(in srgb, var(--r-button-background) 8%, var(--r-background)));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__button {
+  padding: var(--apex-space-s) var(--apex-space-m) var(--apex-space-s) var(--apex-space-m);
+  color: var(--r-heading);
+  background-color: transparent;
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-bold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xl) / var(--apex-leading-base));
+  gap: var(--apex-space-m);
+  min-block-size: var(--pb-sl-size-76);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__button:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__button > .pb-icon-toggle {
+  order: -1;
+  margin-inline-start: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-icon-toggle {
+  flex: none;
+  box-sizing: border-box;
+  transition:
+    transform var(--pb-sl-fast),
+    border-width var(--pb-sl-fast),
+    background var(--pb-sl-fast),
+    color var(--pb-sl-fast);
+  color: var(--r-heading);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 55%, var(--r-background));
+  border-block-end-width: var(--apex-border-medium);
+  border-radius: var(--apex-radius-lg);
+  background: var(--r-background);
+  inline-size: var(--pb-px36);
+  block-size: var(--pb-px36);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys :is(.pb-icon-toggle__plus, .pb-icon-toggle__minus) {
+  inset: var(--pb-sl-size-9);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__button:is(:hover, :focus-visible) .pb-icon-toggle {
+  transform: translateY(var(--pb-px1));
+  border-block-end-width: var(--apex-border-thin);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-is-active .pb-accordion__button .pb-icon-toggle {
+  transform: translateY(var(--pb-px2));
+  color: var(--r-button-text);
+  border-color: var(--r-button-background);
+  border-block-end-width: var(--apex-border-thin);
+  background: var(--r-button-background);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-is-active .pb-accordion__pane,
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__pane {
+  margin: 0;
+  padding: 0 var(--apex-space-m);
+}
+
+/* The end space sits inside the pane, not on it: pane padding stays visible
+   at height 0 (pb-collapse.js), so it showed at once on open and snapped
+   away after close. Inside, it is part of the height that animates. */
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__pane > :last-child {
+  padding-block-end: var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__pane p {
+  margin: 0 0 0.75em;
+  max-inline-size: 60ch;
+  font-size: var(--apex-text-lg);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xs) / var(--apex-leading-base));
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--keys {
+    --pb-sl-band: 56px;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__sections > .pb-content__title {
+    padding-inline: var(--apex-space-xs);
+    font-size: var(--apex-text-2xl);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__button {
+    padding-inline: var(--apex-space-s) var(--apex-space-xs);
+    font-size: var(--apex-text-base);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-is-active .pb-accordion__pane,
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__pane {
+    padding-inline: var(--apex-space-s);
+  }
+}

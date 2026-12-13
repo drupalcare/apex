@@ -1,0 +1,43 @@
+.paragraphs-bundles.pb-sl-two-col--media-row .pb-simple__inner {
+  border: 0;
+  background-color: transparent;
+}
+
+.paragraphs-bundles.pb-sl-two-col--media-row .pb-image img {
+  border-radius: var(--apex-radius-lg);
+}
+
+.paragraphs-bundles.pb-sl-two-col--media-row .pb-simple__inner .pb-content__title {
+  font-size: var(--apex-text-2xl);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-two-col--media-row .pb-simple__inner .field--name-pb-content-link a {
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+/* Media row, wide screens: the text sets the row height and the picture fills it, so a short text never sits beside a
+   tall picture (same method as picture-text and faq-photo). */
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-two-col--media-row :is(.pb-image, .pb-image__inner, .pb-image__wrapper) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--media-row .pb-image__wrapper {
+    position: relative;
+    overflow: clip;
+    min-block-size: var(--pb-px320);
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--media-row .pb-image__wrapper :is(.apex-field, .media, .field__item, picture) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--media-row .pb-image__wrapper img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

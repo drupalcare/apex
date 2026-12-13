@@ -1,0 +1,244 @@
+.paragraphs-bundles.pb-sl-slideshow--live .pb-slideshow__slide:has(img) .pb-slideshow__title {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  text-wrap: balance;
+  color: var(--r-heading);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-bold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+  padding-block: var(--apex-space-xs, var(--pb-px8));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-slideshow__slides {
+  border-radius: var(--pb-px16);
+  box-shadow:
+    0 var(--pb-px1) var(--pb-px2) color-mix(in sRGB, var(--pb-sl-shadow-ink) 8%, transparent),
+    0 var(--pb-px16) var(--pb-px32) calc(-1 * var(--pb-px12)) color-mix(in sRGB, var(--pb-sl-shadow-ink) 35%, transparent);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-slideshow__slide:has(img) .pb-slideshow__title {
+  padding: var(--pb-px16) var(--pb-px4) 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--nav"] > .pb-slideshow__nav-btn:not(.pb-is-active) {
+  color: var(--r-heading);
+  border-radius: 50%;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--nav"] > .pb-slideshow__nav-btn.pb-is-active {
+  border-radius: 50%;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--nav"] > .pb-slideshow__nav-btn:not(.pb-is-active):is(:hover, :focus-visible) {
+  color: var(--r-heading);
+  background-color: color-mix(in sRGB, var(--r-heading) 12%, transparent);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows.pb-u-prev-next-arrow-on {
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows :is(.pb-nav__prev, .pb-nav__next) {
+  color: var(--r-background);
+  border-radius: 0 0 1.375rem 1.375rem;
+  box-shadow: none;
+  inline-size: 2.75rem;
+  block-size: 3.5rem;
+  min-inline-size: 2.75rem;
+  min-block-size: 3.5rem;
+  inset-block-start: 0;
+  inset-inline-end: auto;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__prev {
+  inset-inline-start: calc(50% - 3rem);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__next {
+  inset-inline-start: calc(50% + 0.25rem);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows :is(.pb-nav__prev, .pb-nav__next)::before {
+  border-radius: 0 0 1.375rem 1.375rem;
+  background-color: var(--r-link);
+  box-shadow: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows :is(.pb-nav__prev, .pb-nav__next)::after {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows :is(.pb-nav__prev, .pb-nav__next):is(:hover, :focus-visible) {
+  color: var(--r-background);
+  box-shadow: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows :is(.pb-nav__prev, .pb-nav__next):is(:hover, :focus-visible)::before {
+  background-color: var(--r-link-hover);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows :is(.pb-nav__prev, .pb-nav__next):focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-heading);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav {
+  position: absolute;
+  z-index: 2;
+  overflow: visible;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  inset-block-start: 1rem;
+  inset-inline: auto 1rem;
+  inline-size: auto;
+  margin-block: 0;
+  gap: var(--apex-space-2xs);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav::before,
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav::after {
+  display: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav .pb-nav__play {
+  color: var(--r-heading);
+  border-radius: 0;
+  background-color: color-mix(in sRGB, var(--r-background) 90%, transparent);
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) var(--r-border);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav .pb-nav__play:is(:hover, :focus-visible) {
+  color: var(--r-background);
+  background-color: var(--r-heading);
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav .pb-nav__play:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--nav"] > .pb-slideshow__nav-btn:not(.pb-is-active) {
+  margin: 0;
+  color: var(--r-heading);
+  border-radius: 0;
+  background-color: color-mix(in sRGB, var(--r-background) 90%, transparent);
+  box-shadow: inset 0 0 0 var(--apex-border-thin, 1px) var(--r-border);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--nav"] > .pb-slideshow__nav-btn:not(.pb-is-active):is(:hover, :focus-visible) {
+  color: var(--r-heading);
+  background-color: var(--r-background);
+  box-shadow: inset 0 0 0 var(--apex-border-medium, 2px) var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--nav"] > .pb-slideshow__nav-btn.pb-is-active {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  border-radius: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--nav"] > .pb-slideshow__nav-btn:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav {
+    inset-block-start: 22%;
+    inset-inline: 1rem auto;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav .pb-nav__play {
+    position: absolute;
+    inset-block-start: calc(-1 * var(--pb-px16));
+    inset-inline-end: calc(100% + 0.5rem);
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__prev {
+    inset-inline: auto 10.75rem;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__next {
+    inset-inline: auto 7.5rem;
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pb-px12);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__slides {
+  flex: 0 0 100%;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__arrows {
+  display: contents;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__arrows::before,
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__arrows::after {
+  display: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__arrows :is(.pb-nav__prev, .pb-nav__next) {
+  position: relative;
+  inset: auto;
+  order: 2;
+  margin: 0;
+  transform: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__arrows .pb-nav__prev {
+  order: 1;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__nav {
+  position: static;
+  flex-direction: row;
+  order: 3;
+  margin: 0;
+  margin-inline-start: auto;
+  inset: auto;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage:not(:has(.pb-slideshow__slide img)) > .pb-slideshow__nav .pb-nav__play {
+  position: relative;
+  inset: auto;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-slideshow--live.pb-sl-slideshow--live .pb-slideshow__slide .node--type-pb-node-reference > .node__header {
+  /* stylelint-disable-next-line declaration-no-important -- outranks PB's own !important reset on the card's children. */
+  padding: var(--pb-px12) var(--apex-space-s) !important;
+  color: var(--pb-sl-photo-ink);
+  background-color: var(--pb-sl-photo-scrim);
+  inset-block: auto 0;
+}
+
+@media (min-width: 62rem) and (max-width: 74.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-slideshow--live .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav {
+    inset-block-start: 1rem;
+  }
+}
+
+/* The slide is the frame and the referenced page fills it, so it keeps still on hover: the shared card lift (pb-sl-base.css) would move it inside a slide that stays put. */
+.paragraphs-bundles.pb-sl-slideshow.pb-sl-slideshow--live .pb-slideshow__slides .pb-node-reference__inner:has(a[href]):is(:hover, :focus-within) {
+  translate: none;
+}

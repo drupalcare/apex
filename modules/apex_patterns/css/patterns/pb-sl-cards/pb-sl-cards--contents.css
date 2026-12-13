@@ -1,0 +1,171 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents {
+  --pb-sl-card-border: 0;
+  --pb-sl-card-bg: transparent;
+  --pb-sl-card-radius: 0;
+  --pb-sl-card-shadow-hover: 0 0 0 0 transparent;
+
+  counter-reset: pbslct;
+  color: var(--r-text);
+  background-color: color-mix(in sRGB, var(--r-background) 99%, var(--r-heading));
+  padding-block: var(--apex-space-3xl);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents > .pb-ui-inner > .pb-content__full > .pb-content__title {
+  padding-block-end: var(--apex-space-s);
+  text-align: start;
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--r-heading);
+  border-block-end: var(--apex-border-thin) solid var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--apex-font-medium);
+  line-height: var(--apex-h1-line-height);
+  margin-block: 0 var(--apex-space-xl);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents :is(.pb-col-left, .pb-col-middle, .pb-col-right) {
+  padding-inline: var(--apex-space-l);
+  counter-increment: pbslct;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-col-left {
+  padding-inline-start: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-col-right {
+  padding-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents :is(.pb-col-left, .pb-col-middle, .pb-col-right)::before {
+  display: block;
+  margin-block-end: var(--apex-space-s);
+  content: counter(pbslct);
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-xl);
+  font-weight: var(--apex-font-extralight);
+  font-style: italic;
+  line-height: var(--pb-sl-leading-glyph);
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-col-middle {
+    border-inline: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 30%, var(--r-form-background));
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner {
+  justify-content: flex-start;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section a.pb-ui-link {
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--pb-sl-leading-snug);
+  margin-block: 0 var(--apex-space-2xs);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body p {
+  margin: 0 0 var(--apex-space-s);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body p:first-of-type {
+  margin-block-end: var(--apex-space-2xs);
+  letter-spacing: var(--apex-tracking-wider);
+  color: var(--r-link);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  font-variant: all-small-caps;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner::after {
+  margin-block-start: auto;
+  padding-block-start: var(--apex-space-3xs);
+  content: "";
+  border-block-start: var(--apex-border-thick) double var(--r-heading);
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents :is(.pb-col-left, .pb-col-middle, .pb-col-right) {
+    padding-block: var(--apex-space-l);
+    padding-inline: 0;
+    border-block-start: var(--apex-border-thin) solid var(--r-heading);
+  }
+
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents :is(.pb-col-left, .pb-col-middle, .pb-col-right)::before {
+    font-size: var(--apex-display-lg);
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-col-right {
+    padding-block-end: 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents > .pb-ui-inner > .pb-content__full > .pb-content__title {
+  font-weight: var(--apex-font-medium);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  font-weight: var(--apex-font-semibold);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents :is(.pb-col-left, .pb-col-middle, .pb-col-right)::before {
+  font-weight: var(--apex-font-normal);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-image-section > .pb-ui-inner {
+  padding-block-end: var(--apex-space-m);
+  border-block-end: var(--apex-border-thin) solid var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-image-section .pb-card-image-section__inner > .pb-card__image img {
+  aspect-ratio: 4 / 3;
+  block-size: auto;
+  inline-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-col-left {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body p:first-of-type {
+    font-size: var(--apex-text-2xs);
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents :is(.pb-col-left, .pb-col-middle, .pb-col-right) {
+  min-inline-size: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-card-text-section .pb-card-text-section__inner :is(.pb-content__title, .field--name-pb-content-body) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents .pb-col-middle {
+    border-inline-color: currentColor;
+  }
+}
+
+/* The column is the card (image over text, no gap), so its halves keep still on hover: the shared card lift (pb-sl-base.css) would split the column. */
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--contents :is(.pb-col-left, .pb-col-middle, .pb-col-right) :is(.pb-card-text-section, .pb-card-image-section):has(a[href]):is(:hover, :focus-within) {
+  translate: none;
+}

@@ -1,0 +1,64 @@
+.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner > :not(.pb-icon__header) {
+  color: var(--r-text);
+  font-size: var(--apex-text-xs);
+  margin-block: 0;
+}
+
+.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__header .pb-content__title {
+  margin-block: 0;
+}
+
+.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner a {
+  text-decoration: none;
+}
+
+.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner:has(a[href])::after {
+  flex: none;
+  align-self: center;
+  margin-block-start: auto;
+  content: "" / "";
+  transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+  background-color: var(--r-link);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner:has(a[href]):is(:hover, :focus-within)::after {
+  translate: 0.25rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner:has(a[href])::after {
+    transition: none;
+  }
+
+  .paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner:has(a[href]):is(:hover, :focus-within)::after {
+    translate: none;
+  }
+}
+
+@media (max-width: 37.49875rem) {
+  .paragraphs-bundles.pb-sl-grid--tasks .pb-icon > .pb-ui-inner {
+    padding: var(--apex-space-s) var(--apex-space-xs);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-grid--tasks .pb-icon__inner:has(a[href])::after {
+    background-color: LinkText;
+  }
+}

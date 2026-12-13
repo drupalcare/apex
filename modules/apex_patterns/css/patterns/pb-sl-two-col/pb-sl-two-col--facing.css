@@ -1,0 +1,52 @@
+.paragraphs-bundles.pb-sl-two-col--facing .pb-simple__inner {
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-text) 18%, var(--r-background));
+  background-color: color-mix(in sRGB, var(--r-heading) 3%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl-two-col--facing .field--name-pb-content-body ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paragraphs-bundles.pb-sl-two-col--facing .field--name-pb-content-body li {
+  margin: 0;
+  padding: var(--apex-space-3xs) var(--apex-space-xs);
+  color: var(--r-text);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--r-heading) 35%, var(--r-background));
+  border-radius: var(--apex-radius-full);
+  background-color: var(--r-background);
+  font-size: var(--apex-text-xs);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-two-col--facing .pb-col-left .pb-simple__inner {
+  border-inline-end: var(--apex-border-thick) solid color-mix(in sRGB, var(--r-heading) 35%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl-two-col--facing .pb-col-right .pb-simple__inner {
+  border-inline-start: var(--apex-border-thick) solid color-mix(in sRGB, var(--r-link) 55%, var(--r-background));
+  background-color: color-mix(in sRGB, var(--r-link) 9%, var(--r-background));
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-two-col--facing .pb-simple__inner,
+  .paragraphs-bundles.pb-sl-two-col--facing .field--name-pb-content-body li {
+    border-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--facing .pb-col-left .pb-simple__inner {
+    border-inline-end-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--facing .pb-col-right .pb-simple__inner {
+    border-inline-start-color: currentColor;
+  }
+}

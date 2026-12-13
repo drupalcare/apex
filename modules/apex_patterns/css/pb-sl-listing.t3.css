@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-listing .more-link a {
+    transition: none;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-listing--changelog :is(.views-field-apex-published-date, .views-field-apex-announcement-type),
+  .paragraphs-bundles.pb-sl-listing--depth .views-field-apex-published-date {
+    font-size: var(--apex-text-2xs);
+  }
+}

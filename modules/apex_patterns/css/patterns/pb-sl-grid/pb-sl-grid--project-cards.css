@@ -1,0 +1,75 @@
+.paragraphs-bundles.pb-sl-grid--project-cards {
+  --pb-sl-project-edge: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph {
+  counter-increment: pb-sl-project;
+  color: var(--r-text);
+  border-inline-start: 0.3rem solid var(--pb-sl-project-edge);
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph::before {
+  display: block;
+  margin-block-end: var(--apex-space-xs);
+  content: counter(pb-sl-project, decimal-leading-zero);
+  content: counter(pb-sl-project, decimal-leading-zero) / "";
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-text);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph .pb-simple__inner {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .field--name-pb-content-body :is(h2, h3, h4) {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+  margin-block: 0 var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .field--name-pb-content-body p {
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-normal);
+  margin-block: 0 var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .field--name-pb-content-body p:last-child {
+  font-size: var(--apex-text-xs);
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph a {
+  transition: color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  color: var(--r-link);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph a:hover {
+  color: var(--r-link-hover, var(--r-link));
+}
+
+.paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph a:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph a {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-grid--project-cards .pb-grid__wrapper > .paragraph {
+    border-block-color: currentColor;
+    border-inline-end-color: currentColor;
+  }
+}

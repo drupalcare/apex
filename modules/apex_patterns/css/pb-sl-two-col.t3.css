@@ -1,0 +1,69 @@
+.paragraphs-bundles.--pb-sl-two-col--kinetic {
+  --pb-sl-muted: var(--pb-sl-ground-ink, var(--r-text));
+
+  color: var(--pb-sl-ground-ink, var(--r-text));
+  background-color: var(--pb-sl-ground-bg, var(--r-background));
+  padding-block: var(--apex-space-3xl);
+}
+
+/* Tier 3 so it loads after the variant files, as it came after the
+   sticky-aside flex-flow rule in the single-file stylesheet. */
+.paragraphs-bundles.pb-sl-two-col.pb-sl-ground--navy .pb-simple__inner .pb-content__full {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.pb-sl-two-col :is(.pb-simple__inner, .pb-icon__inner) a),
+  .paragraphs-bundles.pb-sl-two-col--sticky-aside .pb-link-section,
+  .paragraphs-bundles.pb-sl-two-col--sticky-aside .pb-link-section a,
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-left li,
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-right .field--name-pb-content-link a,
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-right .field--name-pb-content-link a::after,
+  .paragraphs-bundles.pb-sl-two-col--kinetic .pb-col-right .field--name-pb-content-link a,
+  .paragraphs-bundles.pb-sl-two-col--kinetic .pb-col-right .field--name-pb-content-link a::after {
+    transition: none;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--kinetic .pb-col-right .field--name-pb-content-link a:is(:hover, :focus-visible)::after,
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-right .field--name-pb-content-link a:is(:hover, :focus-visible)::after {
+    translate: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-simple__inner h3 + p + p,
+  .paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-image + .paragraph .pb-simple__inner .field--name-pb-content-body > p:first-child,
+  .paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-right .pb-simple__inner h3,
+  .paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-right .pb-simple__inner blockquote p + p,
+  .paragraphs-bundles.pb-sl-two-col--broadsheet blockquote cite,
+  .paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--docked .pb-col-left .pb-simple__inner .pb-content__title,
+  .paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--kinetic .pb-col-right .pb-simple__inner .pb-content__title {
+    font-size: var(--apex-text-2xs);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-two-col--broadsheet blockquote::before,
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-right ul li::before {
+    background-color: CanvasText;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-right .field--name-pb-content-link a::after,
+  .paragraphs-bundles.pb-sl-two-col--kinetic .pb-col-right .field--name-pb-content-link a::after,
+  .paragraphs-bundles.pb-sl-two-col--kinetic .pb-col-right .field--name-pb-content-link a:is(:hover, :focus-visible)::after {
+    background-color: LinkText;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--sticky-aside .pb-link-section a:is(.is-active, [aria-current]),
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-left li > a[aria-current],
+  .paragraphs-bundles.pb-sl-two-col--docked .pb-col-left ol:not(:has(a[aria-current])) > li:first-child > a {
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,84 @@
+.paragraphs-bundles.pb-sl-grid--bento .pb-grid__wrapper {
+  gap: var(--apex-space-s);
+}
+
+.paragraphs-bundles.pb-sl-grid--bento {
+  .pb-image__inner {
+    position: relative;
+    overflow: clip;
+    transition: border-color var(--pb-sl-fast) var(--pb-sl-ease);
+  }
+
+  .pb-image__wrapper,
+  img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  img {
+    transition: scale var(--pb-sl-slow) var(--pb-sl-ease);
+  }
+
+  .pb-image__inner > .pb-content__title {
+    position: absolute;
+    z-index: 3;
+    margin: 0;
+    padding: var(--apex-space-xs) var(--apex-space-s);
+    text-align: start;
+    pointer-events: none;
+    color: var(--r-heading);
+    background: color-mix(in sRGB, var(--r-background) 92%, transparent) !important;
+    font-size: var(--apex-text-base);
+    font-weight: var(--apex-font-bold, 700);
+    inset-inline: 0;
+    inset-block-end: 0;
+  }
+
+  .pb-image__desc {
+    padding: var(--apex-space-xs) var(--apex-space-s);
+  }
+
+  .pb-image__inner a.pb-ui-link::after {
+    position: absolute;
+    z-index: 2;
+    content: "";
+    inset: 0;
+  }
+
+  .pb-image__inner:has(a[href]):hover {
+    border-color: var(--r-link);
+  }
+
+  .pb-image__inner:has(a[href]):hover img {
+    scale: 1.03;
+  }
+
+  .pb-image__inner:has(a[href]):hover > .pb-content__title {
+    text-decoration: underline;
+  }
+
+  .pb-image__inner:has(a:focus-visible) {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+
+  .pb-image__inner a:focus-visible {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-grid--bento .pb-image__inner:has(a[href]):hover img {
+    scale: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid--bento .pb-image__inner:has(a:focus-visible) {
+  border-color: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl-grid--bento .pb-image__inner:has(a:focus-visible) > .pb-content__title {
+  text-decoration: underline;
+}

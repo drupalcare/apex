@@ -1,0 +1,137 @@
+.paragraphs-bundles.pb-sl-parallax--essay {
+  counter-reset: pb-sl-essay;
+  background: var(--pb-sl-ground-bg, var(--r-background));
+  padding-block: var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl-parallax--essay .pb-parallax__inner > .pb-content__title {
+  margin: 0 auto;
+  padding: var(--apex-space-xl) var(--apex-space-m) var(--apex-space-xl);
+  text-align: center;
+  letter-spacing: var(--apex-tracking-tight);
+  text-wrap: balance;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-md);
+  font-weight: var(--apex-font-medium);
+  line-height: var(--pb-sl-leading-tight);
+  max-inline-size: 18ch;
+}
+
+.paragraphs-bundles.pb-sl-parallax--essay .pb-parallax__inner > .pb-content__title::after {
+  display: block;
+  margin: var(--apex-space-m) auto 0;
+  content: "";
+  inline-size: var(--pb-sl-size-120);
+  block-size: var(--pb-px4);
+  border-block: var(--apex-border-thin) solid var(--r-heading);
+}
+
+.pb-sl-parallax--essay .pb-parallax-section {
+  counter-increment: pb-sl-essay;
+}
+
+.pb-sl-parallax--essay .pb-parallax__text {
+  padding: var(--apex-space-3xl) var(--apex-space-xl);
+}
+
+.pb-sl-parallax--essay .pb-parallax__text > .pb-content__full {
+  --pb-sl-parallax-ink: var(--r-text);
+
+  padding: var(--apex-space-xl) var(--apex-space-xl);
+  text-align: start;
+  color: var(--r-text);
+  border: var(--apex-border-thin) solid var(--r-heading);
+  border-radius: 0;
+  outline: var(--apex-border-thin) solid var(--r-heading);
+  outline-offset: -8px;
+  background: var(--r-background);
+}
+
+.pb-sl-parallax--essay .pb-parallax__text > .pb-content__full > :where(:not(.pb-content__title, .pb-content__kicker, .pb-content__lede)),
+.pb-sl-parallax--essay .pb-parallax__text > .pb-content__full > :where(.pb-content__title, .pb-content__kicker, .pb-content__lede) > * {
+  max-inline-size: 36rem;
+}
+
+.pb-sl-parallax--essay .pb-parallax__text > .pb-content__full::before {
+  display: block;
+  margin-block-end: calc(var(--apex-space-3xs) * 0.5);
+  content: counter(pb-sl-essay, upper-roman) ".";
+  color: var(--r-link);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-lg);
+}
+
+.paragraphs-bundles.pb-sl-parallax--essay blockquote {
+  --pb-sl-parallax-ink: var(--r-heading);
+
+  margin: 0;
+  padding: 0;
+  text-wrap: balance;
+  color: var(--r-heading);
+  border: 0;
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-normal);
+  font-style: normal;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+}
+
+.pb-sl-parallax--essay blockquote::before {
+  display: block;
+  margin-block-end: calc(var(--apex-space-3xs) * 0.5);
+  content: "\201C" / "";
+  color: var(--r-link);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-md);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--apex-leading-none);
+  block-size: 1.75rem;
+}
+
+.pb-sl-parallax--essay .pb-parallax__text p:not(:first-child) {
+  display: flex;
+  align-items: center;
+  margin: var(--apex-space-s) 0 0;
+  padding-block-start: var(--apex-space-xs);
+  border-block-start: var(--apex-border-thin) solid var(--r-border);
+  font-size: var(--apex-text-xs);
+  font-style: italic;
+  gap: var(--apex-space-2xs);
+}
+
+.pb-sl-parallax--essay .pb-parallax__text p:not(:first-child)::before {
+  flex: none;
+  content: "";
+  background: var(--r-link);
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-location-on) center / contain no-repeat;
+}
+
+.pb-sl-parallax--essay .pb-parallax__text p:nth-child(n + 3)::before {
+  mask-image: var(--pb-sl-icon-photo-camera);
+}
+
+.pb-sl-parallax--essay .pb-parallax__text p:first-child {
+  margin: 0;
+  font-size: var(--apex-text-lg);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+}
+
+.pb-sl-parallax--essay .pb-parallax__text p:first-child::first-letter {
+  /* stylelint-disable-next-line property-disallowed-list -- drop cap: ::first-letter needs float. */
+  float: inline-start;
+  padding: var(--apex-space-3xs) var(--apex-space-2xs) 0 0;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: 3.4em;
+  line-height: var(--pb-sl-leading-display);
+}
+
+@media (forced-colors: active) {
+  .pb-sl-parallax--essay .pb-parallax__text p:not(:first-child)::before,
+  .pb-sl-parallax--essay .pb-parallax__text p:nth-child(n + 3)::before {
+    background-color: CanvasText;
+  }
+}

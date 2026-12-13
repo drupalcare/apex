@@ -1,0 +1,22 @@
+.paragraphs-bundles.pb-sl-hero--centered .pb-hero__text-inner {
+  gap: var(--apex-space-s, var(--pb-sl-gap));
+  text-align: center;
+}
+
+.paragraphs-bundles.pb-sl-hero--centered .pb-hero__text-inner p {
+  margin-inline: auto;
+}
+
+/* A list keeps its lines at their bullets; the list itself is centered. */
+.paragraphs-bundles.pb-sl-hero--centered .pb-hero__text-inner :is(ul, ol) {
+  inline-size: fit-content;
+  margin-inline: auto;
+  text-align: start;
+}
+
+/* h800 is the Hero Bundle's default height, not a choice: a centered line of text needs a band, not a screen. */
+@media (min-width: 48rem) {
+  .paragraphs-bundles.pb-sl-hero--centered.pb-hero.pb-hero--h800:not(:has(.pb-hero__text-inner :is(ul, ol))) .pb-u-image-full img {
+    block-size: clamp(20rem, 32vw, 30rem);
+  }
+}

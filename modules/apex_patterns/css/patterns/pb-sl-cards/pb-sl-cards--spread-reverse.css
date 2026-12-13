@@ -1,0 +1,7 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--spread-reverse .pb-card-two-columns > .pb-card-two-columns__left {
+  align-self: center;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--spread-reverse .pb-card-two-columns__left .paragraphs-bundles.pb-card-text-section {
+  justify-content: center;
+}

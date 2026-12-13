@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-hero .pb-hero__text-inner :is(a, .button, .btn, .pb-ui-btn) {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-hero {
+    --pb-bg: Canvas;
+    --pb-tx: CanvasText;
+    --pb-lk: LinkText;
+    --pb-lk-h: LinkText;
+  }
+}

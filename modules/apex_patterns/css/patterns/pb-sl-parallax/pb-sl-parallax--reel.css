@@ -1,0 +1,168 @@
+.paragraphs-bundles.pb-sl-parallax--reel {
+  counter-reset: pb-sl-reel;
+  background: var(--pb-sl-ground-bg, var(--r-form-background));
+  padding-block: var(--apex-space-m) var(--apex-space-xl);
+}
+
+.paragraphs-bundles.pb-sl-parallax--reel .pb-parallax__inner > .pb-content__title {
+  margin: 0 var(--apex-space-l);
+  padding: var(--apex-space-xl) 0 var(--apex-space-l);
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-sm);
+  font-weight: var(--apex-font-extrabold);
+  line-height: var(--pb-sl-leading-tight);
+  max-inline-size: none;
+  inline-size: auto;
+}
+
+.pb-sl-parallax--reel .pb-parallax-section {
+  margin: 0 var(--apex-space-l) var(--apex-space-m);
+  counter-increment: pb-sl-reel;
+}
+
+.pb-sl-parallax--reel .pb-parallax-section > .pb-ui-inner {
+  border-radius: clamp(var(--pb-px16), 2vw, var(--pb-px28));
+  box-shadow: inset 0 0 0 var(--pb-px1) color-mix(in sRGB, var(--r-heading) 14%, transparent);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text {
+  padding: var(--apex-space-xl);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text > .pb-content__full {
+  --pb-sl-parallax-ink: var(--r-background);
+
+  padding: var(--apex-space-l) var(--apex-space-l);
+  text-align: start;
+  color: var(--r-background);
+  border-radius: var(--pb-sl-radius-panel);
+  background: var(--r-heading);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text > .pb-content__full::before {
+  display: inline-block;
+  margin-block-end: var(--apex-space-s);
+  padding-block-end: var(--apex-space-xs);
+  content: counter(pb-sl-reel, decimal-leading-zero) / "";
+  transition: background-size var(--pb-sl-duration-900) var(--pb-sl-ease) var(--pb-sl-fast);
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-background);
+  background: linear-gradient(var(--r-link), var(--r-link)) left bottom / 0 var(--pb-px3) no-repeat;
+  font-family: var(--apex-font-mono);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-display);
+}
+
+.pb-sl-parallax--reel .pb-ui-inner.pb-is-visible .pb-parallax__text > .pb-content__full::before {
+  background-size: 100% var(--pb-px3);
+}
+
+.paragraphs-bundles.pb-sl-parallax--reel .pb-parallax__text h3 {
+  margin: 0;
+  letter-spacing: var(--apex-tracking-tight);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-parallax--reel .pb-parallax__text h3 + p {
+  --pb-sl-parallax-ink: color-mix(in sRGB, var(--r-background) 82%, var(--r-heading));
+
+  margin: var(--apex-space-3xs) 0 0;
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  font-family: var(--apex-font-mono);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-bold);
+}
+
+.paragraphs-bundles.pb-sl-parallax--reel.pb-parallax .pb-parallax__text :is(p, h2, h3, .pb-content__title) {
+  margin-inline: 0;
+}
+
+.pb-sl-parallax--reel .pb-parallax__text p {
+  max-inline-size: 46ch;
+  margin: calc(var(--apex-space-3xs) * 1.5) 0 0;
+  font-size: var(--apex-text-base);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a {
+  display: inline-flex;
+  align-items: center;
+  transition: text-decoration-thickness var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
+  text-decoration-thickness: var(--pb-px1);
+  text-underline-offset: var(--pb-px5);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a::after {
+  flex: none;
+  content: "";
+  transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+  background: currentColor;
+  inline-size: var(--pb-px20);
+  block-size: var(--pb-px20);
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
+}
+
+.pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible) {
+  text-decoration-thickness: var(--pb-px2);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a:is(:hover, :focus-visible)::after {
+  translate: var(--pb-px4) 0;
+}
+
+.pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-background);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text .field--name-pb-content-link {
+  margin-block-start: calc(var(--apex-space-3xs) * 1.5);
+}
+
+.pb-sl-parallax--reel .pb-parallax__text .field--name-pb-content-link a {
+  color: var(--r-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a,
+  .pb-sl-parallax--reel .pb-parallax__text :is(p, .field--name-pb-content-link) a::after,
+  .pb-sl-parallax--reel .pb-parallax__text > .pb-content__full::before {
+    transition: none;
+  }
+
+  .pb-sl-parallax--reel .pb-parallax__text > .pb-content__full::before {
+    background-size: 100% var(--pb-px3);
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Reel: the faint inset edge of the section frame goes to full ink. */
+  .pb-sl-parallax--reel .pb-parallax-section > .pb-ui-inner {
+    box-shadow: inset 0 0 0 var(--apex-border-medium) var(--r-heading);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+/* Essay and depth panels already have a border, which the browser keeps. The
+   reel panel is a plain fill and the reel frame an inset shadow, so both get
+   an outline; the four mask icons are repainted in system colors. */
+@media (forced-colors: active) {
+  .pb-sl-parallax--reel .pb-parallax__text > .pb-content__full,
+  .pb-sl-parallax--reel .pb-parallax-section > .pb-ui-inner {
+    outline: var(--apex-border-thin, 1px) solid CanvasText;
+    outline-offset: calc(-1 * var(--apex-border-thin, 1px));
+  }
+}

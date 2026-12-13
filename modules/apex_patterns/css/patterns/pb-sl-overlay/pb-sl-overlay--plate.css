@@ -1,0 +1,94 @@
+.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay,
+.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+  --pb-bg: color-mix(in sRGB, var(--r-background) 94%, transparent);
+  --pb-br: var(--r-heading);
+  --pb-tx: var(--r-heading);
+}
+
+.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+  border: 0;
+  background: var(--r-background);
+  box-shadow:
+    0 0 0 var(--apex-border-thin) var(--r-border),
+    0 calc(var(--apex-shadow-sm-y) * 2) 0 var(--apex-border-thin) var(--r-border),
+    0 calc(var(--apex-shadow-lg-y) * 1.5) calc(var(--apex-shadow-lg-blur) * 2) color-mix(in sRGB, var(--pb-sl-shadow-ink) 8%, transparent);
+}
+
+.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-image__wrapper img {
+  transition: filter var(--pb-sl-slow) var(--pb-sl-ease);
+  object-fit: cover;
+  filter: grayscale(0.55) contrast(1.02);
+  aspect-ratio: 3 / 4;
+}
+
+.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:is(:hover, :focus-within) img {
+  filter: none;
+}
+
+.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay.pb-image-overlay--title .pb-image-overlay__inner .pb-overlay__title {
+  text-align: start;
+  text-wrap: balance;
+  color: var(--pb-tx, var(--r-heading));
+  border-block-start: var(--apex-border-thin, 1px) solid var(--pb-br, var(--r-heading));
+  background-color: var(--pb-bg, color-mix(in srgb, var(--r-background) 94%, transparent)) !important;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-normal);
+  font-style: italic;
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+  max-inline-size: none;
+}
+
+.pb-sl-overlay.pb-sl-overlay--plate {
+  counter-reset: plate;
+}
+
+.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay {
+  counter-increment: plate;
+}
+
+.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-overlay__title::before {
+  display: block;
+  content: counter(plate, upper-roman) / "";
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--r-text);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  font-style: normal;
+  line-height: var(--apex-leading-none);
+  margin-block: var(--apex-space-3xs);
+}
+
+.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay a.pb-ui-link:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: calc(-1 * var(--apex-border-thick, 3px));
+}
+
+@media (hover: none) {
+  .pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-overlay__title {
+    opacity: 1 !important;
+  }
+
+  .pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-image__wrapper img {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-image__wrapper img {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* The title plate reads --pb-bg: use the solid form of each variant's own
+     color, so the text keeps the pairing it was designed with. */
+  .pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+    --pb-bg: var(--r-background);
+  }
+}

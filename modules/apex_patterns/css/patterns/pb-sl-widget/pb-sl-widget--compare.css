@@ -1,0 +1,4 @@
+.paragraph.pb-sl-widget--compare .apex-wg-compare__arrow {
+  inline-size: var(--apex-text-xl);
+  block-size: var(--apex-text-xl);
+}

@@ -1,0 +1,3 @@
+.paragraphs-bundles.pb-sl-text--table :is(th, td) {
+  transition: background-color var(--pb-sl-fast) var(--pb-sl-ease);
+}

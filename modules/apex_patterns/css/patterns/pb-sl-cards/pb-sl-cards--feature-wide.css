@@ -1,0 +1,11 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--feature-wide .pb-card-two-columns {
+  align-items: stretch;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--feature-wide .pb-card-text-section {
+  --pb-sl-card-inset: inset 0 var(--pb-px4) 0 0 var(--pb-sl-card-mark);
+
+  border-block-start-color: var(--pb-sl-card-mark);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}

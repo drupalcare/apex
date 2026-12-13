@@ -1,0 +1,201 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora {
+  --pb-sl-card-border: 0;
+  --pb-sl-card-bg: transparent;
+  --pb-sl-card-radius: 0;
+  --pb-sl-card-shadow-hover: 0 0 0 0 transparent;
+
+  color: var(--pb-sl-ground-ink, var(--r-text));
+  background: radial-gradient(60% 70% at 85% 10%, color-mix(in sRGB, var(--pb-sl-ground-button-bg, var(--r-button-background)) 26%, var(--pb-sl-ground-bg, var(--r-background))), transparent 70%), radial-gradient(55% 65% at 10% 95%, color-mix(in sRGB, var(--pb-sl-ground-button-bg-hover, var(--r-link)) 16%, var(--pb-sl-ground-bg, var(--r-background))), transparent 70%), var(--pb-sl-ground-bg, var(--r-background));
+  padding-block: var(--apex-space-3xl);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-two-columns {
+  align-items: center;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-image-section .pb-card-image-section__inner > .pb-card__image img {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--pb-sl-size-200) var(--pb-sl-size-200) var(--pb-px24) var(--pb-px24);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner {
+  gap: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-lg);
+  font-weight: var(--apex-font-normal);
+  line-height: var(--pb-sl-leading-tight);
+  margin-block: 0 var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-content__title .field--name-pb-content-title {
+  display: inline;
+  padding: 0 0.12em;
+  color: var(--r-heading);
+  background: var(--r-background);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the -webkit- prefix. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body {
+  font-size: var(--apex-text-lg);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xs) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body p {
+  max-inline-size: 34rem;
+  margin: 0 0 var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child {
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--apex-space-2xs) 0 var(--apex-space-m);
+  text-decoration: none;
+  color: var(--r-background);
+  border-radius: var(--apex-radius-full);
+  background: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-s);
+  min-block-size: var(--pb-sl-target-size-lg);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a::after {
+  content: "";
+  transition: transform var(--pb-sl-fast) var(--pb-sl-ease);
+  background: var(--r-button-background);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  mask: var(--pb-sl-icon-arrow-forward) center / 1.4rem no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a:is(:hover, :focus-visible) {
+  color: var(--r-button-text-hover);
+  background: var(--r-button-background-hover);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a:hover::after {
+  transform: translateX(var(--pb-px3));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .field--name-pb-content-body a:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section a::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  font-weight: var(--apex-font-light);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body p {
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action {
+  margin: var(--apex-space-l) 0 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--r-background);
+  border: 0;
+  border-radius: var(--apex-radius-full);
+  background: var(--r-heading);
+  box-shadow: none;
+  font-weight: var(--apex-font-semibold);
+  gap: var(--apex-space-s);
+  min-block-size: var(--pb-sl-target-size-lg);
+  padding-block: 0;
+  padding-inline: var(--apex-space-m) var(--apex-space-2xs);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button::after {
+  content: "";
+  transition: transform var(--pb-sl-fast) var(--pb-sl-ease);
+  background: var(--r-button-background);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  mask: var(--pb-sl-icon-arrow-forward) center / 1.4rem no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:is(:hover, :focus-visible) {
+  color: var(--r-button-text-hover);
+  background: var(--r-button-background-hover);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:hover::after {
+  transform: translateX(var(--pb-px3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:dir(rtl)::after {
+  transform: scaleX(-1);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:dir(rtl):hover::after {
+  transform: scaleX(-1) translateX(var(--pb-px3));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner > :is(.field--name-pb-content-body, .pb-card-text-section__action) {
+    padding-inline-start: var(--apex-space-2xl);
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a:focus-visible::after,
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:focus-visible::after {
+  transform: translateX(var(--pb-px3));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-content__title .field--name-pb-content-title {
+  padding: 0;
+  background: none;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a:is(:hover, :focus-visible)::after,
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:is(:hover, :focus-visible)::after {
+  background: currentColor;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section {
+  overflow: visible;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  padding-block-start: 0.06em;
+  line-height: var(--pb-sl-leading-snug);
+  overflow-wrap: break-word;
+}
+
+@media print {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--aurora {
+    background: none;
+  }
+}

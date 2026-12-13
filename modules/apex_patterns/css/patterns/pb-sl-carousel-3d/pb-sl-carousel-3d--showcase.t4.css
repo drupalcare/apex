@@ -1,0 +1,22 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d.pb-sl-carousel-3d--showcase.pb-3d-carousel--coverflow {
+  --pb-sl-photo-scrim: color-mix(in sRGB, var(--r-background) 94%, transparent);
+  --pb-sl-photo-ink: color-mix(in oklab, var(--r-heading) 70%, var(--r-text));
+  --pb-sl-c3d-caption-size: var(--apex-text-2xl);
+  --pb-sl-c3d-inset: var(--pb-px32);
+  --pb-sl-c3d-pad-block: var(--pb-px16);
+  --pb-sl-c3d-pad-inline: var(--pb-px20);
+
+  text-align: center;
+  color: var(--r-text);
+  background-color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next) {
+  color: var(--r-heading);
+  background-color: transparent;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--showcase .pb-3d-carousel__options-inner :is(.pb-nav__play, .pb-nav__pause) {
+  color: var(--r-background);
+  background-color: var(--r-heading);
+}

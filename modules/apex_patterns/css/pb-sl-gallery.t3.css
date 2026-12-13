@@ -1,0 +1,27 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-gallery:is(.pb-sl-gallery--glide, .pb-sl-gallery--mosaic) .pb-image-grid-section img,
+  .paragraphs-bundles.pb-sl-gallery.pb-sl-gallery--glide .pb-image-grid__title .pb-content__title,
+  .paragraphs-bundles.pb-sl-gallery.pb-sl-gallery--glide .pb-image-grid__title .pb-content__title::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-gallery:is(.pb-sl-gallery--sheet, .pb-sl-gallery--glide, .pb-sl-gallery--mosaic) .pb-image-grid-section .pb-grid__expand {
+  inset: auto;
+  z-index: 1003;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* The lightbox is already hidden by paragraphs_bundles with !important. */
+@media print {
+  .paragraphs-bundles.pb-sl-gallery.pb-sl-gallery.pb-sl-gallery.pb-sl-gallery.pb-image-grid .pb-image-grid-section,
+  .paragraphs-bundles.pb-sl-gallery.pb-sl-gallery.pb-sl-gallery.pb-sl-gallery.pb-image-grid .pb-image-grid-section::before,
+  .paragraphs-bundles.pb-sl-gallery.pb-sl-gallery.pb-sl-gallery.pb-sl-gallery.pb-image-grid .pb-image-grid__title .pb-content__title {
+    box-shadow: none;
+  }
+}

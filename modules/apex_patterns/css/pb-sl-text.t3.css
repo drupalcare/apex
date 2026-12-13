@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-text--intro .field--name-pb-content-link a,
+  .paragraphs-bundles.pb-sl-text--intro .field--name-pb-content-link a::after,
+  .paragraphs-bundles:is(.pb-sl-text--table, .pb-sl-text--list, .pb-sl-text--lede) .field--name-pb-content-body a,
+  .paragraphs-bundles.pb-sl-text--inset .field--name-pb-content-body a {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-text--intro .field--name-pb-content-link a::after,
+  .paragraphs-bundles.pb-sl-text--essay .field--name-pb-content-link a::after,
+  .paragraphs-bundles.pb-sl-text--brief .field--name-pb-content-link a::after,
+  .paragraphs-bundles.pb-sl-text--manifesto .field--name-pb-content-link a::after {
+    background-color: LinkText;
+  }
+}

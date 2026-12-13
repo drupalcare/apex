@@ -1,0 +1,52 @@
+.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__header,
+.paragraphs-bundles.pb-sl-grid--stats .pb-icon__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--apex-space-2xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-grid--bento img,
+  .paragraphs-bundles.pb-sl-grid--bento .pb-image__inner,
+  .paragraphs-bundles.pb-sl-grid--flip .pb-3d-flip-box__scene {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--intro + .paragraphs-bundles.pb-sl.pb-sl-grid.pb-sl-grid--matrix.pb-grid {
+  padding-block-start: var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl-grid--bento .pb-image__inner,
+.paragraphs-bundles.pb-sl-grid--media-cards .pb-image__inner {
+  transition:
+    border-color var(--pb-sl-fast) var(--pb-sl-ease),
+    box-shadow var(--pb-sl-slow) var(--pb-sl-ease),
+    translate var(--pb-sl-slow) var(--pb-sl-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-grid--text-cards .pb-simple__inner a,
+  .paragraphs-bundles.pb-sl-grid--entries .pb-grid__wrapper a,
+  .paragraphs-bundles.pb-sl-grid--bento .pb-image__inner,
+  .paragraphs-bundles.pb-sl-grid--media-cards .pb-image__inner {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid:is(.pb-sl-grid--text-cards, .pb-sl-grid--project-cards, .pb-sl-grid--icon-cards, .pb-sl-grid--entries, .pb-sl-grid--quotes, .pb-sl-grid--media-cards, .pb-sl-grid--featured) .pb-grid__wrapper {
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--index.pb-grid .pb-grid__wrapper > .paragraph,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--matrix.pb-grid .pb-grid__wrapper > .paragraph {
+    border-color: currentColor;
+  }
+}

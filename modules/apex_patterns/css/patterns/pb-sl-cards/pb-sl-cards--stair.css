@@ -1,0 +1,173 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair {
+  --pb-sl-card-border: 0;
+  --pb-sl-card-bg: transparent;
+  --pb-sl-card-radius: 0;
+  --pb-sl-card-shadow-hover: 0 0 0 0 transparent;
+
+  color: var(--r-text);
+  background-color: color-mix(in sRGB, var(--r-background) 99%, var(--r-heading));
+  padding-block: var(--apex-space-3xl);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair > .pb-ui-inner > .pb-content__full > .pb-content__title {
+  text-align: start;
+  letter-spacing: var(--pb-sl-tracking-display);
+  text-transform: uppercase;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-display-md);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-display);
+  margin-block: 0 var(--apex-space-xl);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair.pb-layout .pb-three-columns {
+  align-items: start;
+  gap: var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair :is(.pb-col-middle, .pb-col-right) .pb-card-image-section {
+  padding-block-start: var(--apex-space-m);
+  background-image: linear-gradient(var(--r-heading), var(--r-heading));
+  background-repeat: no-repeat;
+  background-position: 0 var(--pb-px16);
+  background-size: 100% var(--pb-px6);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-three-columns .paragraphs-bundles.pb-card-image-section {
+  flex-grow: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section {
+  border-block-start: var(--pb-px6) solid var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section.pb-card .pb-card-image-section__inner {
+  padding-block-start: var(--apex-space-s);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section .pb-card-image-section__inner > .pb-card__image img {
+  transition: border-radius var(--pb-sl-duration-450) var(--pb-sl-ctl-ease);
+  object-position: 50% 100%;
+  border-radius: 0 0 var(--pb-px48);
+  aspect-ratio: 1;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair :is(.pb-col-left, .pb-col-middle, .pb-col-right):is(:hover, :focus-within) .pb-card__image img {
+  border-radius: 0 0 0 var(--pb-px48);
+}
+
+/* The column is the card (image over text, no gap), so its halves keep still on hover: the shared card lift (pb-sl-base.css) would split the column and open a seam under the pointer. */
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair :is(.pb-col-left, .pb-col-middle, .pb-col-right) :is(.pb-card-text-section, .pb-card-image-section):has(a[href]):is(:hover, :focus-within) {
+  translate: none;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section .pb-card-text-section__inner {
+  justify-content: flex-start;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section a.pb-ui-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--apex-space-s);
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section a.pb-ui-link::after {
+  flex: none;
+  margin: calc((1lh - 1.75rem) / 2) 0 0;
+  content: "";
+  transition: transform var(--pb-sl-fast) var(--pb-sl-ease);
+  background: var(--r-link);
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  mask: var(--pb-sl-icon-north-east) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section a.pb-ui-link:is(:hover, :focus-visible)::after {
+  transform: translate(var(--pb-px3), -3px);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body {
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body p {
+  margin: 0;
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair :is(.pb-col-middle, .pb-col-right) .pb-card-image-section {
+    padding-block-start: 0;
+    background-image: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section.pb-card .pb-card-image-section__inner > .pb-card__image .pb-card__image-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--apex-space-s);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section.pb-card .pb-card-image-section__inner > .pb-card__image .pb-card__image-title .field--name-pb-content-title {
+  padding: var(--apex-space-m) 0 0;
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section.pb-card .pb-card__image-title :is(h2, h3, .pb-content__title) {
+  letter-spacing: var(--apex-tracking-tight);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section.pb-card .pb-card-image-section__inner > .pb-card__image .pb-card__image-title::after {
+  flex: none;
+  margin-block-start: var(--apex-space-m);
+  content: "";
+  transition: transform var(--pb-sl-fast) var(--pb-sl-ease);
+  background: var(--r-link);
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  mask: var(--pb-sl-icon-north-east) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section:is(:hover, :focus-within) .pb-card__image-title::after {
+  transform: translate(var(--pb-px3), -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section .pb-card-image-section__inner > .pb-card__image img,
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-image-section.pb-card .pb-card-image-section__inner > .pb-card__image .pb-card__image-title::after,
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section a.pb-ui-link::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card__image-title :is(h2, h3, .pb-content__title) {
+  letter-spacing: var(--apex-tracking-tight);
+  font-size: var(--apex-text-xl);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card__image img,
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card__image-title::after,
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair .pb-card-text-section a::after {
+    transition: none;
+  }
+}

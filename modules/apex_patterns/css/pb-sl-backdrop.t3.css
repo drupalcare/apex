@@ -1,0 +1,28 @@
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage::after,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread::before,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::before,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-backdrop::before,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour::before {
+    background: var(--r-heading);
+  }
+
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--longread .pb-simple__inner > .pb-content__full > .field--name-pb-content-link,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--contour .field--name-pb-content-body > ul > li + li,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .pb-simple__inner > .pb-content__full > .field--name-pb-content-link-secondary a,
+  .paragraphs-bundles.pb-sl-backdrop.pb-sl-backdrop--stage .field--name-pb-content-body > ul > li {
+    border-color: currentColor;
+  }
+}

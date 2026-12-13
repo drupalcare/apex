@@ -1,0 +1,175 @@
+/**
+ * @file
+ * pb-sl-text -- the text family (pbp.simple.intro).
+ */
+
+/* cspell:ignore opsz */
+
+.paragraphs-bundles.pb-sl-text--intro .pb-content__full {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--apex-space-xs);
+}
+
+.paragraphs-bundles.pb-sl-text--intro .pb-content__full > .field--name-pb-content-body:has(> .eyebrow:first-child) {
+  display: contents;
+
+  > * {
+    max-inline-size: 65ch;
+    margin-block: 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--intro .pb-content__full .eyebrow {
+  order: -1;
+  color: var(--pb-sl-ground-eyebrow, color-mix(in srgb, var(--r-button-background) 60%, var(--r-heading)));
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.paragraphs-bundles.pb-sl-text--intro :is(h2, h3, .pb-content__title) {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-text--intro .field--name-pb-content-body {
+  display: flex;
+  flex-direction: column;
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  row-gap: var(--apex-space-xs);
+  max-inline-size: 65ch;
+
+  > * {
+    margin-block: 0;
+  }
+
+  > p:first-child,
+  > .eyebrow:first-child + p {
+    font-size: var(--apex-text-lg);
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--intro .field--name-pb-content-link a {
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  color: var(--r-link);
+  font-weight: var(--apex-font-semibold, 600);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--pb-px32);
+  text-underline-offset: var(--pb-px4);
+
+  &::after {
+    content: "";
+    transition: translate var(--pb-sl-fast) var(--pb-sl-ease);
+    background-color: currentColor;
+    inline-size: var(--apex-text-lg);
+    block-size: var(--apex-text-lg);
+    mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
+  }
+
+  &:is(:hover, :focus-visible)::after {
+    translate: var(--pb-px3) 0;
+  }
+
+  &:hover {
+    color: var(--r-link-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--intro :is(.pb-simple__inner, .pb-content__full, .field--name-pb-content-body) {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-text--intro:not([class*="pb-sl-ground--"]):has(.field--name-pb-content-body) {
+  margin-block-end: var(--apex-space-l);
+  padding-block-start: var(--pb-sl-card-pad);
+}
+
+.node--type-pb-content > .node__content > .paragraphs-bundles.pb-sl.pb-sl-text--intro:not([class*="pb-sl-ground--"]):has(.field--name-pb-content-body) .pb-content__full > :where(:not(.pb-content__title, .pb-content__kicker, .pb-content__lede)),
+.node--type-pb-content > .node__content > .paragraphs-bundles.pb-sl.pb-sl-text--intro:not([class*="pb-sl-ground--"]):has(.field--name-pb-content-body) .pb-content__full > :where(.pb-content__title, .pb-content__kicker, .pb-content__lede) > * {
+  padding-inline: var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-text--intro:not([class*="pb-sl-ground--"]):has(.field--name-pb-content-body) dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--apex-space-l);
+  margin-block: var(--apex-space-xs) 0;
+
+  dt,
+  dd {
+    margin: 0;
+    padding-block: var(--apex-space-xs);
+    border-block-start: var(--apex-border-thin, 1px) solid var(--r-border);
+  }
+
+  dt {
+    font-weight: var(--apex-font-semibold, 600);
+  }
+
+  dt:first-of-type,
+  dt:first-of-type + dd {
+    border-block-start: 0;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-text--intro:not([class*="pb-sl-ground--"]):has(.field--name-pb-content-body) dl {
+    grid-template-columns: 1fr;
+  }
+
+  .paragraphs-bundles.pb-sl-text--intro:not([class*="pb-sl-ground--"]):has(.field--name-pb-content-body) dd {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--intro[class*="pb-sl-ground--"] {
+  :is(h2, h3, .pb-content__title) {
+    color: var(--pb-sl-ground-heading, var(--r-heading));
+  }
+
+  .field--name-pb-content-body {
+    color: var(--pb-sl-ground-ink, var(--r-text));
+  }
+
+  .field--name-pb-content-link a {
+    color: var(--pb-sl-ground-link, var(--r-link));
+
+    &:hover {
+      color: var(--pb-sl-ground-link-hover, var(--r-link-hover));
+    }
+  }
+}
+
+.paragraphs-bundles.pb-sl-text--intro:not([class*="pb-sl-ground--"], .page-node-type-pb-content .paragraphs-bundles):has(.field--name-pb-content-body) .pb-content__full > .field--name-pb-content-body:has(> .eyebrow:first-child) > * {
+  max-inline-size: var(--pb-sl-measure);
+}
+
+.node--type-pb-content > .node__content > .paragraphs-bundles.pb-sl.pb-sl-text--intro:not([class*="pb-sl-ground--"], .page-node-type-pb-content .paragraphs-bundles):has(.field--name-pb-content-body) .pb-content__full > :where(:not(.pb-content__title, .pb-content__kicker, .pb-content__lede)),
+.node--type-pb-content > .node__content > .paragraphs-bundles.pb-sl.pb-sl-text--intro:not([class*="pb-sl-ground--"], .page-node-type-pb-content .paragraphs-bundles):has(.field--name-pb-content-body) .pb-content__full > :where(.pb-content__title, .pb-content__kicker, .pb-content__lede) > * {
+  max-inline-size: calc(var(--pb-sl-measure) + 2 * var(--apex-space-l));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-text--intro:not([class*="pb-sl-ground--"], .page-node-type-pb-content .paragraphs-bundles):has(.field--name-pb-content-body) {
+  padding-block-start: calc(var(--pb-sl-card-pad) + var(--apex-border-thin, 1px));
+}
+
+.page-node-type-pb-content .paragraphs-bundles.pb-sl-text--intro .field--name-pb-content-body,
+.page-node-type-pb-content .paragraphs-bundles.pb-sl-text--intro .pb-content__full > .field--name-pb-content-body:has(> .eyebrow:first-child) > * {
+  max-inline-size: none;
+}

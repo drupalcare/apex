@@ -1,0 +1,157 @@
+.paragraphs-bundles.pb-sl-text--manifesto {
+  --apex-patterns-mf-mono: var(--apex-font-mono);
+  --apex-patterns-mf-forward: var(--pb-sl-icon-arrow-forward);
+  --pb-sl-band: var(--apex-space-2xl);
+
+  .pb-content__full {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pb-content__title {
+    letter-spacing: var(--pb-sl-tracking-display);
+    text-wrap: balance;
+    color: var(--r-heading);
+    font-size: var(--apex-display-2xl);
+    font-weight: var(--pb-sl-font-heavy);
+    line-height: var(--pb-sl-leading-display);
+    margin-block: 0;
+  }
+
+  .pb-content__title--align-right {
+    justify-self: end;
+    text-align: end;
+  }
+
+  .pb-content__title--align-center {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .field--name-pb-content-body {
+    justify-self: end;
+    margin-block-start: var(--apex-space-xl);
+    padding-block-start: var(--apex-space-m);
+    color: var(--r-text);
+    border-block-start: var(--apex-border-thin) solid var(--r-heading);
+    font-size: var(--apex-text-lg);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xs) / var(--apex-leading-base));
+    inline-size: min(100%, 28rem);
+  }
+
+  .field--name-pb-content-body p {
+    margin: 0 0 0.75em;
+  }
+
+  .field--name-pb-content-body code {
+    font-family: var(--apex-patterns-mf-mono);
+    font-size: 0.9em;
+  }
+
+  .field--name-pb-content-link {
+    justify-self: end;
+    inline-size: min(100%, 28rem);
+    margin-block-start: var(--apex-space-s);
+  }
+
+  .pb-content__full:has(.pb-content__title--align-right) :is(.field--name-pb-content-body, .field--name-pb-content-link) {
+    justify-self: start;
+  }
+
+  .pb-content__full:has(.pb-content__title--align-center) :is(.field--name-pb-content-body, .field--name-pb-content-link) {
+    justify-self: center;
+  }
+
+  .field--name-pb-content-link a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    letter-spacing: var(--pb-sl-tracking-snug);
+    color: var(--r-heading);
+    font-size: var(--apex-text-base);
+    font-weight: var(--apex-font-semibold, 600);
+    line-height: var(--apex-body-line-height);
+    gap: var(--apex-space-s);
+    min-block-size: var(--pb-sl-size-56);
+  }
+
+  .field--name-pb-content-link a::before {
+    flex: none;
+    order: 2;
+    content: "";
+    transition:
+      rotate var(--pb-sl-duration-900) cubic-bezier(0.3, 0, 0.2, 1),
+      outline-offset var(--pb-sl-slow) var(--pb-sl-ease);
+    border-radius: 50%;
+    outline: var(--apex-border-thin) dashed color-mix(in sRGB, var(--r-button-background) 70%, var(--r-background));
+    outline-offset: var(--pb-px6);
+    background: var(--r-button-background);
+    inline-size: var(--pb-sl-size-56);
+    block-size: var(--pb-sl-size-56);
+  }
+
+  .field--name-pb-content-link a::after {
+    flex: none;
+    order: 3;
+    margin-inline-start: calc(-1rem - var(--pb-px28) - 0.7rem);
+    content: "";
+    background: var(--r-button-text);
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    mask: var(--apex-patterns-mf-forward) center / contain no-repeat;
+  }
+
+  .field--name-pb-content-link a:hover::before,
+  .field--name-pb-content-link a:focus-visible::before {
+    rotate: 180deg;
+    outline-offset: var(--pb-sl-size-9);
+  }
+
+  .field--name-pb-content-link a:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--pb-px5);
+  }
+
+  .field--name-pb-content-link a:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+
+  .field--name-pb-content-link a:dir(rtl)::after {
+    scale: -1 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .paragraphs-bundles.pb-sl-text--manifesto .pb-content__title {
+      /* stylelint-disable-next-line no-unknown-animations -- @keyframes pb-sl-mf-weight is in the family file pb-sl-text.css, which every variant loads. */
+      animation: pb-sl-mf-weight linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-text--manifesto .field--name-pb-content-body {
+    margin-block-start: var(--apex-space-l);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-text--manifesto a::before,
+  .paragraphs-bundles.pb-sl-text--manifesto a::after {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-text--manifesto .pb-content__title {
+    animation: none;
+  }
+}

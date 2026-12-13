@@ -1,0 +1,6 @@
+@media print {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--spine .pb-col-middle,
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--stair :is(.pb-col-middle, .pb-col-right) .pb-card-image-section {
+    background-image: none;
+  }
+}

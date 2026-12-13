@@ -1,0 +1,30 @@
+.paragraphs-bundles.pb-sl-grid--figures .pb-simple__inner {
+  text-align: center;
+  color: var(--r-text);
+}
+
+/* A figure whose title is aligned left keeps its label under it. */
+.paragraphs-bundles.pb-sl-grid--figures .pb-simple__inner:has(> .pb-content__full > .pb-content__title--align-left),
+.paragraphs-bundles.pb-sl-grid--figures .pb-simple__inner > .pb-content__full:has(> .pb-content__title--align-left) {
+  text-align: start;
+}
+
+.paragraphs-bundles.pb-sl-grid--figures .pb-grid__wrapper .pb-content__title {
+  color: var(--r-heading);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: var(--apex-leading-none);
+  margin-block: 0 var(--apex-space-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.paragraphs-bundles.pb-sl-grid--figures .pb-grid__wrapper :is(.field--name-pb-content-body, .field--name-pb-content-body p) {
+  color: var(--r-text);
+  font-size: max(calc(var(--apex-text-base) * 0.9375), var(--apex-text-xs));
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+  margin-block: 0;
+}
+
+.paragraphs-bundles.pb-sl-grid--figures .pb-grid__wrapper .pb-content__title {
+  letter-spacing: var(--apex-tracking-tight);
+}

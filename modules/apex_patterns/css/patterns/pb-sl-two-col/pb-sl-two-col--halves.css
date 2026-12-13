@@ -1,0 +1,16 @@
+.paragraphs-bundles.pb-sl-two-col--halves :is(.pb-simple__inner, .pb-icon__inner) :is(p, li) {
+  max-inline-size: 68ch;
+}
+
+.paragraphs-bundles.pb-sl-two-col--halves .pb-simple__inner :is(ul, ol) {
+  margin-block: 0;
+  padding-inline-start: var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl-two-col--halves .pb-simple__inner li + li {
+  margin-block-start: var(--apex-space-2xs);
+}
+
+.paragraphs-bundles.pb-sl-two-col--halves .pb-simple__inner li::marker {
+  color: var(--r-link);
+}

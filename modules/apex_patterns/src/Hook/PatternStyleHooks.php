@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Drupal\apex_patterns\Hook;
 
 use Drupal\apex\Service\ThemeDetectionServiceInterface;
+use Drupal\Core\Asset\LibraryDiscoveryInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\paragraphs\ParagraphInterface;
@@ -13,10 +15,13 @@ use Drupal\paragraphs\ParagraphInterface;
  * Attaches a pattern's own style sheet where the pattern renders.
  *
  * The trigger is the authored class: a paragraph whose class field carries a
- * `pb-sl-<family>` token gets `apex_patterns/pb-sl-base` and the family's
- * library, so a page downloads only the families it uses. Nothing is injected
- * into this class and nothing is written to the page: it only names libraries
- * declared in apex_patterns.libraries.yml.
+ * `pb-sl-<family>` token gets `apex_patterns/pb-sl-base`, the family's shared
+ * library and its later tiers; a `pb-sl-<family>--<variant>` token also gets
+ * the variant's own library and its later tiers. A page downloads only the
+ * families and variants it shows. The libraries are declared in
+ * apex_patterns.libraries.yml and by PatternLibraryHooks; whether one exists
+ * is asked of core's library discovery, so there is no hand list to keep in
+ * step. Nothing is written to the page beyond the `pb-sl` marker class.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -36,46 +41,6 @@ final class PatternStyleHooks {
    * The shared layer every family library depends on.
    */
   private const BASE_LIBRARY = 'apex_patterns/pb-sl-base';
-
-  /**
-   * The families that ship a style sheet (one library each).
-   *
-   * Not every family has one, so a token is never turned into a library name
-   * blind: an undefined library is logged and ignored, leaving the page
-   * unstyled. Keep in step with apex_patterns.libraries.yml.
-   */
-  private const FAMILIES_WITH_CSS = [
-    'accordion',
-    'alert',
-    'backdrop',
-    'band',
-    'cards',
-    'carousel',
-    'carousel-3d',
-    'flip',
-    'form',
-    'gallery',
-    'grid',
-    'hero',
-    'icon-grid',
-    'image',
-    'links',
-    'listing',
-    'modal',
-    'one-col',
-    'overlay',
-    'parallax',
-    'quote',
-    'shape',
-    'slideshow',
-    'split',
-    'stat-strip',
-    'tabs',
-    'text',
-    'three-col',
-    'two-col',
-    'widget',
-  ];
 
   /**
    * The tabs bundle, and the field that holds its tab items.
@@ -99,10 +64,15 @@ final class PatternStyleHooks {
    *   Used to attach the icon font only where its module is installed.
    * @param \Drupal\apex\Service\ThemeDetectionServiceInterface $themeDetection
    *   Tells whether the active theme is an APEX theme.
+   * @param \Drupal\Core\Asset\LibraryDiscoveryInterface $libraryDiscovery
+   *   Tells whether a family or variant library exists. Service
+   *   `library.discovery`, never `library.discovery.collector`, which Drupal
+   *   12 removes.
    */
   public function __construct(
     private readonly ModuleHandlerInterface $moduleHandler,
     private readonly ThemeDetectionServiceInterface $themeDetection,
+    private readonly LibraryDiscoveryInterface $libraryDiscovery,
   ) {}
 
   /**
@@ -123,8 +93,7 @@ final class PatternStyleHooks {
       return;
     }
     $paragraph = $variables['paragraph'] ?? NULL;
-    if (!is_object($paragraph)
-      || !method_exists($paragraph, 'hasField')) {
+    if (!$paragraph instanceof FieldableEntityInterface) {
       return;
     }
     if (!$paragraph->hasField(self::CLASS_FIELD)) {
@@ -153,10 +122,20 @@ final class PatternStyleHooks {
       }
       $libraries[self::BASE_LIBRARY] = TRUE;
       // The family is everything before `--`, never before the first `-`
-      // (`pb-sl-carousel-3d` is one family).
+      // (`pb-sl-carousel-3d` is one family). The token is editor input: it is
+      // only compared with library names, never put into a path or printed.
       $family = explode('--', substr($token, strlen(self::PATTERN_PREFIX) + 1), 2)[0];
-      if ($family !== '' && in_array($family, self::FAMILIES_WITH_CSS, TRUE)) {
-        $libraries['apex_patterns/pb-sl-' . $family] = TRUE;
+      if ($family === '') {
+        continue;
+      }
+      $global = self::PATTERN_PREFIX . '-' . $family;
+      foreach ($this->tierLibraries($global, 1) as $library) {
+        $libraries[$library] = TRUE;
+      }
+      if ($global !== $token) {
+        foreach ($this->tierLibraries($token, 2) as $library) {
+          $libraries[$library] = TRUE;
+        }
       }
     }
 
@@ -172,6 +151,35 @@ final class PatternStyleHooks {
     if ($libraries !== [] && !in_array(self::PATTERN_PREFIX, preg_split('/\s+/', trim($value)) ?: [], TRUE)) {
       $variables['attributes']['class'][] = self::PATTERN_PREFIX;
     }
+  }
+
+  /**
+   * The existing libraries of one family or variant, lowest tier first.
+   *
+   * Tier 1 is the family's shared library and tier 2 the variant's own; the
+   * later tiers of the same kind (3, 5, ... or 4, 6, ...) follow. A missing
+   * tier is a gap, not an end: every tier up to the maximum is asked.
+   *
+   * @param string $class
+   *   The family's global class or the variant class.
+   * @param int $first
+   *   The tier: 1 for a family, 2 for a variant.
+   *
+   * @return list<string>
+   *   Library names with the extension prefix.
+   */
+  private function tierLibraries(string $class, int $first): array {
+    $found = [];
+    for ($tier = $first; $tier <= PatternLibraryHooks::MAX_TIER; $tier += 2) {
+      $name = $first === 1
+        ? PatternLibraryHooks::familyLibrary($class, $tier)
+        : PatternLibraryHooks::variantLibrary($class, $tier);
+      if ($this->libraryDiscovery->getLibraryByName(PatternLibraryHooks::EXTENSION, $name) === FALSE) {
+        continue;
+      }
+      $found[] = PatternLibraryHooks::EXTENSION . '/' . $name;
+    }
+    return $found;
   }
 
   /**

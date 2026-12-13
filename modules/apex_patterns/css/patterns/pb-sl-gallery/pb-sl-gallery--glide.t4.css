@@ -1,0 +1,17 @@
+.paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--glide .pb-image-grid-section::before,
+.paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--glide .pb-image-grid-section::after {
+  transition: opacity var(--pb-sl-fast) var(--pb-sl-ease);
+  opacity: 0;
+}
+
+@media (hover: none), (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--glide .pb-image-grid-section::before,
+  .paragraphs-bundles.pb-sl-gallery.pb-image-grid.pb-sl-gallery--glide .pb-image-grid-section::after {
+    opacity: 1;
+  }
+}
+
+.paragraphs-bundles.pb-sl-gallery.pb-sl-gallery--glide .pb-image-grid-section .pb-grid__expand {
+  inset-block-start: var(--pb-px2);
+  inset-inline-start: var(--pb-px2);
+}

@@ -1,0 +1,6 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel--feed .pb-carousel__track-inner > .pb-content__kicker {
+  margin-block-end: var(--pb-px16);
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  font-size: var(--apex-text-2xs);
+}

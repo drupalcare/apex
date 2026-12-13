@@ -1,0 +1,26 @@
+.paragraphs-bundles.pb-sl.pb-sl-accordion--timeline {
+  --pb-br: var(--pb-sl-line);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--timeline .pb-accordion__sections {
+  padding-inline-start: var(--apex-space-m);
+  border-block-start-width: 0;
+  border-inline-start: var(--apex-border-thick, 3px) solid color-mix(in sRGB, var(--r-link) 35%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--timeline .pb-accordion__button .pb-ui-btn__title {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--apex-tracking-wide);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--timeline .pb-icon-toggle {
+  color: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--timeline .pb-is-active > .pb-accordion__button .pb-ui-btn__title {
+  color: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--timeline .pb-accordion__pane p {
+  margin: 0 0 var(--apex-space-xs) 0;
+}

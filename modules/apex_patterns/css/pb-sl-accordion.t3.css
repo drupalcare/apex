@@ -1,0 +1,55 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--qa .pb-icon-toggle,
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-accordion__item,
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--keys .pb-icon-toggle,
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--orbit .pb-accordion__button,
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--orbit .pb-icon-toggle,
+  .paragraphs-bundles.pb-sl.pb-sl-accordion--orbit .pb-icon-toggle::before {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-accordion--qa,
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-accordion--keys,
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-accordion--orbit {
+  padding-block-start: var(--pb-sl-band);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-accordion .pb-accordion__button,
+  .paragraphs-bundles.pb-sl-accordion .pb-icon-toggle,
+  .paragraphs-bundles.pb-sl-accordion .pb-accordion__toggle-all,
+  .paragraphs-bundles.pb-sl-accordion .pb-icon-toggle .pb-icon-toggle__plus {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion .pb-accordion__pane > :first-child {
+  margin-block-start: var(--apex-space-xs);
+}
+
+/* Both toggle-all states keep the space: the class flips the moment the last
+   pane opens or closes, and a state-only margin moved the list 16px. */
+.paragraphs-bundles.pb-sl.pb-sl-accordion :is(.pb-is-expand-all, .pb-is-collapse-all) {
+  margin-block-start: var(--apex-space-s);
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+/* Repeated .pb-sl-accordion keeps these above the variant rules. The faint
+   edges are the row rules, the section rule, the expand button and the
+   toggle ring. */
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl.pb-sl-accordion.pb-sl-accordion.pb-sl-accordion :is(.pb-accordion__sections, .pb-accordion__item, .pb-grid__expand-button, .pb-icon-toggle) {
+    border-color: currentColor;
+  }
+}
+
+@media print {
+  .paragraphs-bundles.pb-sl.pb-sl-accordion.pb-sl-accordion.pb-sl-accordion :is(.pb-accordion__item, .pb-accordion__button, .pb-icon-toggle) {
+    background: none;
+    box-shadow: none;
+  }
+}

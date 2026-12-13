@@ -1,0 +1,34 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause),
+  .paragraphs-bundles.pb-sl.pb-sl-carousel-3d--salon .pb-3d-carousel__options-inner :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause) {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl:is(.pb-sl-carousel-3d--salon, .pb-sl-carousel-3d--showcase, .pb-sl-carousel-3d--orbit) > .pb-content__title > .field {
+  text-align: center;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d > .pb-content__kicker {
+  text-align: center;
+  letter-spacing: var(--pb-sl-tracking-eyebrow);
+  text-transform: uppercase;
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-none);
+  margin-block: 0 var(--pb-px12);
+}
+
+/* Guarded so the orbit kicker keeps its own ink on 11.4, where the variant
+   .t6 file loads before this one. */
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d:where(:not(.pb-sl-carousel-3d--orbit)) > .pb-content__kicker {
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel-3d > .pb-content__lede {
+  --pb-sl-measure: 52ch;
+
+  text-align: center;
+  color: var(--r-text);
+  margin-block: 0 var(--pb-px48);
+}

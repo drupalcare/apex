@@ -1,0 +1,12 @@
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner a {
+  display: inline-block;
+  padding: var(--pb-px12) var(--pb-px24);
+  transition:
+    background-color var(--pb-sl-fast) var(--pb-sl-ease),
+    color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: none;
+  color: var(--r-background);
+  border-radius: var(--apex-radius-full);
+  background-color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}

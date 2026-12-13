@@ -1,0 +1,10 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel--marquee .pb-carousel__slide .pb-content__title {
+  font-size: var(--apex-text-2xl);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel--marquee .pb-carousel__slide :is(p, .pb-content__body) {
+  color: var(--r-text);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-normal);
+}

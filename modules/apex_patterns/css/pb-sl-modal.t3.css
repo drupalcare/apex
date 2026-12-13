@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn::after,
+  .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn,
+  .paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-modal__button .pb-ui-btn::after,
+  .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-modal__button .pb-ui-btn,
+  .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-link-section a::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-modal--letter,
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-modal--guide,
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-modal--planes {
+  padding-block-start: var(--pb-sl-band);
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn,
+  .paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__footer p + p,
+  .paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li::before {
+    font-size: var(--apex-text-2xs);
+  }
+}

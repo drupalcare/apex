@@ -1,0 +1,291 @@
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento {
+  --pb-sl-card-border: var(--apex-border-thin, 1px) solid var(--r-border);
+  --pb-sl-card-bg: var(--r-background);
+  --pb-sl-card-radius: 24px;
+  --pb-sl-bento-tile: var(--r-background);
+
+  color: var(--pb-sl-ground-ink, var(--r-text));
+  background-color: var(--pb-sl-ground-bg, color-mix(in srgb, var(--r-background) 94%, var(--r-heading)));
+  padding-block: var(--apex-space-3xl);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento > .pb-ui-inner > .pb-content__full > .pb-content__title {
+  text-align: start;
+  letter-spacing: var(--pb-sl-tracking-display);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--pb-sl-font-heavy);
+  line-height: var(--pb-sl-leading-tight);
+  margin-block: 0 var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-three-columns {
+  align-items: stretch;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left {
+  --pb-sl-card-bg: var(--r-heading);
+  --pb-sl-card-border: var(--apex-border-thin, 1px) solid var(--r-heading);
+  --pb-sl-card-shadow-hover: 0 0 0 0 transparent;
+  --pb-tx: var(--r-background);
+  --pb-lk: var(--r-background);
+
+  color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section {
+  color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner {
+  justify-content: flex-start;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-bold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section .pb-card-text-section__inner .pb-content__title {
+  color: var(--r-background);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--pb-sl-font-heavy);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body {
+  color: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body p {
+  margin: 0 0 var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child {
+  margin: auto 0 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--r-link);
+  font-weight: var(--apex-font-bold);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a::after {
+  content: "";
+  transition: transform var(--pb-sl-fast) var(--pb-sl-ease);
+  background: currentColor;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  color: var(--r-link-hover);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section:is(:hover, :focus-within) .field--name-pb-content-body > p:last-child a::after {
+  transform: translateX(var(--pb-px4));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-middle .pb-card-text-section,
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-right .pb-card-text-section {
+  transition: border-color var(--pb-sl-fast) var(--pb-sl-ease);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento :is(.pb-col-middle, .pb-col-right) .pb-card-text-section:is(:hover, :focus-within) {
+  border-color: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a {
+  --apex-focus-ring-color: var(--r-text);
+
+  align-self: flex-start;
+  color: var(--r-button-text);
+  border-radius: var(--pb-sl-radius-panel);
+  background: var(--r-button-background);
+  padding-inline: var(--apex-space-s);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child a:is(:hover, :focus-visible) {
+  text-decoration: none;
+  color: var(--r-heading);
+  background: var(--r-background);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .field--name-pb-content-body a:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--r-link);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section .field--name-pb-content-body a:focus-visible {
+  outline-color: var(--r-button-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section,
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section a::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body {
+  flex: 1;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action {
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  text-decoration: none;
+  color: var(--r-link);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-weight: var(--apex-font-bold);
+  gap: var(--apex-space-2xs);
+  min-block-size: var(--apex-interactive-min-size);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button::after {
+  content: "";
+  transition: transform var(--pb-sl-fast) var(--pb-sl-ease);
+  background: currentColor;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  mask: var(--pb-sl-icon-arrow-forward) center / contain no-repeat;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  color: var(--r-link-hover);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section:is(:hover, :focus-within) .pb-card-text-section__action a.button::after {
+  transform: translateX(var(--pb-px4));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button {
+  --apex-focus-ring-color: var(--r-text);
+
+  padding: 0 var(--apex-space-s);
+  color: var(--r-button-text);
+  border-radius: var(--pb-sl-radius-panel);
+  background: var(--r-button-background);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button:is(:hover, :focus-visible) {
+  text-decoration: none;
+  color: var(--r-heading);
+  background: var(--r-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .pb-card-text-section__action a.button::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento :is(.pb-col-left, .pb-col-middle, .pb-col-right) {
+  --pb-sl-card-bg: transparent;
+  --pb-sl-card-border: 0;
+  --pb-sl-card-radius: 0;
+  --pb-sl-card-shadow-hover: 0 0 0 0 transparent;
+
+  transition:
+    border-color var(--pb-sl-fast) var(--pb-sl-ease),
+    box-shadow var(--pb-sl-slow) var(--pb-sl-ease);
+  border: var(--apex-border-thin, 1px) solid var(--r-border);
+  border-radius: var(--pb-px24);
+  background-color: color-mix(in sRGB, var(--r-heading) 3%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento :is(.pb-col-left, .pb-col-middle, .pb-col-right):is(:hover, :focus-within) {
+  border-color: color-mix(in sRGB, var(--r-link) 45%, var(--r-border));
+  box-shadow: 0 var(--pb-px28) var(--pb-px48) -28px color-mix(in sRGB, var(--pb-sl-shadow-ink) 40%, transparent);
+}
+
+/* The column is the tile, so the cards inside it keep still on hover: the shared card lift (pb-sl-base.css) would move them inside a frame that stays put. */
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento :is(.pb-col-left, .pb-col-middle, .pb-col-right) :is(.pb-icon__inner, .pb-card-text-section, .pb-card-image-section):has(a[href]):is(:hover, :focus-within) {
+  translate: none;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left {
+  color: var(--r-background);
+  border-color: var(--r-heading);
+  background-color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card__image img {
+  border-radius: var(--pb-sl-size-23) var(--pb-sl-size-23) 0 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento :is(.pb-col-middle, .pb-col-right) {
+  padding: var(--apex-space-l);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento :is(.pb-col-middle, .pb-col-right) .pb-card-text-section .pb-card-text-section__inner {
+  padding: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-card-text-section .pb-card-text-section__inner .field--name-pb-content-body > p:last-child {
+  margin: 0 0 var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-icon > .pb-ui-inner {
+  padding: 0;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-icon .pb-icon__header {
+  margin: 0 0 var(--apex-space-xl);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-icon .pb-icon__header img {
+  box-sizing: border-box;
+  inline-size: 3rem;
+  block-size: 3rem;
+  padding: var(--apex-space-xs);
+  border: var(--apex-border-thin, 1px) solid var(--r-border);
+  border-radius: var(--pb-sl-radius-panel);
+  background-color: var(--pb-sl-bento-tile, var(--r-background));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento :is(.pb-col-left, .pb-col-middle, .pb-col-right) {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-icon .pb-icon__header {
+  align-items: flex-start;
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-icon .pb-icon__header {
+  margin-block-end: var(--apex-space-m);
+}
+
+.paragraphs-bundles.pb-sl-cards.pb-sl-cards--bento .pb-col-left .pb-card-image-section .pb-card-image-section__inner > .pb-card__image img {
+  aspect-ratio: 2 / 1;
+  block-size: auto;
+}

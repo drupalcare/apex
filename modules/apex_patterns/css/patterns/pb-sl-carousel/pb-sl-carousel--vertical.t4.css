@@ -1,0 +1,71 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel.pb-sl-carousel--image.pb-sl-carousel--image.pb-sl-carousel--vertical {
+  .pb-carousel__viewport .pb-carousel__bottom-bar {
+    position: static;
+    inset: auto;
+    block-size: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause {
+    position: absolute;
+    z-index: 1;
+    color: var(--r-heading);
+    border-radius: var(--pb-px12) 0;
+    box-shadow:
+      0 var(--pb-px2) var(--pb-px8) color-mix(in sRGB, var(--r-border) 60%, transparent),
+      inset 0 0 0 var(--pb-px24) var(--r-form-background);
+    inset-block-end: calc(2.75rem + var(--pb-px12) + var(--pb-px12));
+    inset-inline-start: var(--pb-px12);
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause:is(:hover, :focus-visible) {
+    color: var(--r-background);
+    box-shadow:
+      0 var(--pb-px2) var(--pb-px8) color-mix(in sRGB, var(--r-border) 60%, transparent),
+      inset 0 0 0 var(--pb-px24) var(--r-heading);
+  }
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel.pb-sl-carousel--text.pb-sl-carousel--vertical.pb-no-arrows {
+  .pb-carousel__viewport {
+    padding-block-start: var(--apex-space-2xl);
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar {
+    position: absolute;
+    z-index: 1;
+    inset-block: 0 auto;
+    inset-inline: auto 0;
+    margin: 0;
+    padding: 0;
+    block-size: 2.75rem;
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__dots:empty {
+    display: none;
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause {
+    color: var(--r-heading);
+    border: 0;
+    border-block-start: var(--pb-px2) solid var(--r-heading);
+    border-radius: 0;
+    box-shadow: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    border-end-start-radius: var(--pb-sl-radius-wide);
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause:is(:hover, :focus-visible) {
+    color: var(--r-heading);
+    box-shadow: inset 0 0 0 var(--pb-px24) color-mix(in sRGB, var(--r-heading) 12%, transparent);
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+}

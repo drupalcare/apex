@@ -1,0 +1,44 @@
+.paragraphs-bundles.pb-sl-text--inset-titled {
+  --pb-sl-inset-titled-rule: var(--r-heading);
+  --pb-sl-inset-titled-tint: color-mix(in sRGB, var(--r-text) 5%, var(--r-background));
+}
+
+.paragraphs-bundles.pb-sl-text--inset-titled .pb-simple__inner {
+  color: var(--r-text);
+  border-inline-start: 0.5rem solid var(--pb-sl-inset-titled-rule);
+  background-color: var(--pb-sl-inset-titled-tint);
+}
+
+.paragraphs-bundles.pb-sl-text--inset-titled :is(h2, h3, .pb-content__title) {
+  margin: 0 0 var(--apex-space-s) 0;
+  color: var(--r-heading);
+}
+
+.paragraphs-bundles.pb-sl-text--inset-titled .field--name-pb-content-body :is(p, ul, ol) {
+  margin: 0 0 var(--apex-space-xs) 0;
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl-text--inset-titled .field--name-pb-content-body > :last-child {
+  margin-block-end: 0;
+}
+
+.paragraphs-bundles.pb-sl-text--inset-titled .field--name-pb-content-link {
+  margin-block-start: var(--apex-space-s);
+}
+
+.paragraphs-bundles.pb-sl-text--inset-titled :is(.field--name-pb-content-body, .field--name-pb-content-link) a {
+  transition: color var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  color: var(--r-link);
+  text-underline-offset: var(--pb-px4);
+
+  &:hover {
+    color: var(--r-link-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
+}

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Pattern styles now load per pattern variant, only on pages that use them. On Drupal 11.5 and later each style file loads after the lower-tier files of its family; on 11.3 and 11.4, which have no library `after` key, they are listed as dependencies instead, so the order is the same and the family's other variants load with it.
 - slideshow.index: the play/pause button sits in the number row, before 01 and centered on the numerals, at every width (it floated over the slide). The line above the numbers is gone.
 - slideshow.index and slideshow.image hold the slide picture's shape before it loads (`aspect-ratio: auto 4 / 3` and `auto 16 / 9`; a loaded picture keeps its own ratio). The `<img>` carries no width or height, so it was 0px tall until the file arrived: the page jumped, and on phones the play disc sat on the slide text.
 - Type comes from APEX variables: 45 display sizes now use apex_theme's new `--apex-display-*` scale, small labels under 14px use `--apex-text-2xs` (14px), and 30 weights use `--apex-font-*` (650 becomes 600, 750 and 760 become 800, 250 becomes 200). Headlines are a little smaller on phones. Hard-coded values 312 to 215 (`scripts/check-tokens.baseline.json`).

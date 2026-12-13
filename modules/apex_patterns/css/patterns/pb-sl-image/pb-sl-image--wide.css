@@ -1,0 +1,9 @@
+.paragraphs-bundles.pb-sl-image--wide .pb-content__title {
+  letter-spacing: var(--pb-sl-tracking-snug);
+  font-size: var(--apex-text-xl);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-image--wide .pb-image__desc {
+  font-weight: var(--apex-font-semibold, 600);
+}

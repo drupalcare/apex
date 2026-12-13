@@ -225,74 +225,94 @@ final class TypographyFollowsSettingDriftTest extends UnitTestCase {
       '.apex-overlay-login__panel input[type="text"], .apex-overlay-login__panel input[type="password"], .apex-overlay-login__panel input[type="email"]' => self::CONTROL,
       '.apex-overlay-login__panel form button' => self::CONTROL,
     ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-alert.css' => [
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-alert/pb-sl-alert--bulletin.css' => [
       '.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--bulletin > .pb-ui-inner > .pb-alert__content > .pb-alert__state-label' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-alert/pb-sl-alert--console.css' => [
       '.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console .pb-alert__countdown :is(.pb-digits, [data-pb-countdown-label])' => self::DISPLAY,
       '.paragraphs-bundles.pb-alert.pb-sl-alert.pb-sl-alert--console > .pb-ui-inner > .pb-alert__content > .pb-alert__state-label' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-cards/pb-sl-cards--spine.css' => [
+      '.paragraphs-bundles.pb-sl-cards.pb-sl-cards--spine .pb-col-middle .field--name-pb-content-body p' => self::BADGE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-carousel-3d/pb-sl-carousel-3d--orbit.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit .pb-3d-carousel__options-inner .pb-slideshow__number:not(.visually-hidden)' => self::DISPLAY,
+      '.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit .pb-3d-carousel__slide .pb-hero__text-inner .pb-content__kicker' => self::BADGE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-carousel/pb-sl-carousel--column.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-carousel--column .pb-carousel__slide .field--name-pb-content-body p:has(+ h3)' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-grid/pb-sl-grid--figures.css' => [
+      '.paragraphs-bundles.pb-sl-grid--figures .pb-grid__wrapper .pb-content__title' => self::DISPLAY,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-grid/pb-sl-grid--icon-cards.css' => [
+      '.pb-icon__header .icon-wrapper' => self::ICON,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-grid/pb-sl-grid--rows.css' => [
+      '.pb-grid__wrapper > .paragraph::after' => self::DISPLAY,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-grid/pb-sl-grid--stats.css' => [
+      '.paragraphs-bundles.pb-sl-grid--stats .pb-icon .pb-content__title' => self::DISPLAY,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-hero/pb-sl-hero--dock.css' => [
+      '.paragraphs-bundles.pb-sl-hero--dock .pb-hero__text-inner .pb-ui-link .field--name-pb-content-body > p:nth-child(2)' => self::CONTROL,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-listing/pb-sl-listing--depth.css' => [
+      '.views-field-apex-published-date' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-modal/pb-sl-modal--guide.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-simple__inner li::before' => self::BADGE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-modal/pb-sl-modal--letter.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-modal--letter::before' => self::LEADING_NONE,
+      '.paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn' => self::CONTROL,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-modal/pb-sl-modal--planes.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li::before' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-overlay/pb-sl-overlay--plate.css' => [
+      '.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-overlay__title::before' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-parallax/pb-sl-parallax--depth.css' => [
+      '.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before' => self::DISPLAY,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-parallax/pb-sl-parallax--essay.css' => [
+      '.pb-sl-parallax--essay blockquote::before' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-slideshow/pb-sl-slideshow--index.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-slideshow__slide-inner p:has(+ h3)' => self::LEADING_NONE,
+      '.paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--"] > .pb-slideshow__nav-btn' => self::DISPLAY,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-slideshow/pb-sl-slideshow--progress.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-slideshow--progress .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn' => self::CONTROL,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-tabs/pb-sl-tabs--index.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-tabs--index .pb-tabs__tab::before' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-tabs/pb-sl-tabs--signal.css' => [
+      '.paragraphs-bundles.pb-sl.pb-sl-tabs--signal .pb-simple__inner li::before' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-three-col/pb-sl-three-col--frontpage.css' => [
+      '.paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-left ol li::before' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-two-col/pb-sl-two-col--broadsheet.css' => [
+      '.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-simple__inner .field--name-pb-content-body > p:first-child' => self::LEADING_NONE,
+    ],
+    'modules/apex/modules/apex_patterns/css/patterns/pb-sl-two-col/pb-sl-two-col--kinetic.css' => [
+      '.paragraphs-bundles.pb-sl-two-col--kinetic .pb-col-right .field--name-pb-content-body > p strong' => self::DISPLAY,
     ],
     'modules/apex/modules/apex_patterns/css/pb-sl-base.css' => [
       '.icon-wrapper :is(span, .apex-icon)' => self::ICON,
       '.paragraphs-bundles.pb-sl.pb-sl.pb-sl :is(.pb-nav__prev, .pb-nav__next, .pb-nav__play, .pb-nav__pause, .pb-carousel__play-pause)' => self::CONTROL,
     ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-cards.css' => [
-      '.paragraphs-bundles.pb-sl-cards.pb-sl-cards--spine .pb-col-middle .field--name-pb-content-body p' => self::BADGE,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-carousel-3d.css' => [
-      '.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit .pb-3d-carousel__options-inner .pb-slideshow__number:not(.visually-hidden)' => self::DISPLAY,
+    'modules/apex/modules/apex_patterns/css/pb-sl-carousel-3d.t5.css' => [
       '.paragraphs-bundles.pb-sl.pb-sl-carousel-3d > .pb-content__kicker' => self::LEADING_NONE,
-      '.paragraphs-bundles.pb-sl.pb-sl-carousel-3d--orbit .pb-3d-carousel__slide .pb-hero__text-inner .pb-content__kicker' => self::BADGE,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-carousel.css' => [
-      '.paragraphs-bundles.pb-sl.pb-sl-carousel--column .pb-carousel__slide .field--name-pb-content-body p:has(+ h3)' => self::LEADING_NONE,
     ],
     'modules/apex/modules/apex_patterns/css/pb-sl-grid.css' => [
       '.paragraphs-bundles.pb-sl-grid--tasks .pb-icon__header .icon-wrapper, .paragraphs-bundles.pb-sl-grid--stats .pb-icon__header .icon-wrapper' => self::ICON,
-      '.paragraphs-bundles.pb-sl-grid--stats .pb-icon .pb-content__title' => self::DISPLAY,
-      '.pb-grid__wrapper > .paragraph::after' => self::DISPLAY,
-      '.paragraphs-bundles.pb-sl-grid--figures .pb-grid__wrapper .pb-content__title' => self::DISPLAY,
-      '.pb-icon__header .icon-wrapper' => self::ICON,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-hero.css' => [
-      '.paragraphs-bundles.pb-sl-hero--dock .pb-hero__text-inner .pb-ui-link .field--name-pb-content-body > p:nth-child(2)' => self::CONTROL,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-icon-grid.css' => [
-      '.pb-icon__header .icon-wrapper' => self::ICON,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-listing.css' => [
-      '.views-field-apex-published-date' => self::LEADING_NONE,
     ],
     'modules/apex/modules/apex_patterns/css/pb-sl-modal.css' => [
       '.paragraphs-bundles.pb-sl-modal .pb-modal__header .control-btn' => self::CONTROL,
-      '.paragraphs-bundles.pb-sl.pb-sl-modal--letter::before' => self::LEADING_NONE,
-      '.paragraphs-bundles.pb-sl.pb-sl-modal--letter .pb-modal__button .pb-ui-btn' => self::CONTROL,
-      '.paragraphs-bundles.pb-sl.pb-sl-modal--guide .pb-simple__inner li::before' => self::BADGE,
-      '.paragraphs-bundles.pb-sl.pb-sl-modal--planes .pb-simple__inner li::before' => self::LEADING_NONE,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-overlay.css' => [
-      '.pb-sl-overlay.pb-sl-overlay--plate .paragraphs-bundles.pb-image-overlay .pb-overlay__title::before' => self::LEADING_NONE,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-parallax.css' => [
-      '.pb-sl-parallax--essay blockquote::before' => self::LEADING_NONE,
-      '.pb-sl-parallax--depth .pb-parallax__text > .pb-content__full > .field--name-pb-content-body::before' => self::DISPLAY,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-slideshow.css' => [
-      '.paragraphs-bundles.pb-sl.pb-sl-slideshow--progress .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--dot"] > .pb-slideshow__nav-btn' => self::CONTROL,
-      '.paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-slideshow__slide-inner p:has(+ h3)' => self::LEADING_NONE,
-      '.paragraphs-bundles.pb-sl.pb-sl-slideshow--index .pb-ui-inner .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number[class*="nav--"] > .pb-slideshow__nav-btn' => self::DISPLAY,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-stat-strip.css' => [
-      '.pb-icon .pb-content__title' => self::DISPLAY,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-tabs.css' => [
-      '.paragraphs-bundles.pb-sl.pb-sl-tabs--index .pb-tabs__tab::before' => self::LEADING_NONE,
-      '.paragraphs-bundles.pb-sl.pb-sl-tabs--signal .pb-simple__inner li::before' => self::LEADING_NONE,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-three-col.css' => [
-      '.paragraphs-bundles.pb-sl-three-col--frontpage .pb-col-left ol li::before' => self::LEADING_NONE,
-    ],
-    'modules/apex/modules/apex_patterns/css/pb-sl-two-col.css' => [
-      '.paragraphs-bundles.pb-sl-two-col.pb-sl-two-col--broadsheet .pb-col-left .pb-simple__inner .field--name-pb-content-body > p:first-child' => self::LEADING_NONE,
-      '.paragraphs-bundles.pb-sl-two-col--kinetic .pb-col-right .field--name-pb-content-body > p strong' => self::DISPLAY,
     ],
     'modules/apex/modules/apex_share/components/bar/bar.css' => [
       '.apex-share__qr-close' => self::CONTROL,

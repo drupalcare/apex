@@ -1,0 +1,4 @@
+.paragraphs-bundles.pb-sl-alert.pb-sl-alert--countdown .pb-alert--top {
+  gap: var(--apex-space-xs);
+  margin-block-end: var(--apex-space-xs);
+}

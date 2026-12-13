@@ -1,0 +1,60 @@
+.paragraphs-bundles.pb-sl.pb-sl-carousel .pb-carousel__track-inner > .pb-content__kicker {
+  margin-block: 0 var(--pb-px8);
+  color: var(--r-text);
+  font-size: var(--apex-text-2xs);
+  font-weight: var(--apex-font-semibold);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel .pb-carousel__track-inner > .pb-content__lede {
+  --pb-sl-measure: 34ch;
+
+  margin-block: 0 var(--pb-px32);
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel .pb-carousel__track-inner > .pb-content__lede p {
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-carousel.pb-sl-carousel--image.pb-sl-carousel--image:not(.pb-sl-carousel--vertical) {
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: calc(2.75rem + var(--pb-px16) + var(--pb-px12));
+    inset-inline-end: var(--pb-px12);
+    box-shadow: inset 0 0 0 var(--pb-px24) color-mix(in sRGB, var(--r-background) 85%, transparent);
+  }
+
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__dot,
+  .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__dot.pb-is-active {
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel.pb-sl-carousel--image.pb-sl-carousel--image:not(.pb-sl-carousel--vertical) {
+    .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause {
+      inset-inline-end: max(var(--pb-px12), calc((100% - 3 * var(--pb-px320) - 2 * var(--pb-px24)) / 2 + var(--pb-px12)));
+    }
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-carousel.pb-sl-carousel--image.pb-sl-carousel--image:not(.pb-sl-carousel--vertical) {
+    .pb-carousel__viewport .pb-carousel__bottom-bar .pb-carousel__play-pause {
+      inset-inline-end: calc(25% - 1.375rem);
+    }
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* Controls drawn only by a soft inset shadow get a full-ink border. */
+  .paragraphs-bundles.pb-sl.pb-sl.pb-sl.pb-sl .pb-carousel__viewport :is(.pb-carousel__options-bar, .pb-carousel__bottom-bar) :is(.pb-nav__prev, .pb-nav__next, .pb-carousel__play-pause) {
+    border: var(--apex-border-medium) solid currentColor;
+  }
+}

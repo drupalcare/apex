@@ -1,0 +1,52 @@
+.paragraphs-bundles.pb-sl-text--quote :is(h2, h3.pb-content__title, .pb-content__title) {
+  margin: 0 0 var(--apex-space-s) 0;
+  letter-spacing: var(--pb-sl-tracking-snug);
+  color: var(--r-heading);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold, 700);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-text--quote .field--name-pb-content-body > p {
+  max-inline-size: 65ch;
+  margin: var(--apex-space-s) 0 0 0;
+  color: var(--r-text);
+}
+
+.paragraphs-bundles.pb-sl-text--quote blockquote {
+  margin: 0 0 var(--apex-space-m) 0;
+  padding: var(--apex-space-2xs) 0 var(--apex-space-2xs) var(--apex-space-m);
+  color: var(--r-text);
+  border: 0;
+  border-inline-start: var(--apex-border-thick, 3px) solid var(--r-link);
+  max-inline-size: 65ch;
+
+  p {
+    margin: 0 0 var(--apex-space-xs) 0;
+    color: var(--r-heading);
+    font-size: var(--apex-text-lg);
+    font-style: italic;
+    line-height: var(--apex-leading-normal);
+  }
+
+  p:first-child::before {
+    content: "\201C" / "";
+  }
+
+  p:last-of-type::after {
+    content: "\201D" / "";
+  }
+
+  :is(footer, cite) {
+    margin: 0;
+    color: var(--r-text);
+    font-size: var(--apex-text-xs);
+    font-weight: var(--apex-font-semibold, 600);
+    font-style: normal;
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+  }
+
+  footer::before {
+    content: "\2014\00A0" / "";
+  }
+}

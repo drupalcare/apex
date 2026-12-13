@@ -1,0 +1,44 @@
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq {
+  --pb-br: var(--pb-sl-line);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-accordion__sections {
+  border-block-start-width: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-accordion__item:last-child {
+  border-block-end: var(--apex-border-thin, 1px) solid var(--pb-br, var(--pb-sl-line));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-icon-toggle {
+  color: var(--r-link);
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-is-active > .pb-accordion__button .pb-ui-btn__title {
+  color: inherit;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-grid__expand-button {
+  margin-block: 0;
+  padding-block-end: var(--apex-space-3xs, 4px);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--pb-br, var(--pb-sl-line));
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-accordion__toggle-all {
+  min-block-size: var(--apex-interactive-min-size);
+  min-inline-size: var(--apex-interactive-min-size);
+  margin-block-end: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-accordion__sections > .pb-content__title {
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--pb-sl-leading-snug);
+  margin-block: 0;
+}
+
+.paragraphs-bundles.pb-sl.pb-sl-accordion--faq .pb-accordion__pane p {
+  margin: 0 0 var(--apex-space-xs) 0;
+}

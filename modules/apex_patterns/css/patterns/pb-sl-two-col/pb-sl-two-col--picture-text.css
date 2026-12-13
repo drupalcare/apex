@@ -1,0 +1,58 @@
+/* Wide screens: the text sets the row height and the picture fills it, so a
+   short text never sits beside a tall picture (same method as faq-photo). */
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-two-col--picture-text :is(.pb-image__inner, .pb-image__wrapper) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--picture-text .pb-image__wrapper {
+    position: relative;
+    overflow: clip;
+    flex: 1 1 auto;
+    min-block-size: var(--pb-px320);
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--picture-text .pb-image__wrapper :is(.apex-field, .media, .field__item, picture, div) {
+    block-size: 100%;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--picture-text .pb-image__wrapper img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .paragraphs-bundles.pb-sl-two-col--picture-text .pb-col-right :is(.pb-simple__inner, .pb-content__full) {
+    justify-content: center;
+  }
+}
+
+.paragraphs-bundles.pb-sl-two-col--picture-text .pb-image__desc {
+  margin-block-start: var(--apex-space-2xs);
+  color: var(--r-text);
+  font-size: var(--apex-text-xs);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-base) / var(--apex-leading-base));
+}
+
+.paragraphs-bundles.pb-sl-two-col--picture-text .pb-simple__inner :is(p, li) {
+  max-inline-size: 68ch;
+}
+
+.paragraphs-bundles.pb-sl-two-col--picture-text .pb-simple__inner table {
+  color: var(--r-text);
+  border-collapse: collapse;
+  font-size: var(--apex-text-xs);
+}
+
+.paragraphs-bundles.pb-sl-two-col--picture-text .pb-simple__inner :is(th, td) {
+  padding: var(--apex-space-2xs) var(--apex-space-xs);
+  text-align: start;
+  border-block-end: var(--apex-border-thin, 1px) solid var(--pb-sl-card-edge);
+}
+
+.paragraphs-bundles.pb-sl-two-col--picture-text .pb-simple__inner th {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-bold, 700);
+}

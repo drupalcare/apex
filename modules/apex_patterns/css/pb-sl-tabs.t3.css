@@ -1,0 +1,64 @@
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--index .pb-tabs__tab,
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--signal .pb-tabs__tab,
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--index .pb-tabs__panel .field--name-pb-content-link a::after {
+    transition: none;
+  }
+}
+
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-tabs--contents,
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-tabs--index,
+.paragraphs-bundles.pb-sl + .paragraphs-bundles.pb-sl.pb-sl-tabs--signal {
+  padding-block-start: var(--pb-sl-band);
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--index .pb-tabs__tab::before,
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--signal .pb-tabs__tab::before,
+  .paragraphs-bundles.pb-sl.pb-sl-tabs--signal .pb-simple__inner li::before {
+    font-size: var(--apex-text-2xs);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+/* The selector repeats .pb-sl-tabs so it outranks every variant rule above
+   (a media rule adds no specificity). Inactive tabs carry no edge of their
+   own (the underline is the active state), so only the active tab, the row
+   and the panel card are changed. */
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs :is(.pb-tabs__tablist, .pb-simple__inner) {
+    border-color: currentColor;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs :is(.pb-content__title, .pb-simple__inner) {
+    color: var(--r-text);
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs .pb-tabs__tab:is(.pb-is-active, [aria-selected="true"]) {
+    color: var(--r-text);
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+/* The base module prints every panel. The tab row stays, as plain labels
+   (the panels have no other visible heading). The ::after marks are empty
+   decoration; the ::before marks carry numerals, so they are kept. */
+@media print {
+  .paragraphs-bundles.pb-sl.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs :is(.pb-tabs__tablist, .pb-tabs__tab) {
+    color: CanvasText;
+    border: none;
+    background: none;
+    box-shadow: none;
+  }
+
+  .paragraphs-bundles.pb-sl.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs.pb-sl-tabs .pb-tabs__tab::before {
+    background: none;
+    box-shadow: none;
+  }
+}

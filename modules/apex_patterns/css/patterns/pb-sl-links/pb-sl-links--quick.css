@@ -1,0 +1,13 @@
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-links--quick.pb-link .pb-content__full {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.paragraphs-bundles.pb-sl-links--quick.pb-link .pb-link-section .field--name-pb-content-link-section-title {
+  letter-spacing: var(--apex-tracking-wider);
+  text-transform: uppercase;
+  color: var(--r-text);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold, 600);
+}

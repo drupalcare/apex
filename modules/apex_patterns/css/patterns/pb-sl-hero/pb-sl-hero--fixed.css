@@ -1,0 +1,96 @@
+.paragraphs-bundles.pb-sl-hero--fixed {
+  --pb-sl-photo-wash: color-mix(in sRGB, var(--r-heading) 55%, transparent);
+  --pb-bg: var(--pb-sl-photo-wash);
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-image-background__inner {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: var(--pb-sl-band) var(--pb-sl-pad);
+  text-align: center;
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .paragraphs-bundles {
+  --pb-tx: var(--pb-sl-photo-ink);
+  --pb-lk: var(--pb-sl-photo-ink);
+  --pb-lk-h: var(--pb-sl-photo-ink);
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner :is(h2, h3, .pb-content__title) {
+  text-wrap: balance;
+  color: inherit;
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--pb-sl-leading-snug);
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner :is(p, li) {
+  color: inherit;
+  font-size: var(--apex-text-base);
+  line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  max-inline-size: 52ch;
+  margin-inline: auto;
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner a {
+  transition: text-decoration-thickness var(--pb-sl-fast) var(--pb-sl-ease);
+  text-decoration: underline;
+  color: inherit;
+  text-decoration-thickness: var(--apex-border-thin, 1px);
+  text-underline-offset: 0.2em;
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner a:is(:hover, :focus-visible) {
+  text-decoration-thickness: var(--apex-border-medium, 2px);
+}
+
+/* Moved from pb-sl-hero.t3.css: this file loads before the variant's .t4
+   file on Drupal 11.4 and 11.5, so the .t4 pill transition still wins, as
+   it did in the single-file stylesheet. */
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner a {
+    transition: none;
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner :is(h2, h3, .pb-content__title) {
+    font-size: var(--apex-text-3xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-hero--fixed,
+  .paragraphs-bundles.pb-sl-hero--fixed :is(.img-color-overlay, .pb-image-background__inner) {
+    background-attachment: scroll !important;
+  }
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner {
+  max-inline-size: 40rem;
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner a:is(:hover, :focus-visible) {
+  text-decoration: none;
+  color: var(--r-button-text);
+  background-color: var(--r-button-background);
+}
+
+.paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner a:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--pb-sl-photo-ink);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+@media print {
+  .paragraphs-bundles.pb-sl-hero--fixed .paragraphs-bundles {
+    --pb-tx: CanvasText;
+    --pb-lk: LinkText;
+    --pb-lk-h: LinkText;
+  }
+
+  .paragraphs-bundles.pb-sl-hero--fixed .pb-simple__inner {
+    color: CanvasText;
+    background: none;
+  }
+}

@@ -1,0 +1,269 @@
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid {
+  counter-reset: pb-sl-gr;
+  color: var(--r-text);
+  background: var(--r-background);
+
+  & > .pb-ui-inner > .pb-content__full > .pb-content__title {
+    letter-spacing: var(--pb-sl-tracking-display);
+    color: var(--r-heading);
+    font-family: var(--apex-font-heading, var(--apex-font-global));
+    font-size: var(--apex-display-sm);
+    font-weight: var(--apex-font-light);
+    line-height: var(--pb-sl-leading-tight);
+    margin-block: 0 var(--apex-space-2xl);
+  }
+
+  .pb-grid__wrapper > .paragraph {
+    position: relative;
+    padding: 0 var(--apex-space-xl) var(--apex-space-xl);
+    counter-increment: pb-sl-gr;
+    background-image: linear-gradient(var(--r-heading), var(--r-heading));
+    background-repeat: no-repeat;
+    /* The rule starts at the disc's centre, so it runs only under the disc and never shows on its far side
+       (owner 2026-12-10: a stub of line stuck out left of the circle). */
+    background-position: 2.25rem 2.25rem;
+    background-size: calc(100% - 2.25rem) var(--pb-px2);
+  }
+
+  .pb-grid__wrapper > .paragraph:dir(rtl) {
+    background-position: right 2.25rem top 2.25rem;
+  }
+
+  .pb-grid__wrapper > .paragraph::after {
+    position: absolute;
+    content: counter(pb-sl-gr, decimal-leading-zero) / "";
+    letter-spacing: var(--pb-sl-tracking-display);
+    color: color-mix(in sRGB, var(--r-text) 35%, var(--r-background));
+    font-size: var(--apex-text-3xl);
+    font-weight: var(--apex-font-light);
+    line-height: var(--apex-leading-none);
+    inset-block-start: 3.15rem;
+    inset-inline-end: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .pb-icon__header :is(.pb-ui-link, a),
+  .pb-icon__header:not(:has(> :is(.pb-ui-link, a))) {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: end;
+    text-decoration: none;
+    color: var(--r-heading);
+    gap: var(--apex-space-m);
+    min-block-size: var(--apex-interactive-min-size);
+  }
+
+  /* The disc sits at the top of the row, so its centre is always on the rule (2.25rem). With the row's
+     align-items: end, a title taller than the disc pushed the disc down and the rule cut it off centre. */
+  .pb-icon__header :is(.field--name-pb-content-image-icon, .icon-wrapper) {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .pb-icon__header .field--name-pb-content-image-icon img {
+    display: block;
+    padding: var(--apex-space-2xs);
+    object-fit: contain;
+    border: var(--apex-border-medium) solid var(--r-heading);
+    border-radius: 50%;
+    background: var(--r-background);
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+  }
+
+  .pb-icon__header .icon-wrapper {
+    --apex-icon-ground: var(--r-background);
+
+    display: grid;
+    place-items: center;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    margin: 0;
+    border: var(--apex-border-medium) solid var(--r-heading);
+    border-radius: 50%;
+  }
+
+  .pb-icon__header .icon-wrapper :is(span, .apex-icon) {
+    color: var(--r-heading) !important;
+    font-size: var(--apex-text-3xl) !important;
+  }
+
+  .pb-grid__wrapper .pb-content__title {
+    grid-row: 1;
+    grid-column: 2;
+    padding-block-start: var(--apex-space-s);
+    padding-inline-end: var(--apex-space-2xl);
+    letter-spacing: var(--pb-sl-tracking-snug);
+    color: inherit;
+    font-size: var(--apex-text-lg);
+    font-weight: var(--apex-font-bold, 700);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-3xl) / var(--apex-leading-base));
+    margin-block: 0;
+  }
+
+  .pb-ui-link:hover .pb-content__title {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .pb-icon__inner:hover,
+  .pb-icon__inner:focus-within {
+    box-shadow: none;
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body {
+    max-inline-size: 32rem;
+    margin: var(--apex-space-xs) 0 0 var(--apex-space-3xl);
+    color: var(--r-text);
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body p {
+    margin: 0;
+  }
+
+  .pb-ui-link:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--r-link);
+    outline-offset: var(--pb-px6);
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid :is(.pb-icon__inner, .pb-icon__inner > .pb-content__full) {
+  align-items: stretch;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid :is(.pb-icon__header, .pb-icon__header .pb-ui-link, .pb-icon__inner .field--name-pb-content-body) {
+  align-self: stretch;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper .pb-icon__inner {
+  text-align: start;
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid {
+  & > .pb-ui-inner > .pb-content__full > .pb-content__title {
+    margin-block-end: var(--apex-space-l);
+  }
+
+  .pb-grid__wrapper .pb-content__title {
+    padding-block-start: var(--apex-space-m);
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body {
+    margin-block-start: var(--apex-space-2xs);
+    font-size: var(--apex-text-base);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xs) / var(--apex-leading-base));
+  }
+
+  .pb-grid__wrapper .field--name-pb-content-body p {
+    font-size: inherit;
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid {
+  --apex-patterns-gr-end: clamp(1rem, 5vw, 4.5rem);
+
+  .pb-grid__wrapper > .paragraph {
+    padding-inline: 0 var(--apex-patterns-gr-end);
+    background-clip: content-box;
+    background-origin: content-box;
+  }
+
+  .pb-grid__wrapper > .paragraph::after {
+    inset-inline-end: var(--apex-patterns-gr-end);
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph:nth-child(2n) {
+    padding-inline-end: 0;
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph:nth-child(2n)::after {
+    inset-inline-end: 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper .pb-content__title {
+  align-self: start;
+  padding-block-start: var(--apex-space-2xl);
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid {
+    --apex-patterns-gr-end: 0px;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph {
+    padding-block-end: var(--apex-space-m);
+  }
+}
+
+/* Grid rows: cards on phones (below 36rem, owner 2026-12-10). The desktop row (disc column, title beside it,
+   body indented under it) squeezed the title and body into a narrow column. Each item becomes a card: a light
+   border, the disc and the title on one row, the number in the top corner, the body full width. The long rule
+   is dropped; the card edge does its job. */
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph {
+    padding: var(--apex-space-m);
+    border: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--r-heading) 22%, var(--r-background));
+    background-image: none;
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph::after {
+    font-size: var(--apex-text-xl);
+    inset-block-start: var(--apex-space-m);
+    inset-inline-end: var(--apex-space-m);
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header :is(.pb-ui-link, a),
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header:not(:has(> :is(.pb-ui-link, a))) {
+    grid-template-columns: 3.25rem 1fr;
+    align-items: center;
+    gap: var(--apex-space-s);
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header .field--name-pb-content-image-icon img,
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__header .icon-wrapper {
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper .pb-content__title {
+    align-self: center;
+    padding-block-start: 0;
+    padding-inline-end: var(--apex-space-xl);
+  }
+
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper .field--name-pb-content-body {
+    max-inline-size: none;
+    margin: var(--apex-space-s) 0 0;
+  }
+}
+
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-ui-link:focus-visible .pb-content__title {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph::after {
+    color: var(--r-text);
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-grid__wrapper > .paragraph {
+    background-image: none;
+  }
+}
+
+/* The grid item is the card frame and the icon card sits flush on its edge, so it keeps still on hover: the shared card lift (pb-sl-base.css) would lift it out of the frame and open a seam. */
+.paragraphs-bundles.pb-sl-grid.pb-sl-grid--rows.pb-grid .pb-icon__inner:has(a[href]):is(:hover, :focus-within) {
+  translate: none;
+}

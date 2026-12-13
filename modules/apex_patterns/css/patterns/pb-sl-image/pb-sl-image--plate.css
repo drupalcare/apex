@@ -1,0 +1,13 @@
+.paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper img {
+  border: var(--pb-sl-card-border);
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper img {
+    border-width: var(--apex-border-medium);
+  }
+}
