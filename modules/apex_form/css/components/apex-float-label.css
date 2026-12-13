@@ -71,6 +71,13 @@
 .apex-float-label .apex-input,
 .apex-float-label .apex-textarea {
   padding-block-start: calc(var(--apex-form-padding-y) + var(--apex-space-xs));
+  /* The field and its focus ring paint under the label by z-index, not by
+     the static-under-positioned rule alone: on Chrome 127 (old headless,
+     drupal.org CI) the ring showed through the label's opaque half (166px)
+     although the label was positioned at z-index 1. Relative position adds
+     no offset, so nothing moves. */
+  position: relative;
+  z-index: var(--apex-z-base, 0);
 }
 
 /* ==========================================================================
