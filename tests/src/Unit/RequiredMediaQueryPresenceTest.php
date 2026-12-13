@@ -16,6 +16,11 @@ use PHPUnit\Framework\TestCase;
  * presence. Every CSS file must include `prefers-reduced-motion`,
  * `prefers-contrast: more`, `forced-colors: active` and `print`.
  *
+ * apex_patterns is graded per family, not per file: a family's root
+ * stylesheet plus its per-variant and later-tier files must carry the four
+ * between them, because the root loads whenever any of its files does
+ * (see patternFamily()).
+ *
  * Exemptions are derived, not listed: a file is exempt when it has no
  * declaration any of the four queries could act on.
  *

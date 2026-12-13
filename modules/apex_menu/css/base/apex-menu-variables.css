@@ -249,6 +249,24 @@ ul.apex-menu__menubar .apex-menu__arrow {
 }
 
 /* ==========================================================================
+   Z-INDEX LAYERING - The band and slot holding an open menu
+   apex_theme's region wrappers are size containers (container-type:
+   inline-size, apex-container-queries.css). Engines that still give a size
+   container layout containment make every wrapper a stacking context, so a
+   dropdown's z-index above stops at its own region and the next region
+   paints over it and takes its clicks. The CSSWG dropped that containment
+   on 2024-07-24 (w3c/csswg-drafts#10544); Chrome 127.0.6533.119 still has
+   it (measured 2026-12-12: the main region took a click on an open
+   content_above dropdown). The band is a flex item of .apex-page and the
+   slot a grid item, so z-index lifts them with no position and no new
+   containing block. Overlay and off-canvas bands keep their own layers.
+   ========================================================================== */
+
+:where(.apex-container:not(.apex-overlay, .apex-offcanvas), .apex-region-slot):has(.apex-menu__inner:hover, .apex-menu__inner:focus-within, .apex-menu__submenu.is-toggled) {
+  z-index: 1;
+}
+
+/* ==========================================================================
    Z-INDEX LAYERING - Nav Primary region
    Uses theme z-index token for nav-primary layer.
    ========================================================================== */

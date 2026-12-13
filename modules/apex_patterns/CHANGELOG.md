@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Six style sets no pattern used: band, flip, icon-grid, quote, split and stat-strip (their `pb-sl-*` stylesheets and libraries). A check of 48 demo sites found no section using them. Closest replacements: parallax "band", grid "flip", the grid family, text "quote" and grid "quotes", the two-col family, and widget "figure". A site that added one of these classes by hand loses those styles.
+
 ### Changed
 
 - Pattern styles now load per pattern variant, only on pages that use them. On Drupal 11.5 and later each style file loads after the lower-tier files of its family; on 11.3 and 11.4, which have no library `after` key, they are listed as dependencies instead, so the order is the same and the family's other variants load with it.

@@ -192,8 +192,8 @@ pb-sl-listing:
   dependencies:
     - apex_patterns/pb-sl-base
 
-# New families, 2026-11-05 (wave 2 patterns). Same shape as the others; named in
-# PatternStyleHooks::FAMILIES_WITH_CSS.
+# New families, 2026-11-05 (wave 2 patterns). Same shape as the others: the
+# family root is declared here; its variant libraries by PatternLibraryHooks.
 pb-sl-form:
   css:
     component:
