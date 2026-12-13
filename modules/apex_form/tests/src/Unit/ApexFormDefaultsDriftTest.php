@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_form\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_form\ApexFormDefaults;
 use Drupal\apex_form\Service\Form\FormElementsFormBuilderInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -20,6 +21,7 @@ use Symfony\Component\Yaml\Yaml;
  * @group apex_form
  */
 #[CoversClass(ApexFormDefaults::class)]
+#[Group('apex_form')]
 final class ApexFormDefaultsDriftTest extends TestCase {
 
   /**

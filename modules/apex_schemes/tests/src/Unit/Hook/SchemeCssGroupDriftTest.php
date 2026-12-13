@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Hook;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -81,7 +82,7 @@ final class SchemeCssGroupDriftTest extends TestCase {
    * @param string $kind
    *   Human name, for the failure message.
    */
-  #[\PHPUnit\Framework\Attributes\DataProvider('schemeKinds')]
+  #[DataProvider('schemeKinds')]
   public function testEveryKindOfSchemeIsRecognized(
     string $marker,
     string $kind,

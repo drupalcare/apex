@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\ColorScheme;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_schemes\GroundSet;
 use Drupal\apex_schemes\SchemeMode;
 use Drupal\apex_schemes\Service\ColorScheme\ColorSchemeProviderInterface;
@@ -26,6 +27,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(ColorSchemeRegistry::class)]
+#[Group('apex_schemes')]
 class ColorSchemeRegistryTest extends TestCase {
 
   /**

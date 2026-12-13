@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_ai_bridge\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -23,6 +24,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[RunTestsInSeparateProcesses]
+#[Group('apex_ai_bridge')]
 final class SchemeGenerationThroughBridgeTest extends KernelTestBase {
 
   /**

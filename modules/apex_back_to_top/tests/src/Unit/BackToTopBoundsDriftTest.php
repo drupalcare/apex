@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_back_to_top\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_back_to_top\BackToTopDefaults;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -43,6 +44,7 @@ use Symfony\Component\Yaml\Yaml;
  * @group apex_back_to_top
  */
 #[CoversClass(BackToTopDefaults::class)]
+#[Group('apex_back_to_top')]
 final class BackToTopBoundsDriftTest extends TestCase {
 
   /**

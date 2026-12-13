@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_ai_bridge\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_schemes\ColorSchemeInterface;
 use Drupal\apex_schemes\GroundSet;
 use Drupal\apex_schemes\Service\Ai\AiColorServiceInterface;
@@ -27,6 +28,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[RunTestsInSeparateProcesses]
+#[Group('apex_ai_bridge')]
 final class GenerateSchemeSuccessTest extends KernelTestBase {
 
   use UserCreationTrait;

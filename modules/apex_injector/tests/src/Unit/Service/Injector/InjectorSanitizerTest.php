@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_injector\Unit\Service\Injector;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_injector\Service\Injector\InjectorSanitizer;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -22,6 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(InjectorSanitizer::class)]
+#[Group('apex_injector')]
 final class InjectorSanitizerTest extends UnitTestCase {
 
   /**

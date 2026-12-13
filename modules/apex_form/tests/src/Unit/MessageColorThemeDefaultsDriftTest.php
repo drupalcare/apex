@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_form\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_form\Service\Form\MessageColorAnalyzerInterface;
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -25,6 +26,7 @@ use PHPUnit\Framework\TestCase;
  * @group apex_form
  */
 #[CoversClass(MessageColorAnalyzerInterface::class)]
+#[Group('apex_form')]
 final class MessageColorThemeDefaultsDriftTest extends TestCase {
 
   use MonorepoRootTrait;

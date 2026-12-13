@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_overlay_login\Unit\Plugin\Block;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_overlay_login\Plugin\Block\OverlayLoginBlock;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -17,6 +18,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(OverlayLoginBlock::class)]
+#[Group('apex_overlay_login')]
 class OverlayLoginBlockHexTest extends TestCase {
 
   /**

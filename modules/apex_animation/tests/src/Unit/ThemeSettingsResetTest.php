@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_animation\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_animation\ApexAnimationDefaults;
 use Drupal\apex_animation\EventSubscriber\ThemeSettingsSubscriber;
 use Drupal\Core\Form\FormState;
@@ -23,6 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * @group apex_animation
  */
 #[CoversClass(ThemeSettingsSubscriber::class)]
+#[Group('apex_animation')]
 final class ThemeSettingsResetTest extends UnitTestCase {
 
   /**

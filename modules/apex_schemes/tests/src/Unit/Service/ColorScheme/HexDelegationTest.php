@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\ColorScheme;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Color\HexColor;
 use Drupal\apex_color\Service\Color\ColorUtility;
 use Drupal\apex_schemes\Service\ColorScheme\ColorSchemeAccessibilityValidator;
@@ -21,6 +22,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[CoversClass(ColorSchemeFormBuilder::class)]
 #[CoversClass(ColorSchemeAccessibilityValidator::class)]
+#[Group('apex_schemes')]
 class HexDelegationTest extends TestCase {
 
   /**

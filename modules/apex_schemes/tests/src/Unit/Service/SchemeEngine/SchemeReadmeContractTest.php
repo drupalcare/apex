@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\SchemeEngine;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\apex_schemes\PaletteRole;
 use Drupal\apex_schemes\Service\SchemeEngine\SchemeTemplateParser;
@@ -31,6 +32,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversNothing]
+#[Group('apex_schemes')]
 class SchemeReadmeContractTest extends TestCase {
 
   /**

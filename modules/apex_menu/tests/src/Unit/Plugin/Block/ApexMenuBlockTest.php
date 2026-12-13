@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_menu\Unit\Plugin\Block;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Form\Color\ColorFieldBuilder;
 use Drupal\apex\Service\Form\Schema\SchemaBoundResolverInterface;
 use Drupal\apex\Service\Form\Dimension\DimensionFieldBuilder;
@@ -38,6 +39,7 @@ use Psr\Log\NullLogger;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(ApexMenuBlock::class)]
+#[Group('apex_menu')]
 final class ApexMenuBlockTest extends TestCase {
 
   /**

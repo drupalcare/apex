@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_region_backgrounds\Unit\Feature;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_region_backgrounds\Hook\ApexRegionBackgroundsConfigSchema;
 use Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundSettingsLoader;
 use Drupal\apex_region_backgrounds\Feature\ApexRegionBackgroundsFeatureProvider;
@@ -16,6 +17,7 @@ use PHPUnit\Framework\TestCase;
  * @group apex_region_backgrounds
  */
 #[CoversClass(ApexRegionBackgroundsFeatureProvider::class)]
+#[Group('apex_region_backgrounds')]
 final class ApexRegionBackgroundsFeatureProviderTest extends TestCase {
 
   /**

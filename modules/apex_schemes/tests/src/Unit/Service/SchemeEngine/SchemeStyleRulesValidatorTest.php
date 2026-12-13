@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\SchemeEngine;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_color\Service\Color\ColorUtilityInterface;
 use Drupal\apex_schemes\Service\SchemeEngine\SchemeStyleRulesValidator;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -32,6 +33,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(SchemeStyleRulesValidator::class)]
+#[Group('apex_schemes')]
 class SchemeStyleRulesValidatorTest extends TestCase {
 
   /**

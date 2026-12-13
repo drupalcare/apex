@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Unit\Service\Security;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Security\CssColorSanitizer;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -21,6 +22,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(CssColorSanitizer::class)]
+#[Group('apex_color')]
 class CssColorSanitizerTest extends TestCase {
 
   /**

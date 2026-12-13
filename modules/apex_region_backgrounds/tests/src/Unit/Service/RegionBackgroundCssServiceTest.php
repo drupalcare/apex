@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_region_backgrounds\Unit\Service;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Css\ApexCssFileManagerInterface;
 use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\apex\Service\Security\CssUrlEscaper;
@@ -36,6 +37,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @group apex_region_backgrounds
  */
 #[CoversClass(RegionBackgroundCssService::class)]
+#[Group('apex_region_backgrounds')]
 final class RegionBackgroundCssServiceTest extends UnitTestCase {
 
   /**

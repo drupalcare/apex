@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_region_backgrounds\Unit\Service;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_region_backgrounds\Service\RegionBackground\RegionBackgroundSettings;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -14,6 +15,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @group apex_region_backgrounds
  */
 #[CoversClass(RegionBackgroundSettings::class)]
+#[Group('apex_region_backgrounds')]
 final class RegionBackgroundSettingsTest extends UnitTestCase {
 
   /**

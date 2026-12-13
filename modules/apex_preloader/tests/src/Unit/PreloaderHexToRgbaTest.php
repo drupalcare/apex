@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_preloader\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_preloader\Hook\ApexPreloaderHooks;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -17,6 +18,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(ApexPreloaderHooks::class)]
+#[Group('apex_preloader')]
 class PreloaderHexToRgbaTest extends TestCase {
 
   /**

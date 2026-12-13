@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Tests\apex\Traits\SettingsSchemaRosterTrait;
@@ -26,6 +28,7 @@ use Drupal\Tests\apex\Traits\SettingsSchemaRosterTrait;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[RunTestsInSeparateProcesses]
+#[Group('apex')]
 final class FeatureRosterCoverageTest extends KernelTestBase {
 
   use SettingsSchemaRosterTrait;
@@ -94,7 +97,7 @@ final class FeatureRosterCoverageTest extends KernelTestBase {
    * @param string $module
    *   The sub-module to check.
    */
-  #[\PHPUnit\Framework\Attributes\DataProvider('moduleProvider')]
+  #[DataProvider('moduleProvider')]
   public function testRostersAgree(string $module): void {
     // A sub-module whose contrib dependency is not in this codebase cannot be
     // enabled (apex_patterns needs paragraphs_bundles_apex); say so instead of

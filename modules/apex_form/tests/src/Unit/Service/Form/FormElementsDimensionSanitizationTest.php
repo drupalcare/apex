@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_form\Unit\Service\Form;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Form\Color\ColorFieldBuilderInterface;
 use Drupal\apex\Service\Form\Dimension\DimensionFieldBuilder;
 use Drupal\apex\Service\Security\CssDimensionSanitizer;
@@ -31,6 +32,7 @@ use Psr\Log\NullLogger;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(FormElementsFormBuilder::class)]
+#[Group('apex_form')]
 final class FormElementsDimensionSanitizationTest extends TestCase {
 
   /**

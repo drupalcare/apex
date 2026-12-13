@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_layout_builder\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Breakpoint\SiteBreakpointServiceInterface;
 use Drupal\apex_layout_builder\ApexLayoutBuilderDefaults;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -21,6 +22,7 @@ use Symfony\Component\Yaml\Yaml;
  * @group apex_layout_builder
  */
 #[CoversClass(ApexLayoutBuilderDefaults::class)]
+#[Group('apex_layout_builder')]
 final class ApexLayoutBuilderDefaultsTest extends TestCase {
 
   /**

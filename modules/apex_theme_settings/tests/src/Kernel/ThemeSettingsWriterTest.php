@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme_settings\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_theme_settings\Service\Config\ThemeSettingsWriterInterface;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -27,6 +28,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[RunTestsInSeparateProcesses]
+#[Group('apex_theme_settings')]
 final class ThemeSettingsWriterTest extends KernelTestBase {
 
   /**

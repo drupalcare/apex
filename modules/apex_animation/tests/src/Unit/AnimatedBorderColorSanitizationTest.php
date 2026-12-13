@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_animation\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Css\ApexInlineCssInjectorInterface;
 use Drupal\apex\Service\Security\CssColorSanitizer;
 use Drupal\apex\Service\Security\CssKeywordSanitizer;
@@ -30,6 +31,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(ApexAnimationHooks::class)]
+#[Group('apex_animation')]
 final class AnimatedBorderColorSanitizationTest extends TestCase {
 
   /**

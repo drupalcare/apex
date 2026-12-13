@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_ai_bridge\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_ai_bridge\Plugin\AiProvider\ApexGatewayProvider;
 use Drupal\apex_ai_bridge\Service\Gateway\DrupalAiGateway;
 use Drupal\KernelTests\KernelTestBase;
@@ -23,6 +24,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[RunTestsInSeparateProcesses]
+#[Group('apex_ai_bridge')]
 final class ApexGatewayProviderLoopTest extends KernelTestBase {
 
   /**

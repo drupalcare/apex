@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_blueprint\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\RegionBlockStatusServiceInterface;
 use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\apex_blueprint\Service\Blueprint\BlueprintRenderer;
@@ -23,6 +24,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @group apex_blueprint
  */
 #[CoversClass(BlueprintRenderer::class)]
+#[Group('apex_blueprint')]
 final class BlueprintRosterDriftTest extends UnitTestCase {
 
   /**

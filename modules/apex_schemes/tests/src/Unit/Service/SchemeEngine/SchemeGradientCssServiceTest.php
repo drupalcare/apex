@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\SchemeEngine;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Color\HexColor;
 use Drupal\apex\Service\RegionsProviderInterface;
 use Drupal\apex_color\Service\Color\ColorUtility;
@@ -36,6 +37,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @group apex_schemes
  */
 #[CoversClass(SchemeGradientCssService::class)]
+#[Group('apex_schemes')]
 final class SchemeGradientCssServiceTest extends UnitTestCase {
 
   /**

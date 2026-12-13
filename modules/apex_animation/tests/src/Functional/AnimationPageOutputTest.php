@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_animation\Functional;
 
+use Drupal\Component\Utility\DeprecationHelper;
+use Drupal\Core\Extension\ModuleWeight;
 use Drupal\apex_animation\ApexAnimationDefaults;
 use Drupal\apex_animation\Service\Animation\AnimationOptionsProviderInterface;
 use Drupal\Tests\apex\Functional\ApexThemeBrowserTestBase;
@@ -231,7 +233,7 @@ final class AnimationPageOutputTest extends ApexThemeBrowserTestBase {
    */
   public function testThePageWrapperClassSurvivesAnotherModulesAttribute(): void {
     $this->container->get('module_installer')->install(['apex_layout']);
-    module_set_weight('apex_layout', -10);
+    DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.5.0', fn() => \Drupal::service(ModuleWeight::class)->set('apex_layout', -10), fn() => module_set_weight('apex_layout', -10));
 
     $this->setAnimationSettings([
       ['animation__page_load_on', TRUE],

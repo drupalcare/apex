@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_typography\Unit\Service\Typography;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Security\CssDimensionSanitizer;
 use Drupal\apex_typography\ApexTypographyDefaults;
 use Drupal\apex_typography\Service\Typography\TypographyConfig;
@@ -27,6 +28,7 @@ use Psr\Log\NullLogger;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(TypographyConfig::class)]
+#[Group('apex_typography')]
 final class TypographyConfigDimensionSanitizationTest extends TestCase {
 
   /**

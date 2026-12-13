@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_width\Unit\Hook;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Css\ApexInlineCssInjectorInterface;
 use Drupal\apex\Service\Security\CssDimensionSanitizer;
 use Drupal\apex\Service\ThemeDetectionServiceInterface;
@@ -35,6 +36,7 @@ use Psr\Log\NullLogger;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(ApexWidthHooks::class)]
+#[Group('apex_width')]
 final class ApexWidthDimensionSanitizationTest extends TestCase {
 
   /**

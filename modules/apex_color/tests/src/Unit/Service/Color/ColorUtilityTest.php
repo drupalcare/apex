@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_color\Unit\Service\Color;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_color\Service\Color\ColorUtility;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -21,6 +22,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(ColorUtility::class)]
+#[Group('apex_color')]
 class ColorUtilityTest extends TestCase {
 
   /**

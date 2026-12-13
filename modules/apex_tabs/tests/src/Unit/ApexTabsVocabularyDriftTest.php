@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_tabs\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_tabs\ApexTabsDefaults;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -28,6 +29,7 @@ use Symfony\Component\Yaml\Yaml;
  * @group apex_tabs
  */
 #[CoversClass(ApexTabsDefaults::class)]
+#[Group('apex_tabs')]
 final class ApexTabsVocabularyDriftTest extends TestCase {
 
   /**

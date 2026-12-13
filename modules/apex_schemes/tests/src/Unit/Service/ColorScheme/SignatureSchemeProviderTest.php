@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_schemes\Unit\Service\ColorScheme;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex\Service\Color\HexColor;
 use Drupal\apex_schemes\Service\ColorScheme\SignatureSchemeProvider;
 use Drupal\Core\Extension\ExtensionPathResolver;
@@ -30,6 +31,7 @@ use Psr\Log\LoggerInterface;
  * @group apex_schemes
  */
 #[CoversClass(SignatureSchemeProvider::class)]
+#[Group('apex_schemes')]
 final class SignatureSchemeProviderTest extends UnitTestCase {
 
   /**

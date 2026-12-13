@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_responsive_image\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_responsive_image\Service\Calculator\SlotWidthCalculator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -16,6 +17,7 @@ use PHPUnit\Framework\TestCase;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[CoversClass(SlotWidthCalculator::class)]
+#[Group('apex_responsive_image')]
 final class SlotWidthCalculatorTest extends TestCase {
 
   /**

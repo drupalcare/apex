@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_toast\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\apex_form\Service\Form\MessageColorAnalyzerInterface;
 use Drupal\Tests\apex\Traits\MonorepoRootTrait;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -33,6 +34,7 @@ use PHPUnit\Framework\TestCase;
  * @group apex_toast
  */
 #[CoversNothing]
+#[Group('apex_toast')]
 final class ToastColorFallbackDriftTest extends TestCase {
 
   use MonorepoRootTrait;
