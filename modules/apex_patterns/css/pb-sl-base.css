@@ -9,6 +9,258 @@
   initial-value: none;
 }
 
+/*
+ * The icon tokens are registered as <url> so each one resolves against
+ * this file. Unregistered, a relative url() in a custom property resolves
+ * against the stylesheet that reads it, and the pattern files two folders
+ * down (css/patterns/<family>/) requested css/patterns/images/... (404).
+ */
+@property --pb-sl-icon-arrow-forward {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-bolt {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-campaign {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-check {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-check-circle {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-chevron-right {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-close {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-description {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-download {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-east {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-explore {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-flag {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-format-quote {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-info {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-layers {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-link {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-location-on {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-menu-book {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-arrow-back {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-arrow-back-ios-new {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-arrow-forward {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-arrow-forward-ios {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-chevron-left {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-chevron-right {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-east {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-format-quote {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-keyboard-arrow-down {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-keyboard-arrow-up {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-pause {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-play-arrow {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-motion-west {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-north-east {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-open-in-new {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-photo-camera {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-play-arrow {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-rocket-launch {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-schedule {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-south {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-support {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-tune {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --pb-sl-icon-zoom-in {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
 .paragraphs-bundles.pb-sl {
   --pb-sl-gap: var(--apex-gap, var(--apex-space-s));
   --pb-sl-pad: var(--apex-space-m);
