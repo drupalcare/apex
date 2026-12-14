@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-13
 
 ### Added
 
@@ -91,8 +91,6 @@ and this project adheres to
 
 - **The typography setting reaches `body`, not only `.apex-page`.** When the owner changes the scale, `ApexTokenHooks` also writes the body size and the text steps beside it (xs, 2xs, lg) on `body`, so reading text outside the page wrapper follows the setting. Core's toolbar keeps its own sizes; navigation text without its own size rule inherits body's (see the class docblock).
 - **Default type tokens now equal the scale; the 14px floor never lifts small text or a small body above the owner's size.** `ApexTokenHooks` writes the scale only when the owner changed the base or width, and no longer writes the no-op `--apex-body-line-height: var(--apex-leading-base)` in auto mode (rule 34).
-
-## [1.0.0] - Initial Release
 
 ### Added
 
