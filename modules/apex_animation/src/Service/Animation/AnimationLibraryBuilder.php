@@ -138,7 +138,6 @@ final class AnimationLibraryBuilder implements AnimationLibraryBuilderInterface 
     $assetsPath = $this->getAssetsPath();
 
     return [
-      'header' => TRUE,
       'css' => [
         // The fade writes inline opacity; this style sheet is the only thing
         // that can override it while the live color panel owns page scroll.

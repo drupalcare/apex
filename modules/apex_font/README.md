@@ -52,7 +52,7 @@ present, is reachable from the same path or from `/admin/config/apex/*`. See
 module source for the full list of theme-settings keys this module owns.
 
 <!-- APEX-DERIVED: settings -->
-This module declares **17 settings** under `apex_apex_font.theme_settings`. The full list with types, labels and defaults is `config/schema/apex_font.schema.yml` — that file ships with the module and is the one source of truth for them.
+This module declares **24 settings** under `apex_apex_font.theme_settings`. The full list with types, labels and defaults is `config/schema/apex_font.schema.yml` — that file ships with the module and is the one source of truth for them.
 <!-- /APEX-DERIVED -->
 
 

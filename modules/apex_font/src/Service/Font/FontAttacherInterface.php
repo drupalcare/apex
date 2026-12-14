@@ -87,6 +87,24 @@ interface FontAttacherInterface {
   public const SETTING_MATERIAL_SYMBOLS_LOCAL = 'font__material_symbols_local_on';
 
   /**
+   * Each "Load locally" toggle mapped to its "Preload" toggle, per font slot.
+   *
+   * Each preload toggle is shown only while its local toggle is on, defaults
+   * to off, and is reset to off on submit when its local toggle is off.
+   *
+   * @var array<string, string>
+   */
+  public const PRELOAD_TOGGLES = [
+    'font__awesome_local_on' => 'font__awesome_preload_on',
+    'font__material_symbols_local_on' => 'font__material_symbols_preload_on',
+    'font__global_local_on' => 'font__global_preload_on',
+    'font__heading_local_on' => 'font__heading_preload_on',
+    'font__special_local_on' => 'font__special_preload_on',
+    'font__site_name_local_on' => 'font__site_name_preload_on',
+    'font__title_local_on' => 'font__title_preload_on',
+  ];
+
+  /**
    * Theme setting key for first import Google font URL.
    */
   public const SETTING_IMPORT_URL_1 = 'font__import_url_1';
@@ -159,5 +177,19 @@ interface FontAttacherInterface {
    *   Origin URLs (e.g. "https://fonts.gstatic.com"), possibly empty.
    */
   public function getActiveCdnDomains(): array;
+
+  /**
+   * Returns the local woff2 files the page should preload.
+   *
+   * One file per font slot whose "Load locally" and "Preload" toggles are
+   * both on and whose font is served locally (PRELOAD_TOGGLES): the global
+   * and special fonts at 400, heading, site name and page title at 700, the
+   * Font Awesome solid file and the selected Material Symbols file. Empty
+   * when no preload toggle is on.
+   *
+   * @return list<string>
+   *   Paths relative to the apex_font module root.
+   */
+  public function getPreloadFiles(): array;
 
 }

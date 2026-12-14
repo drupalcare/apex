@@ -64,4 +64,18 @@ final class ApexCapabilitiesTest extends ApexThemeWebDriverTestBase {
     );
   }
 
+  /**
+   * The capability script loads in the footer, not the head.
+   *
+   * It is a Drupal behavior, so loading it in <head> only pulled core/drupal,
+   * drupalSettings and once into the head with no earlier effect.
+   */
+  public function testCapabilitiesScriptLoadsInFooter(): void {
+    $this->drupalGet('user/login');
+    $assert = $this->assertSession();
+    $assert->waitForElementVisible('css', 'body[data-once~="apex-capabilities"]');
+    $assert->elementNotExists('xpath', '//head/script[contains(@src, "apex-capabilities.js")]');
+    $assert->elementExists('xpath', '//body//script[contains(@src, "apex-capabilities.js")]');
+  }
+
 }

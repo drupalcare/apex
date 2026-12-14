@@ -58,6 +58,13 @@ final class ApexFontFeatureProvider implements ApexFeatureProviderInterface {
       'font__awesome_local_on',
       'font__material_symbols',
       'font__material_symbols_local_on',
+      'font__awesome_preload_on',
+      'font__material_symbols_preload_on',
+      'font__global_preload_on',
+      'font__heading_preload_on',
+      'font__special_preload_on',
+      'font__site_name_preload_on',
+      'font__title_preload_on',
     ];
   }
 

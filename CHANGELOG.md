@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- APEX Font: a "Preload this font" checkbox under each "Load ... font locally"
+  checkbox (Font Awesome, Material Symbols, Global, Heading and Special fonts,
+  the site name font in Header, and the page title font in Title). It shows only
+  while that font loads locally and is off by default, so existing sites preload
+  nothing until an administrator ticks it. A ticked box adds one
+  `<link rel="preload">` for that font's local file.
+
+### Changed
+- The APEX capabilities script and the APEX Animation scroll fade script now
+  load at the end of the page instead of in the page head. Both are Drupal
+  behaviors, so they run at the same point as before.
+
+### Fixed
+- Pattern icons no longer return 404: the `--pb-sl-icon-*` tokens are
+  registered with `@property`, so their image paths resolve against
+  `pb-sl-base.css`.
+- Menu icons are sized by height, so wide icons are no longer shown at half
+  size.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

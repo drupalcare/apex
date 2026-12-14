@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_font\Unit\EventSubscriber;
 
 use Drupal\apex_font\EventSubscriber\ThemeSettingsSubscriber;
+use Drupal\apex_font\Service\Font\FontAttacherInterface;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Form\FormState;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -96,6 +97,79 @@ final class LocalToggleResetTest extends TestCase {
       $this->assertArrayHasKey($toggle, $mapping, "$toggle missing from the schema.");
       $this->assertFalse($mapping[$toggle]['default_value'] ?? NULL, "$toggle default is not false.");
     }
+    // Every preload toggle defaults to off: nothing is preloaded unasked.
+    foreach (FontAttacherInterface::PRELOAD_TOGGLES as $preload) {
+      $this->assertArrayHasKey($preload, $mapping, "$preload missing from the schema.");
+      $this->assertFalse($mapping[$preload]['default_value'] ?? NULL, "$preload default is not false.");
+    }
+  }
+
+  /**
+   * Every local toggle has exactly one preload toggle, and the reverse.
+   */
+  public function testEveryLocalToggleHasPreloadToggle(): void {
+    $locals = array_column(ThemeSettingsSubscriber::LOCAL_TOGGLE_GATES, 1);
+    sort($locals);
+    $paired = array_keys(FontAttacherInterface::PRELOAD_TOGGLES);
+    sort($paired);
+    $this->assertSame($locals, $paired);
+  }
+
+  /**
+   * Data provider: every local toggle with its preload toggle.
+   *
+   * @return array<string, array{string, string}>
+   *   Local toggle key, preload toggle key.
+   */
+  public static function preloadProvider(): array {
+    $cases = [];
+    foreach (FontAttacherInterface::PRELOAD_TOGGLES as $local => $preload) {
+      $cases[$preload] = [$local, $preload];
+    }
+    return $cases;
+  }
+
+  /**
+   * A ticked preload box is stored off when its local box is off.
+   */
+  #[DataProvider('preloadProvider')]
+  public function testPreloadIsResetWhenLocalIsOff(string $local, string $preload): void {
+    $formState = new FormState();
+    $formState->setValues([$local => 0, $preload => 1]);
+    $form = [];
+
+    ThemeSettingsSubscriber::resetLocalToggleSubmit($form, $formState);
+
+    $this->assertSame(0, $formState->getValue($preload), "$preload outlived $local being off.");
+  }
+
+  /**
+   * A select at its off value clears the local box and then its preload box.
+   */
+  #[DataProvider('gatesProvider')]
+  public function testPreloadIsResetWhenSelectIsOff(string $select, string $off, string $toggle): void {
+    $preload = FontAttacherInterface::PRELOAD_TOGGLES[$toggle];
+    $formState = new FormState();
+    $formState->setValues([$select => $off, $toggle => 1, $preload => 1]);
+    $form = [];
+
+    ThemeSettingsSubscriber::resetLocalToggleSubmit($form, $formState);
+
+    $this->assertSame(0, $formState->getValue($preload));
+  }
+
+  /**
+   * With the local box on, the ticked preload box is kept (negative control).
+   */
+  #[DataProvider('preloadProvider')]
+  public function testPreloadIsKeptWhenLocalIsOn(string $local, string $preload): void {
+    $formState = new FormState();
+    $formState->setValues([$local => 1, $preload => 1]);
+    $form = [];
+
+    ThemeSettingsSubscriber::resetLocalToggleSubmit($form, $formState);
+
+    $this->assertSame(1, $formState->getValue($preload));
   }
 
 }

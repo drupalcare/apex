@@ -21,6 +21,13 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
 final class FontAttacher implements FontAttacherInterface {
 
   /**
+   * Preload file per font id and weight, memoized for the request.
+   *
+   * @var array<string, string|null>
+   */
+  private array $preloadCache = [];
+
+  /**
    * Constructs a FontAttacher service.
    *
    * @param \Drupal\apex_font\Service\Font\FontDataProviderInterface $dataProvider
@@ -215,6 +222,142 @@ final class FontAttacher implements FontAttacherInterface {
     }
 
     return array_values(array_unique($domains));
+  }
+
+  /**
+   * Font purpose => [its category, its preload toggle, the weight to preload].
+   *
+   * The category decides "load locally" (shouldLoadLocally()); the weight is
+   * the face the slot renders with: 400 for body text, 700 for headings, the
+   * site name and the page title (--apex-font-heading-weight).
+   *
+   * @var array<string, array{string, string, int}>
+   */
+  private const PRELOAD_PURPOSES = [
+    'global' => [
+      FontDataProviderInterface::CATEGORY_GLOBAL,
+      'font__global_preload_on',
+      FontFacePreloadResolver::GLOBAL_WEIGHT,
+    ],
+    'heading' => [
+      FontDataProviderInterface::CATEGORY_HEADING,
+      'font__heading_preload_on',
+      FontFacePreloadResolver::HEADING_WEIGHT,
+    ],
+    'site_name' => [
+      FontDataProviderInterface::CATEGORY_SITE_NAME,
+      'font__site_name_preload_on',
+      FontFacePreloadResolver::HEADING_WEIGHT,
+    ],
+    'title' => [
+      FontDataProviderInterface::CATEGORY_PAGE_TITLE,
+      'font__title_preload_on',
+      FontFacePreloadResolver::HEADING_WEIGHT,
+    ],
+    'special' => [
+      FontDataProviderInterface::CATEGORY_SPECIAL,
+      'font__special_preload_on',
+      FontFacePreloadResolver::GLOBAL_WEIGHT,
+    ],
+  ];
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getPreloadFiles(): array {
+    $files = [];
+
+    foreach ($this->getSelectedFonts() as $fontSetting => $fontInfo) {
+      // @phpstan-ignore function.alreadyNarrowedType
+      if (!is_string($fontSetting)) {
+        continue;
+      }
+      $fontId = $this->extractFontId($fontSetting);
+      // Same decision as attachGoogleFonts(): only a file the page loads.
+      if ($fontId === NULL || !$this->dataProvider->hasLocalSupport($fontId, $fontInfo['category'])) {
+        continue;
+      }
+      foreach ($fontInfo['purposes'] as $purpose) {
+        if (!isset(self::PRELOAD_PURPOSES[$purpose])) {
+          continue;
+        }
+        [$category, $preloadKey, $weight] = self::PRELOAD_PURPOSES[$purpose];
+        // Preload only where this slot's own "Load locally" box is on.
+        if (!$this->shouldLoadLocally($category) || !(bool) $this->getThemeSetting($preloadKey)) {
+          continue;
+        }
+        $file = $this->resolvePreloadFile($fontId, $weight);
+        if ($file !== NULL) {
+          $files[$file] = $file;
+        }
+      }
+    }
+
+    // Icon fonts: one file each, only when served locally and opted in.
+    $fa = (string) $this->getThemeSetting(self::SETTING_FONT_AWESOME);
+    $faVersions = $this->dataProvider->getFontAwesomeVersions();
+    if (isset($faVersions[$fa]['local_css'])
+      && (bool) $this->getThemeSetting(self::SETTING_FONT_AWESOME_LOCAL)
+      && (bool) $this->getThemeSetting(self::PRELOAD_TOGGLES[self::SETTING_FONT_AWESOME_LOCAL])) {
+      $file = $this->resolveIconPreloadFile((string) $faVersions[$fa]['local_css'], 'solid');
+      if ($file !== NULL) {
+        $files[$file] = $file;
+      }
+    }
+    $ms = (string) $this->getThemeSetting(self::SETTING_MATERIAL_SYMBOLS);
+    $msStyles = $this->dataProvider->getMaterialSymbolsStyles();
+    if (isset($msStyles[$ms]['local_css'])
+      && (bool) $this->getThemeSetting(self::SETTING_MATERIAL_SYMBOLS_LOCAL)
+      && (bool) $this->getThemeSetting(self::PRELOAD_TOGGLES[self::SETTING_MATERIAL_SYMBOLS_LOCAL])) {
+      $file = $this->resolveIconPreloadFile((string) $msStyles[$ms]['local_css'], $ms);
+      if ($file !== NULL) {
+        $files[$file] = $file;
+      }
+    }
+
+    return array_values($files);
+  }
+
+  /**
+   * Resolves an icon font's preload file from its bundled stylesheet.
+   *
+   * @param string $localCss
+   *   The stylesheet file name under assets/ (FontDataProvider local_css).
+   * @param string $prefer
+   *   A word the wanted file name contains ('solid' for Font Awesome).
+   *
+   * @return string|null
+   *   The module-relative woff2 path, or NULL.
+   */
+  private function resolveIconPreloadFile(string $localCss, string $prefer): ?string {
+    $key = 'icon:' . $localCss . ':' . $prefer;
+    if (!array_key_exists($key, $this->preloadCache)) {
+      $sheet = dirname(__DIR__, 3) . '/assets/' . $localCss;
+      $css = is_file($sheet) ? (string) file_get_contents($sheet) : '';
+      $this->preloadCache[$key] = $css === '' ? NULL : FontFacePreloadResolver::resolveIcon($css, $prefer);
+    }
+    return $this->preloadCache[$key];
+  }
+
+  /**
+   * Resolves one font's preload file from its bundled @font-face sheet.
+   *
+   * @param string $fontId
+   *   The font id.
+   * @param int $weight
+   *   The wanted weight.
+   *
+   * @return string|null
+   *   The module-relative woff2 path, or NULL.
+   */
+  private function resolvePreloadFile(string $fontId, int $weight): ?string {
+    $key = $fontId . ':' . $weight;
+    if (!array_key_exists($key, $this->preloadCache)) {
+      $sheet = dirname(__DIR__, 3) . '/' . FontFacePreloadResolver::faceCssPath($fontId);
+      $css = is_file($sheet) ? (string) file_get_contents($sheet) : '';
+      $this->preloadCache[$key] = $css === '' ? NULL : FontFacePreloadResolver::resolve($css, $weight);
+    }
+    return $this->preloadCache[$key];
   }
 
   /**

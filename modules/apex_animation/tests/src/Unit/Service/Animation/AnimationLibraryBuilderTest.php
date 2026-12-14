@@ -110,12 +110,15 @@ final class AnimationLibraryBuilderTest extends UnitTestCase {
   }
 
   /**
-   * The scroll-opacity library is header JS with core dependencies.
+   * The scroll-opacity library is footer JS with core dependencies.
+   *
+   * It is a Drupal behavior, so it runs after the DOM is ready either way;
+   * loading it in <head> only pulled core/drupal, drupalSettings and once
+   * into the head.
    */
   public function testBuildScrollOpacityLibrary(): void {
     $this->assertSame(
       [
-        'header' => TRUE,
         // ⭐ THE STYLESHEET IS NOT DECORATION -- IT IS THE FIX FOR A REPORTED
         // BUG, added 2026-09-09. The fade writes inline `opacity` on every
         // region slot; when the live color panel takes the page's scroll into

@@ -9,6 +9,8 @@ use Drupal\apex_font\Service\Font\FontAttacherInterface;
 use Drupal\apex_font\Service\Font\FontLibraryBuilderInterface;
 use Drupal\apex_font\Service\Font\FontTypographyBuilderInterface;
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Extension\ModuleExtensionList;
+use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\apex\Service\Css\ApexInlineCssInjectorInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Routing\RouteMatchInterface;
@@ -48,6 +50,10 @@ final class ApexFontHooks {
    *   The per-font typography CSS builder.
    * @param \Drupal\apex\Service\Css\ApexInlineCssInjectorInterface $inlineCssInjector
    *   The inline CSS injector service.
+   * @param \Drupal\Core\File\FileUrlGeneratorInterface $fileUrlGenerator
+   *   The file URL generator, for preload hrefs.
+   * @param \Drupal\Core\Extension\ModuleExtensionList $moduleList
+   *   The module extension list, for the apex_font path.
    */
   public function __construct(
     private readonly FontAttacherInterface $fontAttacher,
@@ -55,6 +61,8 @@ final class ApexFontHooks {
     private readonly ThemeDetectionServiceInterface $themeDetection,
     private readonly FontTypographyBuilderInterface $typographyBuilder,
     private readonly ApexInlineCssInjectorInterface $inlineCssInjector,
+    private readonly FileUrlGeneratorInterface $fileUrlGenerator,
+    private readonly ModuleExtensionList $moduleList,
   ) {}
 
   /**
@@ -101,6 +109,7 @@ final class ApexFontHooks {
     }
 
     $this->attachPreconnectHints($attachments);
+    $this->attachFontPreloads($attachments);
 
     // Invalidate when theme settings change; vary by theme.
     $cacheMetadata = new CacheableMetadata();
@@ -157,6 +166,38 @@ final class ApexFontHooks {
           ],
         ],
         $headKey . '_dns',
+      ];
+    }
+  }
+
+  /**
+   * Attaches <link rel="preload"> for each opted-in locally served font.
+   *
+   * Head links only (second element FALSE): no HTTP Link header, so a cached
+   * response never advertises a file the page no longer uses. crossorigin is
+   * required for font preloads even on the same origin, or the browser
+   * fetches the file twice. Cacheability is the theme settings tag added by
+   * pageAttachments(), which covers every `font__*_preload_on` and font key.
+   *
+   * @param array<string, mixed> $attachments
+   *   The page attachments array.
+   */
+  private function attachFontPreloads(array &$attachments): void {
+    $files = $this->fontAttacher->getPreloadFiles();
+    if ($files === []) {
+      return;
+    }
+    $modulePath = $this->moduleList->getPath('apex_font');
+    foreach ($files as $file) {
+      $attachments['#attached']['html_head_link'][] = [
+        [
+          'rel' => 'preload',
+          'href' => $this->fileUrlGenerator->generateString($modulePath . '/' . $file),
+          'as' => 'font',
+          'type' => 'font/woff2',
+          'crossorigin' => 'anonymous',
+        ],
+        FALSE,
       ];
     }
   }

@@ -21,6 +21,12 @@ apex_apex_font.theme_settings:
       label: 'Load Font Awesome locally'
       default_value: false
 
+    # Preload the local Font Awesome solid font file. Shown only while it loads locally.
+    font__awesome_preload_on:
+      type: boolean
+      label: 'Preload the local Font Awesome file'
+      default_value: false
+
     # Material Symbols style selection.
     # Valid values: none, outlined, rounded, sharp
     font__material_symbols:
@@ -41,10 +47,22 @@ apex_apex_font.theme_settings:
       label: 'Load Material Symbols locally'
       default_value: false
 
+    # Preload the local Material Symbols font file. Shown only while it loads locally.
+    font__material_symbols_preload_on:
+      type: boolean
+      label: 'Preload the local Material Symbols file'
+      default_value: false
+
     # Load global fonts locally.
     font__global_local_on:
       type: boolean
       label: 'Load global fonts locally'
+      default_value: false
+
+    # Preload the local global font file (400). Shown only while it loads locally.
+    font__global_preload_on:
+      type: boolean
+      label: 'Preload the local global font file'
       default_value: false
 
     # Load heading fonts locally.
@@ -53,10 +71,22 @@ apex_apex_font.theme_settings:
       label: 'Load heading fonts locally'
       default_value: false
 
+    # Preload the local heading font file (700). Shown only while it loads locally.
+    font__heading_preload_on:
+      type: boolean
+      label: 'Preload the local heading font file'
+      default_value: false
+
     # Load special font locally.
     font__special_local_on:
       type: boolean
       label: 'Load special font locally'
+      default_value: false
+
+    # Preload the local special font file (400). Shown only while it loads locally.
+    font__special_preload_on:
+      type: boolean
+      label: 'Preload the local special font file'
       default_value: false
 
     # Load site name font locally.
@@ -65,10 +95,22 @@ apex_apex_font.theme_settings:
       label: 'Load site name font locally'
       default_value: false
 
+    # Preload the local site name font file (700). Shown only while it loads locally.
+    font__site_name_preload_on:
+      type: boolean
+      label: 'Preload the local site name font file'
+      default_value: false
+
     # Load page title font locally.
     font__title_local_on:
       type: boolean
       label: 'Load page title font locally'
+      default_value: false
+
+    # Preload the local page title font file (700). Shown only while it loads locally.
+    font__title_preload_on:
+      type: boolean
+      label: 'Preload the local page title font file'
       default_value: false
 
     # Global site font.

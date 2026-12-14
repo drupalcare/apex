@@ -124,7 +124,7 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
     }
     else {
       // Local loading: font-face CSS.
-      $fontFaceCss = $assetsPath . '/font-face/google-font-' . $fontId . '.css';
+      $fontFaceCss = FontFacePreloadResolver::faceCssPath($fontId);
       $library['css']['base'][$fontFaceCss] = [];
     }
 

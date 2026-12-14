@@ -144,6 +144,54 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         $form_state->setValue($toggle, 0);
       }
     }
+    // A "Preload" box is hidden while its "Load locally" box is off, but is
+    // still posted: store it off so it never applies to a CDN font.
+    foreach (FontAttacherInterface::PRELOAD_TOGGLES as $local => $preload) {
+      if ($form_state->hasValue($local) && !$form_state->getValue($local)) {
+        $form_state->setValue($preload, 0);
+      }
+    }
+  }
+
+  /**
+   * Builds the "Preload" checkbox that sits under a "Load locally" checkbox.
+   *
+   * Visible only while that local checkbox is ticked and its font select is
+   * not off; unticked by default (schema `font__*_preload_on: false`).
+   * resetLocalToggleSubmit() stores it as off when its local box is off.
+   *
+   * @param string $select
+   *   The font select key, a LOCAL_TOGGLE_GATES key.
+   * @param \Drupal\apex\Form\ApexFormLocation $location
+   *   Where the select and its local checkbox render.
+   * @param string $themeName
+   *   The theme machine name.
+   * @param int|null $weight
+   *   The local checkbox's weight, so the preload box sorts right after it.
+   *
+   * @return array<string, mixed>
+   *   The checkbox element.
+   */
+  private function preloadToggle(string $select, ApexFormLocation $location, string $themeName, ?int $weight = NULL): array {
+    [$off, $local] = self::LOCAL_TOGGLE_GATES[$select];
+    $preload = FontAttacherInterface::PRELOAD_TOGGLES[$local];
+    $element = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Preload this font'),
+      '#description' => $this->t('Starts downloading this self-hosted font file as the page begins to load, so it shows sooner. Best for a font used near the top of the page.'),
+      '#default_value' => $this->themeSettingsProvider->getSetting($preload, $themeName) ?? 0,
+      '#attributes' => ['data-module' => 'apex_font'],
+      '#states' => [
+        'visible' => [
+          $location->getCheckboxSelector($local) => ['checked' => TRUE],
+          ApexFormLocation::getElementSelector($location->getFormElementName($select), $select) => ['!value' => $off],
+        ],
+      ],
+    ];
+    if ($weight !== NULL) {
+      $element['#weight'] = $weight;
+    }
+    return $element;
   }
 
   /**
@@ -213,6 +261,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       ],
     ];
 
+    // Preload, shown only while "Load locally" above is ticked.
+    $form['apex_settings']['libraries_fonts']['font_awesome']['font__awesome_preload_on'] = $this->preloadToggle('font__awesome', ApexFormLocation::LIBRARIES_FONTS_FONT_AWESOME, $themeName);
+
     // Material Symbols Tab.
     $form['apex_settings']['libraries_fonts']['material_symbols'] = [
       '#type' => 'details',
@@ -248,6 +299,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         ],
       ],
     ];
+
+    // Preload, shown only while "Load locally" above is ticked.
+    $form['apex_settings']['libraries_fonts']['material_symbols']['font__material_symbols_preload_on'] = $this->preloadToggle('font__material_symbols', ApexFormLocation::LIBRARIES_FONTS_MATERIAL_SYMBOLS, $themeName);
 
     // Global Site Fonts Tab.
     $form['apex_settings']['libraries_fonts']['global_fonts'] = [
@@ -296,6 +350,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       ],
     ];
 
+    // Preload, shown only while "Load locally" above is ticked.
+    $form['apex_settings']['libraries_fonts']['global_fonts']['font__global_preload_on'] = $this->preloadToggle('font__global', ApexFormLocation::LIBRARIES_FONTS_GLOBAL, $themeName);
+
     // Heading Fonts Tab.
     $form['apex_settings']['libraries_fonts']['heading_fonts'] = [
       '#type' => 'details',
@@ -343,6 +400,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       ],
     ];
 
+    // Preload, shown only while "Load locally" above is ticked.
+    $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading_preload_on'] = $this->preloadToggle('font__heading', ApexFormLocation::LIBRARIES_FONTS_HEADING, $themeName);
+
     // Special Fonts Tab.
     $form['apex_settings']['libraries_fonts']['special_fonts'] = [
       '#type' => 'details',
@@ -389,6 +449,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         ],
       ],
     ];
+
+    // Preload, shown only while "Load locally" above is ticked.
+    $form['apex_settings']['libraries_fonts']['special_fonts']['font__special_preload_on'] = $this->preloadToggle('font__special', ApexFormLocation::LIBRARIES_FONTS_SPECIAL, $themeName);
 
     // Custom Import Tab.
     $form['apex_settings']['libraries_fonts']['custom_import'] = [
@@ -635,6 +698,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       ],
       '#weight' => -18,
     ];
+
+    // Preload, shown only while "Load locally" above is ticked.
+    $form['apex_settings']['header']['typography_settings']['font__site_name_preload_on'] = $this->preloadToggle('font__site_name', ApexFormLocation::HEADER_TYPOGRAPHY, $themeName, -18);
   }
 
   /**
@@ -697,6 +763,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       ],
       '#weight' => -18,
     ];
+
+    // Preload, shown only while "Load locally" above is ticked.
+    $form['apex_settings']['title']['typography_settings']['font__title_preload_on'] = $this->preloadToggle('font__title', ApexFormLocation::TITLE_TYPOGRAPHY, $themeName, -18);
   }
 
 }

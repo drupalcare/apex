@@ -27,7 +27,6 @@ region-properties:
 # input capabilities and preferences. No styling is applied here.
 # See docs/architecture/apex-capabilities.md.
 capabilities:
-  header: true
   js:
     js/apex-capabilities.js: {}
   dependencies:
