@@ -9,7 +9,8 @@ management.
 - Documentation: [docs.flashwebcenter.com/apex](https://docs.flashwebcenter.com/apex)
 - Live demo: [apex.flashwebcenter.com/demos](https://apex.flashwebcenter.com/demos)
 
-Composer installs it automatically with any APEX sub-module. It is not useful
+The APEX sub-modules ship inside this same package, and APEX Theme and APEX
+Builder require it, so Composer installs it with them. It is not useful
 standalone, and it deliberately contains no feature logic of its own. That
 lives in the sub-modules.
 
