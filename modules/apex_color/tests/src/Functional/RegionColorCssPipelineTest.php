@@ -102,7 +102,7 @@ final class RegionColorCssPipelineTest extends ApexThemeBrowserTestBase {
    *
    * This is the self-heal path in RegionColorCssService::attach(): config
    * exists, the file does not, and the request must produce it. No
-   * rebuildAll() after the write, which would fire apex_color_cache_flush()
+   * rebuildAll() after the write, which would fire ColorCacheFlushHooks
    * and regenerate the file before the browser asks.
    */
   public function testTheFirstRequestSelfHealsTheMissingStylesheet(): void {
@@ -191,7 +191,7 @@ final class RegionColorCssPipelineTest extends ApexThemeBrowserTestBase {
    * must not, or a service emitting `background-color` for every attribute
    * would pass.
    */
-  public function testAStoredBackgroundAlsoPaintsRealProperties(): void {
+  public function testStoredBackgroundAlsoPaintsRealProperties(): void {
     $this->storeRegionColors();
     $this->drupalGet('user/login');
 
@@ -267,7 +267,7 @@ final class RegionColorCssPipelineTest extends ApexThemeBrowserTestBase {
    * published and every assertion would pass on an empty page, and one bad
    * value must not cost the site its legitimate colors.
    */
-  public function testAConfigWriteThatBypassedTheFormCannotInjectCss(): void {
+  public function testConfigWriteThatBypassedTheFormCannotInjectCss(): void {
     $payload = 'red;} html{display:none} .x{a:b';
     $this->config('apex_theme.settings')
       ->set('color__' . self::REGION . '_background', '#123456')

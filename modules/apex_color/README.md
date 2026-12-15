@@ -76,7 +76,7 @@ This module declares **3 settings** under `apex_color.fields`. The full list wit
 From `RegionColorCssService`:
 
 - **Written** when colors are saved, reset or wiped (the editor's controller
-  calls `regenerate()`), on cache flush (`apex_color_cache_flush()`), and by
+  calls `regenerate()`), on cache flush (`ColorCacheFlushHooks`), and by
   `attach()` as a fallback when the file is missing or was written by an older
   renderer.
 - **Not deleted** by `regenerate()`. If no colors are set, no file is created

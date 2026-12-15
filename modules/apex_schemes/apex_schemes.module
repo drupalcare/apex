@@ -4,7 +4,8 @@
  * @file
  * APEX Schemes module.
  *
- * Hooks are in src/Hook/ApexSchemesHooks.php.
+ * Hooks are in src/Hook/ApexSchemesHooks.php (cache rebuild in
+ * src/Hook/SchemeCacheFlushHooks.php).
  *
  * There is deliberately no `scheme_picker` theme hook or procedural preprocess:
  * the picker is the apex_schemes:picker SDC, composed as a render child inside
@@ -16,32 +17,6 @@ declare(strict_types=1);
 
 use Drupal\apex_schemes\ColorSchemeInterface;
 use Drupal\Core\Form\FormStateInterface;
-
-/**
- * Implements hook_cache_flush().
- *
- * Procedural wrapper for OOP hook - required during cache rebuild bootstrap.
- */
-function apex_schemes_cache_flush(): void {
-  if (\Drupal::hasService('cache_tags.invalidator')) {
-    \Drupal::service('cache_tags.invalidator')->invalidateTags(['apex_color_schemes']);
-  }
-
-  // Scheme style sheets are generated files: a rebuild rewrites the ones in
-  // use, which picks up engine code changes the file names cannot see. Only
-  // the selections in use, never all 150 (SchemeStylesheetsInterface).
-  if (\Drupal::hasService('apex_schemes.stylesheets')) {
-    try {
-      \Drupal::service('apex_schemes.stylesheets')->usedUris(TRUE);
-    }
-    catch (\Throwable $e) {
-      \Drupal::logger('apex_schemes')->warning(
-        'Regenerating scheme stylesheets on cache rebuild failed: @message',
-        ['@message' => $e->getMessage()],
-      );
-    }
-  }
-}
 
 /**
  * Submit handler that generates CSS for a newly selected custom scheme.
