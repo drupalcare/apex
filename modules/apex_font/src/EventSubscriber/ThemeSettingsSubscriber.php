@@ -257,9 +257,11 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     $form['apex_settings']['libraries_fonts']['libraries_fonts_tabs'] = [
       '#type' => 'vertical_tabs',
       // Without '#tree' each pane's '#parents' is its own key, so the id is
-      // 'edit-font-awesome' (FormBuilder.php:1117, :1043). An unmatched
+      // 'edit-global-fonts' (FormBuilder.php:1117, :1043). An unmatched
       // '#default_tab' is silently ignored (vertical-tabs.js:104, 111-119).
-      '#default_tab' => 'edit-font-awesome',
+      // Tab order (owner, 2026-12-14): Global, Heading, Special, Material
+      // Symbols, Font Awesome, Custom Import.
+      '#default_tab' => 'edit-global-fonts',
     ];
 
     // Font Awesome Tab.
@@ -267,7 +269,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#type' => 'details',
       '#title' => $this->t('Font Awesome'),
       '#group' => 'libraries_fonts_tabs',
-      '#weight' => -10,
+      '#weight' => 0,
       '#id' => 'edit-font-awesome',
     ];
 
@@ -306,7 +308,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#type' => 'details',
       '#title' => $this->t('Material Symbols'),
       '#group' => 'libraries_fonts_tabs',
-      '#weight' => -9,
+      '#weight' => -1,
       '#id' => 'edit-material-symbols',
     ];
 
@@ -346,6 +348,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#title' => $this->t('Global Site Fonts'),
       '#group' => 'libraries_fonts_tabs',
       '#weight' => -6,
+      '#id' => 'edit-global-fonts',
     ];
 
     $form['apex_settings']['libraries_fonts']['global_fonts']['font_guide'] = [
@@ -495,7 +498,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#type' => 'details',
       '#title' => $this->t('Custom Import'),
       '#group' => 'libraries_fonts_tabs',
-      '#weight' => 0,
+      '#weight' => 1,
     ];
 
     $form['apex_settings']['libraries_fonts']['custom_import']['import_description'] = [
