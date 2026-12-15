@@ -1,9 +1,10 @@
 #!/bin/bash
 # Purpose: refuse a push of APEX when a pushed file fails the checks drupal.org CI runs (project phpcs.xml, project phpstan.neon, the fast Unit guard tests, and the untouched-save test when a setting can change).
-# Run: git runs it as the repo's pre-push hook. Before a commit, on the working tree: cd /Users/alaahaddad/Sites/contrib/drupal-org/apex && bash scripts/pre-push-check.sh --tree
+# Run: git runs it as the repo's pre-push hook. Before a commit, from the repository root: bash scripts/pre-push-check.sh --tree
 # Inputs: the refs git sends on stdin; git config (or env APEX_DRUPAL_ROOT, APEX_PHP, APEX_PHPSTAN, APEX_SIMPLETEST_BASE_URL) apex.drupalRoot (a Drupal site whose web/modules/contrib/apex links to this repo), apex.php, apex.phpstan, apex.simpletestBaseUrl.
 # Changes: writes logs and a test sqlite file under $TMPDIR only; changes nothing in the repo or the site. Exit 1 refuses the push.
 # Undo: remove the pre-push link from the folder named by `git config core.hooksPath` (or .git/hooks).
+# cspell:ignore ACMR
 #
 # WHY (2026-12-14): pipeline 1102483 failed on four findings that never ran
 # before the push: APEX's own sniff (Apex.Arrays.RecursiveDomainGuard; linting
@@ -44,7 +45,7 @@ PHPCS="$DRUPAL_ROOT/vendor/bin/phpcs"
 PHPUNIT="$DRUPAL_ROOT/vendor/bin/phpunit"
 # The sandbox some agents run in cannot write /tmp; opcache off keeps PHP
 # from needing its lock file there. It changes no result.
-PHPRUN="$PHP -d opcache.enable=0 -d opcache.enable_cli=0 -d opcache.lockfile_path=${TMPDIR:-/tmp} -d memory_limit=-1"
+PHP_CMD="$PHP -d opcache.enable=0 -d opcache.enable_cli=0 -d opcache.lockfile_path=${TMPDIR:-/tmp} -d memory_limit=-1"
 
 # Collect every file changed by the commits being pushed. With --tree: every
 # file the working tree changes against origin/1.0.x, or the ref given after
@@ -58,14 +59,14 @@ if [ "${1:-}" = "--tree" ]; then
   git diff --name-only --diff-filter=ACMR "${2:-origin/1.0.x}" >> "$CHANGED"
   git ls-files --others --exclude-standard >> "$CHANGED"
 fi
-[ "$TREE_MODE" -eq 1 ] || while read -r _lref lsha _rref rsha; do
-  [ "$lsha" = "$ZERO" ] && continue
-  if [ "$rsha" = "$ZERO" ]; then
-    base="$(git merge-base "$lsha" origin/1.0.x 2>/dev/null || git rev-list --max-parents=0 "$lsha" | tail -1)"
+[ "$TREE_MODE" -eq 1 ] || while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$ZERO" ] && continue
+  if [ "$remote_sha" = "$ZERO" ]; then
+    base="$(git merge-base "$local_sha" origin/1.0.x 2>/dev/null || git rev-list --max-parents=0 "$local_sha" | tail -1)"
   else
-    base="$rsha"
+    base="$remote_sha"
   fi
-  git diff --name-only --diff-filter=ACMR "$base" "$lsha" >> "$CHANGED"
+  git diff --name-only --diff-filter=ACMR "$base" "$local_sha" >> "$CHANGED"
 done
 sort -u -o "$CHANGED" "$CHANGED"
 if [ ! -s "$CHANGED" ]; then
@@ -86,7 +87,7 @@ PHP_FILES="$(grep -E '\.(php|module|inc|install|theme|profile)$' "$CHANGED" | gr
 
 # 1. APEX's own coding standard (phpcs.xml loads the Apex sniffs).
 if [ -n "$PHP_FILES" ]; then
-  if $PHPRUN "$PHPCS" --standard="$REPO/phpcs.xml" -q $PHP_FILES > "$LOG_DIR/phpcs.txt" 2>&1; then
+  if $PHP_CMD "$PHPCS" --standard="$REPO/phpcs.xml" -q $PHP_FILES > "$LOG_DIR/phpcs.txt" 2>&1; then
     note "phpcs (phpcs.xml): clean"
   else
     fail "phpcs (phpcs.xml): $LOG_DIR/phpcs.txt"; cat "$LOG_DIR/phpcs.txt" >&2
@@ -94,11 +95,11 @@ if [ -n "$PHP_FILES" ]; then
 fi
 
 # 2. PHPStan with the project config, at the major CI uses (2).
-PHPSTAN_VERSION="$($PHPRUN "$PHPSTAN" --version 2>/dev/null | grep -oE 'Tool [0-9]+' | grep -oE '[0-9]+')"
+PHPSTAN_VERSION="$($PHP_CMD "$PHPSTAN" --version 2>/dev/null | grep -oE 'Tool [0-9]+' | grep -oE '[0-9]+')"
 if [ -n "$PHP_FILES" ] && [ "$PHPSTAN_VERSION" != "2" ]; then
   fail "phpstan: $PHPSTAN is major '${PHPSTAN_VERSION:-unknown}', CI runs 2.x; set git config apex.phpstan to a PHPStan 2 binary that can load apex.drupalRoot"
 elif [ -n "$PHP_FILES" ]; then
-  if (cd "$DRUPAL_ROOT" && $PHPRUN "$PHPSTAN" analyse -c "$REPO/phpstan.neon" --no-progress --autoload-file="$DRUPAL_ROOT/vendor/autoload.php" $(echo "$PHP_FILES" | sed "s#^#$REPO/#")) > "$LOG_DIR/phpstan.txt" 2>&1; then
+  if (cd "$DRUPAL_ROOT" && $PHP_CMD "$PHPSTAN" analyse -c "$REPO/phpstan.neon" --no-progress --autoload-file="$DRUPAL_ROOT/vendor/autoload.php" $(echo "$PHP_FILES" | sed "s#^#$REPO/#")) > "$LOG_DIR/phpstan.txt" 2>&1; then
     note "phpstan (phpstan.neon): clean"
   else
     fail "phpstan (phpstan.neon): $LOG_DIR/phpstan.txt"; cat "$LOG_DIR/phpstan.txt" >&2
@@ -114,7 +115,7 @@ for m in $MODS; do
 done
 for d in $UNIT_DIRS; do
   out="$LOG_DIR/unit-$(echo "$d" | tr '/' '_').txt"
-  if (cd "$DRUPAL_ROOT" && $PHPRUN "$PHPUNIT" -c web/core/phpunit.xml.dist "$SITE_APEX/$d") > "$out" 2>&1; then
+  if (cd "$DRUPAL_ROOT" && $PHP_CMD "$PHPUNIT" -c web/core/phpunit.xml.dist "$SITE_APEX/$d") > "$out" 2>&1; then
     note "unit $d: $(grep -E '^(OK|Tests:)' "$out" | tail -1)"
   else
     fail "unit $d: $out"; tail -40 "$out" >&2
@@ -132,7 +133,7 @@ if grep -qE '(config/schema/.*\.yml|ThemeSettingsSubscriber\.php|SettingsForm\.p
     rm -f "$db"
     out="$LOG_DIR/untouched.txt"
     mkdir -p "$LOG_DIR/browser"
-    if (cd "$DRUPAL_ROOT" && SIMPLETEST_BASE_URL="$BASE_URL" SIMPLETEST_DB="sqlite://localhost/$db" BROWSERTEST_OUTPUT_DIRECTORY="$LOG_DIR/browser" $PHPRUN "$PHPUNIT" -c web/core/phpunit.xml.dist "$SITE_APEX/modules/apex_theme_settings/tests/src/Functional/UntouchedSaveStoresNothingTest.php") > "$out" 2>&1; then
+    if (cd "$DRUPAL_ROOT" && SIMPLETEST_BASE_URL="$BASE_URL" SIMPLETEST_DB="sqlite://localhost/$db" BROWSERTEST_OUTPUT_DIRECTORY="$LOG_DIR/browser" $PHP_CMD "$PHPUNIT" -c web/core/phpunit.xml.dist "$SITE_APEX/modules/apex_theme_settings/tests/src/Functional/UntouchedSaveStoresNothingTest.php") > "$out" 2>&1; then
       note "untouched save: $(grep -E '^(OK|Tests:)' "$out" | tail -1)"
     else
       fail "untouched save: $out"; tail -40 "$out" >&2
