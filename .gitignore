@@ -58,7 +58,9 @@ AGENTS.md
 # internal planning and decision records -- 0 of its 17 tracked files reach the tarball
 /docs/
 # local census and lint-runner scripts
-/scripts/
+/scripts/*
+# the pre-push check is shared: AGENTS.md "Before you change anything" item 4
+!/scripts/pre-push-check.sh
 # a one-off BEM rename script
 /modules/apex_menu/scripts/
 

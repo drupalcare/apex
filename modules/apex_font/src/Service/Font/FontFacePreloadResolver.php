@@ -192,7 +192,7 @@ final class FontFacePreloadResolver {
         continue;
       }
       $start = hexdec(str_replace('?', '0', $m[1]));
-      $end = isset($m[2]) && $m[2] !== '' ? hexdec($m[2]) : hexdec(str_replace('?', 'F', $m[1]));
+      $end = isset($m[2]) ? hexdec($m[2]) : hexdec(str_replace('?', 'F', $m[1]));
       if ($start <= 0x41 && 0x41 <= $end) {
         return TRUE;
       }

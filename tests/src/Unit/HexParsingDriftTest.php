@@ -52,6 +52,10 @@ class HexParsingDriftTest extends TestCase {
       1,
       'Sets the RFC 4122 variant nibble of a name-based UUID, not a color.',
     ],
+    'modules/apex_font/src/Service/Font/FontFacePreloadResolver.php' => [
+      3,
+      'Reads @font-face unicode-range code points (U+0000-00FF), not a color.',
+    ],
   ];
 
   /**

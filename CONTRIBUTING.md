@@ -95,6 +95,21 @@ Example: `color__header_background`, `style__reading_mode_list`
 
 ## Local Checks
 
+### Run the pre-push check
+
+`scripts/pre-push-check.sh` runs what drupal.org CI runs on the files you
+changed: phpcs with `phpcs.xml`, PHPStan 2 with `phpstan.neon`, the Unit guard
+tests, and `UntouchedSaveStoresNothingTest` when a config schema or settings
+form changed. Run it before you commit, and link it as the `pre-push` hook so
+a push that would fail CI stops on your machine.
+
+```bash
+git config apex.drupalRoot /path/to/drupal   # its web/modules/contrib/apex links to this clone
+git config apex.phpstan /path/to/phpstan     # optional: PHPStan 2 (default ~/.composer/vendor/bin/phpstan)
+git config apex.simpletestBaseUrl http://site.test
+bash scripts/pre-push-check.sh --tree
+```
+
 ### Run PHPCS
 
 ```bash
@@ -129,6 +144,10 @@ Before submitting a PR, ensure:
 - [ ] Cache metadata includes config tags
 - [ ] `declare(strict_types=1);` present
 - [ ] PHPCS passes with no errors
+- [ ] `bash scripts/pre-push-check.sh --tree` passes
+- [ ] A new theme setting has a schema default and is dropped while it equals
+      that default (`apex.form.settings_default_dropper`), so an untouched save
+      stores nothing
 
 ---
 

@@ -7,6 +7,8 @@ services:
       - '@apex_font.data_provider'
       - '@config.factory'
       - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@apex.form.settings_default_dropper'
+      - '@apex.config.schema_defaults'
     calls:
       - [setStringTranslation, ['@string_translation']]
     tags:

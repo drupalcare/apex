@@ -10,6 +10,8 @@ use Drupal\apex_font\Service\Font\FontOptionsProviderInterface;
 use Drupal\apex\Event\ApexThemeSettingsEvents;
 use Drupal\apex\Event\ThemeSettingsFormEvent;
 use Drupal\apex\Form\ApexFormLocation;
+use Drupal\apex\Service\Config\SchemaDefaultsResolverInterface;
+use Drupal\apex\Service\Form\Settings\SettingsDefaultDropperInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\apex_theme_settings\Service\Settings\AccordionIconRegistry;
@@ -64,12 +66,18 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
    *   The config factory for reading site name.
    * @param \Drupal\Core\Extension\ThemeSettingsProvider $themeSettingsProvider
    *   The theme settings provider.
+   * @param \Drupal\apex\Service\Form\Settings\SettingsDefaultDropperInterface $defaultDropper
+   *   Keeps default-valued preload boxes out of THEME.settings.
+   * @param \Drupal\apex\Service\Config\SchemaDefaultsResolverInterface $schemaDefaults
+   *   Reads the preload keys' defaults from the config schema.
    */
   public function __construct(
     private readonly FontOptionsProviderInterface $optionsProvider,
     private readonly FontDataProviderInterface $dataProvider,
     private readonly ConfigFactoryInterface $configFactory,
     private readonly ThemeSettingsProvider $themeSettingsProvider,
+    private readonly SettingsDefaultDropperInterface $defaultDropper,
+    private readonly SchemaDefaultsResolverInterface $schemaDefaults,
   ) {}
 
   /**
@@ -113,6 +121,9 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
 
     // Runs before core's theme-settings save writes the values into
     // THEME.settings (rule 27a).
+    // Order: the reset runs first, then the dropper sees its zeros
+    // (array_unshift() puts the later call first).
+    array_unshift($form['#submit'], [$this, 'dropPreloadDefaultsSubmit']);
     array_unshift($form['#submit'], [static::class, 'resetLocalToggleSubmit']);
 
     $event->setForm($form);
@@ -147,10 +158,36 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // A "Preload" box is hidden while its "Load locally" box is off, but is
     // still posted: store it off so it never applies to a CDN font.
     foreach (FontAttacherInterface::PRELOAD_TOGGLES as $local => $preload) {
+      // Scalar gate on a keyed traversal; the keys come from a constant map.
+      // @phpstan-ignore function.alreadyNarrowedType
+      if (!is_string($local)) {
+        continue;
+      }
       if ($form_state->hasValue($local) && !$form_state->getValue($local)) {
         $form_state->setValue($preload, 0);
       }
     }
+  }
+
+  /**
+   * Keeps unticked "Preload" boxes out of THEME.settings.
+   *
+   * The seven boxes are new keys with a schema default of false; core's save
+   * would store every unticked box, so an untouched save would add seven keys
+   * (UntouchedSaveStoresNothingTest). The schema is the one owner of their
+   * default; the dropper unsets a value equal to it and clears a stored one.
+   *
+   * @param array<string, mixed> $form
+   *   The form array.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state, before core's save.
+   */
+  public function dropPreloadDefaultsSubmit(array &$form, FormStateInterface $form_state): void {
+    $defaults = array_intersect_key(
+      $this->schemaDefaults->getDefaultsForPrefix('font__'),
+      array_flip(FontAttacherInterface::PRELOAD_TOGGLES),
+    );
+    $this->defaultDropper->drop($form_state, $defaults);
   }
 
   /**
