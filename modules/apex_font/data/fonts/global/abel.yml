@@ -3,6 +3,8 @@
 
 label: Abel
 generic: sans-serif
+family: 'Abel'
+fallback: sans-serif
 optical_class: ui
 readability: B
 variable: false

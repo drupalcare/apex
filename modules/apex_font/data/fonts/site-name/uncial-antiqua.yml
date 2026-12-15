@@ -3,6 +3,8 @@
 
 label: Uncial Antiqua
 generic: serif
+family: 'Uncial Antiqua'
+fallback: system-ui
 optical_class: decorative
 readability: D
 variable: false

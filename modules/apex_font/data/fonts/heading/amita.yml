@@ -3,6 +3,8 @@
 
 label: Amita
 generic: cursive
+family: 'Amita'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

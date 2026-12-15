@@ -3,6 +3,8 @@
 
 label: Tapestry
 generic: cursive
+family: 'Tapestry'
+fallback: serif
 optical_class: script
 readability: D
 variable: false

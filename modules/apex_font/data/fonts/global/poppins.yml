@@ -3,6 +3,8 @@
 
 label: Poppins
 generic: sans-serif
+family: 'Poppins'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

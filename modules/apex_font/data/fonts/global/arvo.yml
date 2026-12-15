@@ -3,6 +3,8 @@
 
 label: Arvo
 generic: serif
+family: 'Arvo'
+fallback: serif
 optical_class: text
 readability: A
 variable: false

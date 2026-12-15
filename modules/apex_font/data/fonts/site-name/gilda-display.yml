@@ -3,6 +3,8 @@
 
 label: Gilda Display
 generic: serif
+family: 'Gilda Display'
+fallback: serif
 optical_class: display
 readability: C
 variable: false

@@ -3,6 +3,8 @@
 
 label: Libre Baskerville
 generic: serif
+family: 'Libre Baskerville'
+fallback: serif
 optical_class: text
 readability: A
 variable: true

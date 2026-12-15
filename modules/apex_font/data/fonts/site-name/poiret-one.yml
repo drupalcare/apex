@@ -3,6 +3,8 @@
 
 label: Poiret One
 generic: sans-serif
+family: 'Poiret One'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

@@ -86,7 +86,7 @@ final class FontAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * not connect to Google or cdnjs, carry an empty typography <style>, or emit
    * preconnect hints (which disclose an origin the page never uses).
    */
-  public function testADefaultInstallShipsNoFontAssetsAndNoCdnHints(): void {
+  public function testDefaultInstallShipsNoFontAssetsAndNoCdnHints(): void {
     $this->drupalGet(self::PAGE);
     $this->assertSession()->statusCodeEquals(200);
 
@@ -124,22 +124,20 @@ final class FontAttachmentPipelineTest extends ApexThemeBrowserTestBase {
     $this->assertSession()->statusCodeEquals(200);
     $hrefs = $this->stylesheetHrefs();
 
-    // Per-category application stylesheets, in the builder's subfolders.
-    $expected = [
-      'css/global/apex-' . self::GLOBAL_FONT . '.css',
-      'css/head/apex-' . self::HEADING_FONT . '.css',
-      'css/site-name/apex-' . self::SITE_NAME_FONT . '.css',
-      'css/special/apex-' . self::SPECIAL_FONT . '.css',
-    ];
-    foreach ($expected as $path) {
-      $this->assertSame(
-        1,
-        $this->countHrefsContaining($hrefs, $path),
-        sprintf('%s was not attached exactly once.', $path),
+    // No per-font application stylesheet exists any more: a font library
+    // carries the font file only, and the slot variables and utility classes
+    // are written inline by FontTypographyBuilder.
+    foreach ($hrefs as $href) {
+      $this->assertDoesNotMatchRegularExpression(
+        '@/apex_font/assets/css/(global|head|site-name|special)/@',
+        $href,
+        'A per-font application stylesheet is attached again.',
       );
     }
 
-    // Every font loads from the CDN; URLs are read from the YAML.
+    // One file library per distinct font: each font file is requested once,
+    // the site-name font included although two slots chose it. URLs are read
+    // from the YAML.
     $data = $this->container->get('apex_font.data_provider');
     $urls = [
       $data->getFontDefinition(
@@ -160,10 +158,40 @@ final class FontAttachmentPipelineTest extends ApexThemeBrowserTestBase {
       )['google_url'],
     ];
     foreach ($urls as $url) {
-      $this->assertContains(
-        $url,
-        $hrefs,
-        sprintf('The page never requested %s.', $url),
+      $this->assertSame(
+        1,
+        $this->countHrefsContaining($hrefs, $url),
+        sprintf('%s was not requested exactly once.', $url),
+      );
+    }
+
+    // Each slot's family and fallback reach the inline typography CSS, from
+    // the YAML `family` and `fallback` keys, with one utility class per
+    // distinct font.
+    $css = (string) $this->typographyCss();
+    $slots = [
+      'global' => [self::GLOBAL_FONT, FontDataProviderInterface::CATEGORY_GLOBAL],
+      'heading' => [self::HEADING_FONT, FontDataProviderInterface::CATEGORY_HEADING],
+      'site-name' => [self::SITE_NAME_FONT, FontDataProviderInterface::CATEGORY_SITE_NAME],
+      'title' => [self::SITE_NAME_FONT, FontDataProviderInterface::CATEGORY_SITE_NAME],
+      'special' => [self::SPECIAL_FONT, FontDataProviderInterface::CATEGORY_SPECIAL],
+    ];
+    foreach ($slots as $slot => [$font, $category]) {
+      $definition = $data->getFontDefinition($font, $category);
+      $this->assertStringContainsString(
+        '--apex-font-' . $slot . ":'" . $definition['family'] . "'",
+        $css,
+      );
+      $this->assertStringContainsString(
+        '--apex-font-' . $slot . '-fallback:' . $definition['fallback'],
+        $css,
+      );
+    }
+    foreach ([self::GLOBAL_FONT, self::HEADING_FONT, self::SITE_NAME_FONT, self::SPECIAL_FONT] as $font) {
+      $this->assertSame(
+        1,
+        substr_count($css, '.' . $font . '{font-family:'),
+        sprintf('The utility class of %s was not written exactly once.', $font),
       );
     }
 
@@ -326,7 +354,7 @@ final class FontAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * slot's category; a toggle that promises no Google request must keep that
    * promise when the font is shared.
    */
-  public function testASharedFontLoadsLocallyWhenEitherSlotAsks(): void {
+  public function testSharedFontLoadsLocallyWhenEitherSlotAsks(): void {
     $data = $this->container->get('apex_font.data_provider');
     $googleUrl = $data->getFontDefinition(
       self::SITE_NAME_FONT,
@@ -488,19 +516,31 @@ final class FontAttachmentPipelineTest extends ApexThemeBrowserTestBase {
    * thing between stark's pages and the font CSS is the ThemeDetectionService
    * gate in hook_page_attachments().
    */
-  public function testNoFontAssetsArePushedOntoANonApexTheme(): void {
+  public function testNoFontAssetsArePushedOntoNonApexTheme(): void {
     $this->storeSettings([
       'font__global' => 'apex-' . self::GLOBAL_FONT,
       'font__awesome' => 'fa7',
     ]);
+    $googleUrl = $this->container->get('apex_font.data_provider')
+      ->getFontDefinition(
+        self::GLOBAL_FONT,
+        FontDataProviderInterface::CATEGORY_GLOBAL,
+      )['google_url'];
+
+    // POSITIVE CONTROL: on APEX the same settings attach the font file, the
+    // shared base stylesheet and the inline typography CSS. Without it the
+    // negative checks below would also pass for a font that never attached.
     $this->drupalGet(self::PAGE);
-    $this->assertSame(
-      1,
-      $this->countHrefsContaining(
-        $this->stylesheetHrefs(),
-        'css/global/apex-' . self::GLOBAL_FONT . '.css',
-      ),
-    );
+    $hrefs = $this->stylesheetHrefs();
+    $this->assertSame(1, $this->countHrefsContaining($hrefs, $googleUrl));
+    foreach (['css/base/variables.css', 'css/base/reset.css'] as $baseFile) {
+      $this->assertSame(
+        1,
+        $this->countHrefsContaining($hrefs, '/apex_font/assets/' . $baseFile),
+        sprintf('%s was not attached exactly once on APEX.', $baseFile),
+      );
+    }
+    $this->assertNotNull($this->typographyCss());
 
     $this->config('system.theme')->set('default', 'stark')->save();
     $this->rebuildAll();
@@ -508,6 +548,7 @@ final class FontAttachmentPipelineTest extends ApexThemeBrowserTestBase {
     $this->drupalGet(self::PAGE);
     $this->assertSession()->statusCodeEquals(200);
     foreach ($this->stylesheetHrefs() as $href) {
+      $this->assertStringNotContainsString($googleUrl, $href);
       $this->assertStringNotContainsString('/apex_font/assets/', $href);
       $this->assertStringNotContainsString('cdnjs.cloudflare.com', $href);
     }

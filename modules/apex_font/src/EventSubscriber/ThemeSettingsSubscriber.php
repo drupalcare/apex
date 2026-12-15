@@ -408,8 +408,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
 
     $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading'] = [
       '#type' => 'select',
-      '#title' => Markup::create("<span class='status'>Heading Font:</span> The font will be applied to h1, h2 and h3 only (" . count($this->dataProvider->getHeadingFonts()) . " fonts)"),
-      '#description' => $this->t('Select a font for headings. Each font has a CSS class you can apply to any heading tag.'),
+      '#title' => Markup::create("<span class='status'>Heading Font:</span> The font will be applied to h1, h2 and h3 only (" . $this->headingFontCount() . " fonts)"),
+      '#description' => $this->headingFontDescription(),
       '#options' => $this->optionsProvider->getHeadingFontOptions(),
       '#default_value' => $get('font__heading') ?? '',
       '#attributes' => [
@@ -592,11 +592,60 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
   }
 
   /**
+   * Counts the fonts the heading select offers, across all its groups.
+   *
+   * @return int
+   *   The number of heading options, 'None' excluded.
+   */
+  private function headingFontCount(): int {
+    $count = 0;
+    foreach ($this->dataProvider->getSlotFonts(FontDataProviderInterface::SLOT_HEADING) as $fonts) {
+      $count += count($fonts);
+    }
+    return $count;
+  }
+
+  /**
+   * Builds the heading select's help text.
+   *
+   * Names the body fonts (the "Text fonts" group) that ship no 700 weight,
+   * read from each font's `weights` list, because a heading set in one of
+   * them is drawn in a bold the browser synthesizes. Abel is the one such
+   * font today (data/fonts/global/abel.yml: weights [400]).
+   *
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
+   *   The translated description.
+   */
+  private function headingFontDescription(): TranslatableMarkup {
+    $noBold = [];
+    foreach ($this->dataProvider->getGlobalFonts() as $fontId => $fontData) {
+      $weights = $fontData['weights'] ?? [];
+      if (!is_array($weights) || in_array(700, array_map('intval', $weights), TRUE)) {
+        continue;
+      }
+      $noBold[] = is_string($fontData['label'] ?? NULL) ? $fontData['label'] : (string) $fontId;
+    }
+
+    if ($noBold === []) {
+      return $this->t('Select a font for headings. The Text fonts group offers the body fonts for headings too. Each font has a CSS class you can apply to any heading tag.');
+    }
+
+    return $this->formatPlural(
+      count($noBold),
+      'Select a font for headings. The Text fonts group offers the body fonts for headings too. Each font has a CSS class you can apply to any heading tag. @fonts has no bold face, so headings set in it use a synthetic bold drawn by the browser.',
+      'Select a font for headings. The Text fonts group offers the body fonts for headings too. Each font has a CSS class you can apply to any heading tag. @fonts have no bold face, so headings set in them use a synthetic bold drawn by the browser.',
+      ['@fonts' => implode(', ', $noBold)],
+    );
+  }
+
+  /**
    * Builds font metadata array for JavaScript consumption.
    *
    * Collects font info from all categories into a flat array keyed
    * by the option value ('apex-{fontId}') for instant lookup when
-   * the user changes a font select.
+   * the user changes a font select. The heading select's "Text fonts" group
+   * needs no entry of its own: its keys are the global fonts' keys, already
+   * here, and font ids do not repeat across data/fonts/ folders.
    *
    * @return array<string, array<string, mixed>>
    *   Font metadata keyed by option value.

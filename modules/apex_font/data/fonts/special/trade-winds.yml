@@ -3,6 +3,8 @@
 
 label: Trade Winds
 generic: serif
+family: 'Trade Winds'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Akronim
 generic: sans-serif
+family: 'Akronim'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

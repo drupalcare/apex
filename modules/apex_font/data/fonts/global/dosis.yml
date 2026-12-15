@@ -3,6 +3,8 @@
 
 label: Dosis
 generic: sans-serif
+family: 'Dosis'
+fallback: sans-serif
 optical_class: ui
 readability: B
 variable: true

@@ -3,6 +3,8 @@
 
 label: Ubuntu
 generic: sans-serif
+family: 'Ubuntu'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

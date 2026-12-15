@@ -3,6 +3,8 @@
 
 label: DM Serif Display
 generic: serif
+family: 'DM Serif Display'
+fallback: serif
 optical_class: display
 readability: C
 variable: false

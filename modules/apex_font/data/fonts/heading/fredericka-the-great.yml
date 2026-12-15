@@ -3,6 +3,8 @@
 
 label: Fredericka the Great
 generic: serif
+family: 'Fredericka the Great'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

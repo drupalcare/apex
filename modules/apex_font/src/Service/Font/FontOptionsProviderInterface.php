@@ -24,10 +24,14 @@ interface FontOptionsProviderInterface {
   public function getGlobalFontOptions(): array;
 
   /**
-   * Gets heading font select options.
+   * Gets heading font select options, grouped for an optgroup select.
    *
-   * @return array<string, string>
-   *   Array of font key => label for select options.
+   * 'None' first, then one group per list the heading slot reads
+   * (FontDataProviderInterface::SLOT_LISTS): "Heading fonts", then "Text
+   * fonts" (the body fonts). Values stay 'apex-<id>' in every group.
+   *
+   * @return array<string, string|array<string, string>>
+   *   Font key => label, and group label => (font key => label).
    */
   public function getHeadingFontOptions(): array;
 

@@ -3,6 +3,8 @@
 
 label: Sora
 generic: sans-serif
+family: 'Sora'
+fallback: sans-serif
 optical_class: display
 readability: B
 variable: true

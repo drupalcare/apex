@@ -3,6 +3,8 @@
 
 label: Playfair Display
 generic: serif
+family: 'Playfair Display'
+fallback: serif
 optical_class: display
 readability: C
 variable: true

@@ -3,6 +3,8 @@
 
 label: Contrail One
 generic: sans-serif
+family: 'Contrail One'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

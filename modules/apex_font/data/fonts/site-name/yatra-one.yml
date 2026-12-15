@@ -3,6 +3,8 @@
 
 label: Yatra One
 generic: serif
+family: 'Yatra One'
+fallback: system-ui
 optical_class: display
 readability: D
 variable: false

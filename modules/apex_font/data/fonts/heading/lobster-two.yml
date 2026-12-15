@@ -3,6 +3,8 @@
 
 label: Lobster Two
 generic: cursive
+family: 'Lobster Two'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

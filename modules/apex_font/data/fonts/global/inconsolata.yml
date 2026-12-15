@@ -3,6 +3,8 @@
 
 label: Inconsolata
 generic: monospace
+family: 'Inconsolata'
+fallback: monospace
 optical_class: mono
 readability: B
 variable: true

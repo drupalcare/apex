@@ -3,6 +3,8 @@
 
 label: Oranienbaum
 generic: serif
+family: 'Oranienbaum'
+fallback: serif
 optical_class: display
 readability: C
 variable: false

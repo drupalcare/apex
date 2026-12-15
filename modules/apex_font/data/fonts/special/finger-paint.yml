@@ -3,6 +3,8 @@
 
 label: Finger Paint
 generic: sans-serif
+family: 'Finger Paint'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

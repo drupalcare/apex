@@ -3,6 +3,8 @@
 
 label: Spline Sans
 generic: sans-serif
+family: 'Spline Sans'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

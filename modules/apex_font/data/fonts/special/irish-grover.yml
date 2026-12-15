@@ -3,6 +3,8 @@
 
 label: Irish Grover
 generic: sans-serif
+family: 'Irish Grover'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

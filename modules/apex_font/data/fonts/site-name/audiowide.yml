@@ -3,6 +3,8 @@
 
 label: Audiowide
 generic: sans-serif
+family: 'Audiowide'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

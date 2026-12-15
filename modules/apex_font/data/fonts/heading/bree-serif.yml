@@ -3,6 +3,8 @@
 
 label: Bree Serif
 generic: serif
+family: 'Bree Serif'
+fallback: serif
 optical_class: display
 readability: B
 variable: false

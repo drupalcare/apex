@@ -135,8 +135,10 @@ interface FontAttacherInterface {
    *
    * @return array<string, array{category: string, purposes: list<string>}>
    *   Array of unique fonts keyed by font setting value with keys:
-   *   - category: The font category
-   *   - purposes: Array of purposes this font is used for
+   *   - category: The font category (the first slot's own category,
+   *     FontDataProvider::slotCategory())
+   *   - purposes: The slots this font fills
+   *     (FontDataProviderInterface::SLOT_*)
    */
   public function getSelectedFonts(): array;
 

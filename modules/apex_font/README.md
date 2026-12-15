@@ -11,6 +11,7 @@ Awesome, and custom font imports.
 - Installation
 - Configuration
 - Usage
+- Fonts
 - Icon libraries
 - Troubleshooting
 - Changelog
@@ -60,6 +61,21 @@ This module declares **24 settings** under `apex_apex_font.theme_settings`. The 
 
 See the [APEX documentation hub](https://apex.flashwebcenter.com) for end-to-end
 usage, screenshots, and integration examples.
+
+
+## Fonts
+
+The module ships 133 font definitions in four lists under `data/fonts/`:
+48 text fonts (`global`), 34 heading fonts (`heading`), 26 site name fonts
+(`site-name`) and 25 special fonts (`special`). The heading select offers
+two groups, "Heading fonts" and "Text fonts", so a heading can use any of the
+48 text fonts as well as the 34 heading fonts.
+
+Each definition carries the `family` name and a generic `fallback`. The
+module writes them inline as `--apex-font-<slot>` and
+`--apex-font-<slot>-fallback`, together with one `.<font-id>` utility class
+per selected font. A font used in two slots loads its file once and both
+slots apply.
 
 
 ## Icon libraries

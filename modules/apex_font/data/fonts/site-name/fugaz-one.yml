@@ -3,6 +3,8 @@
 
 label: Fugaz One
 generic: sans-serif
+family: 'Fugaz One'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

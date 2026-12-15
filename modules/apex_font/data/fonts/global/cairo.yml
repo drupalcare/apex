@@ -3,6 +3,8 @@
 
 label: Cairo
 generic: sans-serif
+family: 'Cairo'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

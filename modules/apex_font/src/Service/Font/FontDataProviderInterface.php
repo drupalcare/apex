@@ -36,8 +36,8 @@ interface FontDataProviderInterface {
    *
    * Reads the same font definitions as CATEGORY_SITE_NAME (one shared
    * display-font list) but is a separate category so a Title Font selection
-   * does not load the site-name application CSS, which writes
-   * --apex-font-site-name.
+   * gets its own library (prefix 'title') and its own local or CDN setting,
+   * and writes --apex-font-title, never --apex-font-site-name.
    */
   public const CATEGORY_PAGE_TITLE = 'page-title';
 
@@ -65,6 +65,85 @@ interface FontDataProviderInterface {
   ];
 
   /**
+   * Font slot: body text (font__global).
+   */
+  public const SLOT_GLOBAL = 'global';
+
+  /**
+   * Font slot: h1 to h3 (font__heading).
+   */
+  public const SLOT_HEADING = 'heading';
+
+  /**
+   * Font slot: site name (font__site_name).
+   */
+  public const SLOT_SITE_NAME = 'site-name';
+
+  /**
+   * Font slot: page title (font__title).
+   */
+  public const SLOT_TITLE = 'title';
+
+  /**
+   * Font slot: special/decorative (font__special).
+   */
+  public const SLOT_SPECIAL = 'special';
+
+  /**
+   * The font lists each slot reads, in lookup order.
+   *
+   * The one home for "which list feeds which slot"; no other class may hold
+   * a slot-to-category map (FontSlotListDriftTest). The first list of each
+   * slot is the slot's own category: its "Load locally" toggle and library
+   * prefix (FontDataProvider::slotCategory()). The heading slot falls back to
+   * the body list, so a body font chosen for h1 to h3 resolves to its global
+   * definition. Font ids do not overlap between lists.
+   *
+   * @var array<string, list<string>>
+   */
+  public const SLOT_LISTS = [
+    self::SLOT_GLOBAL => [self::CATEGORY_GLOBAL],
+    self::SLOT_HEADING => [self::CATEGORY_HEADING, self::CATEGORY_GLOBAL],
+    self::SLOT_SITE_NAME => [self::CATEGORY_SITE_NAME],
+    self::SLOT_TITLE => [self::CATEGORY_PAGE_TITLE],
+    self::SLOT_SPECIAL => [self::CATEGORY_SPECIAL],
+  ];
+
+  /**
+   * Resolves a font id chosen for a slot to its definition.
+   *
+   * Searches the slot's lists (self::SLOT_LISTS) in order and returns the
+   * first match.
+   *
+   * @param string $fontId
+   *   The font id, without the 'apex-' setting prefix.
+   * @param string $slot
+   *   One of the self::SLOT_* constants.
+   *
+   * @return array{category: string, definition: array<string, mixed>}|null
+   *   The category of the list the font was found in and its definition, or
+   *   NULL when no list of the slot holds the font.
+   *
+   * @throws \InvalidArgumentException
+   *   When $slot is not a key of self::SLOT_LISTS.
+   */
+  public function resolveSlotFont(string $fontId, string $slot): ?array;
+
+  /**
+   * Gets every font a slot may use, grouped by list.
+   *
+   * @param string $slot
+   *   One of the self::SLOT_* constants.
+   *
+   * @return array<string, array<string, array<string, mixed>>>
+   *   Font definitions keyed by category, then font id, in lookup order.
+   *
+   * @throws \InvalidArgumentException
+   *   When $slot is not a key of self::SLOT_LISTS.
+   */
+  public function getSlotFonts(string $slot): array;
+
+  /**
    * Gets all global fonts.
    *
    * Global fonts are applied to the entire page body and support
@@ -74,6 +153,8 @@ interface FontDataProviderInterface {
    *   Array of font definitions keyed by font ID with keys:
    *   - label: (string) Human-readable font name
    *   - generic: (string) CSS generic family (sans-serif, serif, etc.)
+   *   - family: (string) CSS font-family name the font file declares
+   *   - fallback: (string) generic family written as the slot's fallback
    *   - optical_class: (string) text, display, ui, script, mono, decorative
    *   - readability: (string) A (body), B (good body), C (heading), D
    *   (decorative)

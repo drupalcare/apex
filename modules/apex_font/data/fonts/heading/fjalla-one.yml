@@ -3,6 +3,8 @@
 
 label: Fjalla One
 generic: sans-serif
+family: 'Fjalla One'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

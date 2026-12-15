@@ -3,6 +3,8 @@
 
 label: Be Vietnam Pro
 generic: sans-serif
+family: 'Be Vietnam Pro'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

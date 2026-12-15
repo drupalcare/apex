@@ -3,6 +3,8 @@
 
 label: Hammersmith One
 generic: sans-serif
+family: 'Hammersmith One'
+fallback: sans-serif
 optical_class: display
 readability: B
 variable: false

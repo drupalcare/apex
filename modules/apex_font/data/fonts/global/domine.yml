@@ -3,6 +3,8 @@
 
 label: Domine
 generic: serif
+family: 'Domine'
+fallback: serif
 optical_class: text
 readability: A
 variable: true

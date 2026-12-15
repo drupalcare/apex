@@ -3,6 +3,8 @@
 
 label: Eagle Lake
 generic: serif
+family: 'Eagle Lake'
+fallback: serif
 optical_class: script
 readability: D
 variable: false

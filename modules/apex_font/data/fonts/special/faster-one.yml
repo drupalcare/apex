@@ -3,6 +3,8 @@
 
 label: Faster One
 generic: sans-serif
+family: 'Faster One'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Katibeh
 generic: serif
+family: 'Katibeh'
+fallback: serif
 optical_class: display
 readability: D
 variable: false

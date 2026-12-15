@@ -3,6 +3,8 @@
 
 label: Courgette
 generic: cursive
+family: 'Courgette'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

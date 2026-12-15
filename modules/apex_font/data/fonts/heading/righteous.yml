@@ -3,6 +3,8 @@
 
 label: Righteous
 generic: sans-serif
+family: 'Righteous'
+fallback: cursive
 optical_class: display
 readability: C
 variable: false

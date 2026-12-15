@@ -3,6 +3,8 @@
 
 label: Train One
 generic: sans-serif
+family: 'Train One'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

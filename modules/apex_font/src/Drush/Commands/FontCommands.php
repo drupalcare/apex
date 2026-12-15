@@ -48,7 +48,7 @@ final class FontCommands extends DrushCommands {
   }
 
   /**
-   * Test all font libraries and validate CSS file existence.
+   * Test all font libraries and validate local font-face file existence.
    */
   #[CLI\Command(name: 'apex:font:test', aliases: ['aft'])]
   #[CLI\Usage(name: 'drush apex:font:test', description: 'Test all font libraries')]
@@ -86,18 +86,8 @@ final class FontCommands extends DrushCommands {
         // wiring).
         $this->libraryBuilder->buildGoogleFontLibrary($fontId, $category, TRUE);
 
-        // Check CSS file exists.
-        $cssSubfolder = match ($category) {
-          FontDataProviderInterface::CATEGORY_GLOBAL => 'global',
-          FontDataProviderInterface::CATEGORY_HEADING => 'head',
-          FontDataProviderInterface::CATEGORY_SITE_NAME => 'site-name',
-          FontDataProviderInterface::CATEGORY_SPECIAL => 'special',
-          default => 'global',
-        };
-
-        $cssFile = "$assetsPath/css/$cssSubfolder/apex-$fontId.css";
-        $cssExists = is_file($cssFile);
-
+        // Slot CSS is written inline from the font data
+        // (FontTypographyBuilder), so only the font file is checked here.
         // Check local font-face if available.
         $localExists = TRUE;
         if ($fontData['local_available']) {
@@ -105,21 +95,13 @@ final class FontCommands extends DrushCommands {
           $localExists = is_file($localFile);
         }
 
-        if ($cssExists && $localExists) {
+        if ($localExists) {
           $validFonts++;
           $this->io()->writeln("  <info>✓</info> $fontId - {$fontData['label']}");
         }
         else {
-          $issues = [];
-          if (!$cssExists) {
-            $issues[] = "missing CSS";
-            $missingFiles[] = $cssFile;
-          }
-          if (!$localExists) {
-            $issues[] = "missing local font-face";
-            $missingFiles[] = "$assetsPath/font-face/google-font-$fontId.css";
-          }
-          $this->io()->writeln("  <error>✗</error> $fontId - " . implode(', ', $issues));
+          $missingFiles[] = "$assetsPath/font-face/google-font-$fontId.css";
+          $this->io()->writeln("  <error>✗</error> $fontId - missing local font-face");
         }
       }
     }
@@ -149,7 +131,7 @@ final class FontCommands extends DrushCommands {
 
     $this->io()->writeln("Sample library (roboto):");
     $this->io()->writeln("  Base CSS (font loading): weight " . ($testLibrary['css']['base'][array_key_first($testLibrary['css']['base'])]['weight'] ?? 'N/A'));
-    $this->io()->writeln("  Theme CSS (application): weight " . ($testLibrary['css']['theme'][array_key_first($testLibrary['css']['theme'])]['weight'] ?? 'N/A'));
+    $this->io()->writeln("  Font file entries: " . count($testLibrary['css']['base'] ?? []));
 
     // Font Awesome test.
     $this->io()->newLine();

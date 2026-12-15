@@ -24,10 +24,10 @@ use Psr\Log\LoggerInterface;
 final class FontDataProvider implements FontDataProviderInterface {
 
   /**
-   * The characters a font label may contain.
+   * The characters a font label or CSS family name may contain.
    *
-   * FontTypographyBuilder writes the label into a CSS string
-   * (`--apex-font-*:'<label>'`) without escaping, so a quote, brace or
+   * FontTypographyBuilder writes the `family` value into a CSS string
+   * (`--apex-font-*:'<family>'`) without escaping, so a quote, brace or
    * semicolon would end the string or the rule. Labels come from the shipped
    * YAML only, so this is hygiene at load time rather than a defense against
    * a user. FontLabelAllowlistDriftTest grades every shipped label against
@@ -47,7 +47,8 @@ final class FontDataProvider implements FontDataProviderInterface {
   /**
    * The generic families a font may fall back to.
    *
-   * Written after the fallback family name by FontMetricOverridesBuilder.
+   * Written after the fallback family name by FontMetricOverridesBuilder,
+   * and as a font's `fallback` by FontTypographyBuilder.
    */
   public const GENERIC_FAMILIES = [
     'serif',
@@ -217,6 +218,67 @@ final class FontDataProvider implements FontDataProviderInterface {
   /**
    * {@inheritdoc}
    */
+  public function resolveSlotFont(string $fontId, string $slot): ?array {
+    foreach (self::slotLists($slot) as $category) {
+      $definition = $this->getFontDefinition($fontId, $category);
+      if ($definition !== NULL) {
+        return ['category' => $category, 'definition' => $definition];
+      }
+    }
+    return NULL;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getSlotFonts(string $slot): array {
+    $fonts = [];
+    foreach (self::slotLists($slot) as $category) {
+      $fonts[$category] = $this->loadCategory($category);
+    }
+    return $fonts;
+  }
+
+  /**
+   * The slot's own category: its "Load locally" toggle and library prefix.
+   *
+   * Static so callers that hold a mocked provider still read the one map.
+   *
+   * @param string $slot
+   *   One of the FontDataProviderInterface::SLOT_* constants.
+   *
+   * @return string
+   *   The first category of the slot's lists.
+   *
+   * @throws \InvalidArgumentException
+   *   When $slot is not a key of FontDataProviderInterface::SLOT_LISTS.
+   */
+  public static function slotCategory(string $slot): string {
+    return self::slotLists($slot)[0];
+  }
+
+  /**
+   * The lists a slot reads, in lookup order.
+   *
+   * @param string $slot
+   *   One of the FontDataProviderInterface::SLOT_* constants.
+   *
+   * @return list<string>
+   *   Category constants.
+   *
+   * @throws \InvalidArgumentException
+   *   When $slot is not a key of FontDataProviderInterface::SLOT_LISTS.
+   */
+  private static function slotLists(string $slot): array {
+    if (!isset(self::SLOT_LISTS[$slot])) {
+      throw new \InvalidArgumentException(sprintf('Unknown font slot "%s".', $slot));
+    }
+    return self::SLOT_LISTS[$slot];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function getAllFonts(): array {
     $all = [];
     foreach (self::CATEGORY_DIRS as $category => $dir) {
@@ -275,6 +337,10 @@ final class FontDataProvider implements FontDataProviderInterface {
    * - `metric_overrides`: apex_performance FontMetricOverridesBuilder,
    *   `size-adjust`, `ascent-override` and `descent-override` in @font-face.
    * - `generic`: FontMetricOverridesBuilder, after the fallback family.
+   * - `family`: FontTypographyBuilder, `--apex-font-<slot>:'<family>'` and
+   *   the font's utility class.
+   * - `fallback`: FontTypographyBuilder, `--apex-font-<slot>-fallback` and
+   *   the font's utility class.
    * - `google_url`: FontLibraryBuilder, an external style sheet.
    * - `x_height_ratio`: FontTypographyBuilder, a divisor (a zero or
    *   non-numeric value would throw DivisionByZeroError).
@@ -318,6 +384,15 @@ final class FontDataProvider implements FontDataProviderInterface {
     if (array_key_exists('generic', $data)
       && !in_array($data['generic'], self::GENERIC_FAMILIES, TRUE)) {
       return 'generic';
+    }
+
+    if (array_key_exists('family', $data) && !self::isAllowedLabel($data['family'])) {
+      return 'family';
+    }
+
+    if (array_key_exists('fallback', $data)
+      && !in_array($data['fallback'], self::GENERIC_FAMILIES, TRUE)) {
+      return 'fallback';
     }
 
     if (array_key_exists('x_height_ratio', $data)) {

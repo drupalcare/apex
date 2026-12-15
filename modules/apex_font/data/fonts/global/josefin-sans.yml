@@ -3,6 +3,8 @@
 
 label: Josefin Sans Thin
 generic: sans-serif
+family: 'Josefin Sans'
+fallback: sans-serif
 optical_class: ui
 readability: B
 variable: true

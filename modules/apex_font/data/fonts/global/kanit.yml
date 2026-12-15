@@ -3,6 +3,8 @@
 
 label: Kanit
 generic: sans-serif
+family: 'Kanit'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

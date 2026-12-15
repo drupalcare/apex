@@ -3,6 +3,8 @@
 
 label: Bitter Thin
 generic: serif
+family: 'Bitter'
+fallback: serif
 optical_class: text
 readability: A
 variable: true

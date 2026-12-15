@@ -3,6 +3,8 @@
 
 label: Italiana
 generic: serif
+family: 'Italiana'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

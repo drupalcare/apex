@@ -3,6 +3,8 @@
 
 label: Overlock SC
 generic: sans-serif
+family: 'Overlock SC'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

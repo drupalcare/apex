@@ -3,6 +3,8 @@
 
 label: Roboto Mono
 generic: monospace
+family: 'Roboto Mono'
+fallback: monospace
 optical_class: mono
 readability: B
 variable: true

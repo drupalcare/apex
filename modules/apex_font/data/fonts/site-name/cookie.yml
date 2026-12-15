@@ -3,6 +3,8 @@
 
 label: Cookie
 generic: cursive
+family: 'Cookie'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

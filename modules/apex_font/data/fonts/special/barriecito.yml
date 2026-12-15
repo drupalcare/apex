@@ -3,6 +3,8 @@
 
 label: Barriecito
 generic: sans-serif
+family: 'Barriecito'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Patrick Hand
 generic: cursive
+family: 'Patrick Hand'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

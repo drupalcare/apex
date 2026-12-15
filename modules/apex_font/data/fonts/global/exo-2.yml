@@ -3,6 +3,8 @@
 
 label: Exo 2
 generic: sans-serif
+family: 'Exo 2'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

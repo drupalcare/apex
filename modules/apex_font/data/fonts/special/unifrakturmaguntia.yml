@@ -3,6 +3,8 @@
 
 label: UnifrakturMaguntia
 generic: serif
+family: 'UnifrakturMaguntia'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

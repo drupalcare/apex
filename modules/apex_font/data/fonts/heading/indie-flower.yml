@@ -3,6 +3,8 @@
 
 label: Indie Flower
 generic: cursive
+family: 'Indie Flower'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: PT Serif
 generic: serif
+family: 'PT Serif'
+fallback: serif
 optical_class: text
 readability: A
 variable: false

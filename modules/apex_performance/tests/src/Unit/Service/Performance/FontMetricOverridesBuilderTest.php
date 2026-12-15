@@ -128,6 +128,39 @@ final class FontMetricOverridesBuilderTest extends UnitTestCase {
   }
 
   /**
+   * A body font chosen for headings gets the heading fallback from its data.
+   *
+   * The heading slot reads the heading list, then the body list
+   * (FontDataProviderInterface::SLOT_LISTS), so a body font in the heading
+   * slot still gets its metric-adjusted fallback.
+   */
+  public function testBodyFontInHeadingSlotUsesItsGlobalMetrics(): void {
+    $builder = $this->builder(
+      TRUE,
+      ['font__heading' => 'apex-roboto'],
+      [
+        'roboto:global' => [
+          'size_adjust' => 104.9,
+          'ascent_override' => 92.8,
+          'descent_override' => 24.4,
+        ],
+      ],
+      ['roboto:global' => ['generic' => 'sans-serif']],
+    );
+
+    $expected = '@font-face{'
+      . 'font-family:"apex-fallback-heading";'
+      . 'src:local("Arial");'
+      . 'size-adjust:104.9%;'
+      . 'ascent-override:92.8%;'
+      . 'descent-override:24.4%'
+      . '}'
+      . ':root{--apex-font-heading-fallback:"apex-fallback-heading",sans-serif}';
+
+    $this->assertSame($expected, $builder->buildOverrideCss());
+  }
+
+  /**
    * A setting value without the apex- prefix is skipped.
    */
   public function testNonApexPrefixIsSkipped(): void {
@@ -183,8 +216,20 @@ final class FontMetricOverridesBuilderTest extends UnitTestCase {
     $dataProvider->method('getMetricOverrides')->willReturnCallback(
       static fn(string $fontId, string $category): ?array => $metrics[$fontId . ':' . $category] ?? NULL,
     );
-    $dataProvider->method('getFontDefinition')->willReturnCallback(
-      static fn(string $fontId, string $category): ?array => $definitions[$fontId . ':' . $category] ?? NULL,
+    // Same search as FontDataProvider::resolveSlotFont(), over the fixtures:
+    // the slot's lists from the one map, in order, first match wins.
+    $dataProvider->method('resolveSlotFont')->willReturnCallback(
+      static function (string $fontId, string $slot) use ($definitions): ?array {
+        foreach (FontDataProviderInterface::SLOT_LISTS[$slot] as $category) {
+          if (isset($definitions[$fontId . ':' . $category])) {
+            return [
+              'category' => $category,
+              'definition' => $definitions[$fontId . ':' . $category],
+            ];
+          }
+        }
+        return NULL;
+      },
     );
 
     $themeDetection = $this->createMock(ThemeDetectionServiceInterface::class);

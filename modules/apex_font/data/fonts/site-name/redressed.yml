@@ -3,6 +3,8 @@
 
 label: Redressed
 generic: cursive
+family: 'Redressed'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

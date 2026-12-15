@@ -3,6 +3,8 @@
 
 label: Roboto Condensed
 generic: sans-serif
+family: 'Roboto Condensed'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

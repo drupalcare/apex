@@ -3,6 +3,8 @@
 
 label: Bungee Shade
 generic: sans-serif
+family: 'Bungee Shade'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

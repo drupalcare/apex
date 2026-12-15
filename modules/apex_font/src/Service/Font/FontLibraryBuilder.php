@@ -37,8 +37,8 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
       FontDataProviderInterface::CATEGORY_GLOBAL => $this->dataProvider->getGlobalFonts(),
       FontDataProviderInterface::CATEGORY_HEADING => $this->dataProvider->getHeadingFonts(),
       FontDataProviderInterface::CATEGORY_SITE_NAME => $this->dataProvider->getSiteNameFonts(),
-      // Same font list as the site name, its own libraries: the page-title
-      // libraries carry the font file only. See CATEGORY_PAGE_TITLE.
+      // Same font list as the site name, its own library names. See
+      // CATEGORY_PAGE_TITLE.
       FontDataProviderInterface::CATEGORY_PAGE_TITLE => $this->dataProvider->getSiteNameFonts(),
       FontDataProviderInterface::CATEGORY_SPECIAL => $this->dataProvider->getSpecialFonts(),
     ];
@@ -96,16 +96,12 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
       return [];
     }
 
-    $assetsPath = $this->getAssetsPath();
-    $cssSubfolder = $this->getCssSubfolder($category);
-
     $library = [
       'dependencies' => [
         'apex_font/base',
       ],
       'css' => [
         'base' => [],
-        'theme' => [],
       ],
     ];
 
@@ -128,19 +124,8 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
       $library['css']['base'][$fontFaceCss] = [];
     }
 
-    // The page title ships no application CSS: reusing the site-name files
-    // would overwrite --apex-font-site-name. FontTypographyBuilder emits
-    // --apex-font-title inline instead.
-    if ($category === FontDataProviderInterface::CATEGORY_PAGE_TITLE) {
-      return $library;
-    }
-
-    // Application CSS loads in 'theme' category with weight 999 to load LAST.
-    $applicationCss = $assetsPath . '/css/' . $cssSubfolder . '/apex-' . $fontId . '.css';
-    $library['css']['theme'][$applicationCss] = [
-      'apex_weight' => 999,
-    ];
-
+    // The library carries the font file only: FontTypographyBuilder writes
+    // each selected font's variables and utility class inline.
     return $library;
   }
 
@@ -298,28 +283,6 @@ final class FontLibraryBuilder implements FontLibraryBuilderInterface {
    */
   private function getCategoryPrefix(string $category): string {
     return FontDataProviderInterface::CATEGORY_LIBRARY_PREFIXES[$category];
-  }
-
-  /**
-   * Gets the CSS subfolder for a category.
-   *
-   * @param string $category
-   *   The font category.
-   *
-   * @return string
-   *   The subfolder name.
-   */
-  private function getCssSubfolder(string $category): string {
-    return match ($category) {
-      FontDataProviderInterface::CATEGORY_GLOBAL => 'global',
-      FontDataProviderInterface::CATEGORY_HEADING => 'head',
-      FontDataProviderInterface::CATEGORY_SITE_NAME => 'site-name',
-      // Unused — the page title ships no application CSS — but kept exhaustive
-      // so a new category cannot fall through to 'global' unnoticed.
-      FontDataProviderInterface::CATEGORY_PAGE_TITLE => 'site-name',
-      FontDataProviderInterface::CATEGORY_SPECIAL => 'special',
-      default => 'global',
-    };
   }
 
   /**

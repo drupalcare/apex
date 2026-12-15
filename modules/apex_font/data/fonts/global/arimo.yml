@@ -3,6 +3,8 @@
 
 label: Arimo
 generic: sans-serif
+family: 'Arimo'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

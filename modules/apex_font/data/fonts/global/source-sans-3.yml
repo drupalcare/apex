@@ -3,6 +3,8 @@
 
 label: Source Sans 3
 generic: sans-serif
+family: 'Source Sans 3'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

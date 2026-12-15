@@ -3,6 +3,8 @@
 
 label: Nosifer
 generic: sans-serif
+family: 'Nosifer'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

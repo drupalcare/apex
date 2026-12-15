@@ -3,6 +3,8 @@
 
 label: Work Sans
 generic: sans-serif
+family: 'Work Sans'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

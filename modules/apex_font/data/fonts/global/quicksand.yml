@@ -3,6 +3,8 @@
 
 label: Quicksand Light
 generic: sans-serif
+family: 'Quicksand'
+fallback: sans-serif
 optical_class: ui
 readability: B
 variable: true

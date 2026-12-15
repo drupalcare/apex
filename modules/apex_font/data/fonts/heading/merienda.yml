@@ -3,6 +3,8 @@
 
 label: Merienda
 generic: cursive
+family: 'Merienda'
+fallback: cursive
 optical_class: script
 readability: D
 variable: true

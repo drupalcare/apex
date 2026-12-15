@@ -3,6 +3,8 @@
 
 label: Raleway Thin
 generic: sans-serif
+family: 'Raleway'
+fallback: sans-serif
 optical_class: ui
 readability: B
 variable: true

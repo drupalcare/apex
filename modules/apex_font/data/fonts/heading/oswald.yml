@@ -3,6 +3,8 @@
 
 label: Oswald
 generic: sans-serif
+family: 'Oswald'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: true

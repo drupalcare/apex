@@ -3,6 +3,8 @@
 
 label: Ceviche One
 generic: sans-serif
+family: 'Ceviche One'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

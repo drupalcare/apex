@@ -3,6 +3,8 @@
 
 label: Monoton
 generic: sans-serif
+family: 'Monoton'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

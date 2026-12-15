@@ -3,6 +3,8 @@
 
 label: Crushed
 generic: sans-serif
+family: 'Crushed'
+fallback: sans-serif
 optical_class: display
 readability: D
 variable: false

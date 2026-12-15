@@ -3,6 +3,8 @@
 
 label: Moo Lah Lah
 generic: sans-serif
+family: 'Moo Lah Lah'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Comfortaa
 generic: sans-serif
+family: 'Comfortaa'
+fallback: cursive
 optical_class: ui
 readability: B
 variable: true

@@ -3,6 +3,8 @@
 
 label: Staatliches
 generic: sans-serif
+family: 'Staatliches'
+fallback: cursive
 optical_class: display
 readability: C
 variable: false

@@ -3,6 +3,8 @@
 
 label: Source Serif 4
 generic: serif
+family: 'Source Serif 4'
+fallback: serif
 optical_class: text
 readability: A
 variable: true

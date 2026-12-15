@@ -3,6 +3,8 @@
 
 label: Fraunces
 generic: serif
+family: 'Fraunces'
+fallback: serif
 optical_class: display
 readability: B
 variable: true

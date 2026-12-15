@@ -29,45 +29,32 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
 final class FontMetricOverridesBuilder implements FontMetricOverridesBuilderInterface {
 
   /**
-   * Font categories and their CSS fallback variable names.
+   * Font slots and their CSS fallback variable names.
    *
    * @var array<string, string>
    */
   private const FALLBACK_VARIABLES = [
-    'global' => '--apex-font-global-fallback',
-    'heading' => '--apex-font-heading-fallback',
-    'site-name' => '--apex-font-site-name-fallback',
-    'title' => '--apex-font-title-fallback',
-    'special' => '--apex-font-special-fallback',
+    FontDataProviderInterface::SLOT_GLOBAL => '--apex-font-global-fallback',
+    FontDataProviderInterface::SLOT_HEADING => '--apex-font-heading-fallback',
+    FontDataProviderInterface::SLOT_SITE_NAME => '--apex-font-site-name-fallback',
+    FontDataProviderInterface::SLOT_TITLE => '--apex-font-title-fallback',
+    FontDataProviderInterface::SLOT_SPECIAL => '--apex-font-special-fallback',
   ];
 
   /**
-   * Maps font category to its theme setting key.
+   * Maps font slot to its theme setting key.
+   *
+   * Which font list each slot reads is FontDataProviderInterface::SLOT_LISTS,
+   * resolved through FontDataProviderInterface::resolveSlotFont().
    *
    * @var array<string, string>
    */
   private const CATEGORY_SETTINGS = [
-    'global' => FontAttacherInterface::SETTING_GLOBAL_FONT,
-    'heading' => FontAttacherInterface::SETTING_HEADING_FONT,
-    'site-name' => FontAttacherInterface::SETTING_SITE_NAME_FONT,
-    'title' => FontAttacherInterface::SETTING_PAGE_TITLE_FONT,
-    'special' => FontAttacherInterface::SETTING_SPECIAL_FONT,
-  ];
-
-  /**
-   * Maps font category to its FontDataProvider category constant.
-   *
-   * The page title reads the same definitions as the site name; it uses
-   * CATEGORY_PAGE_TITLE so this map agrees with FontTypographyBuilder's.
-   *
-   * @var array<string, string>
-   */
-  private const DATA_CATEGORIES = [
-    'global' => FontDataProviderInterface::CATEGORY_GLOBAL,
-    'heading' => FontDataProviderInterface::CATEGORY_HEADING,
-    'site-name' => FontDataProviderInterface::CATEGORY_SITE_NAME,
-    'title' => FontDataProviderInterface::CATEGORY_PAGE_TITLE,
-    'special' => FontDataProviderInterface::CATEGORY_SPECIAL,
+    FontDataProviderInterface::SLOT_GLOBAL => FontAttacherInterface::SETTING_GLOBAL_FONT,
+    FontDataProviderInterface::SLOT_HEADING => FontAttacherInterface::SETTING_HEADING_FONT,
+    FontDataProviderInterface::SLOT_SITE_NAME => FontAttacherInterface::SETTING_SITE_NAME_FONT,
+    FontDataProviderInterface::SLOT_TITLE => FontAttacherInterface::SETTING_PAGE_TITLE_FONT,
+    FontDataProviderInterface::SLOT_SPECIAL => FontAttacherInterface::SETTING_SPECIAL_FONT,
   ];
 
   /**
@@ -101,7 +88,11 @@ final class FontMetricOverridesBuilder implements FontMetricOverridesBuilderInte
     $fontFaces = [];
     $rootVars = [];
 
-    foreach (self::CATEGORY_SETTINGS as $category => $settingKey) {
+    foreach (self::CATEGORY_SETTINGS as $slot => $settingKey) {
+      // @phpstan-ignore function.alreadyNarrowedType
+      if (!is_string($slot)) {
+        continue;
+      }
       $settingValue = $this->themeSettingsProvider
         ->getSetting($settingKey, $themeName);
       if (empty($settingValue) || !is_string($settingValue)) {
@@ -114,8 +105,11 @@ final class FontMetricOverridesBuilder implements FontMetricOverridesBuilderInte
       }
       $fontId = substr($settingValue, 5);
 
-      $dataCategory = self::DATA_CATEGORIES[$category];
-      $metrics = $this->dataProvider->getMetricOverrides($fontId, $dataCategory);
+      $resolved = $this->dataProvider->resolveSlotFont($fontId, $slot);
+      if ($resolved === NULL) {
+        continue;
+      }
+      $metrics = $this->dataProvider->getMetricOverrides($fontId, $resolved['category']);
       if ($metrics === NULL) {
         continue;
       }
@@ -129,9 +123,8 @@ final class FontMetricOverridesBuilder implements FontMetricOverridesBuilderInte
       }
 
       // Determine the fallback system font based on generic family.
-      $fontDef = $this->dataProvider->getFontDefinition($fontId, $dataCategory);
-      $generic = $fontDef['generic'] ?? 'sans-serif';
-      $fallbackName = 'apex-fallback-' . $category;
+      $generic = $resolved['definition']['generic'] ?? 'sans-serif';
+      $fallbackName = 'apex-fallback-' . $slot;
       $systemFont = match ($generic) {
         'serif' => 'Times New Roman',
         default => 'Arial',
@@ -146,8 +139,8 @@ final class FontMetricOverridesBuilder implements FontMetricOverridesBuilderInte
         . 'descent-override:' . $descent . '%'
         . '}';
 
-      // Override category fallback variable to use metric-adjusted font.
-      $varName = self::FALLBACK_VARIABLES[$category];
+      // Override the slot's fallback variable to use the metric-adjusted font.
+      $varName = self::FALLBACK_VARIABLES[$slot];
       $rootVars[] = $varName . ':"' . $fallbackName . '",' . $generic;
     }
 

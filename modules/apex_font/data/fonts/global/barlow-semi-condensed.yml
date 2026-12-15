@@ -3,6 +3,8 @@
 
 label: Barlow Semi Condensed
 generic: sans-serif
+family: 'Barlow Semi Condensed'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

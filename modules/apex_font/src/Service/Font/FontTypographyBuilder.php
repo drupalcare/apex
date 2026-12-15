@@ -10,8 +10,10 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
 /**
  * Builds per-font typography CSS from YAML font definitions.
  *
- * Generates CSS custom properties for letter-spacing and line-height from the
- * selected fonts' YAML data.
+ * Generates CSS custom properties for each selected font's family, fallback,
+ * letter-spacing and line-height from the selected fonts' YAML data, and the
+ * utility class of each selected font. The output is injected inline in the
+ * apex.base cascade layer by ApexFontHooks.
  *
  * Letter-spacing: the YAML letter_spacing.body / .heading values.
  *
@@ -25,57 +27,59 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
 final class FontTypographyBuilder implements FontTypographyBuilderInterface {
 
   /**
-   * Maps font category to its theme setting key.
+   * Maps font slot to its theme setting key, in output order.
+   *
+   * Which font list each slot reads is FontDataProviderInterface::SLOT_LISTS,
+   * resolved through FontDataProviderInterface::resolveSlotFont().
    *
    * @var array<string, string>
    */
   private const CATEGORY_SETTINGS = [
-    'global' => FontAttacherInterface::SETTING_GLOBAL_FONT,
-    'heading' => FontAttacherInterface::SETTING_HEADING_FONT,
-    'site-name' => FontAttacherInterface::SETTING_SITE_NAME_FONT,
-    'title' => FontAttacherInterface::SETTING_PAGE_TITLE_FONT,
+    FontDataProviderInterface::SLOT_GLOBAL => FontAttacherInterface::SETTING_GLOBAL_FONT,
+    FontDataProviderInterface::SLOT_HEADING => FontAttacherInterface::SETTING_HEADING_FONT,
+    FontDataProviderInterface::SLOT_SITE_NAME => FontAttacherInterface::SETTING_SITE_NAME_FONT,
+    FontDataProviderInterface::SLOT_TITLE => FontAttacherInterface::SETTING_PAGE_TITLE_FONT,
+    FontDataProviderInterface::SLOT_SPECIAL => FontAttacherInterface::SETTING_SPECIAL_FONT,
   ];
 
   /**
-   * Maps category to its FontDataProvider category constant.
+   * Maps font slot to its CSS letter-spacing variable name.
    *
-   * The page title reads the site-name font definitions via
-   * CATEGORY_PAGE_TITLE (one shared display-font catalog). Kept in step with
-   * FontMetricOverridesBuilder::DATA_CATEGORIES.
-   *
-   * @var array<string, string>
-   */
-  private const DATA_CATEGORIES = [
-    'global' => FontDataProviderInterface::CATEGORY_GLOBAL,
-    'heading' => FontDataProviderInterface::CATEGORY_HEADING,
-    'site-name' => FontDataProviderInterface::CATEGORY_SITE_NAME,
-    'title' => FontDataProviderInterface::CATEGORY_PAGE_TITLE,
-  ];
-
-  /**
-   * Maps category to its CSS letter-spacing variable name.
+   * The special slot has none.
    *
    * @var array<string, string>
    */
   private const SPACING_VARIABLES = [
-    'global' => '--apex-font-body-spacing',
-    'heading' => '--apex-font-heading-spacing',
-    'site-name' => '--apex-font-site-name-spacing',
-    'title' => '--apex-font-title-spacing',
+    FontDataProviderInterface::SLOT_GLOBAL => '--apex-font-body-spacing',
+    FontDataProviderInterface::SLOT_HEADING => '--apex-font-heading-spacing',
+    FontDataProviderInterface::SLOT_SITE_NAME => '--apex-font-site-name-spacing',
+    FontDataProviderInterface::SLOT_TITLE => '--apex-font-title-spacing',
   ];
 
   /**
-   * Categories whose font family is written here, not by application CSS.
+   * Slots whose selected font also gets its utility class.
    *
-   * The other categories ship a per-font style sheet that writes their family
-   * property; the page title ships none (see
-   * FontDataProviderInterface::CATEGORY_PAGE_TITLE).
+   * The page title has none: its font is reached through the site-name
+   * font's class.
    *
-   * @var array<string, string>
+   * @var list<string>
    */
-  private const FAMILY_VARIABLES = [
-    'title' => '--apex-font-title',
+  private const CLASS_SLOTS = [
+    FontDataProviderInterface::SLOT_GLOBAL,
+    FontDataProviderInterface::SLOT_HEADING,
+    FontDataProviderInterface::SLOT_SITE_NAME,
+    FontDataProviderInterface::SLOT_SPECIAL,
   ];
+
+  /**
+   * A font ID that may be written as a CSS class selector.
+   */
+  private const FONT_ID_PATTERN = '/^[a-z0-9-]+\z/';
+
+  /**
+   * A family name that may be written without quotes (a CSS identifier).
+   */
+  private const BARE_FAMILY_PATTERN = '/^[A-Za-z][A-Za-z0-9-]*\z/';
 
   /**
    * Constructs the FontTypographyBuilder.
@@ -99,8 +103,13 @@ final class FontTypographyBuilder implements FontTypographyBuilderInterface {
   public function buildTypographyCss(): string {
     $themeName = $this->themeDetection->getActiveThemeName();
     $rootVars = [];
+    $classRules = [];
 
-    foreach (self::CATEGORY_SETTINGS as $category => $settingKey) {
+    foreach (self::CATEGORY_SETTINGS as $slot => $settingKey) {
+      // @phpstan-ignore function.alreadyNarrowedType
+      if (!is_string($slot)) {
+        continue;
+      }
       $settingValue = $this->themeSettingsProvider
         ->getSetting($settingKey, $themeName);
       if (empty($settingValue) || !is_string($settingValue)) {
@@ -113,39 +122,60 @@ final class FontTypographyBuilder implements FontTypographyBuilderInterface {
       }
       $fontId = substr($settingValue, 5);
 
-      $dataCategory = self::DATA_CATEGORIES[$category];
-      $fontDef = $this->dataProvider->getFontDefinition($fontId, $dataCategory);
-      if ($fontDef === NULL) {
+      $resolved = $this->dataProvider->resolveSlotFont($fontId, $slot);
+      if ($resolved === NULL) {
         continue;
       }
+      $fontDef = $resolved['definition'];
 
       // Letter-spacing: use body spacing for global, heading spacing for
       // others.
-      $spacingKey = $category === 'global' ? 'body' : 'heading';
+      $spacingKey = $slot === FontDataProviderInterface::SLOT_GLOBAL ? 'body' : 'heading';
       $letterSpacing = $fontDef['letter_spacing'][$spacingKey] ?? 'normal';
 
-      $varName = self::SPACING_VARIABLES[$category];
-      $rootVars[$varName] = $letterSpacing;
-
-      // Font family, for categories with no application CSS. The *-fallback
-      // property is owned by apex_performance's FontMetricOverridesBuilder.
-      // The label is written unescaped into a CSS string; it is safe because
-      // FontDataProvider drops any font whose label fails LABEL_PATTERN.
-      if (isset(self::FAMILY_VARIABLES[$category])) {
-        $label = $fontDef['label'] ?? '';
-        if (is_string($label) && $label !== '') {
-          $rootVars[self::FAMILY_VARIABLES[$category]] = "'" . $label . "'";
-        }
+      if (isset(self::SPACING_VARIABLES[$slot])) {
+        $rootVars[self::SPACING_VARIABLES[$slot]] = $letterSpacing;
       }
 
       // Line-height adjustment: only from the global (body) font.
-      if ($category === 'global') {
+      if ($slot === FontDataProviderInterface::SLOT_GLOBAL) {
         $xHeightRatio = $fontDef['x_height_ratio'] ?? NULL;
         if ($xHeightRatio !== NULL && $xHeightRatio > 0) {
           $adjust = self::REFERENCE_X_HEIGHT / (float) $xHeightRatio;
           $adjust = max(self::LH_ADJUST_MIN, min(self::LH_ADJUST_MAX, $adjust));
           $rootVars['--apex-font-lh-adjust'] = (string) round($adjust, 4);
         }
+      }
+
+      // Family and fallback, as the YAML `family` and `fallback` keys hold
+      // them. Both are written unescaped into CSS, so they are checked here
+      // against the same rules FontDataProvider applies at load time:
+      // LABEL_PATTERN for the family, GENERIC_FAMILIES for the fallback.
+      // apex_performance's FontMetricOverridesBuilder may override the
+      // fallback property unlayered with a metric-adjusted face.
+      $family = $fontDef['family'] ?? NULL;
+      $fallback = $fontDef['fallback'] ?? NULL;
+      // The family block runs last in the loop, so this skip drops nothing
+      // else.
+      if (!FontDataProvider::isAllowedLabel($family)
+        || !in_array($fallback, FontDataProvider::GENERIC_FAMILIES, TRUE)) {
+        continue;
+      }
+      $familyVar = '--apex-font-' . $slot;
+      $fallbackVar = $familyVar . '-fallback';
+      $rootVars[$familyVar] = "'" . $family . "'";
+      $rootVars[$fallbackVar] = $fallback;
+
+      // Utility class, one per distinct font: the first slot in
+      // CATEGORY_SETTINGS order names its fallback variable.
+      if (in_array($slot, self::CLASS_SLOTS, TRUE)
+        && !isset($classRules[$fontId])
+        && preg_match(self::FONT_ID_PATTERN, $fontId) === 1) {
+        $familyToken = preg_match(self::BARE_FAMILY_PATTERN, $family) === 1
+          ? $family
+          : "'" . $family . "'";
+        $classRules[$fontId] = '.' . $fontId . '{font-family:' . $familyToken
+          . ', var(' . $fallbackVar . ', ' . $fallback . ')}';
       }
     }
 
@@ -158,7 +188,7 @@ final class FontTypographyBuilder implements FontTypographyBuilderInterface {
       $declarations[] = $name . ':' . $value;
     }
 
-    return ':root{' . implode(';', $declarations) . '}';
+    return ':root{' . implode(';', $declarations) . '}' . implode('', $classRules);
   }
 
 }

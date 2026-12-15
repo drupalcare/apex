@@ -3,6 +3,8 @@
 
 label: Dancing Script
 generic: cursive
+family: 'Dancing Script'
+fallback: cursive
 optical_class: script
 readability: D
 variable: true

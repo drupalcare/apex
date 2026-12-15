@@ -3,6 +3,8 @@
 
 label: Kavivanar
 generic: cursive
+family: 'Kavivanar'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

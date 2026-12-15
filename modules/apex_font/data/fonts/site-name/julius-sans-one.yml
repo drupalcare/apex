@@ -3,6 +3,8 @@
 
 label: Julius Sans One
 generic: sans-serif
+family: 'Julius Sans One'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

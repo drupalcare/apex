@@ -3,6 +3,8 @@
 
 label: Frijole
 generic: sans-serif
+family: 'Frijole'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Cinzel
 generic: serif
+family: 'Cinzel'
+fallback: serif
 optical_class: display
 readability: C
 variable: true

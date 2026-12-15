@@ -3,6 +3,8 @@
 
 label: Slackey
 generic: sans-serif
+family: 'Slackey'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

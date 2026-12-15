@@ -3,6 +3,8 @@
 
 label: Pirata One
 generic: sans-serif
+family: 'Pirata One'
+fallback: system-ui
 optical_class: decorative
 readability: D
 variable: false

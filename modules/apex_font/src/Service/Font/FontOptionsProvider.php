@@ -35,36 +35,50 @@ final class FontOptionsProvider implements FontOptionsProviderInterface {
    * {@inheritdoc}
    */
   public function getGlobalFontOptions(): array {
-    return $this->buildOptions($this->dataProvider->getGlobalFonts());
+    return $this->slotOptions(FontDataProviderInterface::SLOT_GLOBAL);
   }
 
   /**
    * {@inheritdoc}
    */
   public function getHeadingFontOptions(): array {
-    return $this->buildOptions($this->dataProvider->getHeadingFonts());
+    // One optgroup per list the heading slot reads (SLOT_LISTS): heading
+    // fonts first, then the body fonts as "Text fonts". Core flattens
+    // optgroups when it validates a select (FormValidator, OptGroup), so the
+    // stored value stays 'apex-<id>'.
+    $options = [
+      '' => (string) $this->t('None'),
+    ];
+    foreach ($this->dataProvider->getSlotFonts(FontDataProviderInterface::SLOT_HEADING) as $category => $fonts) {
+      if ($fonts === []) {
+        continue;
+      }
+      $options[$this->headingGroupLabel($category)] = $this->fontOptions($fonts);
+    }
+
+    return $options;
   }
 
   /**
    * {@inheritdoc}
    */
   public function getSiteNameFontOptions(): array {
-    return $this->buildOptions($this->dataProvider->getSiteNameFonts());
+    return $this->slotOptions(FontDataProviderInterface::SLOT_SITE_NAME);
   }
 
   /**
    * {@inheritdoc}
    */
   public function getPageTitleFontOptions(): array {
-    // Page title uses the same fonts as site name.
-    return $this->buildOptions($this->dataProvider->getSiteNameFonts());
+    // The title slot reads the site-name list (SLOT_LISTS).
+    return $this->slotOptions(FontDataProviderInterface::SLOT_TITLE);
   }
 
   /**
    * {@inheritdoc}
    */
   public function getSpecialFontOptions(): array {
-    return $this->buildOptions($this->dataProvider->getSpecialFonts());
+    return $this->slotOptions(FontDataProviderInterface::SLOT_SPECIAL);
   }
 
   /**
@@ -98,6 +112,20 @@ final class FontOptionsProvider implements FontOptionsProviderInterface {
   }
 
   /**
+   * Builds a slot's select options from the slot's own font list.
+   *
+   * @param string $slot
+   *   One of the FontDataProviderInterface::SLOT_* constants.
+   *
+   * @return array<string, string>
+   *   Select options array with 'None' as first option.
+   */
+  private function slotOptions(string $slot): array {
+    $lists = $this->dataProvider->getSlotFonts($slot);
+    return $this->buildOptions($lists[FontDataProvider::slotCategory($slot)] ?? []);
+  }
+
+  /**
    * Builds select options from font data.
    *
    * Includes the font's generic family, optical class, and readability
@@ -111,10 +139,44 @@ final class FontOptionsProvider implements FontOptionsProviderInterface {
    *   Select options array with 'None' as first option.
    */
   private function buildOptions(array $fonts): array {
-    $options = [
+    return [
       '' => (string) $this->t('None'),
-    ];
+    ] + $this->fontOptions($fonts);
+  }
 
+  /**
+   * Labels the heading select's optgroup for one font list.
+   *
+   * @param string $category
+   *   A category from FontDataProviderInterface::SLOT_LISTS for the heading
+   *   slot.
+   *
+   * @return string
+   *   The translated group label.
+   *
+   * @throws \LogicException
+   *   When the heading slot reads a list this method has no label for, so a
+   *   list added to SLOT_LISTS cannot reach the form unlabelled.
+   */
+  private function headingGroupLabel(string $category): string {
+    return match ($category) {
+      FontDataProviderInterface::CATEGORY_HEADING => (string) $this->t('Heading fonts'),
+      FontDataProviderInterface::CATEGORY_GLOBAL => (string) $this->t('Text fonts'),
+      default => throw new \LogicException(sprintf('No heading select group label for font list "%s".', $category)),
+    };
+  }
+
+  /**
+   * Builds one select option per font, without the 'None' option.
+   *
+   * @param array<string, array<string, mixed>> $fonts
+   *   The fonts array from data provider.
+   *
+   * @return array<string, string>
+   *   Option value ('apex-<id>') => label.
+   */
+  private function fontOptions(array $fonts): array {
+    $options = [];
     foreach ($fonts as $fontId => $fontData) {
       $key = 'apex-' . $fontId;
       $label = $fontData['label'] ?? $fontId;

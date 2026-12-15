@@ -3,6 +3,8 @@
 
 label: Megrim
 generic: sans-serif
+family: 'Megrim'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -133,7 +133,7 @@ final class FontSettingsFormTest extends ApexThemeBrowserTestBase {
    * adding a setting to one side and forgetting the other turns this red
    * without anyone remembering to update the test.
    */
-  public function testEverySchemaKeyHasAFieldAndEveryFieldHasSchema(): void {
+  public function testEverySchemaKeyHasFieldAndEveryFieldHasSchema(): void {
     $this->drupalGet(self::APEX_SETTINGS_PATH);
     $this->assertSession()->statusCodeEquals(200);
 
@@ -162,7 +162,8 @@ final class FontSettingsFormTest extends ApexThemeBrowserTestBase {
    * that is free to change.
    *
    * Page title reuses the site-name list — that is the product's design, not
-   * an oversight, so it is pinned rather than left to drift.
+   * an oversight, so it is pinned rather than left to drift. The heading
+   * select offers the heading list, then the body list, in that order.
    */
   public function testTheOfferedFontsAreTheOnesInTheDataDirectory(): void {
     $this->drupalGet(self::APEX_SETTINGS_PATH);
@@ -175,7 +176,9 @@ final class FontSettingsFormTest extends ApexThemeBrowserTestBase {
     // is provably dead here. Unit 6 set the precedent.
     $expected = [
       ['font__global', $data->getGlobalFonts()],
-      ['font__heading', $data->getHeadingFonts()],
+      // Heading fonts, then the body fonts ("Text fonts" group): the two
+      // lists the heading slot reads (FontDataProviderInterface::SLOT_LISTS).
+      ['font__heading', $data->getHeadingFonts() + $data->getGlobalFonts()],
       ['font__site_name', $data->getSiteNameFonts()],
       ['font__title', $data->getSiteNameFonts()],
       ['font__special', $data->getSpecialFonts()],

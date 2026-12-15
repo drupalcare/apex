@@ -3,6 +3,8 @@
 
 label: Prata
 generic: serif
+family: 'Prata'
+fallback: serif
 optical_class: display
 readability: C
 variable: false

@@ -3,6 +3,8 @@
 
 label: Kalam
 generic: cursive
+family: 'Kalam'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

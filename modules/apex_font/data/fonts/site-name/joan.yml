@@ -3,6 +3,8 @@
 
 label: Joan
 generic: serif
+family: 'Joan'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

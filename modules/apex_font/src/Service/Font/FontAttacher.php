@@ -72,8 +72,8 @@ final class FontAttacher implements FontAttacherInterface {
     // @phpstan-ignore isset.offset
     if (!empty($global) && !isset($attached[$global])) {
       $fonts[$global] = [
-        'category' => FontDataProviderInterface::CATEGORY_GLOBAL,
-        'purposes' => ['global'],
+        'category' => $this->slotFontCategory($global, FontDataProviderInterface::SLOT_GLOBAL),
+        'purposes' => [FontDataProviderInterface::SLOT_GLOBAL],
       ];
       $attached[$global] = TRUE;
     }
@@ -83,12 +83,12 @@ final class FontAttacher implements FontAttacherInterface {
     if (!empty($heading)) {
       if (isset($attached[$heading])) {
         // Font already attached, add purpose.
-        $fonts[$heading]['purposes'][] = 'heading';
+        $fonts[$heading]['purposes'][] = FontDataProviderInterface::SLOT_HEADING;
       }
       else {
         $fonts[$heading] = [
-          'category' => FontDataProviderInterface::CATEGORY_HEADING,
-          'purposes' => ['heading'],
+          'category' => $this->slotFontCategory($heading, FontDataProviderInterface::SLOT_HEADING),
+          'purposes' => [FontDataProviderInterface::SLOT_HEADING],
         ];
         $attached[$heading] = TRUE;
       }
@@ -99,30 +99,31 @@ final class FontAttacher implements FontAttacherInterface {
     $siteName = $this->getThemeSetting(self::SETTING_SITE_NAME_FONT);
     if (!empty($siteName)) {
       if (isset($attached[$siteName])) {
-        $fonts[$siteName]['purposes'][] = 'site_name';
+        $fonts[$siteName]['purposes'][] = FontDataProviderInterface::SLOT_SITE_NAME;
       }
       else {
         $fonts[$siteName] = [
-          'category' => FontDataProviderInterface::CATEGORY_SITE_NAME,
-          'purposes' => ['site_name'],
+          'category' => $this->slotFontCategory($siteName, FontDataProviderInterface::SLOT_SITE_NAME),
+          'purposes' => [FontDataProviderInterface::SLOT_SITE_NAME],
         ];
         $attached[$siteName] = TRUE;
       }
     }
 
-    // Page title font: same list as the site name but its own category, since
-    // CATEGORY_SITE_NAME would overwrite --apex-font-site-name. Deduplication
+    // Page title font: same list as the site name but its own category
+    // (FontDataProviderInterface::SLOT_LISTS), since CATEGORY_SITE_NAME would
+    // overwrite --apex-font-site-name. Deduplication
     // stays correct because FontTypographyBuilder writes the title's own
     // property either way.
     $pageTitle = $this->getThemeSetting(self::SETTING_PAGE_TITLE_FONT);
     if (!empty($pageTitle)) {
       if (isset($attached[$pageTitle])) {
-        $fonts[$pageTitle]['purposes'][] = 'title';
+        $fonts[$pageTitle]['purposes'][] = FontDataProviderInterface::SLOT_TITLE;
       }
       else {
         $fonts[$pageTitle] = [
-          'category' => FontDataProviderInterface::CATEGORY_PAGE_TITLE,
-          'purposes' => ['title'],
+          'category' => $this->slotFontCategory($pageTitle, FontDataProviderInterface::SLOT_TITLE),
+          'purposes' => [FontDataProviderInterface::SLOT_TITLE],
         ];
         $attached[$pageTitle] = TRUE;
       }
@@ -132,18 +133,39 @@ final class FontAttacher implements FontAttacherInterface {
     $special = $this->getThemeSetting(self::SETTING_SPECIAL_FONT);
     if (!empty($special)) {
       if (isset($attached[$special])) {
-        $fonts[$special]['purposes'][] = 'special';
+        $fonts[$special]['purposes'][] = FontDataProviderInterface::SLOT_SPECIAL;
       }
       else {
         $fonts[$special] = [
-          'category' => FontDataProviderInterface::CATEGORY_SPECIAL,
-          'purposes' => ['special'],
+          'category' => $this->slotFontCategory($special, FontDataProviderInterface::SLOT_SPECIAL),
+          'purposes' => [FontDataProviderInterface::SLOT_SPECIAL],
         ];
         $attached[$special] = TRUE;
       }
     }
 
     return $fonts;
+  }
+
+  /**
+   * Gets the category whose file library serves a font chosen for a slot.
+   *
+   * The category of the list the font resolves in (SLOT_LISTS), so a body
+   * font chosen for headings attaches the global category's file library.
+   * An id no list holds keeps the slot's own category.
+   *
+   * @param mixed $settingValue
+   *   The theme setting value (e.g., 'apex-roboto').
+   * @param string $slot
+   *   One of the FontDataProviderInterface::SLOT_* constants.
+   *
+   * @return string
+   *   A FontDataProviderInterface::CATEGORY_* value.
+   */
+  private function slotFontCategory(mixed $settingValue, string $slot): string {
+    $fontId = is_string($settingValue) ? $this->extractFontId($settingValue) : NULL;
+    $resolved = $fontId === NULL ? NULL : $this->dataProvider->resolveSlotFont($fontId, $slot);
+    return $resolved['category'] ?? FontDataProvider::slotCategory($slot);
   }
 
   /**
@@ -162,14 +184,9 @@ final class FontAttacher implements FontAttacherInterface {
   private function wantsLocal(array $fontInfo): bool {
     $categories = [$fontInfo['category']];
     foreach ($fontInfo['purposes'] as $purpose) {
-      $categories[] = match ($purpose) {
-        'global' => FontDataProviderInterface::CATEGORY_GLOBAL,
-        'heading' => FontDataProviderInterface::CATEGORY_HEADING,
-        'site_name' => FontDataProviderInterface::CATEGORY_SITE_NAME,
-        'title' => FontDataProviderInterface::CATEGORY_PAGE_TITLE,
-        'special' => FontDataProviderInterface::CATEGORY_SPECIAL,
-        default => $fontInfo['category'],
-      };
+      $categories[] = isset(FontDataProviderInterface::SLOT_LISTS[$purpose])
+        ? FontDataProvider::slotCategory($purpose)
+        : $fontInfo['category'];
     }
     foreach (array_unique($categories) as $category) {
       if ($this->shouldLoadLocally($category)) {
@@ -225,37 +242,33 @@ final class FontAttacher implements FontAttacherInterface {
   }
 
   /**
-   * Font purpose => [its category, its preload toggle, the weight to preload].
+   * Font slot => [its preload toggle, the weight to preload].
    *
-   * The category decides "load locally" (shouldLoadLocally()); the weight is
-   * the face the slot renders with: 400 for body text, 700 for headings, the
-   * site name and the page title (--apex-font-heading-weight).
+   * The slot's own category (FontDataProvider::slotCategory()) decides "load
+   * locally" (shouldLoadLocally()); the weight is the face the slot renders
+   * with: 400 for body text, 700 for headings, the site name and the page
+   * title (--apex-font-heading-weight).
    *
-   * @var array<string, array{string, string, int}>
+   * @var array<string, array{string, int}>
    */
   private const PRELOAD_PURPOSES = [
-    'global' => [
-      FontDataProviderInterface::CATEGORY_GLOBAL,
+    FontDataProviderInterface::SLOT_GLOBAL => [
       'font__global_preload_on',
       FontFacePreloadResolver::GLOBAL_WEIGHT,
     ],
-    'heading' => [
-      FontDataProviderInterface::CATEGORY_HEADING,
+    FontDataProviderInterface::SLOT_HEADING => [
       'font__heading_preload_on',
       FontFacePreloadResolver::HEADING_WEIGHT,
     ],
-    'site_name' => [
-      FontDataProviderInterface::CATEGORY_SITE_NAME,
+    FontDataProviderInterface::SLOT_SITE_NAME => [
       'font__site_name_preload_on',
       FontFacePreloadResolver::HEADING_WEIGHT,
     ],
-    'title' => [
-      FontDataProviderInterface::CATEGORY_PAGE_TITLE,
+    FontDataProviderInterface::SLOT_TITLE => [
       'font__title_preload_on',
       FontFacePreloadResolver::HEADING_WEIGHT,
     ],
-    'special' => [
-      FontDataProviderInterface::CATEGORY_SPECIAL,
+    FontDataProviderInterface::SLOT_SPECIAL => [
       'font__special_preload_on',
       FontFacePreloadResolver::GLOBAL_WEIGHT,
     ],
@@ -281,7 +294,8 @@ final class FontAttacher implements FontAttacherInterface {
         if (!isset(self::PRELOAD_PURPOSES[$purpose])) {
           continue;
         }
-        [$category, $preloadKey, $weight] = self::PRELOAD_PURPOSES[$purpose];
+        [$preloadKey, $weight] = self::PRELOAD_PURPOSES[$purpose];
+        $category = FontDataProvider::slotCategory($purpose);
         // Preload only where this slot's own "Load locally" box is on.
         if (!$this->shouldLoadLocally($category) || !(bool) $this->getThemeSetting($preloadKey)) {
           continue;

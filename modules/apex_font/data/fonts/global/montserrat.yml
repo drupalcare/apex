@@ -3,6 +3,8 @@
 
 label: Montserrat Thin
 generic: sans-serif
+family: 'Montserrat'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true

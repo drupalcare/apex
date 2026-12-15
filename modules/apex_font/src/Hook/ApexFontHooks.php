@@ -102,7 +102,8 @@ final class ApexFontHooks {
     // Attach font libraries.
     $this->fontAttacher->attachFonts($attachments);
 
-    // Per-font typography CSS (letter-spacing, line-height adjustment).
+    // Per-font typography CSS (family, fallback, letter-spacing, line-height
+    // adjustment and the utility classes).
     $typographyCss = $this->typographyBuilder->buildTypographyCss();
     if ($typographyCss !== '') {
       $this->inlineCssInjector->inject($attachments, $typographyCss, 'apex_font', 'typography', 'base');

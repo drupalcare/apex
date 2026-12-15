@@ -3,6 +3,8 @@
 
 label: Big Shoulders Stencil Display Thin
 generic: sans-serif
+family: 'Big Shoulders Stencil Display'
+fallback: cursive
 optical_class: display
 readability: D
 variable: true

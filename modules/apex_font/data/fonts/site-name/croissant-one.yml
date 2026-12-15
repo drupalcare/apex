@@ -3,6 +3,8 @@
 
 label: Croissant One
 generic: serif
+family: 'Croissant One'
+fallback: serif
 optical_class: display
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: New Rocker
 generic: serif
+family: 'New Rocker'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

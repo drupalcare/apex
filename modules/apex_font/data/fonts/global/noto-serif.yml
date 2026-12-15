@@ -3,6 +3,8 @@
 
 label: Noto Serif
 generic: serif
+family: 'Noto Serif'
+fallback: serif
 optical_class: text
 readability: A
 variable: true

@@ -3,6 +3,8 @@
 
 label: Francois One
 generic: sans-serif
+family: 'Francois One'
+fallback: sans-serif
 optical_class: display
 readability: B
 variable: false

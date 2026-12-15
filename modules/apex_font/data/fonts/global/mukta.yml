@@ -3,6 +3,8 @@
 
 label: Mukta
 generic: sans-serif
+family: 'Mukta'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

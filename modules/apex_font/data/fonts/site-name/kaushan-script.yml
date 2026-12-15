@@ -3,6 +3,8 @@
 
 label: Kaushan Script
 generic: cursive
+family: 'Kaushan Script'
+fallback: cursive
 optical_class: script
 readability: D
 variable: false

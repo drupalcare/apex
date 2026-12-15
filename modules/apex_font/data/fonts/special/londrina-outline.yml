@@ -3,6 +3,8 @@
 
 label: Londrina Outline
 generic: sans-serif
+family: 'Londrina Outline'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Doppio One
 generic: sans-serif
+family: 'Doppio One'
+fallback: sans-serif
 optical_class: display
 readability: B
 variable: false

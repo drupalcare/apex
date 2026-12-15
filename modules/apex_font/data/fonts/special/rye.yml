@@ -3,6 +3,8 @@
 
 label: Rye
 generic: serif
+family: 'Rye'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Fredoka Light
 generic: sans-serif
+family: 'Fredoka'
+fallback: cursive
 optical_class: display
 readability: B
 variable: true

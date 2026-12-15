@@ -3,6 +3,8 @@
 
 label: Archivo Black
 generic: sans-serif
+family: 'Archivo Black'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

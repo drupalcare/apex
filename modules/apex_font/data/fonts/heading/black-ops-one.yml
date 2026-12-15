@@ -3,6 +3,8 @@
 
 label: Black Ops One
 generic: sans-serif
+family: 'Black Ops One'
+fallback: cursive
 optical_class: display
 readability: D
 variable: false

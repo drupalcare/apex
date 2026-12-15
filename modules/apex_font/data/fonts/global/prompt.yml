@@ -3,6 +3,8 @@
 
 label: Prompt
 generic: sans-serif
+family: 'Prompt'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

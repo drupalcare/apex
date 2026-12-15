@@ -4,27 +4,34 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_font\Unit;
 
+use Drupal\apex_font\Service\Font\FontDataProvider;
+use Drupal\apex_font\Service\Font\FontDataProviderInterface;
 use Drupal\apex_font\Service\Font\FontTypographyBuilder;
 use Drupal\Tests\apex\Traits\CssVariableContractTrait;
+use Drupal\Tests\apex_font\Traits\FontTypographyOutputTrait;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
+use Psr\Log\NullLogger;
 
 /**
  * Pins the CSS custom-property names apex_font PRODUCES to the ones CSS READS.
  *
- * The owner is the letter-spacing / line-height map in `FontTypographyBuilder`,
- * which the typography settings write into a `<style>` tag. The copies are
- * every `var(--apex-font-*)` in `apex_font/css/**` and `apex_theme/css/**`
- * (CSS cannot read a PHP constant); registered in `SOURCE-OF-TRUTH.md`.
+ * The owner is `FontTypographyBuilder`, which writes the typography settings
+ * into a `<style>` tag: the spacing and line-height map (literal names in its
+ * source) and each slot's family and fallback (names built at run time as
+ * `--apex-font-<slot>` and `--apex-font-<slot>-fallback`). The copies are
+ * every `var(--apex-font-*)` in `apex_font/assets/css/**`,
+ * `apex_theme/css/**` and the builder's own utility-class rules (CSS cannot
+ * read a PHP constant); registered in `SOURCE-OF-TRUTH.md`.
  *
  * `--apex-font-global` and `--apex-font-heading` are the channel by which
  * every vertical sub-theme feeds its typeface, so a rename here silently
  * disconnects all of them.
  *
- * The emitted set is much smaller than the read set: most `--apex-font-*`
- * properties are declared in CSS (weights, family stacks, fallbacks); the
- * builder owns only the spacing and line-height adjustments. Both count as
- * owners; an inline `var()` fallback does not.
+ * Weights and the default family stacks are declared in CSS
+ * (`assets/css/base/variables.css`); the builder overrides the family and
+ * fallback of each selected slot. Both count as owners; an inline `var()`
+ * fallback does not.
  *
  * @see \Drupal\Tests\apex\Traits\CssVariableContractTrait
  * @see \Drupal\Tests\apex_table\Unit\TableCssVariableContractDriftTest
@@ -35,6 +42,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class FontCssVariableContractDriftTest extends UnitTestCase {
 
   use CssVariableContractTrait;
+  use FontTypographyOutputTrait;
 
   /**
    * Stylesheet trees that consume this module's custom properties.
@@ -57,24 +65,83 @@ final class FontCssVariableContractDriftTest extends UnitTestCase {
   private const KNOWN_CONSUMED = '--apex-font-heading-spacing';
 
   /**
-   * Returns every `--apex-font-*` name the builder emits, read from source.
+   * Emitted on purpose and read nowhere; see the special-font test below.
    *
-   * Read from the builder's own file so the test cannot drift from the names
-   * the service writes. The class holds several maps, so the file is scanned.
+   * @var list<string>
+   */
+  private const ANNOUNCED_NOT_READ = ['--apex-font-special'];
+
+  /**
+   * Returns the first font of each slot, so every slot writes its variables.
+   *
+   * @return array<string, string>
+   *   Font ids (without the 'apex-' prefix) keyed by slot.
+   */
+  private function oneFontPerSlot(): array {
+    $provider = new FontDataProvider(new NullLogger());
+    $choice = [];
+    foreach (array_keys(FontDataProviderInterface::SLOT_LISTS) as $slot) {
+      foreach ($provider->getSlotFonts($slot) as $fonts) {
+        $first = array_key_first($fonts);
+        if ($first !== NULL) {
+          $choice[$slot] = (string) $first;
+          break;
+        }
+      }
+      self::assertArrayHasKey($slot, $choice, sprintf(
+        'Slot %s has no font in data/fonts, so its variables cannot be built.',
+        $slot,
+      ));
+    }
+    return $choice;
+  }
+
+  /**
+   * Returns the builder's output with every slot selected.
+   */
+  private function fullBuilderOutput(): string {
+    $css = $this->buildTypography($this->oneFontPerSlot());
+    self::assertNotSame('', $css, 'The builder wrote nothing for a full selection.');
+    return $css;
+  }
+
+  /**
+   * Returns every `--apex-font-*` name the builder emits.
+   *
+   * Two sources, because the builder names properties two ways: quoted
+   * literals in its file (the spacing map and the line-height adjustment),
+   * and the family and fallback names it builds from the slot at run time,
+   * read from its output with every slot selected.
+   *
+   * @param string $output
+   *   The builder's output.
    *
    * @return list<string>
    *   Sorted property names.
    */
-  private function emittedProperties(): array {
+  private function emittedProperties(string $output): array {
     $file = (new \ReflectionClass(FontTypographyBuilder::class))->getFileName();
     self::assertIsString($file, 'Could not locate FontTypographyBuilder.');
 
     preg_match_all(
       "/'(" . preg_quote(self::PREFIX, '/') . "[a-z0-9-]+)'/",
       (string) file_get_contents($file),
-      $matches,
+      $literal,
     );
-    $found = array_values(array_unique($matches[1]));
+    preg_match_all(
+      '/(' . preg_quote(self::PREFIX, '/') . '[a-z0-9-]+)\s*:/',
+      $output,
+      $built,
+    );
+    // CONTROL: every slot writes a family variable, so an empty match means
+    // the output format changed and the run-time names were not examined.
+    self::assertContains(
+      '--apex-font-' . FontDataProviderInterface::SLOT_GLOBAL,
+      $built[1],
+      'No family variable was parsed from the builder output.',
+    );
+
+    $found = array_values(array_unique(array_merge($literal[1], $built[1])));
     sort($found);
     return $found;
   }
@@ -83,10 +150,22 @@ final class FontCssVariableContractDriftTest extends UnitTestCase {
    * The contract holds in both directions, and the scan can prove itself.
    */
   public function testThePropertyNameContractHolds(): void {
-    $css = $this->readStylesheets(self::CSS_ROOTS);
+    $output = $this->fullBuilderOutput();
+    // The builder's utility-class rules read the fallback variables, so its
+    // output is scanned with the stylesheets.
+    $css = $this->readStylesheets(self::CSS_ROOTS) . "\n" . $output;
+
+    $emitted = $this->emittedProperties($output);
+    foreach (self::ANNOUNCED_NOT_READ as $announced) {
+      self::assertContains($announced, $emitted, sprintf(
+        '%s is listed as announced but the builder no longer emits it; '
+        . 'remove it from ANNOUNCED_NOT_READ.',
+        $announced,
+      ));
+    }
 
     $this->assertPropertyContract(
-      $this->emittedProperties(),
+      array_values(array_diff($emitted, self::ANNOUNCED_NOT_READ)),
       $this->consumedProperties($css, self::PREFIX),
       $this->declaredProperties($css, self::PREFIX),
       self::KNOWN_CONSUMED,
@@ -121,68 +200,55 @@ final class FontCssVariableContractDriftTest extends UnitTestCase {
   }
 
   /**
-   * The `--apex-font-special` token is declared, read nowhere, on purpose.
+   * The `--apex-font-special` token is emitted, read nowhere, on purpose.
    *
-   * Declared in `assets/css/base/variables.css` and each special-font file,
-   * but never read. The control is the sibling
-   * `--apex-font-special-fallback`, which is read.
+   * The builder writes it on `:root` for the selected special font, beside
+   * `--apex-font-special-fallback`; `assets/css/base/variables.css` declares
+   * the default. The control is the fallback, which the special font's
+   * utility class reads.
    *
    * Deliberate: a special font is a per-element choice through a utility
    * class (`.rye`, `.megrim`), while the variable lives on `:root`, where only
-   * one value survives; reading it would render two special fonts in whichever
-   * loaded last. Each class hard-codes its family and the variable is a
+   * one value survives. The class hard-codes its family and the variable is a
    * published read-only announcement for a site builder's own CSS, like
    * `apex_animation`'s `--apex-animation-speed`. This test stops a dead-code
    * sweep removing that extension point.
    */
-  public function testTheSpecialFontVariableIsDeclaredEverywhereAndReadNowhere(): void {
-    $dir = dirname(__DIR__, 3) . '/assets/css/special';
-    $files = glob($dir . '/*.css') ?: [];
+  public function testTheSpecialFontVariableIsDeclaredAndReadNowhere(): void {
+    $output = $this->fullBuilderOutput();
+    $css = $this->readStylesheets(self::CSS_ROOTS) . "\n" . $output;
 
-    // CONTROL: an empty directory would pass every loop below.
-    $this->assertGreaterThan(
-      20,
-      count($files),
-      'Special-font stylesheets were not found at ' . $dir . ', so nothing '
-      . 'below was actually examined.',
+    $this->assertMatchesRegularExpression(
+      '/--apex-font-special\s*:/',
+      $output,
+      'The builder no longer declares --apex-font-special for the selected '
+      . 'special font. It is a published extension point, not dead weight; '
+      . 'see this method\'s docblock.',
+    );
+    $this->assertMatchesRegularExpression(
+      '/--apex-font-special-fallback\s*:/',
+      $output,
+      'The builder no longer declares --apex-font-special-fallback, which the '
+      . 'special font\'s utility class reads.',
     );
 
-    $declares = 0;
-    $readsFallback = 0;
-    foreach ($files as $file) {
-      $css = (string) file_get_contents($file);
-      $name = basename($file);
-
-      $this->assertMatchesRegularExpression(
-        '/--apex-font-special\s*:/',
-        $css,
-        $name . ' no longer declares --apex-font-special. It is a published '
-        . 'extension point, not dead weight — see this method\'s docblock.',
-      );
-      $declares++;
-
-      $this->assertDoesNotMatchRegularExpression(
-        '/var\(\s*--apex-font-special\s*[,)]/',
-        $css,
-        $name . ' now READS --apex-font-special. On :root only one value '
-        . 'survives, so a page loading two special fonts would render both in '
-        . 'whichever loaded last. The utility class must hard-code its family.',
-      );
-
-      if (preg_match('/var\(\s*--apex-font-special-fallback\s*[,)]/', $css) === 1) {
-        $readsFallback++;
-      }
-    }
-
-    // CONTROL: the fallback IS read, by the same kind of pattern. If this were
-    // zero the "reads nowhere" assertions above would prove nothing.
-    $this->assertGreaterThan(
-      20,
-      $readsFallback,
-      'Almost no special-font file reads --apex-font-special-fallback, so the '
-      . 'regex that found no reads of --apex-font-special cannot be trusted.',
+    // CONTROL: the fallback IS read, by the same kind of pattern. If this
+    // failed, the "reads nowhere" assertion below would prove nothing.
+    $this->assertMatchesRegularExpression(
+      '/var\(\s*--apex-font-special-fallback\s*[,)]/',
+      $output,
+      'The special font\'s utility class no longer reads '
+      . '--apex-font-special-fallback, so the regex that finds no reads of '
+      . '--apex-font-special cannot be trusted.',
     );
-    $this->assertSame(count($files), $declares);
+
+    $this->assertDoesNotMatchRegularExpression(
+      '/var\(\s*--apex-font-special\s*[,)]/',
+      $css,
+      'Something now READS --apex-font-special. On :root only one value '
+      . 'survives, so a page using two special fonts would render both in the '
+      . 'selected one. The utility class must hard-code its family.',
+    );
   }
 
 }

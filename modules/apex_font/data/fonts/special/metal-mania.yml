@@ -3,6 +3,8 @@
 
 label: Metal Mania
 generic: sans-serif
+family: 'Metal Mania'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

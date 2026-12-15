@@ -12,10 +12,15 @@ namespace Drupal\apex_font\Service\Font;
  * each font display at its best without manual per-font CSS tuning.
  *
  * Generated variables:
+ * - --apex-font-<slot> and --apex-font-<slot>-fallback: family and generic
+ *   fallback of each selected font (global, heading, site-name, title,
+ *   special), from the YAML `family` and `fallback` keys
  * - --apex-font-body-spacing: letter-spacing for body text
  * - --apex-font-heading-spacing: letter-spacing for headings
  * - --apex-font-site-name-spacing: letter-spacing for site name
  * - --apex-font-lh-adjust: line-height multiplier from x-height ratio
+ *
+ * It also writes the utility class of each selected font (`.<font-id>`).
  *
  * @package Drupal\apex_font\Service\Font
  *
@@ -56,7 +61,8 @@ interface FontTypographyBuilderInterface {
    * variable declarations for letter-spacing and line-height adjustment.
    *
    * @return string
-   *   A CSS string containing :root variable declarations.
+   *   A CSS string containing :root variable declarations followed by the
+   *   selected fonts' utility classes.
    *   Returns an empty string if no fonts are selected.
    */
   public function buildTypographyCss(): string;

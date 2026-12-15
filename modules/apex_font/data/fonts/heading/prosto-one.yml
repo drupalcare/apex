@@ -3,6 +3,8 @@
 
 label: Prosto One
 generic: sans-serif
+family: 'Prosto One'
+fallback: cursive
 optical_class: display
 readability: C
 variable: false

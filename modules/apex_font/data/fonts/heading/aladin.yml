@@ -3,6 +3,8 @@
 
 label: Aladin
 generic: sans-serif
+family: 'Aladin'
+fallback: cursive
 optical_class: display
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Creepster
 generic: sans-serif
+family: 'Creepster'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

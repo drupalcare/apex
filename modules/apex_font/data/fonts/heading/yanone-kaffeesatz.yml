@@ -3,6 +3,8 @@
 
 label: Yanone Kaffeesatz ExtraLight
 generic: sans-serif
+family: 'Yanone Kaffeesatz'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: true

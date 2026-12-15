@@ -3,6 +3,8 @@
 
 label: Hind Siliguri
 generic: sans-serif
+family: 'Hind Siliguri'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

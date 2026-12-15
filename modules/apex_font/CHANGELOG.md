@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: 2026-12-14
+
+- **Headings can use any of the 48 text fonts.** The heading font select now
+  has two groups: "Heading fonts" (34) and "Text fonts" (the 48 fonts the
+  global list offers). The stored value keeps the `apex-<id>` form, so no
+  saved setting changes. The help text names text fonts that have no bold
+  face (today only Abel), read from each font's `weights` list.
+- **A font's file loads once even when two slots use it, and both slots now
+  apply.** Before, a font chosen for two slots (for example global and
+  special) attached one library, so only the first slot's variables were
+  written. Each slot now writes its own `--apex-font-<slot>` and
+  `--apex-font-<slot>-fallback` variables.
+- **The 133 per-font stylesheets are gone.** Font settings are written inline
+  from the font data, using the new `family` and `fallback` keys that every
+  `data/fonts/*/*.yml` file now carries. `family` is checked against the same
+  pattern as `label`, and `fallback` against the list of generic families.
+  The `.<font-id>` utility classes are still written, one per distinct font.
+  The Google font library now holds the font file only.
+- **Big Shoulders Stencil Display and Text load in Google mode again.** Their
+  `google_url` named the "Big Shoulders Stencil" family, which declares
+  neither "Display" nor "Text", so the page requested a family the CSS never
+  used. Both URLs now name their own family, which Google still serves with
+  the 400, 700 and 800 weights (measured 2026-12-14). Font ids, labels and
+  `weights: [700]` are unchanged, so no saved selection is renamed.
+
 ### Fixed: 2026-10-19
 
 - **"Load font locally (GDPR)" silently loaded six fonts from Google's CDN.**
@@ -65,13 +90,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`libre-baskerville`).
 - **`source-sans-3`'s `google_url`** named the old "Source Sans Pro" family;
   now names "Source Sans 3".
-- **`big-shoulders-stencil-display`/`-text`'s `google_url`** pointed at two
-  Google families that no longer exist upstream (merged into one
-  "Big Shoulders Stencil"); both ids now point at the current family.
-  Google's merge dropped the separate Display/Text static downloads, so
-  their `weights:` list is trimmed to `[700]` (the only weight this session
-  could verify still resolves) until a width-axis extraction restores the
-  400/800 faces. Flagged for a product decision, not resolved here.
+- **`big-shoulders-stencil-display`/`-text`'s `google_url`** was changed to
+  the single "Big Shoulders Stencil" family. That claim that the Display and
+  Text families no longer exist upstream was wrong, and the change is
+  corrected under 2026-12-14 below. The `weights:` list stays `[700]` until
+  the 400 and 800 faces are shipped locally. Flagged for a product decision.
 - **Added `FontWeightCoverageDriftTest`**: every weight a `data/fonts/*.yml`
   declares must resolve to a shipped face (exact weight or a covering
   range). It found 18 pre-existing gaps across 12 families

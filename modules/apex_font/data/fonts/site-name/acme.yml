@@ -3,6 +3,8 @@
 
 label: Acme
 generic: sans-serif
+family: 'Acme'
+fallback: sans-serif
 optical_class: display
 readability: C
 variable: false

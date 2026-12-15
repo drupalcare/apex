@@ -3,6 +3,8 @@
 
 label: Lato
 generic: sans-serif
+family: 'Lato'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: false

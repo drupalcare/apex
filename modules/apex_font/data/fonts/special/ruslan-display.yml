@@ -3,6 +3,8 @@
 
 label: Ruslan Display
 generic: serif
+family: 'Ruslan Display'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

@@ -3,6 +3,8 @@
 
 label: Abril Fatface
 generic: serif
+family: 'Abril Fatface'
+fallback: cursive
 optical_class: display
 readability: C
 variable: false

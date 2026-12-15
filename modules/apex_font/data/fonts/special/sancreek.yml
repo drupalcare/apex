@@ -3,6 +3,8 @@
 
 label: Sancreek
 generic: serif
+family: 'Sancreek'
+fallback: cursive
 optical_class: decorative
 readability: D
 variable: false

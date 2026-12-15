@@ -3,6 +3,8 @@
 
 label: Alegreya Sans SC
 generic: sans-serif
+family: 'Alegreya Sans SC'
+fallback: sans-serif
 optical_class: text
 readability: B
 variable: false

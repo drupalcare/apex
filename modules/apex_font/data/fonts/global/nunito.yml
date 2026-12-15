@@ -3,6 +3,8 @@
 
 label: Nunito ExtraLight
 generic: sans-serif
+family: 'Nunito'
+fallback: sans-serif
 optical_class: text
 readability: A
 variable: true
