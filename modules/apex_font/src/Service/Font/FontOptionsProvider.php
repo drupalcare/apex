@@ -42,21 +42,9 @@ final class FontOptionsProvider implements FontOptionsProviderInterface {
    * {@inheritdoc}
    */
   public function getHeadingFontOptions(): array {
-    // One optgroup per list the heading slot reads (SLOT_LISTS): heading
-    // fonts first, then the body fonts as "Text fonts". Core flattens
-    // optgroups when it validates a select (FormValidator, OptGroup), so the
-    // stored value stays 'apex-<id>'.
-    $options = [
-      '' => (string) $this->t('None'),
-    ];
-    foreach ($this->dataProvider->getSlotFonts(FontDataProviderInterface::SLOT_HEADING) as $category => $fonts) {
-      if ($fonts === []) {
-        continue;
-      }
-      $options[$this->headingGroupLabel($category)] = $this->fontOptions($fonts);
-    }
-
-    return $options;
+    // The heading fonts only. A global font for headings has its own select
+    // (ThemeSettingsSubscriber::HEADING_GLOBAL_FONT), so the lists never mix.
+    return $this->buildOptions($this->dataProvider->getHeadingFonts());
   }
 
   /**
@@ -145,28 +133,6 @@ final class FontOptionsProvider implements FontOptionsProviderInterface {
   }
 
   /**
-   * Labels the heading select's optgroup for one font list.
-   *
-   * @param string $category
-   *   A category from FontDataProviderInterface::SLOT_LISTS for the heading
-   *   slot.
-   *
-   * @return string
-   *   The translated group label.
-   *
-   * @throws \LogicException
-   *   When the heading slot reads a list this method has no label for, so a
-   *   list added to SLOT_LISTS cannot reach the form unlabelled.
-   */
-  private function headingGroupLabel(string $category): string {
-    return match ($category) {
-      FontDataProviderInterface::CATEGORY_HEADING => (string) $this->t('Heading fonts'),
-      FontDataProviderInterface::CATEGORY_GLOBAL => (string) $this->t('Text fonts'),
-      default => throw new \LogicException(sprintf('No heading select group label for font list "%s".', $category)),
-    };
-  }
-
-  /**
    * Builds one select option per font, without the 'None' option.
    *
    * @param array<string, array<string, mixed>> $fonts
@@ -207,6 +173,13 @@ final class FontOptionsProvider implements FontOptionsProviderInterface {
       $info[$key] = [
         'label' => $fontData['label'] ?? $fontId,
         'generic' => $fontData['generic'] ?? '',
+        // The CSS family, its fallback and the Google URL are what the front
+        // end uses. The label is a display name and may differ from the
+        // family (Big Shoulders Stencil Display Thin), so the preview must
+        // not build a family or a URL from it.
+        'family' => $fontData['family'] ?? '',
+        'fallback' => $fontData['fallback'] ?? '',
+        'google_url' => $fontData['google_url'] ?? '',
         'optical_class' => $fontData['optical_class'] ?? '',
         'readability' => $fontData['readability'] ?? '',
         'variable' => $fontData['variable'] ?? FALSE,

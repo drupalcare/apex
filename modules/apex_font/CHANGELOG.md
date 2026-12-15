@@ -9,11 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed: 2026-12-14
 
-- **Headings can use any of the 48 text fonts.** The heading font select now
-  has two groups: "Heading fonts" (34) and "Text fonts" (the 48 fonts the
-  global list offers). The stored value keeps the `apex-<id>` form, so no
-  saved setting changes. The help text names text fonts that have no bold
-  face (today only Abel), read from each font's `weights` list.
+- **Headings can use a global site font.** The Heading Font select still
+  lists the 34 heading fonts only. Below it, "Use a global site font for
+  headings instead" opens a second select with the 48 global site fonts. The
+  choice is stored in `font__heading` as `apex-<id>`, like before; the
+  checkbox and the second select store nothing of their own. A font used for
+  both the text and the headings loads its file once. The help text names
+  global fonts that have no bold face (today only Abel), read from each
+  font's `weights` list.
+- **The settings preview shows every font.** The preview built its Google
+  URL and font family from the display name, so fonts whose name differs
+  from their family (Big Shoulders Stencil Display Thin and 10 others) fell
+  back to a default font. It now uses each font's `family` and `google_url`.
 - **A font's file loads once even when two slots use it, and both slots now
   apply.** Before, a font chosen for two slots (for example global and
   special) attached one library, so only the first slot's variables were

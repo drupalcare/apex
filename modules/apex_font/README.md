@@ -67,9 +67,10 @@ usage, screenshots, and integration examples.
 
 The module ships 133 font definitions in four lists under `data/fonts/`:
 48 text fonts (`global`), 34 heading fonts (`heading`), 26 site name fonts
-(`site-name`) and 25 special fonts (`special`). The heading select offers
-two groups, "Heading fonts" and "Text fonts", so a heading can use any of the
-48 text fonts as well as the 34 heading fonts.
+(`site-name`) and 25 special fonts (`special`). The Heading Fonts tab lists
+the 34 heading fonts. To set headings in one of the 48 text fonts instead,
+tick "Use a global site font for headings instead" and pick the font from
+the second list. A font used for both text and headings loads its file once.
 
 Each definition carries the `family` name and a generic `fallback`. The
 module writes them inline as `--apex-font-<slot>` and

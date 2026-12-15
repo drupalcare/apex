@@ -53,6 +53,21 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     'font__title' => ['', 'font__title_local_on'],
   ];
 
+  /**
+   * Form-only checkbox: use a global site font for headings.
+   *
+   * Not stored. headingSourceSubmit() copies the chosen global font into
+   * font__heading, the one setting the heading slot reads, and removes both
+   * form-only values before core saves. The names have no font__ prefix
+   * because they are never config keys.
+   */
+  public const HEADING_USE_GLOBAL = 'heading_font_use_global';
+
+  /**
+   * Form-only select: the global site font used for headings.
+   */
+  public const HEADING_GLOBAL_FONT = 'heading_font_global';
+
   use StringTranslationTrait;
 
   /**
@@ -125,6 +140,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // (array_unshift() puts the later call first).
     array_unshift($form['#submit'], [$this, 'dropPreloadDefaultsSubmit']);
     array_unshift($form['#submit'], [static::class, 'resetLocalToggleSubmit']);
+    // Runs before both: the reset must see the heading font actually chosen.
+    array_unshift($form['#submit'], [static::class, 'headingSourceSubmit']);
 
     $event->setForm($form);
   }
@@ -406,15 +423,62 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#weight' => -10,
     ];
 
+    // The stored value names either a heading font or a global site font
+    // (FontDataProviderInterface::SLOT_LISTS). The heading select lists the
+    // heading fonts only; a global font is chosen behind its own checkbox, so
+    // the two lists never mix.
+    $storedHeading = $get('font__heading');
+    $storedHeading = is_string($storedHeading) ? $storedHeading : '';
+    $headingUsesGlobal = $storedHeading !== ''
+      && isset($this->dataProvider->getGlobalFonts()[substr($storedHeading, strlen('apex-'))]);
+    $useGlobalSelector = ApexFormLocation::getElementSelector(
+      ApexFormLocation::LIBRARIES_FONTS_HEADING->getFormElementName(self::HEADING_USE_GLOBAL),
+      self::HEADING_USE_GLOBAL
+    );
+    $headingSelector = ApexFormLocation::getElementSelector(
+      ApexFormLocation::LIBRARIES_FONTS_HEADING->getFormElementName('font__heading'),
+      'font__heading'
+    );
+    $headingGlobalSelector = ApexFormLocation::getElementSelector(
+      ApexFormLocation::LIBRARIES_FONTS_HEADING->getFormElementName(self::HEADING_GLOBAL_FONT),
+      self::HEADING_GLOBAL_FONT
+    );
+
     $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading'] = [
       '#type' => 'select',
-      '#title' => Markup::create("<span class='status'>Heading Font:</span> The font will be applied to h1, h2 and h3 only (" . $this->headingFontCount() . " fonts)"),
-      '#description' => $this->headingFontDescription(),
+      '#title' => Markup::create("<span class='status'>Heading Font:</span> The font will be applied to h1, h2 and h3 only (" . count($this->dataProvider->getHeadingFonts()) . " fonts)"),
+      '#description' => $this->t('Select a font for headings. Each font has a CSS class you can apply to any heading tag.'),
       '#options' => $this->optionsProvider->getHeadingFontOptions(),
-      '#default_value' => $get('font__heading') ?? '',
+      '#default_value' => $headingUsesGlobal ? '' : $storedHeading,
       '#attributes' => [
         'data-module' => 'apex_font',
         'data-apex-font-select' => 'heading',
+      ],
+      '#states' => [
+        'visible' => [$useGlobalSelector => ['checked' => FALSE]],
+      ],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['heading_fonts'][self::HEADING_USE_GLOBAL] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Use a global site font for headings instead'),
+      '#description' => $this->t('For headings in the same font as your text, or in another global site font. A font file already loaded for the text is not loaded again.'),
+      '#default_value' => $headingUsesGlobal,
+      '#attributes' => ['data-module' => 'apex_font'],
+    ];
+
+    $form['apex_settings']['libraries_fonts']['heading_fonts'][self::HEADING_GLOBAL_FONT] = [
+      '#type' => 'select',
+      '#title' => $this->t('Global site font for headings'),
+      '#description' => $this->headingGlobalFontDescription(),
+      '#options' => $this->optionsProvider->getGlobalFontOptions(),
+      '#default_value' => $headingUsesGlobal ? $storedHeading : '',
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'data-apex-font-select' => 'heading',
+      ],
+      '#states' => [
+        'visible' => [$useGlobalSelector => ['checked' => TRUE]],
       ],
     ];
 
@@ -432,10 +496,15 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#attributes' => ['data-module' => 'apex_font'],
       '#states' => [
         'visible' => [
-          ApexFormLocation::getElementSelector(
-            ApexFormLocation::LIBRARIES_FONTS_HEADING->getFormElementName('font__heading'),
-            'font__heading'
-          ) => ['!value' => ''],
+          [
+            $useGlobalSelector => ['checked' => FALSE],
+            $headingSelector => ['!value' => ''],
+          ],
+          'or',
+          [
+            $useGlobalSelector => ['checked' => TRUE],
+            $headingGlobalSelector => ['!value' => ''],
+          ],
         ],
       ],
     ];
@@ -592,31 +661,40 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
   }
 
   /**
-   * Counts the fonts the heading select offers, across all its groups.
+   * Stores the heading font from the source the editor chose.
    *
-   * @return int
-   *   The number of heading options, 'None' excluded.
+   * With the global-font checkbox ticked, the global select's value becomes
+   * font__heading; unticked, the heading select's value stays. Both form-only
+   * values are then removed, so core's save writes font__heading alone.
+   *
+   * @param array<string, mixed> $form
+   *   The form array.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state, before core's save.
    */
-  private function headingFontCount(): int {
-    $count = 0;
-    foreach ($this->dataProvider->getSlotFonts(FontDataProviderInterface::SLOT_HEADING) as $fonts) {
-      $count += count($fonts);
+  public static function headingSourceSubmit(array &$form, FormStateInterface $form_state): void {
+    if (!$form_state->hasValue(self::HEADING_USE_GLOBAL)) {
+      return;
     }
-    return $count;
+    if ($form_state->getValue(self::HEADING_USE_GLOBAL)) {
+      $form_state->setValue('font__heading', (string) $form_state->getValue(self::HEADING_GLOBAL_FONT));
+    }
+    $form_state->unsetValue(self::HEADING_USE_GLOBAL);
+    $form_state->unsetValue(self::HEADING_GLOBAL_FONT);
   }
 
   /**
-   * Builds the heading select's help text.
+   * Builds the help text of the global site font select for headings.
    *
-   * Names the body fonts (the "Text fonts" group) that ship no 700 weight,
-   * read from each font's `weights` list, because a heading set in one of
-   * them is drawn in a bold the browser synthesizes. Abel is the one such
-   * font today (data/fonts/global/abel.yml: weights [400]).
+   * Names the global fonts that ship no 700 weight, read from each font's
+   * `weights` list, because a heading set in one of them is drawn in a bold
+   * the browser synthesizes. Abel is the one such font today
+   * (data/fonts/global/abel.yml: weights [400]).
    *
    * @return \Drupal\Core\StringTranslation\TranslatableMarkup
    *   The translated description.
    */
-  private function headingFontDescription(): TranslatableMarkup {
+  private function headingGlobalFontDescription(): TranslatableMarkup {
     $noBold = [];
     foreach ($this->dataProvider->getGlobalFonts() as $fontId => $fontData) {
       $weights = $fontData['weights'] ?? [];
@@ -627,13 +705,13 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     }
 
     if ($noBold === []) {
-      return $this->t('Select a font for headings. The Text fonts group offers the body fonts for headings too. Each font has a CSS class you can apply to any heading tag.');
+      return $this->t('The global site fonts are designed for text. Applied to h1, h2 and h3 only.');
     }
 
     return $this->formatPlural(
       count($noBold),
-      'Select a font for headings. The Text fonts group offers the body fonts for headings too. Each font has a CSS class you can apply to any heading tag. @fonts has no bold face, so headings set in it use a synthetic bold drawn by the browser.',
-      'Select a font for headings. The Text fonts group offers the body fonts for headings too. Each font has a CSS class you can apply to any heading tag. @fonts have no bold face, so headings set in them use a synthetic bold drawn by the browser.',
+      'The global site fonts are designed for text. Applied to h1, h2 and h3 only. @fonts has no bold face, so headings set in it use a synthetic bold drawn by the browser.',
+      'The global site fonts are designed for text. Applied to h1, h2 and h3 only. @fonts have no bold face, so headings set in them use a synthetic bold drawn by the browser.',
       ['@fonts' => implode(', ', $noBold)],
     );
   }
@@ -643,7 +721,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
    *
    * Collects font info from all categories into a flat array keyed
    * by the option value ('apex-{fontId}') for instant lookup when
-   * the user changes a font select. The heading select's "Text fonts" group
+   * the user changes a font select. The global site font select for headings
    * needs no entry of its own: its keys are the global fonts' keys, already
    * here, and font ids do not repeat across data/fonts/ folders.
    *

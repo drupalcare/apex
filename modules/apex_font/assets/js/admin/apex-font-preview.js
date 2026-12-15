@@ -52,15 +52,17 @@
       return Promise.resolve();
     }
 
-    const fontLabel = fontData.label || '';
-    if (!fontLabel) {
+    // The same google_url the front end loads (data/fonts/*/*.yml). Only a
+    // Google Fonts style sheet URL is accepted.
+    const url = fontData.google_url || '';
+    if (!url.startsWith('https://fonts.googleapis.com/')) {
       return Promise.resolve();
     }
 
     return new Promise((resolve) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontLabel)}:wght@400;700&display=swap`;
+      link.href = url;
 
       link.addEventListener('load', () => {
         loadedFonts.add(fontKey);
@@ -165,7 +167,9 @@
    * @return {string} HTML string for the preview.
    */
   const buildPreviewHtml = (data, context) => {
-    const fontFamily = `'${data.label}', ${data.generic || 'sans-serif'}`;
+    // The CSS family and fallback the front end writes, never the label.
+    const family = data.family || data.label;
+    const fontFamily = `'${family}', ${data.fallback || data.generic || 'sans-serif'}`;
     const esc = Drupal.checkPlain;
 
     // Use the actual site name for site-name context when available.
