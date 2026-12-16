@@ -196,6 +196,16 @@ parameters:
         - modules/apex_ai_bridge/src/Plugin/AiFunctionCall/ListRegions.php
         - modules/apex_ai_bridge/src/Plugin/AiFunctionCall/ListSchemes.php
       reportUnmatched: false
+    # The two hook_cache_flush() classes look their services up on purpose, as
+    # core's LocaleHooks does: core invokes the hook with the container from
+    # before the rebuild, so injected services could stop the rebuild. The
+    # reason is in each class docblock. No `reportUnmatched: false`: this is not
+    # conditional on the environment, so the entry fails once the calls go.
+    -
+      identifier: globalDrupalDependencyInjection.useDependencyInjection
+      paths:
+        - modules/apex_color/src/Hook/ColorCacheFlushHooks.php
+        - modules/apex_schemes/src/Hook/SchemeCacheFlushHooks.php
   # Flipped to TRUE 2026-08-06. While this was FALSE the baseline was a one-way
   # ratchet: a finding you FIXED stayed suppressed forever, so the gate never
   # noticed the improvement and the number could only ever grow. Regenerating
