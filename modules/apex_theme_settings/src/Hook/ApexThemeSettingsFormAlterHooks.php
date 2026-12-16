@@ -13,7 +13,6 @@ use Drupal\apex_theme_settings\Service\Settings\ThemeSettingsBuilderInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
-use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -29,8 +28,6 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
  * @license SPDX-License-Identifier: GPL-2.0-or-later
   */
 final class ApexThemeSettingsFormAlterHooks {
-
-  use StringTranslationTrait;
 
   /**
    * Constructs an ApexThemeSettingsFormAlterHooks object.
@@ -102,7 +99,7 @@ final class ApexThemeSettingsFormAlterHooks {
     // Apply registry-driven order using section map from event.
     $this->applyRegistryFormOrder($form, $event->getSectionOrderMap());
 
-    // Mark every section for the settings rail (apex-admin-settings-nav.js).
+    // Mark every section for the settings rail (SettingsRail).
     $this->prepareSections($form);
 
     // Add submit handler to normalize values BEFORE Drupal saves them.
@@ -158,11 +155,10 @@ final class ApexThemeSettingsFormAlterHooks {
   /**
    * Prepares the sections for the settings rail.
    *
-   * Every section stays open, so without JavaScript the whole form shows as
-   * before; the rail script then shows one section at a time. Each section
-   * is tagged with its key and rail group, the icon sprite is added once,
-   * and the translated group names travel in drupalSettings. Nothing moves:
-   * no key, #parents or handler changes.
+   * Each section is tagged with its key and rail group, and the icon sprite
+   * is added once. SettingsRail then prints the rail and opens one section
+   * when the form is rendered; the others stay in the form and are submitted
+   * as before. Nothing moves: no key, #parents or handler changes.
    *
    * @param array<string, mixed> $form
    *   The theme settings form.
@@ -201,28 +197,11 @@ final class ApexThemeSettingsFormAlterHooks {
       ];
     }
 
-    $labels = [
-      'start' => $this->t('Start'),
-      'site' => $this->t('Site-wide'),
-      'top' => $this->t('Top of the page'),
-      'content' => $this->t('Page content'),
-      'footer' => $this->t('Footer'),
-      'features' => $this->t('Features'),
-      'core' => $this->t('Drupal core'),
-      'other' => $this->t('Other'),
-    ];
-    $groups = [];
-    foreach (AccordionIconRegistry::GROUP_ICONS as $group => $icon) {
-      $groups[] = [
-        'id' => $group,
-        'label' => (string) $labels[$group],
-        'icon' => $icon,
-      ];
-    }
     $form['#attached']['drupalSettings']['apexSettingsNav'] = [
-      'groups' => $groups,
       'symbolPrefix' => AccordionIconRegistry::SYMBOL_PREFIX,
     ];
+    // Last, on the finished form: validation errors decide the open section.
+    $form['#pre_render'][] = 'apex_theme_settings.settings_rail:preRender';
   }
 
 }

@@ -130,7 +130,7 @@ final class SchemePickerGatingTest extends ApexThemeWebDriverTestBase {
    */
   private function showTabsHolding(string $name): void {
     $found = $this->getSession()->evaluateScript(sprintf(
-      "(() => { const s = document.querySelector('select[name=\"%s\"]'); if (!s) { return false; } let section = null; for (let el = s.closest('[data-apex-section]'); el; el = el.parentElement && el.parentElement.closest('[data-apex-section]')) { section = el; } const link = section && section.id ? document.querySelector('a.apex-nav__link[href=\"#' + section.id + '\"]') : null; if (link) { link.click(); } const panes = []; for (let d = s.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { panes.unshift(d); } panes.forEach((d) => { const tab = window.jQuery ? jQuery(d).data('verticalTab') : null; if (tab) { tab.focus(); } }); return true; })()",
+      "(() => { const s = document.querySelector('select[name=\"%s\"]'); if (!s) { return false; } let section = null; for (let el = s.closest('[data-apex-section]'); el; el = el.parentElement && el.parentElement.closest('[data-apex-section]')) { section = el; } const link = section ? document.querySelector('a.apex-nav__link[data-apex-target=\"' + section.dataset.apexSection + '\"]') : null; if (link) { link.click(); } const panes = []; for (let d = s.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { panes.unshift(d); } panes.forEach((d) => { const tab = window.jQuery ? jQuery(d).data('verticalTab') : null; if (tab) { tab.focus(); } }); return true; })()",
       $name,
     ));
     self::assertTrue($found, $name . ' is not on the page.');

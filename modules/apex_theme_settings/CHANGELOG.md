@@ -10,6 +10,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 _Pre-release alpha. Nineteen runtime commits landed between the alpha tag and
 2026-08-23 without being logged._
 
+### Changed
+
+- **The settings page no longer rearranges itself.** The server now prints
+  the left menu and opens one section (`SettingsRail`), where a script used to
+  rearrange the visible page. The open section is in the address
+  (`?section=KEY`), so a reload or a save returns to it, and a failed save
+  opens the section with the error. The admin tabs come with the page on APEX
+  settings pages (`SettingsPageTabsHooks`), so they no longer push the form
+  down. Submitted fields and saved settings are unchanged. Opened without
+  `?section`, the page starts at the first section; it no longer remembers
+  one for the browser tab. The region overview shows its own icon in the menu.
+  Limits: the tabs and conditional fields inside a section are still set up by
+  core's scripts, and below 62rem the menu needs the script to unfold, unless
+  scripting is switched off.
+
 ### Fixed
 
 - **Accordion icon fill validated with core.** `AccordionIconRegistry` keeps a

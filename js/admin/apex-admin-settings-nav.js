@@ -2,19 +2,19 @@
  * @file
  * APEX Admin - the theme settings rail.
  *
- * Builds the side rail from the sections the server marked with
- * data-apex-section / data-apex-group, and shows one section at a time.
- * Without this script every section stays open, so nothing is ever hidden
- * by a failed script.
+ * The server prints the rail and opens one section (SettingsRail.php), so
+ * the first frame is already the finished page. This script only answers the
+ * visitor; each rail link is also a plain link that works without it.
  *
  * Provides:
- * - The rail: groups, one link per section, the current one marked with
- *   aria-current; below 62rem it folds behind a toggle button.
+ * - Selection: shows a section without a page load, so unsaved changes stay,
+ *   and keeps its key in the address and in the form's action, so a reload
+ *   or a save opens the same section.
  * - Search: filters the rail by section title, tab name or field label,
  *   with the count announced in a status region.
- * - Selection: remembered for the browser tab; a section holding a server
- *   error wins on load, and a field the browser finds invalid on submit
- *   selects its section and tab first, so the browser can show it.
+ * - The toggle button that folds the rail below 62rem.
+ * - Invalid fields: a field the browser finds invalid on submit selects its
+ *   section and tab first, so the browser can show it.
  * - Tab icons: one icon per vertical tab, keyed on the pane's stable
  *   data-drupal-selector, never on its translated text.
  *
@@ -22,7 +22,8 @@
  */
 ((Drupal, drupalSettings, once) => {
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const STORAGE_KEY = 'apex-settings-section';
+  // The same parameter as SettingsRail::QUERY_KEY.
+  const QUERY_KEY = 'section';
 
   // Tab icon by the end of the pane's data-drupal-selector; the longest
   // matching ending wins, and 'tune' is the fallback.
@@ -112,38 +113,16 @@
     return best ? TAB_ICONS[best] : 'tune';
   };
 
-  /**
-   * Reads the visible title of a section.
-   *
-   * @param {Element} section
-   *   A details element or the region status card.
-   *
-   * @return {string}
-   *   The title text.
-   */
-  const titleOf = (section) => {
-    const label =
-      section.querySelector(':scope > summary .apex-section__label') ||
-      section.querySelector(':scope > summary') ||
-      section.querySelector('.apex-admin-status__title');
-    return label ? label.textContent.trim().replace(/\s+/g, ' ') : '';
-  };
-
   Drupal.behaviors.apexAdminSettingsNav = {
     attach(context) {
       once('apex-settings-nav', 'form.system-theme-settings', context).forEach(
         (form) => {
-          const settings = drupalSettings.apexSettingsNav;
-          if (!settings || !Array.isArray(settings.groups)) {
+          const nav = form.querySelector(':scope > .apex-nav');
+          if (!nav) {
             return;
           }
-          const prefix = settings.symbolPrefix || 'apex-ic-';
-          const sections = [
-            ...form.querySelectorAll('[data-apex-section]'),
-          ].filter((el) => !el.parentElement.closest('[data-apex-section]'));
-          if (sections.length === 0) {
-            return;
-          }
+          const prefix =
+            drupalSettings.apexSettingsNav?.symbolPrefix || 'apex-ic-';
 
           // Tab icons first, so the search index below reads final markup.
           form.querySelectorAll('.vertical-tabs__menu-link').forEach((link) => {
@@ -155,150 +134,42 @@
             }
           });
 
-          const nav = document.createElement('nav');
-          nav.className = 'apex-nav';
-          nav.setAttribute('aria-label', Drupal.t('Settings sections'));
+          const body = nav.querySelector('.apex-nav__body');
+          const toggle = nav.querySelector('.apex-nav__toggle');
+          const toggleTitle = nav.querySelector('.apex-nav__toggle-title');
+          const search = nav.querySelector('.apex-nav__search');
+          const count = nav.querySelector('.apex-nav__count');
 
-          const brand = document.createElement('p');
-          brand.className = 'apex-nav__brand';
-          const brandIcon = createIcon(prefix, 'apex_logo');
-          if (brandIcon) {
-            brand.appendChild(brandIcon);
-          }
-          const brandText = document.createElement('span');
-          brandText.textContent = Drupal.t('APEX settings');
-          brand.appendChild(brandText);
-
-          const body = document.createElement('div');
-          body.className = 'apex-nav__body';
-          body.id = 'apex-nav-body';
-
-          const toggle = document.createElement('button');
-          toggle.type = 'button';
-          toggle.className = 'apex-nav__toggle';
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.setAttribute('aria-controls', body.id);
-          const toggleIcon = createIcon(prefix, 'menu');
-          if (toggleIcon) {
-            toggle.appendChild(toggleIcon);
-          }
-          // The label and the current section's title are separate spans:
-          // the title is plain text set through textContent, never passed
-          // through a Drupal.t() placeholder, which would escape "&" twice.
-          const toggleText = document.createElement('span');
-          toggleText.className = 'apex-nav__toggle-text';
-          const toggleLabel = document.createElement('span');
-          toggleLabel.className = 'apex-nav__toggle-label';
-          toggleLabel.textContent = Drupal.t('Sections');
-          const toggleTitle = document.createElement('span');
-          toggleTitle.className = 'apex-nav__toggle-title';
-          toggleText.append(toggleLabel, toggleTitle);
-          toggle.appendChild(toggleText);
-          const toggleArrow = createIcon(prefix, 'expand_more');
-          if (toggleArrow) {
-            toggle.appendChild(toggleArrow);
-          }
-
-          const searchBox = document.createElement('div');
-          searchBox.className = 'apex-nav__searchbox';
-          const searchIcon = createIcon(prefix, 'search');
-          if (searchIcon) {
-            searchBox.appendChild(searchIcon);
-          }
-          const search = document.createElement('input');
-          search.type = 'search';
-          search.className = 'apex-nav__search';
-          search.placeholder = Drupal.t('Search sections and fields...');
-          search.setAttribute(
-            'aria-label',
-            Drupal.t('Filter settings by section name or field label'),
-          );
-          searchBox.appendChild(search);
-
-          const count = document.createElement('p');
-          count.className = 'apex-nav__count';
-          count.setAttribute('role', 'status');
-
-          body.append(searchBox, count);
-
-          // One entry per section: its rail link and its search text.
+          // One entry per rail link: its section, and its search text.
           const entries = [];
-          settings.groups.forEach((group) => {
-            const members = sections.filter(
-              (section) =>
-                (section.getAttribute('data-apex-group') || 'other') ===
-                group.id,
+          nav.querySelectorAll('.apex-nav__link').forEach((link) => {
+            const key = link.getAttribute('data-apex-target');
+            const section = form.querySelector(
+              `:scope > [data-apex-section="${CSS.escape(key)}"]`,
             );
-            if (members.length === 0) {
+            if (!section) {
               return;
             }
-            const heading = document.createElement('p');
-            heading.className = 'apex-nav__group';
-            heading.id = `apex-nav-group-${group.id}`;
-            const groupIcon = createIcon(prefix, group.icon);
-            if (groupIcon) {
-              heading.appendChild(groupIcon);
-            }
-            const groupText = document.createElement('span');
-            groupText.textContent = group.label;
-            heading.appendChild(groupText);
-
-            const list = document.createElement('ul');
-            list.className = 'apex-nav__list';
-            list.setAttribute('aria-labelledby', heading.id);
-
-            members.forEach((section) => {
-              const key = section.getAttribute('data-apex-section');
-              if (!section.id) {
-                section.id = `apex-section-${key.replace(/_/g, '-')}`;
-              }
-              const title = titleOf(section);
-              const item = document.createElement('li');
-              const link = document.createElement('a');
-              link.className = 'apex-nav__link';
-              link.href = `#${section.id}`;
-              const tileIcon = section.querySelector(
-                ':scope > summary .apex-section__tile svg',
-              );
-              const linkIcon = tileIcon
-                ? tileIcon.cloneNode(true)
-                : createIcon(prefix, group.icon);
-              if (linkIcon) {
-                link.appendChild(linkIcon);
-              }
-              const linkText = document.createElement('span');
-              linkText.textContent = title;
-              link.appendChild(linkText);
-              item.appendChild(link);
-              list.appendChild(item);
-
-              const words = [
-                ...section.querySelectorAll(
-                  '.vertical-tabs__menu-link, label, legend, .vertical-tabs__pane > summary',
-                ),
-              ]
-                .map((el) => el.textContent)
-                .join(' ');
-              entries.push({
-                section,
-                item,
-                link,
-                title,
-                text: `${title} ${words}`.toLowerCase().replace(/\s+/g, ' '),
-              });
+            const title = link.textContent.trim();
+            const words = [
+              ...section.querySelectorAll(
+                '.vertical-tabs__menu-link, label, legend, .vertical-tabs__pane > summary',
+              ),
+            ]
+              .map((el) => el.textContent)
+              .join(' ');
+            entries.push({
+              key,
+              section,
+              item: link.closest('li'),
+              link,
+              title,
+              text: `${title} ${words}`.toLowerCase().replace(/\s+/g, ' '),
             });
-
-            body.append(heading, list);
           });
-
-          // The panel carries the look; on wide screens the nav itself is a
-          // zero-height sticky shell, so the rail never stretches the form.
-          const panel = document.createElement('div');
-          panel.className = 'apex-nav__panel';
-          panel.append(brand, toggle, body);
-          nav.append(panel);
-          form.prepend(nav);
-          form.classList.add('apex-settings--rail');
+          if (entries.length === 0) {
+            return;
+          }
 
           // Matches the stylesheet's wide-screen app shell.
           const shell = window.matchMedia('(min-width: 62rem)');
@@ -312,6 +183,27 @@
           });
 
           /**
+           * Keeps the open section in the address and the form's action.
+           *
+           * @param {string} key
+           *   The section key.
+           */
+          const rememberSection = (key) => {
+            const address = new URL(window.location.href);
+            address.searchParams.set(QUERY_KEY, key);
+            address.hash = '';
+            window.history.replaceState(window.history.state, '', address);
+            // getAttribute(), because a field named "action" would hide the
+            // form's own property.
+            const action = new URL(
+              form.getAttribute('action') || '',
+              window.location.href,
+            );
+            action.searchParams.set(QUERY_KEY, key);
+            form.setAttribute('action', `${action.pathname}${action.search}`);
+          };
+
+          /**
            * Shows one section and marks its rail link.
            *
            * @param {object} entry
@@ -322,22 +214,18 @@
           const select = (entry, moveFocus) => {
             entries.forEach((other) => {
               const current = other === entry;
-              other.section.toggleAttribute('data-apex-current', current);
               if (current) {
+                // "enter" plays the entrance; the server's first section has
+                // an empty value and is simply there.
+                other.section.setAttribute('data-apex-current', 'enter');
                 other.link.setAttribute('aria-current', 'true');
               } else {
+                other.section.removeAttribute('data-apex-current');
                 other.link.removeAttribute('aria-current');
               }
             });
             toggleTitle.textContent = entry.title;
-            try {
-              window.sessionStorage.setItem(
-                STORAGE_KEY,
-                entry.section.getAttribute('data-apex-section'),
-              );
-            } catch (err) {
-              // Storage can be off; the choice is then not remembered.
-            }
+            rememberSection(entry.key);
             if (shell.matches) {
               // The form is the scroll container here (the app shell in the
               // stylesheet): only the sections column goes back to its top,
@@ -376,13 +264,11 @@
 
           entries.forEach((entry) => {
             entry.link.addEventListener('click', (event) => {
+              // A new tab or window opens the link itself.
+              if (event.ctrlKey || event.metaKey || event.shiftKey) {
+                return;
+              }
               event.preventDefault();
-              // Core's form.js listens on the document for clicks on any
-              // a[href*="#"] and, 300ms later, focuses the target without
-              // preventScroll, which scrolled the page to the section. The
-              // rail handles the click in full, so it stops here; the href
-              // stays for use without this script.
-              event.stopPropagation();
               // Fold the narrow rail first, so select() measures the final
               // position of the section.
               setOpen(false);
@@ -395,9 +281,7 @@
               // the place focus lands when a section is chosen.
               summary.setAttribute('tabindex', '-1');
               summary.addEventListener('click', (event) => {
-                if (form.classList.contains('apex-settings--rail')) {
-                  event.preventDefault();
-                }
+                event.preventDefault();
               });
             }
           });
@@ -457,6 +341,7 @@
                     '@total': entries.length,
                   });
           };
+          search.disabled = false;
           search.addEventListener('input', () => {
             clearTimeout(searchTimer);
             searchTimer = setTimeout(runSearch, 150);
@@ -478,28 +363,22 @@
             }
           });
 
-          // The first section to show: a server error, then the address
-          // fragment, then the remembered one, then the first.
           const error = form.querySelector(
-            '.form-item--error, .error, [aria-invalid="true"]',
+            '[data-apex-current] :is(.form-item--error, .error, [aria-invalid="true"])',
           );
+          // The server opened a section already. Only an address fragment,
+          // which a server never sees, can ask for another one, and never in
+          // place of a section with an error.
           const hash = window.location.hash.slice(1);
           const hashTarget = hash ? document.getElementById(hash) : null;
-          let remembered = null;
-          try {
-            remembered = window.sessionStorage.getItem(STORAGE_KEY);
-          } catch (err) {
-            remembered = null;
+          const asked = hashTarget ? entryFor(hashTarget) : null;
+          if (
+            !error &&
+            asked &&
+            !asked.section.hasAttribute('data-apex-current')
+          ) {
+            select(asked, false);
           }
-          const start =
-            (error && entryFor(error)) ||
-            (hashTarget && entryFor(hashTarget)) ||
-            entries.find(
-              (entry) =>
-                entry.section.getAttribute('data-apex-section') === remembered,
-            ) ||
-            entries[0];
-          select(start, false);
           if (error && shell.matches) {
             // Bring the server error into view inside the sections column
             // only; scrollIntoView() would scroll the document as well.
@@ -510,12 +389,6 @@
           }
         },
       );
-    },
-
-    detach(context, settings, trigger) {
-      if (trigger === 'unload') {
-        once.remove('apex-settings-nav', 'form.system-theme-settings', context);
-      }
     },
   };
 })(Drupal, drupalSettings, once);

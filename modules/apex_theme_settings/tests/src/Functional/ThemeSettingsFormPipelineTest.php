@@ -137,12 +137,45 @@ final class ThemeSettingsFormPipelineTest extends ApexThemeBrowserTestBase {
     $assert->fieldExists('default_logo');
     $assert->fieldExists('default_favicon');
 
+    // The rail and the one open section come from the server, so the first
+    // frame needs no script; the address names the section to open.
+    $assert->elementExists('css', 'nav.apex-nav a.apex-nav__link[data-apex-target="global"]');
+    $assert->elementsCount('css', '[data-apex-current]', 1);
+    $this->drupalGet(self::APEX_SETTINGS_PATH, ['query' => ['section' => 'logo']]);
+    $assert->elementsCount('css', '[data-apex-current]', 1);
+    $assert->elementExists('css', 'details[data-apex-section="logo"][data-apex-current]');
+    $assert->elementExists('css', 'a.apex-nav__link[data-apex-target="logo"][aria-current="true"]');
+
     // A core theme's settings form is left exactly as core built it.
     $this->drupalGet(self::CORE_SETTINGS_PATH);
     $assert->statusCodeEquals(200);
     $assert->elementNotExists('css', self::SECTION_MARKER);
+    $assert->elementNotExists('css', '.apex-nav');
     $assert->pageTextNotContains('Apex Page');
     $assert->fieldExists('default_logo');
+  }
+
+  /**
+   * A failed save opens the section to correct, and the next save stays there.
+   */
+  public function testFailedSaveOpensTheSectionToCorrect(): void {
+    $assert = $this->assertSession();
+    $this->drupalGet(self::APEX_SETTINGS_PATH, ['query' => ['section' => 'global']]);
+    $this->submitForm(['default_logo' => FALSE, 'logo_path' => 'no/such/file.png'], 'Save configuration');
+    $assert->pageTextContains('The custom logo path is invalid.');
+    $assert->elementsCount('css', '[data-apex-current]', 1);
+    $assert->elementExists('css', 'details[data-apex-section="logo"][data-apex-current]');
+
+    $this->submitForm(['default_logo' => TRUE, 'logo_path' => ''], 'Save configuration');
+    $assert->pageTextContains('The configuration options have been saved.');
+    $assert->elementExists('css', 'details[data-apex-section="logo"][data-apex-current]');
+  }
+
+  /**
+   * Core finds the hook that sends the admin tabs with the page.
+   */
+  public function testTabsHookIsRegistered(): void {
+    $this->assertTrue($this->container->get('module_handler')->hasImplementations('block_build_local_tasks_block_alter', 'apex_theme_settings'));
   }
 
   /**

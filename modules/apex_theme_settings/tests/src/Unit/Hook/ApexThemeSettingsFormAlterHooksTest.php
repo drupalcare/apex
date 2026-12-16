@@ -155,11 +155,7 @@ final class ApexThemeSettingsFormAlterHooksTest extends UnitTestCase {
     $resolver = $this->createStub(FeatureFormOrderResolverInterface::class);
     $resolver->method('resolveFormOrder')->willReturn($providers);
 
-    $hooks = new ApexThemeSettingsFormAlterHooks($builder, $detection, $dispatcher, $resolver);
-    // The rail's group labels go through t().
-    $hooks->setStringTranslation($this->getStringTranslationStub());
-
-    return $hooks;
+    return new ApexThemeSettingsFormAlterHooks($builder, $detection, $dispatcher, $resolver);
   }
 
   /**

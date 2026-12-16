@@ -149,7 +149,7 @@ final class ThemeSettingsHelper implements ThemeSettingsHelperInterface {
 
     return [
       '#type' => 'inline_template',
-      '#template' => '<section class="apex-admin-status" aria-labelledby="apex-admin-status-title" data-apex-section="apex_status_dashboard" data-apex-group="{{ group }}">
+      '#template' => '<section class="apex-admin-status" aria-labelledby="apex-admin-status-title" data-apex-section="apex_status_dashboard" data-apex-group="{{ group }}"{{ current ? \' data-apex-current\' }}>
   <div class="apex-admin-status__header">
     <h3 class="apex-admin-status__title" id="apex-admin-status-title">{{ title }}</h3>
     <a href="{{ blocks_url }}" class="apex-admin-status__link">{{ link_text }}</a>

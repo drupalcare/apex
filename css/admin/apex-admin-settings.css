@@ -5,8 +5,10 @@
  *
  * One stylesheet owns the whole page. Every rule is scoped to
  * form.system-theme-settings, and the layout rules to the rail mode the
- * script adds (.apex-settings--rail), so no other admin page is touched.
- * Without the script the sections stay stacked and open.
+ * server adds (.apex-settings--rail), so no other admin page is touched.
+ * The server also prints the rail and marks the open section, so the layout
+ * is there in the first frame. Scripts answer the rail's search and its
+ * narrow-screen toggle, and build the tabs inside a section.
  *
  * Every rule starts with form.system-theme-settings:is(#apex-settings
  * #apex-settings, *). The :is() always matches (its `*`) and lends the
@@ -55,20 +57,20 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) {
   --apex-set-gap: 0.75rem;
   --apex-set-radius: 1rem;
   --apex-set-radius-sm: 0.625rem;
-  --apex-set-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--apex-admin-brand-navy-deep) 22%, transparent);
+  --apex-set-shadow: 0 0.5rem 1.5rem color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 22%, transparent);
   --apex-set-speed: 0.2s;
   --apex-set-speed-spring: 0.25s;
   --apex-set-speed-enter: 0.45s;
   --apex-set-pill: 999px;
   --apex-set-blur: 6px;
 
-  color-scheme: light;
   box-sizing: border-box;
-  max-inline-size: 100%;
+  hyphens: manual;
   color: var(--apex-set-ink);
   font-size: 0.875rem;
   line-height: 1.5;
-  hyphens: manual;
+  color-scheme: light;
+  max-inline-size: 100%;
 }
 
 :is(.gin--dark-mode, .dark-mode) form.system-theme-settings:is(#apex-settings#apex-settings, *) {
@@ -82,7 +84,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) {
   --apex-set-control: var(--apex-admin-shell-control-dark);
   --apex-set-accent-text: var(--apex-admin-brand-blue-light);
   --apex-set-rail: var(--apex-admin-brand-navy-deep);
-  --apex-set-shadow: 0 0 0 1px color-mix(in srgb, var(--apex-admin-brand-blue) 35%, transparent);
+  --apex-set-shadow: 0 0 0 1px color-mix(in sRGB, var(--apex-admin-brand-blue) 35%, transparent);
 
   color-scheme: dark;
 }
@@ -112,7 +114,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(a, button, in
 /* The one rule outside the form: sections differ greatly in height, so the
    page scrollbar came and went on every switch and shifted the whole page
    sideways. Its space stays reserved, on this page only (the :has() needs
-   the rail mode class the script adds). Scroll anchoring is off here too:
+   the rail mode class). Scroll anchoring is off here too:
    when a section switch changes the content inside the form, the browser
    otherwise moved the page to keep an anchor node in place, and the rail
    moved with it. */
@@ -143,9 +145,9 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav {
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__panel {
   padding: 1rem 0.75rem;
+  color: var(--apex-set-rail-ink);
   border-block-start: var(--apex-admin-border-thick) solid var(--apex-set-accent);
   border-radius: var(--apex-set-radius);
-  color: var(--apex-set-rail-ink);
   background: linear-gradient(180deg, var(--apex-set-rail), var(--apex-set-rail-deep));
   box-shadow: var(--apex-set-shadow);
 }
@@ -156,43 +158,43 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav :focus-
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__brand {
   display: none;
-  gap: 0.625rem;
   align-items: center;
   margin: 0;
   padding: 0.25rem 0.5rem 0.75rem;
-  font-size: 1.0625rem;
-  font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--apex-set-rail-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  gap: 0.625rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__brand .apex-icon {
   flex: none;
   box-sizing: border-box;
+  padding: 0.375rem;
+  color: var(--apex-set-rail-ink);
+  border-radius: 50%;
+  background-color: var(--apex-admin-shell-surface);
   inline-size: 2.5rem;
   block-size: 2.5rem;
   aspect-ratio: 1;
-  padding: 0.375rem;
-  border-radius: 50%;
-  color: var(--apex-set-rail-ink);
-  background-color: var(--apex-admin-shell-surface);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__toggle {
   display: flex;
-  gap: 0.625rem;
   align-items: center;
-  inline-size: 100%;
   margin: 0;
   padding: 0.5rem 0.75rem;
-  border: var(--apex-admin-border-thin) solid color-mix(in srgb, var(--apex-set-rail-ink) 30%, transparent);
-  border-radius: var(--apex-set-radius-sm);
-  font: inherit;
-  font-weight: 600;
+  cursor: pointer;
   text-align: start;
   color: var(--apex-set-rail-ink);
-  background: color-mix(in srgb, var(--apex-set-rail-ink) 8%, transparent);
-  cursor: pointer;
+  border: var(--apex-admin-border-thin) solid color-mix(in sRGB, var(--apex-set-rail-ink) 30%, transparent);
+  border-radius: var(--apex-set-radius-sm);
+  background: color-mix(in sRGB, var(--apex-set-rail-ink) 8%, transparent);
+  font: inherit;
+  font-weight: 600;
+  gap: 0.625rem;
+  inline-size: 100%;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__toggle-text {
@@ -202,18 +204,18 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__toggle
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__toggle-label {
-  font-size: 0.6875rem;
-  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--apex-set-rail-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__toggle-title {
   overflow: hidden;
-  font-size: 0.9375rem;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.9375rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__toggle .apex-icon:last-child {
@@ -247,18 +249,18 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__search
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) input.apex-nav__search {
-  inline-size: 100%;
-  min-block-size: 2.25rem;
   margin: 0;
   padding: 0.4375rem 0.625rem 0.4375rem 2.125rem;
-  border: var(--apex-admin-border-thin) solid color-mix(in srgb, var(--apex-set-rail-ink) 35%, transparent);
+  transition: border-color var(--apex-set-speed) ease;
+  color: var(--apex-set-rail-ink);
+  border: var(--apex-admin-border-thin) solid color-mix(in sRGB, var(--apex-set-rail-ink) 35%, transparent);
   border-radius: var(--apex-set-radius-sm);
+  background: color-mix(in sRGB, var(--apex-set-rail-deep) 70%, transparent);
+  box-shadow: none;
   font: inherit;
   font-size: 0.8125rem;
-  color: var(--apex-set-rail-ink);
-  background: color-mix(in srgb, var(--apex-set-rail-deep) 70%, transparent);
-  box-shadow: none;
-  transition: border-color var(--apex-set-speed) ease;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) input.apex-nav__search:hover {
@@ -266,26 +268,26 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) input.apex-nav__s
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) input.apex-nav__search::placeholder {
-  color: var(--apex-set-rail-muted);
   opacity: 1;
+  color: var(--apex-set-rail-muted);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__count {
-  min-block-size: 1em;
   margin: 0.25rem 0.5rem 0;
-  font-size: 0.75rem;
   color: var(--apex-set-rail-muted);
+  font-size: 0.75rem;
+  min-block-size: 1em;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__group {
   display: flex;
-  gap: 0.5rem;
   align-items: center;
   margin: 1rem 0.5rem 0.25rem;
+  color: var(--apex-set-rail-muted);
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--apex-set-rail-muted);
+  gap: 0.5rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__group .apex-icon {
@@ -313,35 +315,35 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav [hidden
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link {
   position: relative;
   display: flex;
-  gap: 0.625rem;
   align-items: center;
-  min-block-size: 2.25rem;
   padding: 0.3125rem 0.625rem;
+  transition:
+    background-color var(--apex-set-speed) ease,
+    color var(--apex-set-speed) ease;
+  text-decoration: none;
+  color: var(--apex-set-rail-ink);
   border-radius: var(--apex-set-radius-sm);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.3;
+  gap: 0.625rem;
+  min-block-size: 2.25rem;
   overflow-wrap: anywhere;
-  text-decoration: none;
-  color: var(--apex-set-rail-ink);
-  transition:
-    background-color var(--apex-set-speed) ease,
-    color var(--apex-set-speed) ease;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link::before {
-  content: "";
   position: absolute;
-  inset-block: 0.5rem;
-  inset-inline-start: 0;
-  inline-size: var(--apex-admin-border-thick);
-  border-radius: var(--apex-admin-radius-sm);
-  background: var(--apex-admin-brand-teal);
-  opacity: 0;
-  transform: scaleY(0.4);
+  content: "";
   transition:
     opacity var(--apex-set-speed) ease,
     transform var(--apex-set-speed) ease;
+  transform: scaleY(0.4);
+  opacity: 0;
+  border-radius: var(--apex-admin-radius-sm);
+  background: var(--apex-admin-brand-teal);
+  inset-block: 0.5rem;
+  inset-inline-start: 0;
+  inline-size: var(--apex-admin-border-thick);
 }
 
 /* Links never move: no transform and no weight change on hover, focus or
@@ -351,24 +353,24 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link:
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link:hover,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link:focus-visible {
   color: var(--apex-set-rail-ink);
-  background: color-mix(in srgb, var(--apex-set-rail-ink) 10%, transparent);
+  background: color-mix(in sRGB, var(--apex-set-rail-ink) 10%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link:hover::before,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link:focus-visible::before {
-  opacity: 1;
   transform: none;
+  opacity: 1;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link[aria-current] {
   color: var(--apex-set-on-accent);
   background: var(--apex-set-accent-fill);
-  box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--apex-admin-brand-blue) 45%, transparent);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in sRGB, var(--apex-admin-brand-blue) 45%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link[aria-current]::before {
-  opacity: 1;
   transform: none;
+  opacity: 1;
 }
 
 /* ---------------------------------------------------- Sections (panes) */
@@ -378,19 +380,21 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
   display: none !important; /* stylelint-disable-line declaration-no-important */
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > [data-apex-section][data-apex-current] {
+/* Only a section the visitor opens plays its entrance; the one that comes
+   with the page is simply there. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > [data-apex-section][data-apex-current="enter"] {
   animation: apex-set-pane-in var(--apex-set-speed) ease both;
 }
 
 @keyframes apex-set-pane-in {
   from {
-    opacity: 0;
     transform: translateY(0.375rem);
+    opacity: 0;
   }
 
   to {
-    opacity: 1;
     transform: none;
+    opacity: 1;
   }
 }
 
@@ -405,29 +409,29 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > details[data-apex-section] > summary {
   display: flex;
-  gap: 0.875rem;
   align-items: center;
   margin: 0 0 0.75rem;
   padding: 0;
+  list-style: none;
+  cursor: default;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  color: var(--apex-set-ink);
   border: 0;
+  background: none;
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--apex-set-ink);
-  background: none;
-  list-style: none;
-  cursor: default;
-  pointer-events: none;
+  gap: 0.875rem;
 }
 
 /* The script focuses the title when a section opens; Claro colors and
    outlines a focused or hovered summary, so those states are restated. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > details[data-apex-section] > summary:is(:focus, :hover, :active) {
   color: var(--apex-set-ink);
+  outline: none;
   background: none;
   box-shadow: none;
-  outline: none;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > details[data-apex-section] > summary::-webkit-details-marker {
@@ -436,8 +440,8 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > details[data-apex-section] > summary::before,
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > details[data-apex-section] > summary::after {
-  content: none;
   display: none;
+  content: none;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .claro-details__summary-summary {
@@ -448,12 +452,12 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-section__ti
   display: inline-grid;
   flex: none;
   place-items: center;
+  color: var(--apex-set-accent-text);
+  border: var(--apex-admin-border-thin) solid color-mix(in sRGB, var(--apex-set-accent) 30%, transparent);
+  border-radius: 0.875rem;
+  background: var(--apex-set-soft);
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border: var(--apex-admin-border-thin) solid color-mix(in srgb, var(--apex-set-accent) 30%, transparent);
-  border-radius: 0.875rem;
-  color: var(--apex-set-accent-text);
-  background: var(--apex-set-soft);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-section__tile .apex-icon {
@@ -470,11 +474,11 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.claro-details__description, .details-description) {
-  max-inline-size: 48rem;
   margin: 0 0 1rem;
+  color: var(--apex-set-muted);
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: var(--apex-set-muted);
+  max-inline-size: 48rem;
 }
 
 /* A section without tabs: its content sits on one card. */
@@ -506,57 +510,57 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs {
 form.system-theme-settings:is(#apex-settings#apex-settings, *) ul.vertical-tabs__menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  inline-size: auto;
-  max-inline-size: 100%;
   margin: 0 0 0.875rem;
   padding: 0.25rem;
+  list-style: none;
   border: 0;
   border-radius: 0.875rem;
   background: var(--apex-set-sunk);
-  list-style: none;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: 100%;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) li.vertical-tabs__menu-item {
-  inline-size: auto;
-  min-inline-size: 0;
+  overflow: visible;
   margin: 0;
   padding: 0;
   border: 0;
-  overflow: visible;
   background: none;
+  inline-size: auto;
+  min-inline-size: 0;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item::before,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item::after,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-link::before,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-link::after {
-  content: none;
   display: none;
+  content: none;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.vertical-tabs__menu-link,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item.is-selected a.vertical-tabs__menu-link {
   display: flex;
-  gap: 0.4375rem;
   align-items: center;
-  inline-size: auto;
-  min-block-size: 2.125rem;
   margin: 0;
   padding: 0.375rem 0.75rem;
-  border: var(--apex-admin-border-thin) solid transparent;
-  border-radius: var(--apex-set-radius-sm);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.25;
-  text-decoration: none;
-  color: var(--apex-set-ink);
-  background: none;
-  box-shadow: none;
   transition:
     background-color var(--apex-set-speed) ease,
     border-color var(--apex-set-speed) ease,
     color var(--apex-set-speed) ease;
+  text-decoration: none;
+  color: var(--apex-set-ink);
+  border: var(--apex-admin-border-thin) solid transparent;
+  border-radius: var(--apex-set-radius-sm);
+  background: none;
+  box-shadow: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  gap: 0.4375rem;
+  inline-size: auto;
+  min-block-size: 2.125rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-link .apex-icon {
@@ -567,8 +571,8 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__m
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-link-content,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item-title {
-  font: inherit;
   color: inherit;
+  font: inherit;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-link-summary {
@@ -576,16 +580,16 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__m
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.vertical-tabs__menu-link:hover {
-  border-color: var(--apex-set-hover);
   color: var(--apex-set-ink);
+  border-color: var(--apex-set-hover);
   background: var(--apex-set-surface);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item.is-selected a.vertical-tabs__menu-link {
-  font-weight: 700;
   color: var(--apex-set-on-accent);
   background: var(--apex-set-accent-fill);
-  box-shadow: 0 0.125rem 0.5rem color-mix(in srgb, var(--apex-admin-brand-blue) 40%, transparent);
+  box-shadow: 0 0.125rem 0.5rem color-mix(in sRGB, var(--apex-admin-brand-blue) 40%, transparent);
+  font-weight: 700;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item.is-selected .vertical-tabs__menu-link .apex-icon {
@@ -603,11 +607,11 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.vertical-tab
 form.system-theme-settings:is(#apex-settings#apex-settings, *) details.vertical-tabs__pane {
   margin: 0;
   padding: 1.25rem;
+  animation: apex-set-pane-in var(--apex-set-speed) ease both;
   border: var(--apex-admin-border-thin) solid var(--apex-set-line);
   border-radius: var(--apex-set-radius);
   background: var(--apex-set-surface);
   box-shadow: none;
-  animation: apex-set-pane-in var(--apex-set-speed) ease both;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) details.vertical-tabs__pane > summary {
@@ -625,24 +629,24 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) details.vertical-
 /* Narrow screens: Claro keeps the tabs as a stack of details. Each one is
    an APEX card whose title opens it, with the brand edge when open. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__items > details.claro-details--vertical-tabs-item:not(.vertical-tabs__pane) {
+  overflow: hidden;
   margin: 0 0 0.5rem;
   border: var(--apex-admin-border-thin) solid var(--apex-set-line);
   border-radius: var(--apex-set-radius-sm);
   background: var(--apex-set-surface);
   box-shadow: none;
-  overflow: hidden;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__items > details.claro-details--vertical-tabs-item:not(.vertical-tabs__pane) > summary {
   position: relative;
   padding: 0.75rem 1rem 0.75rem 2.25rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--apex-set-ink);
-  background: var(--apex-set-surface);
   transition:
     background-color var(--apex-set-speed) ease,
     color var(--apex-set-speed) ease;
+  color: var(--apex-set-ink);
+  background: var(--apex-set-surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__items > details.claro-details--vertical-tabs-item:not(.vertical-tabs__pane) > summary:is(:hover, :focus, :active) {
@@ -710,20 +714,20 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item__label
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item > label {
   display: block;
   margin: 0 0 0.25rem;
+  color: var(--apex-set-ink);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--apex-set-ink);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item__description,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .fieldset__description,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .description {
-  max-inline-size: 42rem;
   margin: 0.25rem 0 0;
+  color: var(--apex-set-muted);
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: var(--apex-set-muted);
+  max-inline-size: 42rem;
 }
 
 /* A select is as wide as its longest option, never the whole row. */
@@ -747,15 +751,15 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) textarea.form-ele
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input, textarea).form-element {
-  min-block-size: 2.25rem;
-  border-color: var(--apex-set-control);
-  border-radius: var(--apex-set-radius-sm);
-  font-size: 0.875rem;
-  color: var(--apex-set-ink);
-  background-color: var(--apex-set-surface);
   transition:
     border-color var(--apex-set-speed) ease,
     box-shadow var(--apex-set-speed) ease;
+  color: var(--apex-set-ink);
+  border-color: var(--apex-set-control);
+  border-radius: var(--apex-set-radius-sm);
+  background-color: var(--apex-set-surface);
+  font-size: 0.875rem;
+  min-block-size: 2.25rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input, textarea).form-element:hover {
@@ -773,12 +777,12 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset {
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend {
-  inline-size: auto;
   margin: 0;
   padding: 0 0.375rem;
+  color: var(--apex-set-ink);
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--apex-set-ink);
+  inline-size: auto;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend > .fieldset__legend,
@@ -800,8 +804,8 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > label {
-  grid-column: 2;
   grid-row: 1;
+  grid-column: 2;
   margin: 0;
   font-weight: 500;
 }
@@ -812,37 +816,37 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"] {
-  appearance: none;
   position: relative;
-  grid-column: 1;
-  grid-row: 1;
   flex: none;
-  inline-size: 2.25rem;
-  block-size: 1.25rem;
+  grid-row: 1;
+  grid-column: 1;
   margin: 0.0625rem 0 0;
   padding: 0;
-  border: var(--apex-admin-border-thin) solid var(--apex-set-control);
-  border-radius: var(--apex-set-pill);
-  background: var(--apex-set-surface);
-  box-shadow: none;
   cursor: pointer;
   transition:
     background-color var(--apex-set-speed) ease,
     border-color var(--apex-set-speed) ease;
+  border: var(--apex-admin-border-thin) solid var(--apex-set-control);
+  border-radius: var(--apex-set-pill);
+  background: var(--apex-set-surface);
+  box-shadow: none;
+  appearance: none;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]::before {
-  content: "";
   position: absolute;
+  content: "";
+  transition:
+    transform var(--apex-set-speed) ease,
+    background-color var(--apex-set-speed) ease;
+  border-radius: 50%;
+  background: var(--apex-set-control);
   inset-block-start: 0.1875rem;
   inset-inline-start: 0.1875rem;
   inline-size: 0.75rem;
   block-size: 0.75rem;
-  border-radius: 50%;
-  background: var(--apex-set-control);
-  transition:
-    transform var(--apex-set-speed) ease,
-    background-color var(--apex-set-speed) ease;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:hover {
@@ -855,9 +859,9 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:checked::before {
-  background: var(--apex-set-on-accent);
-  box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in srgb, var(--apex-admin-brand-navy-deep) 30%, transparent);
   transform: translateX(1rem);
+  background: var(--apex-set-on-accent);
+  box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 30%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:disabled {
@@ -884,26 +888,26 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-checkbo
    (apex-admin-settings-help.js), so long descriptions never stretch a row. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle {
   display: inline-flex;
-  gap: 0.25rem;
   align-items: center;
   justify-self: start;
-  inline-size: auto;
-  min-block-size: 0;
   margin: 0.25rem 0 0;
   padding: 0.125rem 0.5rem 0.125rem 0.375rem;
-  border: var(--apex-admin-border-thin) solid color-mix(in srgb, var(--apex-set-accent) 60%, transparent);
-  border-radius: var(--apex-set-pill);
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--apex-set-accent-text);
-  background: transparent;
-  box-shadow: none;
   cursor: pointer;
   transition:
     background-color var(--apex-set-speed) ease,
     border-color var(--apex-set-speed) ease;
+  color: var(--apex-set-accent-text);
+  border: var(--apex-admin-border-thin) solid color-mix(in sRGB, var(--apex-set-accent) 60%, transparent);
+  border-radius: var(--apex-set-pill);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  gap: 0.25rem;
+  inline-size: auto;
+  min-block-size: 0;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle .apex-icon {
@@ -942,15 +946,15 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .fieldset__wrappe
 /* APEX's color row: square, hex value, clear. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper {
   display: flex;
-  gap: 0.5rem;
   align-items: center;
-  inline-size: 100%;
-  max-inline-size: 15rem;
   padding: 0.25rem 0.5rem;
+  transition: border-color var(--apex-set-speed) ease;
   border: var(--apex-admin-border-thin) solid var(--apex-set-control);
   border-radius: var(--apex-set-radius-sm);
   background: var(--apex-set-surface);
-  transition: border-color var(--apex-set-speed) ease;
+  gap: 0.5rem;
+  inline-size: 100%;
+  max-inline-size: 15rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper:hover {
@@ -959,50 +963,50 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picke
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper input[type="color"] {
   flex: none;
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
-  min-block-size: 0;
   padding: var(--apex-admin-space-3xs);
+  cursor: pointer;
   border: var(--apex-admin-border-thin) solid var(--apex-set-control);
   border-radius: 0.375rem;
   background: none;
-  cursor: pointer;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  min-block-size: 0;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper input[type="text"] {
   flex: 1 1 auto;
-  inline-size: 100%;
-  min-inline-size: 0;
-  min-block-size: 0;
   margin: 0;
   padding: 0.25rem;
   border: 0;
+  background: none;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.8125rem;
-  background: none;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
 }
 
 /* A notice inside a section (most often "this feature is available: enable
    the module") reads as a light APEX card, not Claro's dark page banner. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide) {
   position: relative;
+  overflow: hidden;
   margin: 0;
   padding: 1rem 1.25rem 1rem 1.5rem;
+  color: var(--apex-set-ink);
   border: var(--apex-admin-border-thin) solid var(--apex-set-line);
   border-radius: var(--apex-set-radius-sm);
-  color: var(--apex-set-ink);
   background: radial-gradient(18rem 8rem at 100% 0%, var(--apex-set-glow-teal), transparent 70%), var(--apex-set-soft);
   box-shadow: none;
-  overflow: hidden;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide)::before {
   position: absolute;
+  content: "";
+  background: var(--apex-set-brand-edge);
   inset-block: 0;
   inset-inline-start: 0;
   inline-size: var(--apex-admin-border-heavy);
-  background: var(--apex-set-brand-edge);
-  content: "";
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide) :is(p, div) {
@@ -1017,18 +1021,18 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .messages p + p {
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .messages strong {
-  font-size: 0.9375rem;
   color: var(--apex-set-ink);
+  font-size: 0.9375rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .messages em.placeholder {
   padding: 0.0625rem 0.375rem;
+  color: var(--apex-set-accent-text);
   border-radius: 0.375rem;
+  background: var(--apex-set-surface);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.8125rem;
   font-style: normal;
-  color: var(--apex-set-accent-text);
-  background: var(--apex-set-surface);
 }
 
 /* ------------------------------------------------------------ Save bar */
@@ -1044,7 +1048,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
   border: var(--apex-admin-border-thin) solid var(--apex-set-line);
   border-block-start: var(--apex-admin-border-medium) solid var(--apex-set-accent);
   border-radius: var(--apex-set-radius);
-  background: color-mix(in srgb, var(--apex-set-canvas) 92%, transparent);
+  background: color-mix(in sRGB, var(--apex-set-canvas) 92%, transparent);
   backdrop-filter: blur(var(--apex-set-blur));
 }
 
@@ -1054,18 +1058,18 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
    filled gradient always sits on the deep blue to navy range (5.38:1 or
    more under white); teal is light and edges only, never a text ground. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) {
-  --apex-set-glow-blue: color-mix(in srgb, var(--apex-admin-brand-blue) 14%, transparent);
-  --apex-set-glow-teal: color-mix(in srgb, var(--apex-admin-brand-teal) 12%, transparent);
+  --apex-set-glow-blue: color-mix(in sRGB, var(--apex-admin-brand-blue) 14%, transparent);
+  --apex-set-glow-teal: color-mix(in sRGB, var(--apex-admin-brand-teal) 12%, transparent);
   --apex-set-brand-fill: linear-gradient(135deg, var(--apex-admin-brand-blue-strong), var(--apex-admin-brand-navy));
   --apex-set-brand-edge: linear-gradient(90deg, var(--apex-admin-brand-blue), var(--apex-admin-brand-teal));
-  --apex-set-lift: 0 0.75rem 1.75rem color-mix(in srgb, var(--apex-admin-brand-navy-deep) 14%, transparent);
-  --apex-set-ring: 0 0 0 4px color-mix(in srgb, var(--apex-admin-brand-blue) 22%, transparent);
+  --apex-set-lift: 0 0.75rem 1.75rem color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 14%, transparent);
+  --apex-set-ring: 0 0 0 4px color-mix(in sRGB, var(--apex-admin-brand-blue) 22%, transparent);
 }
 
 :is(.gin--dark-mode, .dark-mode) form.system-theme-settings:is(#apex-settings#apex-settings, *) {
-  --apex-set-glow-blue: color-mix(in srgb, var(--apex-admin-brand-blue) 22%, transparent);
-  --apex-set-glow-teal: color-mix(in srgb, var(--apex-admin-brand-teal) 14%, transparent);
-  --apex-set-lift: 0 0.75rem 1.75rem color-mix(in srgb, var(--apex-admin-brand-blue) 18%, transparent);
+  --apex-set-glow-blue: color-mix(in sRGB, var(--apex-admin-brand-blue) 22%, transparent);
+  --apex-set-glow-teal: color-mix(in sRGB, var(--apex-admin-brand-teal) 14%, transparent);
+  --apex-set-lift: 0 0.75rem 1.75rem color-mix(in sRGB, var(--apex-admin-brand-blue) 18%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail {
@@ -1078,43 +1082,43 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__panel {
   position: relative;
   border-block-start: 0;
-  background: radial-gradient(16rem 12rem at 0% 0%, color-mix(in srgb, var(--apex-admin-brand-teal) 22%, transparent), transparent 70%), radial-gradient(18rem 14rem at 100% 100%, color-mix(in srgb, var(--apex-admin-brand-blue) 30%, transparent), transparent 70%), linear-gradient(180deg, var(--apex-set-rail), var(--apex-set-rail-deep));
+  background: radial-gradient(16rem 12rem at 0% 0%, color-mix(in sRGB, var(--apex-admin-brand-teal) 22%, transparent), transparent 70%), radial-gradient(18rem 14rem at 100% 100%, color-mix(in sRGB, var(--apex-admin-brand-blue) 30%, transparent), transparent 70%), linear-gradient(180deg, var(--apex-set-rail), var(--apex-set-rail-deep));
   box-shadow:
     var(--apex-set-shadow),
-    0 0 2.5rem color-mix(in srgb, var(--apex-admin-brand-blue) 18%, transparent);
+    0 0 2.5rem color-mix(in sRGB, var(--apex-admin-brand-blue) 18%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__panel::before {
-  content: "";
   position: absolute;
+  content: "";
+  background: var(--apex-set-brand-edge);
   inset-block-start: 0;
   inset-inline: 0;
   block-size: var(--apex-admin-border-thick);
   border-start-start-radius: var(--apex-set-radius);
   border-start-end-radius: var(--apex-set-radius);
-  background: var(--apex-set-brand-edge);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__brand {
-  padding-block-end: 1rem;
   margin-block-end: 0.25rem;
-  border-block-end: var(--apex-admin-border-thin) solid color-mix(in srgb, var(--apex-set-rail-ink) 12%, transparent);
+  padding-block-end: 1rem;
+  border-block-end: var(--apex-admin-border-thin) solid color-mix(in sRGB, var(--apex-set-rail-ink) 12%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__brand .apex-icon {
-  filter: drop-shadow(0 0 0.5rem color-mix(in srgb, var(--apex-admin-brand-teal) 55%, transparent));
+  filter: drop-shadow(0 0 0.5rem color-mix(in sRGB, var(--apex-admin-brand-teal) 55%, transparent));
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) input.apex-nav__search:focus {
   border-color: var(--apex-admin-brand-teal);
-  box-shadow: 0 0 0 var(--apex-admin-border-thick) color-mix(in srgb, var(--apex-admin-brand-teal) 30%, transparent);
+  box-shadow: 0 0 0 var(--apex-admin-border-thick) color-mix(in sRGB, var(--apex-admin-brand-teal) 30%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link[aria-current] {
   background: var(--apex-set-brand-fill);
   box-shadow:
-    0 0.375rem 1rem color-mix(in srgb, var(--apex-admin-brand-blue) 45%, transparent),
-    inset 0 var(--apex-admin-border-thin) 0 color-mix(in srgb, var(--apex-set-rail-ink) 18%, transparent);
+    0 0.375rem 1rem color-mix(in sRGB, var(--apex-admin-brand-blue) 45%, transparent),
+    inset 0 var(--apex-admin-border-thin) 0 color-mix(in sRGB, var(--apex-set-rail-ink) 18%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link[aria-current]::before {
@@ -1123,27 +1127,27 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link[
 
 /* The section header: a lit gradient tile. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-section__tile {
-  border: 0;
   color: var(--apex-set-on-accent);
+  border: 0;
   background: var(--apex-set-brand-fill);
   box-shadow:
-    0 0.5rem 1.25rem color-mix(in srgb, var(--apex-admin-brand-blue) 40%, transparent),
-    inset 0 var(--apex-admin-border-thin) 0 color-mix(in srgb, var(--apex-set-on-accent) 25%, transparent);
+    0 0.5rem 1.25rem color-mix(in sRGB, var(--apex-admin-brand-blue) 40%, transparent),
+    inset 0 var(--apex-admin-border-thin) 0 color-mix(in sRGB, var(--apex-set-on-accent) 25%, transparent);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > [data-apex-current] .apex-section__tile {
+form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > [data-apex-current="enter"] .apex-section__tile {
   animation: apex-set-tile-in var(--apex-set-speed-enter) cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
 }
 
 @keyframes apex-set-tile-in {
   from {
-    opacity: 0;
     transform: scale(0.7) rotate(-8deg);
+    opacity: 0;
   }
 
   to {
-    opacity: 1;
     transform: none;
+    opacity: 1;
   }
 }
 
@@ -1162,12 +1166,12 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) ul.vertical-tabs_
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item.is-selected a.vertical-tabs__menu-link {
   background: var(--apex-set-brand-fill);
-  box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--apex-admin-brand-blue) 40%, transparent);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in sRGB, var(--apex-admin-brand-blue) 40%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.vertical-tabs__menu-link:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0.25rem 0.625rem color-mix(in srgb, var(--apex-admin-brand-teal) 25%, transparent);
+  box-shadow: 0 0.25rem 0.625rem color-mix(in sRGB, var(--apex-admin-brand-teal) 25%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) a.vertical-tabs__menu-link {
@@ -1182,7 +1186,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) a.vertical-tabs__
 /* Cards and groups lift and light up under the pointer. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) details.vertical-tabs__pane,
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > details[data-apex-section] > .claro-details__wrapper > .claro-details__content {
-  box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in srgb, var(--apex-admin-brand-navy-deep) 6%, transparent);
+  box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 6%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset {
@@ -1194,7 +1198,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset {
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset:hover,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset:focus-within {
-  border-color: color-mix(in srgb, var(--apex-admin-brand-blue) 45%, var(--apex-set-line));
+  border-color: color-mix(in sRGB, var(--apex-admin-brand-blue) 45%, var(--apex-set-line));
   box-shadow: var(--apex-set-lift);
 }
 
@@ -1217,14 +1221,14 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend
   block-size: 0.5rem;
   border-radius: 50%;
   background: var(--apex-set-brand-edge);
-  box-shadow: 0 0 0.375rem color-mix(in srgb, var(--apex-admin-brand-teal) 60%, transparent);
+  box-shadow: 0 0 0.375rem color-mix(in sRGB, var(--apex-admin-brand-teal) 60%, transparent);
 }
 
 /* Controls: a glowing ring on focus. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input, textarea).form-element:focus {
   border-color: var(--apex-set-accent);
-  box-shadow: var(--apex-set-ring);
   outline: none;
+  box-shadow: var(--apex-set-ring);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper:focus-within {
@@ -1242,16 +1246,16 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picke
 
 /* Switches: lit when on, the knob springs across. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]::before {
-  box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in srgb, var(--apex-admin-brand-navy-deep) 30%, transparent);
   transition:
     transform var(--apex-set-speed-spring) cubic-bezier(0.3, 1.4, 0.5, 1),
     background-color var(--apex-set-speed) ease;
+  box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 30%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:checked {
   border-color: transparent;
   background: var(--apex-set-brand-fill);
-  box-shadow: 0 0 0.75rem color-mix(in srgb, var(--apex-admin-brand-blue) 40%, transparent);
+  box-shadow: 0 0 0.75rem color-mix(in sRGB, var(--apex-admin-brand-blue) 40%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:focus-visible {
@@ -1261,35 +1265,35 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
 /* The save bar: frosted glass with a branded button. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > .form-actions {
   border-block-start: var(--apex-admin-border-thin) solid var(--apex-set-line);
-  box-shadow: 0 -0.5rem 1.5rem color-mix(in srgb, var(--apex-admin-brand-navy-deep) 8%, transparent);
+  box-shadow: 0 -0.5rem 1.5rem color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 8%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > .form-actions::before {
-  content: "";
   position: absolute;
+  content: "";
+  border-radius: var(--apex-admin-radius-xs);
+  background: var(--apex-set-brand-edge);
   inset-block-start: -1px;
   inset-inline: 1rem;
   block-size: var(--apex-admin-border-medium);
-  border-radius: var(--apex-admin-radius-xs);
-  background: var(--apex-set-brand-edge);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > .form-actions .button--primary {
-  border: 0;
-  border-radius: var(--apex-set-radius-sm);
-  color: var(--apex-set-on-accent);
-  background: var(--apex-set-brand-fill);
-  box-shadow: 0 0.375rem 1rem color-mix(in srgb, var(--apex-admin-brand-blue) 40%, transparent);
   transition:
     transform var(--apex-set-speed) ease,
     box-shadow var(--apex-set-speed) ease;
+  color: var(--apex-set-on-accent);
+  border: 0;
+  border-radius: var(--apex-set-radius-sm);
+  background: var(--apex-set-brand-fill);
+  box-shadow: 0 0.375rem 1rem color-mix(in sRGB, var(--apex-admin-brand-blue) 40%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > .form-actions .button--primary:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 0.625rem 1.5rem color-mix(in srgb, var(--apex-admin-brand-blue) 50%, transparent),
-    0 0 0 var(--apex-admin-border-thick) color-mix(in srgb, var(--apex-admin-brand-teal) 35%, transparent);
+    0 0.625rem 1.5rem color-mix(in sRGB, var(--apex-admin-brand-blue) 50%, transparent),
+    0 0 0 var(--apex-admin-border-thick) color-mix(in sRGB, var(--apex-admin-brand-teal) 35%, transparent);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail > .form-actions .button--primary:active {
@@ -1299,26 +1303,26 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--ra
 /* Secondary buttons inside sections (Manage Rules, Reset, Expand all):
    an outlined APEX button that fills softly under the pointer. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) [data-apex-section] :is(.button:not(.button--primary, .button--danger), .apex-scheme-picker__toggle-all) {
-  min-block-size: 2.25rem;
   margin: 0;
   padding: 0.375rem 0.875rem;
-  border: var(--apex-admin-border-thin) solid color-mix(in srgb, var(--apex-set-accent) 55%, var(--apex-set-line));
-  border-radius: var(--apex-set-radius-sm);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--apex-set-accent-text);
-  background: var(--apex-set-surface);
-  box-shadow: none;
   transition:
     background-color var(--apex-set-speed) ease,
     border-color var(--apex-set-speed) ease,
     transform var(--apex-set-speed) ease;
+  color: var(--apex-set-accent-text);
+  border: var(--apex-admin-border-thin) solid color-mix(in sRGB, var(--apex-set-accent) 55%, var(--apex-set-line));
+  border-radius: var(--apex-set-radius-sm);
+  background: var(--apex-set-surface);
+  box-shadow: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  min-block-size: 2.25rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) [data-apex-section] :is(.button:not(.button--primary, .button--danger), .apex-scheme-picker__toggle-all):hover {
+  transform: translateY(-1px);
   border-color: var(--apex-set-accent);
   background: var(--apex-set-soft);
-  transform: translateY(-1px);
 }
 
 /* The scheme picker: rounded list, quiet category rows, cards that lift
@@ -1335,11 +1339,11 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-picker__group-summary {
   padding: 0.625rem 1rem;
-  color: var(--apex-set-ink);
-  background: var(--apex-set-sunk);
   transition:
     background-color var(--apex-set-speed) ease,
     color var(--apex-set-speed) ease;
+  color: var(--apex-set-ink);
+  background: var(--apex-set-sunk);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-picker__group-summary:hover {
@@ -1349,39 +1353,39 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
 
 /* An open group also says so without color (forced colors drop the fill). */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-picker__group[open] > .apex-scheme-picker__group-summary {
-  font-weight: 700;
   color: var(--apex-set-accent-text);
   background: var(--apex-set-soft);
+  font-weight: 700;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-picker__search-input {
-  border-color: var(--apex-set-control);
   color: var(--apex-set-ink);
+  border-color: var(--apex-set-control);
   background-color: var(--apex-set-surface);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-picker__row {
-  color: var(--apex-set-ink);
   padding: 0.625rem 0.75rem;
-  border: var(--apex-admin-border-thin) solid transparent;
-  border-radius: var(--apex-set-radius-sm);
   transition:
     transform var(--apex-set-speed) ease,
     box-shadow var(--apex-set-speed) ease,
     border-color var(--apex-set-speed) ease;
+  color: var(--apex-set-ink);
+  border: var(--apex-admin-border-thin) solid transparent;
+  border-radius: var(--apex-set-radius-sm);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-picker__row:hover {
+  transform: translateY(-2px);
   border-color: var(--apex-set-line);
   background-color: var(--apex-set-surface);
   box-shadow: var(--apex-set-lift);
-  transform: translateY(-2px);
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-picker__row:has(.apex-scheme-picker__radio-input:checked) {
   border-color: var(--apex-set-accent);
   background-color: var(--apex-set-soft);
-  box-shadow: 0 0 0 var(--apex-admin-border-thick) color-mix(in srgb, var(--apex-admin-brand-teal) 30%, transparent);
+  box-shadow: 0 0 0 var(--apex-admin-border-thick) color-mix(in sRGB, var(--apex-admin-brand-teal) 30%, transparent);
 }
 
 /* --------------------------------------------------------- Wide screens */
@@ -1423,9 +1427,9 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
   /* The logo and the search stay put; the links scroll under the search. */
   form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__panel {
     display: flex;
+    overflow: hidden;
     flex-direction: column;
     max-block-size: calc(var(--apex-set-shell-height) - 2 * var(--apex-set-gap));
-    overflow: hidden;
   }
 
   form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__brand {
@@ -1434,12 +1438,12 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
   }
 
   form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__body {
-    flex: 1 1 auto;
-    min-block-size: 0;
-    margin-block-start: 0.625rem;
     /* Its own vertical scroll only: a sideways scrollbar would change its
        height, and a scroll that reaches the end stays in the rail. */
     overflow: hidden auto;
+    flex: 1 1 auto;
+    margin-block-start: 0.625rem;
+    min-block-size: 0;
     overscroll-behavior: contain;
     scroll-padding-block-start: 3.5rem;
     scrollbar-color: var(--apex-set-rail-muted) transparent;
@@ -1492,6 +1496,19 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
   }
 }
 
+/* -------------------------------------------------------- Scripting off */
+/* Scripting off: the rail links load the page, so they must be in reach on
+   narrow screens, and the two controls that need the script are not shown. */
+@media (scripting: none) {
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav:not(.apex-nav--open) .apex-nav__body {
+    display: block;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.apex-nav__toggle, .apex-nav__searchbox) {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------- Required media */
 @media (prefers-reduced-motion: reduce) {
   form.system-theme-settings:is(#apex-settings#apex-settings, *) *,
@@ -1514,7 +1531,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
 
   form.system-theme-settings:is(#apex-settings#apex-settings, *) a.apex-nav__link[aria-current],
   form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__menu-item.is-selected a.vertical-tabs__menu-link {
-    outline: var(--apex-admin-border-medium) solid currentcolor;
+    outline: var(--apex-admin-border-medium) solid currentColor;
     outline-offset: -4px;
   }
 }
