@@ -99,7 +99,37 @@ PHPSTAN_VERSION="$($PHP_CMD "$PHPSTAN" --version 2>/dev/null | grep -oE 'Tool [0
 if [ -n "$PHP_FILES" ] && [ "$PHPSTAN_VERSION" != "2" ]; then
   fail "phpstan: $PHPSTAN is major '${PHPSTAN_VERSION:-unknown}', CI runs 2.x; set git config apex.phpstan to a PHPStan 2 binary that can load apex.drupalRoot"
 elif [ -n "$PHP_FILES" ]; then
-  if (cd "$DRUPAL_ROOT" && $PHP_CMD "$PHPSTAN" analyse -c "$REPO/phpstan.neon" --no-progress --autoload-file="$DRUPAL_ROOT/vendor/autoload.php" $(echo "$PHP_FILES" | sed "s#^#$REPO/#")) > "$LOG_DIR/phpstan.txt" 2>&1; then
+  # CI runs the newest core. On an older local core, declare the newer core
+  # class the code already supports, or PHPStan calls it unknown here only.
+  STAN_CONFIG="$REPO/phpstan.neon"
+  if [ ! -f "$DRUPAL_ROOT/web/core/modules/file/src/Upload/ManagedFileElementHelper.php" ]; then
+    cat > "$LOG_DIR/newer-core.php" <<'STUB'
+<?php
+
+namespace Drupal\file\Upload;
+
+use Drupal\Core\File\FileExists;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\file\FileInterface;
+
+class ManagedFileElementHelper {
+
+  /**
+   * @param array<array-key, mixed> $element
+   *
+   * @return array<array-key, mixed>|\Drupal\file\FileInterface|false|null
+   */
+  public function saveFileUploads(array $element, FormStateInterface $formState, ?int $delta = NULL, FileExists $fileExists = FileExists::Rename): array|FileInterface|null|false {
+    return NULL;
+  }
+
+}
+STUB
+    STAN_CONFIG="$LOG_DIR/phpstan.neon"
+    printf 'includes:\n  - %s\nparameters:\n  scanFiles:\n    - %s\n' "$REPO/phpstan.neon" "$LOG_DIR/newer-core.php" > "$STAN_CONFIG"
+    note "phpstan: local core has no ManagedFileElementHelper (11.5); using its declaration"
+  fi
+  if (cd "$DRUPAL_ROOT" && $PHP_CMD "$PHPSTAN" analyse -c "$STAN_CONFIG" --no-progress --autoload-file="$DRUPAL_ROOT/vendor/autoload.php" $(echo "$PHP_FILES" | sed "s#^#$REPO/#")) > "$LOG_DIR/phpstan.txt" 2>&1; then
     note "phpstan (phpstan.neon): clean"
   else
     fail "phpstan (phpstan.neon): $LOG_DIR/phpstan.txt"; cat "$LOG_DIR/phpstan.txt" >&2
