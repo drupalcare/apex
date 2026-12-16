@@ -489,7 +489,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
 
     $tab['share__float_breakpoint_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Mobile Breakpoint (px)'),
+      '#title' => $this->t('Mobile Breakpoint'),
       '#description' => $this->t('Below this viewport width, float left/right positions switch to bottom bar layout.'),
       '#default_value' => $this->setting('share__float_breakpoint_value', $themeName) ?? ApexShareDefaults::FLOAT_BREAKPOINT_VALUE,
       '#step' => 1,

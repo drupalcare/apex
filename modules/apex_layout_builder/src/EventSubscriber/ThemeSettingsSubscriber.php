@@ -85,6 +85,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         '#description' => $this->t('APEX Layout Builder only: default viewport width (px) below which @col section grids stack to a single column. This does not control per-region collapse breakpoints (configure those under each region tab). Each Layout Builder section can override this in its section settings.', [
           '@col' => $colLabel,
         ]),
+        '#field_suffix' => 'px',
         '#default_value' => (int) $breakpoint,
         '#min' => ApexLayoutBuilderDefaults::BREAKPOINT_MIN,
         '#max' => ApexLayoutBuilderDefaults::BREAKPOINT_MAX,

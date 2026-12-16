@@ -10,9 +10,11 @@ use Drupal\apex\Event\ApexThemeSettingsEvents;
 use Drupal\apex\Event\ThemeSettingsFormEvent;
 use Drupal\apex_theme_settings\Service\Settings\AccordionIconRegistry;
 use Drupal\apex_theme_settings\Service\Settings\ThemeSettingsBuilderInterface;
-use Drupal\Core\Render\Markup;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Render\Element;
+use Drupal\Core\Render\ElementInfoManagerInterface;
+use Drupal\Core\Render\Markup;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -40,12 +42,15 @@ final class ApexThemeSettingsFormAlterHooks {
    *   The event dispatcher service.
    * @param \Drupal\apex\Service\Feature\FeatureFormOrderResolverInterface $formOrderResolver
    *   Resolves provider order for form section weights.
+   * @param \Drupal\Core\Render\ElementInfoManagerInterface $elementInfo
+   *   Supplies the default callbacks a settings tab keeps.
    */
   public function __construct(
     private readonly ThemeSettingsBuilderInterface $builder,
     private readonly ThemeDetectionServiceInterface $themeDetection,
     private readonly EventDispatcherInterface $eventDispatcher,
     private readonly FeatureFormOrderResolverInterface $formOrderResolver,
+    private readonly ElementInfoManagerInterface $elementInfo,
   ) {}
 
   /**
@@ -164,13 +169,14 @@ final class ApexThemeSettingsFormAlterHooks {
    *   The theme settings form.
    */
   private function prepareSections(array &$form): void {
-    $mark = static function (array &$section, string $key): void {
+    $mark = function (array &$section, string $key): void {
       if (($section['#type'] ?? '') !== 'details') {
         return;
       }
       $section['#open'] = TRUE;
       $section['#attributes']['data-apex-section'] = $key;
       $section['#attributes']['data-apex-group'] = AccordionIconRegistry::groupOf($key);
+      $this->layOutFields($section);
     };
 
     if (is_array($form['apex_settings'] ?? NULL)) {
@@ -202,6 +208,32 @@ final class ApexThemeSettingsFormAlterHooks {
     ];
     // Last, on the finished form: validation errors decide the open section.
     $form['#pre_render'][] = 'apex_theme_settings.settings_rail:preRender';
+  }
+
+  /**
+   * Hands a section's tabs, or a section without tabs, to FieldLayout.
+   *
+   * An element that names its own #pre_render loses its type's defaults, so
+   * they are named too. They include the one that moves a tab to its place.
+   *
+   * @param array<array-key, mixed> $section
+   *   The section.
+   */
+  private function layOutFields(array &$section): void {
+    $callbacks = [
+      ...(array) $this->elementInfo->getInfoProperty('details', '#pre_render', []),
+      'apex_theme_settings.field_layout:preRender',
+    ];
+    $hasTabs = FALSE;
+    foreach (Element::children($section) as $key) {
+      if (is_array($section[$key]) && ($section[$key]['#type'] ?? '') === 'details') {
+        $section[$key]['#pre_render'] = $callbacks;
+        $hasTabs = TRUE;
+      }
+    }
+    if (!$hasTabs) {
+      $section['#pre_render'] = $callbacks;
+    }
   }
 
 }

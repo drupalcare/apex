@@ -751,7 +751,7 @@ final class PreloaderSettingsFormTest extends ApexThemeBrowserTestBase {
     ], 'Save configuration');
 
     $this->assertSession()->pageTextContains(
-      'Font size (px) must be lower than or equal to 124.',
+      'Font size must be lower than or equal to 124.',
     );
     self::assertNotSame(
       500,

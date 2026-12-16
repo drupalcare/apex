@@ -78,7 +78,7 @@ final class RegionBackgroundsSettingsFormTest extends ApexThemeBrowserTestBase {
    * Asserted causally: `hero` has no default block, so none of its twelve
    * controls is on the page; place one and all twelve appear.
    */
-  public function testABackgroundsTabAppearsWithItsRegionsFirstBlock(): void {
+  public function testBackgroundsTabAppearsWithItsRegionsFirstBlock(): void {
     $this->loginAsThemeAdmin();
     $assert = $this->assertSession();
     $assert->statusCodeEquals(200);
@@ -101,7 +101,7 @@ final class RegionBackgroundsSettingsFormTest extends ApexThemeBrowserTestBase {
    * The property list is read from the schema hook, so a setting added there
    * without a form control fails here.
    */
-  public function testEveryDeclaredPropertyHasAControl(): void {
+  public function testEveryDeclaredPropertyHasControl(): void {
     $this->loginAsThemeAdmin();
 
     $properties = $this->declaredProperties();
@@ -134,7 +134,7 @@ final class RegionBackgroundsSettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * A submitted color and opacity reach config under the flat keys.
    */
-  public function testSubmittingAColorStoresTheFlatKeys(): void {
+  public function testSubmittingColorStoresTheFlatKeys(): void {
     $this->loginAsThemeAdmin();
 
     $this->submitForm([
@@ -171,7 +171,7 @@ final class RegionBackgroundsSettingsFormTest extends ApexThemeBrowserTestBase {
     $this->submitForm([$key => 999], 'Save configuration');
 
     $this->assertSession()->statusCodeEquals(200);
-    $this->assertSession()->pageTextContains('Opacity (%)');
+    $this->assertSession()->pageTextContains('Opacity');
     $this->assertNull(
       $this->storedSetting($key),
       'A value above #max was stored despite failing validation.',
@@ -305,7 +305,7 @@ final class RegionBackgroundsSettingsFormTest extends ApexThemeBrowserTestBase {
    * Both derive from the stored URI through conditional rendering rather than
    * `#states`, so a non-JS request is enough.
    */
-  public function testTheRemoveControlAppearsOnlyWithAStoredImage(): void {
+  public function testTheRemoveControlAppearsOnlyWithStoredImage(): void {
     $uriKey = $this->settingKey(self::SERVED_REGION, 'image_file_uri');
     $removeKey = $uriKey . '_remove';
 
@@ -332,7 +332,7 @@ final class RegionBackgroundsSettingsFormTest extends ApexThemeBrowserTestBase {
    * from declared elements' `#parents` (FormBuilder.php:1381-1384), so a POST
    * key with no element cannot reach {theme}.settings.
    */
-  public function testTheStoredUriIsNeverRenderedAsAField(): void {
+  public function testTheStoredUriIsNeverRenderedAsField(): void {
     $uriKey = $this->settingKey(self::SERVED_REGION, 'image_file_uri');
 
     $this->setBackgroundSettings([

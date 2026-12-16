@@ -265,7 +265,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       $location->addField($form, $breakpointKey, [
         '#type' => 'number',
         '#title' => $this->t('Collapse breakpoint (@region)', ['@region' => ucfirst($region)]),
-        '#description' => $this->t('Grid columns collapse to single column below this width (px).'),
+        '#description' => $this->t('Grid columns collapse to single column below this width.'),
+        '#field_suffix' => 'px',
         '#default_value' => (int) ($this->themeSetting($breakpointKey, $themeName) ?? $breakpointDefaults[$region]),
         '#min' => LayoutCssGeneratorInterface::MIN_BREAKPOINT,
         '#max' => LayoutCssGeneratorInterface::MAX_BREAKPOINT,
@@ -439,7 +440,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     $location->addField($form, 'layout__header_collapse_breakpoint', [
       '#type' => 'number',
       '#title' => $this->t('Header collapse breakpoint'),
-      '#description' => $this->t('The Default + Center and Default + Stacked header layouts collapse below this width (px).'),
+      '#description' => $this->t('The Default + Center and Default + Stacked header layouts collapse below this width.'),
+      '#field_suffix' => 'px',
       '#default_value' => (int) ($this->themeSetting('layout__header_collapse_breakpoint', $themeName) ?? LayoutCssGeneratorInterface::DEFAULT_BREAKPOINTS['header']),
       '#min' => LayoutCssGeneratorInterface::MIN_BREAKPOINT,
       '#max' => LayoutCssGeneratorInterface::MAX_BREAKPOINT,

@@ -119,6 +119,8 @@ admin-settings:
     js/admin/apex-admin-settings-help.js: {}
   dependencies:
     - core/drupal
+    # apex-admin-settings-help.js says which fields a change shows or hides.
+    - core/drupal.announce
     - core/drupalSettings
     - core/once
     - core/drupal.form

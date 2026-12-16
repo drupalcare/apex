@@ -198,12 +198,14 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $posElement['margin_row']['back_to_top__margin_horizontal_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Margin from side (px)'),
+      '#title' => $this->t('Margin from side'),
+      '#field_suffix' => 'px',
       '#default_value' => $getBounded('back_to_top__margin_horizontal_value', BackToTopDefaults::MARGIN_HORIZONTAL),
     ] + $this->boundsFor('back_to_top__margin_horizontal_value');
     $posElement['margin_row']['back_to_top__margin_vertical_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Margin from bottom (px)'),
+      '#title' => $this->t('Margin from bottom'),
+      '#field_suffix' => 'px',
       '#default_value' => $getBounded('back_to_top__margin_vertical_value', BackToTopDefaults::MARGIN_VERTICAL),
     ] + $this->boundsFor('back_to_top__margin_vertical_value');
 
@@ -252,12 +254,14 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $appElement['button_fieldset']['size_row']['back_to_top__button_size_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Button size (px)'),
+      '#title' => $this->t('Button size'),
+      '#field_suffix' => 'px',
       '#default_value' => $getBounded('back_to_top__button_size_value', BackToTopDefaults::BUTTON_SIZE),
     ] + $this->boundsFor('back_to_top__button_size_value');
     $appElement['button_fieldset']['size_row']['back_to_top__border_size_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Border size (px)'),
+      '#title' => $this->t('Border size'),
+      '#field_suffix' => 'px',
       '#default_value' => $getBounded('back_to_top__border_size_value', BackToTopDefaults::BORDER_SIZE),
     ] + $this->boundsFor('back_to_top__border_size_value');
 
@@ -288,7 +292,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $appElement['icon_fieldset']['icon_row']['back_to_top__icon_size_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Icon size (px)'),
+      '#title' => $this->t('Icon size'),
+      '#field_suffix' => 'px',
       '#default_value' => $getBounded('back_to_top__icon_size_value', BackToTopDefaults::ICON_SIZE),
     ] + $this->boundsFor('back_to_top__icon_size_value');
 
@@ -306,7 +311,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $appElement['progress_fieldset']['back_to_top__progress_size_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Progress stroke size (px)'),
+      '#title' => $this->t('Progress stroke size'),
+      '#field_suffix' => 'px',
       '#default_value' => $getBounded('back_to_top__progress_size_value', BackToTopDefaults::PROGRESS_SIZE),
     ] + $this->boundsFor('back_to_top__progress_size_value');
 
@@ -325,7 +331,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     $thresholdBounds = BackToTopDefaults::bounds('back_to_top__scroll_threshold_value');
     $behElement['scroll_row']['back_to_top__scroll_duration_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Scroll duration (ms)'),
+      '#title' => $this->t('Scroll duration'),
+      '#field_suffix' => 'ms',
       // The range is interpolated so it cannot drift from BOUNDS.
       '#description' => $this->t('Duration of smooth scroll to top (@min–@max).', [
         '@min' => $durationBounds['min'],
@@ -335,7 +342,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ] + $this->boundsFor('back_to_top__scroll_duration_value');
     $behElement['scroll_row']['back_to_top__scroll_threshold_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Scroll threshold (px)'),
+      '#title' => $this->t('Scroll threshold'),
+      '#field_suffix' => 'px',
       '#description' => $this->t('Distance from top before the button appears (@min–@max).', [
         '@min' => $thresholdBounds['min'],
         '@max' => $thresholdBounds['max'],
@@ -346,7 +354,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // Hide below viewport — alone (narrow).
     $behElement['back_to_top__hide_below_width_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Hide below viewport width (px)'),
+      '#title' => $this->t('Hide below viewport width'),
+      '#field_suffix' => 'px',
       '#description' => $this->t('0 = show on all sizes. Pixel value (e.g. 768) hides the button when viewport is that width or smaller.'),
       '#default_value' => $getInt('back_to_top__hide_below_width_value', BackToTopDefaults::HIDE_BELOW_WIDTH),
       '#min' => 0,

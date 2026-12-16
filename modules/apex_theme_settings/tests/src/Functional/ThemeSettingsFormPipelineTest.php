@@ -141,6 +141,12 @@ final class ThemeSettingsFormPipelineTest extends ApexThemeBrowserTestBase {
     // frame needs no script; the address names the section to open.
     $assert->elementExists('css', 'nav.apex-nav a.apex-nav__link[data-apex-target="global"]');
     $assert->elementsCount('css', '[data-apex-current]', 1);
+
+    // FieldLayout ran: the favicon fields sit in the group of their switch,
+    // and no wrapper of ours can be mistaken for a field by core's states.js.
+    $assert->elementExists('css', 'details[data-apex-section="favicon"] .apex-admin-dep input[name="favicon_path"]');
+    $assert->elementNotExists('css', '.apex-admin-dep.js-form-wrapper, .apex-admin-cap.js-form-wrapper');
+
     $this->drupalGet(self::APEX_SETTINGS_PATH, ['query' => ['section' => 'logo']]);
     $assert->elementsCount('css', '[data-apex-current]', 1);
     $assert->elementExists('css', 'details[data-apex-section="logo"][data-apex-current]');

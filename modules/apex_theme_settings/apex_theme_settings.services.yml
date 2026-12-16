@@ -56,6 +56,12 @@ services:
     calls:
       - [setStringTranslation, ['@string_translation']]
 
+  # Called by name as a #pre_render callback on each settings tab.
+  apex_theme_settings.field_layout:
+    class: Drupal\apex_theme_settings\Render\FieldLayout
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+
   apex_theme_settings.ownership_validator:
     class: Drupal\apex_theme_settings\Service\Settings\SettingsOwnershipValidator
     arguments:

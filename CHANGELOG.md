@@ -92,9 +92,12 @@ and this project adheres to
 - **Theme settings page redesign (admin CSS and JS).** The settings form now
   wins over Gin's own styles through one specificity prefix, so switches,
   fields and the section rail render as designed under Gin. Field and group
-  help text starts folded behind a small "More info" button
+  help text starts folded behind a round "i" button beside its label
   (`apex-admin-settings-help.js`, `aria-expanded`/`aria-controls`; the text
-  keeps its id, so `aria-describedby` still reads it). Every new value is a
+  keeps its id, so `aria-describedby` still reads it). Fields share one grid,
+  three columns or two as the fields of that panel fill best, every number
+  with a unit shows it inside its box, and a change
+  that shows or hides settings is announced to screen readers. Every new value is a
   token (`apex-admin-tokens.css`); the switch knob and an open scheme group
   show their state without relying on color alone.
 - `CoreTemplateHooksAreThemeGuardedTest` now also scans `page_attachments`,

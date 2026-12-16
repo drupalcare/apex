@@ -258,7 +258,8 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
       );
     $element['bg_color_wrapper']['color_row_1'][$key('color_opacity')] = $this->bounded([
       '#type' => 'number',
-      '#title' => $this->t('Opacity (%)'),
+      '#title' => $this->t('Opacity'),
+      '#field_suffix' => '%',
       '#default_value' => $this->intSetting(
         $key('color_opacity'),
         $themeName,
@@ -292,7 +293,8 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
     $element['bg_color_wrapper']['color_row_2'][$key('gradient_opacity_2')]
       = $this->bounded([
         '#type' => 'number',
-        '#title' => $this->t('Opacity (%)'),
+        '#title' => $this->t('Opacity'),
+        '#field_suffix' => '%',
         '#default_value' => $this->intSetting(
           $key('gradient_opacity_2'),
           $themeName,
@@ -302,7 +304,8 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
       ], $key('gradient_opacity_2'), TRUE);
     $element['bg_color_wrapper']['color_row_2'][$key('gradient_angle')] = $this->bounded([
       '#type' => 'number',
-      '#title' => $this->t('Angle (degrees)'),
+      '#title' => $this->t('Angle'),
+      '#field_suffix' => '°',
       '#default_value' => $this->intSetting(
         $key('gradient_angle'),
         $themeName,
@@ -408,8 +411,7 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
       // a server without an equivalent rule it is a deployment concern.
       'FileIsImage' => [],
       'FileImageDimensions' => [
-        'maxDimensions' => self::MAX_IMAGE_DIMENSION
-          . 'x' . self::MAX_IMAGE_DIMENSION,
+        'maxDimensions' => self::MAX_IMAGE_DIMENSION . 'x' . self::MAX_IMAGE_DIMENSION,
       ],
     ];
     // Core 11.5 moved this to the ManagedFileElementHelper service and
@@ -608,7 +610,8 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
     ];
     $wrapper['image_row_2'][$key('image_position_x')] = $this->bounded([
       '#type' => 'number',
-      '#title' => $this->t('Position X (%)'),
+      '#title' => $this->t('Position X'),
+      '#field_suffix' => '%',
       '#default_value' => $this->intSetting(
         $key('image_position_x'),
         $themeName,
@@ -618,7 +621,8 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
     ], $key('image_position_x'), TRUE);
     $wrapper['image_row_2'][$key('image_position_y')] = $this->bounded([
       '#type' => 'number',
-      '#title' => $this->t('Position Y (%)'),
+      '#title' => $this->t('Position Y'),
+      '#field_suffix' => '%',
       '#default_value' => $this->intSetting(
         $key('image_position_y'),
         $themeName,

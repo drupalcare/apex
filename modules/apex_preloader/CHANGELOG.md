@@ -48,6 +48,9 @@ Initial public alpha. Tagged for v1.0 production-readiness gate (Phase 0 of the 
 
 ### Added
 
+- **Preloader tabs say why they are empty.** While the preloader is off, the
+  Appearance, Colors, Timing and Message tabs show "The preloader is off." and
+  a link to the switch.
 - Module shipped as part of the APEX v1.0 alpha. Feature set, services, and integration points captured in the module's `README.md`.
 
 ### Notes

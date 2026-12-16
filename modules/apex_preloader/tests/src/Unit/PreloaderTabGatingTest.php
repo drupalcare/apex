@@ -214,7 +214,7 @@ final class PreloaderTabGatingTest extends TestCase {
     $ungated = [];
     foreach (self::PRELOADER_PANES as $pane) {
       foreach ($this->children($section, $pane) as $key => $child) {
-        if ($key === 'preloader__on') {
+        if ($key === 'preloader__on' || str_ends_with($key, '_off_note')) {
           continue;
         }
         $checked++;
@@ -233,6 +233,29 @@ final class PreloaderTabGatingTest extends TestCase {
       'These settings stay visible with the preloader switched off: %s',
       implode(', ', $ungated),
     ));
+  }
+
+  /**
+   * Each tab the switch empties says why, and links to the switch.
+   */
+  public function testEmptiedTabsExplainThemselves(): void {
+    $section = $this->section();
+    $switch = $this->children($section, ApexFormLocation::PRELOADER_BEHAVIOR)['preloader__on'];
+
+    foreach (array_slice(self::PRELOADER_PANES, 1) as $pane) {
+      $notes = array_filter(
+        $this->children($section, $pane),
+        static fn (string $key): bool => str_ends_with($key, '_off_note'),
+        ARRAY_FILTER_USE_KEY,
+      );
+      $this->assertCount(1, $notes, (string) $pane->getTab());
+      $note = reset($notes);
+      $this->assertSame(
+        ['visible' => [':input[name="preloader__on"]' => ['checked' => FALSE]]],
+        $note['#states'],
+      );
+      $this->assertSame($switch['#id'], $note['link']['#url']->getOption('fragment'));
+    }
   }
 
   /**

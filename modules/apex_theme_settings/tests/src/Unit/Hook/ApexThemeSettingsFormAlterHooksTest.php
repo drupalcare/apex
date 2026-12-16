@@ -12,6 +12,7 @@ use Drupal\apex\Service\ThemeDetectionServiceInterface;
 use Drupal\apex_theme_settings\Hook\ApexThemeSettingsFormAlterHooks;
 use Drupal\apex_theme_settings\Service\Settings\ThemeSettingsBuilderInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\ElementInfoManagerInterface;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -72,7 +73,11 @@ final class ApexThemeSettingsFormAlterHooksTest extends UnitTestCase {
        * {@inheritdoc}
        */
       public function buildForm(array &$form, FormStateInterface $form_state, string $themeName): array {
-        $form['apex_settings'] = ['global' => [], 'hero' => [], 'unplanned_key' => []];
+        $form['apex_settings'] = [
+          'global' => ['#type' => 'details', 'tab' => ['#type' => 'details']],
+          'hero' => ['#type' => 'details'],
+          'unplanned_key' => [],
+        ];
         return $form;
       }
 
@@ -128,6 +133,12 @@ final class ApexThemeSettingsFormAlterHooksTest extends UnitTestCase {
       $form['#submit'],
     );
     $this->assertSame(['apex_theme_settings/admin-form'], $form['#attached']['library']);
+
+    // Each tab, or a section without tabs, keeps its type's own callbacks.
+    $callbacks = ['core_callback', 'apex_theme_settings.field_layout:preRender'];
+    $this->assertSame($callbacks, $form['apex_settings']['global']['tab']['#pre_render']);
+    $this->assertArrayNotHasKey('#pre_render', $form['apex_settings']['global']);
+    $this->assertSame($callbacks, $form['apex_settings']['hero']['#pre_render']);
   }
 
   /**
@@ -155,7 +166,10 @@ final class ApexThemeSettingsFormAlterHooksTest extends UnitTestCase {
     $resolver = $this->createStub(FeatureFormOrderResolverInterface::class);
     $resolver->method('resolveFormOrder')->willReturn($providers);
 
-    return new ApexThemeSettingsFormAlterHooks($builder, $detection, $dispatcher, $resolver);
+    $elementInfo = $this->createStub(ElementInfoManagerInterface::class);
+    $elementInfo->method('getInfoProperty')->willReturn(['core_callback']);
+
+    return new ApexThemeSettingsFormAlterHooks($builder, $detection, $dispatcher, $resolver, $elementInfo);
   }
 
   /**

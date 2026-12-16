@@ -12,6 +12,12 @@ _Pre-release alpha. Nineteen runtime commits landed between the alpha tag and
 
 ### Changed
 
+- **Settings that depend on another setting now say so.** Directly under that
+  setting they sit in one group with a line down the side; further away they
+  carry a caption such as "Shown when Auto mode is off". Each
+  panel picks two or three columns from the fields it holds, and a switch
+  stays with the fields it shows (`FieldLayout`).
+  Display only: field names, order and saved values are unchanged.
 - **The settings page no longer rearranges itself.** The server now prints
   the left menu and opens one section (`SettingsRail`), where a script used to
   rearrange the visible page. The open section is in the address

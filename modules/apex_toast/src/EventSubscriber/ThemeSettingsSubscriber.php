@@ -138,7 +138,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $toastElement['delay_max_row']['toast__delay_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Auto-dismiss delay (ms)'),
+      '#title' => $this->t('Auto-dismiss delay'),
+      '#field_suffix' => 'ms',
       '#description' => $this->t('Time in milliseconds before toast auto-closes. Set to 0 for manual close only.'),
       '#default_value' => $this->setting('toast__delay_value', $themeName) ?? ApexToastDefaults::DELAY,
       '#min' => ApexToastDefaults::DELAY_RANGE['min'],

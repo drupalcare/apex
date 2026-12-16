@@ -17,6 +17,7 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslationInterface;
+use Drupal\Core\Url;
 use Drupal\filter\FilterFormatInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -222,6 +223,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // changes.
     $behElement['preloader__on'] = [
       '#type' => 'checkbox',
+      // Core would derive the same id; stated because offNote() links to it.
+      '#id' => ApexFormLocation::fieldNameToId('preloader__on'),
       '#title' => $this->t('Activate Preloader'),
       '#description' => $this->t('Shows a full-screen overlay while the next page loads. Turning this off and saving discards every preloader setting below and restores the defaults.'),
       '#default_value' => (bool) (
@@ -242,7 +245,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $behElement['viewport_fieldset']['preloader__hide_below_width_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Hide below viewport width (px)'),
+      '#title' => $this->t('Hide below viewport width'),
+      '#field_suffix' => 'px',
       '#description' => $this->t('0 = show on all sizes. Pixel value (e.g. 768) hides preloader when viewport is that width or smaller.'),
       '#default_value' => $getInt('preloader__hide_below_width_value', PreloaderDefaults::HIDE_BELOW_WIDTH),
       '#min' => 0,
@@ -354,7 +358,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $appElement['apex_preloader_text_row']['preloader__text_font_size_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Font size (px)'),
+      '#title' => $this->t('Font size'),
+      '#field_suffix' => 'px',
       '#default_value' => $getInt('preloader__text_font_size_value', PreloaderDefaults::TEXT_FONT_SIZE),
       '#min' => 1,
       '#max' => 124,
@@ -410,21 +415,24 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $appElement['apex_preloader_logo_dimensions']['preloader__logo_width_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Logo width (px)'),
+      '#title' => $this->t('Logo width'),
+      '#field_suffix' => 'px',
       '#default_value' => $getInt('preloader__logo_width_value', PreloaderDefaults::LOGO_WIDTH),
       '#min' => 1,
       '#max' => 512,
     ];
     $appElement['apex_preloader_logo_dimensions']['preloader__logo_height_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Logo height (px)'),
+      '#title' => $this->t('Logo height'),
+      '#field_suffix' => 'px',
       '#default_value' => $getInt('preloader__logo_height_value', PreloaderDefaults::LOGO_HEIGHT),
       '#min' => 1,
       '#max' => 512,
     ];
     $appElement['apex_preloader_logo_dimensions']['preloader__logo_opacity_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Logo opacity (%)'),
+      '#title' => $this->t('Logo opacity'),
+      '#field_suffix' => '%',
       '#default_value' => $getInt('preloader__logo_opacity_value', PreloaderDefaults::LOGO_OPACITY),
       '#min' => 0,
       '#max' => 100,
@@ -571,7 +579,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // Background opacity — alone (narrow).
     $bgElement['preloader__background_opacity_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Background opacity (%)'),
+      '#title' => $this->t('Background opacity'),
+      '#field_suffix' => '%',
       '#default_value' => $getInt('preloader__background_opacity_value', PreloaderDefaults::BACKGROUND_OPACITY),
       '#min' => 0,
       '#max' => 100,
@@ -611,7 +620,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $timElement['display_time_row']['preloader__min_display_time_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Minimum display time (ms)'),
+      '#title' => $this->t('Minimum display time'),
+      '#field_suffix' => 'ms',
       '#description' => $this->t('Preloader stays visible at least this long after page load (0–10000).'),
       '#default_value' => $getInt('preloader__min_display_time_value', PreloaderDefaults::MIN_DISPLAY_TIME),
       '#min' => 0,
@@ -619,7 +629,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     ];
     $timElement['display_time_row']['preloader__max_display_time_value'] = [
       '#type' => 'number',
-      '#title' => $this->t('Maximum display time (ms)'),
+      '#title' => $this->t('Maximum display time'),
+      '#field_suffix' => 'ms',
       '#description' => $this->t('Preloader is force-hidden after this time if load has not fired (500–60000).'),
       '#default_value' => $getInt('preloader__max_display_time_value', PreloaderDefaults::MAX_DISPLAY_TIME),
       '#min' => 500,
@@ -708,6 +719,10 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // Covers every tab this subscriber populates. Lower-priority subscribers
     // that add fields to the gated panes would arrive ungated; none do.
     self::gatePreloaderTabs($form);
+    // After the gate, which would hide these with the fields.
+    foreach ([$locAppearance, $locBackground, $locTiming, $locProgressMessage] as $tab) {
+      $tab->addField($form, 'apex_preloader_' . $tab->getTab() . '_off_note', $this->offNote());
+    }
     $event->setForm($form);
   }
 
@@ -844,6 +859,44 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       return PreloaderDefaults::LOGO_USE_DEFAULT;
     }
     return (bool) $v;
+  }
+
+  /**
+   * Builds the message a tab shows while the preloader is off.
+   *
+   * Every field of these tabs is hidden then, so without it the tab is empty
+   * and gives no reason. The link's target sits in another tab: core opens
+   * the tab that holds a linked element (core/misc/vertical-tabs.js).
+   *
+   * @return array<string, mixed>
+   *   The message element.
+   */
+  private function offNote(): array {
+    return [
+      '#type' => 'container',
+      '#weight' => -1000,
+      '#attributes' => ['class' => ['apex-admin-tab-note']],
+      '#states' => [
+        'visible' => [
+          ':input[name="preloader__on"]' => ['checked' => FALSE],
+        ],
+      ],
+      'heading' => [
+        '#type' => 'html_tag',
+        '#tag' => 'strong',
+        '#value' => $this->t('The preloader is off.'),
+      ],
+      'body' => [
+        '#type' => 'html_tag',
+        '#tag' => 'p',
+        '#value' => $this->t('Turn on Activate Preloader in the Preloader - Visibility tab to use these settings.'),
+      ],
+      'link' => [
+        '#type' => 'link',
+        '#title' => $this->t('Open Preloader - Visibility'),
+        '#url' => Url::fromRoute('<none>', [], ['fragment' => ApexFormLocation::fieldNameToId('preloader__on')]),
+      ],
+    ];
   }
 
   /**

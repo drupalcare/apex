@@ -49,6 +49,13 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) {
   --apex-set-accent-text: var(--apex-admin-brand-blue-strong);
   --apex-set-on-accent: var(--apex-admin-shell-rail-ink);
   --apex-set-hover: var(--apex-admin-brand-teal);
+  --apex-set-error: var(--apex-admin-danger);
+  --apex-set-col-gap: 2rem;
+  --apex-set-cols: 3;
+  --apex-set-row-gap: 1.5rem;
+  --apex-set-on-fill: var(--apex-admin-brand-blue-strong);
+  --apex-set-on-paint: var(--apex-set-brand-fill);
+  --apex-set-on-mark: var(--apex-admin-shell-rail-ink);
   --apex-set-rail: var(--apex-admin-brand-navy);
   --apex-set-rail-deep: var(--apex-admin-brand-navy-deep);
   --apex-set-rail-ink: var(--apex-admin-shell-rail-ink);
@@ -83,6 +90,10 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) {
   --apex-set-muted: var(--apex-admin-shell-muted-dark);
   --apex-set-control: var(--apex-admin-shell-control-dark);
   --apex-set-accent-text: var(--apex-admin-brand-blue-light);
+  --apex-set-error: #ffb0a8;
+  --apex-set-on-fill: var(--apex-admin-brand-blue-light);
+  --apex-set-on-paint: var(--apex-admin-brand-blue-light);
+  --apex-set-on-mark: var(--apex-admin-shell-canvas-dark);
   --apex-set-rail: var(--apex-admin-brand-navy-deep);
   --apex-set-shadow: 0 0 0 1px color-mix(in sRGB, var(--apex-admin-brand-blue) 35%, transparent);
 
@@ -665,63 +676,156 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .vertical-tabs__i
   padding: 1rem;
 }
 
-/* ------------------------------------------- Fields: compact, grouped */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.claro-details__content--vertical-tabs-item, .apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, .fieldset__wrapper, .fieldset-wrapper),
-form.system-theme-settings:is(#apex-settings#apex-settings, *) [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs)) {
+/* --------------------------------------------- Fields: one shared grid */
+/* Small fields and switches wrap into equal columns of at least 20rem that
+   share the whole width: three at most, or two where FieldLayout.php finds
+   that the fields of that group fill two better. The section is the
+   container the one-column rule asks; every grid is a container of its own,
+   so 100cqi is the width of the card a full-row item sits in. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) details[data-apex-section] {
+  container: apex-set-section / inline-size;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(details, fieldset, .apex-admin-dep, .apex-admin-set) {
+  --apex-set-cols: 3;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-cols-2.apex-admin-cols-2 {
+  --apex-set-cols: 2;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.form-item) {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.claro-details__content--vertical-tabs-item, .fieldset__wrapper, .fieldset-wrapper, .apex-admin-dep, .apex-admin-set, .apex-admin-cap, details details:not(.vertical-tabs__item) > .details-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs))) {
   display: grid;
-  container: apex-set-fields / inline-size;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 1rem 1.5rem;
+  container-type: inline-size;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, (100% - (var(--apex-set-cols) - 1) * var(--apex-set-col-gap)) / var(--apex-set-cols))), 1fr));
+  gap: 0 var(--apex-set-col-gap);
   align-items: start;
   margin: 0;
   padding: 0;
 }
 
-/* A text field and its long help read across two columns when there is
-   room, so its help text is not a tall narrow strip. */
-@container apex-set-fields (min-width: 36rem) {
-  form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.claro-details__content--vertical-tabs-item, .apex-admin-fields-row, .apex-admin-row, .fieldset__wrapper, .fieldset-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs))) > :is(.form-type--textfield, .form-type--url, .form-type--email, .form-type--search) {
-    grid-column: span 2;
-  }
+/* A row wrapper in the form adds no box: its fields sit in the shared grid. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)) {
+  display: contents;
 }
 
-/* Wide items take the whole row: text areas, groups, nested sections,
-   option lists, file pickers, markup and anything already laid out.
-   A text field that must never share its row (the region CSS classes field)
-   carries .apex-admin-field--full-row; this rule sits after the two-column
-   text-field rule above, so it wins at equal specificity. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.claro-details__content--vertical-tabs-item, .apex-admin-fields-row, .apex-admin-row, .fieldset__wrapper, .fieldset-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs))) > :is(.form-type--textarea, .form-type--checkboxes, .form-type--radios, .form-type--managed-file, .form-type--file, .form-type--item, .form-type--apex-scheme-picker, .apex-admin-field--full-row, fieldset, details, .form-wrapper, .apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, .messages, p, ul, ol, table, h2, h3, h4, hr, div:not(.form-item)) {
+/* Everything takes its own row, except the small kinds below. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.claro-details__content--vertical-tabs-item, .fieldset__wrapper, .fieldset-wrapper, .apex-admin-dep, .apex-admin-set, .apex-admin-cap, details details:not(.vertical-tabs__item) > .details-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs)), .apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)) > * {
   grid-column: 1 / -1;
+  min-inline-size: 0;
+  margin: 0 0 var(--apex-set-row-gap);
+  inline-size: 100cqi;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item {
-  min-inline-size: 0;
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.claro-details__content--vertical-tabs-item, .fieldset__wrapper, .fieldset-wrapper, .apex-admin-dep, .apex-admin-set, .apex-admin-cap, details details:not(.vertical-tabs__item) > .details-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs)), .apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)) > :empty {
   margin: 0;
 }
 
-/* The scheme picker: its two selects side by side, the list below. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.claro-details__content--vertical-tabs-item, .fieldset__wrapper, .fieldset-wrapper, .apex-admin-dep, .apex-admin-set, .apex-admin-cap, details details:not(.vertical-tabs__item) > .details-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs)), .apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)) > :is(.form-type--select, .form-type--number, .form-type--checkbox, .apex-color-field__wrapper, .apex-admin-dim, .apex-admin-set):not(.apex-admin-set--wide, .apex-admin-field--long, .apex-admin-field--longest, .apex-admin-field--full-row, .apex-admin-dim:has(.form-type--number ~ .form-type--number)) {
+  grid-column: auto;
+  inline-size: auto;
+}
+
+/* A row the form groups on purpose starts its own line, so a pair such as
+   Position X and Y never splits; switches and boxes never share a line. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid) > :is(.form-type--select, .form-type--number, .form-type--checkbox, .apex-color-field__wrapper, .apex-admin-dim, .apex-admin-set):not(.apex-admin-set--wide, .apex-admin-field--long, .apex-admin-field--longest, .apex-admin-field--full-row, .apex-admin-dim:has(.form-type--number ~ .form-type--number)):first-child,
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(:is(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid) + :is(.form-type--select, .form-type--number, .form-type--checkbox, .apex-color-field__wrapper, .apex-admin-dim, .apex-admin-set), :is(.form-type--checkbox, .apex-admin-set) + :is(.form-type--select, .form-type--number, .apex-color-field__wrapper, .apex-admin-dim), :is(.form-type--select, .form-type--number, .apex-color-field__wrapper, .apex-admin-dim) + :is(.form-type--checkbox, .apex-admin-set)):not(.apex-admin-set--wide, .apex-admin-field--long, .apex-admin-field--longest, .apex-admin-field--full-row, .apex-admin-dim:has(.form-type--number ~ .form-type--number)) {
+  grid-column-start: 1;
+}
+
+/* A select with long options takes two columns where two fit. */
+@container (min-width: 42rem) {
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.apex-admin-field--long, .apex-admin-field--longest) {
+    grid-column: span 2;
+    inline-size: auto;
+  }
+}
+
+/* A switch with the few fields it shows: one column, one under the other. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-set {
+  margin-block-end: 0.5rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-set > .form-type--checkbox {
+  margin-block-end: 0;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-set:not(.apex-admin-set--wide) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-set:has(+ :not(.form-type--checkbox, .apex-admin-set)) {
+  margin-block-end: 1.25rem;
+}
+
+/* Four shared lines: label, control, error, help. The lines are the parent
+   grid's, so boxes in one row line up when one label wraps. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item:is(.form-type--select, .form-type--number, .form-type--textfield, .form-type--url, .form-type--email, .form-type--search, .form-type--textarea, .form-type--file):not(.form-item--editor-format, .apex-admin-dim__inputs > *), .apex-admin-dim) {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: span 4;
+  align-items: start;
+  margin: 0;
+  padding: 0 0 var(--apex-set-row-gap);
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item:is(.form-type--select, .form-type--number, .form-type--textfield, .form-type--url, .form-type--email, .form-type--search, .form-type--textarea, .form-type--file):not(.form-item--editor-format, .apex-admin-dim__inputs > *), .apex-admin-dim) > * {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item:is(.form-type--select, .form-type--number, .form-type--textfield, .form-type--url, .form-type--email, .form-type--search, .form-type--textarea, .form-type--file):not(.form-item--editor-format, .apex-admin-dim__inputs > *), .apex-admin-dim) > :is(label, .apex-help__label) {
+  grid-row: 1;
+  align-self: end;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item:is(.form-type--select, .form-type--number, .form-type--textfield, .form-type--url, .form-type--email, .form-type--search, .form-type--textarea, .form-type--file):not(.form-item--editor-format, .apex-admin-dim__inputs > *), .apex-admin-dim) > .form-item__error-message {
+  grid-row: 3;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item:is(.form-type--select, .form-type--number, .form-type--textfield, .form-type--url, .form-type--email, .form-type--search, .form-type--textarea, .form-type--file):not(.form-item--editor-format, .apex-admin-dim__inputs > *), .apex-admin-dim) > :is(.form-item__description, .apex-admin-dim__description) {
+  grid-row: 4;
+}
+
+/* The formatted editor is one field made of several items. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item:has(> .filter-wrapper) > .form-type--textarea {
+  padding: 0;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item:has(> .filter-wrapper) :is(textarea, .ck-editor__editable) {
+  min-block-size: 10rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item--editor-format {
+  column-gap: 0.6rem;
+}
+
+/* The scheme picker: its selects and its list, one under the other. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--apex-scheme-picker {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-  gap: 0.75rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--apex-scheme-picker > :is(.form-item__label, .apex-scheme-picker) {
-  grid-column: 1 / -1;
-}
-
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item__label,
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item__label, .apex-admin-dim__label),
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item > label {
   display: block;
-  margin: 0 0 0.25rem;
+  margin: 0;
+  padding: 0.35rem 0 0.5rem;
   color: var(--apex-set-ink);
   font-size: 0.875rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.5;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item__description,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .fieldset__description,
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim__description,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .description {
   margin: 0.25rem 0 0;
   color: var(--apex-set-muted);
@@ -730,13 +834,27 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .description {
   max-inline-size: 42rem;
 }
 
-/* A select is as wide as its longest option, never the whole row. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) select.form-element,
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item > select {
-  inline-size: auto;
-  min-inline-size: 8rem;
-  max-inline-size: 100%;
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim__description small {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* A number box is 8rem; every other box fills its column, and a text, code or
+   upload box the whole row. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select.form-element, .form-item > select) {
+  inline-size: 100%;
+  max-inline-size: none;
+  min-inline-size: 0;
   padding-inline-end: 2.5rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item--editor-format > select {
+  max-inline-size: 16rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) input.form-element[type="file"] {
+  inline-size: 100%;
+  max-inline-size: none;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) input.form-element:is([type="number"], .form-element--type-number) {
@@ -747,7 +865,19 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) input.form-elemen
 form.system-theme-settings:is(#apex-settings#apex-settings, *) input.form-element:is([type="text"], [type="url"], [type="email"], [type="search"]),
 form.system-theme-settings:is(#apex-settings#apex-settings, *) textarea.form-element {
   inline-size: 100%;
-  max-inline-size: 100%;
+  max-inline-size: none;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) textarea.form-element {
+  display: block;
+  min-block-size: 6rem;
+}
+
+/* Code uses the whole content width, in a fixed-width font. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item--css-inline-content, .form-item--css-dynamic-content, .form-item--js-dynamic-content) textarea.form-element {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  min-block-size: 16rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input, textarea).form-element {
@@ -759,68 +889,198 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input
   border-radius: var(--apex-set-radius-sm);
   background-color: var(--apex-set-surface);
   font-size: 0.875rem;
-  min-block-size: 2.25rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input, textarea).form-element {
+  /* Claro adds a top margin below 600px; the label owns that space. */
+  margin-block-start: 0;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input).form-element:not([type="color"]) {
+  min-block-size: 2.5rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input, textarea).form-element:hover {
   border-color: var(--apex-set-accent);
 }
 
-/* Groups: one soft card, its title on top. */
+/* A fixed unit sits inside its number box, at the end. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--number > .form-item__suffix {
+  align-self: center;
+  margin: 0;
+  padding-inline-end: 0.7rem;
+  text-align: end;
+  pointer-events: none;
+  color: var(--apex-set-muted);
+  font-size: 0.8125rem;
+  inline-size: 8rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--number:has(> .form-item__suffix) > input.form-element {
+  padding-inline-end: 2.5rem;
+}
+
+/* A number with a unit to choose. Its colored side line hangs in the gap, so
+   its boxes start on the same edge as every other field; the line takes the
+   unit color apex-admin-dimension.css gives the container's own border. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim {
+  position: relative;
+  border-inline-start-width: 0;
+  border-radius: 0;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim::before {
+  position: absolute;
+  content: "";
+  border-inline-start: var(--apex-admin-border-thick) solid;
+  border-inline-start-color: inherit;
+  border-radius: var(--apex-admin-radius-xs);
+  inset-block: 0.35rem var(--apex-set-row-gap);
+  inset-inline-start: -0.5625rem;
+}
+
+/* Two sizes in one field: each word stands clear of its own box. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim__inputs:has(.form-type--number ~ .form-type--number) {
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim__inputs .form-type--number > label {
+  margin-inline-end: 0.625rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim .apex-admin-dim__value {
+  inline-size: 7rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim .apex-admin-dim__unit {
+  inline-size: 5.5rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim .apex-admin-dim__style-select {
+  inline-size: 16rem;
+}
+
+/* Fields another setting shows. Directly under that setting: indented to its
+   label, with a line down the side. Another field between: a caption. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.claro-details__content--vertical-tabs-item, .fieldset__wrapper, .fieldset-wrapper, .apex-admin-dep, .apex-admin-set, .apex-admin-cap, details details:not(.vertical-tabs__item) > .details-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs)), .apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)) > .apex-admin-dep {
+  --apex-set-dep-space: 0rem;
+
+  position: relative;
+  margin-block: 0.25rem calc(var(--apex-set-row-gap) - var(--apex-set-dep-space));
+  margin-inline: 1.125rem 0;
+  padding-inline-start: 1.875rem;
+  inline-size: calc(100cqi - 1.125rem);
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dep::before {
+  position: absolute;
+  content: "";
+  border-inline-start: var(--apex-admin-border-medium) solid color-mix(in sRGB, var(--apex-set-accent) 45%, var(--apex-set-surface));
+  inset-block: 0 var(--apex-set-dep-space);
+  inset-inline-start: 0;
+}
+
+/* The line ends at the last box: the space below the last field stays in
+   the group, and the line stops above it. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dep:has(> :is(.form-item:is(.form-type--select, .form-type--number, .form-type--textfield, .form-type--url, .form-type--email, .form-type--search, .form-type--textarea, .form-type--file):not(.form-item--editor-format, .apex-admin-dim__inputs > *), .apex-admin-dim):last-child, > :where(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)):last-child > :is(.form-item:is(.form-type--select, .form-type--number, .form-type--textfield, .form-type--url, .form-type--email, .form-type--search, .form-type--textarea, .form-type--file):not(.form-item--editor-format, .apex-admin-dim__inputs > *), .apex-admin-dim):last-child) {
+  --apex-set-dep-space: var(--apex-set-row-gap);
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dep > :last-child {
+  margin-block-end: 0;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dep > fieldset:only-child {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-cap > .apex-admin-cap__text {
+  margin: 0.15rem 0;
+  color: var(--apex-set-muted);
+  font-size: 0.8125rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-cap {
+  margin-block-end: 0.5rem;
+}
+
+/* When core hides every field in a wrapper, the line and the caption go too.
+   Core hides with an inline display, on the field or on its row; a caption
+   may hold a line of its own. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.apex-admin-dep, .apex-admin-cap):not(:has(> :not(.apex-admin-cap__text, .apex-admin-dep, :where(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)), [style*="display: none"]), > :where(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)):not([style*="display: none"]) > :not([style*="display: none"]), > .apex-admin-dep > :not(:where(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)), [style*="display: none"]), > .apex-admin-dep > :where(.apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)):not([style*="display: none"]) > :not([style*="display: none"]))) {
+  display: none;
+}
+
+/* Groups: one soft card, its title on top; a group in a group keeps its
+   title and drops the card. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset {
   min-inline-size: 0;
-  margin: 0;
-  padding: 0.875rem 1rem 1rem;
+  padding: 1rem 1.25rem 0.25rem;
   border: var(--apex-admin-border-thin) solid var(--apex-set-line);
   border-radius: 0.75rem;
   background: var(--apex-set-sunk);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend {
-  margin: 0;
-  padding: 0 0.375rem;
-  color: var(--apex-set-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
-  inline-size: auto;
+form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset fieldset {
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend > .fieldset__legend,
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend > span {
+  display: inline;
   padding: 0;
   font: inherit;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset :is(select, input, textarea).form-element {
-  background-color: var(--apex-set-surface);
+/* Folds inside a tab: the same inset as a group. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) details details:not(.vertical-tabs__item) > .details-wrapper {
+  margin: 0.35rem 1rem 0;
 }
 
 /* Checkboxes: a switch, still a native checkbox. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.125rem 0.625rem;
+  gap: 0 0.75rem;
   align-items: start;
+  margin: 0 0 0.5rem;
+  min-block-size: 2.25rem;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > label {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox:has(+ :not(.form-type--checkbox, .apex-admin-dep, .apex-admin-set)) {
+  margin-block-end: 1.25rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > :is(label, .apex-help__label) {
   grid-row: 1;
   grid-column: 2;
-  margin: 0;
+  padding-block: 0.47rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox label {
   font-weight: 500;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > .form-item__description,
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > .description {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > :is(.form-item__error-message, .form-item__description, .description) {
   grid-column: 2;
+  margin-block: 0.1rem 0.5rem;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"] {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"] {
+  /* Placed by an offset, not a margin: Selectify resets every checkbox
+     margin with !important. */
   position: relative;
   flex: none;
   grid-row: 1;
   grid-column: 1;
-  margin: 0.0625rem 0 0;
+  margin: 0;
+  inset-block-start: 0.5rem;
   padding: 0;
   cursor: pointer;
   transition:
@@ -837,7 +1097,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
 
 /* The off position is stated, not assumed: Gin moves its own knob 16px to the
    left when a switch is off, which pushed this one out of the clipped pill. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]::before {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]::before {
   position: absolute;
   content: "";
   transition:
@@ -852,108 +1112,249 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
   block-size: 0.75rem;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:hover {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]:hover {
   border-color: var(--apex-set-hover);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:checked {
-  border-color: var(--apex-set-accent-fill);
-  background: var(--apex-set-accent-fill);
-}
-
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:checked::before {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]:checked::before {
   transform: translateX(1rem);
-  background: var(--apex-set-on-accent);
+  background: var(--apex-set-on-mark);
   box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 30%, transparent);
 }
 
-[dir="rtl"] form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:checked::before {
+[dir="rtl"] form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]:checked::before {
   transform: translateX(-1rem);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:disabled {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 1;
+  border: var(--apex-admin-border-thin) dashed var(--apex-set-control);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) input[type="radio"] {
-  accent-color: var(--apex-set-accent-fill);
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]:disabled:not(:checked) {
+  border-style: dashed;
+  background: var(--apex-set-sunk);
 }
 
-/* Option lists: even columns, so a long list reads as a tidy grid. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-checkboxes, .form-radios) {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
-  gap: 0.625rem 1.25rem;
+/* Option lists: plain boxes in the same 16rem columns. A switch turns
+   something on; a box picks an item. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) input[type="radio"],
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-checkboxes input[type="checkbox"] {
+  accent-color: var(--apex-set-on-fill);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-checkboxes, .form-radios) > .form-item {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-checkboxes input[type="checkbox"] {
+  flex: none;
   margin: 0;
+  border-radius: var(--apex-admin-radius-sm);
+  background: none;
+  box-shadow: none;
+  appearance: auto;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-checkboxes input[type="checkbox"]::before,
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-checkboxes input[type="checkbox"]::after {
+  content: none;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-checkboxes, .form-radios:not(:has(> .apex-msg-design__option))) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, (100% - (var(--apex-set-cols) - 1) * var(--apex-set-col-gap)) / var(--apex-set-cols))), 1fr));
+  gap: 0 var(--apex-set-col-gap);
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-checkboxes > .form-type--checkbox {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  min-block-size: 2.25rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-checkboxes > .form-type--checkbox > label {
+  padding: 0;
+  font-weight: 500;
 }
 
 /* The admin theme pulls a radio into a margin these items no longer have.
    The message design cards place their own. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-radios > .form-type--radio:not(.apex-msg-design__option) {
+  align-content: center;
   padding-inline-start: var(--input--label-spacing, 1.6875rem);
+  min-block-size: 2.25rem;
 }
 
-/* Help text starts folded behind a small outlined toggle
-   (apex-admin-settings-help.js), so long descriptions never stretch a row. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-radios > .form-type--radio:not(.apex-msg-design__option) > label {
+  padding: 0;
+}
+
+/* The info button (apex-admin-settings-help.js) follows the last word of a
+   label or a group title. The text keeps the button's room from the first
+   frame, before the script runs, and glued to its last word, so the label
+   never re-wraps and the two never part; the button takes no room itself. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item:has(> :is(.form-item__description, .apex-help__label)) > label, .apex-help__label > label, .apex-admin-dim:has(> .apex-admin-dim__description) > label, fieldset:has(> * > .fieldset__description) > legend > span)::after {
+  display: inline;
+  padding-inline-end: 1.4rem;
+  content: "\a0";
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(label, span).form-required::after {
+  content: "*";
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__label {
+  /* Keeps the button's z-index inside this line. */
+  isolation: isolate;
+  min-inline-size: 0;
+  padding: 0.35rem 0 0.5rem;
+  line-height: 1.5;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__label > label {
+  display: inline;
+  padding: 0;
+}
+
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  margin: 0.25rem 0 0;
-  padding: 0.125rem 0.5rem 0.125rem 0.375rem;
+  position: relative;
+  /* Over the label, whose end it sits on: Gin gives switch labels a
+     z-index of 1, and the label would take the click. */
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  margin-block: -0.125rem;
+  margin-inline: -1.25rem 0;
+  padding: 0;
   cursor: pointer;
   transition:
     background-color var(--apex-set-speed) ease,
     border-color var(--apex-set-speed) ease;
-  color: var(--apex-set-accent-text);
-  border: var(--apex-admin-border-thin) solid color-mix(in sRGB, var(--apex-set-accent) 60%, transparent);
-  border-radius: var(--apex-set-pill);
-  background: transparent;
+  vertical-align: middle;
+  color: var(--apex-set-muted);
+  border: var(--apex-admin-border-thin) solid var(--apex-set-control);
+  border-radius: 50%;
+  background: var(--apex-set-surface);
   box-shadow: none;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.4;
-  gap: 0.25rem;
-  inline-size: auto;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
   min-block-size: 0;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle .apex-icon {
-  inline-size: 0.875rem;
-  block-size: 0.875rem;
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle svg {
+  fill: currentColor;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle:hover,
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle[aria-expanded="true"] {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle:hover {
+  color: var(--apex-set-accent-text);
   border-color: var(--apex-set-accent);
   background: var(--apex-set-soft);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__arrow {
-  transition: transform var(--apex-set-speed) ease;
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle[aria-expanded="true"] {
+  color: var(--apex-set-on-mark);
+  border-color: var(--apex-set-on-fill);
+  background: var(--apex-set-on-fill);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle[aria-expanded="true"] .apex-help__arrow {
-  transform: rotate(180deg);
+/* Touch: a 40 by 44px area that reaches up and past the label's end, never
+   over the label or the box below it. */
+@media (pointer: coarse) {
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle::after {
+    position: absolute;
+    content: "";
+    inset-block: -1.25rem -0.25rem;
+    inset-inline: 0 -1.25rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-type--checkbox, legend) .apex-help__toggle::after {
+    inset-block: -0.75rem;
+  }
+}
+
+/* Opened help: a soft panel under the box it explains. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__text {
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.75rem;
+  color: var(--apex-set-ink);
+  border-inline-start: var(--apex-admin-border-thick) solid var(--apex-set-accent);
+  background: var(--apex-set-soft);
+  line-height: 1.5;
+  border-start-end-radius: 0.5rem;
+  border-end-end-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .fieldset__wrapper > .apex-help__text {
+  margin: 0 0 0.6rem;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__text[hidden] {
   display: none;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > .apex-help__toggle {
-  grid-column: 2;
+/* Errors: a thick border, a mark and a sentence, never color alone. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item__error-message, .fieldset__error-message) {
+  display: flex;
+  gap: 0.35rem;
+  align-items: start;
+  margin: 0.35rem 0 0;
+  color: var(--apex-set-error);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-/* A group's help: its own row under the group title, never a field column. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .fieldset__wrapper > :is(.apex-help__toggle, .apex-help__text) {
-  grid-column: 1 / -1;
-  margin-block-start: 0;
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-item__error-message, .fieldset__error-message)::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  content: "!" / "";
+  color: var(--apex-set-surface);
+  border: var(--apex-admin-border-thin) solid var(--apex-set-error);
+  border-radius: 50%;
+  background: var(--apex-set-error);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .fieldset__error-message {
+  grid-row: 1;
+  margin: 0 0 0.5rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input:not([type="color"]), textarea).error,
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item--error:not(.apex-color-field__wrapper) > :is(select, input, textarea),
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item--error .apex-color-picker__wrapper,
+form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset:has(> * > .fieldset__error-message) {
+  border: var(--apex-admin-border-medium) solid var(--apex-set-error);
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper input[type="text"].error {
+  border: 0;
+}
+
+/* Disabled: dashed, gray, still readable. Gin paints its own ground with
+   !important and Claro its own text fill, so both are restated. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select, input:not([type="checkbox"], [type="radio"], [type="color"]), textarea).form-element:disabled,
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 1;
+  color: var(--apex-set-muted);
+  border-style: dashed;
+  border-color: var(--apex-set-control);
+  background-color: var(--apex-set-sunk) !important; /* stylelint-disable-line declaration-no-important */
+  -webkit-text-fill-color: currentColor;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-item:has(> :is(select, input, textarea):disabled, > .apex-color-picker__wrapper input:disabled) :is(label, .form-item__suffix) {
+  color: var(--apex-set-muted);
 }
 
 /* APEX's color row: square, hex value, clear. */
@@ -967,7 +1368,12 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picke
   background: var(--apex-set-surface);
   gap: 0.5rem;
   inline-size: 100%;
-  max-inline-size: 15rem;
+  max-inline-size: 16rem;
+  min-block-size: 2.5rem;
+}
+
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-field__wrapper {
+  max-inline-size: none;
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper:hover {
@@ -1001,10 +1407,10 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picke
 
 /* A notice inside a section (most often "this feature is available: enable
    the module") reads as a light APEX card, not Claro's dark page banner. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide) {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide, .apex-admin-tab-note) {
   position: relative;
   overflow: hidden;
-  margin: 0;
+  margin: 0 0 1rem;
   padding: 1rem 1.25rem 1rem 1.5rem;
   color: var(--apex-set-ink);
   border: var(--apex-admin-border-thin) solid var(--apex-set-line);
@@ -1013,7 +1419,7 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .a
   box-shadow: none;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide)::before {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide, .apex-admin-tab-note)::before {
   position: absolute;
   content: "";
   background: var(--apex-set-brand-edge);
@@ -1022,18 +1428,18 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .a
   inline-size: var(--apex-admin-border-heavy);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide) :is(p, div) {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-font-guide, .apex-admin-tab-note) :is(p, div) {
   max-inline-size: 48rem;
   margin: 0;
   color: inherit;
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .messages p + p {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-admin-tab-note) p + p {
   margin-block-start: 0.25rem;
   color: var(--apex-set-muted);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .messages strong {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.messages, .apex-admin-tab-note) strong {
   color: var(--apex-set-ink);
   font-size: 0.9375rem;
 }
@@ -1217,11 +1623,20 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset:focus-wi
 
 /* Claro floats a legend beside its fields; at full width it sits on top. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
+  display: block;
+  margin: 0 0 0.35rem;
+  padding: 0.25rem 0;
+  color: var(--apex-set-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
   inline-size: 100%;
-  margin-block-end: 0.625rem;
+}
+
+/* Claro floats a group's legend into the card but not the legend of an option
+   list, which then sat on the card's border. Only a float moves a legend. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend.fieldset__legend--composite {
+  float: inline-start; /* stylelint-disable-line property-disallowed-list */
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > :is(.fieldset__wrapper, .fieldset-wrapper) {
@@ -1229,7 +1644,10 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > :is(.f
 }
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset > legend::before {
+  display: inline-block;
+  margin-inline-end: 0.5rem;
   content: "";
+  vertical-align: 0.06em;
   inline-size: 0.5rem;
   block-size: 0.5rem;
   border-radius: 50%;
@@ -1258,20 +1676,20 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picke
 }
 
 /* Switches: lit when on, the knob springs across. */
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]::before {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]::before {
   transition:
     transform var(--apex-set-speed-spring) cubic-bezier(0.3, 1.4, 0.5, 1),
     background-color var(--apex-set-speed) ease;
   box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 30%, transparent);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:checked {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]:checked {
   border-color: transparent;
-  background: var(--apex-set-brand-fill);
+  background: var(--apex-set-on-paint);
   box-shadow: 0 0 0.75rem color-mix(in sRGB, var(--apex-admin-brand-blue) 40%, transparent);
 }
 
-form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:focus-visible {
+form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]:focus-visible {
   box-shadow: var(--apex-set-ring);
 }
 
@@ -1489,6 +1907,58 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
   }
 }
 
+/* ------------------------------------------------- One column of fields */
+/* A phone, and any section too narrow for two 16rem columns. */
+@container apex-set-section (max-width: 36rem) {
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(:where(.claro-details__content--vertical-tabs-item, .fieldset__wrapper, .fieldset-wrapper, .apex-admin-dep, .apex-admin-set, .apex-admin-cap, details details:not(.vertical-tabs__item) > .details-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs))), .form-checkboxes, .form-radios:not(:has(> .apex-msg-design__option))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(select.form-element, .form-item > select),
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) input.form-element[type="file"],
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-color-picker__wrapper {
+    max-inline-size: none;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox {
+    min-block-size: 2.75rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > :is(label, .apex-help__label) {
+    padding-block: 0.72rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"] {
+    inset-block-start: 0.75rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-checkboxes > .form-type--checkbox, .form-radios > .form-type--radio:not(.apex-msg-design__option)) {
+    min-block-size: 2.75rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim::before {
+    inset-inline-start: -0.4375rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-admin-dim .apex-admin-dim__style-select {
+    inline-size: 100%;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) fieldset:not(fieldset fieldset) {
+    padding-inline: 0.75rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) details details:not(.vertical-tabs__item) > .details-wrapper {
+    margin-inline: 0.75rem;
+  }
+
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :where(.claro-details__content--vertical-tabs-item, .fieldset__wrapper, .fieldset-wrapper, .apex-admin-dep, .apex-admin-set, .apex-admin-cap, details details:not(.vertical-tabs__item) > .details-wrapper, [data-apex-section] > .claro-details__wrapper:not(:has(> .claro-details__content), :has(.vertical-tabs)), .apex-admin-fields-row, .apex-admin-row, .apex-admin-color-grid, div.form-wrapper:not([class*="apex-"], .messages, .clearfix, .filter-guidelines, .form-actions)) > .apex-admin-dep {
+    margin-inline: 0.25rem 0;
+    padding-inline-start: 0.75rem;
+    inline-size: calc(100cqi - 0.25rem);
+  }
+}
+
 /* --------------------------------------------------------- Narrow screens */
 @media (max-width: 37.5rem) {
   form.system-theme-settings:is(#apex-settings#apex-settings, *).apex-settings--rail {
@@ -1550,6 +2020,12 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
 }
 
 @media (forced-colors: active) {
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-help__toggle[aria-expanded="true"] {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
   form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-nav__brand .apex-icon {
     border: var(--apex-admin-border-thin) solid CanvasText;
   }
@@ -1564,11 +2040,11 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .apex-scheme-pick
     outline-offset: -2px;
   }
 
-  form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"] {
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"] {
     appearance: auto;
   }
 
-  form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]::before {
+  form.system-theme-settings:is(#apex-settings#apex-settings, *) :not(.form-checkboxes) > .form-type--checkbox > input[type="checkbox"]::before {
     content: none;
   }
 }
