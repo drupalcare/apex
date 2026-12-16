@@ -58,6 +58,39 @@ final class FontPreloadToggleVisibilityTest extends ApexThemeWebDriverTestBase {
   }
 
   /**
+   * With a global font for headings, the boxes and the preview follow it.
+   */
+  public function testHeadingFromGlobalFont(): void {
+    $this->drupalLogin($this->drupalCreateUser(['administer themes']));
+    $this->drupalGet('admin/appearance/settings/apex_theme');
+    $local = 'font__heading_local_on';
+    $preload = FontAttacherInterface::PRELOAD_TOGGLES[$local];
+
+    // The heading select stays off: only the global one is used.
+    $this->setChecked(ThemeSettingsSubscriber::HEADING_USE_GLOBAL, TRUE);
+    $this->chooseFirstFont(ThemeSettingsSubscriber::HEADING_GLOBAL_FONT, '');
+    $this->assertShown($local, TRUE);
+    $this->assertShown($preload, FALSE);
+    $this->setChecked($local, TRUE);
+    $this->assertShown($preload, TRUE);
+    self::assertNotSame('', $this->headingPreview());
+
+    // Back to the heading select, which has no font: nothing to show.
+    $this->setChecked(ThemeSettingsSubscriber::HEADING_USE_GLOBAL, FALSE);
+    $this->assertShown($preload, FALSE);
+    self::assertSame('', $this->headingPreview());
+  }
+
+  /**
+   * Reads the font card under the heading selects.
+   */
+  private function headingPreview(): string {
+    $text = $this->getSession()->evaluateScript("document.querySelector('[data-apex-font-info=\"heading\"]').textContent.trim()");
+    self::assertIsString($text);
+    return $text;
+  }
+
+  /**
    * Picks the first option of a font select that is not its off value.
    *
    * @param string $name

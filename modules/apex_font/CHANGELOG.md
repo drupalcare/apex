@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: 2026-12-15
+
+- **"Preload this font" shows for a global font used for headings.** It
+  followed the Heading Font select only, which is empty when the headings use
+  a global site font.
+- **The heading preview follows the switch.** Turning "Use a global site font
+  for headings instead" on or off now shows the font of the select in use;
+  before, the card kept the other select's font until a select changed.
+
 ### Changed: 2026-12-14
 
 - **Headings can use a global site font.** The Heading Font select still

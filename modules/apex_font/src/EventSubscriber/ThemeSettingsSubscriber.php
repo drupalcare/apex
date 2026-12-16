@@ -222,13 +222,26 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
    *   The theme machine name.
    * @param int|null $weight
    *   The local checkbox's weight, so the preload box sorts right after it.
+   * @param list<array<string, array<string, mixed>>> $chosen
+   *   The `#states` condition sets that mean "a font is chosen", any one of
+   *   them enough; by default the font select not being off.
    *
    * @return array<string, mixed>
    *   The checkbox element.
    */
-  private function preloadToggle(string $select, ApexFormLocation $location, string $themeName, ?int $weight = NULL): array {
+  private function preloadToggle(string $select, ApexFormLocation $location, string $themeName, ?int $weight = NULL, array $chosen = []): array {
     [$off, $local] = self::LOCAL_TOGGLE_GATES[$select];
     $preload = FontAttacherInterface::PRELOAD_TOGGLES[$local];
+    $chosen = $chosen ?: [
+      [ApexFormLocation::getElementSelector($location->getFormElementName($select), $select) => ['!value' => $off]],
+    ];
+    $visible = [];
+    foreach ($chosen as $condition) {
+      if ($visible !== []) {
+        $visible[] = 'or';
+      }
+      $visible[] = [$location->getCheckboxSelector($local) => ['checked' => TRUE]] + $condition;
+    }
     $element = [
       '#type' => 'checkbox',
       '#title' => $this->t('Preload this font'),
@@ -236,10 +249,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#default_value' => $this->themeSettingsProvider->getSetting($preload, $themeName) ?? 0,
       '#attributes' => ['data-module' => 'apex_font'],
       '#states' => [
-        'visible' => [
-          $location->getCheckboxSelector($local) => ['checked' => TRUE],
-          ApexFormLocation::getElementSelector($location->getFormElementName($select), $select) => ['!value' => $off],
-        ],
+        'visible' => count($visible) === 1 ? $visible[0] : $visible,
       ],
     ];
     if ($weight !== NULL) {
@@ -464,7 +474,10 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#title' => $this->t('Use a global site font for headings instead'),
       '#description' => $this->t('For headings in the same font as your text, or in another global site font. A font file already loaded for the text is not loaded again.'),
       '#default_value' => $headingUsesGlobal,
-      '#attributes' => ['data-module' => 'apex_font'],
+      '#attributes' => [
+        'data-module' => 'apex_font',
+        'data-apex-font-switch' => 'heading',
+      ],
     ];
 
     $form['apex_settings']['libraries_fonts']['heading_fonts'][self::HEADING_GLOBAL_FONT] = [
@@ -476,6 +489,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#attributes' => [
         'data-module' => 'apex_font',
         'data-apex-font-select' => 'heading',
+        'data-apex-font-switched' => TRUE,
       ],
       '#states' => [
         'visible' => [$useGlobalSelector => ['checked' => TRUE]],
@@ -487,6 +501,18 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#markup' => '<div class="apex-font-info" data-apex-font-info="heading"></div><div class="apex-font-preview" data-apex-font-preview="heading"></div>',
     ];
 
+    // A heading font is chosen in one select or the other, by the checkbox.
+    $headingChosen = [
+      [
+        $useGlobalSelector => ['checked' => FALSE],
+        $headingSelector => ['!value' => ''],
+      ],
+      [
+        $useGlobalSelector => ['checked' => TRUE],
+        $headingGlobalSelector => ['!value' => ''],
+      ],
+    ];
+
     // Load heading fonts locally checkbox.
     $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading_local_on'] = [
       '#type' => 'checkbox',
@@ -495,22 +521,12 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#default_value' => $get('font__heading_local_on') ?? 0,
       '#attributes' => ['data-module' => 'apex_font'],
       '#states' => [
-        'visible' => [
-          [
-            $useGlobalSelector => ['checked' => FALSE],
-            $headingSelector => ['!value' => ''],
-          ],
-          'or',
-          [
-            $useGlobalSelector => ['checked' => TRUE],
-            $headingGlobalSelector => ['!value' => ''],
-          ],
-        ],
+        'visible' => [$headingChosen[0], 'or', $headingChosen[1]],
       ],
     ];
 
     // Preload, shown only while "Load locally" above is ticked.
-    $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading_preload_on'] = $this->preloadToggle('font__heading', ApexFormLocation::LIBRARIES_FONTS_HEADING, $themeName);
+    $form['apex_settings']['libraries_fonts']['heading_fonts']['font__heading_preload_on'] = $this->preloadToggle('font__heading', ApexFormLocation::LIBRARIES_FONTS_HEADING, $themeName, NULL, $headingChosen);
 
     // Special Fonts Tab.
     $form['apex_settings']['libraries_fonts']['special_fonts'] = [

@@ -235,6 +235,23 @@
   };
 
   /**
+   * Shows the font of the select a switch has put in use.
+   *
+   * @param {HTMLInputElement} input - The [data-apex-font-switch] checkbox.
+   */
+  const handleSwitchChange = (input) => {
+    const context = input.getAttribute('data-apex-font-switch');
+    const select = [
+      ...document.querySelectorAll(`[data-apex-font-select="${context}"]`),
+    ].find(
+      (item) => item.matches('[data-apex-font-switched]') === input.checked,
+    );
+    if (select) {
+      handleFontChange(select);
+    }
+  };
+
+  /**
    * Drupal behavior: attach font preview to all font select elements.
    */
   Drupal.behaviors.apexFontPreview = {
@@ -258,6 +275,15 @@
 
         select.addEventListener('change', select._apexFontChangeHandler);
       });
+
+      once('apex-font-switch', 'input[data-apex-font-switch]', context).forEach(
+        (input) => {
+          input._apexFontSwitchHandler = () => {
+            handleSwitchChange(input);
+          };
+          input.addEventListener('change', input._apexFontSwitchHandler);
+        },
+      );
     },
 
     detach(context, settings, trigger) {
@@ -271,6 +297,12 @@
             select.removeEventListener('change', select._apexFontChangeHandler);
             delete select._apexFontChangeHandler;
           }
+        });
+      once
+        .remove('apex-font-switch', 'input[data-apex-font-switch]', context)
+        .forEach((input) => {
+          input.removeEventListener('change', input._apexFontSwitchHandler);
+          delete input._apexFontSwitchHandler;
         });
     },
   };
