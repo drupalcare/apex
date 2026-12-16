@@ -835,12 +835,15 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
   block-size: 1.25rem;
 }
 
+/* The off position is stated, not assumed: Gin moves its own knob 16px to the
+   left when a switch is off, which pushed this one out of the clipped pill. */
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]::before {
   position: absolute;
   content: "";
   transition:
     transform var(--apex-set-speed) ease,
     background-color var(--apex-set-speed) ease;
+  transform: none;
   border-radius: 50%;
   background: var(--apex-set-control);
   inset-block-start: 0.1875rem;
@@ -864,6 +867,10 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--check
   box-shadow: 0 var(--apex-admin-border-thin) var(--apex-admin-border-medium) color-mix(in sRGB, var(--apex-admin-brand-navy-deep) 30%, transparent);
 }
 
+[dir="rtl"] form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:checked::before {
+  transform: translateX(-1rem);
+}
+
 form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-type--checkbox > input[type="checkbox"]:disabled {
   cursor: not-allowed;
   opacity: 0.55;
@@ -882,6 +889,12 @@ form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-checkbo
 
 form.system-theme-settings:is(#apex-settings#apex-settings, *) :is(.form-checkboxes, .form-radios) > .form-item {
   margin: 0;
+}
+
+/* The admin theme pulls a radio into a margin these items no longer have.
+   The message design cards place their own. */
+form.system-theme-settings:is(#apex-settings#apex-settings, *) .form-radios > .form-type--radio:not(.apex-msg-design__option) {
+  padding-inline-start: var(--input--label-spacing, 1.6875rem);
 }
 
 /* Help text starts folded behind a small outlined toggle

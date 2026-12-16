@@ -25,6 +25,9 @@ and this project adheres to
 - Pattern icons no longer return 404: the `--pb-sl-icon-*` tokens are
   registered with `@property`, so their image paths resolve against
   `pb-sl-base.css`.
+- APEX Theme Settings: a switch that is off shows its knob again. Gin shifted
+  it out of the pill, which left the switch empty.
+- APEX Theme Settings: radio buttons no longer hang over the edge of their box.
 - Menu icons are sized by height, so wide icons are no longer shown at half
   size.
 
