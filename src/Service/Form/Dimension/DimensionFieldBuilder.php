@@ -6,6 +6,8 @@ namespace Drupal\apex\Service\Form\Dimension;
 
 use Drupal\apex\Service\Security\CssDimensionSanitizerInterface;
 use Drupal\Component\Render\MarkupInterface;
+use Drupal\Component\Render\PlainTextOutput;
+use Drupal\Core\Render\Element;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslationInterface;
 
@@ -72,9 +74,10 @@ final class DimensionFieldBuilder implements DimensionFieldBuilderInterface {
       $description,
       [
         $name . '_value' => [
-          'label' => $this->t('Value'),
+          // The visible label is the group's; this names the input for
+          // screen readers and in error messages. Callers may override.
+          'label' => $label,
           'value' => $value,
-          // The lone input needs no visible title; callers may override.
           'properties' => $valueProperties + ['#title_display' => 'invisible'],
         ],
       ],
@@ -126,6 +129,13 @@ final class DimensionFieldBuilder implements DimensionFieldBuilderInterface {
     }
     // The container contract wins; wrapper attributes only add module hooks.
     $attributes += $wrapperAttributes;
+    // Several values carry their own short labels, so the group needs a name.
+    if (count($values) > 1) {
+      $attributes += [
+        'role' => 'group',
+        'aria-label' => PlainTextOutput::renderFromHtml($label),
+      ];
+    }
 
     $inputs = [
       '#type' => 'container',
@@ -172,7 +182,7 @@ final class DimensionFieldBuilder implements DimensionFieldBuilderInterface {
 
     $inputs[$unitName] = [
       '#type' => 'select',
-      '#title' => $this->t('Unit'),
+      '#title' => $this->t('@label: unit', ['@label' => $label]),
       '#title_display' => 'invisible',
       '#options' => [
         'px' => $this->t('px'),
@@ -185,6 +195,7 @@ final class DimensionFieldBuilder implements DimensionFieldBuilderInterface {
     return [
       '#type' => 'container',
       '#attributes' => $attributes,
+      '#after_build' => [[self::class, 'linkLabel']],
       'label' => [
         '#type' => 'label',
         '#title' => $label,
@@ -199,6 +210,39 @@ final class DimensionFieldBuilder implements DimensionFieldBuilderInterface {
         ],
       ],
     ];
+  }
+
+  /**
+   * After-build callback: points the visible label at the input it names.
+   *
+   * The input's id exists only once the form is built. A single value then
+   * needs no second, hidden label; its title stays for error messages.
+   *
+   * @param array<array-key, mixed> $element
+   *   The ".apex-admin-dim" container.
+   *
+   * @return array<array-key, mixed>
+   *   The container.
+   */
+  public static function linkLabel(array $element): array {
+    $controls = [];
+    foreach (Element::children($element['inputs']) as $key) {
+      if (!in_array('apex-admin-dim__unit', $element['inputs'][$key]['#attributes']['class'] ?? [], TRUE)) {
+        $controls[] = $key;
+      }
+    }
+    if (count($controls) === 1) {
+      $control = &$element['inputs'][$controls[0]];
+      $element['label']['#for'] = $control['#id'];
+      if (($control['#title_display'] ?? '') === 'invisible') {
+        $control['#title_display'] = 'none';
+      }
+    }
+    else {
+      // The values have labels of their own; this one names the group.
+      $element['label']['#id'] = NULL;
+    }
+    return $element;
   }
 
 }

@@ -701,10 +701,8 @@ final class CopyrightBlock extends BlockBase implements ContainerFactoryPluginIn
     $storedBreakpoint = (int) $config['copyright__collapse_breakpoint'];
     $tab['copyright__collapse_breakpoint'] = [
       '#type' => 'number',
-      '#title' => $this->t(
-        'Collapse breakpoint (px)',
-      ),
-      '#description' => $this->t('Below this width everything collapses and stacks vertically.'),
+      '#title' => $this->t('Collapse breakpoint'),
+      '#description' => $this->t('Below this width in pixels everything collapses and stacks vertically.'),
       '#default_value' => max(
         CopyrightDefaults::MIN_BREAKPOINT,
         min(CopyrightDefaults::MAX_BREAKPOINT, $storedBreakpoint),

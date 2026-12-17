@@ -31,6 +31,10 @@ _Pre-release alpha. Eleven runtime commits landed between the alpha tag and
 
 ### Changed
 
+- The override "Table style" and "Cell padding" settings say which tables they
+  apply to.
+- The "Responsive horizontal scroll" help no longer says tables in text fields
+  are left out; they scroll too.
 - The read path names the constant it reads rather than repeating its value.
 - Config colors route through the shared `CssColorSanitizer`.
 - Relicensed **MIT to GPL-2.0-or-later** with the rest of the free APEX suite.

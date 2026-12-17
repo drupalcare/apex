@@ -220,7 +220,9 @@ final class ApexMenuIconHooks {
     // Icon height (integer).
     $form['icon_settings']['row_2']['height'] = [
       '#type' => 'number',
-      '#title' => $this->stringTranslation->translate('Height (px)'),
+      '#title' => $this->stringTranslation->translate('Height'),
+      '#description' => $this->stringTranslation->translate('In pixels.'),
+      '#field_suffix' => 'px',
       '#min' => MenuIconManagerInterface::MIN_ICON_DIMENSION,
       '#max' => MenuIconManagerInterface::MAX_ICON_DIMENSION,
       '#default_value' => $iconHeight,
@@ -232,7 +234,9 @@ final class ApexMenuIconHooks {
     // Icon width (integer).
     $form['icon_settings']['row_2']['width'] = [
       '#type' => 'number',
-      '#title' => $this->stringTranslation->translate('Width (px)'),
+      '#title' => $this->stringTranslation->translate('Width'),
+      '#description' => $this->stringTranslation->translate('In pixels.'),
+      '#field_suffix' => 'px',
       '#min' => MenuIconManagerInterface::MIN_ICON_DIMENSION,
       '#max' => MenuIconManagerInterface::MAX_ICON_DIMENSION,
       '#default_value' => $iconWidth,

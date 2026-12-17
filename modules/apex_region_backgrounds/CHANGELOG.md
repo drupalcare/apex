@@ -43,6 +43,7 @@ _Pre-release alpha. Twenty-two runtime commits landed between the alpha tag and
 
 ### Changed
 
+- The background image settings say they apply only to an uploaded image.
 - **126 schema keys take their bound from one constant.**
 - The generated-asset URL and the registration step each have one owner.
 - Relicensed **MIT to GPL-2.0-or-later** with the rest of the free APEX suite.

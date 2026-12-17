@@ -28,6 +28,7 @@ _Pre-release alpha. Seventeen runtime commits landed between the alpha tag and
 
 ### Changed
 
+- The column layout settings say which setting applies to how many columns.
 - Relicensed **MIT to GPL-2.0-or-later** with the rest of the free APEX suite.
 
 ## [1.0.0-alpha1] — 2026-04-27

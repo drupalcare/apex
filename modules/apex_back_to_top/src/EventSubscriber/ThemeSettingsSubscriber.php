@@ -177,6 +177,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     // ---
     $locPosition->addField($form, 'back_to_top__position', [
       '#type' => 'select',
+      // Core would derive the tab's own id, and the label would miss.
+      '#id' => 'edit-back-to-top-button-position',
       '#title' => $this->t('Button position'),
       '#options' => [
         'bottom-right' => $this->t('Bottom right'),

@@ -167,6 +167,7 @@ final class RegionBackgroundFormBuilder implements RegionBackgroundFormBuilderIn
     $element['bg_image_wrapper'] = [
       '#type' => 'fieldset',
       '#title' => $this->t('Background image'),
+      '#description' => $this->t('The Size, Repeat, Blend mode and Position settings apply only to the uploaded image. Until an image is uploaded they have no effect.'),
       '#attributes' => [
         'class' => ['apex-admin-fieldset--bordered'],
       ],

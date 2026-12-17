@@ -30,6 +30,7 @@ _Pre-release alpha. Fourteen runtime commits landed between the alpha tag and
 
 ### Changed
 
+- Pixel fields show "px" beside the number instead of in the label.
 - Per-menu opt-in; vestigial field config deleted.
 - Defaults are single-sourced with `apex_menu_badge`.
 - Relicensed **MIT to GPL-2.0-or-later** with the rest of the free APEX suite.

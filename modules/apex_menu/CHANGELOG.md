@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Number errors on the menu block's style fields name the field instead of "Value".
 - **Saved link Target**: an external link set to "Same window" opened a new tab, because every external link
   was forced to `target="_blank"`. The Target saved on a link now wins, for external and internal links; an external
   link with none saved still opens a new tab with `rel="noopener"`. The hidden "(opens in new tab)" text appears on

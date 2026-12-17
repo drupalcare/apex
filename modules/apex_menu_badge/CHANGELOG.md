@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Pixel fields show "px" beside the number instead of in the label.
 - The `custom` badge's default colors follow the active color scheme: ground = the region's menu text color, text =
   the region's background (a pair every scheme, including generated ones, holds at AA). The previous grays remain the
   fallback outside an APEX region. Editor-chosen `bg_color` / `text_color` still override them.

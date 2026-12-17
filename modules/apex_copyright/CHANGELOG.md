@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Pixel fields show "px" beside the number instead of in the label.
 - Form help: Start year and Organization name now say they appear only where the Copyright Text contains `%year%` /
   `%site_name%` (an editor filled both and saw no year, because the text had no placeholder).
 - The twelve APEX sub-themes now ship their copyright block text with `© %year% %site_name%.` in front of their own

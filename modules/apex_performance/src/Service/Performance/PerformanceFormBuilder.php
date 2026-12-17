@@ -424,7 +424,7 @@ final class PerformanceFormBuilder implements PerformanceFormBuilderInterface {
     $element[$tab]['facades_fieldset'] = [
       '#type' => 'fieldset',
       '#title' => $this->t('Embed Facades'),
-      '#description' => $this->t('Each embedded YouTube or Vimeo iframe loads 600KB-1.5MB of scripts, tracking, and player assets on page load, even if the visitor never clicks play. Embed facades replace these heavy iframes with a lightweight placeholder (thumbnail image + SVG play button) that loads the actual player only when clicked. This eliminates third-party JavaScript from initial page load, reducing network requests by 20-40 per embed and significantly improving Largest Contentful Paint (LCP), Time to Interactive (TTI), and Lighthouse Performance scores.'),
+      '#description' => $this->t('Replaces the chosen embeds with a lightweight placeholder and loads the player when a visitor clicks it. Thumbnail previews still come from YouTube before the click.'),
       '#attributes' => ['class' => ['apex-admin-fieldset--bordered']],
       '#weight' => 0,
     ];
@@ -432,6 +432,7 @@ final class PerformanceFormBuilder implements PerformanceFormBuilderInterface {
       '#type' => 'checkbox',
       '#id' => ApexFormLocation::fieldNameToId('performance__embed_facades_on'),
       '#title' => $this->t('Enable embed facades'),
+      '#description' => $this->t('Choose below which embeds are replaced. If none is chosen, nothing changes.'),
       '#default_value' => $this->getBool('performance__embed_facades_on', $themeName),
     ];
     $element[$tab]['facades_fieldset']['facades_settings'] = [

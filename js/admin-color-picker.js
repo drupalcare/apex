@@ -109,6 +109,16 @@
     colorInput.type = 'color';
     colorInput.className = 'form-color form-element form-element--type-color';
 
+    // The swatch has no label of its own; borrow the text field's. "!" inserts
+    // it as it is: an attribute set here needs no escaping.
+    const label = textInput.labels?.[0]?.textContent.trim();
+    colorInput.setAttribute(
+      'aria-label',
+      label
+        ? Drupal.t('!label: color picker', { '!label': label })
+        : Drupal.t('Color picker'),
+    );
+
     const textValue = textInput.value;
     colorInput.value =
       textValue && isValidColor(textValue)

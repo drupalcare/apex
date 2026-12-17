@@ -17,6 +17,9 @@ and this project adheres to
   `<link rel="preload">` for that font's local file.
 
 ### Changed
+- Number-and-unit fields on admin forms name their inputs after the setting for
+  screen readers and error messages, instead of "Value" and "Unit". Color
+  swatches are named after their setting too.
 - The APEX capabilities script and the APEX Animation scroll fade script now
   load at the end of the page instead of in the page head. Both are Drupal
   behaviors, so they run at the same point as before.

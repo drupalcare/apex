@@ -49,6 +49,7 @@ final class LayoutFormBuilder implements LayoutFormBuilderInterface {
     return [
       '#type' => 'select',
       '#title' => $this->t("The two columns' settings for @region region", ['@region' => ucfirst($region)]),
+      '#description' => $this->t('Sets the column widths used when two columns in this region have content. With one column, this region uses a single column.'),
       '#default_value' => $default,
       '#options' => $options,
     ];
@@ -63,6 +64,7 @@ final class LayoutFormBuilder implements LayoutFormBuilderInterface {
     return [
       '#type' => 'select',
       '#title' => $this->t("The three columns' settings for @region region", ['@region' => ucfirst($region)]),
+      '#description' => $this->t('Sets the column widths used when three columns in this region have content. With two columns, the two-column setting is used.'),
       '#default_value' => $default,
       '#options' => $this->optionsProvider->getThreeColumnOptions(),
     ];
@@ -77,6 +79,7 @@ final class LayoutFormBuilder implements LayoutFormBuilderInterface {
     return [
       '#type' => 'select',
       '#title' => $this->t("The four columns' settings for @region region", ['@region' => ucfirst($region)]),
+      '#description' => $this->t('Sets the column widths used when four columns in this region have content. With three columns, the three-column setting is used.'),
       '#default_value' => $default,
       '#options' => $this->optionsProvider->getFourColumnOptions(),
     ];
@@ -90,8 +93,7 @@ final class LayoutFormBuilder implements LayoutFormBuilderInterface {
       '#type' => 'select',
       '#title' => $this->t('Mobile Layout Order'),
       '#description' => $this->t('Choose how the main content and sidebars should be ordered on mobile devices.'),
-      '#default_value' => $defaultValue
-        ?? LayoutOptionsProviderInterface::DEFAULT_MOBILE_ORDER,
+      '#default_value' => $defaultValue ?? LayoutOptionsProviderInterface::DEFAULT_MOBILE_ORDER,
       '#options' => $this->optionsProvider->getMobileLayoutOptions(),
     ];
   }

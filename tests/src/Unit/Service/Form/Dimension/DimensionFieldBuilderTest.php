@@ -203,7 +203,7 @@ final class DimensionFieldBuilderTest extends UnitTestCase {
    *   The active unit.
    */
   #[DataProvider('providerUnits')]
-  public function testDeclaredStepIsNeverAValidityGate(string $unit): void {
+  public function testDeclaredStepIsNeverValidityGate(string $unit): void {
     $range = DimensionFieldRange::fromPx(8, 32);
     $field = $this->builder->build(
       'typography__base_size',
@@ -327,6 +327,36 @@ final class DimensionFieldBuilderTest extends UnitTestCase {
   }
 
   /**
+   * Each input says which setting it belongs to, not just "Value" or "Unit".
+   */
+  public function testInputsAreNamedAfterTheSetting(): void {
+    $range = DimensionFieldRange::fromPx(0, 200);
+    $single = $this->builder->build('gap', 'Gap', 'Help.', 8, 'px', $range);
+    $this->assertSame('Gap', $single['inputs']['gap_value']['#title']);
+    $this->assertSame('invisible', $single['inputs']['gap_value']['#title_display']);
+    $this->assertArrayNotHasKey('role', $single['#attributes']);
+
+    $values = [
+      'small' => ['label' => 'Small', 'value' => 8],
+      'large' => ['label' => 'Large', 'value' => 16],
+    ];
+    $group = $this->builder->buildGroup('Title size', 'Help.', $values, 'title_unit', 'px', $range);
+    $this->assertSame('group', $group['#attributes']['role']);
+    $this->assertSame('Title size', $group['#attributes']['aria-label']);
+
+    // The form builder gives the ids; the callback then links the label.
+    $single['label']['#id'] = 'edit-label';
+    $single['inputs']['gap_value']['#id'] = 'edit-gap-value';
+    $linked = DimensionFieldBuilder::linkLabel($single);
+    $this->assertSame('edit-gap-value', $linked['label']['#for']);
+    $this->assertSame('none', $linked['inputs']['gap_value']['#title_display']);
+    $group['label']['#id'] = 'edit-label--2';
+    $linked = DimensionFieldBuilder::linkLabel($group);
+    $this->assertNull($linked['label']['#id']);
+    $this->assertArrayNotHasKey('#for', $linked['label']);
+  }
+
+  /**
    * A group applies one unit and one range to every value it holds.
    *
    * Typography settings store two screen sizes against one unit key, so both
@@ -444,7 +474,7 @@ final class DimensionFieldBuilderTest extends UnitTestCase {
       'The maximum width.',
       [
         'width__global_value' => [
-          'label' => 'Value',
+          'label' => 'Site width',
           'value' => 1400,
           'properties' => $validate + ['#title_display' => 'invisible'],
         ],
@@ -508,7 +538,7 @@ final class DimensionFieldBuilderTest extends UnitTestCase {
    * rootPx (0.0625) is awkward to hold an arrow on; a round tenth matches
    * Gutenberg's UnitControl and Chrome DevTools.
    */
-  public function testFromPxDerivesAUsableRemStep(): void {
+  public function testFromPxDerivesUsableRemStep(): void {
     $range = DimensionFieldRange::fromPx(0, 10);
 
     $this->assertSame(1, $range->stepPx);
@@ -637,7 +667,7 @@ final class DimensionFieldBuilderTest extends UnitTestCase {
    * The group exists because one unit governs several numbers, so a single
    * unclamped member is enough to make the form unsubmittable.
    */
-  public function testClampsEveryValueInAGroup(): void {
+  public function testClampsEveryValueInGroup(): void {
     $field = $this->builder->buildGroup(
       'Site name font size',
       'Small and large screen sizes.',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Unit;
 
 use Drupal\apex\Form\ApexFormLocation;
+use Drupal\Component\Utility\Html;
 use Drupal\Tests\apex\Traits\SourceTreeWalkerTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -444,6 +445,50 @@ final class TabPaneIdCollisionDriftTest extends TestCase {
       count($wrong),
       implode("\n  ", $wrong),
     ));
+  }
+
+  /**
+   * No setting field's derived id equals a pane id.
+   *
+   * Core derives a field's id from its key ('font__awesome' gives
+   * 'edit-font-awesome') and cannot see an explicit pane id, so both would
+   * print the same id and the field's label would point at the tab. Such a
+   * field sets an '#id' of its own. Reads fields declared with a literal key
+   * (180 when written); fields a builder method returns are not seen.
+   */
+  public function testNoFieldIdEqualsPaneId(): void {
+    $panes = self::panes();
+    $collisions = [];
+    $examined = 0;
+    // Every source file, not only those with panes: builders hold fields too.
+    foreach (self::sourceTreeWalker(self::moduleRoot() . '/modules') as $item) {
+      $file = $item->getPathname();
+      if (!$item->isFile() || $item->getExtension() !== 'php' || !str_contains($file, '/src/') || str_contains($file, '/tests/') || self::formFamily($file) !== 'theme-settings') {
+        continue;
+      }
+      $lines = explode("\n", (string) file_get_contents($file));
+      foreach ($lines as $i => $line) {
+        // An assigned key, a nested key, or ::addField().
+        if (preg_match("/^(\s*).*'([a-z0-9]+__[a-z0-9_]+)'(?:\]\s*=|\s*=>|,)\s*\[\s*$/", $line, $m) !== 1) {
+          continue;
+        }
+        $body = '';
+        for ($j = $i + 1; $j < count($lines) && !str_starts_with($lines[$j], $m[1] . ']'); $j++) {
+          $body .= $lines[$j] . "\n";
+        }
+        if (!str_contains($body, "'#type'")) {
+          continue;
+        }
+        $examined++;
+        $id = 'edit-' . Html::getId($m[2]);
+        if (!str_contains($body, "'#id'") && isset($panes['theme-settings|' . $id])) {
+          $collisions[] = sprintf('%s: %s renders id "%s", which a tab already has', self::moduleOf($file), $m[2], $id);
+        }
+      }
+    }
+
+    $this->assertGreaterThanOrEqual(170, $examined, 'The scan stopped seeing setting fields.');
+    $this->assertSame([], $collisions, implode("\n", $collisions));
   }
 
   /**

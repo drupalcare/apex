@@ -32,6 +32,7 @@ _Pre-release alpha. Twelve runtime commits landed between the alpha tag and
 
 ### Changed
 
+- Pixel fields show "px" beside the number instead of in the label.
 - Typography and layout-builder defaults deduplicated.
 - `hook_help()` text is translatable.
 - Relicensed **MIT to GPL-2.0-or-later** with the rest of the free APEX suite.

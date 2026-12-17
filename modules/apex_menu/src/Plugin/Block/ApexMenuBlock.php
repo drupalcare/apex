@@ -1322,7 +1322,7 @@ final class ApexMenuBlock extends BlockBase implements ContainerFactoryPluginInt
       $description,
       [
         $name => [
-          'label' => $this->t('Value'),
+          'label' => $label,
           'value' => is_numeric($value)
             ? (float) $value
             : ApexMenuDefaults::STYLE_DIMENSION_VALUE,

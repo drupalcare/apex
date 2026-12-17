@@ -266,7 +266,9 @@ final class MenuBadgeFormBuilder implements MenuBadgeFormBuilderInterface {
     // Badge text size (integer, min 6px).
     $form['badge_settings']['row_2']['text_size'] = [
       '#type' => 'number',
-      '#title' => $this->stringTranslation->translate('Text Size (px)'),
+      '#title' => $this->stringTranslation->translate('Text Size'),
+      '#description' => $this->stringTranslation->translate('In pixels.'),
+      '#field_suffix' => 'px',
       '#min' => 6,
       '#max' => 32,
       '#default_value' => $textSize,

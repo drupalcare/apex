@@ -195,7 +195,8 @@ class ApexLayoutBase extends LayoutDefault implements ContainerFactoryPluginInte
 
     $form['padding_inline'] = [
       '#type' => 'number',
-      '#title' => $this->t('Inline padding (px)'),
+      '#title' => $this->t('Inline padding'),
+      '#field_suffix' => 'px',
       '#description' => $this->t('Horizontal padding in pixels. 0 uses the region default.'),
       '#default_value' => $configuration['padding_inline'] ?? 0,
       '#min' => 0,
@@ -206,7 +207,8 @@ class ApexLayoutBase extends LayoutDefault implements ContainerFactoryPluginInte
 
     $form['padding_block'] = [
       '#type' => 'number',
-      '#title' => $this->t('Block padding (px)'),
+      '#title' => $this->t('Block padding'),
+      '#field_suffix' => 'px',
       '#description' => $this->t('Vertical padding in pixels. 0 uses the region default.'),
       '#default_value' => $configuration['padding_block'] ?? 0,
       '#min' => 0,
@@ -221,7 +223,8 @@ class ApexLayoutBase extends LayoutDefault implements ContainerFactoryPluginInte
     if ($this->isColumnarLayout()) {
       $form['gap'] = [
         '#type' => 'number',
-        '#title' => $this->t('Gap (px)'),
+        '#title' => $this->t('Gap'),
+        '#field_suffix' => 'px',
         '#description' => $this->t('Space between columns in pixels. 0 uses the layout default.'),
         '#default_value' => $configuration['gap'] ?? 0,
         '#min' => 0,
@@ -232,8 +235,9 @@ class ApexLayoutBase extends LayoutDefault implements ContainerFactoryPluginInte
 
       $form['collapse_breakpoint'] = [
         '#type' => 'number',
-        '#title' => $this->t('Collapse breakpoint (px)'),
-        '#description' => $this->t('Viewport width below which columns collapse to single column.'),
+        '#title' => $this->t('Collapse breakpoint'),
+        '#field_suffix' => 'px',
+        '#description' => $this->t('Viewport width in pixels below which columns collapse to single column.'),
         '#default_value' => $configuration['collapse_breakpoint'] ?? self::DEFAULT_BREAKPOINT,
         '#min' => self::BREAKPOINT_MIN,
         '#max' => self::BREAKPOINT_MAX,

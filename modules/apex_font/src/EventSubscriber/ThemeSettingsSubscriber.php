@@ -302,6 +302,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
 
     $form['apex_settings']['libraries_fonts']['font_awesome']['font__awesome'] = [
       '#type' => 'select',
+      // Core would derive the tab's own id, and the label would miss.
+      '#id' => 'edit-font-awesome-set',
       '#title' => $this->t('Font Awesome'),
       '#description' => $this->t("Font Awesome's icon set. Use it by adding its classes to your markup, for example @example.", [
         '@example' => '<i class="fa-solid fa-house"></i>',

@@ -8,6 +8,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\apex\Form\ApexFormLocation;
 use Drupal\apex\Service\Form\Color\ColorFieldBuilderInterface;
 use Drupal\apex_form\ApexFormDefaults;
+use Drupal\apex\Service\Form\Dimension\DimensionFieldBuilder;
 use Drupal\apex\Service\Form\Dimension\DimensionFieldBuilderInterface;
 use Drupal\apex\Service\Form\Dimension\DimensionFieldRange;
 use Drupal\apex\Service\Security\CssDimensionSanitizerInterface;
@@ -415,6 +416,7 @@ final class FormElementsFormBuilder implements FormElementsFormBuilderInterface 
       '#attributes' => [
         'class' => ['apex-admin-dim', 'apex-admin-dim--unit-gray'],
       ],
+      '#after_build' => [[DimensionFieldBuilder::class, 'linkLabel']],
       'label' => [
         '#type' => 'label',
         '#title' => $this->t('Border Style'),
@@ -425,7 +427,7 @@ final class FormElementsFormBuilder implements FormElementsFormBuilderInterface 
         '#attributes' => ['class' => ['apex-admin-dim__inputs']],
         'form__border_style' => [
           '#type' => 'select',
-          '#title' => $this->t('Style'),
+          '#title' => $this->t('Border Style'),
           '#title_display' => 'invisible',
           '#options' => $translatedOptions,
           '#default_value' => $currentStyle,

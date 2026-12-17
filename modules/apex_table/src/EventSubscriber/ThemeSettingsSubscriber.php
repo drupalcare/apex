@@ -271,8 +271,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         ]
       ),
       '#options' => $this->getStyleOptions(),
-      '#default_value' => $this->setting('table__style_value', $themeName)
-        ?? ApexTableDefaults::STYLE,
+      '#default_value' => $this->setting('table__style_value', $themeName) ?? ApexTableDefaults::STYLE,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
     $container['style_padding_row']['table__padding_value'] = [
@@ -288,8 +287,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         ]
       ),
       '#options' => $this->getPaddingOptions(),
-      '#default_value' => $this->setting('table__padding_value', $themeName)
-        ?? ApexTableDefaults::PADDING,
+      '#default_value' => $this->setting('table__padding_value', $themeName) ?? ApexTableDefaults::PADDING,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
 
@@ -331,9 +329,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#type' => 'checkbox',
       '#id' => ApexFormLocation::fieldNameToId('table__responsive_on'),
       '#title' => $this->t('Responsive horizontal scroll'),
-      '#description' => $this->t('Wraps tables in a scrollable container so wide tables can be scrolled horizontally on small screens instead of breaking the page layout. Applies to Views and system tables only — content tables (CKEditor HTML) cannot be wrapped because their markup is raw HTML inside text fields.'),
-      '#default_value' => $this->setting('table__responsive_on', $themeName)
-        ?? ApexTableDefaults::RESPONSIVE,
+      '#description' => $this->t('Wraps tables in a scrollable container so wide tables can be scrolled horizontally on small screens instead of breaking the page layout. Applies to Views tables, system tables and tables in text fields.'),
+      '#default_value' => $this->setting('table__responsive_on', $themeName) ?? ApexTableDefaults::RESPONSIVE,
       '#weight' => 7,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
@@ -362,8 +359,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#id' => ApexFormLocation::fieldNameToId('table__system_override_on'),
       '#title' => $this->t('Override global style for system tables'),
       '#description' => $this->t('When enabled, system tables use their own style, padding, and color settings instead of global. Values are copied from global on first enable. Unchecking and saving resets all overrides.'),
-      '#default_value' => $this->setting('table__system_override_on', $themeName)
-        ?? ApexTableDefaults::OVERRIDE,
+      '#default_value' => $this->setting('table__system_override_on', $themeName) ?? ApexTableDefaults::OVERRIDE,
       '#weight' => 0,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
@@ -383,6 +379,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     $container['system_style_padding_row']['table__system_style_value'] = [
       '#type' => 'select',
       '#title' => $this->t('Table style'),
+      '#description' => $this->t('Same four styles as the global Table style, used for system tables only.'),
       '#options' => $this->getStyleOptions(),
       '#default_value' => $this->resolve($themeName, TableStyleBuilderInterface::CONTEXT_SYSTEM, 'style_value', ApexTableDefaults::STYLE),
       '#attributes' => ['data-module' => 'apex_table'],
@@ -390,6 +387,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     $container['system_style_padding_row']['table__system_padding_value'] = [
       '#type' => 'select',
       '#title' => $this->t('Cell padding'),
+      '#description' => $this->t('Same four sizes as the global Cell padding, used for system tables only.'),
       '#options' => $this->getPaddingOptions(),
       '#default_value' => $this->resolve($themeName, TableStyleBuilderInterface::CONTEXT_SYSTEM, 'padding_value', ApexTableDefaults::PADDING),
       '#attributes' => ['data-module' => 'apex_table'],
@@ -469,9 +467,8 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
       '#type' => 'checkbox',
       '#id' => ApexFormLocation::fieldNameToId('table__content_override_on'),
       '#title' => $this->t('Override global style for content tables'),
-      '#description' => $this->t('When enabled, tables inside text fields (CKEditor content) use their own style, padding, and color settings instead of global. Values are copied from global on first enable. Unchecking and saving resets all overrides. Responsive scroll is not available for content tables because their markup is raw HTML inside text fields.'),
-      '#default_value' => $this->setting('table__content_override_on', $themeName)
-        ?? ApexTableDefaults::OVERRIDE,
+      '#description' => $this->t('When enabled, tables inside text fields (CKEditor content) use their own style, padding, and color settings instead of global. Values are copied from global on first enable. Unchecking and saving resets all overrides.'),
+      '#default_value' => $this->setting('table__content_override_on', $themeName) ?? ApexTableDefaults::OVERRIDE,
       '#weight' => 0,
       '#attributes' => ['data-module' => 'apex_table'],
     ];
@@ -491,6 +488,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     $container['content_style_padding_row']['table__content_style_value'] = [
       '#type' => 'select',
       '#title' => $this->t('Table style'),
+      '#description' => $this->t('Same four styles as the global Table style, used for tables in text fields only.'),
       '#options' => $this->getStyleOptions(),
       '#default_value' => $this->resolve($themeName, TableStyleBuilderInterface::CONTEXT_CONTENT, 'style_value', ApexTableDefaults::STYLE),
       '#attributes' => ['data-module' => 'apex_table'],
@@ -498,6 +496,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
     $container['content_style_padding_row']['table__content_padding_value'] = [
       '#type' => 'select',
       '#title' => $this->t('Cell padding'),
+      '#description' => $this->t('Same four sizes as the global Cell padding, used for tables in text fields only.'),
       '#options' => $this->getPaddingOptions(),
       '#default_value' => $this->resolve($themeName, TableStyleBuilderInterface::CONTEXT_CONTENT, 'padding_value', ApexTableDefaults::PADDING),
       '#attributes' => ['data-module' => 'apex_table'],
