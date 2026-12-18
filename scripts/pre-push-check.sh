@@ -84,6 +84,9 @@ if [ -n "$DIRTY" ]; then
 fi
 
 PHP_FILES="$(grep -E '\.(php|module|inc|install|theme|profile)$' "$CHANGED" | grep -v '^scripts/' || true)"
+# PHPStan gets the same files minus tests: phpstan.neon excludes */tests/* and */Tests/*, and a push of tests
+# alone otherwise ends in "No files found to analyse", which is not a finding (2026-12-17).
+STAN_FILES="$(echo "$PHP_FILES" | grep -Ev '(^|/)(tests|Tests)/' || true)"
 
 # 1. APEX's own coding standard (phpcs.xml loads the Apex sniffs).
 if [ -n "$PHP_FILES" ]; then
@@ -98,7 +101,7 @@ fi
 PHPSTAN_VERSION="$($PHP_CMD "$PHPSTAN" --version 2>/dev/null | grep -oE 'Tool [0-9]+' | grep -oE '[0-9]+')"
 if [ -n "$PHP_FILES" ] && [ "$PHPSTAN_VERSION" != "2" ]; then
   fail "phpstan: $PHPSTAN is major '${PHPSTAN_VERSION:-unknown}', CI runs 2.x; set git config apex.phpstan to a PHPStan 2 binary that can load apex.drupalRoot"
-elif [ -n "$PHP_FILES" ]; then
+elif [ -n "$STAN_FILES" ]; then
   # CI runs the newest core. On an older local core, declare the newer core
   # class the code already supports, or PHPStan calls it unknown here only.
   STAN_CONFIG="$REPO/phpstan.neon"
@@ -129,7 +132,7 @@ STUB
     printf 'includes:\n  - %s\nparameters:\n  scanFiles:\n    - %s\n' "$REPO/phpstan.neon" "$LOG_DIR/newer-core.php" > "$STAN_CONFIG"
     note "phpstan: local core has no ManagedFileElementHelper (11.5); using its declaration"
   fi
-  if (cd "$DRUPAL_ROOT" && $PHP_CMD "$PHPSTAN" analyse -c "$STAN_CONFIG" --no-progress --autoload-file="$DRUPAL_ROOT/vendor/autoload.php" $(echo "$PHP_FILES" | sed "s#^#$REPO/#")) > "$LOG_DIR/phpstan.txt" 2>&1; then
+  if (cd "$DRUPAL_ROOT" && $PHP_CMD "$PHPSTAN" analyse -c "$STAN_CONFIG" --no-progress --autoload-file="$DRUPAL_ROOT/vendor/autoload.php" $(echo "$STAN_FILES" | sed "s#^#$REPO/#")) > "$LOG_DIR/phpstan.txt" 2>&1; then
     note "phpstan (phpstan.neon): clean"
   else
     fail "phpstan (phpstan.neon): $LOG_DIR/phpstan.txt"; cat "$LOG_DIR/phpstan.txt" >&2

@@ -459,7 +459,8 @@ final class CkeditorRegionPaletteDriftTest extends TestCase {
       $rest = preg_replace(
         [
           '/var\(--(r|apex)-[a-z0-9-]+\)/',
-          '/color-mix\(\s*in srgb\s*,/',
+          // CSS keywords are case-insensitive; Stylelint writes sRGB.
+          '/color-mix\(\s*in srgb\s*,/i',
           // A token painted as a layer over another (CKEditor reads these
           // through the `background` shorthand).
           '/\blinear-gradient\(/',
