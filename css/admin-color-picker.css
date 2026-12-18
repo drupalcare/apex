@@ -75,7 +75,9 @@
   cursor: pointer;
   background: transparent;
   flex-shrink: 0;
-  transition: border-color var(--apex-admin-duration-base) ease, box-shadow var(--apex-admin-duration-base) ease;
+  transition:
+    border-color var(--apex-admin-duration-base) ease,
+    box-shadow var(--apex-admin-duration-base) ease;
 }
 
 [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="color"]:hover {
@@ -117,7 +119,9 @@
   font-weight: 400;
   background-color: var(--gin-bg-layer, var(--gin-bg-item, transparent));
   color: var(--gin-color-text, inherit);
-  transition: border-color var(--apex-admin-duration-base) ease, box-shadow var(--apex-admin-duration-base) ease;
+  transition:
+    border-color var(--apex-admin-duration-base) ease,
+    box-shadow var(--apex-admin-duration-base) ease;
 }
 
 [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper input[type="text"]:hover {
@@ -149,7 +153,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background var(--apex-admin-duration-base) ease, color var(--apex-admin-duration-base) ease, border-color var(--apex-admin-duration-base) ease;
+  transition:
+    background var(--apex-admin-duration-base) ease,
+    color var(--apex-admin-duration-base) ease,
+    border-color var(--apex-admin-duration-base) ease;
 }
 
 [data-drupal-selector="apex-color-picker"] .apex-color-picker__wrapper .apex-color__clear-btn:hover {
@@ -275,7 +282,6 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
-
 
 /* ============================================================================
  * Field Wrapper with Category Border

@@ -17,8 +17,9 @@
 .apex-social--entrance-slide {
   opacity: 0;
   transform: translateY(var(--apex-space-m));
-  transition: opacity var(--apex-transition-slow),
-              transform var(--apex-transition-slow);
+  transition:
+    opacity var(--apex-transition-slow),
+    transform var(--apex-transition-slow);
 }
 
 .apex-social--entrance-slide.apex-social--entered {

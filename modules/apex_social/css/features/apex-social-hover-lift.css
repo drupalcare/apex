@@ -20,9 +20,10 @@
 }
 
 .apex-social--hover-lift .apex-social__link {
-  transition: transform var(--apex-transition-slow),
-              opacity var(--apex-social-transition),
-              box-shadow var(--apex-transition-slow);
+  transition:
+    transform var(--apex-transition-slow),
+    opacity var(--apex-social-transition),
+    box-shadow var(--apex-transition-slow);
 }
 
 .apex-social--hover-lift .apex-social__link:hover,

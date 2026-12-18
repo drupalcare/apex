@@ -12,78 +12,76 @@
  */
 
 @layer apex.components {
-@media (min-width: 36rem) {
-  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__toggler {
-    pointer-events: none;
-    cursor: default;
+  @media (min-width: 36rem) {
+    .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__toggler {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li:hover > ul.apex-menu__submenu {
+      display: block !important;
+    }
+
+    .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children > a:hover,
+    .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children > button:hover {
+      color: inherit;
+      background-color: inherit;
+    }
+
+    .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children:hover > a,
+    .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children:hover > button {
+      color: var(--r-menu-text-hover, var(--r-text));
+      background-color: var(--r-menu-background-hover, var(--r-background));
+    }
   }
 
-  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li:hover > ul.apex-menu__submenu {
-    display: block !important;
-  }
-
-  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children > a:hover,
-  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children > button:hover {
-    color: inherit;
-    background-color: inherit;
-  }
-
-  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children:hover > a,
-  .apex-menu--type-sidebar.apex-menu--mode-hover.apex-menu--bp-576 .apex-menu__sidebar li.apex-menu__item--has-children:hover > button {
-    color: var(--r-menu-text-hover, var(--r-text));
-    background-color: var(--r-menu-background-hover, var(--r-background));
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  /* No motion-dependent styles in this file. */
-}
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion-dependent styles in this file. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  /* No contrast-dependent styles in this file. */
-}
+  @media (prefers-contrast: more) {
+    /* No contrast-dependent styles in this file. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  /* No color-dependent styles in this file. */
-}
+  @media (forced-colors: active) {
+    /* No color-dependent styles in this file. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  /* No print-specific styles in this file. */
-}
+  @media print {
+    /* No print-specific styles in this file. */
+  }
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Fold on small screens (menu__sidebar_fold_on), 576px
    Below the breakpoint the list is closed until the fold button opens it;
    from the breakpoint up the button is not shown and the list is open.
    ========================================================================== */
 
-@media (max-width: 35.99875rem) {
-  html.js .apex-menu--type-sidebar.apex-menu--sidebar-fold.apex-menu--bp-576:not(.is-unfolded) .apex-menu__fold {
-    display: none;
+  @media (max-width: 35.99875rem) {
+    html.js .apex-menu--type-sidebar.apex-menu--sidebar-fold.apex-menu--bp-576:not(.is-unfolded) .apex-menu__fold {
+      display: none;
+    }
   }
-}
 
-@media (min-width: 36rem) {
-  .apex-menu--type-sidebar.apex-menu--sidebar-fold.apex-menu--bp-576 .apex-menu__fold-toggle {
-    display: none;
+  @media (min-width: 36rem) {
+    .apex-menu--type-sidebar.apex-menu--sidebar-fold.apex-menu--bp-576 .apex-menu__fold-toggle {
+      display: none;
+    }
   }
-}
-
 } /* end @layer apex.components */

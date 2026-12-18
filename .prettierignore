@@ -1,0 +1,9 @@
+# Files Prettier must not reformat (read by the kit's lint tools with the kit's own ignore list).
+# Generated from Google Fonts downloads; tests and the preload lookup read their url('...') text exactly.
+modules/apex_font/assets/font-face/
+# Third-party icon fonts, shipped as their vendors publish them.
+modules/apex_font/assets/font-awesome-7.0.1.css
+modules/apex_font/assets/material-symbols-*.css
+# Generated from each scheme's YAML; SignatureSchemePaletteRootDriftTest compares the :root block exactly.
+modules/apex_schemes/signature_schemes/
+modules/apex_schemes/tests/fixtures/signature_schemes/

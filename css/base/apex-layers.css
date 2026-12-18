@@ -33,8 +33,7 @@
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-@layer
-  apex.reset,
+@layer apex.reset,
   apex.tokens,
   apex.base,
   apex.layout,

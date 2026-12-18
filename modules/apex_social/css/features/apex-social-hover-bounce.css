@@ -25,8 +25,9 @@
 }
 
 .apex-social--hover-bounce .apex-social__link {
-  transition: transform var(--apex-duration-slow) var(--apex-social-ease-bounce),
-              opacity var(--apex-social-transition);
+  transition:
+    transform var(--apex-duration-slow) var(--apex-social-ease-bounce),
+    opacity var(--apex-social-transition);
 }
 
 .apex-social--hover-bounce .apex-social__link:hover,

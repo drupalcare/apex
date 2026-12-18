@@ -99,8 +99,9 @@
 /* Base styles for border animation. */
 .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner {
   position: relative;
-  transition: box-shadow var(--apex-duration-slow) var(--apex-ease-in-out),
-              transform var(--apex-duration-slow) var(--apex-ease-in-out);
+  transition:
+    box-shadow var(--apex-duration-slow) var(--apex-ease-in-out),
+    transform var(--apex-duration-slow) var(--apex-ease-in-out);
   overflow: hidden !important;
 }
 
@@ -111,17 +112,14 @@
 
 /* Before pseudo-element for top-right border trace. */
 .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::before {
-  content: '';
+  content: "";
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
   inline-size: 0;
   block-size: 0;
   background-color: transparent;
-  border:
-    var(--apex-animated-border-width, var(--apex-px4, 4px))
-    var(--apex-animated-border-style, solid)
-    transparent;
+  border: var(--apex-animated-border-width, var(--apex-px4, 4px)) var(--apex-animated-border-style, solid) transparent;
   transition: opacity var(--apex-duration-slow) var(--apex-ease-out);
   opacity: 0;
 }
@@ -133,17 +131,14 @@
 
 /* After pseudo-element for bottom-left border trace. */
 .apex-page .apex-container.apex-animation-border--active .apex-region-slot__inner::after {
-  content: '';
+  content: "";
   position: absolute;
   inset-block-end: 0;
   inset-inline-end: 0;
   inline-size: 0;
   block-size: 0;
   background-color: transparent;
-  border:
-    var(--apex-animated-border-width, var(--apex-px4, 4px))
-    var(--apex-animated-border-style, solid)
-    transparent;
+  border: var(--apex-animated-border-width, var(--apex-px4, 4px)) var(--apex-animated-border-style, solid) transparent;
   transition: opacity var(--apex-duration-slow) var(--apex-ease-out);
   opacity: 0;
 }

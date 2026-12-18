@@ -12,57 +12,57 @@
  */
 
 @layer apex.components {
-
-/* ==========================================================================
+  /* ==========================================================================
    Scroll Toggle
    ========================================================================== */
 
-.apex-share[data-apex-share-scroll-toggle] {
-  transition: transform var(--apex-share-transition),
-              visibility var(--apex-share-transition);
-}
+  .apex-share[data-apex-share-scroll-toggle] {
+    transition:
+      transform var(--apex-share-transition),
+      visibility var(--apex-share-transition);
+  }
 
-.apex-share--scroll-hidden {
-  pointer-events: none;
-}
+  .apex-share--scroll-hidden {
+    pointer-events: none;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .apex-share[data-apex-share-scroll-toggle] {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .apex-share[data-apex-share-scroll-toggle] {
+      transition: none;
+    }
+
+    .apex-share--scroll-hidden {
+      visibility: hidden;
+    }
   }
 
-  .apex-share--scroll-hidden {
-    visibility: hidden;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  /* No contrast-specific overrides needed. */
-}
+  @media (prefers-contrast: more) {
+    /* No contrast-specific overrides needed. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  /* No forced-colors overrides needed. */
-}
+  @media (forced-colors: active) {
+    /* No forced-colors overrides needed. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  .apex-share--scroll-hidden {
-    display: none;
+  @media print {
+    .apex-share--scroll-hidden {
+      display: none;
+    }
   }
-}
 } /* end @layer apex.components */

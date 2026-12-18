@@ -15,52 +15,52 @@
  */
 
 @layer apex.components {
-.apex-wg-date-status {
-  font-variant-numeric: tabular-nums;
-}
+  .apex-wg-date-status {
+    font-variant-numeric: tabular-nums;
+  }
 
-.apex-wg-date-status.apex-wg-date-status--closing {
-  color: var(--r-heading);
-  font-weight: var(--apex-font-bold);
-}
+  .apex-wg-date-status.apex-wg-date-status--closing {
+    color: var(--r-heading);
+    font-weight: var(--apex-font-bold);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .apex-wg-date-status {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .apex-wg-date-status {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-wg-date-status.apex-wg-date-status--closing {
-    color: var(--r-text);
+  @media (prefers-contrast: more) {
+    .apex-wg-date-status.apex-wg-date-status--closing {
+      color: var(--r-text);
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-wg-date-status.apex-wg-date-status--closing {
-    color: CanvasText;
+  @media (forced-colors: active) {
+    .apex-wg-date-status.apex-wg-date-status--closing {
+      color: CanvasText;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  .apex-wg-date-status {
-    color: inherit;
+  @media print {
+    .apex-wg-date-status {
+      color: inherit;
+    }
   }
-}
 } /* end @layer apex.components */

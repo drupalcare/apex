@@ -21,72 +21,69 @@
  */
 
 @layer apex.components {
-
-/* ==========================================================================
+  /* ==========================================================================
    APEX Breadcrumb: Scroll
    Pattern: ul.apex-breadcrumb__menu, loaded only when the feature is on
    ========================================================================== */
 
-/**
+  /**
  * Breadcrumb horizontal scrolling.
  */
-ul.apex-breadcrumb__menu {
-  overflow-x: auto;
-  white-space: nowrap;
-  flex-wrap: nowrap;
-}
+  ul.apex-breadcrumb__menu {
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
 
-/**
+  /**
  * Scrollbar styling for better UX.
  */
-ul.apex-breadcrumb__menu::-webkit-scrollbar {
-  block-size: var(--apex-px4);
-}
+  ul.apex-breadcrumb__menu::-webkit-scrollbar {
+    block-size: var(--apex-px4);
+  }
 
-ul.apex-breadcrumb__menu::-webkit-scrollbar-track {
-  background: transparent;
-}
+  ul.apex-breadcrumb__menu::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
-  background-color: var(--r-border);
-  border-radius: var(--apex-px2);
-}
+  ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
+    background-color: var(--r-border);
+    border-radius: var(--apex-px2);
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    Reduced motion - no relevant animations in this file.
    -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  /* Scroll behavior has no animations - placeholder for compliance. */
-}
+  @media (prefers-reduced-motion: reduce) {
+    /* Scroll behavior has no animations - placeholder for compliance. */
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    High contrast - ensure scrollbar is visible.
    -------------------------------------------------------------------------- */
-@media (prefers-contrast: more) {
-  ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
-    background-color: CanvasText;
+  @media (prefers-contrast: more) {
+    ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
+      background-color: CanvasText;
+    }
   }
-}
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    Forced colors - system colors for scrollbar.
    -------------------------------------------------------------------------- */
-@media (forced-colors: active) {
-  ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
-    background-color: CanvasText;
+  @media (forced-colors: active) {
+    ul.apex-breadcrumb__menu::-webkit-scrollbar-thumb {
+      background-color: CanvasText;
+    }
   }
-}
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    Print: Disable scrolling - breadcrumbs wrap naturally.
    -------------------------------------------------------------------------- */
-@media print {
-  ul.apex-breadcrumb__menu {
-    overflow-x: visible;
-    white-space: normal;
-    flex-wrap: wrap;
+  @media print {
+    ul.apex-breadcrumb__menu {
+      overflow-x: visible;
+      white-space: normal;
+      flex-wrap: wrap;
+    }
   }
-}
-
-
 } /* end @layer apex.components */
