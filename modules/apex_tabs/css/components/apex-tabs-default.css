@@ -12,12 +12,13 @@
 
 .apex-page .tabs.apex-tabs--default > li > a {
   color: var(--apex-tab-color);
-  transition: color var(--apex-duration-fast) var(--apex-ease-out),
-              background-color var(--apex-duration-fast) var(--apex-ease-out);
+  transition:
+    color var(--apex-duration-fast) var(--apex-ease-out),
+    background-color var(--apex-duration-fast) var(--apex-ease-out);
 }
 
 .apex-page .tabs.apex-tabs--default > li > a:where(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--apex-tab-color) 10%, var(--r-background, Canvas) 90%);
+  background: color-mix(in sRGB, var(--apex-tab-color) 10%, var(--r-background, Canvas) 90%);
 }
 
 .apex-page .tabs.apex-tabs--default > li.is-active > a {

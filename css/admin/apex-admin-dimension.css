@@ -115,7 +115,9 @@
   font-size: 0.875rem;
   border: var(--apex-admin-border-medium) solid var(--apex-admin-border);
   border-radius: var(--apex-admin-radius-md);
-  transition: border-color var(--apex-admin-duration-base) ease, box-shadow var(--apex-admin-duration-base) ease;
+  transition:
+    border-color var(--apex-admin-duration-base) ease,
+    box-shadow var(--apex-admin-duration-base) ease;
 }
 
 /* Color-coded value borders - px (blue) */
@@ -125,7 +127,7 @@
 
 .apex-admin-dim--unit-px .apex-admin-dim__value:focus {
   border-color: var(--apex-admin-unit-px-hover);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-px) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in sRGB, var(--apex-admin-unit-px) 25%, transparent);
   outline: none;
 }
 
@@ -136,7 +138,7 @@
 
 .apex-admin-dim--unit-rem .apex-admin-dim__value:focus {
   border-color: var(--apex-admin-unit-rem-hover);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-rem) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in sRGB, var(--apex-admin-unit-rem) 25%, transparent);
   outline: none;
 }
 
@@ -147,7 +149,7 @@
 
 .apex-admin-dim--unit-gray .apex-admin-dim__value:focus {
   border-color: var(--apex-admin-unit-default-hover);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-default) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in sRGB, var(--apex-admin-unit-default) 25%, transparent);
   outline: none;
 }
 
@@ -195,11 +197,11 @@
 }
 
 .apex-admin-dim__spin-button--up::before {
-  border-block-end: var(--apex-admin-border-xheavy) solid currentcolor;
+  border-block-end: var(--apex-admin-border-xheavy) solid currentColor;
 }
 
 .apex-admin-dim__spin-button--down::before {
-  border-block-start: var(--apex-admin-border-xheavy) solid currentcolor;
+  border-block-start: var(--apex-admin-border-xheavy) solid currentColor;
 }
 
 .apex-admin-dim__spin-button:hover {
@@ -219,19 +221,21 @@
   border-radius: var(--apex-admin-radius-md);
   background-color: var(--apex-admin-bg);
   cursor: pointer;
-  transition: border-color var(--apex-admin-duration-base) ease, background-color var(--apex-admin-duration-base) ease;
+  transition:
+    border-color var(--apex-admin-duration-base) ease,
+    background-color var(--apex-admin-duration-base) ease;
 }
 
 /* Color-coded unit dropdown - px (blue) */
 .apex-admin-dim--unit-px .apex-admin-dim__unit {
   border-color: var(--apex-admin-unit-px);
   color: var(--apex-admin-unit-px);
-  background-color: color-mix(in srgb, var(--apex-admin-unit-px) 5%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-admin-unit-px) 5%, transparent);
 }
 
 .apex-admin-dim--unit-px .apex-admin-dim__unit:focus {
   border-color: var(--apex-admin-unit-px-hover);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-px) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in sRGB, var(--apex-admin-unit-px) 25%, transparent);
   outline: none;
 }
 
@@ -239,12 +243,12 @@
 .apex-admin-dim--unit-rem .apex-admin-dim__unit {
   border-color: var(--apex-admin-unit-rem);
   color: var(--apex-admin-unit-rem);
-  background-color: color-mix(in srgb, var(--apex-admin-unit-rem) 5%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-admin-unit-rem) 5%, transparent);
 }
 
 .apex-admin-dim--unit-rem .apex-admin-dim__unit:focus {
   border-color: var(--apex-admin-unit-rem-hover);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-rem) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in sRGB, var(--apex-admin-unit-rem) 25%, transparent);
   outline: none;
 }
 
@@ -265,7 +269,7 @@
 
 .apex-admin-dim__style-select:focus {
   border-color: var(--apex-admin-unit-default-hover);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apex-admin-unit-default) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in sRGB, var(--apex-admin-unit-default) 25%, transparent);
   outline: none;
 }
 
@@ -295,11 +299,11 @@
 }
 
 .gin--dark-mode .apex-admin-dim--unit-px .apex-admin-dim__unit {
-  background-color: color-mix(in srgb, var(--apex-admin-unit-px) 10%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-admin-unit-px) 10%, transparent);
 }
 
 .gin--dark-mode .apex-admin-dim--unit-rem .apex-admin-dim__unit {
-  background-color: color-mix(in srgb, var(--apex-admin-unit-rem) 10%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-admin-unit-rem) 10%, transparent);
 }
 
 .gin--dark-mode .apex-admin-dim__style-select {

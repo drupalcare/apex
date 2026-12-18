@@ -77,7 +77,7 @@ body:has(#toolbar-administration) .apex-blueprint {
   padding: 0.875rem;
   border: var(--apex-admin-border-thin) solid var(--apex-status-line);
   border-radius: var(--apex-admin-radius-lg);
-  background-color: color-mix(in srgb, var(--apex-status-text) 3%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-status-text) 3%, transparent);
 }
 
 .apex-blueprint__row {
@@ -152,16 +152,12 @@ body:has(#toolbar-administration) .apex-blueprint {
 
 .apex-blueprint__tile--enabled {
   border-color: var(--apex-status-ok);
-  background-color: color-mix(in srgb, var(--apex-status-ok) 18%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-status-ok) 18%, transparent);
 }
 
 .apex-blueprint__tile--disabled {
   border-color: var(--apex-status-disabled);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--apex-status-disabled) 22%, transparent) 0 0.25rem,
-    transparent 0.25rem 0.5rem
-  );
+  background-image: repeating-linear-gradient(-45deg, color-mix(in sRGB, var(--apex-status-disabled) 22%, transparent) 0 0.25rem, transparent 0.25rem 0.5rem);
 }
 
 .apex-blueprint__tile--empty {
@@ -176,14 +172,14 @@ body:has(#toolbar-administration) .apex-blueprint {
 
 /* A tile answers the pointer: it lifts, so the map invites a click. */
 .apex-blueprint__tile:hover {
-  box-shadow: 0 0.375rem 0.875rem color-mix(in srgb, var(--apex-admin-brand-navy) 16%, transparent);
+  box-shadow: 0 0.375rem 0.875rem color-mix(in sRGB, var(--apex-admin-brand-navy) 16%, transparent);
   transform: translateY(calc(-1 * var(--apex-admin-border-thin)));
 }
 
 /* The chosen tile also wears the APEX blue and teal ring, on top of the
    outline below, which keeps the state readable without the color. */
 .apex-blueprint__tile[aria-pressed="true"] {
-  box-shadow: 0 0 0 var(--apex-admin-border-heavy) color-mix(in srgb, var(--apex-admin-brand-teal) 35%, transparent);
+  box-shadow: 0 0 0 var(--apex-admin-border-heavy) color-mix(in sRGB, var(--apex-admin-brand-teal) 35%, transparent);
 }
 
 /* Chosen: an outline, never a fill, so it never hides the state. */
@@ -259,17 +255,17 @@ body:has(#toolbar-administration) .apex-blueprint {
 }
 
 .apex-blueprint__state--enabled {
-  background-color: color-mix(in srgb, var(--apex-status-ok) 16%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-status-ok) 16%, transparent);
   color: var(--apex-status-ok);
 }
 
 .apex-blueprint__state--disabled {
-  background-color: color-mix(in srgb, var(--apex-status-disabled) 16%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-status-disabled) 16%, transparent);
   color: var(--apex-status-disabled);
 }
 
 .apex-blueprint__state--empty {
-  background-color: color-mix(in srgb, var(--apex-status-empty) 14%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-status-empty) 14%, transparent);
   color: var(--apex-status-empty);
 }
 
@@ -378,16 +374,12 @@ body:has(#toolbar-administration) .apex-blueprint {
 
 .apex-blueprint__key--enabled::before {
   border-color: var(--apex-status-ok);
-  background-color: color-mix(in srgb, var(--apex-status-ok) 18%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-status-ok) 18%, transparent);
 }
 
 .apex-blueprint__key--disabled::before {
   border-color: var(--apex-status-disabled);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--apex-status-disabled) 22%, transparent) 0 0.1875rem,
-    transparent 0.1875rem 0.375rem
-  );
+  background-image: repeating-linear-gradient(-45deg, color-mix(in sRGB, var(--apex-status-disabled) 22%, transparent) 0 0.1875rem, transparent 0.1875rem 0.375rem);
 }
 
 .apex-blueprint__key--empty::before {

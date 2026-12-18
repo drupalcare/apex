@@ -75,7 +75,7 @@
   display: inline-block;
   padding-block: var(--apex-space-3xs);
   padding-inline: var(--apex-space-xs);
-  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-blueprint-accent) 35%, transparent);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--apex-blueprint-accent) 35%, transparent);
   border-radius: var(--apex-radius-full);
   color: inherit;
   font-size: var(--apex-text-xs);
@@ -193,7 +193,7 @@
   display: inline-block;
   padding-block: var(--apex-space-3xs);
   padding-inline: var(--apex-space-xs);
-  border: var(--apex-border-thin) solid currentcolor;
+  border: var(--apex-border-thin) solid currentColor;
   border-radius: var(--apex-radius-full);
   font-size: var(--apex-text-xs);
   font-weight: var(--apex-font-semibold);
@@ -201,7 +201,7 @@
 }
 
 .apex-features__state--enabled {
-  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 14%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-blueprint-accent) 14%, transparent);
 }
 
 .apex-features__state--disabled {
@@ -233,7 +233,7 @@
   clip-path: inset(50%);
   inline-size: var(--apex-border-thin);
   block-size: var(--apex-border-thin);
-  word-wrap: normal;
+  overflow-wrap: normal;
 }
 
 /* ==========================================================================

@@ -27,14 +27,15 @@
 /* Base styles for hover animation. */
 .apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner {
   position: relative;
-  transition: transform var(--apex-duration-slow) var(--apex-ease-in-out),
-              box-shadow var(--apex-duration-slow) var(--apex-ease-in-out);
+  transition:
+    transform var(--apex-duration-slow) var(--apex-ease-in-out),
+    box-shadow var(--apex-duration-slow) var(--apex-ease-in-out);
 }
 
 /* Apply animation and shadow on hover. */
 .apex-page .apex-container.apex-animation-hover--active .apex-region-slot__inner:hover {
   animation: apex-animation-region-hover 2s var(--apex-ease-in-out);
-  box-shadow: 0 25px 50px 0 color-mix(in srgb, var(--apex-shadow-color) 35%, transparent);
+  box-shadow: 0 25px 50px 0 color-mix(in sRGB, var(--apex-shadow-color) 35%, transparent);
 }
 
 /* Reduced motion support. */

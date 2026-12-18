@@ -28,14 +28,14 @@
 
 .bp {
   --apex-blueprint-dark: var(--apex-scheme-dark, 0);
-  --apex-blueprint-ground: color-mix(in srgb, var(--apex-scheme-ink-dark, CanvasText) calc(var(--apex-blueprint-dark) * 100%), var(--apex-scheme-ink-light, Canvas));
-  --apex-blueprint-ink: color-mix(in srgb, var(--apex-scheme-ink-light, Canvas) calc(var(--apex-blueprint-dark) * 100%), var(--apex-scheme-ink-dark, CanvasText));
+  --apex-blueprint-ground: color-mix(in sRGB, var(--apex-scheme-ink-dark, CanvasText) calc(var(--apex-blueprint-dark) * 100%), var(--apex-scheme-ink-light, Canvas));
+  --apex-blueprint-ink: color-mix(in sRGB, var(--apex-scheme-ink-light, Canvas) calc(var(--apex-blueprint-dark) * 100%), var(--apex-scheme-ink-dark, CanvasText));
   --apex-blueprint-accent: var(--apex-scheme-primary, LinkText);
   --apex-blueprint-accent-2: var(--apex-scheme-secondary, var(--apex-blueprint-accent));
-  --apex-blueprint-muted: color-mix(in srgb, var(--apex-blueprint-ink) 68%, var(--apex-blueprint-ground));
-  --apex-blueprint-surface: color-mix(in srgb, var(--apex-blueprint-ink) 4%, var(--apex-blueprint-ground));
-  --apex-blueprint-line: color-mix(in srgb, var(--apex-blueprint-ink) 16%, var(--apex-blueprint-ground));
-  --apex-shadow-color: color-mix(in srgb, var(--apex-blueprint-ink) 40%, transparent);
+  --apex-blueprint-muted: color-mix(in sRGB, var(--apex-blueprint-ink) 68%, var(--apex-blueprint-ground));
+  --apex-blueprint-surface: color-mix(in sRGB, var(--apex-blueprint-ink) 4%, var(--apex-blueprint-ground));
+  --apex-blueprint-line: color-mix(in sRGB, var(--apex-blueprint-ink) 16%, var(--apex-blueprint-ground));
+  --apex-shadow-color: color-mix(in sRGB, var(--apex-blueprint-ink) 40%, transparent);
 
   color-scheme: light dark;
 }
@@ -48,7 +48,7 @@
   margin: 0;
   color: var(--apex-blueprint-ink);
   background-color: var(--apex-blueprint-ground);
-  background-image: radial-gradient(circle at top, color-mix(in srgb, var(--apex-blueprint-accent) 18%, transparent), transparent 60%);
+  background-image: radial-gradient(circle at top, color-mix(in sRGB, var(--apex-blueprint-accent) 18%, transparent), transparent 60%);
   background-repeat: no-repeat;
   font-family: var(--apex-font-global, var(--apex-font-system));
   font-size: var(--apex-text-base);
@@ -75,7 +75,7 @@
   text-transform: uppercase;
   color: var(--apex-blueprint-ink);
   border-radius: var(--apex-radius-full);
-  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 16%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-blueprint-accent) 16%, transparent);
   font-size: var(--apex-text-xs);
   font-weight: var(--apex-font-semibold);
   padding-block: var(--apex-space-3xs);
@@ -173,9 +173,9 @@
   flex-direction: column;
   padding-block: var(--apex-space-2xs);
   padding-inline: var(--apex-space-s);
-  border: var(--apex-border-thin) dashed color-mix(in srgb, var(--apex-blueprint-accent-2) 60%, var(--apex-blueprint-line));
+  border: var(--apex-border-thin) dashed color-mix(in sRGB, var(--apex-blueprint-accent-2) 60%, var(--apex-blueprint-line));
   border-radius: var(--apex-radius-lg);
-  background-color: color-mix(in srgb, var(--apex-blueprint-accent-2) 8%, var(--apex-blueprint-ground));
+  background-color: color-mix(in sRGB, var(--apex-blueprint-accent-2) 8%, var(--apex-blueprint-ground));
   font-size: var(--apex-text-xs);
 }
 
@@ -206,7 +206,7 @@
 }
 
 .bp-box:hover {
-  border-color: color-mix(in srgb, var(--apex-blueprint-accent) 55%, var(--apex-blueprint-line));
+  border-color: color-mix(in sRGB, var(--apex-blueprint-accent) 55%, var(--apex-blueprint-line));
   box-shadow: var(--apex-shadow-sm);
 }
 
@@ -248,9 +248,9 @@
 .bp-chip {
   padding-block: var(--apex-space-3xs);
   padding-inline: var(--apex-space-xs);
-  border: var(--apex-border-thin) solid color-mix(in srgb, var(--apex-blueprint-accent) 35%, transparent);
+  border: var(--apex-border-thin) solid color-mix(in sRGB, var(--apex-blueprint-accent) 35%, transparent);
   border-radius: var(--apex-radius-full);
-  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 12%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-blueprint-accent) 12%, transparent);
   font-size: var(--apex-text-2xs);
   line-height: var(--apex-leading-snug);
 }
@@ -264,9 +264,9 @@
   flex-direction: column;
   gap: var(--apex-space-xs);
   padding: var(--apex-space-s);
-  border: var(--apex-border-medium) dashed color-mix(in srgb, var(--apex-blueprint-accent) 45%, var(--apex-blueprint-line));
+  border: var(--apex-border-medium) dashed color-mix(in sRGB, var(--apex-blueprint-accent) 45%, var(--apex-blueprint-line));
   border-radius: var(--apex-radius-xl);
-  background-color: color-mix(in srgb, var(--apex-blueprint-accent) 5%, var(--apex-blueprint-ground));
+  background-color: color-mix(in sRGB, var(--apex-blueprint-accent) 5%, var(--apex-blueprint-ground));
 }
 
 .bp-container__head {
@@ -335,7 +335,7 @@
   clip-path: inset(50%);
   inline-size: var(--apex-border-thin);
   block-size: var(--apex-border-thin);
-  word-wrap: normal;
+  overflow-wrap: normal;
 }
 
 .bp-skip-link:focus {

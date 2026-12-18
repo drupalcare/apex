@@ -25,7 +25,7 @@
 }
 
 .apex-page .tabs.apex-tabs--boxed > li > a:where(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--apex-tab-color) 8%, var(--r-background, Canvas) 92%);
+  background: color-mix(in sRGB, var(--apex-tab-color) 8%, var(--r-background, Canvas) 92%);
 }
 
 .apex-page .tabs.apex-tabs--boxed > li.is-active > a {

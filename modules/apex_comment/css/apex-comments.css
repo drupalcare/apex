@@ -35,7 +35,7 @@
 }
 
 .apex-comment-wrapper .apex-comment-add + .comment {
-  border-block-start: 0!important;
+  border-block-start: 0 !important;
 }
 
 .apex-comment-wrapper h2.comment-form__title {
@@ -56,7 +56,7 @@
 
 /* Individual comment - stacked layout */
 .comment {
-  margin-block-end:  var(--apex-px8);
+  margin-block-end: var(--apex-px8);
   display: flex;
   flex-direction: column;
   gap: var(--apex-px16);
@@ -344,7 +344,7 @@ button.apex-comment__replies-toggle {
 }
 
 .apex-comment__replies-toggle svg {
-  fill: currentcolor;
+  fill: currentColor;
 }
 
 .apex-comment__replies-toggle:hover,
@@ -427,20 +427,19 @@ button.apex-comment__replies-toggle {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border-width: 0;
 }
 
 /* Reduced motion */
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   .apex-comment__permalink,
   .apex-comment__links a,
   .apex-comment__replies-toggle,
   .apex-comment__replies-icon {
     transition: none;
   }
-
 }
 
 /* Focus visible */
@@ -471,7 +470,7 @@ button.apex-comment__replies-toggle {
 
   .apex-comment__permalink svg,
   .apex-comment__replies-toggle svg {
-    fill: currentcolor;
+    fill: currentColor;
   }
 }
 

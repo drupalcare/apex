@@ -43,7 +43,7 @@
     block-size: 1.25em;
     margin-inline-end: 0.375em;
     vertical-align: middle;
-    background-color: currentcolor;
+    background-color: currentColor;
     mask: url("../images/check-icon-palette.svg") center / contain no-repeat;
   }
 
@@ -58,7 +58,7 @@
 
   .apex-scheme-check__table :is(th, td) {
     padding: 0.25rem 0.5rem;
-    border: var(--apex-border-thin) solid currentcolor;
+    border: var(--apex-border-thin) solid currentColor;
     text-align: start;
     vertical-align: top;
   }

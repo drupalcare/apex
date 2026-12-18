@@ -4,4 +4,6 @@ apex_form_pb_test.page:
     _controller: '\Drupal\apex_form_pb_test\Controller\PbRevertController::page'
     _title: 'PB revert'
   requirements:
+    # Open on purpose: this route exists only in a test module, enabled only
+    # inside the browser test that loads it.
     _access: 'TRUE'

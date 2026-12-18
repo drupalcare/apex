@@ -509,3 +509,13 @@ oldstyle
 opsz
 pbslct
 csswg
+blocklist
+borderless
+currentcolor
+fulltext
+ignorecase
+offcanvas
+oklch
+RUNTESTS
+unitless
+vbscript

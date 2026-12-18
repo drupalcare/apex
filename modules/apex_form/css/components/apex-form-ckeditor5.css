@@ -41,73 +41,72 @@
  */
 
 @layer apex.components {
-
-/* ==========================================================================
+  /* ==========================================================================
    Region palette
    ========================================================================== */
 
-.apex-page .ck.ck-editor,
-.ck-body-wrapper.apex-form-ckeditor-body {
-  /* Every field and editor edge reads --apex-form-border-color, the one
+  .apex-page .ck.ck-editor,
+  .ck-body-wrapper.apex-form-ckeditor-body {
+    /* Every field and editor edge reads --apex-form-border-color, the one
      form control border apex_theme declares at each color boundary (3:1
      per WCAG 1.4.11, the text color under prefers-contrast: more).
      Decorative edges (panels, separators) read the region's --r-border. */
 
-  /* Base: the field surface and its text. --ck-color-base-foreground is
+    /* Base: the field surface and its text. --ck-color-base-foreground is
      CKEditor's secondary surface (behind embedded HTML and media widgets),
      the step beside the field, which is the region's own background. */
-  --ck-color-base-background: var(--r-form-background);
-  --ck-color-base-foreground: var(--r-background);
-  --ck-color-base-border: var(--apex-form-border-color);
-  --ck-color-base-text: var(--r-text);
-  --ck-color-base-focus: var(--r-link);
-  --ck-color-base-active: var(--r-link);
-  --ck-color-base-active-focus: var(--r-link-hover);
-  --ck-color-text: var(--r-text);
+    --ck-color-base-background: var(--r-form-background);
+    --ck-color-base-foreground: var(--r-background);
+    --ck-color-base-border: var(--apex-form-border-color);
+    --ck-color-base-text: var(--r-text);
+    --ck-color-base-focus: var(--r-link);
+    --ck-color-base-active: var(--r-link);
+    --ck-color-base-active-focus: var(--r-link-hover);
+    --ck-color-text: var(--r-text);
 
-  /* Toolbar. Its separators are decorative (see below). */
-  --ck-color-toolbar-background: var(--r-form-background);
-  --ck-color-toolbar-border: var(--apex-form-border-color);
-  --ck-color-block-toolbar-button: var(--r-text);
+    /* Toolbar. Its separators are decorative (see below). */
+    --ck-color-toolbar-background: var(--r-form-background);
+    --ck-color-toolbar-border: var(--apex-form-border-color);
+    --ck-color-block-toolbar-button: var(--r-text);
 
-  /* Toolbar buttons at rest and hover lean toward the text. A pressed
+    /* Toolbar buttons at rest and hover lean toward the text. A pressed
      ("on") button takes a light tint of the region's button fill and keeps
      the text color for its icon: core's editor.css outlines a pressed
      button in --ck-color-button-on-color, and the button pair itself
      (--r-button-text on --r-button-background) measured that outline at
      1.32:1 against a dark toolbar (gallery-white, dark). The text color
      keeps icon and outline at the region's text contrast on any tint. */
-  --ck-color-button-default-hover-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
-  --ck-color-button-default-active-background: color-mix(in srgb, var(--r-text) 18%, var(--r-form-background));
-  --ck-color-button-on-background: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
-  --ck-color-button-on-hover-background: color-mix(in srgb, var(--r-button-background-hover) 22%, var(--r-form-background));
-  --ck-color-button-on-active-background: color-mix(in srgb, var(--r-button-background-hover) 28%, var(--r-form-background));
-  --ck-color-button-on-disabled-background: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
-  --ck-color-button-on-color: var(--r-text);
-  --ck-color-split-button-hover-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
-  --ck-color-split-button-hover-border: var(--r-border);
+    --ck-color-button-default-hover-background: color-mix(in sRGB, var(--r-text) 12%, var(--r-form-background));
+    --ck-color-button-default-active-background: color-mix(in sRGB, var(--r-text) 18%, var(--r-form-background));
+    --ck-color-button-on-background: color-mix(in sRGB, var(--r-button-background) 14%, var(--r-form-background));
+    --ck-color-button-on-hover-background: color-mix(in sRGB, var(--r-button-background-hover) 22%, var(--r-form-background));
+    --ck-color-button-on-active-background: color-mix(in sRGB, var(--r-button-background-hover) 28%, var(--r-form-background));
+    --ck-color-button-on-disabled-background: color-mix(in sRGB, var(--r-text) 6%, var(--r-form-background));
+    --ck-color-button-on-color: var(--r-text);
+    --ck-color-split-button-hover-background: color-mix(in sRGB, var(--r-text) 12%, var(--r-form-background));
+    --ck-color-split-button-hover-border: var(--r-border);
 
-  /* The action buttons (the link balloon's Insert and Save) are the
+    /* The action buttons (the link balloon's Insert and Save) are the
      region's button: the scheme engine solves --r-button-text against
      --r-button-background, and the hover text against the hover fill
      (BackgroundFirstFieldDeriver), or against the region background when
      a fill is `transparent`, which the layer over --r-background
      reproduces (see the menu below). */
-  --ck-color-button-action-background: linear-gradient(var(--r-button-background), var(--r-button-background)) var(--r-background);
-  --ck-color-button-action-hover-background: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
-  --ck-color-button-action-active-background: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
-  --ck-color-button-action-disabled-background: color-mix(in srgb, var(--r-button-background) 50%, var(--r-form-background));
-  --ck-color-button-action-text: var(--r-button-text);
-  /* The switch is a control, not a button: its track must reach 3:1
+    --ck-color-button-action-background: linear-gradient(var(--r-button-background), var(--r-button-background)) var(--r-background);
+    --ck-color-button-action-hover-background: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
+    --ck-color-button-action-active-background: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
+    --ck-color-button-action-disabled-background: color-mix(in sRGB, var(--r-button-background) 50%, var(--r-form-background));
+    --ck-color-button-action-text: var(--r-button-text);
+    /* The switch is a control, not a button: its track must reach 3:1
      against the panel and against its knob (the field surface) in both
      states, which the button fill does not promise. On, it is the text
      color; off, the form control border. */
-  --ck-color-switch-button-on-background: var(--r-text);
-  --ck-color-switch-button-on-hover-background: color-mix(in srgb, var(--r-text) 85%, var(--r-form-background));
-  --ck-color-switch-button-off-background: var(--apex-form-border-color);
-  --ck-color-switch-button-off-hover-background: color-mix(in srgb, var(--r-text) 90%, var(--apex-form-border-color));
+    --ck-color-switch-button-on-background: var(--r-text);
+    --ck-color-switch-button-on-hover-background: color-mix(in sRGB, var(--r-text) 85%, var(--r-form-background));
+    --ck-color-switch-button-off-background: var(--apex-form-border-color);
+    --ck-color-switch-button-off-hover-background: color-mix(in sRGB, var(--r-text) 90%, var(--apex-form-border-color));
 
-  /* Dropdowns and lists are the region's menu: menu background and text,
+    /* Dropdowns and lists are the region's menu: menu background and text,
      and their hover pair. The menu backgrounds are `transparent` wherever
      the region fades (BackgroundFirstFieldDeriver::menuGround()), and the
      engine then solves the menu text against the region background
@@ -122,114 +121,114 @@
      transparent. CKEditor 47's dropdown items ARE `.ck-list-item-button`:
      their current choice is a pressed button (--ck-color-button-on-*,
      the button tint with the text color, above) plus a check mark. */
-  --ck-color-dropdown-panel-background: linear-gradient(var(--r-menu-background), var(--r-menu-background)) var(--r-background);
-  --ck-color-dropdown-panel-border: var(--r-border);
-  --ck-color-list-background: linear-gradient(var(--r-menu-background), var(--r-menu-background)) var(--r-background);
-  --ck-color-list-button-hover-background: linear-gradient(var(--r-menu-background-hover), var(--r-menu-background-hover)) var(--r-background);
-  --ck-color-list-button-on-background: var(--r-text);
-  --ck-color-list-button-on-background-focus: var(--r-text);
-  --ck-color-list-button-on-text: var(--r-form-background);
-  --ck-color-panel-background: var(--r-form-background);
-  --ck-color-panel-border: var(--r-border);
-  --ck-color-dialog-background: var(--r-form-background);
-  --ck-color-dialog-form-header-border: var(--r-border);
+    --ck-color-dropdown-panel-background: linear-gradient(var(--r-menu-background), var(--r-menu-background)) var(--r-background);
+    --ck-color-dropdown-panel-border: var(--r-border);
+    --ck-color-list-background: linear-gradient(var(--r-menu-background), var(--r-menu-background)) var(--r-background);
+    --ck-color-list-button-hover-background: linear-gradient(var(--r-menu-background-hover), var(--r-menu-background-hover)) var(--r-background);
+    --ck-color-list-button-on-background: var(--r-text);
+    --ck-color-list-button-on-background-focus: var(--r-text);
+    --ck-color-list-button-on-text: var(--r-form-background);
+    --ck-color-panel-background: var(--r-form-background);
+    --ck-color-panel-border: var(--r-border);
+    --ck-color-dialog-background: var(--r-form-background);
+    --ck-color-dialog-form-header-border: var(--r-border);
 
-  /* The Style dropdown's grid: the strip under each preview carries the
+    /* The Style dropdown's grid: the strip under each preview carries the
      style's name in --ck-color-text, so it must be the field surface, not
      CKEditor's light #f0f0f0 (measured 1.18:1 on a dark scheme). The tints
      are the button hover pair's, so the strip reads as part of the button. */
-  --ck-style-panel-button-label-background: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
-  --ck-style-panel-button-hover-label-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
-  --ck-style-panel-button-hover-border-color: var(--r-border);
+    --ck-style-panel-button-label-background: color-mix(in sRGB, var(--r-text) 6%, var(--r-form-background));
+    --ck-style-panel-button-hover-label-background: color-mix(in sRGB, var(--r-text) 12%, var(--r-form-background));
+    --ck-style-panel-button-hover-border-color: var(--r-border);
 
-  /* The accessibility help dialog (Alt+0): its key names and code samples
+    /* The accessibility help dialog (Alt+0): its key names and code samples
      sit on --ck-accessibility-help-dialog-code-background-color, #ededed,
      in --ck-color-text (measured 1.14:1 on a dark scheme). */
-  --ck-accessibility-help-dialog-code-background-color: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
-  --ck-accessibility-help-dialog-border-color: var(--r-border);
-  --ck-accessibility-help-dialog-kbd-shadow-color: var(--r-border);
+    --ck-accessibility-help-dialog-code-background-color: color-mix(in sRGB, var(--r-text) 12%, var(--r-form-background));
+    --ck-accessibility-help-dialog-border-color: var(--r-border);
+    --ck-accessibility-help-dialog-kbd-shadow-color: var(--r-border);
 
-  /* Inputs (the link balloon's URL field). */
-  --ck-color-input-background: var(--r-form-background);
-  --ck-color-input-border: var(--apex-form-border-color);
-  --ck-color-input-text: var(--r-text);
-  --ck-color-input-disabled-background: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
-  --ck-color-input-disabled-border: var(--apex-form-border-color);
-  /* Full text, not a lighter mix: CKEditor also paints an empty field's
+    /* Inputs (the link balloon's URL field). */
+    --ck-color-input-background: var(--r-form-background);
+    --ck-color-input-border: var(--apex-form-border-color);
+    --ck-color-input-text: var(--r-text);
+    --ck-color-input-disabled-background: color-mix(in sRGB, var(--r-text) 6%, var(--r-form-background));
+    --ck-color-input-disabled-border: var(--apex-form-border-color);
+    /* Full text, not a lighter mix: CKEditor also paints an empty field's
      visible label with this variable (`.ck-labeled-field-view_empty ...
      .ck-label`), and a 70% mix measured 3.26:1 on a light scheme. */
-  --ck-color-input-disabled-text: var(--r-text);
-  --ck-color-labeled-field-label-background: var(--r-form-background);
-  --ck-color-switch-button-inner-background: var(--r-form-background);
+    --ck-color-input-disabled-text: var(--r-text);
+    --ck-color-labeled-field-label-background: var(--r-form-background);
+    --ck-color-switch-button-inner-background: var(--r-form-background);
 
-  /* Focus, links and tooltips (a tooltip inverts the panel). Headings in
+    /* Focus, links and tooltips (a tooltip inverts the panel). Headings in
      the editable take --r-heading from apex_theme's heading rule, which
      reaches `.ck-content` (only its text rule is kept out). */
-  --ck-color-focus-border: var(--r-link);
-  /* Focus is drawn as a ring outside the 1px focus border, in the link
+    --ck-color-focus-border: var(--r-link);
+    /* Focus is drawn as a ring outside the 1px focus border, in the link
      color itself, not a 30% tint: CKEditor's --ck-focus-ring is also the
      focused button's and field's border, so widening it would move their
      content. Core keeps the ring's 3px geometry. */
-  --ck-color-focus-outer-shadow: var(--r-link);
-  /* Both are composed on `:root` by CKEditor, so they are restated here to
+    --ck-color-focus-outer-shadow: var(--r-link);
+    /* Both are composed on `:root` by CKEditor, so they are restated here to
      resolve against this region (see the note at the top of this file). */
-  --ck-focus-ring: var(--apex-border-thin) solid var(--r-link);
-  --ck-focus-outer-shadow: var(--ck-focus-outer-shadow-geometry) var(--r-link);
-  --ck-color-link-default: var(--r-link);
-  --ck-color-tooltip-background: var(--r-text);
-  --ck-color-tooltip-text: var(--r-form-background);
+    --ck-focus-ring: var(--apex-border-thin) solid var(--r-link);
+    --ck-focus-outer-shadow: var(--ck-focus-outer-shadow-geometry) var(--r-link);
+    --ck-color-link-default: var(--r-link);
+    --ck-color-tooltip-background: var(--r-text);
+    --ck-color-tooltip-text: var(--r-form-background);
 
-  /* Editable content and widgets. `.ck-content` paints its text from
+    /* Editable content and widgets. `.ck-content` paints its text from
      --ck-content-font-color (#000 on `:root`), not from --ck-color-text. */
-  --ck-content-font-color: var(--r-text);
-  /* 90%, not lighter: a 70% placeholder measured about 3.2:1 on a light
+    --ck-content-font-color: var(--r-text);
+    /* 90%, not lighter: a 70% placeholder measured about 3.2:1 on a light
      scheme, and placeholder text is still text (WCAG 1.4.3). */
-  --ck-color-engine-placeholder-text: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
-  --ck-color-editable-blur-selection: color-mix(in srgb, var(--r-text) 20%, transparent);
-  --ck-color-widget-editable-focus-background: var(--r-form-background);
-  --ck-color-widget-drag-handler-icon-color: var(--r-form-background);
-  --ck-color-widget-type-around-button-icon: var(--r-form-background);
+    --ck-color-engine-placeholder-text: color-mix(in sRGB, var(--r-text) 90%, var(--r-form-background));
+    --ck-color-editable-blur-selection: color-mix(in sRGB, var(--r-text) 20%, transparent);
+    --ck-color-widget-editable-focus-background: var(--r-form-background);
+    --ck-color-widget-drag-handler-icon-color: var(--r-form-background);
+    --ck-color-widget-type-around-button-icon: var(--r-form-background);
 
-  /* CKEditor 49's remaining literal palette (CkeditorRegionPaletteDriftTest).
+    /* CKEditor 49's remaining literal palette (CkeditorRegionPaletteDriftTest).
      Every value reuses a mix measured above. Each --ck-color-base-* name is
      read only on `:root` by CKEditor, so on its own it moves pixels only
      where a hook set above sits in front of it; the "terminal" variables
      (outline buttons, tabs, find and replace) are set beside it so the
      value reaches the element that paints. Core ships no tab UI or find and
      replace today, so those are drift insurance. */
-  --ck-button-on-disabled-background-color: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
-  --ck-color-base-action-disabled: color-mix(in srgb, var(--r-button-background) 50%, var(--r-form-background));
-  --ck-color-base-action-hover: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
-  --ck-color-base-action-muted: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
-  /* The full link color, not a tint: the focus ring must reach 3:1 (1.4.11). */
-  --ck-color-base-focus-shadow: var(--r-link);
-  --ck-color-base-highlight: color-mix(in srgb, var(--r-link) 24%, var(--r-form-background));
-  --ck-color-base-hover: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
-  --ck-color-base-hover-strong: color-mix(in srgb, var(--r-text) 18%, var(--r-form-background));
-  --ck-color-base-selected: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
-  --ck-color-base-selected-hover: color-mix(in srgb, var(--r-button-background-hover) 22%, var(--r-form-background));
-  /* 90%, not lighter, for the same 1.4.3 reason as the placeholder above. */
-  --ck-color-base-text-light: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
-  --ck-color-find-result-selected: color-mix(in srgb, var(--r-link) 34%, var(--r-form-background));
-  --ck-color-interactive-disabled-surface: color-mix(in srgb, var(--r-text) 6%, var(--r-form-background));
-  --ck-color-text-placeholder: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
-  --ck-editor-editable-blurred-selection-background: color-mix(in srgb, var(--r-text) 20%, transparent);
-  --ck-scrollbar-thumb-color: color-mix(in srgb, var(--r-text) 60%, var(--r-form-background));
-  --ck-scrollbar-track-color: color-mix(in srgb, var(--r-text) 6%, transparent);
-  --ck-tab-button-indicator-hover-color: color-mix(in srgb, var(--r-link) 50%, var(--r-form-background));
+    --ck-button-on-disabled-background-color: color-mix(in sRGB, var(--r-text) 6%, var(--r-form-background));
+    --ck-color-base-action-disabled: color-mix(in sRGB, var(--r-button-background) 50%, var(--r-form-background));
+    --ck-color-base-action-hover: linear-gradient(var(--r-button-background-hover), var(--r-button-background-hover)) var(--r-background);
+    --ck-color-base-action-muted: color-mix(in sRGB, var(--r-button-background) 14%, var(--r-form-background));
+    /* The full link color, not a tint: the focus ring must reach 3:1 (1.4.11). */
+    --ck-color-base-focus-shadow: var(--r-link);
+    --ck-color-base-highlight: color-mix(in sRGB, var(--r-link) 24%, var(--r-form-background));
+    --ck-color-base-hover: color-mix(in sRGB, var(--r-text) 12%, var(--r-form-background));
+    --ck-color-base-hover-strong: color-mix(in sRGB, var(--r-text) 18%, var(--r-form-background));
+    --ck-color-base-selected: color-mix(in sRGB, var(--r-button-background) 14%, var(--r-form-background));
+    --ck-color-base-selected-hover: color-mix(in sRGB, var(--r-button-background-hover) 22%, var(--r-form-background));
+    /* 90%, not lighter, for the same 1.4.3 reason as the placeholder above. */
+    --ck-color-base-text-light: color-mix(in sRGB, var(--r-text) 90%, var(--r-form-background));
+    --ck-color-find-result-selected: color-mix(in sRGB, var(--r-link) 34%, var(--r-form-background));
+    --ck-color-interactive-disabled-surface: color-mix(in sRGB, var(--r-text) 6%, var(--r-form-background));
+    --ck-color-text-placeholder: color-mix(in sRGB, var(--r-text) 90%, var(--r-form-background));
+    --ck-editor-editable-blurred-selection-background: color-mix(in sRGB, var(--r-text) 20%, transparent);
+    --ck-scrollbar-thumb-color: color-mix(in sRGB, var(--r-text) 60%, var(--r-form-background));
+    --ck-scrollbar-track-color: color-mix(in sRGB, var(--r-text) 6%, transparent);
+    --ck-tab-button-indicator-hover-color: color-mix(in sRGB, var(--r-link) 50%, var(--r-form-background));
 
-  /* Terminal carriers for the base names that are inert alone. */
-  --ck-button-outline-hover-background: color-mix(in srgb, var(--r-text) 12%, var(--r-form-background));
-  --ck-button-outline-active-background: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
-  --ck-button-outline-active-hover-background: color-mix(in srgb, var(--r-button-background-hover) 22%, var(--r-form-background));
-  --ck-tab-button-active-background: color-mix(in srgb, var(--r-button-background) 14%, var(--r-form-background));
-  --ck-tab-button-focus-hover-background: color-mix(in srgb, var(--r-text) 18%, var(--r-form-background));
-  --ck-tab-button-icon-color: color-mix(in srgb, var(--r-text) 90%, var(--r-form-background));
-  --ck-find-result-background: color-mix(in srgb, var(--r-link) 24%, var(--r-form-background));
-  --ck-find-result-selected-background: color-mix(in srgb, var(--r-link) 34%, var(--r-form-background));
-}
+    /* Terminal carriers for the base names that are inert alone. */
+    --ck-button-outline-hover-background: color-mix(in sRGB, var(--r-text) 12%, var(--r-form-background));
+    --ck-button-outline-active-background: color-mix(in sRGB, var(--r-button-background) 14%, var(--r-form-background));
+    --ck-button-outline-active-hover-background: color-mix(in sRGB, var(--r-button-background-hover) 22%, var(--r-form-background));
+    --ck-tab-button-active-background: color-mix(in sRGB, var(--r-button-background) 14%, var(--r-form-background));
+    --ck-tab-button-focus-hover-background: color-mix(in sRGB, var(--r-text) 18%, var(--r-form-background));
+    --ck-tab-button-icon-color: color-mix(in sRGB, var(--r-text) 90%, var(--r-form-background));
+    --ck-find-result-background: color-mix(in sRGB, var(--r-link) 24%, var(--r-form-background));
+    --ck-find-result-selected-background: color-mix(in sRGB, var(--r-link) 34%, var(--r-form-background));
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Content typography: the editor writes in the page's own text
    ==========================================================================
    CKEditor's content stylesheet is un-layered (core/ckeditor5's
@@ -249,71 +248,71 @@
    CkeditorContentTypographyDriftTest and, in a browser, by
    CkeditorContentTypographyTest. */
 
-.apex-page .ck.ck-editor {
-  --ck-content-font-family: initial;
-  --ck-content-font-size: initial;
-  --ck-content-line-height: initial;
-}
+  .apex-page .ck.ck-editor {
+    --ck-content-font-family: initial;
+    --ck-content-font-size: initial;
+    --ck-content-line-height: initial;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility suggestions after the editor
    ==========================================================================
    A plain list js/apex-form-ckeditor5-a11y.js writes after the editor;
    empty when there is nothing to suggest. Its edge is the form control
    border and its title reads like the field label above it. */
 
-.apex-page .apex-form-a11y-helper:not(:empty) {
-  margin-block-start: var(--apex-space-xs);
-  padding-inline-start: var(--apex-space-s);
-  border-inline-start: var(--apex-border-medium) solid var(--apex-form-border-color);
-}
+  .apex-page .apex-form-a11y-helper:not(:empty) {
+    margin-block-start: var(--apex-space-xs);
+    padding-inline-start: var(--apex-space-s);
+    border-inline-start: var(--apex-border-medium) solid var(--apex-form-border-color);
+  }
 
-.apex-page .apex-form-a11y-helper__title {
-  margin-block: 0 var(--apex-space-3xs);
-  font-weight: var(--apex-font-medium);
-}
+  .apex-page .apex-form-a11y-helper__title {
+    margin-block: 0 var(--apex-space-3xs);
+    font-weight: var(--apex-font-medium);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    States CKEditor paints from one variable at rest and on hover
    ==========================================================================
    Each feeds the variable CKEditor already reads, on the hovered element
    only, so the theme's hover pair applies without restating a CKEditor
    rule (rule 31). */
 
-/* Menu items: the menu hover text on the menu hover background. */
-.apex-page .ck.ck-editor .ck-list__item > .ck-button:not(.ck-on):hover,
-.ck-body-wrapper.apex-form-ckeditor-body .ck-list__item > .ck-button:not(.ck-on):hover {
-  --ck-color-text: var(--r-menu-text-hover);
-}
+  /* Menu items: the menu hover text on the menu hover background. */
+  .apex-page .ck.ck-editor .ck-list__item > .ck-button:not(.ck-on):hover,
+  .ck-body-wrapper.apex-form-ckeditor-body .ck-list__item > .ck-button:not(.ck-on):hover {
+    --ck-color-text: var(--r-menu-text-hover);
+  }
 
-/* Dropdown panels: menu text at rest. */
-.apex-page .ck.ck-editor .ck-dropdown__panel,
-.ck-body-wrapper.apex-form-ckeditor-body .ck-dropdown__panel {
-  --ck-color-text: var(--r-menu-text);
-}
+  /* Dropdown panels: menu text at rest. */
+  .apex-page .ck.ck-editor .ck-dropdown__panel,
+  .ck-body-wrapper.apex-form-ckeditor-body .ck-dropdown__panel {
+    --ck-color-text: var(--r-menu-text);
+  }
 
-/* Action buttons: the button hover text on the hover fill. */
-.apex-page .ck.ck-editor .ck-button-action:not(.ck-disabled):hover,
-.ck-body-wrapper.apex-form-ckeditor-body .ck-button-action:not(.ck-disabled):hover {
-  --ck-color-button-action-text: var(--r-button-text-hover);
-}
+  /* Action buttons: the button hover text on the hover fill. */
+  .apex-page .ck.ck-editor .ck-button-action:not(.ck-disabled):hover,
+  .ck-body-wrapper.apex-form-ckeditor-body .ck-button-action:not(.ck-disabled):hover {
+    --ck-color-button-action-text: var(--r-button-text-hover);
+  }
 
-/* The focused editable has no outer ring in core (it draws an inset
+  /* The focused editable has no outer ring in core (it draws an inset
    shadow), so its ring is that inset shadow, in the link color at the
    theme's ring width: thicker than the resting 1px edge, and the text
    does not move. */
-.apex-page .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
-  --ck-inner-shadow: inset 0 0 0 var(--apex-focus-ring-width) var(--r-link);
-}
+  .apex-page .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+    --ck-inner-shadow: inset 0 0 0 var(--apex-focus-ring-width) var(--r-link);
+  }
 
-/* Toolbar separators are decorative: the region border, while the
+  /* Toolbar separators are decorative: the region border, while the
    toolbar's own edge stays the form control border. */
-.apex-page .ck.ck-editor .ck-toolbar__separator,
-.ck-body-wrapper.apex-form-ckeditor-body .ck-toolbar__separator {
-  --ck-color-toolbar-border: var(--r-border);
-}
+  .apex-page .ck.ck-editor .ck-toolbar__separator,
+  .ck-body-wrapper.apex-form-ckeditor-body .ck-toolbar__separator {
+    --ck-color-toolbar-border: var(--r-border);
+  }
 
-/* Headings below large-text size need 4.5:1 (WCAG 1.4.3), which
+  /* Headings below large-text size need 4.5:1 (WCAG 1.4.3), which
    --r-heading does not promise on the field background: it is solved
    against the region background, and measured 4.08:1 on the field
    (gallery-white, dark). The heading scale is fluid, so each level is
@@ -321,73 +320,72 @@
    700) stay large text and keep --r-heading at 3:1; h4 (18.43px at 700,
    under the 18.67px bold floor), h5 and h6 are not, and take the editor's
    text color. */
-.apex-page .ck-content :is(h4, h5, h6),
-.apex-page .ck-content :is(h4, h5, h6) :where(a, span, small, strong, em, b, i) {
-  color: var(--r-text);
-}
+  .apex-page .ck-content :is(h4, h5, h6),
+  .apex-page .ck-content :is(h4, h5, h6) :where(a, span, small, strong, em, b, i) {
+    color: var(--r-text);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Text format wrapper
    ========================================================================== */
 
-.text-format-wrapper .ck-editor {
-  border: none;
-}
+  .text-format-wrapper .ck-editor {
+    border: none;
+  }
 
-.text-format-wrapper .ck.ck-editor__main > .ck-editor__editable {
-  min-block-size: 8rem;
-}
+  .text-format-wrapper .ck.ck-editor__main > .ck-editor__editable {
+    min-block-size: 8rem;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    HIGH CONTRAST MODE
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  /* Field edges follow --apex-form-border-color, which apex_theme raises to
+  @media (prefers-contrast: more) {
+    /* Field edges follow --apex-form-border-color, which apex_theme raises to
      the text color here. Decorative edges (panels, dialogs, the split
      button, separators) are raised with them, so no edge stays at the
      region border's divider contrast. */
-  .apex-page .ck.ck-editor,
-  .ck-body-wrapper.apex-form-ckeditor-body {
-    --ck-color-dropdown-panel-border: var(--apex-form-border-color);
-    --ck-color-panel-border: var(--apex-form-border-color);
-    --ck-color-dialog-form-header-border: var(--apex-form-border-color);
-    --ck-color-split-button-hover-border: var(--apex-form-border-color);
+    .apex-page .ck.ck-editor,
+    .ck-body-wrapper.apex-form-ckeditor-body {
+      --ck-color-dropdown-panel-border: var(--apex-form-border-color);
+      --ck-color-panel-border: var(--apex-form-border-color);
+      --ck-color-dialog-form-header-border: var(--apex-form-border-color);
+      --ck-color-split-button-hover-border: var(--apex-form-border-color);
+    }
+
+    .apex-page .ck.ck-editor .ck-toolbar__separator,
+    .ck-body-wrapper.apex-form-ckeditor-body .ck-toolbar__separator {
+      --ck-color-toolbar-border: var(--apex-form-border-color);
+    }
   }
 
-  .apex-page .ck.ck-editor .ck-toolbar__separator,
-  .ck-body-wrapper.apex-form-ckeditor-body .ck-toolbar__separator {
-    --ck-color-toolbar-border: var(--apex-form-border-color);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    REDUCED MOTION
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  /* No motion properties in this file. CKEditor ships its own
+  @media (prefers-reduced-motion: reduce) {
+    /* No motion properties in this file. CKEditor ships its own
      reduced-motion rules (ckeditor5-dll.js, e.g. `.ck.ck-button`). */
-}
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    FORCED COLORS (Windows High Contrast)
    ========================================================================== */
 
-@media (forced-colors: active) {
-  /* The browser forces every color these variables feed, and CKEditor ships
+  @media (forced-colors: active) {
+    /* The browser forces every color these variables feed, and CKEditor ships
      its own forced-colors rules (ckeditor5-dll.js, `.ck-placeholder`). */
-}
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    PRINT
    ========================================================================== */
 
-@media print {
-  /* Balloons and tooltips are interaction chrome; nothing to print. */
-  .ck-body-wrapper.apex-form-ckeditor-body {
-    display: none;
+  @media print {
+    /* Balloons and tooltips are interaction chrome; nothing to print. */
+    .ck-body-wrapper.apex-form-ckeditor-body {
+      display: none;
+    }
   }
-}
-
 } /* end @layer apex.components */

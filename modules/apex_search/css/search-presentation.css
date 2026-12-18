@@ -22,7 +22,6 @@
  */
 
 @layer apex.tokens {
-
   /* Declared on the components that read them, never on :root. Custom
      properties inherit, so children receive them from here. */
   .apex-search-summary,
@@ -37,14 +36,12 @@
   .apex-search-result__excerpt,
   .apex-search-result__mark {
     /* Derived from the region palette, so it follows the site's scheme. */
-    --apex-search-mark-bg: color-mix(in srgb, var(--r-link) 18%, transparent);
+    --apex-search-mark-bg: color-mix(in sRGB, var(--r-link) 18%, transparent);
     --apex-search-mark-text: var(--r-text);
   }
-
 }
 
 @layer apex.components {
-
   /* ==========================================================================
      The result summary line — "Showing 1-10 of 29 results"
      ========================================================================== */
@@ -140,7 +137,7 @@
 
   .apex-search-facets .facet-item > a.is-active {
     border-color: var(--r-link);
-    background-color: color-mix(in srgb, var(--r-link) 12%, transparent);
+    background-color: color-mix(in sRGB, var(--r-link) 12%, transparent);
   }
 
   .apex-search-facets .facet-item__count {
@@ -198,7 +195,6 @@
     border-radius: var(--apex-search-radius, 0.25rem);
     padding: var(--apex-space-3xs);
   }
-
 }
 
 /* ==========================================================================

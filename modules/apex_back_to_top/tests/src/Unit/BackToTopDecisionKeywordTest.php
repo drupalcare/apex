@@ -118,8 +118,8 @@ final class BackToTopDecisionKeywordTest extends UnitTestCase {
    *
    * The vocabularies are disjoint, and each key must only accept its own. This
    * is asserted per key rather than in the provider above because a value is
-   * only "foreign" relative to a key — `outline` is a legal `style` and an
-   * illegal `icon`, and an earlier draft of the provider asserted it was
+   * only "foreign" relative to a key — `outline` is a valid `style` and an
+   * invalid `icon`, and an earlier draft of the provider asserted it was
    * rejected everywhere, which the run correctly refused.
    *
    * **What it catches that the other methods do not:** a `sanitizeKeyword()`

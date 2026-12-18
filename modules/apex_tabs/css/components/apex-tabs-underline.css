@@ -20,12 +20,13 @@
   color: var(--apex-tab-color);
   border-block-end: var(--apex-border-thick) solid transparent;
   margin-block-end: calc(-1 * var(--apex-border-thin));
-  transition: border-color var(--apex-duration-fast) var(--apex-ease-out),
-              color var(--apex-duration-fast) var(--apex-ease-out);
+  transition:
+    border-color var(--apex-duration-fast) var(--apex-ease-out),
+    color var(--apex-duration-fast) var(--apex-ease-out);
 }
 
 .apex-page .tabs.apex-tabs--underline > li > a:where(:hover, :focus-visible) {
-  border-block-end-color: color-mix(in srgb, var(--apex-tab-color) 50%, transparent);
+  border-block-end-color: color-mix(in sRGB, var(--apex-tab-color) 50%, transparent);
 }
 
 .apex-page .tabs.apex-tabs--underline > li.is-active > a {

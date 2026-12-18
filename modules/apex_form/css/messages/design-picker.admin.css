@@ -129,7 +129,7 @@ form:has(input[name="form__msg_dark_on"]:checked) fieldset.apex-msg-design__opti
 
 fieldset.apex-msg-design__options .apex-msg-design__option:has(input:checked) {
   padding: calc(0.75rem + var(--apex-msg-picker-line) - var(--apex-msg-picker-line-checked));
-  border: var(--apex-msg-picker-line-checked) solid currentcolor;
+  border: var(--apex-msg-picker-line-checked) solid currentColor;
 }
 
 fieldset.apex-msg-design__options .apex-msg-design__option:has(input:checked)::after {

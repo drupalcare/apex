@@ -14,35 +14,18 @@
 
 /* User authentication pages layout: login, register, password, reset. */
 
-:where(
-  .path-user-login,
-  .path-user-register,
-  .path-user-password,
-  .path-user-reset
-) {
+:where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) {
   --apex-auth-max-width: 700px;
 }
 
 /* Main container grid */
-:where(
-  .path-user-login,
-  .path-user-register,
-  .path-user-password,
-  .path-user-reset
-) #main-container-inner {
+:where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) #main-container-inner {
   grid-template-columns: auto;
   margin-block-end: 80px;
 }
 
 /* Centered content slot */
-:where(
-  .path-user-login,
-  .path-user-register,
-  .path-user-password,
-  .path-user-reset
-)
-.apex-main__inner
-.apex-main__slot--content {
+:where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) .apex-main__inner .apex-main__slot--content {
   inline-size: 100%;
   max-inline-size: var(--apex-auth-max-width);
   margin-block: var(--apex-space-m, 1rem);
@@ -53,56 +36,29 @@
 }
 
 /* Prevent grid children from overflowing */
-:where(
-  .path-user-login,
-  .path-user-register,
-  .path-user-password,
-  .path-user-reset
-)
-.apex-main__inner
-.apex-main__slot--content > * {
+:where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) .apex-main__inner .apex-main__slot--content > * {
   min-inline-size: 0;
 }
 
 /* Card-style shadow */
-:where(
-  .path-user-login,
-  .path-user-register,
-  .path-user-password,
-  .path-user-reset
-)
-.apex-main__inner
-.apex-main__slot--content > div {
+:where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) .apex-main__inner .apex-main__slot--content > div {
   box-shadow:
-    0 2.8px 2.2px color-mix(in srgb, var(--apex-shadow-color) 3%, transparent),
-    0 6.7px 5.3px color-mix(in srgb, var(--apex-shadow-color) 5%, transparent),
-    0 12.5px 10px color-mix(in srgb, var(--apex-shadow-color) 6%, transparent),
-    0 22.3px 17.9px color-mix(in srgb, var(--apex-shadow-color) 7%, transparent),
-    0 41.8px 33.4px color-mix(in srgb, var(--apex-shadow-color) 9%, transparent),
-    0 100px 80px color-mix(in srgb, var(--apex-shadow-color) 12%, transparent);
+    0 2.8px 2.2px color-mix(in sRGB, var(--apex-shadow-color) 3%, transparent),
+    0 6.7px 5.3px color-mix(in sRGB, var(--apex-shadow-color) 5%, transparent),
+    0 12.5px 10px color-mix(in sRGB, var(--apex-shadow-color) 6%, transparent),
+    0 22.3px 17.9px color-mix(in sRGB, var(--apex-shadow-color) 7%, transparent),
+    0 41.8px 33.4px color-mix(in sRGB, var(--apex-shadow-color) 9%, transparent),
+    0 100px 80px color-mix(in sRGB, var(--apex-shadow-color) 12%, transparent);
 }
 
 /* System tabs */
-:where(
-  .path-user-login,
-  .path-user-register,
-  .path-user-password,
-  .path-user-reset
-)
-.apex-main__inner nav.tabs > ul.tabs {
+:where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) .apex-main__inner nav.tabs > ul.tabs {
   display: flex;
   align-items: stretch;
   inline-size: 100%;
 }
 
-:where(
-  .path-user-login,
-  .path-user-register,
-  .path-user-password,
-  .path-user-reset
-)
-
-.apex-main__inner nav.tabs > ul.tabs > li {
+:where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) .apex-main__inner nav.tabs > ul.tabs > li {
   flex: 1 1 0;
 }
 
@@ -132,14 +88,7 @@
    Accessibility: Forced colors (Windows High Contrast).
    -------------------------------------------------------------------------- */
 @media (forced-colors: active) {
-  :where(
-    .path-user-login,
-    .path-user-register,
-    .path-user-password,
-    .path-user-reset
-  )
-  .apex-main__inner
-  .apex-main__slot--content > div {
+  :where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) .apex-main__inner .apex-main__slot--content > div {
     box-shadow: none;
     border: var(--apex-border-thin) solid CanvasText;
   }
@@ -149,14 +98,7 @@
    Print: Remove decorative shadows.
    -------------------------------------------------------------------------- */
 @media print {
-  :where(
-    .path-user-login,
-    .path-user-register,
-    .path-user-password,
-    .path-user-reset
-  )
-  .apex-main__inner
-  .apex-main__slot--content > div {
+  :where(.path-user-login, .path-user-register, .path-user-password, .path-user-reset) .apex-main__inner .apex-main__slot--content > div {
     box-shadow: none;
   }
 }

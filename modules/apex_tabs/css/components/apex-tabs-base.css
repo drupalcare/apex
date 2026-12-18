@@ -54,17 +54,49 @@
   align-items: center;
 }
 
-.apex-page .tabs > li.apex-style-tabs__item--view { --apex-tab-rgb: var(--apex-tab-view-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--edit { --apex-tab-rgb: var(--apex-tab-edit-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--delete { --apex-tab-rgb: var(--apex-tab-delete-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--revisions { --apex-tab-rgb: var(--apex-tab-revisions-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--clone { --apex-tab-rgb: var(--apex-tab-clone-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--translate { --apex-tab-rgb: var(--apex-tab-translate-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--devel { --apex-tab-rgb: var(--apex-tab-devel-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--layout { --apex-tab-rgb: var(--apex-tab-layout-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--login { --apex-tab-rgb: var(--apex-tab-login-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--register { --apex-tab-rgb: var(--apex-tab-register-rgb); }
-.apex-page .tabs > li.apex-style-tabs__item--reset-password { --apex-tab-rgb: var(--apex-tab-reset-password-rgb); }
+.apex-page .tabs > li.apex-style-tabs__item--view {
+  --apex-tab-rgb: var(--apex-tab-view-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--edit {
+  --apex-tab-rgb: var(--apex-tab-edit-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--delete {
+  --apex-tab-rgb: var(--apex-tab-delete-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--revisions {
+  --apex-tab-rgb: var(--apex-tab-revisions-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--clone {
+  --apex-tab-rgb: var(--apex-tab-clone-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--translate {
+  --apex-tab-rgb: var(--apex-tab-translate-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--devel {
+  --apex-tab-rgb: var(--apex-tab-devel-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--layout {
+  --apex-tab-rgb: var(--apex-tab-layout-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--login {
+  --apex-tab-rgb: var(--apex-tab-login-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--register {
+  --apex-tab-rgb: var(--apex-tab-register-rgb);
+}
+
+.apex-page .tabs > li.apex-style-tabs__item--reset-password {
+  --apex-tab-rgb: var(--apex-tab-reset-password-rgb);
+}
 
 /* ==========================================================================
    Icon Base - Show icons for all styles
@@ -157,7 +189,7 @@
 
 @media (prefers-contrast: more) {
   .apex-page .tabs[class*="apex-tabs--"] > li > a {
-    border: var(--apex-border-medium) solid currentcolor;
+    border: var(--apex-border-medium) solid currentColor;
   }
 }
 

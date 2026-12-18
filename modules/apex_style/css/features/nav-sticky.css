@@ -39,8 +39,7 @@ body.apex-style__flip-header-menu .apex-nav-primary.apex-nav--main {
 /* Shadow depth cue, added by JS when the nav is stuck; uses --apex-shadow-color. */
 
 .apex-nav-primary.nav-primary-shadow {
-  box-shadow:
-    0 var(--apex-px2) var(--apex-px4) color-mix(in srgb, var(--apex-shadow-color) 10%, transparent);
+  box-shadow: 0 var(--apex-px2) var(--apex-px4) color-mix(in sRGB, var(--apex-shadow-color) 10%, transparent);
   transition: box-shadow var(--apex-transition);
 }
 

@@ -166,12 +166,29 @@ html[data-apex-scheme-mode="dark"] .apex-page .layout-builder {
 }
 
 /* Per-layout-type labels. */
-.apex-page .layout-builder .apex-layout-builder--1col { --apex-lb-label: "APEX - I"; }
-.apex-page .layout-builder .apex-layout-builder--2col { --apex-lb-label: "APEX - II"; }
-.apex-page .layout-builder .apex-layout-builder--3col { --apex-lb-label: "APEX - III"; }
-.apex-page .layout-builder .apex-layout-builder--4col { --apex-lb-label: "APEX - IV"; }
-.apex-page .layout-builder .apex-layout-builder--card { --apex-lb-label: "APEX - V"; }
-.apex-page .layout-builder .apex-layout-builder--card-horizontal { --apex-lb-label: "APEX - VI"; }
+.apex-page .layout-builder .apex-layout-builder--1col {
+  --apex-lb-label: "APEX - I";
+}
+
+.apex-page .layout-builder .apex-layout-builder--2col {
+  --apex-lb-label: "APEX - II";
+}
+
+.apex-page .layout-builder .apex-layout-builder--3col {
+  --apex-lb-label: "APEX - III";
+}
+
+.apex-page .layout-builder .apex-layout-builder--4col {
+  --apex-lb-label: "APEX - IV";
+}
+
+.apex-page .layout-builder .apex-layout-builder--card {
+  --apex-lb-label: "APEX - V";
+}
+
+.apex-page .layout-builder .apex-layout-builder--card-horizontal {
+  --apex-lb-label: "APEX - VI";
+}
 
 /* -- Region outlines ------------------------------------------------------ */
 
@@ -250,21 +267,21 @@ html[data-apex-scheme-mode="dark"] .apex-page .layout-builder {
 }
 
 .apex-page .layout-builder .layout-builder__section > .layout-builder__link--remove {
-  color: color-mix(in srgb, CanvasText, red 60%);
-  background: color-mix(in srgb, Canvas, red 12%);
+  color: color-mix(in sRGB, CanvasText, red 60%);
+  background: color-mix(in sRGB, Canvas, red 12%);
 }
 
 .apex-page .layout-builder .layout-builder__section > .layout-builder__link--remove:hover {
-  background: color-mix(in srgb, Canvas, red 22%);
+  background: color-mix(in sRGB, Canvas, red 22%);
 }
 
 .apex-page .layout-builder .layout-builder__section > .layout-builder__link--configure {
-  color: color-mix(in srgb, CanvasText, blue 50%);
-  background: color-mix(in srgb, Canvas, blue 10%);
+  color: color-mix(in sRGB, CanvasText, blue 50%);
+  background: color-mix(in sRGB, Canvas, blue 10%);
 }
 
 .apex-page .layout-builder .layout-builder__section > .layout-builder__link--configure:hover {
-  background: color-mix(in srgb, Canvas, blue 20%);
+  background: color-mix(in sRGB, Canvas, blue 20%);
 }
 
 .apex-page .layout-builder .layout-builder__add-section,
@@ -283,7 +300,9 @@ html[data-apex-scheme-mode="dark"] .apex-page .layout-builder {
   border-radius: var(--apex-admin-radius-md);
   text-decoration: none;
   color: CanvasText;
-  transition: border-color var(--apex-admin-duration-fast) ease, color var(--apex-admin-duration-fast) ease;
+  transition:
+    border-color var(--apex-admin-duration-fast) ease,
+    color var(--apex-admin-duration-fast) ease;
 }
 
 .apex-page .layout-builder .layout-builder__link--add:hover {
@@ -295,11 +314,11 @@ html[data-apex-scheme-mode="dark"] .apex-page .layout-builder {
 .apex-page .layout-builder .layout-builder__region-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: color-mix(in srgb, CanvasText, Canvas 40%);
+  color: color-mix(in sRGB, CanvasText, Canvas 40%);
   padding-block: 0.25rem;
   padding-inline: 0.5rem;
   margin-block-end: 0.25rem;
-  background: color-mix(in srgb, Canvas, CanvasText 5%);
+  background: color-mix(in sRGB, Canvas, CanvasText 5%);
   border-radius: var(--apex-admin-radius-md);
 }
 

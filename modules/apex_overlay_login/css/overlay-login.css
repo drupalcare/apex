@@ -15,7 +15,7 @@
 .apex-overlay-login {
   /* Custom Properties */
   --apex-overlay-login-animation-duration: var(--apex-duration-slow);
-  --apex-overlay-login-backdrop-color: color-mix(in srgb, var(--r-text) 50%, transparent);
+  --apex-overlay-login-backdrop-color: color-mix(in sRGB, var(--r-text) 50%, transparent);
   --apex-overlay-login-bg: var(--r-background);
   --apex-overlay-login-close-color: var(--r-text);
   --apex-overlay-login-close-hover-bg: var(--r-menu-background-hover);
@@ -133,7 +133,9 @@
   border: var(--apex-border-medium) solid var(--r-border);
   border-radius: var(--apex-radius-sm);
   cursor: pointer;
-  transition: background-color var(--apex-transition), border-color var(--apex-transition);
+  transition:
+    background-color var(--apex-transition),
+    border-color var(--apex-transition);
 }
 
 .apex-overlay-login__trigger--close button svg {
@@ -261,7 +263,7 @@ body.apex-overlay-login-open {
 /* ==========================================================================
    Responsive Design
    ========================================================================== */
-@media (max-width:48rem) {
+@media (max-width: 48rem) {
   /* [popover] is required: the base rule is `.apex-overlay-login[popover]`
      (0,2,0), which a bare class would lose to. */
   .apex-overlay-login[popover] {
@@ -281,13 +283,12 @@ body.apex-overlay-login-open {
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
   }
-
 }
 
 /* ==========================================================================
  High Contrast Mode
  ========================================================================== */
-@media (prefers-contrast:more) {
+@media (prefers-contrast: more) {
   .apex-overlay-login__trigger--close button:focus,
   .apex-overlay-login__panel input:focus,
   .apex-overlay-login__panel .button:focus,
@@ -298,13 +299,12 @@ body.apex-overlay-login-open {
   .apex-overlay-login__panel {
     border: var(--apex-border-medium) solid;
   }
-
 }
 
 /* ==========================================================================
  Reduced Motion
  ========================================================================== */
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   .apex-overlay-login,
   .apex-overlay-login__panel {
     transition: none;
@@ -316,13 +316,12 @@ body.apex-overlay-login-open {
   .apex-overlay-login::backdrop {
     transition: none;
   }
-
 }
 
 /* ==========================================================================
  Forced Colors (Windows High Contrast)
  ========================================================================== */
-@media (forced-colors:active) {
+@media (forced-colors: active) {
   .apex-overlay-login__panel {
     border: var(--apex-border-medium) solid CanvasText;
     background-color: Canvas;
@@ -342,7 +341,6 @@ body.apex-overlay-login-open {
     color: ButtonText;
     border: var(--apex-border-thin) solid ButtonText;
   }
-
 }
 
 /* ==========================================================================
@@ -354,5 +352,4 @@ body.apex-overlay-login-open {
   .apex-overlay-login-trigger {
     display: none !important;
   }
-
 }

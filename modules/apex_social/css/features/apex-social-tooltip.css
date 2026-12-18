@@ -29,7 +29,7 @@
   font-size: var(--apex-text-2xs);
   white-space: nowrap;
   color: var(--r-text, CanvasText);
-  background: color-mix(in srgb, var(--r-background, Canvas), var(--r-text, CanvasText) 25%);
+  background: color-mix(in sRGB, var(--r-background, Canvas), var(--r-text, CanvasText) 25%);
   border-radius: var(--apex-radius-sm);
   opacity: 0;
   pointer-events: none;

@@ -35,66 +35,65 @@
  */
 
 @layer apex.components {
-nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
-  /* The menu's color tokens, pointed at the button's: the menu rules apply
+  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+    /* The menu's color tokens, pointed at the button's: the menu rules apply
      them to the link and its spans at rest, hover and focus. */
-  --r-menu-text: var(--r-button-text);
-  --r-menu-background: var(--r-button-background);
-  --r-menu-text-hover: var(--r-button-text-hover);
-  --r-menu-background-hover: var(--r-button-background-hover);
-  /* The ring sits outside the fill, on the region: region text, as for
+    --r-menu-text: var(--r-button-text);
+    --r-menu-background: var(--r-button-background);
+    --r-menu-text-hover: var(--r-button-text-hover);
+    --r-menu-background-hover: var(--r-button-background-hover);
+    /* The ring sits outside the fill, on the region: region text, as for
      every filled button. */
-  --apex-focus-ring-color: var(--r-text);
+    --apex-focus-ring-color: var(--r-text);
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--apex-space-2xs);
-  font-weight: var(--apex-font-medium);
-  text-decoration: none;
-  border-width: var(--apex-form-border-width);
-  border-style: var(--apex-form-border-style);
-  border-color: var(--r-border);
-  border-radius: var(--apex-form-radius);
-}
-
-nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
-
-/* Reduced motion: the menu types' color transitions stop for this link too. */
-@media (prefers-reduced-motion: reduce) {
-  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
-    transition: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--apex-space-2xs);
+    font-weight: var(--apex-font-medium);
+    text-decoration: none;
+    border-width: var(--apex-form-border-width);
+    border-style: var(--apex-form-border-style);
+    border-color: var(--r-border);
+    border-radius: var(--apex-form-radius);
   }
-}
 
-@media (prefers-contrast: more) {
   nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
-    outline-width: var(--apex-border-thick);
-    outline-color: CanvasText;
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
   }
-}
 
-/* Forced colors: the menu types' own forced rules still give the link
+  /* Reduced motion: the menu types' color transitions stop for this link too. */
+  @media (prefers-reduced-motion: reduce) {
+    nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+      transition: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
+      outline-width: var(--apex-border-thick);
+      outline-color: CanvasText;
+    }
+  }
+
+  /* Forced colors: the menu types' own forced rules still give the link
    LinkText and the Highlight hover; the frame and ring are added here. */
-@media (forced-colors: active) {
-  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
-    border-color: ButtonText;
+  @media (forced-colors: active) {
+    nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+      border-color: ButtonText;
+    }
+
+    nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
+      outline-color: Highlight;
+    }
   }
 
-  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button:focus-visible {
-    outline-color: Highlight;
+  /* Print: the link prints as an outlined link, no fill. */
+  @media print {
+    nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
+      border-color: currentColor;
+      background: none;
+    }
   }
-}
-
-/* Print: the link prints as an outlined link, no fill. */
-@media print {
-  nav.apex-menu li.apex-menu__item > a.apex-menu__link.button {
-    border-color: currentcolor;
-    background: none;
-  }
-}
-
 } /* end @layer apex.components */

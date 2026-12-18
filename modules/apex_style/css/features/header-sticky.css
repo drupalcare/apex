@@ -40,8 +40,7 @@ body.apex-style__flip-header-menu .apex-header.apex-header--sticky {
 /* Shadow depth cue, added by JS when the header is stuck; uses --apex-shadow-color. */
 
 .apex-header.header-shadow {
-  box-shadow:
-    0 var(--apex-px2) var(--apex-px4) color-mix(in srgb, var(--apex-shadow-color) 10%, transparent);
+  box-shadow: 0 var(--apex-px2) var(--apex-px4) color-mix(in sRGB, var(--apex-shadow-color) 10%, transparent);
   transition: box-shadow var(--apex-transition);
 }
 

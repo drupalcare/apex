@@ -45,7 +45,7 @@
 
 @media (prefers-contrast: more) {
   .apex-form-icon-widget svg {
-    fill: currentcolor;
+    fill: currentColor;
   }
 }
 

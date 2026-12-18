@@ -267,6 +267,7 @@ final class OverlayLoginBlockFormTest extends ApexThemeBrowserTestBase {
     $this->assertSession()->pageTextNotContains('left empty');
     // One error, not two.
     $this->assertSession()->pageTextNotContains(
+      // cspell:disable-next-line -- the browser's own message, quoted.
       'Please enter a valid hex color code',
     );
     $this->assertSame(

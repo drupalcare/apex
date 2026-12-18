@@ -33,7 +33,7 @@
 
 .apex-page .tabs.apex-tabs--whisper > li > a:hover {
   opacity: 1;
-  background-color: color-mix(in srgb, var(--apex-tab-color) 12%, var(--r-background, Canvas) 88%);
+  background-color: color-mix(in sRGB, var(--apex-tab-color) 12%, var(--r-background, Canvas) 88%);
 }
 
 .apex-page .tabs.apex-tabs--whisper > li:hover .apex-style-tabs__icon {
@@ -48,9 +48,10 @@
   inset-inline-start: 50%;
   inline-size: 0;
   block-size: var(--apex-border-medium);
-  background-color: currentcolor;
-  transition: inline-size var(--apex-transition),
-              inset-inline-start var(--apex-transition);
+  background-color: currentColor;
+  transition:
+    inline-size var(--apex-transition),
+    inset-inline-start var(--apex-transition);
 }
 
 .apex-page .tabs.apex-tabs--whisper > li > a:hover::after {

@@ -38,63 +38,62 @@
  */
 
 @layer apex.components {
-
-/* ==========================================================================
+  /* ==========================================================================
    Callouts
    ========================================================================== */
 
-.apex-form-callout {
-  /* The status color of this callout; each modifier sets it. */
-  --apex-form-callout-color: var(--apex-msg-info);
+  .apex-form-callout {
+    /* The status color of this callout; each modifier sets it. */
+    --apex-form-callout-color: var(--apex-msg-info);
 
-  padding-block: var(--apex-space-s);
-  padding-inline: var(--apex-space-m);
-  color: var(--r-text);
-  background-color: var(--r-background);
-  border: var(--apex-border-thin) solid var(--r-text);
-  border-inline-start: var(--apex-border-thick) solid var(--apex-form-callout-color);
-  border-radius: var(--apex-radius-sm);
-}
+    padding-block: var(--apex-space-s);
+    padding-inline: var(--apex-space-m);
+    color: var(--r-text);
+    background-color: var(--r-background);
+    border: var(--apex-border-thin) solid var(--r-text);
+    border-inline-start: var(--apex-border-thick) solid var(--apex-form-callout-color);
+    border-radius: var(--apex-radius-sm);
+  }
 
-.apex-form-callout--info {
-  --apex-form-callout-color: var(--apex-msg-info);
-}
+  .apex-form-callout--info {
+    --apex-form-callout-color: var(--apex-msg-info);
+  }
 
-.apex-form-callout--success {
-  --apex-form-callout-color: var(--apex-msg-status);
-}
+  .apex-form-callout--success {
+    --apex-form-callout-color: var(--apex-msg-status);
+  }
 
-.apex-form-callout--warning {
-  --apex-form-callout-color: var(--apex-msg-warning);
-}
+  .apex-form-callout--warning {
+    --apex-form-callout-color: var(--apex-msg-warning);
+  }
 
-.apex-form-callout--danger {
-  --apex-form-callout-color: var(--apex-msg-error);
-}
+  .apex-form-callout--danger {
+    --apex-form-callout-color: var(--apex-msg-error);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Secondary button link (on apex_theme's `button`)
    ========================================================================== */
 
-.apex-form-button-link--secondary:not(:hover) {
-  color: var(--r-text);
-  background-color: transparent;
-  border-color: currentcolor;
-}
+  .apex-form-button-link--secondary:not(:hover) {
+    color: var(--r-text);
+    background-color: transparent;
+    border-color: currentColor;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accent text
    ========================================================================== */
 
-.apex-form-text--accent {
-  color: var(--r-link);
-}
+  .apex-form-text--accent {
+    color: var(--r-link);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Icons (the apex_form_icon filter)
    ========================================================================== */
 
-/* 1em: the size of the text the icon sits in, so headings get bigger icons
+  /* 1em: the size of the text the icon sits in, so headings get bigger icons
    and the typography setting decides the size. The filter attaches this file
    wherever it renders an icon.
    Centered on the capital letters, not the lowercase: `middle` puts the
@@ -102,58 +101,57 @@
    (3.5px in a 39px h2). Shifting the 1em box down by half of (1em - 1cap)
    puts its center at half the cap height. `middle` stays for a browser
    without the `cap` unit. */
-.apex-wysiwyg-icon {
-  display: inline-flex;
-  flex: none;
-  align-self: center;
-  inline-size: 1em;
-  block-size: 1em;
-  vertical-align: middle;
-  vertical-align: calc((1cap - 1em) / 2);
-}
+  .apex-wysiwyg-icon {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: middle;
+    vertical-align: calc((1cap - 1em) / 2);
+  }
 
-/* A directional icon points the reading way: mirrored in right-to-left text.
+  /* A directional icon points the reading way: mirrored in right-to-left text.
    The filter adds the class (WysiwygIconDiscoveryInterface::FLIP_IN_RTL). */
-.apex-wysiwyg-icon--flip-rtl:dir(rtl) {
-  transform: scaleX(-1);
-}
+  .apex-wysiwyg-icon--flip-rtl:dir(rtl) {
+    transform: scaleX(-1);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility and print
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .apex-form-button-link--secondary {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .apex-form-button-link--secondary {
+      transition: none;
+    }
   }
-}
 
-@media (prefers-contrast: more) {
-  .apex-form-callout {
+  @media (prefers-contrast: more) {
+    .apex-form-callout {
+      border-block-width: var(--apex-border-medium);
+      border-inline-end-width: var(--apex-border-medium);
+    }
+  }
+
+  .apex-contrast--more .apex-form-callout {
     border-block-width: var(--apex-border-medium);
     border-inline-end-width: var(--apex-border-medium);
   }
-}
 
-.apex-contrast--more .apex-form-callout {
-  border-block-width: var(--apex-border-medium);
-  border-inline-end-width: var(--apex-border-medium);
-}
+  @media (forced-colors: active) {
+    .apex-form-callout {
+      border-color: CanvasText;
+    }
 
-@media (forced-colors: active) {
-  .apex-form-callout {
-    border-color: CanvasText;
+    .apex-form-button-link--secondary:not(:hover) {
+      border-color: ButtonText;
+    }
   }
 
-  .apex-form-button-link--secondary:not(:hover) {
-    border-color: ButtonText;
+  @media print {
+    .apex-form-callout {
+      break-inside: avoid;
+    }
   }
-}
-
-@media print {
-  .apex-form-callout {
-    break-inside: avoid;
-  }
-}
-
 } /* end @layer apex.components */

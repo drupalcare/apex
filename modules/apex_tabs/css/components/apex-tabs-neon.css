@@ -23,20 +23,26 @@
 .apex-page .tabs.apex-tabs--neon > li > a:hover {
   box-shadow:
     0 0 12px 2px var(--apex-tab-color),
-    inset 0 0 20px color-mix(in srgb, var(--apex-tab-color) 15%, transparent);
-  background-color: color-mix(in srgb, var(--apex-tab-color) 10%, transparent);
+    inset 0 0 20px color-mix(in sRGB, var(--apex-tab-color) 15%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-tab-color) 10%, transparent);
   animation: apex-neon-pulse 1.5s ease-in-out infinite;
 }
 
 /* Active tab: subtle persistent glow */
 .apex-page .tabs.apex-tabs--neon > li.is-active > a {
   box-shadow: 0 0 12px 2px var(--apex-tab-color);
-  background-color: color-mix(in srgb, var(--apex-tab-color) 15%, transparent);
+  background-color: color-mix(in sRGB, var(--apex-tab-color) 15%, transparent);
 }
 
 @keyframes apex-neon-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
 }
 
 /* ==========================================================================

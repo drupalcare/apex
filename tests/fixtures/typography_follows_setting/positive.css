@@ -26,6 +26,7 @@ p {
   --apex-fx-size: 18px;
   --apex-fx-card: var(--apex-fx-size);
 }
+
 .card {
   font-size: var(--apex-fx-card);
 }

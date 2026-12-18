@@ -322,7 +322,7 @@
       if (!this.container || !this.panel) {
         alert(
           Drupal.t(
-            'Color Editor panel not found. Please ensure the Live Color Editor feature is enabled in theme settings under Interface.',
+            'Color Editor panel not found. Make sure the Live Color Editor feature is enabled in theme settings under Interface.',
           ),
         );
         return;
@@ -345,7 +345,7 @@
       if (!this.settings) {
         this.panel.innerHTML = `<div class="apex-color-panel__content"><p class="apex-color-panel__empty">${this.esc(
           Drupal.t(
-            'Color settings not available. Please check that the Live Color Editor is properly configured.',
+            'Color settings not available. Check that the Live Color Editor is properly configured.',
           ),
         )}</p></div>`;
       }

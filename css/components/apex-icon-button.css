@@ -63,7 +63,7 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    background-color: currentcolor;
+    background-color: currentColor;
     mask-image: var(--apex-icon-button-glyph);
     mask-position: center;
     mask-repeat: no-repeat;

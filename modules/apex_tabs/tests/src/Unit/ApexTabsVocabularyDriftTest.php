@@ -80,7 +80,7 @@ final class ApexTabsVocabularyDriftTest extends TestCase {
         $owned,
         ApexTabsDefaults::VOCABULARIES[$key],
         $key . ": the default '" . $owned . "' is not a member of its own "
-        . 'vocabulary, so the form would open on an illegal value.',
+        . 'vocabulary, so the form would open on an invalid value.',
       );
     }
   }

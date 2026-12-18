@@ -194,7 +194,7 @@ final class ApexReadonlyWakeupFixture {
    * Assigns to the readonly property while it IS initialized, for the control.
    */
   public function reassignWhileInitialized(): void {
-    $this->service = new ApexFakeService('illegal');
+    $this->service = new ApexFakeService('invalid');
   }
 
 }

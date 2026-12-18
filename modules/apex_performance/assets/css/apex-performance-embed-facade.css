@@ -35,12 +35,7 @@
   inline-size: 100%;
   aspect-ratio: 16 / 9;
   cursor: pointer;
-  background:
-    radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--r-background, Canvas) 35%, var(--r-text, CanvasText) 65%),
-      color-mix(in srgb, var(--r-background, Canvas) 10%, var(--r-text, CanvasText) 90%)
-    );
+  background: radial-gradient(ellipse at center, color-mix(in sRGB, var(--r-background, Canvas) 35%, var(--r-text, CanvasText) 65%), color-mix(in sRGB, var(--r-background, Canvas) 10%, var(--r-text, CanvasText) 90%));
   border-radius: var(--apex-radius-md, 0.375rem);
 }
 
@@ -148,30 +143,15 @@
  * Custom:  lighter, closer to region background with a subtle border.
  */
 .apex-performance-facade--youtube {
-  background:
-    radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--r-background, Canvas) 30%, var(--r-text, CanvasText) 70%),
-      color-mix(in srgb, var(--r-background, Canvas) 8%, var(--r-text, CanvasText) 92%)
-    );
+  background: radial-gradient(ellipse at center, color-mix(in sRGB, var(--r-background, Canvas) 30%, var(--r-text, CanvasText) 70%), color-mix(in sRGB, var(--r-background, Canvas) 8%, var(--r-text, CanvasText) 92%));
 }
 
 .apex-performance-facade--vimeo {
-  background:
-    radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--r-background, Canvas) 40%, var(--r-text, CanvasText) 60%),
-      color-mix(in srgb, var(--r-background, Canvas) 12%, var(--r-text, CanvasText) 88%)
-    );
+  background: radial-gradient(ellipse at center, color-mix(in sRGB, var(--r-background, Canvas) 40%, var(--r-text, CanvasText) 60%), color-mix(in sRGB, var(--r-background, Canvas) 12%, var(--r-text, CanvasText) 88%));
 }
 
 .apex-performance-facade--custom {
-  background:
-    radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--r-background, Canvas) 85%, var(--r-text, CanvasText) 15%),
-      color-mix(in srgb, var(--r-background, Canvas) 65%, var(--r-text, CanvasText) 35%)
-    );
+  background: radial-gradient(ellipse at center, color-mix(in sRGB, var(--r-background, Canvas) 85%, var(--r-text, CanvasText) 15%), color-mix(in sRGB, var(--r-background, Canvas) 65%, var(--r-text, CanvasText) 35%));
   border: var(--apex-border-thin, 1px) solid var(--r-border, CanvasText);
 }
 
