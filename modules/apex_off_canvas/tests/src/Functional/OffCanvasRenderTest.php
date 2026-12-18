@@ -125,7 +125,7 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
    * The configured class arrives and the default one is gone; appending
    * instead of replacing would leave CSS source order deciding the position.
    */
-  public function testAConfiguredPositionReplacesThePanelClass(): void {
+  public function testConfiguredPositionReplacesThePanelClass(): void {
     $this->setValues(['off_canvas__position' => 'left']);
     $this->drupalGet('<front>');
 
@@ -222,16 +222,16 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
     $this->assertSame(
       [
         '--apex-offcanvas-speed' => $defaults['off_canvas__animation_speed']
-          . 'ms',
+        . 'ms',
         '--apex-z-offcanvas' => (string) $defaults['off_canvas__zindex'],
         '--apex-offcanvas-width-sm-min' => $defaults['off_canvas__width_sm_min']
-          . 'px',
+        . 'px',
         '--apex-offcanvas-width-sm-max' => $defaults['off_canvas__width_sm_max']
-          . 'px',
+        . 'px',
         '--apex-offcanvas-width-lg-min' => $defaults['off_canvas__width_lg_min']
-          . 'px',
+        . 'px',
         '--apex-offcanvas-width-lg-max' => $defaults['off_canvas__width_lg_max']
-          . 'px',
+        . 'px',
       ],
       $this->declarations(),
       'The emitted CSS variables and the schema defaults have drifted.',
@@ -269,10 +269,10 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
    * with `|raw` by a partial in another tree, so the sanitizer call in
    * `preprocessPage()` is load-bearing.
    */
-  public function testAConfiguredTriggerSvgReplacesTheDefaultIcon(): void {
+  public function testConfiguredTriggerSvgReplacesTheDefaultIcon(): void {
     $this->setValues([
       'off_canvas__trigger_svg' =>
-        '<svg viewBox="0 0 10 10" class="apex-test-icon"><path d="M0 0"/></svg>',
+      '<svg viewBox="0 0 10 10" class="apex-test-icon"><path d="M0 0"/></svg>',
     ]);
     $this->drupalGet('<front>');
 
@@ -291,10 +291,10 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
    * markup outright, the hook's `!empty()` guard leaves the variable unset,
    * and the theme's `|default(svg_bars)` supplies the stock icon.
    */
-  public function testAHostileTriggerSvgFallsBackToTheDefaultIcon(): void {
+  public function testHostileTriggerSvgFallsBackToTheDefaultIcon(): void {
     $this->setValues([
       'off_canvas__trigger_svg' =>
-        '<svg><script>alert(1)</script><a href="//evil.test">x</a></svg>',
+      '<svg><script>alert(1)</script><a href="//evil.test">x</a></svg>',
     ]);
     $this->drupalGet('<front>');
 
@@ -347,7 +347,7 @@ final class OffCanvasRenderTest extends ApexThemeBrowserTestBase {
    * theme ever marks this variable safe, only an allowlist here would stop it,
    * and this test turns red.
    */
-  public function testAHostilePositionCannotBreakOutOfTheClassAttribute(): void {
+  public function testHostilePositionCannotBreakOutOfTheClassAttribute(): void {
     $this->setValues([
       'off_canvas__position' => 'right" onmouseover="alert(1)',
     ]);

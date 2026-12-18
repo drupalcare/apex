@@ -75,7 +75,7 @@
     method names, in 130 files. ZERO of them contain an underscore, and ZERO of
     them lack a two-capital run — every single one is the English article in a
     sentence-shaped test name: AS x76, AC x46, AN x39, AR x32
-    (testEveryReadmeStatesACoreVersion). src/ contributes none, before or after.
+    (testEveryReadmeStatesCoreVersion). src/ contributes none, before or after.
 
     So the objection was never "these are not camelCase". Renaming would have
     meant deleting the word "a" from 373 test names that read as sentences on

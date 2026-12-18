@@ -96,7 +96,7 @@ final class DimensionValueValidatorTest extends TestCase {
    * default would be rejected, so the bound is resolved from the submitted
    * unit rather than the built one.
    */
-  public function testARemValueIsMeasuredInRem(): void {
+  public function testRemValueIsMeasuredInRem(): void {
     self::assertSame([], $this->validate('68.75', 'rem'));
   }
 
@@ -119,7 +119,7 @@ final class DimensionValueValidatorTest extends TestCase {
    * Dropping core's validateNumber dropped its is_numeric check too, and
    * "(float) 'abc'" is 0.0 — a value nobody typed, stored without a word.
    */
-  public function testANonNumericValueIsRefused(): void {
+  public function testNonNumericValueIsRefused(): void {
     self::assertCount(1, $this->validate('abc', 'px'));
   }
 
@@ -144,7 +144,7 @@ final class DimensionValueValidatorTest extends TestCase {
    * A hand-built element is not validated against bounds it never advertised;
    * the validator only governs fields DimensionFieldBuilder produced.
    */
-  public function testAFieldWithoutARangeIsNotValidated(): void {
+  public function testFieldWithoutRangeIsNotValidated(): void {
     $element = [
       '#parents' => ['thing_value'],
       '#value' => '9999',
@@ -186,7 +186,7 @@ final class DimensionValueValidatorTest extends TestCase {
   /**
    * The float cast leaves a non-numeric submission for the range check to name.
    */
-  public function testPreserveFloatValueDoesNotInventAZero(): void {
+  public function testPreserveFloatValueDoesNotInventZero(): void {
     $element = ['#parents' => ['panel_value'], '#value' => 'abc'];
     $formState = new FormState();
     $formState->setValue('panel_value', 'abc');
@@ -236,7 +236,7 @@ final class DimensionValueValidatorTest extends TestCase {
       '#parents' => ['panel_value'],
       '#title' => 'Value',
       DimensionValueValidator::RANGE_PROPERTY => $range
-        ?? DimensionFieldRange::fromPx(self::MIN_PX, self::MAX_PX),
+      ?? DimensionFieldRange::fromPx(self::MIN_PX, self::MAX_PX),
       DimensionValueValidator::UNIT_KEY_PROPERTY => 'panel_unit',
     ];
     if ($allowZero) {

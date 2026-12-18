@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * The camelCaps exemption stays a property, and the rest of the sniff bites.
  *
- * Test names are sentence-shaped (`testEveryReadmeStatesACoreVersion`), so
+ * Test names are sentence-shaped (`testEveryReadmeStatesCoreVersion`), so
  * every method contains a run of two capitals and none contains an
  * underscore. The sniff calls `Common::isCamelCaps($name, FALSE, TRUE,
  * $this->strict)` (`ValidFunctionNameSniff.php:77`) and `$strict` defaults to

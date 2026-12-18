@@ -96,7 +96,7 @@ final class LayoutSettingsFormTest extends ApexThemeBrowserTestBase {
    * the visible settings depend on where the blocks are. Asserted in the
    * unseeded state so the seeding elsewhere cannot hide it.
    */
-  public function testAContainerWithNoBlocksGetsNoLayoutFieldsAtAll(): void {
+  public function testContainerWithNoBlocksGetsNoLayoutFieldsAtAll(): void {
     $this->loginAsThemeAdmin();
 
     $assert = $this->assertSession();
@@ -437,11 +437,11 @@ final class LayoutSettingsFormTest extends ApexThemeBrowserTestBase {
    *
    * `#min`/`#max` on a `number` element are enforced server-side by core.
    */
-  public function testABreakpointOutsideTheBoundsIsRefused(): void {
+  public function testBreakpointOutsideTheBoundsIsRefused(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       'layout__main_collapse_breakpoint'
-        => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 1,
+      => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 1,
     ], 'Save configuration');
 
     $this->assertSession()->statusMessageNotContains(
@@ -480,7 +480,7 @@ final class LayoutSettingsFormTest extends ApexThemeBrowserTestBase {
    *
    * The other three containers have no blocks on a default install, so their
    * Layout tabs would not exist. See
-   * ::testAContainerWithNoBlocksGetsNoLayoutFieldsAtAll().
+   * ::testContainerWithNoBlocksGetsNoLayoutFieldsAtAll().
    */
   private function placeBlocksInEveryContainer(): void {
     foreach (self::CONTAINER_SEED_REGIONS as $region) {
@@ -527,7 +527,7 @@ final class LayoutSettingsFormTest extends ApexThemeBrowserTestBase {
    * `layout__main_2col` is dropped like the rest: its default is "automatic"
    * (''), and absent means automatic.
    */
-  public function testASaveWithNothingTypedStoresNoDefaults(): void {
+  public function testSaveWithNothingTypedStoresNoDefaults(): void {
     $this->placeBlocksInEveryContainer();
     $this->loginAsThemeAdmin();
     $this->submitForm([], 'Save configuration');
@@ -576,7 +576,7 @@ final class LayoutSettingsFormTest extends ApexThemeBrowserTestBase {
    * The control for the tests above: a drop that cleared everything would
    * pass them both.
    */
-  public function testARealChoiceSurvivesTheSaveThatDropsTheDefaults(): void {
+  public function testRealChoiceSurvivesTheSaveThatDropsTheDefaults(): void {
     $this->placeBlocksInEveryContainer();
     $this->loginAsThemeAdmin();
     $this->submitForm([
@@ -601,7 +601,7 @@ final class LayoutSettingsFormTest extends ApexThemeBrowserTestBase {
    * The fixture moves the global away from the constant: with the two equal
    * this test cannot fail.
    */
-  public function testAPerTypeOverrideOffersTheGlobalRatherThanTheConstant(): void {
+  public function testPerTypeOverrideOffersTheGlobalRatherThanTheConstant(): void {
     // The per-type selects are built from content types.
     $this->drupalCreateContentType(['type' => 'article', 'name' => 'Article']);
     $this->placeBlocksInEveryContainer();

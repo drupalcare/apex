@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * Does a hostile trigger SVG EXECUTE once it is in a live document?
  *
  * The stored SVG reaching markup and payload is graded by
- * `OverlaySearchRenderTest::testAStoredSvgReachesTheMarkupAndThePayload`. The
+ * `OverlaySearchRenderTest::testStoredSvgReachesTheMarkupAndThePayload`. The
  * sanitizer is fail-closed: given clean plus hostile content it logs "Blocked
  * potentially dangerous SVG content" and returns the empty string, so the
  * clean and hostile states are the discriminating pair.
@@ -57,7 +57,7 @@ final class OverlaySearchTriggerSinkTest extends ApexThemeWebDriverTestBase {
   /**
    * A clean SVG arrives; a hostile one is dropped and never runs.
    */
-  public function testAHostileTriggerSvgDoesNotExecuteWhileACleanOneArrives(): void {
+  public function testHostileTriggerSvgDoesNotExecuteWhileCleanOneArrives(): void {
     $this->enableSearchEngine();
     // Settings are written before logging in: `setOverlaySearchSettings()`
     // calls `rebuildAll()`, and logging in first leaves the session behind it
@@ -97,9 +97,9 @@ final class OverlaySearchTriggerSinkTest extends ApexThemeWebDriverTestBase {
       [
         'overlay_search__trigger_svg',
         '<svg viewBox="0 0 13 13">'
-          . '<rect x="1" y="1" width="4" height="4" '
-          . 'onload="window.__apexPwned = true"></rect>'
-          . '<script>window.__apexPwned = true;</script></svg>',
+        . '<rect x="1" y="1" width="4" height="4" '
+        . 'onload="window.__apexPwned = true"></rect>'
+        . '<script>window.__apexPwned = true;</script></svg>',
       ],
     ]);
 

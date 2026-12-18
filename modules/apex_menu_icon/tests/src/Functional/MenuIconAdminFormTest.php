@@ -95,7 +95,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
    * `formMenuLinkContentFormAlter()` returns before adding anything when the
    * link's menu is off the list, so no icon can be authored there.
    */
-  public function testIconFieldsAreAbsentOnAMenuThatIsOff(): void {
+  public function testIconFieldsAreAbsentOnMenuThatIsOff(): void {
     $this->enableIconsOn();
     $link = $this->createIconLink('Plain');
     $this->drupalGet($this->linkEditUrl($link->id()));
@@ -115,7 +115,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
     $this->drupalGet($this->linkEditUrl($link->id()));
     $this->submitForm([
       'icon_settings[svg]' => '<svg viewBox="0 0 16 16">'
-        . '<path d="M0 0h16v16H0z"/></svg>',
+      . '<path d="M0 0h16v16H0z"/></svg>',
       'icon_settings[row_2][position]' => 'after',
       'icon_settings[row_2][height]' => '24',
       'icon_settings[row_2][width]' => '32',
@@ -144,7 +144,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
     $this->drupalGet($this->linkEditUrl($link->id()));
     $this->submitForm([
       'icon_settings[svg]' => '<svg viewBox="0 0 16 16">'
-        . '<path d="M0 0h16v16H0z"/></svg>',
+      . '<path d="M0 0h16v16H0z"/></svg>',
       'icon_settings[row_2][height]' => '20',
       'icon_settings[row_2][width]' => '20',
     ], 'Save');
@@ -166,7 +166,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
     $this->drupalGet($this->linkEditUrl($link->id()));
     $this->submitForm([
       'icon_settings[svg]' => '<svg viewBox="0 0 16 16" onload="alert(1)">'
-        . '<script>alert(2)</script><path d="M0 0h16v16H0z"/></svg>',
+      . '<script>alert(2)</script><path d="M0 0h16v16H0z"/></svg>',
       'icon_settings[row_2][position]' => 'before',
       'icon_settings[row_2][height]' => '16',
       'icon_settings[row_2][width]' => '16',
@@ -194,7 +194,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
     $this->drupalGet($this->linkEditUrl($link->id()));
     $this->submitForm([
       'icon_settings[svg]' => '<svg viewBox="0 0 16 16">'
-        . '<path d="M0 0h16v16H0z"/></svg>',
+      . '<path d="M0 0h16v16H0z"/></svg>',
       'icon_settings[row_2][position]' => 'before',
       'icon_settings[row_2][height]' => '16',
       'icon_settings[row_2][width]' => '16',
@@ -232,7 +232,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
 
     $this->submitForm([
       'icon_settings[svg]' => '<svg viewBox="0 0 16 16">'
-        . '<path d="M0 0h16v16H0z"/></svg>',
+      . '<path d="M0 0h16v16H0z"/></svg>',
       'icon_settings[row_2][position]' => 'before',
       'icon_settings[row_2][height]' => '16',
       'icon_settings[row_2][width]' => '16',
@@ -255,7 +255,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
    *
    * `MenuIconManager::sanitizeColor()` runs inside `buildIcon()` too, so this
    * is defense in depth; `MenuIconManagerTest::
-   * testABypassWriteCannotInjectADeclaration()` pins the render side.
+   * testBypassWriteCannotInjectDeclaration()` pins the render side.
    */
   public function testOverlongColorIsRefused(): void {
     $this->enableIconsOn('main');
@@ -263,7 +263,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
     $this->drupalGet($this->linkEditUrl($link->id()));
     $this->submitForm([
       'icon_settings[svg]' => '<svg viewBox="0 0 16 16">'
-        . '<path d="M0 0h16v16H0z"/></svg>',
+      . '<path d="M0 0h16v16H0z"/></svg>',
       'icon_settings[row_2][position]' => 'before',
       'icon_settings[row_2][height]' => '16',
       'icon_settings[row_2][width]' => '16',
@@ -327,7 +327,7 @@ final class MenuIconAdminFormTest extends ApexThemeBrowserTestBase {
     $this->drupalGet($this->linkEditUrl($link->id()));
     $this->submitForm([
       'icon_settings[svg]' => '<svg viewBox="0 0 16 16">'
-        . '<path d="M0 0h16v16H0z"/></svg>',
+      . '<path d="M0 0h16v16H0z"/></svg>',
       'icon_settings[row_2][position]' => 'before',
       'icon_settings[row_2][height]' => '9999',
       'icon_settings[row_2][width]' => '16',

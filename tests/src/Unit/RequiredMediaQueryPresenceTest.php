@@ -82,7 +82,7 @@ final class RequiredMediaQueryPresenceTest extends TestCase {
    */
   private const EXEMPT_WITH_REASON = [
     'apex_a11y/css/apex-a11y-aaa.css'
-      => 'WHY THIS FILE CARRIES NONE OF THE FOUR REQUIRED MEDIA QUERIES',
+    => 'WHY THIS FILE CARRIES NONE OF THE FOUR REQUIRED MEDIA QUERIES',
   ];
 
   /**

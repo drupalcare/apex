@@ -60,7 +60,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
   /**
    * Installing this module under apex_theme publishes 12 real accounts.
    */
-  public function testTheThemeShipsAPopulatedSocialBlock(): void {
+  public function testTheThemeShipsPopulatedSocialBlock(): void {
     $this->drupalGet('<front>');
 
     self::assertTrue($this->themeSocialListIsPresent());
@@ -203,7 +203,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
    * The control for the test above: a `new_tab` that was always FALSE would
    * otherwise pass.
    */
-  public function testOffSiteLinkOpensInANewTab(): void {
+  public function testOffSiteLinkOpensInNewTab(): void {
     $this->placeSocialBlock([
       'social__links' => [
         'facebook' => $this->socialLink('facebook', 'https://facebook.com/x'),
@@ -416,7 +416,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
   /**
    * Custom color mode with no color claims the mode but overrides nothing.
    */
-  public function testCustomColorModeWithoutAColorOverridesNothing(): void {
+  public function testCustomColorModeWithoutColorOverridesNothing(): void {
     $this->placeSocialBlock([
       'social__color_mode' => 'custom',
       'social__size' => 'small',
@@ -448,7 +448,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
    * valid-color case in ::testCustomPlatformUsesItsStoredBrandColor is the
    * control.
    */
-  public function testAHostileStoredColorNeverReachesTheStyleAttribute(): void {
+  public function testHostileStoredColorNeverReachesTheStyleAttribute(): void {
     $this->placeSocialBlock([
       'social__fill' => 'solid',
       'social__links' => [
@@ -533,7 +533,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
    * a benign `<circle` does reach `.apex-social__icon`. `SvgSanitizer`
    * rejects dangerous markup outright, so the payload collapses to empty.
    */
-  public function testAHostileStoredSvgNeverReachesTheMarkup(): void {
+  public function testHostileStoredSvgNeverReachesTheMarkup(): void {
     $this->placeSocialBlock([
       'social__links' => [
         'custom_1' => $this->socialLink(
@@ -543,7 +543,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
           [
             'label' => 'Our forum',
             'icon' => '<svg onload="alert(1)" viewBox="0 0 10 10">'
-              . '<script>alert(2)</script><circle r="5"/></svg>',
+            . '<script>alert(2)</script><circle r="5"/></svg>',
             'color' => '#abcdef',
           ],
         ),
@@ -566,7 +566,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
   /**
    * A custom label containing an ampersand is escaped a second time.
    */
-  public function testACustomLabelIsEscapedAgainAtRender(): void {
+  public function testCustomLabelIsEscapedAgainAtRender(): void {
     $this->placeSocialBlock([
       'social__links' => [
         'custom_1' => $this->socialLink(
@@ -589,7 +589,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
   /**
    * A dangerous scheme stored in config is neutralized at render.
    */
-  public function testDangerousSchemeRendersAsAHash(): void {
+  public function testDangerousSchemeRendersAsHash(): void {
     $this->placeSocialBlock([
       'social__links' => [
         'facebook' => $this->socialLink(

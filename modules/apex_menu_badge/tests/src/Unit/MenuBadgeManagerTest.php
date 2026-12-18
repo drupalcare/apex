@@ -452,7 +452,7 @@ final class MenuBadgeManagerTest extends UnitTestCase {
       'text' => 'Updated',
       'style' => 'default',
       'css_class' => 'apex-menu__badge apex-menu__badge--updated '
-        . 'apex-menu__badge--style-default apex-menu__badge--auto',
+      . 'apex-menu__badge--style-default apex-menu__badge--auto',
       'auto' => TRUE,
     ];
   }
@@ -505,9 +505,9 @@ final class MenuBadgeManagerTest extends UnitTestCase {
    * break-out, but the result is a valid style attribute carrying an attacker
    * declaration. The sibling apex_menu_icon guards the same path
    * (`MenuIconManager.php:113-117`, pinned by
-   * `MenuIconManagerTest::testABypassWriteCannotInjectADeclaration`).
+   * `MenuIconManagerTest::testBypassWriteCannotInjectDeclaration`).
    */
-  public function testABypassWriteCannotInjectADeclaration(): void {
+  public function testBypassWriteCannotInjectDeclaration(): void {
     $badge = $this->buildBadgeFrom([
       'type' => 'new',
       'bg_color' => 'red; position: fixed; inset: 0; z-index: 9999',

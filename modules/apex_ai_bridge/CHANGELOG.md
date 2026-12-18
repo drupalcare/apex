@@ -62,7 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `PermissionGateTrait`, so it has one home rather than one per base class, and
   the six tools that are not scheme tools no longer have to inherit scheme
   wiring to get a gate.
-- `ToolRosterDriftTest::testEveryToolDeclaresAPermissionGate` fails by name
+- `ToolRosterDriftTest::testEveryToolDeclaresPermissionGate` fails by name
   when a tool ships ungated, with a positive control proving the detector can
   distinguish gated from ungated source.
 

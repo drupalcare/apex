@@ -162,7 +162,7 @@ final class TableSettingsFormTest extends ApexThemeBrowserTestBase {
    * What a site builder sees is the subscriber's fallbacks, which must match
    * the ones `TableStyleBuilder` uses on the render path.
    */
-  public function testAStockInstallShowsBothOverridesOffAndScrollOn(): void {
+  public function testStockInstallShowsBothOverridesOffAndScrollOn(): void {
     $this->loginAsThemeAdmin();
 
     $assert = $this->assertSession();
@@ -298,7 +298,7 @@ final class TableSettingsFormTest extends ApexThemeBrowserTestBase {
   /**
    * A submitted override round-trips into the stored settings.
    */
-  public function testASubmittedOverrideReachesTheStoredSettings(): void {
+  public function testSubmittedOverrideReachesTheStoredSettings(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       'table__style_value' => 'bordered',
@@ -519,7 +519,7 @@ final class TableSettingsFormTest extends ApexThemeBrowserTestBase {
    * not hex, so saving an unrelated sibling field is refused. The refusing
    * mechanism is the element validator, not `#maxlength`.
    */
-  public function testAStoredColorTheSchemaRefusesStillLocksTheWholeForm(): void {
+  public function testStoredColorTheSchemaRefusesStillLocksTheWholeForm(): void {
     $this->setTableSettings([['table__bg_odd', 'rgba(255, 255, 255, 0.5)']]);
 
     $this->loginAsThemeAdmin();
@@ -622,7 +622,7 @@ final class TableSettingsFormTest extends ApexThemeBrowserTestBase {
    * The negative half of the test above, on the same submit, so a drop that
    * simply cleared everything is caught.
    */
-  public function testARealChoiceSurvivesTheSaveThatDropsTheDefaults(): void {
+  public function testRealChoiceSurvivesTheSaveThatDropsTheDefaults(): void {
     $this->loginAsThemeAdmin();
     $this->submitForm([
       'table__style_value' => 'bordered',

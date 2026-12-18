@@ -212,7 +212,7 @@ final class MenuIconManagerTest extends UnitTestCase {
    * declaration, so the guard lives in the manager, the only writer of the
    * payload.
    */
-  public function testABypassWriteCannotInjectADeclaration(): void {
+  public function testBypassWriteCannotInjectDeclaration(): void {
     $result = $this->getIconData([
       'svg' => '<svg/>',
       'color' => 'red; background-image: url(https://evil.example/beacon)',
@@ -360,7 +360,7 @@ final class MenuIconManagerTest extends UnitTestCase {
    *
    * `link.options` is free-form storage; nothing casts this before it arrives.
    */
-  public function testANonStringPositionFallsBackToTheDefault(): void {
+  public function testNonStringPositionFallsBackToTheDefault(): void {
     $result = $this->getIconData(['svg' => '<svg/>', 'position' => 42]);
 
     self::assertSame(

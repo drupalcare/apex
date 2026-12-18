@@ -238,7 +238,7 @@ final class OffCanvasSettingsFormTest extends ApexThemeBrowserTestBase {
    * elements, which produces a nested value tree if a `#tree` ever appears
    * above them.
    */
-  public function testASaveStoresAllEightValues(): void {
+  public function testSaveStoresAllEightValues(): void {
     $this->drupalLogin($this->drupalCreateUser(self::ADMIN_PERMISSIONS));
     $this->drupalGet(self::FORM_PATH);
     $this->submitForm([
@@ -281,12 +281,12 @@ final class OffCanvasSettingsFormTest extends ApexThemeBrowserTestBase {
    * page assertion would pass with this handler deleted and leave untrusted
    * markup at rest.
    */
-  public function testAHostileTriggerSvgIsSanitizedBeforeItRests(): void {
+  public function testHostileTriggerSvgIsSanitizedBeforeItRests(): void {
     $this->drupalLogin($this->drupalCreateUser(self::ADMIN_PERMISSIONS));
     $this->drupalGet(self::FORM_PATH);
     $this->submitForm([
       'off_canvas__trigger_svg' =>
-        '<svg onload="alert(1)"><script>alert(2)</script></svg>',
+      '<svg onload="alert(1)"><script>alert(2)</script></svg>',
     ], 'Save configuration');
 
     $this->assertSame(
@@ -304,7 +304,7 @@ final class OffCanvasSettingsFormTest extends ApexThemeBrowserTestBase {
    * ThemeSettingsSubscriber::validateWidths() compares the pair and nothing is
    * stored when it fails.
    */
-  public function testAWidthMinimumAboveItsMaximumIsRefused(): void {
+  public function testWidthMinimumAboveItsMaximumIsRefused(): void {
     $this->drupalLogin($this->drupalCreateUser(self::ADMIN_PERMISSIONS));
     $this->drupalGet(self::FORM_PATH);
     $before = $this->config('apex_theme.settings')->get('off_canvas__width_sm_min');

@@ -165,7 +165,7 @@ final class LayoutRenderTest extends ApexThemeBrowserTestBase {
    * `--apex-grid-dynamic` value derived from it are asserted; the value is
    * what sizes the columns.
    */
-  public function testASecondActiveRegionTurnsMainIntoATwoColumnGrid(): void {
+  public function testSecondActiveRegionTurnsMainIntoTwoColumnGrid(): void {
     $this->placeSidebarBlock('sidebar_first');
     $this->drupalGet($this->page);
 
@@ -187,7 +187,7 @@ final class LayoutRenderTest extends ApexThemeBrowserTestBase {
    * The ratio must reach the inline custom property as well as the class; the
    * single CSS rule behind every grid reads `--apex-grid-dynamic`.
    */
-  public function testAConfiguredLayoutReachesBothTheClassAndTheGridValue(): void {
+  public function testConfiguredLayoutReachesBothTheClassAndTheGridValue(): void {
     $this->placeSidebarBlock('sidebar_first');
     $this->setValues(['layout__main_2col' => 'apex-grid-3-1']);
     $this->drupalGet($this->page);
@@ -256,7 +256,7 @@ final class LayoutRenderTest extends ApexThemeBrowserTestBase {
 
     $this->setValues([
       'layout__main_collapse_breakpoint'
-        => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 5000,
+      => LayoutCssGeneratorInterface::MAX_BREAKPOINT + 5000,
     ]);
     $this->drupalGet($this->page);
     $this->assertSession()->elementAttributeContains(
@@ -335,7 +335,7 @@ final class LayoutRenderTest extends ApexThemeBrowserTestBase {
    * renders identically either way, so only the block's absence shows the
    * decision.
    */
-  public function testASiteNarrowerThanItsBreakpointEmitsNoGridActivation(): void {
+  public function testSiteNarrowerThanItsBreakpointEmitsNoGridActivation(): void {
     $this->drupalGet($this->page);
     $this->assertStringContainsString(
       '@media(min-width:',
@@ -396,7 +396,7 @@ final class LayoutRenderTest extends ApexThemeBrowserTestBase {
    * where they disagree tells them apart. With the toggle on and no sidebars,
    * no empty ARIA toolbar may render.
    */
-  public function testTheSidebarToggleBarNeedsBothTheSettingAndASidebar(): void {
+  public function testTheSidebarToggleBarNeedsBothTheSettingAndSidebar(): void {
     $this->setValues(['layout__sidebar_collapse_on' => TRUE]);
     $this->drupalGet($this->page);
     $this->assertSession()->elementNotExists(

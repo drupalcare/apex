@@ -58,7 +58,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
   /**
    * Every stored setting has a field, in one of the three tabs.
    */
-  public function testEveryStoredSettingHasAReachableField(): void {
+  public function testEveryStoredSettingHasReachableField(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $assert = $this->assertSession();
     $assert->statusCodeEquals(200);
@@ -122,7 +122,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
   /**
    * A new block offers 17 platforms and enables none of them.
    */
-  public function testANewBlockShipsSeventeenDisabledRows(): void {
+  public function testNewBlockShipsSeventeenDisabledRows(): void {
     $this->drupalGet($this->blockConfigureUrl());
 
     $rows = $this->getSession()->getPage()->findAll(
@@ -197,6 +197,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
     // The shared color builder's refusal, reported once.
     $this->assertSession()->pageTextContains('must be a six-digit hex color');
     $this->assertSession()->pageTextNotContains(
+      // cspell:disable-next-line -- the browser's own message, quoted.
       'Please enter a valid hex color code',
     );
     self::assertSame(
@@ -208,7 +209,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
   /**
    * Custom color mode with no color is rejected server-side.
    */
-  public function testCustomColorModeWithoutAColorIsRejected(): void {
+  public function testCustomColorModeWithoutColorIsRejected(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->submitForm([
       'settings[display_settings][social__color_mode]' => 'custom',
@@ -379,7 +380,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
    * The control for the accept-list above: a validator returning TRUE
    * unconditionally would otherwise pass.
    */
-  public function testAUrlWithASpaceIsStillRejected(): void {
+  public function testUrlWithSpaceIsStillRejected(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->submitForm([
       $this->linkUrlField('facebook') => '/a b',
@@ -399,11 +400,11 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_platform]' => 'custom',
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]'
-        => 'Our forum',
+      => 'Our forum',
       'settings[links_section][add_link][custom_settings][new_icon]'
-        => '<svg viewBox="0 0 10 10"><circle r="5"/></svg>',
+      => '<svg viewBox="0 0 10 10"><circle r="5"/></svg>',
       'settings[links_section][add_link][custom_settings][new_color]'
-        => '#abcdef',
+      => '#abcdef',
     ], 'Add Link');
 
     $rows = $this->getSession()->getPage()->findAll(
@@ -458,9 +459,9 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_platform]' => 'custom',
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]'
-        => 'Our forum',
+      => 'Our forum',
       'settings[links_section][add_link][custom_settings][new_color]'
-        => 'rebeccapurple',
+      => 'rebeccapurple',
     ];
     $this->submitForm($add, 'Add Link');
     $assert->pageTextContains('must be a six-digit hex color');
@@ -486,7 +487,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
    * The Add Link button limits validation to its subtree, so
    * `blockValidate()` never sees the field.
    */
-  public function testTheAddFormRejectsAUrlItsOwnValidatorRejects(): void {
+  public function testTheAddFormRejectsUrlItsOwnValidatorRejects(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->submitForm([
       'settings[links_section][add_link][new_platform]' => 'facebook',
@@ -510,7 +511,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
    * The empty row is created through the real form, because
    * `placeSocialBlock()` merges `social__links` over the 17 defaults.
    */
-  public function testAddingAPlatformFillsItsEmptyRow(): void {
+  public function testAddingPlatformFillsItsEmptyRow(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->submitForm([
       $this->linkUrlField('whatsapp') => '',
@@ -545,7 +546,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
    * The control for the test above: two accounts on one network is a real
    * case, and a fill-always rule would overwrite the first.
    */
-  public function testAddingAPlatformThatIsAlreadyPopulatedAddsARow(): void {
+  public function testAddingPlatformThatIsAlreadyPopulatedAddsRow(): void {
     $original = $this->storedLink('facebook')['url'];
     $before = count($this->storedBlockSettings()['social__links']);
 
@@ -567,7 +568,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
    * The control for the test above: a broken Add Link button would otherwise
    * pass.
    */
-  public function testTheAddFormStillAcceptsAValidUrl(): void {
+  public function testTheAddFormStillAcceptsValidUrl(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->submitForm([
       'settings[links_section][add_link][new_platform]' => 'facebook',
@@ -587,7 +588,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
   /**
    * The remove button drops a row without JavaScript.
    */
-  public function testRemoveDropsARowWithoutJavaScript(): void {
+  public function testRemoveDropsRowWithoutJavaScript(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->getSession()->getPage()->pressButton('remove_snapchat');
 
@@ -611,7 +612,7 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]' => 'Bad',
       'settings[links_section][add_link][custom_settings][new_icon]'
-        => '<svg onload="alert(1)"><script>alert(1)</script></svg>',
+      => '<svg onload="alert(1)"><script>alert(1)</script></svg>',
     ], 'Add Link');
 
     $this->submitForm([], 'Save block');
@@ -625,13 +626,13 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
   /**
    * A custom label is HTML-escaped once more on every save.
    */
-  public function testACustomLabelIsEscapedAgainOnEverySave(): void {
+  public function testCustomLabelIsEscapedAgainOnEverySave(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->submitForm([
       'settings[links_section][add_link][new_platform]' => 'custom',
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]'
-        => 'Bob & Co',
+      => 'Bob & Co',
     ], 'Add Link');
     $this->submitForm([], 'Save block');
 
@@ -653,14 +654,14 @@ final class SocialIconsBlockFormTest extends ApexThemeBrowserTestBase {
    * from `SvgSanitizer::ALLOWED_ATTRIBUTES`. The surviving `<circle` is the
    * control.
    */
-  public function testACustomSvgIsStoredSanitizedNotVerbatim(): void {
+  public function testCustomSvgIsStoredSanitizedNotVerbatim(): void {
     $this->drupalGet($this->blockConfigureUrl());
     $this->submitForm([
       'settings[links_section][add_link][new_platform]' => 'custom',
       'settings[links_section][add_link][new_url]' => 'https://example.com/f',
       'settings[links_section][add_link][custom_settings][new_label]' => 'Forum',
       'settings[links_section][add_link][custom_settings][new_icon]'
-        => '<svg viewBox="0 0 8 8" data-foo="1"><circle r="4"/></svg>',
+      => '<svg viewBox="0 0 8 8" data-foo="1"><circle r="4"/></svg>',
     ], 'Add Link');
     $this->submitForm([], 'Save block');
 

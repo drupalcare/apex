@@ -100,7 +100,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    *
    * The base case: what a site builder sees before touching anything.
    */
-  public function testASeededInstallEmitsTheThemesValues(): void {
+  public function testSeededInstallEmitsTheThemesValues(): void {
     $this->loginAsOverlaySearchAdmin();
     $this->drupalGet('<front>');
 
@@ -139,7 +139,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * No fixture setup: the theme's seeded search block makes the region
    * non-empty.
    */
-  public function testAStockInstallAttachesTheLibrary(): void {
+  public function testStockInstallAttachesTheLibrary(): void {
     $this->enableSearchEngine();
     $this->loginAsOverlaySearchAdmin();
     $this->drupalGet('<front>');
@@ -283,7 +283,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * `preprocess_page` and `getTriggerSvg()` sanitize the same setting
    * separately, so both are read back.
    */
-  public function testAStoredSvgReachesTheMarkupAndThePayload(): void {
+  public function testStoredSvgReachesTheMarkupAndThePayload(): void {
     $this->enableSearchEngine();
     $this->setOverlaySearchSettings([
       [
@@ -311,12 +311,12 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * `button.innerHTML`; the variable goes through Twig's `|raw`), so the
    * sanitizer is the only guard on both paths.
    */
-  public function testAHostileSvgIsSanitizedOnBothPaths(): void {
+  public function testHostileSvgIsSanitizedOnBothPaths(): void {
     $this->setOverlaySearchSettings([
       [
         'overlay_search__trigger_svg',
         '<svg onload="alert(1)"><script>alert(2)</script>'
-          . '<circle cx="5" cy="5" r="4"></circle></svg>',
+        . '<circle cx="5" cy="5" r="4"></circle></svg>',
       ],
     ]);
     $this->loginAsOverlaySearchAdmin();
@@ -377,7 +377,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * (100-2000px, 6.25-125rem) and only top spacing to `spacing_top`
    * (74-500px, 4.625-31.25rem).
    */
-  public function testARemLengthIsClampedAgainstTheRemBound(): void {
+  public function testRemLengthIsClampedAgainstTheRemBound(): void {
     $this->setOverlaySearchSettings([
       ['overlay_search__content_max_height_value', 200.0],
       ['overlay_search__content_max_height_unit', 'rem'],
@@ -419,7 +419,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * `parseCssValueToPx()` only understands px and rem, and an unmeasurable
    * height breaks the open animation.
    */
-  public function testADisallowedUnitFallsBackToTheDefaultLength(): void {
+  public function testDisallowedUnitFallsBackToTheDefaultLength(): void {
     $this->setOverlaySearchSettings([
       ['overlay_search__content_max_height_value', 80.0],
       ['overlay_search__content_max_height_unit', 'vh'],
@@ -439,7 +439,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * 74px is 4.625rem; an int read would truncate it to 4 and drop the panel
    * behind the header.
    */
-  public function testAFractionalRemValueIsNotTruncated(): void {
+  public function testFractionalRemValueIsNotTruncated(): void {
     $this->setOverlaySearchSettings([
       ['overlay_search__content_margin_top_value', 4.625],
       ['overlay_search__content_margin_top_unit', 'rem'],
@@ -501,7 +501,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * Both hooks open with `isApexTheme()`; the CSS is scoped to APEX markup, so
    * attaching under another theme would be pure weight.
    */
-  public function testNothingIsAttachedUnderANonApexTheme(): void {
+  public function testNothingIsAttachedUnderNonApexTheme(): void {
     $this->config('system.theme')->set('default', 'stark')->save();
     $this->rebuildAll();
 
@@ -533,7 +533,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
    * Writes config without rebuilding and re-reads the page to prove the tag's
    * invalidation reaches the payload.
    */
-  public function testASettingsSaveAppliesWithoutACacheRebuild(): void {
+  public function testSettingsSaveAppliesWithoutCacheRebuild(): void {
     $this->loginAsOverlaySearchAdmin();
     $this->drupalGet('<front>');
     $this->assertSame(

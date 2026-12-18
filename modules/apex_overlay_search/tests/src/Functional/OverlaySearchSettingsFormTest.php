@@ -297,7 +297,7 @@ final class OverlaySearchSettingsFormTest extends ApexThemeBrowserTestBase {
    * The parent owns the submit handler, so this also tests that field names
    * match the config keys.
    */
-  public function testARoundTripThroughTheFormStoresTheValues(): void {
+  public function testRoundTripThroughTheFormStoresTheValues(): void {
     $this->loginAsOverlaySearchAdmin();
     $this->drupalGet(self::SETTINGS_FORM);
 
@@ -336,13 +336,13 @@ final class OverlaySearchSettingsFormTest extends ApexThemeBrowserTestBase {
    * sanitizes again. `SvgSanitizer` rejects dangerous markup outright, so the
    * payload collapses to the empty string and the theme's icon is used.
    */
-  public function testAHostileTriggerSvgIsSanitizedBeforeItRests(): void {
+  public function testHostileTriggerSvgIsSanitizedBeforeItRests(): void {
     $this->loginAsOverlaySearchAdmin();
     $this->drupalGet(self::SETTINGS_FORM);
 
     $this->submitForm([
       'overlay_search__trigger_svg' =>
-        '<svg onload="alert(1)"><script>alert(2)</script></svg>',
+      '<svg onload="alert(1)"><script>alert(2)</script></svg>',
     ], 'Save configuration');
 
     $this->assertSame(
@@ -358,7 +358,7 @@ final class OverlaySearchSettingsFormTest extends ApexThemeBrowserTestBase {
    * The handler must not blank the field on save. The sanitizer
    * re-serializes, so the stored value is the normalized input.
    */
-  public function testABenignTriggerSvgSurvivesTheSave(): void {
+  public function testBenignTriggerSvgSurvivesTheSave(): void {
     $this->loginAsOverlaySearchAdmin();
     $this->drupalGet(self::SETTINGS_FORM);
 
@@ -486,7 +486,7 @@ final class OverlaySearchSettingsFormTest extends ApexThemeBrowserTestBase {
    * subscriber typing `#min`; a re-typed literal would leave a site whose
    * config carries a legal 1 unable to re-save the theme settings.
    */
-  public function testTheZIndexFloorNowMatchesTheSchema(): void {
+  public function testTheZindexFloorNowMatchesTheSchema(): void {
     $this->loginAsOverlaySearchAdmin();
     $this->drupalGet(self::SETTINGS_FORM);
 

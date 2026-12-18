@@ -311,7 +311,7 @@ final class PerformanceRenderTest extends ApexThemeBrowserTestBase {
    * the preconnect alone. A refactor that emitted one hint would leave the
    * feature working on every modern browser and silently drop the fallback.
    */
-  public function testResourceHintsEmitAPreconnectAndADnsPrefetchPerOrigin(): void {
+  public function testResourceHintsEmitPreconnectAndDnsPrefetchPerOrigin(): void {
     $this->setValues([
       'performance__resource_hints_on' => TRUE,
       'performance__resource_hints_origins' => "https://cdn.example.com\nhttps://api.example.org",
@@ -341,7 +341,7 @@ final class PerformanceRenderTest extends ApexThemeBrowserTestBase {
    * the path, query and fragment, so a pasted full URL becomes a bare origin
    * rather than a hint pointing at one page.
    */
-  public function testAnUnsafeOriginNeverReachesAHintHref(): void {
+  public function testAnUnsafeOriginNeverReachesHintHref(): void {
     $this->setValues([
       'performance__resource_hints_on' => TRUE,
       'performance__resource_hints_origins' => implode("\n", [
@@ -689,7 +689,7 @@ final class PerformanceRenderTest extends ApexThemeBrowserTestBase {
    * the page. It is also what makes the module safe to leave enabled while
    * switching themes.
    */
-  public function testNothingIsAttachedUnderANonApexTheme(): void {
+  public function testNothingIsAttachedUnderNonApexTheme(): void {
     $this->setValues([
       'performance__content_visibility_on' => TRUE,
       'performance__speculation_rules_on' => TRUE,

@@ -363,7 +363,7 @@ final class ApexMenuBlockFormTest extends ApexThemeBrowserTestBase {
     $this->submitForm([
       'settings[extras][menu__first_link_image_on]' => TRUE,
       'settings[extras][first_link_settings][menu__first_link_svg]'
-        => '<svg><script>alert(1)</script><path d="M0 0"/></svg>',
+      => '<svg><script>alert(1)</script><path d="M0 0"/></svg>',
     ], 'Save block');
 
     self::assertSame('', $this->storedBlockSettings()['menu__first_link_svg']);
@@ -377,9 +377,9 @@ final class ApexMenuBlockFormTest extends ApexThemeBrowserTestBase {
     $this->submitForm([
       'settings[extras][menu__first_link_image_on]' => TRUE,
       'settings[extras][first_link_settings][menu__first_link_svg]'
-        => '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>',
+      => '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>',
       'settings[extras][first_link_settings][first_link_dimensions]'
-        . '[menu__first_link_label]' => 'Home',
+      . '[menu__first_link_label]' => 'Home',
     ], 'Save block');
 
     $stored = $this->storedBlockSettings();
@@ -507,7 +507,7 @@ final class ApexMenuBlockFormTest extends ApexThemeBrowserTestBase {
    * refused on a field the administrator never touched. The stored value is
    * schema-invalid (hex `Regex`), so it arrives only by bypassing validation.
    */
-  public function testAStoredColorTheSchemaRefusesStillBlocksTheSave(): void {
+  public function testStoredColorTheSchemaRefusesStillBlocksTheSave(): void {
     $this->reconfigureMenuBlock([
       'menu__style_bg_color' => 'rgba(255, 255, 255, 0.5)',
     ]);

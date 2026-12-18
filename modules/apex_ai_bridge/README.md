@@ -91,7 +91,7 @@ for the site administrator inside their own chat window.
 The gate is deliberately *not* `administer themes` on its own: the
 `apex_developer` agent exists to explain APEX to someone who does **not**
 administer the theme, which `ApexDeveloperAgentTest` asserts as a design
-property. `ToolRosterDriftTest::testEveryToolDeclaresAPermissionGate` fails by
+property. `ToolRosterDriftTest::testEveryToolDeclaresPermissionGate` fails by
 name if a tool ships with no gate.
 
 **Every gate goes through `PermissionGateTrait`, and no tool checks access

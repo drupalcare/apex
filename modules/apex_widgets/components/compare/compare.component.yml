@@ -103,4 +103,3 @@ props:
       type: boolean
       title: Styled
       description: TRUE only under an APEX theme; attaches the widget CSS.
-
