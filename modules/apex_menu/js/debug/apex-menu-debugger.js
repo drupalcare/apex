@@ -5,6 +5,8 @@
  *
  * @license   SPDX-License-Identifier: GPL-2.0-or-later
  */
+// This debugging tool reports through the browser console.
+/* eslint-disable no-console */
 ((Drupal) => {
   if (!drupalSettings?.apexMenu?.debug) {
     return;

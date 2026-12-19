@@ -310,6 +310,7 @@
     });
     p.querySelector('button').addEventListener('click', () => p.remove());
     document.body.appendChild(p);
+    // eslint-disable-next-line no-console
     console.table(res.failures);
     return res;
   }

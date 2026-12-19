@@ -1,3 +1,5 @@
+// This debugging tool reports through the browser console.
+/* eslint-disable no-console */
 ((Drupal, drupalSettings) => {
   const isDevelopment =
     window.location.hostname === 'localhost' ||

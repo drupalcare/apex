@@ -13,6 +13,8 @@
  *
  * @license   SPDX-License-Identifier: GPL-2.0-or-later
  */
+// This debugging tool reports through the browser console.
+/* eslint-disable no-console */
 
 ((Drupal, drupalSettings) => {
   // Only run in debug mode
