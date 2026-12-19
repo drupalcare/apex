@@ -7,3 +7,6 @@ modules/apex_font/assets/material-symbols-*.css
 # Generated from each scheme's YAML; SignatureSchemePaletteRootDriftTest compares the :root block exactly.
 modules/apex_schemes/signature_schemes/
 modules/apex_schemes/tests/fixtures/signature_schemes/
+# drupal.org CI writes *.yml here when a project has no .prettierignore; a project file replaces that
+# default, so it is kept: Drupal config YAML keeps its own export format.
+*.yml
