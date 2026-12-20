@@ -158,7 +158,7 @@ final class LogicalPropertiesDriftTest extends TestCase {
     $css = (string) preg_replace('#/\*.*?\*/#s', ' ', $css);
     $patterns = [
       'physical box' => '/(?<![-\w])(margin-left|margin-right|padding-left'
-      . '|padding-right|border-left|border-right)\s*:/i',
+        . '|padding-right|border-left|border-right)\s*:/i',
       'text-align' => '/(?<![-\w])text-align\s*:\s*(left|right)\b/i',
       'inset' => '/(?<![-\w])(left|right)\s*:\s*(-?[\d.]+[a-z%]*|auto|0)\b/i',
     ];

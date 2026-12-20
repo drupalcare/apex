@@ -59,7 +59,7 @@ final class SvgSanitizerTest extends UnitTestCase {
     return [
       'script tag' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)'
-        . '</script></svg>',
+          . '</script></svg>',
       ],
       'event handler' => [
         '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"></svg>',
@@ -69,35 +69,35 @@ final class SvgSanitizerTest extends UnitTestCase {
       ],
       'javascript href' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><a href="javascript:x()">'
-        . 'y</a></svg>',
+          . 'y</a></svg>',
       ],
       'external xlink:href' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><use xlink:href='
-        . '"http://evil.example/x"/></svg>',
+          . '"http://evil.example/x"/></svg>',
       ],
       'external href' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><image href='
-        . '"http://evil.example/x.png"/></svg>',
+          . '"http://evil.example/x.png"/></svg>',
       ],
       'data uri' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><image href='
-        . '"data:image/svg+xml;base64,PHN2Zz4="/></svg>',
+          . '"data:image/svg+xml;base64,PHN2Zz4="/></svg>',
       ],
       'foreignObject' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><foreignObject>'
-        . '<body>x</body></foreignObject></svg>',
+          . '<body>x</body></foreignObject></svg>',
       ],
       'set element' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><set attributeName='
-        . '"onload"/></svg>',
+          . '"onload"/></svg>',
       ],
       'css expression' => [
         '<svg xmlns="http://www.w3.org/2000/svg" fill="expression(alert(1))">'
-        . '</svg>',
+          . '</svg>',
       ],
       'vbscript' => [
         '<svg xmlns="http://www.w3.org/2000/svg"><a href="vbscript:x">y</a>'
-        . '</svg>',
+          . '</svg>',
       ],
     ];
   }
@@ -429,7 +429,7 @@ final class SvgSanitizerTest extends UnitTestCase {
       ],
       'nested comments' => [
         $open . '<g><!-- a --><g><title><!--->' . $iframe
-        . '--></title><!-- b --></g></g></svg>',
+          . '--></title><!-- b --></g></g></svg>',
         TRUE,
       ],
     ];
@@ -510,11 +510,11 @@ final class SvgSanitizerTest extends UnitTestCase {
     $cases = [
       'illustrator export' => [
         '<?xml version="1.0" encoding="utf-8"?>' . "\n"
-        . '<!-- Generator: Adobe Illustrator 27.0.0, SVG Export Plug-In -->'
-        . "\n" . '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" '
-        . '"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">' . "\n"
-        . '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" '
-        . 'viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>',
+          . '<!-- Generator: Adobe Illustrator 27.0.0, SVG Export Plug-In -->'
+          . "\n" . '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" '
+          . '"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">' . "\n"
+          . '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" '
+          . 'viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>',
       ],
     ];
     // The logos live in the monorepo's themes/. Outside it the provider keeps
@@ -651,7 +651,7 @@ final class SvgSanitizerTest extends UnitTestCase {
   public static function provideEscapedResourceReference(): array {
     $wrap = static fn (string $attributes): array => [
       '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50">'
-      . '<rect width="50" height="50" ' . $attributes . '/></svg>',
+        . '<rect width="50" height="50" ' . $attributes . '/></svg>',
     ];
     return [
       'style fill hex escape' => $wrap('style="fill:\75rl(http://evil.example/cssesc_fill.svg#a)"'),
@@ -758,7 +758,7 @@ final class SvgSanitizerTest extends UnitTestCase {
       ],
       'prefixed allowed name with external url' => [
         '<svg xmlns:z="urn:z"><path z:fill="url(http://evil.example/z)" '
-        . 'd="M0 0"/></svg>',
+          . 'd="M0 0"/></svg>',
         'evil.example',
       ],
       'xml:base' => [
@@ -767,12 +767,12 @@ final class SvgSanitizerTest extends UnitTestCase {
       ],
       'xlink:href off use' => [
         '<svg xmlns:xlink="http://www.w3.org/1999/xlink"><path '
-        . 'xlink:href="#victim" d="M0 0"/></svg>',
+          . 'xlink:href="#victim" d="M0 0"/></svg>',
         'xlink:href',
       ],
       'xlink namespace under another prefix on use' => [
         '<svg xmlns:q="http://www.w3.org/1999/xlink"><path d="M0 0"/>'
-        . '<use q:href="#victim"/></svg>',
+          . '<use q:href="#victim"/></svg>',
         'q:href',
       ],
     ];

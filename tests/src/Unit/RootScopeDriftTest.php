@@ -51,30 +51,30 @@ final class RootScopeDriftTest extends TestCase {
    */
   private const ALLOWED = [
     'themes/*/css/base/*.css' => 'A theme\'s token layer: site-wide design '
-    . 'tokens (space, text, shadow, z, brand palette) every page consumes.',
+      . 'tokens (space, text, shadow, z, brand palette) every page consumes.',
     'modules/apex/css/admin/apex-admin-tokens.css' => 'The admin design '
-    . 'system: read by independent admin components on many admin pages, '
-    . 'and re-themed by Gin dark mode at the document level.',
+      . 'system: read by independent admin components on many admin pages, '
+      . 'and re-themed by Gin dark mode at the document level.',
     'modules/apex/modules/apex_font/assets/*' => 'Font families are global '
-    . 'by nature, and Font Awesome ships its own vendor tokens.',
+      . 'by nature, and Font Awesome ships its own vendor tokens.',
     'modules/apex/modules/apex_font/src/Service/Font/'
-    . 'FontTypographyBuilder.php' => 'Injects the selected font families and '
-    . 'the body line-height adjustment, site-wide by the same reasoning.',
+      . 'FontTypographyBuilder.php' => 'Injects the selected font families and '
+      . 'the body line-height adjustment, site-wide by the same reasoning.',
     'modules/apex/modules/apex_performance/src/Service/Performance/'
-    . 'FontMetricOverridesBuilder.php' => 'Injects metric-adjusted fallback '
-    . 'font families; they replace the site-wide fallback variables.',
+      . 'FontMetricOverridesBuilder.php' => 'Injects metric-adjusted fallback '
+      . 'font families; they replace the site-wide fallback variables.',
     'modules/apex/modules/apex_a11y/css/apex-a11y-aaa.css' => 'AAA mode '
-    . 'raises the focus-ring width for every focusable element on the page.',
+      . 'raises the focus-ring width for every focusable element on the page.',
     'modules/apex/modules/apex_animation/src/Hook/ApexAnimationHooks.php'
-    => '::view-transition-* pseudo-elements are outside the DOM and cannot '
-    . 'inherit from .apex-page, the one out-of-tree case rule 35 names.',
+      => '::view-transition-* pseudo-elements are outside the DOM and cannot '
+      . 'inherit from .apex-page, the one out-of-tree case rule 35 names.',
     'modules/apex/modules/apex_schemes/src/SchemePaletteRootCss.php' => 'The '
-    . 'scheme\'s five palette colors and polarity, published on :root by '
-    . 'owner ruling 2026-10-01 so markup outside every region (a contrib '
-    . 'popup appended to <body>) can read them.',
+      . 'scheme\'s five palette colors and polarity, published on :root by '
+      . 'owner ruling 2026-10-01 so markup outside every region (a contrib '
+      . 'popup appended to <body>) can read them.',
     'modules/apex/modules/apex_schemes/signature_schemes/*/*.css' => 'Each '
-    . 'signature scheme carries the same :root palette block, rendered by '
-    . 'SchemePaletteRootCss from its YAML (SignatureSchemePaletteRootDriftTest).',
+      . 'signature scheme carries the same :root palette block, rendered by '
+      . 'SchemePaletteRootCss from its YAML (SignatureSchemePaletteRootDriftTest).',
   ];
 
   /**

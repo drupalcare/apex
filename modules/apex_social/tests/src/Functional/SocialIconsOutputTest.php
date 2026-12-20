@@ -543,7 +543,7 @@ final class SocialIconsOutputTest extends ApexThemeBrowserTestBase {
           [
             'label' => 'Our forum',
             'icon' => '<svg onload="alert(1)" viewBox="0 0 10 10">'
-            . '<script>alert(2)</script><circle r="5"/></svg>',
+              . '<script>alert(2)</script><circle r="5"/></svg>',
             'color' => '#abcdef',
           ],
         ),

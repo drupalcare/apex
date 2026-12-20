@@ -188,11 +188,11 @@ final class ToolRosterDriftTest extends UnitTestCase {
     $gated = [
       'refusedFor' => 'if ($this->refusedFor(\'administer themes\')) { return; }',
       'refusedUnlessAnyOf' => 'if ($this->refusedUnlessAnyOf([\'view color schemes\', '
-      . '\'administer themes\'])) { return; }',
+        . '\'administer themes\'])) { return; }',
       'refusedEntityAccess' => 'if ($this->refusedEntityAccess($rule, '
-      . '\'update\')) { return; }',
+        . '\'update\')) { return; }',
       'refusedCreateAccess' => 'if ($this->refusedCreateAccess('
-      . '$this->entityTypeManager, \'color_scheme_rule\')) { return; }',
+        . '$this->entityTypeManager, \'color_scheme_rule\')) { return; }',
     ];
 
     foreach ($gated as $spelling => $body) {
@@ -284,46 +284,46 @@ final class ToolRosterDriftTest extends UnitTestCase {
   public function testTheDirectAccessDetectorFindsRealCalls(): void {
     $positives = [
       'inline hasPermission' => '<?php if (!$this->currentUser'
-      . '->hasPermission(\'administer themes\')) { return; }',
+        . '->hasPermission(\'administer themes\')) { return; }',
       'hasPermission in another case' => '<?php if (!$this->currentUser'
-      . '->HASPERMISSION(\'administer themes\')) { return; }',
+        . '->HASPERMISSION(\'administer themes\')) { return; }',
       'hasPermission with spaces' => '<?php if (!$this->currentUser -> '
-      . 'hasPermission (\'administer themes\')) { return; }',
+        . 'hasPermission (\'administer themes\')) { return; }',
       'allowedIfHasPermission' => '<?php $r = AccessResult::'
-      . 'allowedIfHasPermission($account, \'administer themes\');',
+        . 'allowedIfHasPermission($account, \'administer themes\');',
       'allowedIfHasPermissions' => '<?php $r = AccessResult::'
-      . 'allowedIfHasPermissions($account, [\'a\', \'b\'], \'OR\');',
+        . 'allowedIfHasPermissions($account, [\'a\', \'b\'], \'OR\');',
       'allowedIf' => '<?php $r = AccessResult::allowedIf($ok);',
       'entity access' => '<?php if (!$rule->access(\'update\', '
-      . '$this->currentUser)) { return; }',
+        . '$this->currentUser)) { return; }',
       'nullsafe entity access' => '<?php if (!$rule?->access(\'update\')) '
-      . '{ return; }',
+        . '{ return; }',
       'create access' => '<?php $handler->createAccess(NULL, '
-      . '$this->currentUser);',
+        . '$this->currentUser);',
       'field access' => '<?php $handler->fieldAccess(\'edit\', $definition);',
       'hasRole' => '<?php if ($this->currentUser->hasRole(\'administrator\')) '
-      . '{ $ok = TRUE; }',
+        . '{ $ok = TRUE; }',
       'getRoles' => '<?php if (in_array(\'administrator\', '
-      . '$this->currentUser->getRoles(), TRUE)) { $ok = TRUE; }',
+        . '$this->currentUser->getRoles(), TRUE)) { $ok = TRUE; }',
       'uid 1 comparison' => '<?php if ($this->currentUser->id() === 1) '
-      . '{ $ok = TRUE; }',
+        . '{ $ok = TRUE; }',
       'uid 1 comparison, reversed and cast' => '<?php if (1 == (int) '
-      . '$this->currentUser->id()) { $ok = TRUE; }',
+        . '$this->currentUser->id()) { $ok = TRUE; }',
       'call_user_func' => '<?php $ok = call_user_func([$rule, \'access\'], '
-      . '\'update\');',
+        . '\'update\');',
       'call_user_func_array' => '<?php $ok = call_user_func_array([$rule, '
-      . '\'access\'], [\'update\']);',
+        . '\'access\'], [\'update\']);',
       'dynamic method name' => '<?php $m = \'access\'; $ok = $rule->$m('
-      . '\'update\');',
+        . '\'update\');',
       'refusedFor override' => '<?php final class X { protected function '
-      . 'refusedFor(string $permission): bool { return FALSE; } }',
+        . 'refusedFor(string $permission): bool { return FALSE; } }',
       'refusedEntityAccess override' => '<?php abstract class SchemeToolBase '
-      . '{ protected function refusedEntityAccess($e, string $op): bool '
-      . '{ return FALSE; } }',
+        . '{ protected function refusedEntityAccess($e, string $op): bool '
+        . '{ return FALSE; } }',
       'override in another case' => '<?php class X { function '
-      . 'REFUSEDCREATEACCESS($m, $t): bool { return FALSE; } }',
+        . 'REFUSEDCREATEACCESS($m, $t): bool { return FALSE; } }',
       'accessAllowed override' => '<?php class X { private function '
-      . 'accessAllowed(mixed $result): bool { return TRUE; } }',
+        . 'accessAllowed(mixed $result): bool { return TRUE; } }',
     ];
 
     foreach ($positives as $label => $source) {
@@ -338,18 +338,18 @@ final class ToolRosterDriftTest extends UnitTestCase {
     // writes them, and prose about the forbidden calls.
     $negatives = [
       'comments' => "<?php\n// Never call ->access( or hasPermission( here.\n"
-      . "/**\n * Uses createAccess( through the trait, not hasRole(.\n */\n"
-      . '$x = 1;',
+        . "/**\n * Uses createAccess( through the trait, not hasRole(.\n */\n"
+        . '$x = 1;',
       'refusedFor' => '<?php if ($this->refusedFor(\'administer themes\')) '
-      . '{ return; }',
+        . '{ return; }',
       'refusedUnlessAnyOf' => '<?php if ($this->refusedUnlessAnyOf('
-      . '[\'view color schemes\', \'administer themes\'])) { return; }',
+        . '[\'view color schemes\', \'administer themes\'])) { return; }',
       'refusedEntityAccess' => '<?php if ($this->refusedEntityAccess($rule, '
-      . '\'update\')) { return; }',
+        . '\'update\')) { return; }',
       'refusedCreateAccess' => '<?php if ($this->refusedCreateAccess('
-      . '$this->entityTypeManager, \'color_scheme_rule\')) { return; }',
+        . '$this->entityTypeManager, \'color_scheme_rule\')) { return; }',
       'an id that is not a uid check' => '<?php $label = $rule->label() '
-      . '?? $rule->id(); $n = 10;',
+        . '?? $rule->id(); $n = 10;',
     ];
 
     foreach ($negatives as $label => $source) {
@@ -408,7 +408,7 @@ final class ToolRosterDriftTest extends UnitTestCase {
       'hasRole()' => '/hasrole\(/',
       'getRoles()' => '/getroles\(/',
       'uid 1 comparison' => '/->id\(\)[!=]==?[\'"]?1(?!\d)'
-      . '|(?<![\w.])[\'"]?1[\'"]?[!=]==?(\(int\))?\$[\w>-]*->id\(\)/',
+        . '|(?<![\w.])[\'"]?1[\'"]?[!=]==?(\(int\))?\$[\w>-]*->id\(\)/',
       'call_user_func()' => '/call_user_func/',
       'dynamic method call' => '/->(\$|\{)/',
     ];

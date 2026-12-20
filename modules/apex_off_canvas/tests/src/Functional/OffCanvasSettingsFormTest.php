@@ -286,7 +286,7 @@ final class OffCanvasSettingsFormTest extends ApexThemeBrowserTestBase {
     $this->drupalGet(self::FORM_PATH);
     $this->submitForm([
       'off_canvas__trigger_svg' =>
-      '<svg onload="alert(1)"><script>alert(2)</script></svg>',
+        '<svg onload="alert(1)"><script>alert(2)</script></svg>',
     ], 'Save configuration');
 
     $this->assertSame(

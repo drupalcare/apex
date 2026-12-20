@@ -659,7 +659,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         '#type' => 'checkbox',
         '#title' => $this->t('Enable skip to header content link'),
         '#default_value' => $this->read('a11y__skip_header_on', $theme)
-        ?? ApexA11yDefaults::SKIP_LINK_DEFAULTS['a11y__skip_header_on'],
+          ?? ApexA11yDefaults::SKIP_LINK_DEFAULTS['a11y__skip_header_on'],
         '#description' => $this->t('Adds a "Skip to header" link for keyboard users to quickly navigate to the header section.'),
         '#weight' => 20,
         '#attributes' => ['data-module' => 'apex_a11y'],
@@ -708,7 +708,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         '#type' => 'checkbox',
         '#title' => $config['title'],
         '#default_value' => $this->read($setting, $theme)
-        ?? ApexA11yDefaults::SKIP_LINK_DEFAULTS[$setting],
+          ?? ApexA11yDefaults::SKIP_LINK_DEFAULTS[$setting],
         '#description' => $config['description'],
         '#weight' => $config['weight'],
         '#attributes' => ['data-module' => 'apex_a11y'],

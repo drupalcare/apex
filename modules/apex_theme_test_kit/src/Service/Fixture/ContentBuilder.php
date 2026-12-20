@@ -206,7 +206,7 @@ final class ContentBuilder implements ContentBuilderInterface {
         'tk_string_multi' => ['Emoji: rocket and flame', 'Entities: & < > "'],
         'tk_text_long' => [
           'value' => '<p dir="rtl" lang="ar">' . self::RTL_TEXT . '</p>'
-          . '<p>Entities: &amp; &lt; &gt; &quot; &nbsp; &copy; &mdash;</p>',
+            . '<p>Entities: &amp; &lt; &gt; &quot; &nbsp; &copy; &mdash;</p>',
           'format' => $format,
         ],
       ],

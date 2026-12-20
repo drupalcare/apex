@@ -350,24 +350,24 @@ final class MenuDropdownEscapeTest extends ApexThemeWebDriverTestBase {
     // (apex-menu-mobile.js), so the link cannot take focus before that frame.
     $result = $driver->getWebDriverSession()->execute_async([
       'script' => 'var done = arguments[arguments.length - 1];'
-      . 'var h = document.querySelector(' . json_encode($hamburger) . ');'
-      . 'var m = document.querySelector(' . json_encode($menubar) . ');'
-      . 'var frames = 0;'
-      . 'function step() {'
-      . '  if (h.getAttribute("aria-expanded") !== "true" || m.inert) {'
-      . '    if (++frames > 60) { done({error: "panel did not open within 60 frames"}); return; }'
-      . '    requestAnimationFrame(step); return;'
-      . '  }'
-      . '  var a = Array.from(m.querySelectorAll(":scope > li > a"))'
-      . '    .find(function (el) { return el.textContent.trim() === "Sibling one"; });'
-      . '  if (!a) { done({error: "no Sibling one link"}); return; }'
-      . '  a.focus();'
-      . '  var focused = document.activeElement === a;'
-      . '  var elapsed = performance.now() - window.__apexClickAt;'
-      . '  a.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", code: "Escape", bubbles: true, cancelable: true}));'
-      . '  done({focused: focused, elapsed: elapsed, delay: Drupal.apexMenu.animations.clickDelay});'
-      . '}'
-      . 'step();',
+        . 'var h = document.querySelector(' . json_encode($hamburger) . ');'
+        . 'var m = document.querySelector(' . json_encode($menubar) . ');'
+        . 'var frames = 0;'
+        . 'function step() {'
+        . '  if (h.getAttribute("aria-expanded") !== "true" || m.inert) {'
+        . '    if (++frames > 60) { done({error: "panel did not open within 60 frames"}); return; }'
+        . '    requestAnimationFrame(step); return;'
+        . '  }'
+        . '  var a = Array.from(m.querySelectorAll(":scope > li > a"))'
+        . '    .find(function (el) { return el.textContent.trim() === "Sibling one"; });'
+        . '  if (!a) { done({error: "no Sibling one link"}); return; }'
+        . '  a.focus();'
+        . '  var focused = document.activeElement === a;'
+        . '  var elapsed = performance.now() - window.__apexClickAt;'
+        . '  a.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", code: "Escape", bubbles: true, cancelable: true}));'
+        . '  done({focused: focused, elapsed: elapsed, delay: Drupal.apexMenu.animations.clickDelay});'
+        . '}'
+        . 'step();',
       'args' => [],
     ]);
 

@@ -44,11 +44,11 @@ trait SettingsSchemaRosterTrait {
    */
   private const RETIRED_SCHEMA_KEYS = [
     'schemes__category' => 'Retired 2026-09-01. Its form control and its last '
-    . 'consumer (the category filter in apex_schemes/js/admin-schemes.js) are '
-    . 'both gone; the schema entry survives only so the 13 themes still '
-    . 'shipping the value pass config-schema validation. Pinned in both '
-    . 'directions by SchemesCategoryRetirementDriftTest, which also goes red '
-    . 'once no theme ships it, so this entry cannot outlive its reason.',
+      . 'consumer (the category filter in apex_schemes/js/admin-schemes.js) are '
+      . 'both gone; the schema entry survives only so the 13 themes still '
+      . 'shipping the value pass config-schema validation. Pinned in both '
+      . 'directions by SchemesCategoryRetirementDriftTest, which also goes red '
+      . 'once no theme ships it, so this entry cannot outlive its reason.',
   ];
 
   /**

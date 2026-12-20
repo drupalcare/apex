@@ -121,7 +121,7 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         ],
       ],
       '#default_value' => $this->themeSetting('block__title_visibility_on', $themeName)
-      ?? BlockTitleVisibilityMigratorInterface::TITLE_VISIBILITY_ON,
+        ?? BlockTitleVisibilityMigratorInterface::TITLE_VISIBILITY_ON,
       '#weight' => -10,
       '#wrapper_attributes' => ['class' => ['apex-admin-field--full-row']],
       '#attributes' => ['data-module' => 'apex_block'],
@@ -144,14 +144,14 @@ final class ThemeSettingsSubscriber implements EventSubscriberInterface {
         '#title' => $this->t('Default Title Visibility'),
         '#options' => BlockTitleOptions::visibility(),
         '#default_value' => $this->themeSetting('block__default_visibility', $themeName)
-        ?? BlockTitleVisibilityMigratorInterface::DEFAULT_VISIBILITY,
+          ?? BlockTitleVisibilityMigratorInterface::DEFAULT_VISIBILITY,
       ],
       'block__default_tag' => [
         '#type' => 'select',
         '#title' => $this->t('Default Title Tag'),
         '#options' => BlockTitleOptions::tags(),
         '#default_value' => $this->themeSetting('block__default_tag', $themeName)
-        ?? BlockTitleVisibilityMigratorInterface::DEFAULT_TAG,
+          ?? BlockTitleVisibilityMigratorInterface::DEFAULT_TAG,
         '#description' => $this->t('Choose the default HTML element for block titles. H2 is recommended for most cases.'),
       ],
     ]);

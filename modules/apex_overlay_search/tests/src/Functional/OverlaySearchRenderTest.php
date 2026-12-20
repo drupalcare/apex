@@ -316,7 +316,7 @@ final class OverlaySearchRenderTest extends ApexThemeBrowserTestBase {
       [
         'overlay_search__trigger_svg',
         '<svg onload="alert(1)"><script>alert(2)</script>'
-        . '<circle cx="5" cy="5" r="4"></circle></svg>',
+          . '<circle cx="5" cy="5" r="4"></circle></svg>',
       ],
     ]);
     $this->loginAsOverlaySearchAdmin();

@@ -452,7 +452,7 @@ final class MenuBadgeManagerTest extends UnitTestCase {
       'text' => 'Updated',
       'style' => 'default',
       'css_class' => 'apex-menu__badge apex-menu__badge--updated '
-      . 'apex-menu__badge--style-default apex-menu__badge--auto',
+        . 'apex-menu__badge--style-default apex-menu__badge--auto',
       'auto' => TRUE,
     ];
   }

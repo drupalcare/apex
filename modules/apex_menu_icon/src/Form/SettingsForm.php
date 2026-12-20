@@ -86,7 +86,7 @@ final class SettingsForm extends ConfigFormBase {
       '#description' => $this->t('The position used for icons added to a menu link, unless that link overrides it.'),
       '#options' => $this->iconManager->getAvailablePositions(),
       '#default_value' => $config->get('default_position')
-      ?? MenuIconManagerInterface::DEFAULT_ICON_POSITION,
+        ?? MenuIconManagerInterface::DEFAULT_ICON_POSITION,
     ];
 
     $form['defaults']['default_size'] = [
@@ -95,7 +95,7 @@ final class SettingsForm extends ConfigFormBase {
       '#description' => $this->t('The height and width used for icons added to a menu link, unless that link overrides them.'),
       '#options' => $this->iconManager->getAvailableSizes(),
       '#default_value' => $config->get('default_size')
-      ?? MenuIconManagerInterface::DEFAULT_ICON_SIZE,
+        ?? MenuIconManagerInterface::DEFAULT_ICON_SIZE,
     ];
 
     $form['display'] = [

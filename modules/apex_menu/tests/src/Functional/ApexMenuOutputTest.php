@@ -767,7 +767,7 @@ final class ApexMenuOutputTest extends ApexThemeBrowserTestBase {
     $this->placeMenuBlock([
       'menu__first_link_image_on' => TRUE,
       'menu__first_link_svg' => '<svg onload="alert(1)">'
-      . '<script>alert(2)</script><path d="M0 0"/></svg>',
+        . '<script>alert(2)</script><path d="M0 0"/></svg>',
     ]);
     $this->drupalGet('user/register');
 

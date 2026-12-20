@@ -48,9 +48,9 @@ final class DangerousPatternRosterDriftTest extends TestCase {
       '/behavior\s*:/i'     => 'a{behavior:url(evil.htc)}',
       '/-moz-binding\s*:/i' => 'a{-moz-binding:url(evil.xml)}',
       '/url\s*\(\s*["\']?\s*data\s*:\s*(?!image\/)/i'
-      => 'a{background:url(data:text/html,<b>)}',
+        => 'a{background:url(data:text/html,<b>)}',
       '/@import\s+(?:url\s*\(\s*)?["\']?\s*(?:https?:)?\/\/[^;{}]*;?/i'
-      => '@import url(https://evil.test/x.css);',
+        => '@import url(https://evil.test/x.css);',
       '/<!--/i'             => 'a{}<!--',
       '/-->/i'              => 'a{}-->',
       '/<\s*script/i'       => 'a{}<script>',

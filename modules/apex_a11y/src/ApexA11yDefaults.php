@@ -90,7 +90,7 @@ final class ApexA11yDefaults {
       'a11y__aria_sidebar_second_on' => 'a11y__aria_sidebar_second_label',
       // The one gated value that is not an ARIA label.
       'a11y__broken_image_placeholder_on' =>
-      'a11y__broken_image_placeholder_message',
+        'a11y__broken_image_placeholder_message',
     ];
 
     $gated = [];

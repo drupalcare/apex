@@ -129,13 +129,13 @@ final class OffCanvasDefaultsDriftTest extends UnitTestCase {
 
     $widths = [
       '--apex-offcanvas-width-sm-min'
-      => OffCanvasConfigInterface::DEFAULT_WIDTH_SM_MIN,
+        => OffCanvasConfigInterface::DEFAULT_WIDTH_SM_MIN,
       '--apex-offcanvas-width-sm-max'
-      => OffCanvasConfigInterface::DEFAULT_WIDTH_SM_MAX,
+        => OffCanvasConfigInterface::DEFAULT_WIDTH_SM_MAX,
       '--apex-offcanvas-width-lg-min'
-      => OffCanvasConfigInterface::DEFAULT_WIDTH_LG_MIN,
+        => OffCanvasConfigInterface::DEFAULT_WIDTH_LG_MIN,
       '--apex-offcanvas-width-lg-max'
-      => OffCanvasConfigInterface::DEFAULT_WIDTH_LG_MAX,
+        => OffCanvasConfigInterface::DEFAULT_WIDTH_LG_MAX,
     ];
     foreach ($widths as $property => $constant) {
       self::assertStringContainsString(

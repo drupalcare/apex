@@ -166,7 +166,7 @@ final class PreloaderNavigationInterceptTest extends ApexThemeWebDriverTestBase 
       'a #fragment link' => "a.href = '#somewhere';",
       'a target=_blank link' => "a.href = '/node/1'; a.target = '_blank';",
       'an opted-out link' => "a.href = '/node/1'; "
-      . "a.setAttribute('data-apex-preloader-ignore', '');",
+        . "a.setAttribute('data-apex-preloader-ignore', '');",
       'a cross-origin link' => "a.href = 'https://example.com/x';",
     ];
 

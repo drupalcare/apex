@@ -36,11 +36,11 @@ final class ShippedConfigCleanlinessDriftTest extends TestCase {
    */
   private const FORBIDDEN = [
     'uuid' => 'identifies one config object on one installation; shipping it '
-    . 'makes every site that installs this module claim the same identity, '
-    . 'and a later `drush cim` fails instead of updating',
+      . 'makes every site that installs this module claim the same identity, '
+      . 'and a later `drush cim` fails instead of updating',
     '_core' => 'holds `default_config_hash`, which core computes per site to '
-    . 'tell an untouched default from an edited one; a shipped value is a '
-    . 'claim about a site the module has never seen',
+      . 'tell an untouched default from an edited one; a shipped value is a '
+      . 'claim about a site the module has never seen',
   ];
 
   /**
