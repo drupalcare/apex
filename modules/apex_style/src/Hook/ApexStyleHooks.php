@@ -6,6 +6,7 @@ namespace Drupal\apex_style\Hook;
 
 use Drupal\apex\Service\ThemeDetectionServiceInterface;
 use Drupal\apex_style\ApexStyleDefaults;
+use Drupal\apex_style\Service\Style\AdminBarOffsetInterface;
 use Drupal\apex_style\Service\Style\RegionStyleInterface;
 use Drupal\apex_style\Service\Style\StylePreprocessorInterface;
 use Drupal\Core\Cache\CacheableMetadata;
@@ -63,6 +64,8 @@ final class ApexStyleHooks {
    *   The style preprocessor service.
    * @param \Drupal\Core\Extension\ThemeSettingsProvider $themeSettingsProvider
    *   The theme settings provider.
+   * @param \Drupal\apex_style\Service\Style\AdminBarOffsetInterface $adminBarOffset
+   *   Attaches the admin bar offset script for users with a top admin bar.
    */
   public function __construct(
     private readonly RegionStyleInterface $regionStyle,
@@ -71,6 +74,7 @@ final class ApexStyleHooks {
     private readonly ApexInlineCssInjectorInterface $inlineCssInjector,
     private readonly StylePreprocessorInterface $stylePreprocessor,
     private readonly ThemeSettingsProvider $themeSettingsProvider,
+    private readonly AdminBarOffsetInterface $adminBarOffset,
   ) {}
 
   /**
@@ -269,6 +273,12 @@ final class ApexStyleHooks {
       ?? ApexStyleDefaults::HEADER_STICKY);
     if ($headerStickyOn) {
       $attachments['#attached']['library'][] = 'apex_style/header-sticky';
+    }
+
+    // A sticky nav or header sticks below a top admin bar. The script that
+    // measures the bar goes only to users who can have one.
+    if ($stickyOn || $headerStickyOn) {
+      $this->adminBarOffset->attach($attachments);
     }
 
     // Attach region alignment library only when a non-default alignment exists.

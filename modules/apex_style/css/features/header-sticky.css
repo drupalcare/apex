@@ -18,11 +18,14 @@
    Pattern: .apex-style__[feature]
    ========================================================================== */
 
-/* Sticky positioning: stays in normal flow (no layout shift). */
+/* Sticky positioning: stays in normal flow (no layout shift). It sticks below
+   a top admin bar: --apex-offset-top is that bar's height, written by
+   admin-offset.js only for users who have one. apex_theme declares it as 0 in
+   @layer apex.tokens, so no fallback here (rule 34). */
 
 .apex-header.apex-header--sticky {
   position: sticky;
-  inset-block-start: 0;
+  inset-block-start: var(--apex-offset-top);
   z-index: var(--apex-z-header);
 }
 
@@ -40,8 +43,8 @@ body.apex-style__flip-header-menu .apex-header.apex-header--sticky {
 /* Shadow depth cue, added by JS when the header is stuck; uses --apex-shadow-color. */
 
 .apex-header.header-shadow {
-  box-shadow: 0 var(--apex-px2) var(--apex-px4) color-mix(in sRGB, var(--apex-shadow-color) 10%, transparent);
   transition: box-shadow var(--apex-transition);
+  box-shadow: 0 var(--apex-px2) var(--apex-px4) color-mix(in sRGB, var(--apex-shadow-color) 10%, transparent);
 }
 
 /* Reduced motion - disable shadow transition */
@@ -63,8 +66,8 @@ body.apex-style__flip-header-menu .apex-header.apex-header--sticky {
    -------------------------------------------------------------------------- */
 @media (forced-colors: active) {
   .apex-header.header-shadow {
-    box-shadow: none;
     border-block-end: var(--apex-border-thin) solid CanvasText;
+    box-shadow: none;
   }
 }
 

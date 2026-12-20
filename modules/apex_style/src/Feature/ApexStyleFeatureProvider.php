@@ -154,6 +154,7 @@ final class ApexStyleFeatureProvider implements ApexFeatureProviderInterface {
       'apex_style/title-align',
       'apex_style/nav-sticky',
       'apex_style/header-sticky',
+      'apex_style/admin-offset',
       'apex_style/region-alignment',
       'apex_style/region-valign',
     ];

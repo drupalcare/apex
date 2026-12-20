@@ -25,6 +25,13 @@ and this project adheres to
   behaviors, so they run at the same point as before.
 
 ### Fixed
+- APEX Style: the sticky primary navigation and the sticky header now stick
+  below a fixed admin bar (core Toolbar, core Navigation's top bar, or Gin's)
+  instead of under it, and grow or shrink with the bar. The script that
+  measures the bar is sent only to users who have Toolbar or Navigation and
+  its permission; visitors get nothing new. Anchor jumps now stop below the
+  sticky navigation (`--apex-scroll-offset` is written). Needs apex_theme with
+  the `--apex-offset-top` token.
 - Pattern icons no longer return 404: the `--pb-sl-icon-*` tokens are
   registered with `@property`, so their image paths resolve against
   `pb-sl-base.css`.

@@ -48,10 +48,18 @@ services:
       - '@apex_style.body_class_builder'
       - '@Drupal\Core\Extension\ThemeSettingsProvider'
 
+  # Attaches the admin bar offset script only for users with a top admin bar.
+  apex_style.admin_bar_offset:
+    class: Drupal\apex_style\Service\Style\AdminBarOffset
+    arguments:
+      - '@module_handler'
+      - '@current_user'
+
   # Interface aliases for autowiring (required for OOP hooks).
   Drupal\apex_style\Service\Style\RegionStyleInterface: '@apex_style.region_style'
   Drupal\apex_style\Service\Style\BodyClassBuilderInterface: '@apex_style.body_class_builder'
   Drupal\apex_style\Service\Style\StylePreprocessorInterface: '@apex_style.style_preprocessor'
+  Drupal\apex_style\Service\Style\AdminBarOffsetInterface: '@apex_style.admin_bar_offset'
   Drupal\Core\Path\CurrentPathStack: '@path.current'
 
   # Feature Registry provider — declares this module to the APEX parent registry.
