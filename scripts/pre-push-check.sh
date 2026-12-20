@@ -41,7 +41,10 @@ fi
 # Default: the machine-wide PHPStan 2 (composer global, with
 # phpstan/extension-installer, so its own phpstan-drupal 2 wins over a site's 1.x).
 PHPSTAN="${APEX_PHPSTAN:-$(git config apex.phpstan || echo "$HOME/.composer/vendor/bin/phpstan")}"
-PHPCS="$DRUPAL_ROOT/vendor/bin/phpcs"
+# PHPCS: the machine-wide one (composer global), the single copy the commit
+# check also uses, kept on the Coder version drupal.org CI runs. A site's own
+# vendor copy can lag behind (Coder 8 and 9 disagree on array indents).
+PHPCS="${APEX_PHPCS:-$(git config apex.phpcs || echo "$HOME/.composer/vendor/bin/phpcs")}"
 PHPUNIT="$DRUPAL_ROOT/vendor/bin/phpunit"
 # The sandbox some agents run in cannot write /tmp; opcache off keeps PHP
 # from needing its lock file there. It changes no result.
