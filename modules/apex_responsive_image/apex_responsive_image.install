@@ -42,6 +42,13 @@ function apex_responsive_image_uninstall(): void {
     'apex_ri_content_lg',
     'apex_ri_content_xl',
     'apex_ri_content_fallback',
+    // Screenshot (natural height, never cropped).
+    'apex_ri_shot_xs',
+    'apex_ri_shot_sm',
+    'apex_ri_shot_md',
+    'apex_ri_shot_lg',
+    'apex_ri_shot_xl',
+    'apex_ri_shot_fallback',
   ];
 
   $styles = $storage->loadMultiple($style_ids);

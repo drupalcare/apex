@@ -1,0 +1,15 @@
+.paragraphs-bundles.pb-sl-image--shot .pb-image__wrapper img {
+  border: var(--pb-sl-card-border);
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-sl-image--shot .pb-image__wrapper img {
+    border-width: var(--apex-border-medium);
+  }
+}

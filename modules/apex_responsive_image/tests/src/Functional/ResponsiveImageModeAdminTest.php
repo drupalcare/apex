@@ -71,7 +71,7 @@ final class ResponsiveImageModeAdminTest extends BrowserTestBase {
   private const ADD = self::COLLECTION . '/add';
 
   /**
-   * The edit form for one of the three shipped modes.
+   * The edit form for one of the four shipped modes.
    */
   private const EDIT = self::COLLECTION . '/apex_hero/edit';
 
@@ -110,9 +110,9 @@ final class ResponsiveImageModeAdminTest extends BrowserTestBase {
   }
 
   /**
-   * The three shipped modes install complete, and the list builder shows them.
+   * The four shipped modes install complete, and the list builder shows them.
    *
-   * Config/optional ships three modes and the eighteen image styles they
+   * Config/optional ships four modes and the twenty-four image styles they
    * reference. A mapping pointing at a style that did not ship is not an
    * error anywhere (loadImageStyles() skips it, so the srcset silently loses
    * a source); resolving every reference here is the only place it shows.
@@ -129,7 +129,7 @@ final class ResponsiveImageModeAdminTest extends BrowserTestBase {
     sort($ids);
 
     $this->assertSame(
-      ['apex_card', 'apex_content', 'apex_hero'],
+      ['apex_card', 'apex_content', 'apex_hero', 'apex_shot'],
       $ids,
       'The shipped optional modes did not all install.',
     );

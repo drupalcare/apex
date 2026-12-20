@@ -1,6 +1,6 @@
 /**
  * @file
- * pb-sl-image -- the image family (pbp.image.plate, pbp.image.wide).
+ * pb-sl-image -- the image family (pbp.image.plate, pbp.image.shot, pbp.image.wide).
  */
 
 :where(.paragraphs-bundles.pb-sl-image .pb-image__desc) {
@@ -31,7 +31,7 @@
   font-weight: var(--apex-font-bold, 700);
 }
 
-:where(.paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper, .paragraphs-bundles.pb-sl-image--plate .pb-image__wrapper img) {
+:where(.paragraphs-bundles.pb-sl-image:is(.pb-sl-image--plate, .pb-sl-image--shot) .pb-image__wrapper, .paragraphs-bundles.pb-sl-image:is(.pb-sl-image--plate, .pb-sl-image--shot) .pb-image__wrapper img) {
   border-radius: var(--pb-sl-card-radius);
 }
 

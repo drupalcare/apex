@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.apex_ri_shot_xs
+    - image.style.apex_ri_shot_sm
+    - image.style.apex_ri_shot_md
+    - image.style.apex_ri_shot_lg
+    - image.style.apex_ri_shot_xl
+    - image.style.apex_ri_shot_fallback
+  enforced:
+    module:
+      - apex_responsive_image
+id: apex_shot
+label: 'APEX Screenshot (natural height)'
+mappings:
+  -
+    image_style: apex_ri_shot_xs
+  -
+    image_style: apex_ri_shot_sm
+  -
+    image_style: apex_ri_shot_md
+  -
+    image_style: apex_ri_shot_lg
+  -
+    image_style: apex_ri_shot_xl
+fallback_image_style: apex_ri_shot_fallback

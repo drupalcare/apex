@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_shot_md
+label: 'APEX Screenshot MD 960 wide'
+effects:
+  74c0a7b5-aa73-46e6-a02d-8a658c808341:
+    uuid: 74c0a7b5-aa73-46e6-a02d-8a658c808341
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  10d48b3e-c270-49b2-bc68-b2848dffff8c:
+    uuid: 10d48b3e-c270-49b2-bc68-b2848dffff8c
+    id: image_scale
+    weight: 2
+    data:
+      width: 960
+      height: null
+      upscale: false

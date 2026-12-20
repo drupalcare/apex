@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_shot_sm
+label: 'APEX Screenshot SM 720 wide'
+effects:
+  77c73bb0-608a-4678-b403-0ea3b32bf7fe:
+    uuid: 77c73bb0-608a-4678-b403-0ea3b32bf7fe
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  e2ca7fff-e32b-45e5-acb1-28f5ccd083ee:
+    uuid: e2ca7fff-e32b-45e5-acb1-28f5ccd083ee
+    id: image_scale
+    weight: 2
+    data:
+      width: 720
+      height: null
+      upscale: false

@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_shot_xl
+label: 'APEX Screenshot XL 2400 wide'
+effects:
+  2b996094-c533-4ed3-8dce-64c4e32b7d22:
+    uuid: 2b996094-c533-4ed3-8dce-64c4e32b7d22
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  903a54c3-2a27-4288-a92f-5efac3c4db02:
+    uuid: 903a54c3-2a27-4288-a92f-5efac3c4db02
+    id: image_scale
+    weight: 2
+    data:
+      width: 2400
+      height: null
+      upscale: false

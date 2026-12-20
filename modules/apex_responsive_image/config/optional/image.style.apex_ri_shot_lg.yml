@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_shot_lg
+label: 'APEX Screenshot LG 1200 wide'
+effects:
+  9caa4610-68f3-4d6f-940d-fd9782b2cee5:
+    uuid: 9caa4610-68f3-4d6f-940d-fd9782b2cee5
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  59abc5d0-e452-47c9-a9c3-e480ae89cdca:
+    uuid: 59abc5d0-e452-47c9-a9c3-e480ae89cdca
+    id: image_scale
+    weight: 2
+    data:
+      width: 1200
+      height: null
+      upscale: false

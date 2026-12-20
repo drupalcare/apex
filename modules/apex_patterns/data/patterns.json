@@ -13009,6 +13009,64 @@
       "controls": []
     },
     {
+      "id": "pbp.image.shot",
+      "family": "image",
+      "name": "Screenshot",
+      "tier": "basic",
+      "status": "agreed",
+      "readiness": "ready",
+      "columns": 1,
+      "provides": [],
+      "summary": "One screenshot at the content width at its natural height, never cropped, with an optional caption.",
+      "use_when": "A screenshot, diagram or any picture whose whole frame must show, at any height or width ratio.",
+      "avoid_when": "A photo that can take a fixed 4:3 frame (image.plate), or the picture belongs beside text (picture-text).",
+      "a11y": "Alt text required and says what the screenshot shows; a decorative screenshot has empty alt.",
+      "classes": {
+        "global": "pb-sl-image",
+        "variant": [
+          "pb-sl-image--shot"
+        ]
+      },
+      "tree": {
+        "bundle": "image_bundle",
+        "set": {},
+        "content": {
+          "pb_content_image": "The picture",
+          "pb_content_title": "Optional caption"
+        }
+      },
+      "pictures": {
+        "image_bundle.pb_content_image": {
+          "style": "apex_shot",
+          "responsive": true,
+          "view_mode": "pb_apex_shot"
+        }
+      },
+      "authoring": {
+        "assumes": [
+          "No look field is set; the look is CSS in apex_patterns, colors from the 15 --r-* roles."
+        ],
+        "guarantees": [
+          "Every sentence stays as authored; the pattern only adds classes."
+        ]
+      },
+      "wireframe": {
+        "kind": "text"
+      },
+      "stage": {
+        "width": "boxed",
+        "ground": "light",
+        "placement": "band"
+      },
+      "serves": [
+        "saas",
+        "studio",
+        "creative",
+        "publication"
+      ],
+      "controls": []
+    },
+    {
       "id": "pbp.image.wide",
       "family": "image",
       "name": "Wide plate",
@@ -14078,6 +14136,7 @@
           "pbp.card.text-trio",
           "pbp.form.panel",
           "pbp.image.plate",
+          "pbp.image.shot",
           "pbp.image.wide",
           "pbp.one-column.stack",
           "pbp.widget.frame",

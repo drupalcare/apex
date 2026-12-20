@@ -38,9 +38,9 @@ final class WireframeBuilderTest extends TestCase {
         "$id prints an attribute other than class."
       );
     }
-    // Controls: the registry has all 17 kinds and exactly 161 patterns, so a
+    // Controls: the registry has all 17 kinds and exactly 162 patterns, so a
     // registry that lost a pattern or a loop that ran nothing cannot pass.
-    self::assertCount(161, $patterns);
+    self::assertCount(162, $patterns);
     self::assertGreaterThanOrEqual(17, count($kinds));
   }
 

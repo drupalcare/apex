@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_shot_xs
+label: 'APEX Screenshot XS 480 wide'
+effects:
+  d0ebe7cb-3183-445d-9f40-1303ebe65dfb:
+    uuid: d0ebe7cb-3183-445d-9f40-1303ebe65dfb
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  a0d153d6-ce0f-4b9a-bccd-72a187951248:
+    uuid: a0d153d6-ce0f-4b9a-bccd-72a187951248
+    id: image_scale
+    weight: 2
+    data:
+      width: 480
+      height: null
+      upscale: false

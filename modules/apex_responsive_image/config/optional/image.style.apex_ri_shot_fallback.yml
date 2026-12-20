@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_responsive_image
+name: apex_ri_shot_fallback
+label: 'APEX Screenshot Fallback 720 wide'
+effects:
+  825ec098-87a8-4fea-9ad2-9b4949b4f729:
+    uuid: 825ec098-87a8-4fea-9ad2-9b4949b4f729
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  8277999c-98a0-4e9e-8ae1-778efd6c56db:
+    uuid: 8277999c-98a0-4e9e-8ae1-778efd6c56db
+    id: image_scale
+    weight: 2
+    data:
+      width: 720
+      height: null
+      upscale: false
