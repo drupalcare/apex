@@ -1,6 +1,8 @@
 .paragraphs-bundles.pb-sl-image--shot .pb-image__wrapper img {
   border: var(--pb-sl-card-border);
-  inline-size: 100%;
+  /* A screenshot keeps its own width and only shrinks to fit the column, so
+     a small one is never stretched and blurred. */
+  max-inline-size: 100%;
   block-size: auto;
 }
 
