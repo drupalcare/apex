@@ -315,8 +315,10 @@ final class ApexResponsiveImageFormatter extends FormatterBase {
         );
         $w = $dimensions['width'] ?? 0;
 
-        if ($w > 0) {
-          $srcsetParts[] = $url . ' ' . $w . 'w';
+        // A style that does not upscale returns the source width for every
+        // target above it, and a srcset may not list one width twice.
+        if ($w > 0 && !isset($srcsetParts[$w])) {
+          $srcsetParts[$w] = $url . ' ' . $w . 'w';
           if ($displayWidth === NULL || $w > $displayWidth) {
             $displayWidth = (int) $dimensions['width'];
             $displayHeight = (int) $dimensions['height'];

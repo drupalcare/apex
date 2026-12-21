@@ -207,19 +207,23 @@
       if (trigger !== 'unload' || !state) {
         return;
       }
-      once.remove('apex-style-admin-offset', 'html');
-      window.removeEventListener('resize', state.schedule);
-      if (window.jQuery) {
-        window
-          .jQuery(document)
-          .off('drupalViewportOffsetChange', state.schedule);
+      // A fragment detach (Ajax, BigPipe, a dialog) does not hold <html>, so
+      // nothing is removed and the page-level listeners stay.
+      const removed = once.remove('apex-style-admin-offset', 'html', context);
+      if (removed.length > 0) {
+        window.removeEventListener('resize', state.schedule);
+        if (window.jQuery) {
+          window
+            .jQuery(document)
+            .off('drupalViewportOffsetChange', state.schedule);
+        }
+        if (state.observer) {
+          state.observer.disconnect();
+        }
+        window.cancelAnimationFrame(state.frame());
+        state.root.style.removeProperty(PROPERTY);
+        state = null;
       }
-      if (state.observer) {
-        state.observer.disconnect();
-      }
-      window.cancelAnimationFrame(state.frame());
-      state.root.style.removeProperty(PROPERTY);
-      state = null;
     },
   };
 })(Drupal, once);

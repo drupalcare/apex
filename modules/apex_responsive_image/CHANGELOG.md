@@ -10,13 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 _Pre-release alpha. Thirteen runtime commits landed between the alpha tag and
 2026-08-23 without being logged._
 
+### Fixed
+
+- A picture narrower than a mode's widest style no longer repeats a width in its `srcset`. Styles that do not upscale return the source width for every larger target; the formatter now lists each width once, as the HTML standard requires.
+
 ### Changed
 
 - The Card XL and Content XL image styles are 1920px wide (1920x1280 and 1920x1440), up from 1440px. A picture in a two-thirds column is drawn about 960px wide, so high-density screens now get a sharp copy. Existing sites get it through `drush updatedb` unless they changed those styles themselves.
 
 ### Added
 
-- Screenshot image mode `apex_shot` with six image styles (`apex_ri_shot_*`, 480 to 2400 px wide). They scale a picture to the width and keep its natural height, so a tall or wide screenshot is never cropped. Nothing existing changes: the Hero, Card and Content modes keep their crops. Existing sites get the mode and its styles through `drush updatedb`.
+- Screenshot image mode `apex_shot` with six image styles (`apex_ri_shot_*`, 480 to 2400 px wide). They scale a picture to the width and keep its natural height, so a tall or wide screenshot is never cropped. Nothing existing changes: the Hero, Card and Content modes keep their crops. New installs get them from `config/optional`. The suite ships no update hook before its first release, so an existing site adds the seven configuration items through its configuration sync.
 - `ResponsiveImageDebugUnderStarkTest`: the debug overlay attaches under
   stark, the evidence that `pageAttachments()` is deliberately theme-agnostic.
 - README `## Debug`: toggling the debug flag is `drush state:set` (or

@@ -120,6 +120,40 @@ final class ResponsiveImageFormatterRenderTest extends BrowserTestBase {
   }
 
   /**
+   * A picture narrower than the widest style lists each width once.
+   *
+   * The Screenshot styles do not upscale, so every style wider than the
+   * source returns the source width. The test images are far narrower than
+   * 480px, so all six styles answer the same width.
+   */
+  public function testANarrowPictureListsEachWidthOnce(): void {
+    $this->container->get('entity_display.repository')
+      ->getViewDisplay('node', 'page')
+      ->setComponent(self::FIELD, [
+        'type' => 'apex_responsive_image',
+        'settings' => [
+          'apex_responsive_image_mode' => 'apex_shot',
+          'image_link' => '',
+        ],
+      ])
+      ->save();
+
+    $this->drupalGet($this->node->toUrl());
+    $images = $this->xpath('//img[@srcset]');
+    $this->assertNotEmpty($images, 'No image with a srcset rendered through the Screenshot mode.');
+
+    $widths = [];
+    foreach (explode(', ', (string) $images[0]->getAttribute('srcset')) as $candidate) {
+      $widths[] = (int) preg_replace('/^.* (\d+)w$/', '$1', $candidate);
+    }
+    $this->assertSame(
+      array_values(array_unique($widths)),
+      $widths,
+      'The srcset repeats a width, which the HTML standard does not allow.',
+    );
+  }
+
+  /**
    * The rendered img carries a srcset built from the mode's mappings.
    *
    * The claim is the mapping-to-candidate correspondence, not the pixel

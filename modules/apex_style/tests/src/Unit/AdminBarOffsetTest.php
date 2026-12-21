@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_style\Unit;
 
+use Drupal\Core\Cache\Context\CacheContextsManager;
+use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Tests\UnitTestCase;
@@ -24,6 +26,21 @@ use PHPUnit\Framework\Attributes\Group;
  */
 #[Group('apex_style')]
 class AdminBarOffsetTest extends UnitTestCase {
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    parent::setUp();
+
+    // attach() merges a cache context, which resolves the context manager
+    // from the container.
+    $contexts = $this->createMock(CacheContextsManager::class);
+    $contexts->method('assertValidTokens')->willReturn(TRUE);
+    $container = new ContainerBuilder();
+    $container->set('cache_contexts_manager', $contexts);
+    \Drupal::setContainer($container);
+  }
 
   /**
    * Enabled modules, granted permissions, and whether the script is attached.
