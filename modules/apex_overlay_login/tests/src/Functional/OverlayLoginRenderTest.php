@@ -357,8 +357,9 @@ final class OverlayLoginRenderTest extends ApexThemeBrowserTestBase {
   /**
    * A disabled block is not the block the hook reads its settings from.
    *
-   * `getBlockConfig()` takes the first enabled block on the plugin. It is not
-   * scoped to the rendering theme; a one-theme fixture cannot prove that.
+   * `getBlockConfig()` takes the first enabled block on the plugin in the
+   * active theme. The theme scoping is proved by
+   * `OverlayLoginOtherThemePlacementTest`.
    */
   public function testDisabledBlockStopsDecoratingTheLoginLink(): void {
     $block = $this->loadBlock();

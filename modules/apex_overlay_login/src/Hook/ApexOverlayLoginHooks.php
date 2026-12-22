@@ -28,25 +28,20 @@ final class ApexOverlayLoginHooks {
   use StringTranslationTrait;
 
   /**
-   * Static cache for block configuration.
+   * Static cache for block configuration, keyed by theme name.
    *
-   * @var array<string, mixed>|null
+   * @var array<string, array<string, mixed>>
    */
-  private static ?array $blockConfig = NULL;
+  private static array $blockConfig = [];
 
   /**
-   * Whether the first-placed-instance id below has been computed.
+   * The id of the enabled placement that renders, keyed by theme name.
    *
-   * Separates "not computed yet" from "computed, none exists" (both NULL).
-   */
-  private static bool $firstPlacedIdComputed = FALSE;
-
-  /**
-   * The id of the enabled `apex_overlay_login` placement that renders.
+   * A key holding NULL means "computed, none exists in that theme".
    *
-   * @var string|null
+   * @var array<string, string|null>
    */
-  private static ?string $firstPlacedId = NULL;
+  private static array $firstPlacedId = [];
 
   /**
    * Constructs ApexOverlayLoginHooks.
@@ -120,28 +115,24 @@ final class ApexOverlayLoginHooks {
    *   The block configuration or empty array if not found.
    */
   private function getBlockConfig(): array {
-    if (self::$blockConfig !== NULL) {
-      return self::$blockConfig;
+    $theme = $this->themeDetection->getActiveThemeName();
+    if (isset(self::$blockConfig[$theme])) {
+      return self::$blockConfig[$theme];
     }
 
+    // Only the active theme's placements: another theme's placement (a
+    // sub-theme next to its base theme) must not decide this theme's link.
     $blocks = $this->entityTypeManager
       ->getStorage('block')
-      ->loadByProperties(['plugin' => 'apex_overlay_login']);
-
-    if (empty($blocks)) {
-      self::$blockConfig = [];
-      return self::$blockConfig;
-    }
+      ->loadByProperties(['plugin' => 'apex_overlay_login', 'theme' => $theme]);
 
     foreach ($blocks as $block) {
       if ($block->status()) {
-        self::$blockConfig = $block->get('settings') ?? [];
-        return self::$blockConfig;
+        return self::$blockConfig[$theme] = $block->get('settings') ?? [];
       }
     }
 
-    self::$blockConfig = [];
-    return self::$blockConfig;
+    return self::$blockConfig[$theme] = [];
   }
 
   /**
@@ -199,30 +190,32 @@ final class ApexOverlayLoginHooks {
   /**
    * The id of the `apex_overlay_login` placement that is allowed to render.
    *
-   * Enabled placements only, sorted by weight then id. Not scoped to a region
-   * or theme: the wrapper renders once per page, so any second placement
-   * collides.
+   * Enabled placements in the active theme only, sorted by weight then id.
+   * Not scoped to a region: the wrapper renders once per page, so any second
+   * placement in the same theme collides. Scoped to the theme because a
+   * placement in another theme (apex_demo next to apex_theme) never renders
+   * on this page; counting it made the login form vanish on every theme but
+   * the one whose placement sorted first.
    *
    * @return string|null
    *   The winning placement's id, or NULL if no enabled placement exists.
    */
   private function firstPlacedEnabledInstanceId(): ?string {
-    if (self::$firstPlacedIdComputed) {
-      return self::$firstPlacedId;
+    $theme = $this->themeDetection->getActiveThemeName();
+    if (array_key_exists($theme, self::$firstPlacedId)) {
+      return self::$firstPlacedId[$theme];
     }
-
-    self::$firstPlacedIdComputed = TRUE;
 
     $blocks = $this->entityTypeManager
       ->getStorage('block')
       ->loadByProperties([
         'plugin' => 'apex_overlay_login',
         'status' => TRUE,
+        'theme' => $theme,
       ]);
 
     if (empty($blocks)) {
-      self::$firstPlacedId = NULL;
-      return NULL;
+      return self::$firstPlacedId[$theme] = NULL;
     }
 
     uasort($blocks, static function (BlockInterface $a, BlockInterface $b): int {
@@ -231,10 +224,7 @@ final class ApexOverlayLoginHooks {
     });
 
     // $blocks is non-empty (checked above), so reset() cannot return FALSE.
-    $winner = reset($blocks);
-    self::$firstPlacedId = $winner->id();
-
-    return self::$firstPlacedId;
+    return self::$firstPlacedId[$theme] = reset($blocks)->id();
   }
 
   /**

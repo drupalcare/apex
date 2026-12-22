@@ -25,6 +25,14 @@ and this project adheres to
   behaviors, so they run at the same point as before.
 
 ### Fixed
+- APEX Overlay Login: the login form no longer disappears from the login
+  overlay when a site has the overlay block placed in more than one theme (for
+  example a sub-theme and its base theme). Only placements in the active theme
+  are counted when picking the one overlay that renders, and the block's
+  configure form warns only about another placement in the same theme. The
+  login link's trigger text and menu-link setting now come from the active
+  theme's placement, so a theme with no overlay placement of its own leaves
+  its login link as a plain link.
 - APEX Style: the sticky primary navigation and the sticky header now stick
   below a fixed admin bar (core Toolbar, core Navigation's top bar, or Gin's)
   instead of under it, and grow or shrink with the bar. The script that

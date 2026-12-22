@@ -184,7 +184,7 @@ final class OverlayLoginBlock extends BlockBase implements ContainerFactoryPlugi
         '#type' => 'inline_template',
         '#template' => '<div class="messages messages--warning">{{ warning }}</div>',
         '#context' => [
-          'warning' => $this->t('Another Login Overlay block is already placed and enabled. Only one instance renders at a time — the one placed first, ordered by weight then block ID — so this placement will render nothing while that one stays enabled.'),
+          'warning' => $this->t('Another Login Overlay block is already placed and enabled in this theme. Only one instance renders at a time — the one placed first, ordered by weight then block ID — so this placement will render nothing while that one stays enabled.'),
         ],
         '#weight' => -99,
       ];
@@ -351,7 +351,9 @@ final class OverlayLoginBlock extends BlockBase implements ContainerFactoryPlugi
    * Whether another enabled placement of this plugin already exists.
    *
    * Excludes the block being edited, so re-saving it never warns about
-   * itself. A new, unsaved placement has no id to exclude.
+   * itself. A new, unsaved placement has no id to exclude. Only placements in
+   * the edited block's own theme count: core renders one theme's blocks per
+   * page, so a placement in another theme never collides with this one.
    *
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The block configuration form state.
@@ -362,22 +364,27 @@ final class OverlayLoginBlock extends BlockBase implements ContainerFactoryPlugi
    */
   private function anotherEnabledInstanceExists(FormStateInterface $form_state): bool {
     $selfId = NULL;
+    $theme = NULL;
     // FormState::getFormObject() warns when a form is built without a
     // callback object; read it defensively.
     $formObject = $form_state->getBuildInfo()['callback_object'] ?? NULL;
     if ($formObject instanceof EntityFormInterface) {
       $entity = $formObject->getEntity();
-      if ($entity instanceof BlockInterface && !$entity->isNew()) {
-        $selfId = $entity->id();
+      if ($entity instanceof BlockInterface) {
+        $theme = $entity->getTheme();
+        if (!$entity->isNew()) {
+          $selfId = $entity->id();
+        }
       }
     }
 
+    $properties = ['plugin' => 'apex_overlay_login', 'status' => TRUE];
+    if (is_string($theme) && $theme !== '') {
+      $properties['theme'] = $theme;
+    }
     $blocks = $this->entityTypeManager
       ->getStorage('block')
-      ->loadByProperties([
-        'plugin' => 'apex_overlay_login',
-        'status' => TRUE,
-      ]);
+      ->loadByProperties($properties);
 
     foreach (array_keys($blocks) as $id) {
       if ($id !== $selfId) {

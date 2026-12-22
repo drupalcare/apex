@@ -150,7 +150,7 @@ final class OverlayLoginMultipleInstancesTest extends ApexThemeBrowserTestBase {
     $this->drupalGet('admin/structure/block/manage/' . self::SECOND_BLOCK_ID);
 
     $this->assertSession()->pageTextContains(
-      'Another Login Overlay block is already placed and enabled.',
+      'Another Login Overlay block is already placed and enabled in this theme.',
     );
   }
 
@@ -168,7 +168,7 @@ final class OverlayLoginMultipleInstancesTest extends ApexThemeBrowserTestBase {
     $this->drupalGet('admin/structure/block/manage/' . self::FIRST_BLOCK_ID);
 
     $this->assertSession()->pageTextNotContains(
-      'Another Login Overlay block is already placed and enabled.',
+      'Another Login Overlay block is already placed and enabled in this theme.',
     );
   }
 
