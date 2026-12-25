@@ -123,6 +123,12 @@ final class ApexGovernment implements SubthemeInterface {
         break;
       }
 
+      // A denied link's access result still decides what this list shows,
+      // so its cacheability is kept before the link is skipped.
+      if ($element->access !== NULL) {
+        $metadata->addCacheableDependency($element->access);
+      }
+
       if (!$element->access?->isAllowed()) {
         continue;
       }

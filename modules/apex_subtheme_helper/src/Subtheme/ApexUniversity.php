@@ -7,6 +7,7 @@ namespace Drupal\apex_subtheme_helper\Subtheme;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Menu\MenuLinkTreeInterface;
 use Drupal\Core\Menu\MenuTreeParameters;
+use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\Url;
 use Drupal\apex_theme\Hook\ApexThemeHooks;
 
@@ -40,14 +41,19 @@ final class ApexUniversity implements SubthemeInterface {
    *   ApexThemeHooks::applyCacheability() declares `@param-out array<mixed>`.
    */
   public function preprocessPage(array &$variables): void {
-    $metadata = CacheableMetadata::createFromRenderArray($variables);
+    // Bubbleable, not only cacheable: a generated URL such as Log out carries
+    // a CSRF token placeholder in its attachments, and dropping it leaves the
+    // link without a valid token.
+    $metadata = BubbleableMetadata::createFromRenderArray($variables);
 
     $variables['apex_university_search_action'] = $this->searchAction($metadata);
     $variables['apex_university_utility_links'] = $this->utilityLinks($metadata);
 
     // The base theme's one implementation (apex_theme is installed: this
-    // code only runs on an APEX theme).
+    // code only runs on an APEX theme). It applies #cache only, so the
+    // attachments are set here; ThemeManager bubbles both from preprocess.
     ApexThemeHooks::applyCacheability($variables, $metadata);
+    $variables['#attached'] = $metadata->getAttachments();
   }
 
   /**
@@ -131,6 +137,12 @@ final class ApexUniversity implements SubthemeInterface {
     foreach ($tree as $element) {
       if (count($links) >= $limit) {
         break;
+      }
+
+      // A denied link's access result still decides what this list shows,
+      // so its cacheability is kept before the link is skipped.
+      if ($element->access !== NULL) {
+        $metadata->addCacheableDependency($element->access);
       }
 
       if (!$element->access?->isAllowed()) {

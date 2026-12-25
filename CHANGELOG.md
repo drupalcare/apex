@@ -25,6 +25,12 @@ and this project adheres to
   behaviors, so they run at the same point as before.
 
 ### Fixed
+- APEX Subtheme Helper: the Government task links and the University utility
+  rail now record each menu link's access result before a denied link is
+  skipped, so a cached list built for one visitor is never shown to another
+  visitor who may see different links. The University rail also keeps the
+  attachments of its generated URLs, so the Log out link carries its security
+  token and no longer stops on a confirmation page.
 - APEX Overlay Login: the login form no longer disappears from the login
   overlay when a site has the overlay block placed in more than one theme (for
   example a sub-theme and its base theme). Only placements in the active theme
