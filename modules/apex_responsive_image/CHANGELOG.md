@@ -20,7 +20,7 @@ _Pre-release alpha. Thirteen runtime commits landed between the alpha tag and
 
 ### Added
 
-- Screenshot image mode `apex_shot` with six image styles (`apex_ri_shot_*`, 480 to 2400 px wide). They scale a picture to the width and keep its natural height, so a tall or wide screenshot is never cropped. Nothing existing changes: the Hero, Card and Content modes keep their crops. New installs get them from `config/optional`. The suite ships no update hook before its first release, so an existing site adds the seven configuration items through its configuration sync.
+- Screenshot image mode `apex_shot` with six image styles (`apex_ri_shot_*`, 480 to 2400 px wide). They scale a picture to the width and keep its natural height, so a tall or wide screenshot is never cropped. Nothing existing changes: the Hero, Card and Content modes keep their crops. New installs get them from `config/optional`. Existing sites get them from `drush updatedb` (`apex_responsive_image_post_update_screenshot_mode`); a style or mode that is already there keeps its values.
 - `ResponsiveImageDebugUnderStarkTest`: the debug overlay attaches under
   stark, the evidence that `pageAttachments()` is deliberately theme-agnostic.
 - README `## Debug`: toggling the debug flag is `drush state:set` (or

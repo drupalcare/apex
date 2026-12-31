@@ -8,7 +8,16 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
 ### Added
+- APEX Patterns: the Screenshot image pattern shows a picture at its natural
+  height, so a tall or wide screenshot is never cropped. It uses the new
+  `apex_shot` mode of APEX Responsive Image and its six image styles. Existing
+  sites get them from `drush updatedb`. The pattern also needs the
+  `pb_apex_shot` view mode of Paragraphs Bundles 2.2.1.
+- APEX Font: headings can use a global site font. "Use a global site font for
+  headings instead" opens a second list with the 48 global fonts.
 - APEX Font: a "Preload this font" checkbox under each "Load ... font locally"
   checkbox (Font Awesome, Material Symbols, Global, Heading and Special fonts,
   the site name font in Header, and the page title font in Title). It shows only
@@ -17,6 +26,14 @@ and this project adheres to
   `<link rel="preload">` for that font's local file.
 
 ### Changed
+- APEX Font: the 133 per-font stylesheets are replaced by inline settings
+  written from the font data. The font utility classes are still written. A
+  font used in two places loads its file once, and both places apply.
+- APEX Theme Settings: the server prints the left menu and opens the right
+  section, so the page no longer rearranges while it loads. A reload, a save or
+  an error returns to the same section. Fields share one layout on every tab,
+  help folds behind an info button, and number boxes show their unit. Field
+  names and saved values are unchanged.
 - Number-and-unit fields on admin forms name their inputs after the setting for
   screen readers and error messages, instead of "Value" and "Unit". Color
   swatches are named after their setting too.
@@ -25,6 +42,11 @@ and this project adheres to
   behaviors, so they run at the same point as before.
 
 ### Fixed
+- APEX Responsive Image: a picture narrower than a mode's widest style no
+  longer lists the same width twice in its `srcset`.
+- APEX Font: Big Shoulders Stencil Display and Text load in Google mode. The
+  settings preview shows every font, including those whose name differs from
+  their font family.
 - APEX Subtheme Helper: the Government task links and the University utility
   rail now record each menu link's access result before a denied link is
   skipped, so a cached list built for one visitor is never shown to another
@@ -44,8 +66,8 @@ and this project adheres to
   instead of under it, and grow or shrink with the bar. The script that
   measures the bar is sent only to users who have Toolbar or Navigation and
   its permission; visitors get nothing new. Anchor jumps now stop below the
-  sticky navigation (`--apex-scroll-offset` is written). Needs apex_theme with
-  the `--apex-offset-top` token.
+  sticky navigation (`--apex-scroll-offset` is written). Needs APEX Theme
+  1.0.1 for the `--apex-offset-top` token.
 - Pattern icons no longer return 404: the `--pb-sl-icon-*` tokens are
   registered with `@property`, so their image paths resolve against
   `pb-sl-base.css`.
