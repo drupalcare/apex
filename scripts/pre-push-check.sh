@@ -137,6 +137,10 @@ STUB
   fi
   if (cd "$DRUPAL_ROOT" && $PHP_CMD "$PHPSTAN" analyse -c "$STAN_CONFIG" --no-progress --autoload-file="$DRUPAL_ROOT/vendor/autoload.php" $(echo "$STAN_FILES" | sed "s#^#$REPO/#")) > "$LOG_DIR/phpstan.txt" 2>&1; then
     note "phpstan (phpstan.neon): clean"
+  elif grep -q 'No files found to analyse' "$LOG_DIR/phpstan.txt"; then
+    # phpstan.neon excludes every pushed file (src/Drush, for example), so CI
+    # does not analyze them either.
+    note "phpstan (phpstan.neon): the pushed files are excluded, nothing to analyze"
   else
     fail "phpstan (phpstan.neon): $LOG_DIR/phpstan.txt"; cat "$LOG_DIR/phpstan.txt" >&2
   fi
