@@ -242,7 +242,7 @@ Three consequences follow, each deliberate:
   `--r-bg-<region>-image`, the same channel `apex_region_backgrounds`
   writes, so `apex.region-colors` and `apex.region-backgrounds` outrank them
   by plain cascade, with no precedence code.
-- **Colors are fitted to WCAG AA against the background each file actually
+- **Colors are fitted for contrast against the background each file actually
   paints**: 4.5:1 for text and links, 3:1 for headings as large text, by
   moving a color along its own hue rather than swapping in another role's,
   which collapses links into the body text. Each adjustment is recorded in

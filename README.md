@@ -27,14 +27,26 @@ lives in the sub-modules.
 composer require drupal/apex
 ```
 
-**Then apply a recipe rather than picking modules by hand.** APEX is 42 modules,
-and almost nobody wants to choose from a list of 42. Two recipes ship in this
+For APEX Theme, or either recipe below, download the theme as well. It brings
+APEX with it:
+
+```
+composer require drupal/apex_theme
+```
+
+**Then apply a recipe rather than picking modules by hand.** APEX ships 43
+sub-modules, and almost nobody wants to choose from a list that long. Two
+recipes ship in this
 package, at `recipes/`:
 
 | | what it does | modules |
 |---|---|---|
 | **`apex-theme-starter`**: start here | installs `apex_theme` and makes it the default theme | **22**: the ones the theme cannot render without, enabled for you as its dependencies |
-| `apex-full` | the whole design system | **38**: every APEX module that runs on Drupal 11 *and* 12 |
+| `apex-full` | the whole design system | **39** sub-modules and `apex_theme` |
+
+The `drush` commands in this file need Drush 13. Drush 15, which Composer
+installs on Drupal 11.5, has no `drush` command and does not load the `apex:*`
+commands.
 
 ```bash
 # Drush, any directory inside the project. Drush changes to the docroot
@@ -42,15 +54,15 @@ package, at `recipes/`:
 drush recipe modules/contrib/apex/recipes/apex-theme-starter   # start here
 drush recipe modules/contrib/apex/recipes/apex-full            # or everything
 
-# Core's own runner, from the project root. It does not change directory, so
-# the path is relative to where you run it.
-php web/core/scripts/dr recipe web/modules/contrib/apex/recipes/apex-theme-starter
+# Core's own runner (Drupal 11.4 or later), from the project root. It also
+# changes to the docroot, so the path is relative to web/.
+vendor/bin/dr recipe:apply modules/contrib/apex/recipes/apex-theme-starter
 ```
 
 Use `modules/custom/apex` in place of `modules/contrib/apex` when the module is
 not installed from drupal.org. An absolute path works with either runner.
 
-`apex-theme-starter` also requires the companion theme,
+Both recipes need the companion theme,
 [`drupal/apex_theme`](https://www.drupal.org/project/apex_theme).
 
 **Recipe application was last run on Drupal 11.4.8 (2026-10-17).** Drupal
@@ -58,11 +70,11 @@ not installed from drupal.org. An absolute path works with either runner.
 fully verified.
 
 **How the numbers add up.** All counts below are sub-modules, which means the
-42 folders under `modules/`; the `apex` kernel itself is not counted.
+43 folders under `modules/`; the `apex` kernel itself is not counted.
 
 - `apex-theme-starter` enables 21 sub-modules (22 with the `apex` kernel).
-- `apex-full` installs 38 sub-modules, plus the kernel and `apex_theme`. That
-  is the 21 from the starter and 17 more.
+- `apex-full` installs 39 sub-modules, plus the kernel and `apex_theme`. That
+  is the 21 from the starter and 18 more.
 - Four sub-modules are outside both recipes. Enable them directly:
 
 | module | why it is outside the recipes |
@@ -80,8 +92,8 @@ or uninstall `apex_search` if you do not use site search.
 **Add the rest as you need them.** The 18 modules in `apex-full` that the
 starter leaves out are opt-in: animation, tables, tabs, toast, blueprint,
 comments, injector, performance, region backgrounds, responsive images, share,
-search, layout builder, preloader, block controls, the menu badge and icon
-fields, and the AI gateway:
+search, layout builder, preloader, the sub-theme helper, the menu badge and
+icon fields, and the AI gateway:
 
 ```bash
 drush en apex_animation apex_table apex_tabs -y
@@ -118,8 +130,20 @@ name replaces the parent's. Run `drush cr` after adding one.
 
 ## Uninstall
 
-APEX modules cannot be removed while the theme needs them, and the order
-matters:
+One command removes the APEX themes and then the modules:
+
+```bash
+drush apex:uninstall
+```
+
+It switches the default and admin theme to Olivero when either is an APEX theme,
+installing Olivero first if needed. `--fallback-theme` names another theme. An
+APEX theme, or a theme that needs an APEX module, is refused as the fallback. The command also asks core whether every
+module can be uninstalled. When fields or content still use one, it names the
+reasons, changes nothing and ends with an error. It never deletes content.
+
+To do it by hand: APEX modules cannot be removed while the theme needs them, and
+the order matters:
 
 1. Switch the default theme to another theme (Appearance, or
    `drush config:set system.theme default olivero`).
@@ -136,6 +160,13 @@ every saved content display.
 **Recipes are applied, not installed.** They are one-time accelerators with no
 upgrade path. Nothing depends on them afterwards, and removing one changes
 nothing.
+
+
+## Upgrading
+
+If your own code calls `drush apex:uninstall`, note that it now ends with an
+error when it removes nothing because of the fallback theme or a module that
+cannot be uninstalled.
 
 
 ## What it provides

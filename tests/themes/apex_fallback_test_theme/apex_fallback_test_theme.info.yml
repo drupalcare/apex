@@ -1,0 +1,8 @@
+name: 'APEX Fallback Test Theme'
+type: theme
+description: 'Test fixture: a theme that is not based on apex_theme but needs an APEX module.'
+core_version_requirement: ^11.3 || ^12
+base theme: false
+hidden: true
+dependencies:
+  - apex:apex_widgets

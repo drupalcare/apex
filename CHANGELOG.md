@@ -8,6 +8,18 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+- `drush apex:uninstall` asks core first whether every module can be
+  uninstalled. When fields or content still use one, the command names the
+  reasons, changes nothing and ends with an error. Before, it removed the
+  themes and then failed on the modules.
+- `drush apex:uninstall` works when the fallback theme is not installed yet.
+  Before, it stopped with "The current default theme apex_theme cannot be
+  uninstalled".
+- `drush apex:uninstall` refuses an APEX theme, or a theme that needs an APEX
+  module, as `--fallback-theme` before it changes anything. Before, it stopped
+  halfway with an error.
+
 ## [1.0.1] - 2026-12-31
 
 ### Added

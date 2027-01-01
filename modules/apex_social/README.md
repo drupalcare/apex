@@ -44,7 +44,7 @@ color modes.
 - **Drag-and-drop ordering**: Reorder icons easily in the block configuration
 - **Size options**: Small, Medium, Large
 - **Color modes**: Brand colors or single custom color
-- **Accessible**: WCAG 2.1 AA compliant with ARIA labels and keyboard support
+- **Accessibility**: ARIA labels and keyboard support
 - **RTL/LTR support**: Full bidirectional support using CSS logical properties
 
 
@@ -164,7 +164,7 @@ The module uses CSS custom properties that can be overridden in your theme:
 
 ## Accessibility
 
-This module follows WCAG 2.1 AA guidelines:
+What the module does for accessibility:
 
 - **Semantic HTML**: Uses `<nav>` with proper `role` and `aria-label`
 - **Screen reader support**: Each link has `aria-label` describing the
