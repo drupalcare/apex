@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex\Kernel;
 
 use Drupal\apex\Drush\Commands\ApexLifecycleCommands;
+use Drupal\Core\Field\FieldPurger;
 use Drupal\field\Entity\FieldStorageConfig;
-use Drupal\field\FieldPurger;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\apex\Traits\ApexThemeInstallTrait;
 use Drush\Commands\DrushCommands;
